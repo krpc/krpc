@@ -1851,6 +1851,20 @@ This is an empty string if the client has no name.</p>
 </dl>
 </dd></dl>
 
+<dl class="http get">
+<dt class="sig sig-object http" id="get--krpc-services">
+<span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/krpc/services</span></span><a class="headerlink" href="#get--krpc-services" title="Link to this definition">#</a></dt>
+<dd><p>The services the server provides, with their procedures, properties, classes,
+enumerations, structures and exceptions, sorted by name.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Response JSON Object<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>value</strong> (<em>list&lt;KRPC.ServiceInfo&gt;</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
 <dl class="http post">
 <dt class="sig sig-object http" id="post--krpc-get-status">
 <span class="sig-name descname"><span class="pre">POST</span> </span><span class="sig-name descname"><span class="pre">/krpc/get-status</span></span><a class="headerlink" href="#post--krpc-get-status" title="Link to this definition">#</a></dt>
@@ -2044,11 +2058,11 @@ administration facility is open within the space center scene.</p>
 </div>
 <p>Passed and returned as an object with these fields:</p>
 <dl class="simple">
-<dt><code class="docutils literal notranslate"><span class="pre">id</span></code> (bytes)</dt><dd><p>The identifier of the client.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">id</span></code> (<code class="docutils literal notranslate"><span class="pre">bytes</span></code>)</dt><dd><p>The identifier of the client.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">name</span></code> (string)</dt><dd><p>The name of the client, or an empty string if it has no name.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">name</span></code> (<code class="docutils literal notranslate"><span class="pre">string</span></code>)</dt><dd><p>The name of the client, or an empty string if it has no name.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">address</span></code> (string)</dt><dd><p>The address of the client.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">address</span></code> (<code class="docutils literal notranslate"><span class="pre">string</span></code>)</dt><dd><p>The address of the client.</p>
 </dd>
 </dl>
 <p class="rubric" id="http-krpc-serverstatus">ServerStatus</p>
@@ -2059,13 +2073,13 @@ administration facility is open within the space center scene.</p>
 </div>
 <p>Passed and returned as an object with these fields:</p>
 <dl class="simple">
-<dt><code class="docutils literal notranslate"><span class="pre">version</span></code> (string)</dt><dd><p>The version of the server, or <code class="docutils literal notranslate"><span class="pre">unknown</span></code>.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">version</span></code> (<code class="docutils literal notranslate"><span class="pre">string</span></code>)</dt><dd><p>The version of the server, or <code class="docutils literal notranslate"><span class="pre">unknown</span></code>.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">protocol_version</span></code> (uint32)</dt><dd><p>The protocol version of the connection.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">protocol_version</span></code> (<code class="docutils literal notranslate"><span class="pre">uint32</span></code>)</dt><dd><p>The protocol version of the connection.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">settings</span></code> (KRPC.ServerSettings)</dt><dd><p>The settings of the server.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">settings</span></code> (<code class="docutils literal notranslate"><span class="pre">KRPC.ServerSettings</span></code>)</dt><dd><p>The settings of the server.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">statistics</span></code> (KRPC.ServerStatistics)</dt><dd><p>The performance statistics of the server.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">statistics</span></code> (<code class="docutils literal notranslate"><span class="pre">KRPC.ServerStatistics</span></code>)</dt><dd><p>The performance statistics of the server.</p>
 </dd>
 </dl>
 <p class="rubric" id="http-krpc-serversettings">ServerSettings</p>
@@ -2076,16 +2090,16 @@ administration facility is open within the space center scene.</p>
 </div>
 <p>Passed and returned as an object with these fields:</p>
 <dl class="simple">
-<dt><code class="docutils literal notranslate"><span class="pre">adaptive_rate_control</span></code> (bool)</dt><dd><p>Whether the server adapts its time per frame to hold the frame rate at
+<dt><code class="docutils literal notranslate"><span class="pre">adaptive_rate_control</span></code> (<code class="docutils literal notranslate"><span class="pre">bool</span></code>)</dt><dd><p>Whether the server adapts its time per frame to hold the frame rate at
 <code class="docutils literal notranslate"><span class="pre">target_frame_rate</span></code>.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">target_frame_rate</span></code> (uint32)</dt><dd><p>The lowest frame rate the server’s work pushes the game to, in frames per second.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">target_frame_rate</span></code> (<code class="docutils literal notranslate"><span class="pre">uint32</span></code>)</dt><dd><p>The lowest frame rate the server’s work pushes the game to, in frames per second.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">max_time_per_frame</span></code> (uint32)</dt><dd><p>The server’s budget per frame, or its ceiling with adaptive rate control, in microseconds.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">max_time_per_frame</span></code> (<code class="docutils literal notranslate"><span class="pre">uint32</span></code>)</dt><dd><p>The server’s budget per frame, or its ceiling with adaptive rate control, in microseconds.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">max_call_wait</span></code> (uint32)</dt><dd><p>The longest the server waits for a client’s next call, in microseconds.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">max_call_wait</span></code> (<code class="docutils literal notranslate"><span class="pre">uint32</span></code>)</dt><dd><p>The longest the server waits for a client’s next call, in microseconds.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">tick_hold_timeout</span></code> (uint32)</dt><dd><p>The longest time a client may hold the game on one physics tick, in microseconds.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">tick_hold_timeout</span></code> (<code class="docutils literal notranslate"><span class="pre">uint32</span></code>)</dt><dd><p>The longest time a client may hold the game on one physics tick, in microseconds.</p>
 </dd>
 </dl>
 <p class="rubric" id="http-krpc-serverstatistics">ServerStatistics</p>
@@ -2096,44 +2110,334 @@ administration facility is open within the space center scene.</p>
 </div>
 <p>Passed and returned as an object with these fields:</p>
 <dl class="simple">
-<dt><code class="docutils literal notranslate"><span class="pre">bytes_read</span></code> (uint64)</dt><dd><p>The number of bytes received from clients.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">bytes_read</span></code> (<code class="docutils literal notranslate"><span class="pre">uint64</span></code>)</dt><dd><p>The number of bytes received from clients.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">bytes_written</span></code> (uint64)</dt><dd><p>The number of bytes sent to clients.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">bytes_written</span></code> (<code class="docutils literal notranslate"><span class="pre">uint64</span></code>)</dt><dd><p>The number of bytes sent to clients.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">bytes_read_rate</span></code> (float)</dt><dd><p>The rate bytes are received from clients, in bytes per second.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">bytes_read_rate</span></code> (<code class="docutils literal notranslate"><span class="pre">float</span></code>)</dt><dd><p>The rate bytes are received from clients, in bytes per second.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">bytes_written_rate</span></code> (float)</dt><dd><p>The rate bytes are sent to clients, in bytes per second.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">bytes_written_rate</span></code> (<code class="docutils literal notranslate"><span class="pre">float</span></code>)</dt><dd><p>The rate bytes are sent to clients, in bytes per second.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">rpcs_executed</span></code> (uint64)</dt><dd><p>The number of calls executed.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">rpcs_executed</span></code> (<code class="docutils literal notranslate"><span class="pre">uint64</span></code>)</dt><dd><p>The number of calls executed.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">rpc_rate</span></code> (float)</dt><dd><p>The number of calls executed per second.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">rpc_rate</span></code> (<code class="docutils literal notranslate"><span class="pre">float</span></code>)</dt><dd><p>The number of calls executed per second.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">frame_rate</span></code> (float)</dt><dd><p>The game’s frame rate, in frames per second.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">frame_rate</span></code> (<code class="docutils literal notranslate"><span class="pre">float</span></code>)</dt><dd><p>The game’s frame rate, in frames per second.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">time_per_frame</span></code> (float)</dt><dd><p>The server’s time per frame, in seconds: executing calls, waiting for them and
+<dt><code class="docutils literal notranslate"><span class="pre">time_per_frame</span></code> (<code class="docutils literal notranslate"><span class="pre">float</span></code>)</dt><dd><p>The server’s time per frame, in seconds: executing calls, waiting for them and
 updating streams.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">exec_time_per_frame</span></code> (float)</dt><dd><p>The time spent executing calls per frame, in seconds.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">exec_time_per_frame</span></code> (<code class="docutils literal notranslate"><span class="pre">float</span></code>)</dt><dd><p>The time spent executing calls per frame, in seconds.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">wait_time_per_frame</span></code> (float)</dt><dd><p>The time spent waiting for calls per frame, in seconds.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">wait_time_per_frame</span></code> (<code class="docutils literal notranslate"><span class="pre">float</span></code>)</dt><dd><p>The time spent waiting for calls per frame, in seconds.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">stream_time_per_frame</span></code> (float)</dt><dd><p>The time spent updating streams per frame, in seconds.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">stream_time_per_frame</span></code> (<code class="docutils literal notranslate"><span class="pre">float</span></code>)</dt><dd><p>The time spent updating streams per frame, in seconds.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">budget_per_frame</span></code> (float)</dt><dd><p>The time the server may spend per frame, in seconds.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">budget_per_frame</span></code> (<code class="docutils literal notranslate"><span class="pre">float</span></code>)</dt><dd><p>The time the server may spend per frame, in seconds.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">median_turnaround</span></code> (float)</dt><dd><p>The median time between a response and the client’s next call, over the
+<dt><code class="docutils literal notranslate"><span class="pre">median_turnaround</span></code> (<code class="docutils literal notranslate"><span class="pre">float</span></code>)</dt><dd><p>The median time between a response and the client’s next call, over the
 clients’ recent calls, in seconds.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">deferred_calls</span></code> (uint32)</dt><dd><p>The number of calls left for the next update, because the update ran out of time
+<dt><code class="docutils literal notranslate"><span class="pre">deferred_calls</span></code> (<code class="docutils literal notranslate"><span class="pre">uint32</span></code>)</dt><dd><p>The number of calls left for the next update, because the update ran out of time
 or the call takes several ticks.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">streams</span></code> (uint32)</dt><dd><p>The number of open streams, events included.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">streams</span></code> (<code class="docutils literal notranslate"><span class="pre">uint32</span></code>)</dt><dd><p>The number of open streams, events included.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">stream_evaluations</span></code> (uint64)</dt><dd><p>The number of stream evaluations, one per stream per update.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">stream_evaluations</span></code> (<code class="docutils literal notranslate"><span class="pre">uint64</span></code>)</dt><dd><p>The number of stream evaluations, one per stream per update.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">stream_evaluation_rate</span></code> (float)</dt><dd><p>The number of stream evaluations per second.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">stream_evaluation_rate</span></code> (<code class="docutils literal notranslate"><span class="pre">float</span></code>)</dt><dd><p>The number of stream evaluations per second.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">stream_updates_sent</span></code> (uint64)</dt><dd><p>The number of stream updates sent to clients.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">stream_updates_sent</span></code> (<code class="docutils literal notranslate"><span class="pre">uint64</span></code>)</dt><dd><p>The number of stream updates sent to clients.</p>
+</dd>
+</dl>
+<p class="rubric" id="http-krpc-serviceinfo">ServiceInfo</p>
+<p>A service, with its procedures, properties, classes, enumerations, structures and
+exceptions.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="#get--krpc-services" title="GET /krpc/services"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/krpc/services</span></code></a>.</p>
+</div>
+<p>Passed and returned as an object with these fields:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">name</span></code> (<code class="docutils literal notranslate"><span class="pre">string</span></code>)</dt><dd><p>The name of the service.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">id</span></code> (<code class="docutils literal notranslate"><span class="pre">uint32</span></code>)</dt><dd><p>The id of the service.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">procedures</span></code> (<code class="docutils literal notranslate"><span class="pre">list&lt;KRPC.ProcedureInfo&gt;</span></code>)</dt><dd><p>The procedures of the service, internal ones included.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">properties</span></code> (<code class="docutils literal notranslate"><span class="pre">list&lt;KRPC.PropertyInfo&gt;</span></code>)</dt><dd><p>The properties of the service.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">classes</span></code> (<code class="docutils literal notranslate"><span class="pre">list&lt;KRPC.ClassInfo&gt;</span></code>)</dt><dd><p>The classes.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">enumerations</span></code> (<code class="docutils literal notranslate"><span class="pre">list&lt;KRPC.EnumerationInfo&gt;</span></code>)</dt><dd><p>The enumerations.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">structs</span></code> (<code class="docutils literal notranslate"><span class="pre">list&lt;KRPC.StructInfo&gt;</span></code>)</dt><dd><p>The structures.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">exceptions</span></code> (<code class="docutils literal notranslate"><span class="pre">list&lt;KRPC.ExceptionInfo&gt;</span></code>)</dt><dd><p>The exceptions.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">documentation</span></code> (<code class="docutils literal notranslate"><span class="pre">string</span></code>)</dt><dd><p>The documentation, as XML.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">deprecated</span></code> (<code class="docutils literal notranslate"><span class="pre">bool</span></code>)</dt><dd><p>Whether the service is deprecated.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">deprecated_reason</span></code> (<code class="docutils literal notranslate"><span class="pre">string</span></code>)</dt><dd><p>The reason the service is deprecated, or an empty string.</p>
+</dd>
+</dl>
+<p class="rubric" id="http-krpc-procedureinfo">ProcedureInfo</p>
+<p>A procedure of a service, or a method or static method of a class.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="#get--krpc-services" title="GET /krpc/services"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/krpc/services</span></code></a>.</p>
+</div>
+<p>Passed and returned as an object with these fields:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">name</span></code> (<code class="docutils literal notranslate"><span class="pre">string</span></code>)</dt><dd><p>The name of the member.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">procedure</span></code> (<code class="docutils literal notranslate"><span class="pre">string</span></code>)</dt><dd><p>The name of the procedure, which a call gives, such as <code class="docutils literal notranslate"><span class="pre">Vessel_GetPosition</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">id</span></code> (<code class="docutils literal notranslate"><span class="pre">uint32</span></code>)</dt><dd><p>The id of the procedure in its service.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">parameters</span></code> (<code class="docutils literal notranslate"><span class="pre">list&lt;KRPC.ParameterInfo&gt;</span></code>)</dt><dd><p>The parameters, without the instance of a method.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">return_type</span></code> (<code class="docutils literal notranslate"><span class="pre">KRPC.TypeInfo?</span></code>)</dt><dd><p>The type of the return value, or <code class="docutils literal notranslate"><span class="pre">null</span></code> for none.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">game_scenes</span></code> (<code class="docutils literal notranslate"><span class="pre">list&lt;KRPC.GameScene&gt;</span></code>)</dt><dd><p>The game scenes the procedure is available in, or an empty list for every scene.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">documentation</span></code> (<code class="docutils literal notranslate"><span class="pre">string</span></code>)</dt><dd><p>The documentation, as XML.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">deprecated</span></code> (<code class="docutils literal notranslate"><span class="pre">bool</span></code>)</dt><dd><p>Whether the procedure is deprecated.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">deprecated_reason</span></code> (<code class="docutils literal notranslate"><span class="pre">string</span></code>)</dt><dd><p>The reason the procedure is deprecated, or an empty string.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">internal</span></code> (<code class="docutils literal notranslate"><span class="pre">bool</span></code>)</dt><dd><p>Whether the procedure is for client libraries only.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">multi_tick</span></code> (<code class="docutils literal notranslate"><span class="pre">bool</span></code>)</dt><dd><p>Whether a call of the procedure can run over several game ticks.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">required_mods</span></code> (<code class="docutils literal notranslate"><span class="pre">list&lt;KRPC.ModRequirementInfo&gt;</span></code>)</dt><dd><p>The mods the procedure requires.</p>
+</dd>
+</dl>
+<p class="rubric" id="http-krpc-propertyinfo">PropertyInfo</p>
+<p>A property of a service or a class.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="#get--krpc-services" title="GET /krpc/services"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/krpc/services</span></code></a>.</p>
+</div>
+<p>Passed and returned as an object with these fields:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">name</span></code> (<code class="docutils literal notranslate"><span class="pre">string</span></code>)</dt><dd><p>The name of the property.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">type</span></code> (<code class="docutils literal notranslate"><span class="pre">KRPC.TypeInfo</span></code>)</dt><dd><p>The type of the property.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">documentation</span></code> (<code class="docutils literal notranslate"><span class="pre">string</span></code>)</dt><dd><p>The documentation, as XML.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">getter</span></code> (<code class="docutils literal notranslate"><span class="pre">KRPC.AccessorInfo?</span></code>)</dt><dd><p>The getter, or <code class="docutils literal notranslate"><span class="pre">null</span></code> for a property that cannot be read.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">setter</span></code> (<code class="docutils literal notranslate"><span class="pre">KRPC.AccessorInfo?</span></code>)</dt><dd><p>The setter, or <code class="docutils literal notranslate"><span class="pre">null</span></code> for a property that cannot be set.</p>
+</dd>
+</dl>
+<p class="rubric" id="http-krpc-accessorinfo">AccessorInfo</p>
+<p>The getter or setter of a property.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="#get--krpc-services" title="GET /krpc/services"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/krpc/services</span></code></a>.</p>
+</div>
+<p>Passed and returned as an object with these fields:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">procedure</span></code> (<code class="docutils literal notranslate"><span class="pre">string</span></code>)</dt><dd><p>The name of the procedure, which a call gives, such as <code class="docutils literal notranslate"><span class="pre">Vessel_get_Name</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">id</span></code> (<code class="docutils literal notranslate"><span class="pre">uint32</span></code>)</dt><dd><p>The id of the procedure in its service.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">game_scenes</span></code> (<code class="docutils literal notranslate"><span class="pre">list&lt;KRPC.GameScene&gt;</span></code>)</dt><dd><p>The game scenes the accessor is available in, or an empty list for every scene.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">deprecated</span></code> (<code class="docutils literal notranslate"><span class="pre">bool</span></code>)</dt><dd><p>Whether the accessor is deprecated.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">deprecated_reason</span></code> (<code class="docutils literal notranslate"><span class="pre">string</span></code>)</dt><dd><p>The reason the accessor is deprecated, or an empty string.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">multi_tick</span></code> (<code class="docutils literal notranslate"><span class="pre">bool</span></code>)</dt><dd><p>Whether a call of the accessor can run over several game ticks.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">required_mods</span></code> (<code class="docutils literal notranslate"><span class="pre">list&lt;KRPC.ModRequirementInfo&gt;</span></code>)</dt><dd><p>The mods the accessor requires.</p>
+</dd>
+</dl>
+<p class="rubric" id="http-krpc-parameterinfo">ParameterInfo</p>
+<p>A parameter of a procedure.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="#get--krpc-services" title="GET /krpc/services"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/krpc/services</span></code></a>.</p>
+</div>
+<p>Passed and returned as an object with these fields:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">name</span></code> (<code class="docutils literal notranslate"><span class="pre">string</span></code>)</dt><dd><p>The name of the parameter.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">type</span></code> (<code class="docutils literal notranslate"><span class="pre">KRPC.TypeInfo</span></code>)</dt><dd><p>The type of the parameter.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">has_default_value</span></code> (<code class="docutils literal notranslate"><span class="pre">bool</span></code>)</dt><dd><p>Whether the parameter has a default value.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">default_value</span></code> (<code class="docutils literal notranslate"><span class="pre">bytes</span></code>)</dt><dd><p>The default value, encoded as an argument of the parameter’s type.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">default_value_is_null</span></code> (<code class="docutils literal notranslate"><span class="pre">bool</span></code>)</dt><dd><p>Whether the default value is null.</p>
+</dd>
+</dl>
+<p class="rubric" id="http-krpc-classinfo">ClassInfo</p>
+<p>A class of a service.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="#get--krpc-services" title="GET /krpc/services"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/krpc/services</span></code></a>.</p>
+</div>
+<p>Passed and returned as an object with these fields:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">name</span></code> (<code class="docutils literal notranslate"><span class="pre">string</span></code>)</dt><dd><p>The name of the class.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">id</span></code> (<code class="docutils literal notranslate"><span class="pre">uint32</span></code>)</dt><dd><p>The id of the class in its service.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">base</span></code> (<code class="docutils literal notranslate"><span class="pre">KRPC.TypeInfo?</span></code>)</dt><dd><p>The base class, or <code class="docutils literal notranslate"><span class="pre">null</span></code> for a class with no base.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">methods</span></code> (<code class="docutils literal notranslate"><span class="pre">list&lt;KRPC.ProcedureInfo&gt;</span></code>)</dt><dd><p>The methods, inherited ones included.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">static_methods</span></code> (<code class="docutils literal notranslate"><span class="pre">list&lt;KRPC.ProcedureInfo&gt;</span></code>)</dt><dd><p>The static methods.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">properties</span></code> (<code class="docutils literal notranslate"><span class="pre">list&lt;KRPC.PropertyInfo&gt;</span></code>)</dt><dd><p>The properties, inherited ones included.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">documentation</span></code> (<code class="docutils literal notranslate"><span class="pre">string</span></code>)</dt><dd><p>The documentation, as XML.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">deprecated</span></code> (<code class="docutils literal notranslate"><span class="pre">bool</span></code>)</dt><dd><p>Whether the class is deprecated.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">deprecated_reason</span></code> (<code class="docutils literal notranslate"><span class="pre">string</span></code>)</dt><dd><p>The reason the class is deprecated, or an empty string.</p>
+</dd>
+</dl>
+<p class="rubric" id="http-krpc-enumerationinfo">EnumerationInfo</p>
+<p>An enumeration of a service.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="#get--krpc-services" title="GET /krpc/services"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/krpc/services</span></code></a>.</p>
+</div>
+<p>Passed and returned as an object with these fields:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">name</span></code> (<code class="docutils literal notranslate"><span class="pre">string</span></code>)</dt><dd><p>The name of the enumeration.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">id</span></code> (<code class="docutils literal notranslate"><span class="pre">uint32</span></code>)</dt><dd><p>The id of the enumeration in its service.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">values</span></code> (<code class="docutils literal notranslate"><span class="pre">list&lt;KRPC.EnumerationValueInfo&gt;</span></code>)</dt><dd><p>The values, in the order they are declared.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">flags</span></code> (<code class="docutils literal notranslate"><span class="pre">bool</span></code>)</dt><dd><p>Whether the values are flags, which combine.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">documentation</span></code> (<code class="docutils literal notranslate"><span class="pre">string</span></code>)</dt><dd><p>The documentation, as XML.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">deprecated</span></code> (<code class="docutils literal notranslate"><span class="pre">bool</span></code>)</dt><dd><p>Whether the enumeration is deprecated.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">deprecated_reason</span></code> (<code class="docutils literal notranslate"><span class="pre">string</span></code>)</dt><dd><p>The reason the enumeration is deprecated, or an empty string.</p>
+</dd>
+</dl>
+<p class="rubric" id="http-krpc-enumerationvalueinfo">EnumerationValueInfo</p>
+<p>A value of an enumeration.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="#get--krpc-services" title="GET /krpc/services"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/krpc/services</span></code></a>.</p>
+</div>
+<p>Passed and returned as an object with these fields:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">name</span></code> (<code class="docutils literal notranslate"><span class="pre">string</span></code>)</dt><dd><p>The name of the value.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">value</span></code> (<code class="docutils literal notranslate"><span class="pre">int32</span></code>)</dt><dd><p>The number of the value.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">documentation</span></code> (<code class="docutils literal notranslate"><span class="pre">string</span></code>)</dt><dd><p>The documentation, as XML.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">deprecated</span></code> (<code class="docutils literal notranslate"><span class="pre">bool</span></code>)</dt><dd><p>Whether the value is deprecated.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">deprecated_reason</span></code> (<code class="docutils literal notranslate"><span class="pre">string</span></code>)</dt><dd><p>The reason the value is deprecated, or an empty string.</p>
+</dd>
+</dl>
+<p class="rubric" id="http-krpc-structinfo">StructInfo</p>
+<p>A structure of a service.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="#get--krpc-services" title="GET /krpc/services"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/krpc/services</span></code></a>.</p>
+</div>
+<p>Passed and returned as an object with these fields:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">name</span></code> (<code class="docutils literal notranslate"><span class="pre">string</span></code>)</dt><dd><p>The name of the structure.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">id</span></code> (<code class="docutils literal notranslate"><span class="pre">uint32</span></code>)</dt><dd><p>The id of the structure in its service.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">fields</span></code> (<code class="docutils literal notranslate"><span class="pre">list&lt;KRPC.StructFieldInfo&gt;</span></code>)</dt><dd><p>The fields, in the order they are declared and sent in.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">documentation</span></code> (<code class="docutils literal notranslate"><span class="pre">string</span></code>)</dt><dd><p>The documentation, as XML.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">deprecated</span></code> (<code class="docutils literal notranslate"><span class="pre">bool</span></code>)</dt><dd><p>Whether the structure is deprecated.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">deprecated_reason</span></code> (<code class="docutils literal notranslate"><span class="pre">string</span></code>)</dt><dd><p>The reason the structure is deprecated, or an empty string.</p>
+</dd>
+</dl>
+<p class="rubric" id="http-krpc-structfieldinfo">StructFieldInfo</p>
+<p>A field of a structure.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="#get--krpc-services" title="GET /krpc/services"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/krpc/services</span></code></a>.</p>
+</div>
+<p>Passed and returned as an object with these fields:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">name</span></code> (<code class="docutils literal notranslate"><span class="pre">string</span></code>)</dt><dd><p>The name of the field.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">type</span></code> (<code class="docutils literal notranslate"><span class="pre">KRPC.TypeInfo</span></code>)</dt><dd><p>The type of the field.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">documentation</span></code> (<code class="docutils literal notranslate"><span class="pre">string</span></code>)</dt><dd><p>The documentation, as XML.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">deprecated</span></code> (<code class="docutils literal notranslate"><span class="pre">bool</span></code>)</dt><dd><p>Whether the field is deprecated.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">deprecated_reason</span></code> (<code class="docutils literal notranslate"><span class="pre">string</span></code>)</dt><dd><p>The reason the field is deprecated, or an empty string.</p>
+</dd>
+</dl>
+<p class="rubric" id="http-krpc-exceptioninfo">ExceptionInfo</p>
+<p>An exception of a service.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="#get--krpc-services" title="GET /krpc/services"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/krpc/services</span></code></a>.</p>
+</div>
+<p>Passed and returned as an object with these fields:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">name</span></code> (<code class="docutils literal notranslate"><span class="pre">string</span></code>)</dt><dd><p>The name of the exception.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">id</span></code> (<code class="docutils literal notranslate"><span class="pre">uint32</span></code>)</dt><dd><p>The id of the exception in its service.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">mapped_type</span></code> (<code class="docutils literal notranslate"><span class="pre">string</span></code>)</dt><dd><p>The name of the .NET exception the server sends as this one, or an empty string.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">documentation</span></code> (<code class="docutils literal notranslate"><span class="pre">string</span></code>)</dt><dd><p>The documentation, as XML.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">deprecated</span></code> (<code class="docutils literal notranslate"><span class="pre">bool</span></code>)</dt><dd><p>Whether the exception is deprecated.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">deprecated_reason</span></code> (<code class="docutils literal notranslate"><span class="pre">string</span></code>)</dt><dd><p>The reason the exception is deprecated, or an empty string.</p>
+</dd>
+</dl>
+<p class="rubric" id="http-krpc-typeinfo">TypeInfo</p>
+<p>A type in a service definition.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="#get--krpc-services" title="GET /krpc/services"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/krpc/services</span></code></a>.</p>
+</div>
+<p>Passed and returned as an object with these fields:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">kind</span></code> (<code class="docutils literal notranslate"><span class="pre">KRPC.TypeCode</span></code>)</dt><dd><p>The kind of the type.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">service</span></code> (<code class="docutils literal notranslate"><span class="pre">string</span></code>)</dt><dd><p>The service of a class, enumeration or structure, or an empty string.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">name</span></code> (<code class="docutils literal notranslate"><span class="pre">string</span></code>)</dt><dd><p>The name of a class, enumeration or structure, or an empty string.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">service_id</span></code> (<code class="docutils literal notranslate"><span class="pre">uint32</span></code>)</dt><dd><p>The id of the service of a class, enumeration or structure, or 0.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">id</span></code> (<code class="docutils literal notranslate"><span class="pre">uint32</span></code>)</dt><dd><p>The id of a class, enumeration or structure in its service, or 0.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">nullable</span></code> (<code class="docutils literal notranslate"><span class="pre">bool</span></code>)</dt><dd><p>Whether a value of the type may be null.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">types</span></code> (<code class="docutils literal notranslate"><span class="pre">list&lt;KRPC.TypeInfo&gt;</span></code>)</dt><dd><p>The value types of a tuple, list, set or dictionary.</p>
+</dd>
+</dl>
+<p class="rubric" id="http-krpc-modrequirementinfo">ModRequirementInfo</p>
+<p>A requirement of a procedure, for one of the named mods to be installed.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="#get--krpc-services" title="GET /krpc/services"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/krpc/services</span></code></a>.</p>
+</div>
+<p>Passed and returned as an object with these fields:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">mods</span></code> (<code class="docutils literal notranslate"><span class="pre">list&lt;string&gt;</span></code>)</dt><dd><p>The names of the mods, one of which must be installed.</p>
 </dd>
 </dl>
 <p class="rubric" id="http-krpc-invalidoperationexception">InvalidOperationException</p>

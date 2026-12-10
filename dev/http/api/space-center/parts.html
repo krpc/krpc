@@ -10321,38 +10321,38 @@ conditions. Returns <code class="docutils literal notranslate"><span class="pre"
 <p>Obtained by calling <a class="reference internal" href="#get--space-center-experiment-(id)-data" title="GET /space-center/experiment/(id)/data"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/experiment/(id)/data</span></code></a>.</p>
 <p>Passed and returned as an object with these fields:</p>
 <dl class="simple">
-<dt><code class="docutils literal notranslate"><span class="pre">data_amount</span></code> (float)</dt><dd><p>Data amount.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">data_amount</span></code> (<code class="docutils literal notranslate"><span class="pre">float</span></code>)</dt><dd><p>Data amount.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">science_value</span></code> (float)</dt><dd><p>Science value.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">science_value</span></code> (<code class="docutils literal notranslate"><span class="pre">float</span></code>)</dt><dd><p>Science value.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">transmit_value</span></code> (float)</dt><dd><p>Transmit value.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">transmit_value</span></code> (<code class="docutils literal notranslate"><span class="pre">float</span></code>)</dt><dd><p>Transmit value.</p>
 </dd>
 </dl>
 <p class="rubric" id="http-spacecenter-sciencesubject">ScienceSubject</p>
 <p>Obtained by calling <a class="reference internal" href="#get--space-center-experiment-(id)-science-subject" title="GET /space-center/experiment/(id)/science-subject"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/experiment/(id)/science-subject</span></code></a>.</p>
 <p>Passed and returned as an object with these fields:</p>
 <dl class="simple">
-<dt><code class="docutils literal notranslate"><span class="pre">id</span></code> (string)</dt><dd><p>The identifier of the subject, e.g. <code class="docutils literal notranslate"><span class="pre">crewReport&#64;KerbinSrfLandedLaunchPad</span></code>.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">id</span></code> (<code class="docutils literal notranslate"><span class="pre">string</span></code>)</dt><dd><p>The identifier of the subject, e.g. <code class="docutils literal notranslate"><span class="pre">crewReport&#64;KerbinSrfLandedLaunchPad</span></code>.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">title</span></code> (string)</dt><dd><p>The title of the subject, as shown in the science archives.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">title</span></code> (<code class="docutils literal notranslate"><span class="pre">string</span></code>)</dt><dd><p>The title of the subject, as shown in the science archives.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">is_complete</span></code> (bool)</dt><dd><p>Whether the subject has been fully researched. This is true once the science banked for
+<dt><code class="docutils literal notranslate"><span class="pre">is_complete</span></code> (<code class="docutils literal notranslate"><span class="pre">bool</span></code>)</dt><dd><p>Whether the subject has been fully researched. This is true once the science banked for
 the subject reaches the science cap. As the banked science (see <code class="docutils literal notranslate"><span class="pre">science</span></code>) is
 only updated after transmission/recovery, this reflects fully mining the subject over
 repeated experiments, not whether a single run has produced data. To check whether a run
 has produced data, and how valuable it is, use <a class="reference internal" href="#get--space-center-experiment-(id)-has-data" title="GET /space-center/experiment/(id)/has-data"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/experiment/(id)/has-data</span></code></a> and
 <code class="docutils literal notranslate"><span class="pre">transmit_value</span></code>.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">science</span></code> (float)</dt><dd><p>Amount of science already earned from this subject, not updated until after
+<dt><code class="docutils literal notranslate"><span class="pre">science</span></code> (<code class="docutils literal notranslate"><span class="pre">float</span></code>)</dt><dd><p>Amount of science already earned from this subject, not updated until after
 transmission/recovery.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">science_cap</span></code> (float)</dt><dd><p>Total science allowable for this subject.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">science_cap</span></code> (<code class="docutils literal notranslate"><span class="pre">float</span></code>)</dt><dd><p>Total science allowable for this subject.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">data_scale</span></code> (float)</dt><dd><p>Multiply science value by this to determine data amount in mits.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">data_scale</span></code> (<code class="docutils literal notranslate"><span class="pre">float</span></code>)</dt><dd><p>Multiply science value by this to determine data amount in mits.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">subject_value</span></code> (float)</dt><dd><p>Multiplier for specific Celestial Body/Experiment Situation combination.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">subject_value</span></code> (<code class="docutils literal notranslate"><span class="pre">float</span></code>)</dt><dd><p>Multiplier for specific Celestial Body/Experiment Situation combination.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">scientific_value</span></code> (float)</dt><dd><p>Diminishing value multiplier for decreasing the science value returned from repeated
+<dt><code class="docutils literal notranslate"><span class="pre">scientific_value</span></code> (<code class="docutils literal notranslate"><span class="pre">float</span></code>)</dt><dd><p>Diminishing value multiplier for decreasing the science value returned from repeated
 experiments.</p>
 </dd>
 </dl>
@@ -12717,9 +12717,9 @@ object takes the identifier as <code class="docutils literal notranslate"><span 
 </div>
 <p>Passed and returned as an object with these fields:</p>
 <dl class="simple">
-<dt><code class="docutils literal notranslate"><span class="pre">module</span></code> (SpaceCenter.Module)</dt><dd><p>The part module the axis belongs to.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">module</span></code> (<code class="docutils literal notranslate"><span class="pre">SpaceCenter.Module</span></code>)</dt><dd><p>The part module the axis belongs to.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">field_name</span></code> (string)</dt><dd><p>The name of the field the axis controls.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">field_name</span></code> (<code class="docutils literal notranslate"><span class="pre">string</span></code>)</dt><dd><p>The name of the field the axis controls.</p>
 </dd>
 </dl>
 </section>

@@ -1374,11 +1374,11 @@ negative direction of each of three axes.
 Passed and returned as an object with these fields:
 
 
-``positive`` (tuple<double, double, double>)
+``positive`` (``tuple<double, double, double>``)
    The value in the positive direction of each axis.
 
 
-``negative`` (tuple<double, double, double>)
+``negative`` (``tuple<double, double, double>``)
    The value in the negative direction of each axis, which is zero or less.
 
 
@@ -1392,11 +1392,11 @@ An axis-aligned bounding box, as the positions of its minimum and maximum vertic
 Passed and returned as an object with these fields:
 
 
-``min`` (tuple<double, double, double>)
+``min`` (``tuple<double, double, double>``)
    The position of the minimum vertex of the box.
 
 
-``max`` (tuple<double, double, double>)
+``max`` (``tuple<double, double, double>``)
    The position of the maximum vertex of the box.
 
 
@@ -1844,15 +1844,15 @@ An entry in a crew member's career flight log.
 Passed and returned as an object with these fields:
 
 
-``flight`` (int32)
+``flight`` (``int32``)
    The flight identifier of the entry.
 
 
-``type`` (string)
+``type`` (``string``)
    The type of the entry, e.g. ``Orbit`` or ``Land``.
 
 
-``target`` (string)
+``target`` (``string``)
    The name of the body the entry is for.
 
 

@@ -4050,16 +4050,16 @@ does. Does nothing if it is not holding one.</p>
 Obtained by calling <a class="reference internal" href="#post--space-center-control-(id)-get-action-group-actions" title="POST /space-center/control/(id)/get-action-group-actions"><code class="xref http http-post docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/space-center/control/(id)/get-action-group-actions</span></code></a>.</p>
 <p>Passed and returned as an object with these fields:</p>
 <dl class="simple">
-<dt><code class="docutils literal notranslate"><span class="pre">part</span></code> (SpaceCenter.Part)</dt><dd><p>The part that the action acts on.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">part</span></code> (<code class="docutils literal notranslate"><span class="pre">SpaceCenter.Part</span></code>)</dt><dd><p>The part that the action acts on.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">module</span></code> (SpaceCenter.Module?)</dt><dd><p>The part module that the action belongs to. Returns <code class="docutils literal notranslate"><span class="pre">null</span></code> for a
+<dt><code class="docutils literal notranslate"><span class="pre">module</span></code> (<code class="docutils literal notranslate"><span class="pre">SpaceCenter.Module?</span></code>)</dt><dd><p>The part module that the action belongs to. Returns <code class="docutils literal notranslate"><span class="pre">null</span></code> for a
 part-level action that is not associated with a module. This only occurs when
 Extended Action Groups is installed, as it can assign actions defined
 directly on a part, rather than on one of its modules, to an action group.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">name</span></code> (string)</dt><dd><p>The human-readable name of the action, as shown in the action group editor.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">name</span></code> (<code class="docutils literal notranslate"><span class="pre">string</span></code>)</dt><dd><p>The human-readable name of the action, as shown in the action group editor.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">id</span></code> (string)</dt><dd><p>The non-localized identifier for the action.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">id</span></code> (<code class="docutils literal notranslate"><span class="pre">string</span></code>)</dt><dd><p>The non-localized identifier for the action.</p>
 </dd>
 </dl>
 <p class="rubric" id="http-spacecenter-controlstate">ControlState</p>

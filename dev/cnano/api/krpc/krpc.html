@@ -1831,16 +1831,16 @@ This is an empty string if the client has no name.</p>
 </dd></dl>
 
 <dl class="c function">
-<dt class="sig sig-object c" id="c.krpc_KRPC_GetStatus">
-<a class="reference internal" href="../../../cnano.html#c.krpc_error_t" title="krpc_error_t"><span class="n"><span class="pre">krpc_error_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_KRPC_GetStatus</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../cnano.html#c.krpc_connection_t" title="krpc_connection_t"><span class="n"><span class="pre">krpc_connection_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">connection</span></span>, <a class="reference internal" href="#c.krpc_KRPC_ServerStatus_t" title="krpc_KRPC_ServerStatus_t"><span class="n"><span class="pre">krpc_KRPC_ServerStatus_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">returnValue</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.krpc_KRPC_GetStatus" title="Link to this definition">#</a><br /></dt>
-<dd><p>Returns the status of the server, with its version, settings and performance statistics.</p>
+<dt class="sig sig-object c" id="c.krpc_KRPC_Services">
+<a class="reference internal" href="../../../cnano.html#c.krpc_error_t" title="krpc_error_t"><span class="n"><span class="pre">krpc_error_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_KRPC_Services</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../cnano.html#c.krpc_connection_t" title="krpc_connection_t"><span class="n"><span class="pre">krpc_connection_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">connection</span></span>, <span class="n"><span class="pre">krpc_list_KRPC_ServiceInfo_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">returnValue</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.krpc_KRPC_Services" title="Link to this definition">#</a><br /></dt>
+<dd><p>The services the server provides, with their procedures, properties, classes,
+enumerations, structures and exceptions, sorted by name.</p>
 </dd></dl>
 
 <dl class="c function">
-<dt class="sig sig-object c" id="c.krpc_KRPC_GetServices">
-<a class="reference internal" href="../../../cnano.html#c.krpc_error_t" title="krpc_error_t"><span class="n"><span class="pre">krpc_error_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_KRPC_GetServices</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../cnano.html#c.krpc_connection_t" title="krpc_connection_t"><span class="n"><span class="pre">krpc_connection_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">connection</span></span>, <span class="n"><span class="pre">krpc_schema_Services</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">returnValue</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.krpc_KRPC_GetServices" title="Link to this definition">#</a><br /></dt>
-<dd><p>The services the server provides, with their procedures, classes, enumerations,
-structures and exceptions.</p>
+<dt class="sig sig-object c" id="c.krpc_KRPC_GetStatus">
+<a class="reference internal" href="../../../cnano.html#c.krpc_error_t" title="krpc_error_t"><span class="n"><span class="pre">krpc_error_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_KRPC_GetStatus</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../cnano.html#c.krpc_connection_t" title="krpc_connection_t"><span class="n"><span class="pre">krpc_connection_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">connection</span></span>, <a class="reference internal" href="#c.krpc_KRPC_ServerStatus_t" title="krpc_KRPC_ServerStatus_t"><span class="n"><span class="pre">krpc_KRPC_ServerStatus_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">returnValue</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.krpc_KRPC_GetStatus" title="Link to this definition">#</a><br /></dt>
+<dd><p>Returns the status of the server, with its version, settings and performance statistics.</p>
 </dd></dl>
 
 <dl class="c function">
@@ -2418,6 +2418,1182 @@ or the call takes several ticks.</p>
 <dl class="c macro">
 <dt class="sig sig-object c" id="c.krpc_KRPC_ServerStatistics_t.stream_updates_sent.KRPC_FIELD_KRPC_SERVERSTATISTICS_STREAMUPDATESSENT">
 <span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_SERVERSTATISTICS_STREAMUPDATESSENT</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ServerStatistics_t.stream_updates_sent.KRPC_FIELD_KRPC_SERVERSTATISTICS_STREAMUPDATESSENT" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ServiceInfo_t">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_KRPC_ServiceInfo_t</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ServiceInfo_t" title="Link to this definition">#</a><br /></dt>
+<dd><p>A service, with its procedures, properties, classes, enumerations, structures and
+exceptions.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="#c.krpc_KRPC_Services" title="krpc_KRPC_Services"><code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Services()</span></code></a>.   .. macro:: KRPC_STRUCT_KRPC_SERVICEINFO</p>
+<p>The service and structure ids of the structure, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Type_StructTypeById()</span></code>.</p>
+</div>
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ServiceInfo_t.name">
+<span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ServiceInfo_t.name" title="Link to this definition">#</a><br /></dt>
+<dd><p>The name of the service.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ServiceInfo_t.name.KRPC_FIELD_KRPC_SERVICEINFO_NAME">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_SERVICEINFO_NAME</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ServiceInfo_t.name.KRPC_FIELD_KRPC_SERVICEINFO_NAME" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ServiceInfo_t.id">
+<span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">id</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ServiceInfo_t.id" title="Link to this definition">#</a><br /></dt>
+<dd><p>The id of the service.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ServiceInfo_t.id.KRPC_FIELD_KRPC_SERVICEINFO_ID">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_SERVICEINFO_ID</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ServiceInfo_t.id.KRPC_FIELD_KRPC_SERVICEINFO_ID" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ServiceInfo_t.procedures">
+<span class="n"><span class="pre">krpc_list_KRPC_ProcedureInfo_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">procedures</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ServiceInfo_t.procedures" title="Link to this definition">#</a><br /></dt>
+<dd><p>The procedures of the service, internal ones included.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ServiceInfo_t.procedures.KRPC_FIELD_KRPC_SERVICEINFO_PROCEDURES">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_SERVICEINFO_PROCEDURES</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ServiceInfo_t.procedures.KRPC_FIELD_KRPC_SERVICEINFO_PROCEDURES" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ServiceInfo_t.properties">
+<span class="n"><span class="pre">krpc_list_KRPC_PropertyInfo_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">properties</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ServiceInfo_t.properties" title="Link to this definition">#</a><br /></dt>
+<dd><p>The properties of the service.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ServiceInfo_t.properties.KRPC_FIELD_KRPC_SERVICEINFO_PROPERTIES">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_SERVICEINFO_PROPERTIES</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ServiceInfo_t.properties.KRPC_FIELD_KRPC_SERVICEINFO_PROPERTIES" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ServiceInfo_t.classes">
+<span class="n"><span class="pre">krpc_list_KRPC_ClassInfo_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">classes</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ServiceInfo_t.classes" title="Link to this definition">#</a><br /></dt>
+<dd><p>The classes.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ServiceInfo_t.classes.KRPC_FIELD_KRPC_SERVICEINFO_CLASSES">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_SERVICEINFO_CLASSES</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ServiceInfo_t.classes.KRPC_FIELD_KRPC_SERVICEINFO_CLASSES" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ServiceInfo_t.enumerations">
+<span class="n"><span class="pre">krpc_list_KRPC_EnumerationInfo_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">enumerations</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ServiceInfo_t.enumerations" title="Link to this definition">#</a><br /></dt>
+<dd><p>The enumerations.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ServiceInfo_t.enumerations.KRPC_FIELD_KRPC_SERVICEINFO_ENUMERATIONS">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_SERVICEINFO_ENUMERATIONS</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ServiceInfo_t.enumerations.KRPC_FIELD_KRPC_SERVICEINFO_ENUMERATIONS" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ServiceInfo_t.structs">
+<span class="n"><span class="pre">krpc_list_KRPC_StructInfo_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">structs</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ServiceInfo_t.structs" title="Link to this definition">#</a><br /></dt>
+<dd><p>The structures.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ServiceInfo_t.structs.KRPC_FIELD_KRPC_SERVICEINFO_STRUCTS">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_SERVICEINFO_STRUCTS</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ServiceInfo_t.structs.KRPC_FIELD_KRPC_SERVICEINFO_STRUCTS" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ServiceInfo_t.exceptions">
+<span class="n"><span class="pre">krpc_list_KRPC_ExceptionInfo_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">exceptions</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ServiceInfo_t.exceptions" title="Link to this definition">#</a><br /></dt>
+<dd><p>The exceptions.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ServiceInfo_t.exceptions.KRPC_FIELD_KRPC_SERVICEINFO_EXCEPTIONS">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_SERVICEINFO_EXCEPTIONS</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ServiceInfo_t.exceptions.KRPC_FIELD_KRPC_SERVICEINFO_EXCEPTIONS" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ServiceInfo_t.documentation">
+<span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">documentation</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ServiceInfo_t.documentation" title="Link to this definition">#</a><br /></dt>
+<dd><p>The documentation, as XML.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ServiceInfo_t.documentation.KRPC_FIELD_KRPC_SERVICEINFO_DOCUMENTATION">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_SERVICEINFO_DOCUMENTATION</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ServiceInfo_t.documentation.KRPC_FIELD_KRPC_SERVICEINFO_DOCUMENTATION" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ServiceInfo_t.deprecated">
+<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">deprecated</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ServiceInfo_t.deprecated" title="Link to this definition">#</a><br /></dt>
+<dd><p>Whether the service is deprecated.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ServiceInfo_t.deprecated.KRPC_FIELD_KRPC_SERVICEINFO_DEPRECATED">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_SERVICEINFO_DEPRECATED</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ServiceInfo_t.deprecated.KRPC_FIELD_KRPC_SERVICEINFO_DEPRECATED" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ServiceInfo_t.deprecated_reason">
+<span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">deprecated_reason</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ServiceInfo_t.deprecated_reason" title="Link to this definition">#</a><br /></dt>
+<dd><p>The reason the service is deprecated, or an empty string.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ServiceInfo_t.deprecated_reason.KRPC_FIELD_KRPC_SERVICEINFO_DEPRECATEDREASON">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_SERVICEINFO_DEPRECATEDREASON</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ServiceInfo_t.deprecated_reason.KRPC_FIELD_KRPC_SERVICEINFO_DEPRECATEDREASON" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ProcedureInfo_t">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_KRPC_ProcedureInfo_t</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ProcedureInfo_t" title="Link to this definition">#</a><br /></dt>
+<dd><p>A procedure of a service, or a method or static method of a class.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="#c.krpc_KRPC_Services" title="krpc_KRPC_Services"><code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Services()</span></code></a>.   .. macro:: KRPC_STRUCT_KRPC_PROCEDUREINFO</p>
+<p>The service and structure ids of the structure, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Type_StructTypeById()</span></code>.</p>
+</div>
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ProcedureInfo_t.name">
+<span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ProcedureInfo_t.name" title="Link to this definition">#</a><br /></dt>
+<dd><p>The name of the member.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ProcedureInfo_t.name.KRPC_FIELD_KRPC_PROCEDUREINFO_NAME">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_PROCEDUREINFO_NAME</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ProcedureInfo_t.name.KRPC_FIELD_KRPC_PROCEDUREINFO_NAME" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ProcedureInfo_t.procedure">
+<span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">procedure</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ProcedureInfo_t.procedure" title="Link to this definition">#</a><br /></dt>
+<dd><p>The name of the procedure, which a call gives, such as <code class="docutils literal notranslate"><span class="pre">Vessel_GetPosition</span></code>.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ProcedureInfo_t.procedure.KRPC_FIELD_KRPC_PROCEDUREINFO_PROCEDURE">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_PROCEDUREINFO_PROCEDURE</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ProcedureInfo_t.procedure.KRPC_FIELD_KRPC_PROCEDUREINFO_PROCEDURE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ProcedureInfo_t.id">
+<span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">id</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ProcedureInfo_t.id" title="Link to this definition">#</a><br /></dt>
+<dd><p>The id of the procedure in its service.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ProcedureInfo_t.id.KRPC_FIELD_KRPC_PROCEDUREINFO_ID">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_PROCEDUREINFO_ID</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ProcedureInfo_t.id.KRPC_FIELD_KRPC_PROCEDUREINFO_ID" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ProcedureInfo_t.parameters">
+<span class="n"><span class="pre">krpc_list_KRPC_ParameterInfo_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">parameters</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ProcedureInfo_t.parameters" title="Link to this definition">#</a><br /></dt>
+<dd><p>The parameters, without the instance of a method.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ProcedureInfo_t.parameters.KRPC_FIELD_KRPC_PROCEDUREINFO_PARAMETERS">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_PROCEDUREINFO_PARAMETERS</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ProcedureInfo_t.parameters.KRPC_FIELD_KRPC_PROCEDUREINFO_PARAMETERS" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ProcedureInfo_t.return_type">
+<span class="n"><span class="pre">krpc_nullable_KRPC_TypeInfo_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">return_type</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ProcedureInfo_t.return_type" title="Link to this definition">#</a><br /></dt>
+<dd><p>The type of the return value, or <code class="docutils literal notranslate"><span class="pre">nullptr</span></code> for none.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ProcedureInfo_t.return_type.KRPC_FIELD_KRPC_PROCEDUREINFO_RETURNTYPE">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_PROCEDUREINFO_RETURNTYPE</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ProcedureInfo_t.return_type.KRPC_FIELD_KRPC_PROCEDUREINFO_RETURNTYPE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ProcedureInfo_t.game_scenes">
+<span class="n"><span class="pre">krpc_list_enum_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">game_scenes</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ProcedureInfo_t.game_scenes" title="Link to this definition">#</a><br /></dt>
+<dd><p>The game scenes the procedure is available in, or an empty list for every scene.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ProcedureInfo_t.game_scenes.KRPC_FIELD_KRPC_PROCEDUREINFO_GAMESCENES">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_PROCEDUREINFO_GAMESCENES</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ProcedureInfo_t.game_scenes.KRPC_FIELD_KRPC_PROCEDUREINFO_GAMESCENES" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ProcedureInfo_t.documentation">
+<span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">documentation</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ProcedureInfo_t.documentation" title="Link to this definition">#</a><br /></dt>
+<dd><p>The documentation, as XML.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ProcedureInfo_t.documentation.KRPC_FIELD_KRPC_PROCEDUREINFO_DOCUMENTATION">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_PROCEDUREINFO_DOCUMENTATION</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ProcedureInfo_t.documentation.KRPC_FIELD_KRPC_PROCEDUREINFO_DOCUMENTATION" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ProcedureInfo_t.deprecated">
+<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">deprecated</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ProcedureInfo_t.deprecated" title="Link to this definition">#</a><br /></dt>
+<dd><p>Whether the procedure is deprecated.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ProcedureInfo_t.deprecated.KRPC_FIELD_KRPC_PROCEDUREINFO_DEPRECATED">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_PROCEDUREINFO_DEPRECATED</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ProcedureInfo_t.deprecated.KRPC_FIELD_KRPC_PROCEDUREINFO_DEPRECATED" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ProcedureInfo_t.deprecated_reason">
+<span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">deprecated_reason</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ProcedureInfo_t.deprecated_reason" title="Link to this definition">#</a><br /></dt>
+<dd><p>The reason the procedure is deprecated, or an empty string.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ProcedureInfo_t.deprecated_reason.KRPC_FIELD_KRPC_PROCEDUREINFO_DEPRECATEDREASON">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_PROCEDUREINFO_DEPRECATEDREASON</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ProcedureInfo_t.deprecated_reason.KRPC_FIELD_KRPC_PROCEDUREINFO_DEPRECATEDREASON" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ProcedureInfo_t.internal">
+<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">internal</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ProcedureInfo_t.internal" title="Link to this definition">#</a><br /></dt>
+<dd><p>Whether the procedure is for client libraries only.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ProcedureInfo_t.internal.KRPC_FIELD_KRPC_PROCEDUREINFO_INTERNAL">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_PROCEDUREINFO_INTERNAL</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ProcedureInfo_t.internal.KRPC_FIELD_KRPC_PROCEDUREINFO_INTERNAL" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ProcedureInfo_t.multi_tick">
+<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">multi_tick</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ProcedureInfo_t.multi_tick" title="Link to this definition">#</a><br /></dt>
+<dd><p>Whether a call of the procedure can run over several game ticks.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ProcedureInfo_t.multi_tick.KRPC_FIELD_KRPC_PROCEDUREINFO_MULTITICK">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_PROCEDUREINFO_MULTITICK</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ProcedureInfo_t.multi_tick.KRPC_FIELD_KRPC_PROCEDUREINFO_MULTITICK" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ProcedureInfo_t.required_mods">
+<span class="n"><span class="pre">krpc_list_KRPC_ModRequirementInfo_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">required_mods</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ProcedureInfo_t.required_mods" title="Link to this definition">#</a><br /></dt>
+<dd><p>The mods the procedure requires.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ProcedureInfo_t.required_mods.KRPC_FIELD_KRPC_PROCEDUREINFO_REQUIREDMODS">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_PROCEDUREINFO_REQUIREDMODS</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ProcedureInfo_t.required_mods.KRPC_FIELD_KRPC_PROCEDUREINFO_REQUIREDMODS" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.krpc_KRPC_PropertyInfo_t">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_KRPC_PropertyInfo_t</span></span></span><a class="headerlink" href="#c.krpc_KRPC_PropertyInfo_t" title="Link to this definition">#</a><br /></dt>
+<dd><p>A property of a service or a class.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="#c.krpc_KRPC_Services" title="krpc_KRPC_Services"><code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Services()</span></code></a>.   .. macro:: KRPC_STRUCT_KRPC_PROPERTYINFO</p>
+<p>The service and structure ids of the structure, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Type_StructTypeById()</span></code>.</p>
+</div>
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_PropertyInfo_t.name">
+<span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><a class="headerlink" href="#c.krpc_KRPC_PropertyInfo_t.name" title="Link to this definition">#</a><br /></dt>
+<dd><p>The name of the property.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_PropertyInfo_t.name.KRPC_FIELD_KRPC_PROPERTYINFO_NAME">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_PROPERTYINFO_NAME</span></span></span><a class="headerlink" href="#c.krpc_KRPC_PropertyInfo_t.name.KRPC_FIELD_KRPC_PROPERTYINFO_NAME" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_PropertyInfo_t.type">
+<a class="reference internal" href="#c.krpc_KRPC_TypeInfo_t" title="krpc_KRPC_TypeInfo_t"><span class="n"><span class="pre">krpc_KRPC_TypeInfo_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">type</span></span></span><a class="headerlink" href="#c.krpc_KRPC_PropertyInfo_t.type" title="Link to this definition">#</a><br /></dt>
+<dd><p>The type of the property.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_PropertyInfo_t.type.KRPC_FIELD_KRPC_PROPERTYINFO_TYPE">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_PROPERTYINFO_TYPE</span></span></span><a class="headerlink" href="#c.krpc_KRPC_PropertyInfo_t.type.KRPC_FIELD_KRPC_PROPERTYINFO_TYPE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_PropertyInfo_t.documentation">
+<span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">documentation</span></span></span><a class="headerlink" href="#c.krpc_KRPC_PropertyInfo_t.documentation" title="Link to this definition">#</a><br /></dt>
+<dd><p>The documentation, as XML.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_PropertyInfo_t.documentation.KRPC_FIELD_KRPC_PROPERTYINFO_DOCUMENTATION">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_PROPERTYINFO_DOCUMENTATION</span></span></span><a class="headerlink" href="#c.krpc_KRPC_PropertyInfo_t.documentation.KRPC_FIELD_KRPC_PROPERTYINFO_DOCUMENTATION" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_PropertyInfo_t.getter">
+<span class="n"><span class="pre">krpc_nullable_KRPC_AccessorInfo_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getter</span></span></span><a class="headerlink" href="#c.krpc_KRPC_PropertyInfo_t.getter" title="Link to this definition">#</a><br /></dt>
+<dd><p>The getter, or <code class="docutils literal notranslate"><span class="pre">nullptr</span></code> for a property that cannot be read.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_PropertyInfo_t.getter.KRPC_FIELD_KRPC_PROPERTYINFO_GETTER">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_PROPERTYINFO_GETTER</span></span></span><a class="headerlink" href="#c.krpc_KRPC_PropertyInfo_t.getter.KRPC_FIELD_KRPC_PROPERTYINFO_GETTER" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_PropertyInfo_t.setter">
+<span class="n"><span class="pre">krpc_nullable_KRPC_AccessorInfo_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setter</span></span></span><a class="headerlink" href="#c.krpc_KRPC_PropertyInfo_t.setter" title="Link to this definition">#</a><br /></dt>
+<dd><p>The setter, or <code class="docutils literal notranslate"><span class="pre">nullptr</span></code> for a property that cannot be set.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_PropertyInfo_t.setter.KRPC_FIELD_KRPC_PROPERTYINFO_SETTER">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_PROPERTYINFO_SETTER</span></span></span><a class="headerlink" href="#c.krpc_KRPC_PropertyInfo_t.setter.KRPC_FIELD_KRPC_PROPERTYINFO_SETTER" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.krpc_KRPC_AccessorInfo_t">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_KRPC_AccessorInfo_t</span></span></span><a class="headerlink" href="#c.krpc_KRPC_AccessorInfo_t" title="Link to this definition">#</a><br /></dt>
+<dd><p>The getter or setter of a property.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="#c.krpc_KRPC_Services" title="krpc_KRPC_Services"><code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Services()</span></code></a>.   .. macro:: KRPC_STRUCT_KRPC_ACCESSORINFO</p>
+<p>The service and structure ids of the structure, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Type_StructTypeById()</span></code>.</p>
+</div>
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_AccessorInfo_t.procedure">
+<span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">procedure</span></span></span><a class="headerlink" href="#c.krpc_KRPC_AccessorInfo_t.procedure" title="Link to this definition">#</a><br /></dt>
+<dd><p>The name of the procedure, which a call gives, such as <code class="docutils literal notranslate"><span class="pre">Vessel_get_Name</span></code>.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_AccessorInfo_t.procedure.KRPC_FIELD_KRPC_ACCESSORINFO_PROCEDURE">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_ACCESSORINFO_PROCEDURE</span></span></span><a class="headerlink" href="#c.krpc_KRPC_AccessorInfo_t.procedure.KRPC_FIELD_KRPC_ACCESSORINFO_PROCEDURE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_AccessorInfo_t.id">
+<span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">id</span></span></span><a class="headerlink" href="#c.krpc_KRPC_AccessorInfo_t.id" title="Link to this definition">#</a><br /></dt>
+<dd><p>The id of the procedure in its service.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_AccessorInfo_t.id.KRPC_FIELD_KRPC_ACCESSORINFO_ID">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_ACCESSORINFO_ID</span></span></span><a class="headerlink" href="#c.krpc_KRPC_AccessorInfo_t.id.KRPC_FIELD_KRPC_ACCESSORINFO_ID" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_AccessorInfo_t.game_scenes">
+<span class="n"><span class="pre">krpc_list_enum_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">game_scenes</span></span></span><a class="headerlink" href="#c.krpc_KRPC_AccessorInfo_t.game_scenes" title="Link to this definition">#</a><br /></dt>
+<dd><p>The game scenes the accessor is available in, or an empty list for every scene.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_AccessorInfo_t.game_scenes.KRPC_FIELD_KRPC_ACCESSORINFO_GAMESCENES">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_ACCESSORINFO_GAMESCENES</span></span></span><a class="headerlink" href="#c.krpc_KRPC_AccessorInfo_t.game_scenes.KRPC_FIELD_KRPC_ACCESSORINFO_GAMESCENES" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_AccessorInfo_t.deprecated">
+<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">deprecated</span></span></span><a class="headerlink" href="#c.krpc_KRPC_AccessorInfo_t.deprecated" title="Link to this definition">#</a><br /></dt>
+<dd><p>Whether the accessor is deprecated.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_AccessorInfo_t.deprecated.KRPC_FIELD_KRPC_ACCESSORINFO_DEPRECATED">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_ACCESSORINFO_DEPRECATED</span></span></span><a class="headerlink" href="#c.krpc_KRPC_AccessorInfo_t.deprecated.KRPC_FIELD_KRPC_ACCESSORINFO_DEPRECATED" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_AccessorInfo_t.deprecated_reason">
+<span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">deprecated_reason</span></span></span><a class="headerlink" href="#c.krpc_KRPC_AccessorInfo_t.deprecated_reason" title="Link to this definition">#</a><br /></dt>
+<dd><p>The reason the accessor is deprecated, or an empty string.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_AccessorInfo_t.deprecated_reason.KRPC_FIELD_KRPC_ACCESSORINFO_DEPRECATEDREASON">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_ACCESSORINFO_DEPRECATEDREASON</span></span></span><a class="headerlink" href="#c.krpc_KRPC_AccessorInfo_t.deprecated_reason.KRPC_FIELD_KRPC_ACCESSORINFO_DEPRECATEDREASON" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_AccessorInfo_t.multi_tick">
+<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">multi_tick</span></span></span><a class="headerlink" href="#c.krpc_KRPC_AccessorInfo_t.multi_tick" title="Link to this definition">#</a><br /></dt>
+<dd><p>Whether a call of the accessor can run over several game ticks.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_AccessorInfo_t.multi_tick.KRPC_FIELD_KRPC_ACCESSORINFO_MULTITICK">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_ACCESSORINFO_MULTITICK</span></span></span><a class="headerlink" href="#c.krpc_KRPC_AccessorInfo_t.multi_tick.KRPC_FIELD_KRPC_ACCESSORINFO_MULTITICK" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_AccessorInfo_t.required_mods">
+<span class="n"><span class="pre">krpc_list_KRPC_ModRequirementInfo_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">required_mods</span></span></span><a class="headerlink" href="#c.krpc_KRPC_AccessorInfo_t.required_mods" title="Link to this definition">#</a><br /></dt>
+<dd><p>The mods the accessor requires.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_AccessorInfo_t.required_mods.KRPC_FIELD_KRPC_ACCESSORINFO_REQUIREDMODS">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_ACCESSORINFO_REQUIREDMODS</span></span></span><a class="headerlink" href="#c.krpc_KRPC_AccessorInfo_t.required_mods.KRPC_FIELD_KRPC_ACCESSORINFO_REQUIREDMODS" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ParameterInfo_t">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_KRPC_ParameterInfo_t</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ParameterInfo_t" title="Link to this definition">#</a><br /></dt>
+<dd><p>A parameter of a procedure.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="#c.krpc_KRPC_Services" title="krpc_KRPC_Services"><code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Services()</span></code></a>.   .. macro:: KRPC_STRUCT_KRPC_PARAMETERINFO</p>
+<p>The service and structure ids of the structure, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Type_StructTypeById()</span></code>.</p>
+</div>
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ParameterInfo_t.name">
+<span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ParameterInfo_t.name" title="Link to this definition">#</a><br /></dt>
+<dd><p>The name of the parameter.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ParameterInfo_t.name.KRPC_FIELD_KRPC_PARAMETERINFO_NAME">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_PARAMETERINFO_NAME</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ParameterInfo_t.name.KRPC_FIELD_KRPC_PARAMETERINFO_NAME" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ParameterInfo_t.type">
+<a class="reference internal" href="#c.krpc_KRPC_TypeInfo_t" title="krpc_KRPC_TypeInfo_t"><span class="n"><span class="pre">krpc_KRPC_TypeInfo_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">type</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ParameterInfo_t.type" title="Link to this definition">#</a><br /></dt>
+<dd><p>The type of the parameter.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ParameterInfo_t.type.KRPC_FIELD_KRPC_PARAMETERINFO_TYPE">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_PARAMETERINFO_TYPE</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ParameterInfo_t.type.KRPC_FIELD_KRPC_PARAMETERINFO_TYPE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ParameterInfo_t.has_default_value">
+<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">has_default_value</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ParameterInfo_t.has_default_value" title="Link to this definition">#</a><br /></dt>
+<dd><p>Whether the parameter has a default value.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ParameterInfo_t.has_default_value.KRPC_FIELD_KRPC_PARAMETERINFO_HASDEFAULTVALUE">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_PARAMETERINFO_HASDEFAULTVALUE</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ParameterInfo_t.has_default_value.KRPC_FIELD_KRPC_PARAMETERINFO_HASDEFAULTVALUE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ParameterInfo_t.default_value">
+<a class="reference internal" href="../../../cnano.html#c.krpc_bytes_t" title="krpc_bytes_t"><span class="n"><span class="pre">krpc_bytes_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">default_value</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ParameterInfo_t.default_value" title="Link to this definition">#</a><br /></dt>
+<dd><p>The default value, encoded as an argument of the parameter’s type.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ParameterInfo_t.default_value.KRPC_FIELD_KRPC_PARAMETERINFO_DEFAULTVALUE">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_PARAMETERINFO_DEFAULTVALUE</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ParameterInfo_t.default_value.KRPC_FIELD_KRPC_PARAMETERINFO_DEFAULTVALUE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ParameterInfo_t.default_value_is_null">
+<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">default_value_is_null</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ParameterInfo_t.default_value_is_null" title="Link to this definition">#</a><br /></dt>
+<dd><p>Whether the default value is null.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ParameterInfo_t.default_value_is_null.KRPC_FIELD_KRPC_PARAMETERINFO_DEFAULTVALUEISNULL">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_PARAMETERINFO_DEFAULTVALUEISNULL</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ParameterInfo_t.default_value_is_null.KRPC_FIELD_KRPC_PARAMETERINFO_DEFAULTVALUEISNULL" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ClassInfo_t">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_KRPC_ClassInfo_t</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ClassInfo_t" title="Link to this definition">#</a><br /></dt>
+<dd><p>A class of a service.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="#c.krpc_KRPC_Services" title="krpc_KRPC_Services"><code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Services()</span></code></a>.   .. macro:: KRPC_STRUCT_KRPC_CLASSINFO</p>
+<p>The service and structure ids of the structure, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Type_StructTypeById()</span></code>.</p>
+</div>
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ClassInfo_t.name">
+<span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ClassInfo_t.name" title="Link to this definition">#</a><br /></dt>
+<dd><p>The name of the class.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ClassInfo_t.name.KRPC_FIELD_KRPC_CLASSINFO_NAME">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_CLASSINFO_NAME</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ClassInfo_t.name.KRPC_FIELD_KRPC_CLASSINFO_NAME" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ClassInfo_t.id">
+<span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">id</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ClassInfo_t.id" title="Link to this definition">#</a><br /></dt>
+<dd><p>The id of the class in its service.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ClassInfo_t.id.KRPC_FIELD_KRPC_CLASSINFO_ID">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_CLASSINFO_ID</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ClassInfo_t.id.KRPC_FIELD_KRPC_CLASSINFO_ID" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ClassInfo_t.base">
+<span class="n"><span class="pre">krpc_nullable_KRPC_TypeInfo_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">base</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ClassInfo_t.base" title="Link to this definition">#</a><br /></dt>
+<dd><p>The base class, or <code class="docutils literal notranslate"><span class="pre">nullptr</span></code> for a class with no base.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ClassInfo_t.base.KRPC_FIELD_KRPC_CLASSINFO_BASE">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_CLASSINFO_BASE</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ClassInfo_t.base.KRPC_FIELD_KRPC_CLASSINFO_BASE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ClassInfo_t.methods">
+<span class="n"><span class="pre">krpc_list_KRPC_ProcedureInfo_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">methods</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ClassInfo_t.methods" title="Link to this definition">#</a><br /></dt>
+<dd><p>The methods, inherited ones included.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ClassInfo_t.methods.KRPC_FIELD_KRPC_CLASSINFO_METHODS">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_CLASSINFO_METHODS</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ClassInfo_t.methods.KRPC_FIELD_KRPC_CLASSINFO_METHODS" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ClassInfo_t.static_methods">
+<span class="n"><span class="pre">krpc_list_KRPC_ProcedureInfo_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">static_methods</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ClassInfo_t.static_methods" title="Link to this definition">#</a><br /></dt>
+<dd><p>The static methods.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ClassInfo_t.static_methods.KRPC_FIELD_KRPC_CLASSINFO_STATICMETHODS">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_CLASSINFO_STATICMETHODS</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ClassInfo_t.static_methods.KRPC_FIELD_KRPC_CLASSINFO_STATICMETHODS" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ClassInfo_t.properties">
+<span class="n"><span class="pre">krpc_list_KRPC_PropertyInfo_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">properties</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ClassInfo_t.properties" title="Link to this definition">#</a><br /></dt>
+<dd><p>The properties, inherited ones included.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ClassInfo_t.properties.KRPC_FIELD_KRPC_CLASSINFO_PROPERTIES">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_CLASSINFO_PROPERTIES</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ClassInfo_t.properties.KRPC_FIELD_KRPC_CLASSINFO_PROPERTIES" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ClassInfo_t.documentation">
+<span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">documentation</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ClassInfo_t.documentation" title="Link to this definition">#</a><br /></dt>
+<dd><p>The documentation, as XML.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ClassInfo_t.documentation.KRPC_FIELD_KRPC_CLASSINFO_DOCUMENTATION">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_CLASSINFO_DOCUMENTATION</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ClassInfo_t.documentation.KRPC_FIELD_KRPC_CLASSINFO_DOCUMENTATION" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ClassInfo_t.deprecated">
+<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">deprecated</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ClassInfo_t.deprecated" title="Link to this definition">#</a><br /></dt>
+<dd><p>Whether the class is deprecated.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ClassInfo_t.deprecated.KRPC_FIELD_KRPC_CLASSINFO_DEPRECATED">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_CLASSINFO_DEPRECATED</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ClassInfo_t.deprecated.KRPC_FIELD_KRPC_CLASSINFO_DEPRECATED" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ClassInfo_t.deprecated_reason">
+<span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">deprecated_reason</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ClassInfo_t.deprecated_reason" title="Link to this definition">#</a><br /></dt>
+<dd><p>The reason the class is deprecated, or an empty string.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ClassInfo_t.deprecated_reason.KRPC_FIELD_KRPC_CLASSINFO_DEPRECATEDREASON">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_CLASSINFO_DEPRECATEDREASON</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ClassInfo_t.deprecated_reason.KRPC_FIELD_KRPC_CLASSINFO_DEPRECATEDREASON" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.krpc_KRPC_EnumerationInfo_t">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_KRPC_EnumerationInfo_t</span></span></span><a class="headerlink" href="#c.krpc_KRPC_EnumerationInfo_t" title="Link to this definition">#</a><br /></dt>
+<dd><p>An enumeration of a service.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="#c.krpc_KRPC_Services" title="krpc_KRPC_Services"><code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Services()</span></code></a>.   .. macro:: KRPC_STRUCT_KRPC_ENUMERATIONINFO</p>
+<p>The service and structure ids of the structure, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Type_StructTypeById()</span></code>.</p>
+</div>
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_EnumerationInfo_t.name">
+<span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><a class="headerlink" href="#c.krpc_KRPC_EnumerationInfo_t.name" title="Link to this definition">#</a><br /></dt>
+<dd><p>The name of the enumeration.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_EnumerationInfo_t.name.KRPC_FIELD_KRPC_ENUMERATIONINFO_NAME">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_ENUMERATIONINFO_NAME</span></span></span><a class="headerlink" href="#c.krpc_KRPC_EnumerationInfo_t.name.KRPC_FIELD_KRPC_ENUMERATIONINFO_NAME" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_EnumerationInfo_t.id">
+<span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">id</span></span></span><a class="headerlink" href="#c.krpc_KRPC_EnumerationInfo_t.id" title="Link to this definition">#</a><br /></dt>
+<dd><p>The id of the enumeration in its service.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_EnumerationInfo_t.id.KRPC_FIELD_KRPC_ENUMERATIONINFO_ID">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_ENUMERATIONINFO_ID</span></span></span><a class="headerlink" href="#c.krpc_KRPC_EnumerationInfo_t.id.KRPC_FIELD_KRPC_ENUMERATIONINFO_ID" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_EnumerationInfo_t.values">
+<span class="n"><span class="pre">krpc_list_KRPC_EnumerationValueInfo_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">values</span></span></span><a class="headerlink" href="#c.krpc_KRPC_EnumerationInfo_t.values" title="Link to this definition">#</a><br /></dt>
+<dd><p>The values, in the order they are declared.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_EnumerationInfo_t.values.KRPC_FIELD_KRPC_ENUMERATIONINFO_VALUES">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_ENUMERATIONINFO_VALUES</span></span></span><a class="headerlink" href="#c.krpc_KRPC_EnumerationInfo_t.values.KRPC_FIELD_KRPC_ENUMERATIONINFO_VALUES" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_EnumerationInfo_t.flags">
+<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">flags</span></span></span><a class="headerlink" href="#c.krpc_KRPC_EnumerationInfo_t.flags" title="Link to this definition">#</a><br /></dt>
+<dd><p>Whether the values are flags, which combine.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_EnumerationInfo_t.flags.KRPC_FIELD_KRPC_ENUMERATIONINFO_FLAGS">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_ENUMERATIONINFO_FLAGS</span></span></span><a class="headerlink" href="#c.krpc_KRPC_EnumerationInfo_t.flags.KRPC_FIELD_KRPC_ENUMERATIONINFO_FLAGS" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_EnumerationInfo_t.documentation">
+<span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">documentation</span></span></span><a class="headerlink" href="#c.krpc_KRPC_EnumerationInfo_t.documentation" title="Link to this definition">#</a><br /></dt>
+<dd><p>The documentation, as XML.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_EnumerationInfo_t.documentation.KRPC_FIELD_KRPC_ENUMERATIONINFO_DOCUMENTATION">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_ENUMERATIONINFO_DOCUMENTATION</span></span></span><a class="headerlink" href="#c.krpc_KRPC_EnumerationInfo_t.documentation.KRPC_FIELD_KRPC_ENUMERATIONINFO_DOCUMENTATION" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_EnumerationInfo_t.deprecated">
+<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">deprecated</span></span></span><a class="headerlink" href="#c.krpc_KRPC_EnumerationInfo_t.deprecated" title="Link to this definition">#</a><br /></dt>
+<dd><p>Whether the enumeration is deprecated.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_EnumerationInfo_t.deprecated.KRPC_FIELD_KRPC_ENUMERATIONINFO_DEPRECATED">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_ENUMERATIONINFO_DEPRECATED</span></span></span><a class="headerlink" href="#c.krpc_KRPC_EnumerationInfo_t.deprecated.KRPC_FIELD_KRPC_ENUMERATIONINFO_DEPRECATED" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_EnumerationInfo_t.deprecated_reason">
+<span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">deprecated_reason</span></span></span><a class="headerlink" href="#c.krpc_KRPC_EnumerationInfo_t.deprecated_reason" title="Link to this definition">#</a><br /></dt>
+<dd><p>The reason the enumeration is deprecated, or an empty string.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_EnumerationInfo_t.deprecated_reason.KRPC_FIELD_KRPC_ENUMERATIONINFO_DEPRECATEDREASON">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_ENUMERATIONINFO_DEPRECATEDREASON</span></span></span><a class="headerlink" href="#c.krpc_KRPC_EnumerationInfo_t.deprecated_reason.KRPC_FIELD_KRPC_ENUMERATIONINFO_DEPRECATEDREASON" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.krpc_KRPC_EnumerationValueInfo_t">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_KRPC_EnumerationValueInfo_t</span></span></span><a class="headerlink" href="#c.krpc_KRPC_EnumerationValueInfo_t" title="Link to this definition">#</a><br /></dt>
+<dd><p>A value of an enumeration.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="#c.krpc_KRPC_Services" title="krpc_KRPC_Services"><code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Services()</span></code></a>.   .. macro:: KRPC_STRUCT_KRPC_ENUMERATIONVALUEINFO</p>
+<p>The service and structure ids of the structure, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Type_StructTypeById()</span></code>.</p>
+</div>
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_EnumerationValueInfo_t.name">
+<span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><a class="headerlink" href="#c.krpc_KRPC_EnumerationValueInfo_t.name" title="Link to this definition">#</a><br /></dt>
+<dd><p>The name of the value.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_EnumerationValueInfo_t.name.KRPC_FIELD_KRPC_ENUMERATIONVALUEINFO_NAME">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_ENUMERATIONVALUEINFO_NAME</span></span></span><a class="headerlink" href="#c.krpc_KRPC_EnumerationValueInfo_t.name.KRPC_FIELD_KRPC_ENUMERATIONVALUEINFO_NAME" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_EnumerationValueInfo_t.value">
+<span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">value</span></span></span><a class="headerlink" href="#c.krpc_KRPC_EnumerationValueInfo_t.value" title="Link to this definition">#</a><br /></dt>
+<dd><p>The number of the value.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_EnumerationValueInfo_t.value.KRPC_FIELD_KRPC_ENUMERATIONVALUEINFO_VALUE">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_ENUMERATIONVALUEINFO_VALUE</span></span></span><a class="headerlink" href="#c.krpc_KRPC_EnumerationValueInfo_t.value.KRPC_FIELD_KRPC_ENUMERATIONVALUEINFO_VALUE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_EnumerationValueInfo_t.documentation">
+<span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">documentation</span></span></span><a class="headerlink" href="#c.krpc_KRPC_EnumerationValueInfo_t.documentation" title="Link to this definition">#</a><br /></dt>
+<dd><p>The documentation, as XML.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_EnumerationValueInfo_t.documentation.KRPC_FIELD_KRPC_ENUMERATIONVALUEINFO_DOCUMENTATION">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_ENUMERATIONVALUEINFO_DOCUMENTATION</span></span></span><a class="headerlink" href="#c.krpc_KRPC_EnumerationValueInfo_t.documentation.KRPC_FIELD_KRPC_ENUMERATIONVALUEINFO_DOCUMENTATION" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_EnumerationValueInfo_t.deprecated">
+<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">deprecated</span></span></span><a class="headerlink" href="#c.krpc_KRPC_EnumerationValueInfo_t.deprecated" title="Link to this definition">#</a><br /></dt>
+<dd><p>Whether the value is deprecated.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_EnumerationValueInfo_t.deprecated.KRPC_FIELD_KRPC_ENUMERATIONVALUEINFO_DEPRECATED">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_ENUMERATIONVALUEINFO_DEPRECATED</span></span></span><a class="headerlink" href="#c.krpc_KRPC_EnumerationValueInfo_t.deprecated.KRPC_FIELD_KRPC_ENUMERATIONVALUEINFO_DEPRECATED" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_EnumerationValueInfo_t.deprecated_reason">
+<span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">deprecated_reason</span></span></span><a class="headerlink" href="#c.krpc_KRPC_EnumerationValueInfo_t.deprecated_reason" title="Link to this definition">#</a><br /></dt>
+<dd><p>The reason the value is deprecated, or an empty string.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_EnumerationValueInfo_t.deprecated_reason.KRPC_FIELD_KRPC_ENUMERATIONVALUEINFO_DEPRECATEDREASON">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_ENUMERATIONVALUEINFO_DEPRECATEDREASON</span></span></span><a class="headerlink" href="#c.krpc_KRPC_EnumerationValueInfo_t.deprecated_reason.KRPC_FIELD_KRPC_ENUMERATIONVALUEINFO_DEPRECATEDREASON" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.krpc_KRPC_StructInfo_t">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_KRPC_StructInfo_t</span></span></span><a class="headerlink" href="#c.krpc_KRPC_StructInfo_t" title="Link to this definition">#</a><br /></dt>
+<dd><p>A structure of a service.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="#c.krpc_KRPC_Services" title="krpc_KRPC_Services"><code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Services()</span></code></a>.   .. macro:: KRPC_STRUCT_KRPC_STRUCTINFO</p>
+<p>The service and structure ids of the structure, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Type_StructTypeById()</span></code>.</p>
+</div>
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_StructInfo_t.name">
+<span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><a class="headerlink" href="#c.krpc_KRPC_StructInfo_t.name" title="Link to this definition">#</a><br /></dt>
+<dd><p>The name of the structure.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_StructInfo_t.name.KRPC_FIELD_KRPC_STRUCTINFO_NAME">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_STRUCTINFO_NAME</span></span></span><a class="headerlink" href="#c.krpc_KRPC_StructInfo_t.name.KRPC_FIELD_KRPC_STRUCTINFO_NAME" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_StructInfo_t.id">
+<span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">id</span></span></span><a class="headerlink" href="#c.krpc_KRPC_StructInfo_t.id" title="Link to this definition">#</a><br /></dt>
+<dd><p>The id of the structure in its service.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_StructInfo_t.id.KRPC_FIELD_KRPC_STRUCTINFO_ID">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_STRUCTINFO_ID</span></span></span><a class="headerlink" href="#c.krpc_KRPC_StructInfo_t.id.KRPC_FIELD_KRPC_STRUCTINFO_ID" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_StructInfo_t.fields">
+<span class="n"><span class="pre">krpc_list_KRPC_StructFieldInfo_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fields</span></span></span><a class="headerlink" href="#c.krpc_KRPC_StructInfo_t.fields" title="Link to this definition">#</a><br /></dt>
+<dd><p>The fields, in the order they are declared and sent in.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_StructInfo_t.fields.KRPC_FIELD_KRPC_STRUCTINFO_FIELDS">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_STRUCTINFO_FIELDS</span></span></span><a class="headerlink" href="#c.krpc_KRPC_StructInfo_t.fields.KRPC_FIELD_KRPC_STRUCTINFO_FIELDS" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_StructInfo_t.documentation">
+<span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">documentation</span></span></span><a class="headerlink" href="#c.krpc_KRPC_StructInfo_t.documentation" title="Link to this definition">#</a><br /></dt>
+<dd><p>The documentation, as XML.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_StructInfo_t.documentation.KRPC_FIELD_KRPC_STRUCTINFO_DOCUMENTATION">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_STRUCTINFO_DOCUMENTATION</span></span></span><a class="headerlink" href="#c.krpc_KRPC_StructInfo_t.documentation.KRPC_FIELD_KRPC_STRUCTINFO_DOCUMENTATION" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_StructInfo_t.deprecated">
+<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">deprecated</span></span></span><a class="headerlink" href="#c.krpc_KRPC_StructInfo_t.deprecated" title="Link to this definition">#</a><br /></dt>
+<dd><p>Whether the structure is deprecated.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_StructInfo_t.deprecated.KRPC_FIELD_KRPC_STRUCTINFO_DEPRECATED">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_STRUCTINFO_DEPRECATED</span></span></span><a class="headerlink" href="#c.krpc_KRPC_StructInfo_t.deprecated.KRPC_FIELD_KRPC_STRUCTINFO_DEPRECATED" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_StructInfo_t.deprecated_reason">
+<span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">deprecated_reason</span></span></span><a class="headerlink" href="#c.krpc_KRPC_StructInfo_t.deprecated_reason" title="Link to this definition">#</a><br /></dt>
+<dd><p>The reason the structure is deprecated, or an empty string.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_StructInfo_t.deprecated_reason.KRPC_FIELD_KRPC_STRUCTINFO_DEPRECATEDREASON">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_STRUCTINFO_DEPRECATEDREASON</span></span></span><a class="headerlink" href="#c.krpc_KRPC_StructInfo_t.deprecated_reason.KRPC_FIELD_KRPC_STRUCTINFO_DEPRECATEDREASON" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.krpc_KRPC_StructFieldInfo_t">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_KRPC_StructFieldInfo_t</span></span></span><a class="headerlink" href="#c.krpc_KRPC_StructFieldInfo_t" title="Link to this definition">#</a><br /></dt>
+<dd><p>A field of a structure.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="#c.krpc_KRPC_Services" title="krpc_KRPC_Services"><code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Services()</span></code></a>.   .. macro:: KRPC_STRUCT_KRPC_STRUCTFIELDINFO</p>
+<p>The service and structure ids of the structure, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Type_StructTypeById()</span></code>.</p>
+</div>
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_StructFieldInfo_t.name">
+<span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><a class="headerlink" href="#c.krpc_KRPC_StructFieldInfo_t.name" title="Link to this definition">#</a><br /></dt>
+<dd><p>The name of the field.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_StructFieldInfo_t.name.KRPC_FIELD_KRPC_STRUCTFIELDINFO_NAME">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_STRUCTFIELDINFO_NAME</span></span></span><a class="headerlink" href="#c.krpc_KRPC_StructFieldInfo_t.name.KRPC_FIELD_KRPC_STRUCTFIELDINFO_NAME" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_StructFieldInfo_t.type">
+<a class="reference internal" href="#c.krpc_KRPC_TypeInfo_t" title="krpc_KRPC_TypeInfo_t"><span class="n"><span class="pre">krpc_KRPC_TypeInfo_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">type</span></span></span><a class="headerlink" href="#c.krpc_KRPC_StructFieldInfo_t.type" title="Link to this definition">#</a><br /></dt>
+<dd><p>The type of the field.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_StructFieldInfo_t.type.KRPC_FIELD_KRPC_STRUCTFIELDINFO_TYPE">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_STRUCTFIELDINFO_TYPE</span></span></span><a class="headerlink" href="#c.krpc_KRPC_StructFieldInfo_t.type.KRPC_FIELD_KRPC_STRUCTFIELDINFO_TYPE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_StructFieldInfo_t.documentation">
+<span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">documentation</span></span></span><a class="headerlink" href="#c.krpc_KRPC_StructFieldInfo_t.documentation" title="Link to this definition">#</a><br /></dt>
+<dd><p>The documentation, as XML.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_StructFieldInfo_t.documentation.KRPC_FIELD_KRPC_STRUCTFIELDINFO_DOCUMENTATION">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_STRUCTFIELDINFO_DOCUMENTATION</span></span></span><a class="headerlink" href="#c.krpc_KRPC_StructFieldInfo_t.documentation.KRPC_FIELD_KRPC_STRUCTFIELDINFO_DOCUMENTATION" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_StructFieldInfo_t.deprecated">
+<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">deprecated</span></span></span><a class="headerlink" href="#c.krpc_KRPC_StructFieldInfo_t.deprecated" title="Link to this definition">#</a><br /></dt>
+<dd><p>Whether the field is deprecated.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_StructFieldInfo_t.deprecated.KRPC_FIELD_KRPC_STRUCTFIELDINFO_DEPRECATED">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_STRUCTFIELDINFO_DEPRECATED</span></span></span><a class="headerlink" href="#c.krpc_KRPC_StructFieldInfo_t.deprecated.KRPC_FIELD_KRPC_STRUCTFIELDINFO_DEPRECATED" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_StructFieldInfo_t.deprecated_reason">
+<span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">deprecated_reason</span></span></span><a class="headerlink" href="#c.krpc_KRPC_StructFieldInfo_t.deprecated_reason" title="Link to this definition">#</a><br /></dt>
+<dd><p>The reason the field is deprecated, or an empty string.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_StructFieldInfo_t.deprecated_reason.KRPC_FIELD_KRPC_STRUCTFIELDINFO_DEPRECATEDREASON">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_STRUCTFIELDINFO_DEPRECATEDREASON</span></span></span><a class="headerlink" href="#c.krpc_KRPC_StructFieldInfo_t.deprecated_reason.KRPC_FIELD_KRPC_STRUCTFIELDINFO_DEPRECATEDREASON" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ExceptionInfo_t">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_KRPC_ExceptionInfo_t</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ExceptionInfo_t" title="Link to this definition">#</a><br /></dt>
+<dd><p>An exception of a service.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="#c.krpc_KRPC_Services" title="krpc_KRPC_Services"><code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Services()</span></code></a>.   .. macro:: KRPC_STRUCT_KRPC_EXCEPTIONINFO</p>
+<p>The service and structure ids of the structure, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Type_StructTypeById()</span></code>.</p>
+</div>
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ExceptionInfo_t.name">
+<span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ExceptionInfo_t.name" title="Link to this definition">#</a><br /></dt>
+<dd><p>The name of the exception.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ExceptionInfo_t.name.KRPC_FIELD_KRPC_EXCEPTIONINFO_NAME">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_EXCEPTIONINFO_NAME</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ExceptionInfo_t.name.KRPC_FIELD_KRPC_EXCEPTIONINFO_NAME" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ExceptionInfo_t.id">
+<span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">id</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ExceptionInfo_t.id" title="Link to this definition">#</a><br /></dt>
+<dd><p>The id of the exception in its service.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ExceptionInfo_t.id.KRPC_FIELD_KRPC_EXCEPTIONINFO_ID">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_EXCEPTIONINFO_ID</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ExceptionInfo_t.id.KRPC_FIELD_KRPC_EXCEPTIONINFO_ID" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ExceptionInfo_t.mapped_type">
+<span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">mapped_type</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ExceptionInfo_t.mapped_type" title="Link to this definition">#</a><br /></dt>
+<dd><p>The name of the .NET exception the server sends as this one, or an empty string.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ExceptionInfo_t.mapped_type.KRPC_FIELD_KRPC_EXCEPTIONINFO_MAPPEDTYPE">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_EXCEPTIONINFO_MAPPEDTYPE</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ExceptionInfo_t.mapped_type.KRPC_FIELD_KRPC_EXCEPTIONINFO_MAPPEDTYPE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ExceptionInfo_t.documentation">
+<span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">documentation</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ExceptionInfo_t.documentation" title="Link to this definition">#</a><br /></dt>
+<dd><p>The documentation, as XML.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ExceptionInfo_t.documentation.KRPC_FIELD_KRPC_EXCEPTIONINFO_DOCUMENTATION">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_EXCEPTIONINFO_DOCUMENTATION</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ExceptionInfo_t.documentation.KRPC_FIELD_KRPC_EXCEPTIONINFO_DOCUMENTATION" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ExceptionInfo_t.deprecated">
+<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">deprecated</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ExceptionInfo_t.deprecated" title="Link to this definition">#</a><br /></dt>
+<dd><p>Whether the exception is deprecated.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ExceptionInfo_t.deprecated.KRPC_FIELD_KRPC_EXCEPTIONINFO_DEPRECATED">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_EXCEPTIONINFO_DEPRECATED</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ExceptionInfo_t.deprecated.KRPC_FIELD_KRPC_EXCEPTIONINFO_DEPRECATED" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ExceptionInfo_t.deprecated_reason">
+<span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">deprecated_reason</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ExceptionInfo_t.deprecated_reason" title="Link to this definition">#</a><br /></dt>
+<dd><p>The reason the exception is deprecated, or an empty string.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ExceptionInfo_t.deprecated_reason.KRPC_FIELD_KRPC_EXCEPTIONINFO_DEPRECATEDREASON">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_EXCEPTIONINFO_DEPRECATEDREASON</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ExceptionInfo_t.deprecated_reason.KRPC_FIELD_KRPC_EXCEPTIONINFO_DEPRECATEDREASON" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.krpc_KRPC_TypeInfo_t">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_KRPC_TypeInfo_t</span></span></span><a class="headerlink" href="#c.krpc_KRPC_TypeInfo_t" title="Link to this definition">#</a><br /></dt>
+<dd><p>A type in a service definition.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="#c.krpc_KRPC_Services" title="krpc_KRPC_Services"><code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Services()</span></code></a>.   .. macro:: KRPC_STRUCT_KRPC_TYPEINFO</p>
+<p>The service and structure ids of the structure, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Type_StructTypeById()</span></code>.</p>
+</div>
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_TypeInfo_t.kind">
+<a class="reference internal" href="expressions.html#c.krpc_KRPC_TypeCode_t" title="krpc_KRPC_TypeCode_t"><span class="n"><span class="pre">krpc_KRPC_TypeCode_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">kind</span></span></span><a class="headerlink" href="#c.krpc_KRPC_TypeInfo_t.kind" title="Link to this definition">#</a><br /></dt>
+<dd><p>The kind of the type.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_TypeInfo_t.kind.KRPC_FIELD_KRPC_TYPEINFO_KIND">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_TYPEINFO_KIND</span></span></span><a class="headerlink" href="#c.krpc_KRPC_TypeInfo_t.kind.KRPC_FIELD_KRPC_TYPEINFO_KIND" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_TypeInfo_t.service">
+<span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">service</span></span></span><a class="headerlink" href="#c.krpc_KRPC_TypeInfo_t.service" title="Link to this definition">#</a><br /></dt>
+<dd><p>The service of a class, enumeration or structure, or an empty string.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_TypeInfo_t.service.KRPC_FIELD_KRPC_TYPEINFO_SERVICE">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_TYPEINFO_SERVICE</span></span></span><a class="headerlink" href="#c.krpc_KRPC_TypeInfo_t.service.KRPC_FIELD_KRPC_TYPEINFO_SERVICE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_TypeInfo_t.name">
+<span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><a class="headerlink" href="#c.krpc_KRPC_TypeInfo_t.name" title="Link to this definition">#</a><br /></dt>
+<dd><p>The name of a class, enumeration or structure, or an empty string.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_TypeInfo_t.name.KRPC_FIELD_KRPC_TYPEINFO_NAME">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_TYPEINFO_NAME</span></span></span><a class="headerlink" href="#c.krpc_KRPC_TypeInfo_t.name.KRPC_FIELD_KRPC_TYPEINFO_NAME" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_TypeInfo_t.service_id">
+<span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">service_id</span></span></span><a class="headerlink" href="#c.krpc_KRPC_TypeInfo_t.service_id" title="Link to this definition">#</a><br /></dt>
+<dd><p>The id of the service of a class, enumeration or structure, or 0.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_TypeInfo_t.service_id.KRPC_FIELD_KRPC_TYPEINFO_SERVICEID">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_TYPEINFO_SERVICEID</span></span></span><a class="headerlink" href="#c.krpc_KRPC_TypeInfo_t.service_id.KRPC_FIELD_KRPC_TYPEINFO_SERVICEID" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_TypeInfo_t.id">
+<span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">id</span></span></span><a class="headerlink" href="#c.krpc_KRPC_TypeInfo_t.id" title="Link to this definition">#</a><br /></dt>
+<dd><p>The id of a class, enumeration or structure in its service, or 0.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_TypeInfo_t.id.KRPC_FIELD_KRPC_TYPEINFO_ID">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_TYPEINFO_ID</span></span></span><a class="headerlink" href="#c.krpc_KRPC_TypeInfo_t.id.KRPC_FIELD_KRPC_TYPEINFO_ID" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_TypeInfo_t.nullable">
+<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">nullable</span></span></span><a class="headerlink" href="#c.krpc_KRPC_TypeInfo_t.nullable" title="Link to this definition">#</a><br /></dt>
+<dd><p>Whether a value of the type may be null.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_TypeInfo_t.nullable.KRPC_FIELD_KRPC_TYPEINFO_NULLABLE">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_TYPEINFO_NULLABLE</span></span></span><a class="headerlink" href="#c.krpc_KRPC_TypeInfo_t.nullable.KRPC_FIELD_KRPC_TYPEINFO_NULLABLE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_TypeInfo_t.types">
+<span class="n"><span class="pre">krpc_list_KRPC_TypeInfo_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">types</span></span></span><a class="headerlink" href="#c.krpc_KRPC_TypeInfo_t.types" title="Link to this definition">#</a><br /></dt>
+<dd><p>The value types of a tuple, list, set or dictionary.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_TypeInfo_t.types.KRPC_FIELD_KRPC_TYPEINFO_TYPES">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_TYPEINFO_TYPES</span></span></span><a class="headerlink" href="#c.krpc_KRPC_TypeInfo_t.types.KRPC_FIELD_KRPC_TYPEINFO_TYPES" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ModRequirementInfo_t">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_KRPC_ModRequirementInfo_t</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ModRequirementInfo_t" title="Link to this definition">#</a><br /></dt>
+<dd><p>A requirement of a procedure, for one of the named mods to be installed.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="#c.krpc_KRPC_Services" title="krpc_KRPC_Services"><code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Services()</span></code></a>.   .. macro:: KRPC_STRUCT_KRPC_MODREQUIREMENTINFO</p>
+<p>The service and structure ids of the structure, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Type_StructTypeById()</span></code>.</p>
+</div>
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ModRequirementInfo_t.mods">
+<span class="n"><span class="pre">krpc_list_string_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">mods</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ModRequirementInfo_t.mods" title="Link to this definition">#</a><br /></dt>
+<dd><p>The names of the mods, one of which must be installed.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ModRequirementInfo_t.mods.KRPC_FIELD_KRPC_MODREQUIREMENTINFO_MODS">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_MODREQUIREMENTINFO_MODS</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ModRequirementInfo_t.mods.KRPC_FIELD_KRPC_MODREQUIREMENTINFO_MODS" title="Link to this definition">#</a><br /></dt>
 <dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
 </dd></dl>
 

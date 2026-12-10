@@ -666,7 +666,10 @@ strings or as enumerations of the client. C-nano is the exception, as its
 <a class="reference internal" href="client-design/cnano.html"><span class="doc">design page</span></a> describes.</p>
 <p>A call form returns a <code class="docutils literal notranslate"><span class="pre">Call</span></code> or a <code class="docutils literal notranslate"><span class="pre">CallTemplate</span></code> of the client, each a <code class="docutils literal notranslate"><span class="pre">Procedure</span></code>.
 <code class="docutils literal notranslate"><span class="pre">Expression.Call</span></code> takes a <code class="docutils literal notranslate"><span class="pre">Procedure</span></code>, which has no accessors. The C++ <code class="docutils literal notranslate"><span class="pre">Call&lt;T&gt;</span></code> also
-carries its result type. <code class="docutils literal notranslate"><span class="pre">KRPC.GetServices</span></code> still returns a message in every client.</p>
+carries its result type.</p>
+<p><code class="docutils literal notranslate"><span class="pre">KRPC.Services</span></code> gives user code the service definitions as structures of the <code class="docutils literal notranslate"><span class="pre">KRPC</span></code> service.
+<code class="docutils literal notranslate"><span class="pre">KRPC.GetServices</span></code> returns the same definitions as a <code class="docutils literal notranslate"><span class="pre">Services</span></code> message. It is internal, as a
+client needs the layout of the structures before it can decode them.</p>
 <p>The generated stubs call a runtime API that names messages, such as the encoder and the function
 that invokes a procedure. It is public, as the stubs are in another package or assembly, and it is
 outside the client’s compatibility guarantee. C# marks it with <code class="docutils literal notranslate"><span class="pre">[EditorBrowsable(Never)]</span></code>, and

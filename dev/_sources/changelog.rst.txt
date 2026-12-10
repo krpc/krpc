@@ -176,8 +176,10 @@ Server
 
   * Advance a stream of a call that takes several ticks in every update, whatever the stream's rate (:issue:`1468`)
 
-* Report a procedure that may take more than one game update as ``multi_tick``, in ``KRPC.GetServices`` and the service definitions (:issue:`1472`)
-* Report the mods a procedure requires as ``required_mods``, in ``KRPC.GetServices`` and the service definitions (:issue:`1474`)
+* Report a procedure that may take more than one game update, as ``MultiTick`` in ``KRPC.Services`` and in the service definitions (:issue:`1472`)
+* Report the mods a procedure requires, as ``RequiredMods`` in ``KRPC.Services`` and in the service definitions (:issue:`1474`)
+* :breaking:`Breaking` Add ``KRPC.Services``, which returns the service definitions as structures, and make ``KRPC.GetServices`` internal (:issue:`1488`)
+* Add ``Event``, ``ProcedureCall``, ``Stream`` and ``Services`` to ``KRPC.TypeCode`` (:issue:`1488`)
 
 
 SpaceCenter service
@@ -376,6 +378,7 @@ JavaScript client
   * :breaking:`Breaking` Return a ``Call`` from ``Connection.getCall``, and a ``CallTemplate`` from ``getCallTemplate``, in place of the ``ProcedureCall`` message (:issue:`1486`)
   * :breaking:`Breaking` Take a ``Procedure``, which ``Call`` and ``CallTemplate`` extend, in ``KRPC.Expression.call`` and ``callWithArguments`` (:issue:`1486`)
 
+* :breaking:`Breaking` Stop exporting the ``schema`` protobuf types (:issue:`1488`)
 
 
 Lua client
@@ -457,6 +460,7 @@ krpctools
 * Mark a procedure that may take more than one game update as Multi-Tick in the docs ``docgen`` generates (:issue:`1472`)
 * List the game scenes of a C# member in the docs ``docgen`` generates only when they are restricted, as for the other languages (:issue:`1473`)
 * List the mods a member requires in the docs ``docgen`` generates (:issue:`1474`)
+* :breaking:`Breaking` Write the service definitions as the HTTP server's JSON form of ``KRPC.Services``, which ``krpc-clientgen`` and ``krpc-docgen`` read (:issue:`1488`)
 
 
 v0.8.0

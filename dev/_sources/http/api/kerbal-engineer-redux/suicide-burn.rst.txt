@@ -16,25 +16,25 @@ the terrain.
 Passed and returned as an object with these fields:
 
 
-``ut`` (double)
+``ut`` (``double``)
    The universal time at which the burn starts, in seconds.
 
 
-``time_to`` (double)
+``time_to`` (``double``)
    The time until the burn starts, in seconds.
 
 
-``altitude`` (double)
+``altitude`` (``double``)
    The altitude above sea level at which the burn starts, in meters.
 
 
-``delta_v`` (double)
+``delta_v`` (``double``)
    The delta-v of the burn, in :math:`\mathrm{m/s}`.
 
 
-``distance`` (double)
+``distance`` (``double``)
    The distance along the orbit to the start of the burn, in meters.
 
 
-``duration`` (double)
+``duration`` (``double``)
    The duration of the burn, in seconds.

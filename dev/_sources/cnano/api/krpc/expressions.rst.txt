@@ -2213,6 +2213,26 @@ assembled and run.
       A structure defined by a service.
 
 
+   .. macro:: KRPC_KRPC_TYPECODE_EVENT
+
+      An event.
+
+
+   .. macro:: KRPC_KRPC_TYPECODE_PROCEDURECALL
+
+      A call of a procedure.
+
+
+   .. macro:: KRPC_KRPC_TYPECODE_STREAM
+
+      A stream.
+
+
+   .. macro:: KRPC_KRPC_TYPECODE_SERVICES
+
+      The definitions of the services, for client libraries.
+
+
    .. macro:: KRPC_KRPC_TYPECODE_TUPLE
 
       A tuple, with the types of its values in :func:`krpc_KRPC_Type_Types`.

@@ -1551,22 +1551,22 @@ Obtained by calling :http:post:`/space-center/control/(id)/get-action-group-acti
 Passed and returned as an object with these fields:
 
 
-``part`` (SpaceCenter.Part)
+``part`` (``SpaceCenter.Part``)
    The part that the action acts on.
 
 
-``module`` (SpaceCenter.Module?)
+``module`` (``SpaceCenter.Module?``)
    The part module that the action belongs to. Returns ``null`` for a
    part-level action that is not associated with a module. This only occurs when
    Extended Action Groups is installed, as it can assign actions defined
    directly on a part, rather than on one of its modules, to an action group.
 
 
-``name`` (string)
+``name`` (``string``)
    The human-readable name of the action, as shown in the action group editor.
 
 
-``id`` (string)
+``id`` (``string``)
    The non-localized identifier for the action.
 
 

@@ -1084,11 +1084,11 @@ A force and a torque that act together.
 Passed and returned as an object with these fields:
 
 
-``force`` (tuple<double, double, double>)
+``force`` (``tuple<double, double, double>``)
    The force, in Newtons.
 
 
-``torque`` (tuple<double, double, double>)
+``torque`` (``tuple<double, double, double>``)
    The torque, in :math:`\mathrm{N \cdot m}`.
 
 

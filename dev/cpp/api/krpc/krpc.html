@@ -1840,16 +1840,16 @@ This is an empty string if the client has no name.</p>
 </dd></dl>
 
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC10get_statusEv">
-<span id="_CPPv3N4krpc8services4KRPC10get_statusEv"></span><span id="_CPPv2N4krpc8services4KRPC10get_statusEv"></span><span id="krpc::services::KRPC::get_status"></span><a class="reference internal" href="#_CPPv4N4krpc8services4KRPC12ServerStatusE" title="krpc::services::KRPC::ServerStatus"><span class="n"><span class="pre">ServerStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_status</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC10get_statusEv" title="Link to this definition">#</a><br /></dt>
-<dd><p>Returns the status of the server, with its version, settings and performance statistics.</p>
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC8servicesEv">
+<span id="_CPPv3N4krpc8services4KRPC8servicesEv"></span><span id="_CPPv2N4krpc8services4KRPC8servicesEv"></span><span id="krpc::services::KRPC::services"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N4krpc8services4KRPC11ServiceInfoE" title="krpc::services::KRPC::ServiceInfo"><span class="n"><span class="pre">ServiceInfo</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">services</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC8servicesEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>The services the server provides, with their procedures, properties, classes,
+enumerations, structures and exceptions, sorted by name.</p>
 </dd></dl>
 
 <dl class="cpp function">
-<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC12get_servicesEv">
-<span id="_CPPv3N4krpc8services4KRPC12get_servicesEv"></span><span id="_CPPv2N4krpc8services4KRPC12get_servicesEv"></span><span id="krpc::services::KRPC::get_services"></span><span class="n"><span class="pre">krpc</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">schema</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Services</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_services</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC12get_servicesEv" title="Link to this definition">#</a><br /></dt>
-<dd><p>The services the server provides, with their procedures, classes, enumerations,
-structures and exceptions.</p>
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC10get_statusEv">
+<span id="_CPPv3N4krpc8services4KRPC10get_statusEv"></span><span id="_CPPv2N4krpc8services4KRPC10get_statusEv"></span><span id="krpc::services::KRPC::get_status"></span><a class="reference internal" href="#_CPPv4N4krpc8services4KRPC12ServerStatusE" title="krpc::services::KRPC::ServerStatus"><span class="n"><span class="pre">ServerStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_status</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC10get_statusEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Returns the status of the server, with its version, settings and performance statistics.</p>
 </dd></dl>
 
 <dl class="cpp function">
@@ -2241,6 +2241,653 @@ or the call takes several ticks.</p>
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC16ServerStatistics19stream_updates_sentE">
 <span id="_CPPv3N4krpc8services4KRPC16ServerStatistics19stream_updates_sentE"></span><span id="_CPPv2N4krpc8services4KRPC16ServerStatistics19stream_updates_sentE"></span><span id="krpc::services::KRPC::ServerStatistics::stream_updates_sent__uint64_t"></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">stream_updates_sent</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC16ServerStatistics19stream_updates_sentE" title="Link to this definition">#</a><br /></dt>
 <dd><p>The number of stream updates sent to clients.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC11ServiceInfoE">
+<span id="_CPPv3N4krpc8services4KRPC11ServiceInfoE"></span><span id="_CPPv2N4krpc8services4KRPC11ServiceInfoE"></span><span id="krpc::services::KRPC::ServiceInfo"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ServiceInfo</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC11ServiceInfoE" title="Link to this definition">#</a><br /></dt>
+<dd><p>A service, with its procedures, properties, classes, enumerations, structures and
+exceptions.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="#_CPPv4N4krpc8services4KRPC8servicesEv" title="krpc::services::KRPC::services"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">services()</span></code></a>.</p>
+</div>
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC11ServiceInfo4nameE">
+<span id="_CPPv3N4krpc8services4KRPC11ServiceInfo4nameE"></span><span id="_CPPv2N4krpc8services4KRPC11ServiceInfo4nameE"></span><span id="krpc::services::KRPC::ServiceInfo::name__ss"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC11ServiceInfo4nameE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The name of the service.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC11ServiceInfo2idE">
+<span id="_CPPv3N4krpc8services4KRPC11ServiceInfo2idE"></span><span id="_CPPv2N4krpc8services4KRPC11ServiceInfo2idE"></span><span id="krpc::services::KRPC::ServiceInfo::id__uint32_t"></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">id</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC11ServiceInfo2idE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The id of the service.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC11ServiceInfo10proceduresE">
+<span id="_CPPv3N4krpc8services4KRPC11ServiceInfo10proceduresE"></span><span id="_CPPv2N4krpc8services4KRPC11ServiceInfo10proceduresE"></span><span id="krpc::services::KRPC::ServiceInfo::procedures__std::vector:ProcedureInfo:"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N4krpc8services4KRPC13ProcedureInfoE" title="krpc::services::KRPC::ProcedureInfo"><span class="n"><span class="pre">ProcedureInfo</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">procedures</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC11ServiceInfo10proceduresE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The procedures of the service, internal ones included.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC11ServiceInfo10propertiesE">
+<span id="_CPPv3N4krpc8services4KRPC11ServiceInfo10propertiesE"></span><span id="_CPPv2N4krpc8services4KRPC11ServiceInfo10propertiesE"></span><span id="krpc::services::KRPC::ServiceInfo::properties__std::vector:PropertyInfo:"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N4krpc8services4KRPC12PropertyInfoE" title="krpc::services::KRPC::PropertyInfo"><span class="n"><span class="pre">PropertyInfo</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">properties</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC11ServiceInfo10propertiesE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The properties of the service.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC11ServiceInfo7classesE">
+<span id="_CPPv3N4krpc8services4KRPC11ServiceInfo7classesE"></span><span id="_CPPv2N4krpc8services4KRPC11ServiceInfo7classesE"></span><span id="krpc::services::KRPC::ServiceInfo::classes__std::vector:ClassInfo:"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N4krpc8services4KRPC9ClassInfoE" title="krpc::services::KRPC::ClassInfo"><span class="n"><span class="pre">ClassInfo</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">classes</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC11ServiceInfo7classesE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The classes.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC11ServiceInfo12enumerationsE">
+<span id="_CPPv3N4krpc8services4KRPC11ServiceInfo12enumerationsE"></span><span id="_CPPv2N4krpc8services4KRPC11ServiceInfo12enumerationsE"></span><span id="krpc::services::KRPC::ServiceInfo::enumerations__std::vector:EnumerationInfo:"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N4krpc8services4KRPC15EnumerationInfoE" title="krpc::services::KRPC::EnumerationInfo"><span class="n"><span class="pre">EnumerationInfo</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">enumerations</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC11ServiceInfo12enumerationsE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The enumerations.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC11ServiceInfo7structsE">
+<span id="_CPPv3N4krpc8services4KRPC11ServiceInfo7structsE"></span><span id="_CPPv2N4krpc8services4KRPC11ServiceInfo7structsE"></span><span id="krpc::services::KRPC::ServiceInfo::structs__std::vector:StructInfo:"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N4krpc8services4KRPC10StructInfoE" title="krpc::services::KRPC::StructInfo"><span class="n"><span class="pre">StructInfo</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">structs</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC11ServiceInfo7structsE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The structures.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC11ServiceInfo10exceptionsE">
+<span id="_CPPv3N4krpc8services4KRPC11ServiceInfo10exceptionsE"></span><span id="_CPPv2N4krpc8services4KRPC11ServiceInfo10exceptionsE"></span><span id="krpc::services::KRPC::ServiceInfo::exceptions__std::vector:ExceptionInfo:"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N4krpc8services4KRPC13ExceptionInfoE" title="krpc::services::KRPC::ExceptionInfo"><span class="n"><span class="pre">ExceptionInfo</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">exceptions</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC11ServiceInfo10exceptionsE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The exceptions.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC11ServiceInfo13documentationE">
+<span id="_CPPv3N4krpc8services4KRPC11ServiceInfo13documentationE"></span><span id="_CPPv2N4krpc8services4KRPC11ServiceInfo13documentationE"></span><span id="krpc::services::KRPC::ServiceInfo::documentation__ss"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">documentation</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC11ServiceInfo13documentationE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The documentation, as XML.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC11ServiceInfo10deprecatedE">
+<span id="_CPPv3N4krpc8services4KRPC11ServiceInfo10deprecatedE"></span><span id="_CPPv2N4krpc8services4KRPC11ServiceInfo10deprecatedE"></span><span id="krpc::services::KRPC::ServiceInfo::deprecated__b"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">deprecated</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC11ServiceInfo10deprecatedE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Whether the service is deprecated.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC11ServiceInfo17deprecated_reasonE">
+<span id="_CPPv3N4krpc8services4KRPC11ServiceInfo17deprecated_reasonE"></span><span id="_CPPv2N4krpc8services4KRPC11ServiceInfo17deprecated_reasonE"></span><span id="krpc::services::KRPC::ServiceInfo::deprecated_reason__ss"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">deprecated_reason</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC11ServiceInfo17deprecated_reasonE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The reason the service is deprecated, or an empty string.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC13ProcedureInfoE">
+<span id="_CPPv3N4krpc8services4KRPC13ProcedureInfoE"></span><span id="_CPPv2N4krpc8services4KRPC13ProcedureInfoE"></span><span id="krpc::services::KRPC::ProcedureInfo"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ProcedureInfo</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC13ProcedureInfoE" title="Link to this definition">#</a><br /></dt>
+<dd><p>A procedure of a service, or a method or static method of a class.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="#_CPPv4N4krpc8services4KRPC8servicesEv" title="krpc::services::KRPC::services"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">services()</span></code></a>.</p>
+</div>
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC13ProcedureInfo4nameE">
+<span id="_CPPv3N4krpc8services4KRPC13ProcedureInfo4nameE"></span><span id="_CPPv2N4krpc8services4KRPC13ProcedureInfo4nameE"></span><span id="krpc::services::KRPC::ProcedureInfo::name__ss"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC13ProcedureInfo4nameE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The name of the member.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC13ProcedureInfo9procedureE">
+<span id="_CPPv3N4krpc8services4KRPC13ProcedureInfo9procedureE"></span><span id="_CPPv2N4krpc8services4KRPC13ProcedureInfo9procedureE"></span><span id="krpc::services::KRPC::ProcedureInfo::procedure__ss"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">procedure</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC13ProcedureInfo9procedureE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The name of the procedure, which a call gives, such as <code class="docutils literal notranslate"><span class="pre">Vessel_GetPosition</span></code>.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC13ProcedureInfo2idE">
+<span id="_CPPv3N4krpc8services4KRPC13ProcedureInfo2idE"></span><span id="_CPPv2N4krpc8services4KRPC13ProcedureInfo2idE"></span><span id="krpc::services::KRPC::ProcedureInfo::id__uint32_t"></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">id</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC13ProcedureInfo2idE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The id of the procedure in its service.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC13ProcedureInfo10parametersE">
+<span id="_CPPv3N4krpc8services4KRPC13ProcedureInfo10parametersE"></span><span id="_CPPv2N4krpc8services4KRPC13ProcedureInfo10parametersE"></span><span id="krpc::services::KRPC::ProcedureInfo::parameters__std::vector:ParameterInfo:"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N4krpc8services4KRPC13ParameterInfoE" title="krpc::services::KRPC::ParameterInfo"><span class="n"><span class="pre">ParameterInfo</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">parameters</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC13ProcedureInfo10parametersE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The parameters, without the instance of a method.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC13ProcedureInfo11return_typeE">
+<span id="_CPPv3N4krpc8services4KRPC13ProcedureInfo11return_typeE"></span><span id="_CPPv2N4krpc8services4KRPC13ProcedureInfo11return_typeE"></span><span id="krpc::services::KRPC::ProcedureInfo::return_type__std::optional:TypeInfo:"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">optional</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N4krpc8services4KRPC8TypeInfoE" title="krpc::services::KRPC::TypeInfo"><span class="n"><span class="pre">TypeInfo</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">return_type</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC13ProcedureInfo11return_typeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The type of the return value, or <code class="docutils literal notranslate"><span class="pre">NULL</span></code> for none.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC13ProcedureInfo11game_scenesE">
+<span id="_CPPv3N4krpc8services4KRPC13ProcedureInfo11game_scenesE"></span><span id="_CPPv2N4krpc8services4KRPC13ProcedureInfo11game_scenesE"></span><span id="krpc::services::KRPC::ProcedureInfo::game_scenes__std::vector:GameScene:"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N4krpc8services4KRPC9GameSceneE" title="krpc::services::KRPC::GameScene"><span class="n"><span class="pre">GameScene</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">game_scenes</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC13ProcedureInfo11game_scenesE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The game scenes the procedure is available in, or an empty list for every scene.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC13ProcedureInfo13documentationE">
+<span id="_CPPv3N4krpc8services4KRPC13ProcedureInfo13documentationE"></span><span id="_CPPv2N4krpc8services4KRPC13ProcedureInfo13documentationE"></span><span id="krpc::services::KRPC::ProcedureInfo::documentation__ss"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">documentation</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC13ProcedureInfo13documentationE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The documentation, as XML.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC13ProcedureInfo10deprecatedE">
+<span id="_CPPv3N4krpc8services4KRPC13ProcedureInfo10deprecatedE"></span><span id="_CPPv2N4krpc8services4KRPC13ProcedureInfo10deprecatedE"></span><span id="krpc::services::KRPC::ProcedureInfo::deprecated__b"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">deprecated</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC13ProcedureInfo10deprecatedE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Whether the procedure is deprecated.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC13ProcedureInfo17deprecated_reasonE">
+<span id="_CPPv3N4krpc8services4KRPC13ProcedureInfo17deprecated_reasonE"></span><span id="_CPPv2N4krpc8services4KRPC13ProcedureInfo17deprecated_reasonE"></span><span id="krpc::services::KRPC::ProcedureInfo::deprecated_reason__ss"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">deprecated_reason</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC13ProcedureInfo17deprecated_reasonE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The reason the procedure is deprecated, or an empty string.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC13ProcedureInfo8internalE">
+<span id="_CPPv3N4krpc8services4KRPC13ProcedureInfo8internalE"></span><span id="_CPPv2N4krpc8services4KRPC13ProcedureInfo8internalE"></span><span id="krpc::services::KRPC::ProcedureInfo::internal__b"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">internal</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC13ProcedureInfo8internalE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Whether the procedure is for client libraries only.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC13ProcedureInfo10multi_tickE">
+<span id="_CPPv3N4krpc8services4KRPC13ProcedureInfo10multi_tickE"></span><span id="_CPPv2N4krpc8services4KRPC13ProcedureInfo10multi_tickE"></span><span id="krpc::services::KRPC::ProcedureInfo::multi_tick__b"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">multi_tick</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC13ProcedureInfo10multi_tickE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Whether a call of the procedure can run over several game ticks.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC13ProcedureInfo13required_modsE">
+<span id="_CPPv3N4krpc8services4KRPC13ProcedureInfo13required_modsE"></span><span id="_CPPv2N4krpc8services4KRPC13ProcedureInfo13required_modsE"></span><span id="krpc::services::KRPC::ProcedureInfo::required_mods__std::vector:ModRequirementInfo:"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N4krpc8services4KRPC18ModRequirementInfoE" title="krpc::services::KRPC::ModRequirementInfo"><span class="n"><span class="pre">ModRequirementInfo</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">required_mods</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC13ProcedureInfo13required_modsE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The mods the procedure requires.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC12PropertyInfoE">
+<span id="_CPPv3N4krpc8services4KRPC12PropertyInfoE"></span><span id="_CPPv2N4krpc8services4KRPC12PropertyInfoE"></span><span id="krpc::services::KRPC::PropertyInfo"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PropertyInfo</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC12PropertyInfoE" title="Link to this definition">#</a><br /></dt>
+<dd><p>A property of a service or a class.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="#_CPPv4N4krpc8services4KRPC8servicesEv" title="krpc::services::KRPC::services"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">services()</span></code></a>.</p>
+</div>
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC12PropertyInfo4nameE">
+<span id="_CPPv3N4krpc8services4KRPC12PropertyInfo4nameE"></span><span id="_CPPv2N4krpc8services4KRPC12PropertyInfo4nameE"></span><span id="krpc::services::KRPC::PropertyInfo::name__ss"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC12PropertyInfo4nameE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The name of the property.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC12PropertyInfo4typeE">
+<span id="_CPPv3N4krpc8services4KRPC12PropertyInfo4typeE"></span><span id="_CPPv2N4krpc8services4KRPC12PropertyInfo4typeE"></span><span id="krpc::services::KRPC::PropertyInfo::type__TypeInfo"></span><a class="reference internal" href="#_CPPv4N4krpc8services4KRPC8TypeInfoE" title="krpc::services::KRPC::TypeInfo"><span class="n"><span class="pre">TypeInfo</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">type</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC12PropertyInfo4typeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The type of the property.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC12PropertyInfo13documentationE">
+<span id="_CPPv3N4krpc8services4KRPC12PropertyInfo13documentationE"></span><span id="_CPPv2N4krpc8services4KRPC12PropertyInfo13documentationE"></span><span id="krpc::services::KRPC::PropertyInfo::documentation__ss"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">documentation</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC12PropertyInfo13documentationE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The documentation, as XML.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC12PropertyInfo6getterE">
+<span id="_CPPv3N4krpc8services4KRPC12PropertyInfo6getterE"></span><span id="_CPPv2N4krpc8services4KRPC12PropertyInfo6getterE"></span><span id="krpc::services::KRPC::PropertyInfo::getter__std::optional:AccessorInfo:"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">optional</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N4krpc8services4KRPC12AccessorInfoE" title="krpc::services::KRPC::AccessorInfo"><span class="n"><span class="pre">AccessorInfo</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">getter</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC12PropertyInfo6getterE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The getter, or <code class="docutils literal notranslate"><span class="pre">NULL</span></code> for a property that cannot be read.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC12PropertyInfo6setterE">
+<span id="_CPPv3N4krpc8services4KRPC12PropertyInfo6setterE"></span><span id="_CPPv2N4krpc8services4KRPC12PropertyInfo6setterE"></span><span id="krpc::services::KRPC::PropertyInfo::setter__std::optional:AccessorInfo:"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">optional</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N4krpc8services4KRPC12AccessorInfoE" title="krpc::services::KRPC::AccessorInfo"><span class="n"><span class="pre">AccessorInfo</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setter</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC12PropertyInfo6setterE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The setter, or <code class="docutils literal notranslate"><span class="pre">NULL</span></code> for a property that cannot be set.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC12AccessorInfoE">
+<span id="_CPPv3N4krpc8services4KRPC12AccessorInfoE"></span><span id="_CPPv2N4krpc8services4KRPC12AccessorInfoE"></span><span id="krpc::services::KRPC::AccessorInfo"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">AccessorInfo</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC12AccessorInfoE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The getter or setter of a property.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="#_CPPv4N4krpc8services4KRPC8servicesEv" title="krpc::services::KRPC::services"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">services()</span></code></a>.</p>
+</div>
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC12AccessorInfo9procedureE">
+<span id="_CPPv3N4krpc8services4KRPC12AccessorInfo9procedureE"></span><span id="_CPPv2N4krpc8services4KRPC12AccessorInfo9procedureE"></span><span id="krpc::services::KRPC::AccessorInfo::procedure__ss"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">procedure</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC12AccessorInfo9procedureE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The name of the procedure, which a call gives, such as <code class="docutils literal notranslate"><span class="pre">Vessel_get_Name</span></code>.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC12AccessorInfo2idE">
+<span id="_CPPv3N4krpc8services4KRPC12AccessorInfo2idE"></span><span id="_CPPv2N4krpc8services4KRPC12AccessorInfo2idE"></span><span id="krpc::services::KRPC::AccessorInfo::id__uint32_t"></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">id</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC12AccessorInfo2idE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The id of the procedure in its service.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC12AccessorInfo11game_scenesE">
+<span id="_CPPv3N4krpc8services4KRPC12AccessorInfo11game_scenesE"></span><span id="_CPPv2N4krpc8services4KRPC12AccessorInfo11game_scenesE"></span><span id="krpc::services::KRPC::AccessorInfo::game_scenes__std::vector:GameScene:"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N4krpc8services4KRPC9GameSceneE" title="krpc::services::KRPC::GameScene"><span class="n"><span class="pre">GameScene</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">game_scenes</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC12AccessorInfo11game_scenesE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The game scenes the accessor is available in, or an empty list for every scene.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC12AccessorInfo10deprecatedE">
+<span id="_CPPv3N4krpc8services4KRPC12AccessorInfo10deprecatedE"></span><span id="_CPPv2N4krpc8services4KRPC12AccessorInfo10deprecatedE"></span><span id="krpc::services::KRPC::AccessorInfo::deprecated__b"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">deprecated</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC12AccessorInfo10deprecatedE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Whether the accessor is deprecated.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC12AccessorInfo17deprecated_reasonE">
+<span id="_CPPv3N4krpc8services4KRPC12AccessorInfo17deprecated_reasonE"></span><span id="_CPPv2N4krpc8services4KRPC12AccessorInfo17deprecated_reasonE"></span><span id="krpc::services::KRPC::AccessorInfo::deprecated_reason__ss"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">deprecated_reason</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC12AccessorInfo17deprecated_reasonE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The reason the accessor is deprecated, or an empty string.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC12AccessorInfo10multi_tickE">
+<span id="_CPPv3N4krpc8services4KRPC12AccessorInfo10multi_tickE"></span><span id="_CPPv2N4krpc8services4KRPC12AccessorInfo10multi_tickE"></span><span id="krpc::services::KRPC::AccessorInfo::multi_tick__b"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">multi_tick</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC12AccessorInfo10multi_tickE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Whether a call of the accessor can run over several game ticks.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC12AccessorInfo13required_modsE">
+<span id="_CPPv3N4krpc8services4KRPC12AccessorInfo13required_modsE"></span><span id="_CPPv2N4krpc8services4KRPC12AccessorInfo13required_modsE"></span><span id="krpc::services::KRPC::AccessorInfo::required_mods__std::vector:ModRequirementInfo:"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N4krpc8services4KRPC18ModRequirementInfoE" title="krpc::services::KRPC::ModRequirementInfo"><span class="n"><span class="pre">ModRequirementInfo</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">required_mods</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC12AccessorInfo13required_modsE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The mods the accessor requires.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC13ParameterInfoE">
+<span id="_CPPv3N4krpc8services4KRPC13ParameterInfoE"></span><span id="_CPPv2N4krpc8services4KRPC13ParameterInfoE"></span><span id="krpc::services::KRPC::ParameterInfo"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ParameterInfo</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC13ParameterInfoE" title="Link to this definition">#</a><br /></dt>
+<dd><p>A parameter of a procedure.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="#_CPPv4N4krpc8services4KRPC8servicesEv" title="krpc::services::KRPC::services"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">services()</span></code></a>.</p>
+</div>
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC13ParameterInfo4nameE">
+<span id="_CPPv3N4krpc8services4KRPC13ParameterInfo4nameE"></span><span id="_CPPv2N4krpc8services4KRPC13ParameterInfo4nameE"></span><span id="krpc::services::KRPC::ParameterInfo::name__ss"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC13ParameterInfo4nameE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The name of the parameter.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC13ParameterInfo4typeE">
+<span id="_CPPv3N4krpc8services4KRPC13ParameterInfo4typeE"></span><span id="_CPPv2N4krpc8services4KRPC13ParameterInfo4typeE"></span><span id="krpc::services::KRPC::ParameterInfo::type__TypeInfo"></span><a class="reference internal" href="#_CPPv4N4krpc8services4KRPC8TypeInfoE" title="krpc::services::KRPC::TypeInfo"><span class="n"><span class="pre">TypeInfo</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">type</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC13ParameterInfo4typeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The type of the parameter.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC13ParameterInfo17has_default_valueE">
+<span id="_CPPv3N4krpc8services4KRPC13ParameterInfo17has_default_valueE"></span><span id="_CPPv2N4krpc8services4KRPC13ParameterInfo17has_default_valueE"></span><span id="krpc::services::KRPC::ParameterInfo::has_default_value__b"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">has_default_value</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC13ParameterInfo17has_default_valueE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Whether the parameter has a default value.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC13ParameterInfo13default_valueE">
+<span id="_CPPv3N4krpc8services4KRPC13ParameterInfo13default_valueE"></span><span id="_CPPv2N4krpc8services4KRPC13ParameterInfo13default_valueE"></span><span id="krpc::services::KRPC::ParameterInfo::default_value__ss"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">default_value</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC13ParameterInfo13default_valueE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The default value, encoded as an argument of the parameter’s type.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC13ParameterInfo21default_value_is_nullE">
+<span id="_CPPv3N4krpc8services4KRPC13ParameterInfo21default_value_is_nullE"></span><span id="_CPPv2N4krpc8services4KRPC13ParameterInfo21default_value_is_nullE"></span><span id="krpc::services::KRPC::ParameterInfo::default_value_is_null__b"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">default_value_is_null</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC13ParameterInfo21default_value_is_nullE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Whether the default value is null.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC9ClassInfoE">
+<span id="_CPPv3N4krpc8services4KRPC9ClassInfoE"></span><span id="_CPPv2N4krpc8services4KRPC9ClassInfoE"></span><span id="krpc::services::KRPC::ClassInfo"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ClassInfo</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC9ClassInfoE" title="Link to this definition">#</a><br /></dt>
+<dd><p>A class of a service.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="#_CPPv4N4krpc8services4KRPC8servicesEv" title="krpc::services::KRPC::services"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">services()</span></code></a>.</p>
+</div>
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC9ClassInfo4nameE">
+<span id="_CPPv3N4krpc8services4KRPC9ClassInfo4nameE"></span><span id="_CPPv2N4krpc8services4KRPC9ClassInfo4nameE"></span><span id="krpc::services::KRPC::ClassInfo::name__ss"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC9ClassInfo4nameE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The name of the class.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC9ClassInfo2idE">
+<span id="_CPPv3N4krpc8services4KRPC9ClassInfo2idE"></span><span id="_CPPv2N4krpc8services4KRPC9ClassInfo2idE"></span><span id="krpc::services::KRPC::ClassInfo::id__uint32_t"></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">id</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC9ClassInfo2idE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The id of the class in its service.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC9ClassInfo4baseE">
+<span id="_CPPv3N4krpc8services4KRPC9ClassInfo4baseE"></span><span id="_CPPv2N4krpc8services4KRPC9ClassInfo4baseE"></span><span id="krpc::services::KRPC::ClassInfo::base__std::optional:TypeInfo:"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">optional</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N4krpc8services4KRPC8TypeInfoE" title="krpc::services::KRPC::TypeInfo"><span class="n"><span class="pre">TypeInfo</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">base</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC9ClassInfo4baseE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The base class, or <code class="docutils literal notranslate"><span class="pre">NULL</span></code> for a class with no base.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC9ClassInfo7methodsE">
+<span id="_CPPv3N4krpc8services4KRPC9ClassInfo7methodsE"></span><span id="_CPPv2N4krpc8services4KRPC9ClassInfo7methodsE"></span><span id="krpc::services::KRPC::ClassInfo::methods__std::vector:ProcedureInfo:"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N4krpc8services4KRPC13ProcedureInfoE" title="krpc::services::KRPC::ProcedureInfo"><span class="n"><span class="pre">ProcedureInfo</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">methods</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC9ClassInfo7methodsE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The methods, inherited ones included.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC9ClassInfo14static_methodsE">
+<span id="_CPPv3N4krpc8services4KRPC9ClassInfo14static_methodsE"></span><span id="_CPPv2N4krpc8services4KRPC9ClassInfo14static_methodsE"></span><span id="krpc::services::KRPC::ClassInfo::static_methods__std::vector:ProcedureInfo:"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N4krpc8services4KRPC13ProcedureInfoE" title="krpc::services::KRPC::ProcedureInfo"><span class="n"><span class="pre">ProcedureInfo</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">static_methods</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC9ClassInfo14static_methodsE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The static methods.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC9ClassInfo10propertiesE">
+<span id="_CPPv3N4krpc8services4KRPC9ClassInfo10propertiesE"></span><span id="_CPPv2N4krpc8services4KRPC9ClassInfo10propertiesE"></span><span id="krpc::services::KRPC::ClassInfo::properties__std::vector:PropertyInfo:"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N4krpc8services4KRPC12PropertyInfoE" title="krpc::services::KRPC::PropertyInfo"><span class="n"><span class="pre">PropertyInfo</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">properties</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC9ClassInfo10propertiesE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The properties, inherited ones included.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC9ClassInfo13documentationE">
+<span id="_CPPv3N4krpc8services4KRPC9ClassInfo13documentationE"></span><span id="_CPPv2N4krpc8services4KRPC9ClassInfo13documentationE"></span><span id="krpc::services::KRPC::ClassInfo::documentation__ss"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">documentation</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC9ClassInfo13documentationE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The documentation, as XML.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC9ClassInfo10deprecatedE">
+<span id="_CPPv3N4krpc8services4KRPC9ClassInfo10deprecatedE"></span><span id="_CPPv2N4krpc8services4KRPC9ClassInfo10deprecatedE"></span><span id="krpc::services::KRPC::ClassInfo::deprecated__b"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">deprecated</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC9ClassInfo10deprecatedE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Whether the class is deprecated.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC9ClassInfo17deprecated_reasonE">
+<span id="_CPPv3N4krpc8services4KRPC9ClassInfo17deprecated_reasonE"></span><span id="_CPPv2N4krpc8services4KRPC9ClassInfo17deprecated_reasonE"></span><span id="krpc::services::KRPC::ClassInfo::deprecated_reason__ss"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">deprecated_reason</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC9ClassInfo17deprecated_reasonE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The reason the class is deprecated, or an empty string.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC15EnumerationInfoE">
+<span id="_CPPv3N4krpc8services4KRPC15EnumerationInfoE"></span><span id="_CPPv2N4krpc8services4KRPC15EnumerationInfoE"></span><span id="krpc::services::KRPC::EnumerationInfo"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">EnumerationInfo</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC15EnumerationInfoE" title="Link to this definition">#</a><br /></dt>
+<dd><p>An enumeration of a service.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="#_CPPv4N4krpc8services4KRPC8servicesEv" title="krpc::services::KRPC::services"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">services()</span></code></a>.</p>
+</div>
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC15EnumerationInfo4nameE">
+<span id="_CPPv3N4krpc8services4KRPC15EnumerationInfo4nameE"></span><span id="_CPPv2N4krpc8services4KRPC15EnumerationInfo4nameE"></span><span id="krpc::services::KRPC::EnumerationInfo::name__ss"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC15EnumerationInfo4nameE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The name of the enumeration.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC15EnumerationInfo2idE">
+<span id="_CPPv3N4krpc8services4KRPC15EnumerationInfo2idE"></span><span id="_CPPv2N4krpc8services4KRPC15EnumerationInfo2idE"></span><span id="krpc::services::KRPC::EnumerationInfo::id__uint32_t"></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">id</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC15EnumerationInfo2idE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The id of the enumeration in its service.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC15EnumerationInfo6valuesE">
+<span id="_CPPv3N4krpc8services4KRPC15EnumerationInfo6valuesE"></span><span id="_CPPv2N4krpc8services4KRPC15EnumerationInfo6valuesE"></span><span id="krpc::services::KRPC::EnumerationInfo::values__std::vector:EnumerationValueInfo:"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N4krpc8services4KRPC20EnumerationValueInfoE" title="krpc::services::KRPC::EnumerationValueInfo"><span class="n"><span class="pre">EnumerationValueInfo</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">values</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC15EnumerationInfo6valuesE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The values, in the order they are declared.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC15EnumerationInfo5flagsE">
+<span id="_CPPv3N4krpc8services4KRPC15EnumerationInfo5flagsE"></span><span id="_CPPv2N4krpc8services4KRPC15EnumerationInfo5flagsE"></span><span id="krpc::services::KRPC::EnumerationInfo::flags__b"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">flags</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC15EnumerationInfo5flagsE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Whether the values are flags, which combine.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC15EnumerationInfo13documentationE">
+<span id="_CPPv3N4krpc8services4KRPC15EnumerationInfo13documentationE"></span><span id="_CPPv2N4krpc8services4KRPC15EnumerationInfo13documentationE"></span><span id="krpc::services::KRPC::EnumerationInfo::documentation__ss"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">documentation</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC15EnumerationInfo13documentationE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The documentation, as XML.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC15EnumerationInfo10deprecatedE">
+<span id="_CPPv3N4krpc8services4KRPC15EnumerationInfo10deprecatedE"></span><span id="_CPPv2N4krpc8services4KRPC15EnumerationInfo10deprecatedE"></span><span id="krpc::services::KRPC::EnumerationInfo::deprecated__b"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">deprecated</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC15EnumerationInfo10deprecatedE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Whether the enumeration is deprecated.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC15EnumerationInfo17deprecated_reasonE">
+<span id="_CPPv3N4krpc8services4KRPC15EnumerationInfo17deprecated_reasonE"></span><span id="_CPPv2N4krpc8services4KRPC15EnumerationInfo17deprecated_reasonE"></span><span id="krpc::services::KRPC::EnumerationInfo::deprecated_reason__ss"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">deprecated_reason</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC15EnumerationInfo17deprecated_reasonE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The reason the enumeration is deprecated, or an empty string.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC20EnumerationValueInfoE">
+<span id="_CPPv3N4krpc8services4KRPC20EnumerationValueInfoE"></span><span id="_CPPv2N4krpc8services4KRPC20EnumerationValueInfoE"></span><span id="krpc::services::KRPC::EnumerationValueInfo"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">EnumerationValueInfo</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC20EnumerationValueInfoE" title="Link to this definition">#</a><br /></dt>
+<dd><p>A value of an enumeration.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="#_CPPv4N4krpc8services4KRPC8servicesEv" title="krpc::services::KRPC::services"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">services()</span></code></a>.</p>
+</div>
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC20EnumerationValueInfo4nameE">
+<span id="_CPPv3N4krpc8services4KRPC20EnumerationValueInfo4nameE"></span><span id="_CPPv2N4krpc8services4KRPC20EnumerationValueInfo4nameE"></span><span id="krpc::services::KRPC::EnumerationValueInfo::name__ss"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC20EnumerationValueInfo4nameE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The name of the value.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC20EnumerationValueInfo5valueE">
+<span id="_CPPv3N4krpc8services4KRPC20EnumerationValueInfo5valueE"></span><span id="_CPPv2N4krpc8services4KRPC20EnumerationValueInfo5valueE"></span><span id="krpc::services::KRPC::EnumerationValueInfo::value__int32_t"></span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">value</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC20EnumerationValueInfo5valueE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The number of the value.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC20EnumerationValueInfo13documentationE">
+<span id="_CPPv3N4krpc8services4KRPC20EnumerationValueInfo13documentationE"></span><span id="_CPPv2N4krpc8services4KRPC20EnumerationValueInfo13documentationE"></span><span id="krpc::services::KRPC::EnumerationValueInfo::documentation__ss"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">documentation</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC20EnumerationValueInfo13documentationE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The documentation, as XML.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC20EnumerationValueInfo10deprecatedE">
+<span id="_CPPv3N4krpc8services4KRPC20EnumerationValueInfo10deprecatedE"></span><span id="_CPPv2N4krpc8services4KRPC20EnumerationValueInfo10deprecatedE"></span><span id="krpc::services::KRPC::EnumerationValueInfo::deprecated__b"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">deprecated</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC20EnumerationValueInfo10deprecatedE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Whether the value is deprecated.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC20EnumerationValueInfo17deprecated_reasonE">
+<span id="_CPPv3N4krpc8services4KRPC20EnumerationValueInfo17deprecated_reasonE"></span><span id="_CPPv2N4krpc8services4KRPC20EnumerationValueInfo17deprecated_reasonE"></span><span id="krpc::services::KRPC::EnumerationValueInfo::deprecated_reason__ss"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">deprecated_reason</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC20EnumerationValueInfo17deprecated_reasonE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The reason the value is deprecated, or an empty string.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC10StructInfoE">
+<span id="_CPPv3N4krpc8services4KRPC10StructInfoE"></span><span id="_CPPv2N4krpc8services4KRPC10StructInfoE"></span><span id="krpc::services::KRPC::StructInfo"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">StructInfo</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC10StructInfoE" title="Link to this definition">#</a><br /></dt>
+<dd><p>A structure of a service.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="#_CPPv4N4krpc8services4KRPC8servicesEv" title="krpc::services::KRPC::services"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">services()</span></code></a>.</p>
+</div>
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC10StructInfo4nameE">
+<span id="_CPPv3N4krpc8services4KRPC10StructInfo4nameE"></span><span id="_CPPv2N4krpc8services4KRPC10StructInfo4nameE"></span><span id="krpc::services::KRPC::StructInfo::name__ss"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC10StructInfo4nameE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The name of the structure.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC10StructInfo2idE">
+<span id="_CPPv3N4krpc8services4KRPC10StructInfo2idE"></span><span id="_CPPv2N4krpc8services4KRPC10StructInfo2idE"></span><span id="krpc::services::KRPC::StructInfo::id__uint32_t"></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">id</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC10StructInfo2idE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The id of the structure in its service.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC10StructInfo6fieldsE">
+<span id="_CPPv3N4krpc8services4KRPC10StructInfo6fieldsE"></span><span id="_CPPv2N4krpc8services4KRPC10StructInfo6fieldsE"></span><span id="krpc::services::KRPC::StructInfo::fields__std::vector:StructFieldInfo:"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N4krpc8services4KRPC15StructFieldInfoE" title="krpc::services::KRPC::StructFieldInfo"><span class="n"><span class="pre">StructFieldInfo</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fields</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC10StructInfo6fieldsE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The fields, in the order they are declared and sent in.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC10StructInfo13documentationE">
+<span id="_CPPv3N4krpc8services4KRPC10StructInfo13documentationE"></span><span id="_CPPv2N4krpc8services4KRPC10StructInfo13documentationE"></span><span id="krpc::services::KRPC::StructInfo::documentation__ss"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">documentation</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC10StructInfo13documentationE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The documentation, as XML.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC10StructInfo10deprecatedE">
+<span id="_CPPv3N4krpc8services4KRPC10StructInfo10deprecatedE"></span><span id="_CPPv2N4krpc8services4KRPC10StructInfo10deprecatedE"></span><span id="krpc::services::KRPC::StructInfo::deprecated__b"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">deprecated</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC10StructInfo10deprecatedE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Whether the structure is deprecated.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC10StructInfo17deprecated_reasonE">
+<span id="_CPPv3N4krpc8services4KRPC10StructInfo17deprecated_reasonE"></span><span id="_CPPv2N4krpc8services4KRPC10StructInfo17deprecated_reasonE"></span><span id="krpc::services::KRPC::StructInfo::deprecated_reason__ss"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">deprecated_reason</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC10StructInfo17deprecated_reasonE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The reason the structure is deprecated, or an empty string.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC15StructFieldInfoE">
+<span id="_CPPv3N4krpc8services4KRPC15StructFieldInfoE"></span><span id="_CPPv2N4krpc8services4KRPC15StructFieldInfoE"></span><span id="krpc::services::KRPC::StructFieldInfo"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">StructFieldInfo</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC15StructFieldInfoE" title="Link to this definition">#</a><br /></dt>
+<dd><p>A field of a structure.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="#_CPPv4N4krpc8services4KRPC8servicesEv" title="krpc::services::KRPC::services"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">services()</span></code></a>.</p>
+</div>
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC15StructFieldInfo4nameE">
+<span id="_CPPv3N4krpc8services4KRPC15StructFieldInfo4nameE"></span><span id="_CPPv2N4krpc8services4KRPC15StructFieldInfo4nameE"></span><span id="krpc::services::KRPC::StructFieldInfo::name__ss"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC15StructFieldInfo4nameE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The name of the field.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC15StructFieldInfo4typeE">
+<span id="_CPPv3N4krpc8services4KRPC15StructFieldInfo4typeE"></span><span id="_CPPv2N4krpc8services4KRPC15StructFieldInfo4typeE"></span><span id="krpc::services::KRPC::StructFieldInfo::type__TypeInfo"></span><a class="reference internal" href="#_CPPv4N4krpc8services4KRPC8TypeInfoE" title="krpc::services::KRPC::TypeInfo"><span class="n"><span class="pre">TypeInfo</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">type</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC15StructFieldInfo4typeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The type of the field.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC15StructFieldInfo13documentationE">
+<span id="_CPPv3N4krpc8services4KRPC15StructFieldInfo13documentationE"></span><span id="_CPPv2N4krpc8services4KRPC15StructFieldInfo13documentationE"></span><span id="krpc::services::KRPC::StructFieldInfo::documentation__ss"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">documentation</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC15StructFieldInfo13documentationE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The documentation, as XML.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC15StructFieldInfo10deprecatedE">
+<span id="_CPPv3N4krpc8services4KRPC15StructFieldInfo10deprecatedE"></span><span id="_CPPv2N4krpc8services4KRPC15StructFieldInfo10deprecatedE"></span><span id="krpc::services::KRPC::StructFieldInfo::deprecated__b"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">deprecated</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC15StructFieldInfo10deprecatedE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Whether the field is deprecated.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC15StructFieldInfo17deprecated_reasonE">
+<span id="_CPPv3N4krpc8services4KRPC15StructFieldInfo17deprecated_reasonE"></span><span id="_CPPv2N4krpc8services4KRPC15StructFieldInfo17deprecated_reasonE"></span><span id="krpc::services::KRPC::StructFieldInfo::deprecated_reason__ss"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">deprecated_reason</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC15StructFieldInfo17deprecated_reasonE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The reason the field is deprecated, or an empty string.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC13ExceptionInfoE">
+<span id="_CPPv3N4krpc8services4KRPC13ExceptionInfoE"></span><span id="_CPPv2N4krpc8services4KRPC13ExceptionInfoE"></span><span id="krpc::services::KRPC::ExceptionInfo"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ExceptionInfo</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC13ExceptionInfoE" title="Link to this definition">#</a><br /></dt>
+<dd><p>An exception of a service.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="#_CPPv4N4krpc8services4KRPC8servicesEv" title="krpc::services::KRPC::services"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">services()</span></code></a>.</p>
+</div>
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC13ExceptionInfo4nameE">
+<span id="_CPPv3N4krpc8services4KRPC13ExceptionInfo4nameE"></span><span id="_CPPv2N4krpc8services4KRPC13ExceptionInfo4nameE"></span><span id="krpc::services::KRPC::ExceptionInfo::name__ss"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC13ExceptionInfo4nameE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The name of the exception.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC13ExceptionInfo2idE">
+<span id="_CPPv3N4krpc8services4KRPC13ExceptionInfo2idE"></span><span id="_CPPv2N4krpc8services4KRPC13ExceptionInfo2idE"></span><span id="krpc::services::KRPC::ExceptionInfo::id__uint32_t"></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">id</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC13ExceptionInfo2idE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The id of the exception in its service.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC13ExceptionInfo11mapped_typeE">
+<span id="_CPPv3N4krpc8services4KRPC13ExceptionInfo11mapped_typeE"></span><span id="_CPPv2N4krpc8services4KRPC13ExceptionInfo11mapped_typeE"></span><span id="krpc::services::KRPC::ExceptionInfo::mapped_type__ss"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">mapped_type</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC13ExceptionInfo11mapped_typeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The name of the .NET exception the server sends as this one, or an empty string.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC13ExceptionInfo13documentationE">
+<span id="_CPPv3N4krpc8services4KRPC13ExceptionInfo13documentationE"></span><span id="_CPPv2N4krpc8services4KRPC13ExceptionInfo13documentationE"></span><span id="krpc::services::KRPC::ExceptionInfo::documentation__ss"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">documentation</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC13ExceptionInfo13documentationE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The documentation, as XML.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC13ExceptionInfo10deprecatedE">
+<span id="_CPPv3N4krpc8services4KRPC13ExceptionInfo10deprecatedE"></span><span id="_CPPv2N4krpc8services4KRPC13ExceptionInfo10deprecatedE"></span><span id="krpc::services::KRPC::ExceptionInfo::deprecated__b"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">deprecated</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC13ExceptionInfo10deprecatedE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Whether the exception is deprecated.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC13ExceptionInfo17deprecated_reasonE">
+<span id="_CPPv3N4krpc8services4KRPC13ExceptionInfo17deprecated_reasonE"></span><span id="_CPPv2N4krpc8services4KRPC13ExceptionInfo17deprecated_reasonE"></span><span id="krpc::services::KRPC::ExceptionInfo::deprecated_reason__ss"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">deprecated_reason</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC13ExceptionInfo17deprecated_reasonE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The reason the exception is deprecated, or an empty string.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC8TypeInfoE">
+<span id="_CPPv3N4krpc8services4KRPC8TypeInfoE"></span><span id="_CPPv2N4krpc8services4KRPC8TypeInfoE"></span><span id="krpc::services::KRPC::TypeInfo"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">TypeInfo</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC8TypeInfoE" title="Link to this definition">#</a><br /></dt>
+<dd><p>A type in a service definition.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="#_CPPv4N4krpc8services4KRPC8servicesEv" title="krpc::services::KRPC::services"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">services()</span></code></a>.</p>
+</div>
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC8TypeInfo4kindE">
+<span id="_CPPv3N4krpc8services4KRPC8TypeInfo4kindE"></span><span id="_CPPv2N4krpc8services4KRPC8TypeInfo4kindE"></span><span id="krpc::services::KRPC::TypeInfo::kind__TypeCode"></span><a class="reference internal" href="expressions.html#_CPPv4N4krpc8services4KRPC8TypeCodeE" title="krpc::services::KRPC::TypeCode"><span class="n"><span class="pre">TypeCode</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">kind</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC8TypeInfo4kindE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The kind of the type.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC8TypeInfo7serviceE">
+<span id="_CPPv3N4krpc8services4KRPC8TypeInfo7serviceE"></span><span id="_CPPv2N4krpc8services4KRPC8TypeInfo7serviceE"></span><span id="krpc::services::KRPC::TypeInfo::service__ss"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">service</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC8TypeInfo7serviceE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The service of a class, enumeration or structure, or an empty string.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC8TypeInfo4nameE">
+<span id="_CPPv3N4krpc8services4KRPC8TypeInfo4nameE"></span><span id="_CPPv2N4krpc8services4KRPC8TypeInfo4nameE"></span><span id="krpc::services::KRPC::TypeInfo::name__ss"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC8TypeInfo4nameE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The name of a class, enumeration or structure, or an empty string.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC8TypeInfo10service_idE">
+<span id="_CPPv3N4krpc8services4KRPC8TypeInfo10service_idE"></span><span id="_CPPv2N4krpc8services4KRPC8TypeInfo10service_idE"></span><span id="krpc::services::KRPC::TypeInfo::service_id__uint32_t"></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">service_id</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC8TypeInfo10service_idE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The id of the service of a class, enumeration or structure, or 0.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC8TypeInfo2idE">
+<span id="_CPPv3N4krpc8services4KRPC8TypeInfo2idE"></span><span id="_CPPv2N4krpc8services4KRPC8TypeInfo2idE"></span><span id="krpc::services::KRPC::TypeInfo::id__uint32_t"></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">id</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC8TypeInfo2idE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The id of a class, enumeration or structure in its service, or 0.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC8TypeInfo8nullableE">
+<span id="_CPPv3N4krpc8services4KRPC8TypeInfo8nullableE"></span><span id="_CPPv2N4krpc8services4KRPC8TypeInfo8nullableE"></span><span id="krpc::services::KRPC::TypeInfo::nullable__b"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">nullable</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC8TypeInfo8nullableE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Whether a value of the type may be null.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC8TypeInfo5typesE">
+<span id="_CPPv3N4krpc8services4KRPC8TypeInfo5typesE"></span><span id="_CPPv2N4krpc8services4KRPC8TypeInfo5typesE"></span><span id="krpc::services::KRPC::TypeInfo::types__std::vector:TypeInfo:"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N4krpc8services4KRPC8TypeInfoE" title="krpc::services::KRPC::TypeInfo"><span class="n"><span class="pre">TypeInfo</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">types</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC8TypeInfo5typesE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The value types of a tuple, list, set or dictionary.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC18ModRequirementInfoE">
+<span id="_CPPv3N4krpc8services4KRPC18ModRequirementInfoE"></span><span id="_CPPv2N4krpc8services4KRPC18ModRequirementInfoE"></span><span id="krpc::services::KRPC::ModRequirementInfo"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ModRequirementInfo</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC18ModRequirementInfoE" title="Link to this definition">#</a><br /></dt>
+<dd><p>A requirement of a procedure, for one of the named mods to be installed.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="#_CPPv4N4krpc8services4KRPC8servicesEv" title="krpc::services::KRPC::services"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">services()</span></code></a>.</p>
+</div>
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC18ModRequirementInfo4modsE">
+<span id="_CPPv3N4krpc8services4KRPC18ModRequirementInfo4modsE"></span><span id="_CPPv2N4krpc8services4KRPC18ModRequirementInfo4modsE"></span><span id="krpc::services::KRPC::ModRequirementInfo::mods__std::vector:ss:"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">mods</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC18ModRequirementInfo4modsE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The names of the mods, one of which must be installed.</p>
 </dd></dl>
 
 </dd></dl>

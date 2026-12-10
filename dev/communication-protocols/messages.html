@@ -1065,9 +1065,10 @@ calls them through its client library, like the members of any other service. Th
 each client’s API reference, such as the <a class="reference internal" href="../python/api/krpc/krpc.html"><span class="doc">Python one</span></a>.</p>
 <section id="getservices">
 <span id="communication-protocol-get-services"></span><h3>GetServices<a class="headerlink" href="#getservices" title="Link to this heading">#</a></h3>
-<p>The <code class="docutils literal notranslate"><span class="pre">GetServices</span></code> procedure describes every service the server provides. A client can use it to
-introspect the services, as the Python and Lua clients do to build their API when they connect. It
-returns a <code class="docutils literal notranslate"><span class="pre">Services</span></code> message, described under
+<p>The internal <code class="docutils literal notranslate"><span class="pre">GetServices</span></code> procedure describes every service the server provides. The Python, Lua
+and JavaScript clients call it to build their API when they connect. The C++ and Java clients call
+it to find the procedures that return a stream or an event. It returns a <code class="docutils literal notranslate"><span class="pre">Services</span></code>
+message, described under
 <a class="reference internal" href="#communication-protocol-service-description-message"><span class="std std-ref">Service Description Message</span></a>.</p>
 </section>
 <section id="addstream">

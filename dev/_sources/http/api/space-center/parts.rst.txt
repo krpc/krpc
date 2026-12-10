@@ -6011,15 +6011,15 @@ Obtained by calling :http:get:`/space-center/experiment/(id)/data`.
 Passed and returned as an object with these fields:
 
 
-``data_amount`` (float)
+``data_amount`` (``float``)
    Data amount.
 
 
-``science_value`` (float)
+``science_value`` (``float``)
    Science value.
 
 
-``transmit_value`` (float)
+``transmit_value`` (``float``)
    Transmit value.
 
 
@@ -6033,15 +6033,15 @@ Obtained by calling :http:get:`/space-center/experiment/(id)/science-subject`.
 Passed and returned as an object with these fields:
 
 
-``id`` (string)
+``id`` (``string``)
    The identifier of the subject, e.g. ``crewReport@KerbinSrfLandedLaunchPad``.
 
 
-``title`` (string)
+``title`` (``string``)
    The title of the subject, as shown in the science archives.
 
 
-``is_complete`` (bool)
+``is_complete`` (``bool``)
    Whether the subject has been fully researched. This is true once the science banked for
    the subject reaches the science cap. As the banked science (see ``science``) is
    only updated after transmission/recovery, this reflects fully mining the subject over
@@ -6050,24 +6050,24 @@ Passed and returned as an object with these fields:
    ``transmit_value``.
 
 
-``science`` (float)
+``science`` (``float``)
    Amount of science already earned from this subject, not updated until after
    transmission/recovery.
 
 
-``science_cap`` (float)
+``science_cap`` (``float``)
    Total science allowable for this subject.
 
 
-``data_scale`` (float)
+``data_scale`` (``float``)
    Multiply science value by this to determine data amount in mits.
 
 
-``subject_value`` (float)
+``subject_value`` (``float``)
    Multiplier for specific Celestial Body/Experiment Situation combination.
 
 
-``scientific_value`` (float)
+``scientific_value`` (``float``)
    Diminishing value multiplier for decreasing the science value returned from repeated
    experiments.
 
@@ -7893,11 +7893,11 @@ An axis of a robotic controller.
 Passed and returned as an object with these fields:
 
 
-``module`` (SpaceCenter.Module)
+``module`` (``SpaceCenter.Module``)
    The part module the axis belongs to.
 
 
-``field_name`` (string)
+``field_name`` (``string``)
    The name of the field the axis controls.
 
 

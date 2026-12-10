@@ -1849,24 +1849,27 @@ This is an empty string if the client has no name.</p>
 </dd></dl>
 
 <dl class="js function">
+<dt class="sig sig-object js" id="KRPC.getServices">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">KRPC</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">getServices</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#KRPC.getServices" title="Link to this definition">#</a></dt>
+<dd><p>The services the server provides, with their procedures, properties, classes,
+enumerations, structures and exceptions, sorted by name.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">Array</span></code> of <a class="reference internal" href="#KRPC.ServiceInfo" title="KRPC.ServiceInfo"><code class="xref js js-class docutils literal notranslate"><span class="pre">KRPC.ServiceInfo</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js function">
 <dt class="sig sig-object js" id="KRPC.getStatus">
 <span class="sig-prename descclassname"><span class="n"><span class="pre">KRPC</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">getStatus</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#KRPC.getStatus" title="Link to this definition">#</a></dt>
 <dd><p>Returns the status of the server, with its version, settings and performance statistics.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="#KRPC.ServerStatus" title="KRPC.ServerStatus"><code class="xref js js-class docutils literal notranslate"><span class="pre">KRPC.ServerStatus</span></code></a></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="js function">
-<dt class="sig sig-object js" id="KRPC.getServices">
-<span class="sig-prename descclassname"><span class="n"><span class="pre">KRPC</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">getServices</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#KRPC.getServices" title="Link to this definition">#</a></dt>
-<dd><p>The services the server provides, with their procedures, classes, enumerations,
-structures and exceptions.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">schema.Services</span></code></p>
 </dd>
 </dl>
 </dd></dl>
@@ -2424,6 +2427,1083 @@ or the call takes several ticks.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">bigint</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="js class">
+<dt class="sig sig-object js" id="KRPC.ServiceInfo">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="n"><span class="pre">KRPC</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">ServiceInfo</span></span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fields</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#KRPC.ServiceInfo" title="Link to this definition">#</a></dt>
+<dd><p>A service, with its procedures, properties, classes, enumerations, structures and
+exceptions.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="#KRPC.getServices" title="KRPC.getServices"><code class="xref js js-func docutils literal notranslate"><span class="pre">KRPC.getServices()</span></code></a>.</p>
+</div>
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.ServiceInfo.name">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">ServiceInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><a class="headerlink" href="#KRPC.ServiceInfo.name" title="Link to this definition">#</a></dt>
+<dd><p>The name of the service.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.ServiceInfo.id">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">ServiceInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">id</span></span></span><a class="headerlink" href="#KRPC.ServiceInfo.id" title="Link to this definition">#</a></dt>
+<dd><p>The id of the service.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">number</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.ServiceInfo.procedures">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">ServiceInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">procedures</span></span></span><a class="headerlink" href="#KRPC.ServiceInfo.procedures" title="Link to this definition">#</a></dt>
+<dd><p>The procedures of the service, internal ones included.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">Array</span></code> of <a class="reference internal" href="#KRPC.ProcedureInfo" title="KRPC.ProcedureInfo"><code class="xref js js-class docutils literal notranslate"><span class="pre">KRPC.ProcedureInfo</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.ServiceInfo.properties">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">ServiceInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">properties</span></span></span><a class="headerlink" href="#KRPC.ServiceInfo.properties" title="Link to this definition">#</a></dt>
+<dd><p>The properties of the service.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">Array</span></code> of <a class="reference internal" href="#KRPC.PropertyInfo" title="KRPC.PropertyInfo"><code class="xref js js-class docutils literal notranslate"><span class="pre">KRPC.PropertyInfo</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.ServiceInfo.classes">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">ServiceInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">classes</span></span></span><a class="headerlink" href="#KRPC.ServiceInfo.classes" title="Link to this definition">#</a></dt>
+<dd><p>The classes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">Array</span></code> of <a class="reference internal" href="#KRPC.ClassInfo" title="KRPC.ClassInfo"><code class="xref js js-class docutils literal notranslate"><span class="pre">KRPC.ClassInfo</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.ServiceInfo.enumerations">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">ServiceInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">enumerations</span></span></span><a class="headerlink" href="#KRPC.ServiceInfo.enumerations" title="Link to this definition">#</a></dt>
+<dd><p>The enumerations.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">Array</span></code> of <a class="reference internal" href="#KRPC.EnumerationInfo" title="KRPC.EnumerationInfo"><code class="xref js js-class docutils literal notranslate"><span class="pre">KRPC.EnumerationInfo</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.ServiceInfo.structs">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">ServiceInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">structs</span></span></span><a class="headerlink" href="#KRPC.ServiceInfo.structs" title="Link to this definition">#</a></dt>
+<dd><p>The structures.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">Array</span></code> of <a class="reference internal" href="#KRPC.StructInfo" title="KRPC.StructInfo"><code class="xref js js-class docutils literal notranslate"><span class="pre">KRPC.StructInfo</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.ServiceInfo.exceptions">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">ServiceInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">exceptions</span></span></span><a class="headerlink" href="#KRPC.ServiceInfo.exceptions" title="Link to this definition">#</a></dt>
+<dd><p>The exceptions.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">Array</span></code> of <a class="reference internal" href="#KRPC.ExceptionInfo" title="KRPC.ExceptionInfo"><code class="xref js js-class docutils literal notranslate"><span class="pre">KRPC.ExceptionInfo</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.ServiceInfo.documentation">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">ServiceInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">documentation</span></span></span><a class="headerlink" href="#KRPC.ServiceInfo.documentation" title="Link to this definition">#</a></dt>
+<dd><p>The documentation, as XML.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.ServiceInfo.deprecated">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">ServiceInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">deprecated</span></span></span><a class="headerlink" href="#KRPC.ServiceInfo.deprecated" title="Link to this definition">#</a></dt>
+<dd><p>Whether the service is deprecated.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">boolean</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.ServiceInfo.deprecatedReason">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">ServiceInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">deprecatedReason</span></span></span><a class="headerlink" href="#KRPC.ServiceInfo.deprecatedReason" title="Link to this definition">#</a></dt>
+<dd><p>The reason the service is deprecated, or an empty string.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="js class">
+<dt class="sig sig-object js" id="KRPC.ProcedureInfo">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="n"><span class="pre">KRPC</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">ProcedureInfo</span></span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fields</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#KRPC.ProcedureInfo" title="Link to this definition">#</a></dt>
+<dd><p>A procedure of a service, or a method or static method of a class.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="#KRPC.getServices" title="KRPC.getServices"><code class="xref js js-func docutils literal notranslate"><span class="pre">KRPC.getServices()</span></code></a>.</p>
+</div>
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.ProcedureInfo.name">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">ProcedureInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><a class="headerlink" href="#KRPC.ProcedureInfo.name" title="Link to this definition">#</a></dt>
+<dd><p>The name of the member.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.ProcedureInfo.procedure">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">ProcedureInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">procedure</span></span></span><a class="headerlink" href="#KRPC.ProcedureInfo.procedure" title="Link to this definition">#</a></dt>
+<dd><p>The name of the procedure, which a call gives, such as <code class="docutils literal notranslate"><span class="pre">Vessel_GetPosition</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.ProcedureInfo.id">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">ProcedureInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">id</span></span></span><a class="headerlink" href="#KRPC.ProcedureInfo.id" title="Link to this definition">#</a></dt>
+<dd><p>The id of the procedure in its service.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">number</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.ProcedureInfo.parameters">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">ProcedureInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">parameters</span></span></span><a class="headerlink" href="#KRPC.ProcedureInfo.parameters" title="Link to this definition">#</a></dt>
+<dd><p>The parameters, without the instance of a method.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">Array</span></code> of <a class="reference internal" href="#KRPC.ParameterInfo" title="KRPC.ParameterInfo"><code class="xref js js-class docutils literal notranslate"><span class="pre">KRPC.ParameterInfo</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.ProcedureInfo.returnType">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">ProcedureInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">returnType</span></span></span><a class="headerlink" href="#KRPC.ProcedureInfo.returnType" title="Link to this definition">#</a></dt>
+<dd><p>The type of the return value, or <code class="docutils literal notranslate"><span class="pre">null</span></code> for none.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#KRPC.TypeInfo" title="KRPC.TypeInfo"><code class="xref js js-class docutils literal notranslate"><span class="pre">KRPC.TypeInfo</span></code></a> or <code class="docutils literal notranslate"><span class="pre">null</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.ProcedureInfo.gameScenes">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">ProcedureInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">gameScenes</span></span></span><a class="headerlink" href="#KRPC.ProcedureInfo.gameScenes" title="Link to this definition">#</a></dt>
+<dd><p>The game scenes the procedure is available in, or an empty list for every scene.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">Array</span></code> of <a class="reference internal" href="#KRPC.GameScene" title="KRPC.GameScene"><code class="xref js js-class docutils literal notranslate"><span class="pre">KRPC.GameScene</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.ProcedureInfo.documentation">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">ProcedureInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">documentation</span></span></span><a class="headerlink" href="#KRPC.ProcedureInfo.documentation" title="Link to this definition">#</a></dt>
+<dd><p>The documentation, as XML.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.ProcedureInfo.deprecated">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">ProcedureInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">deprecated</span></span></span><a class="headerlink" href="#KRPC.ProcedureInfo.deprecated" title="Link to this definition">#</a></dt>
+<dd><p>Whether the procedure is deprecated.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">boolean</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.ProcedureInfo.deprecatedReason">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">ProcedureInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">deprecatedReason</span></span></span><a class="headerlink" href="#KRPC.ProcedureInfo.deprecatedReason" title="Link to this definition">#</a></dt>
+<dd><p>The reason the procedure is deprecated, or an empty string.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.ProcedureInfo.internal">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">ProcedureInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">internal</span></span></span><a class="headerlink" href="#KRPC.ProcedureInfo.internal" title="Link to this definition">#</a></dt>
+<dd><p>Whether the procedure is for client libraries only.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">boolean</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.ProcedureInfo.multiTick">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">ProcedureInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">multiTick</span></span></span><a class="headerlink" href="#KRPC.ProcedureInfo.multiTick" title="Link to this definition">#</a></dt>
+<dd><p>Whether a call of the procedure can run over several game ticks.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">boolean</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.ProcedureInfo.requiredMods">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">ProcedureInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">requiredMods</span></span></span><a class="headerlink" href="#KRPC.ProcedureInfo.requiredMods" title="Link to this definition">#</a></dt>
+<dd><p>The mods the procedure requires.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">Array</span></code> of <a class="reference internal" href="#KRPC.ModRequirementInfo" title="KRPC.ModRequirementInfo"><code class="xref js js-class docutils literal notranslate"><span class="pre">KRPC.ModRequirementInfo</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="js class">
+<dt class="sig sig-object js" id="KRPC.PropertyInfo">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="n"><span class="pre">KRPC</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">PropertyInfo</span></span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fields</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#KRPC.PropertyInfo" title="Link to this definition">#</a></dt>
+<dd><p>A property of a service or a class.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="#KRPC.getServices" title="KRPC.getServices"><code class="xref js js-func docutils literal notranslate"><span class="pre">KRPC.getServices()</span></code></a>.</p>
+</div>
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.PropertyInfo.name">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">PropertyInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><a class="headerlink" href="#KRPC.PropertyInfo.name" title="Link to this definition">#</a></dt>
+<dd><p>The name of the property.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.PropertyInfo.type">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">PropertyInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">type</span></span></span><a class="headerlink" href="#KRPC.PropertyInfo.type" title="Link to this definition">#</a></dt>
+<dd><p>The type of the property.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#KRPC.TypeInfo" title="KRPC.TypeInfo"><code class="xref js js-class docutils literal notranslate"><span class="pre">KRPC.TypeInfo</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.PropertyInfo.documentation">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">PropertyInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">documentation</span></span></span><a class="headerlink" href="#KRPC.PropertyInfo.documentation" title="Link to this definition">#</a></dt>
+<dd><p>The documentation, as XML.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.PropertyInfo.getter">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">PropertyInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">getter</span></span></span><a class="headerlink" href="#KRPC.PropertyInfo.getter" title="Link to this definition">#</a></dt>
+<dd><p>The getter, or <code class="docutils literal notranslate"><span class="pre">null</span></code> for a property that cannot be read.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#KRPC.AccessorInfo" title="KRPC.AccessorInfo"><code class="xref js js-class docutils literal notranslate"><span class="pre">KRPC.AccessorInfo</span></code></a> or <code class="docutils literal notranslate"><span class="pre">null</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.PropertyInfo.setter">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">PropertyInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">setter</span></span></span><a class="headerlink" href="#KRPC.PropertyInfo.setter" title="Link to this definition">#</a></dt>
+<dd><p>The setter, or <code class="docutils literal notranslate"><span class="pre">null</span></code> for a property that cannot be set.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#KRPC.AccessorInfo" title="KRPC.AccessorInfo"><code class="xref js js-class docutils literal notranslate"><span class="pre">KRPC.AccessorInfo</span></code></a> or <code class="docutils literal notranslate"><span class="pre">null</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="js class">
+<dt class="sig sig-object js" id="KRPC.AccessorInfo">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="n"><span class="pre">KRPC</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">AccessorInfo</span></span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fields</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#KRPC.AccessorInfo" title="Link to this definition">#</a></dt>
+<dd><p>The getter or setter of a property.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="#KRPC.getServices" title="KRPC.getServices"><code class="xref js js-func docutils literal notranslate"><span class="pre">KRPC.getServices()</span></code></a>.</p>
+</div>
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.AccessorInfo.procedure">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">AccessorInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">procedure</span></span></span><a class="headerlink" href="#KRPC.AccessorInfo.procedure" title="Link to this definition">#</a></dt>
+<dd><p>The name of the procedure, which a call gives, such as <code class="docutils literal notranslate"><span class="pre">Vessel_get_Name</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.AccessorInfo.id">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">AccessorInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">id</span></span></span><a class="headerlink" href="#KRPC.AccessorInfo.id" title="Link to this definition">#</a></dt>
+<dd><p>The id of the procedure in its service.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">number</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.AccessorInfo.gameScenes">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">AccessorInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">gameScenes</span></span></span><a class="headerlink" href="#KRPC.AccessorInfo.gameScenes" title="Link to this definition">#</a></dt>
+<dd><p>The game scenes the accessor is available in, or an empty list for every scene.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">Array</span></code> of <a class="reference internal" href="#KRPC.GameScene" title="KRPC.GameScene"><code class="xref js js-class docutils literal notranslate"><span class="pre">KRPC.GameScene</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.AccessorInfo.deprecated">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">AccessorInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">deprecated</span></span></span><a class="headerlink" href="#KRPC.AccessorInfo.deprecated" title="Link to this definition">#</a></dt>
+<dd><p>Whether the accessor is deprecated.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">boolean</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.AccessorInfo.deprecatedReason">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">AccessorInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">deprecatedReason</span></span></span><a class="headerlink" href="#KRPC.AccessorInfo.deprecatedReason" title="Link to this definition">#</a></dt>
+<dd><p>The reason the accessor is deprecated, or an empty string.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.AccessorInfo.multiTick">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">AccessorInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">multiTick</span></span></span><a class="headerlink" href="#KRPC.AccessorInfo.multiTick" title="Link to this definition">#</a></dt>
+<dd><p>Whether a call of the accessor can run over several game ticks.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">boolean</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.AccessorInfo.requiredMods">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">AccessorInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">requiredMods</span></span></span><a class="headerlink" href="#KRPC.AccessorInfo.requiredMods" title="Link to this definition">#</a></dt>
+<dd><p>The mods the accessor requires.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">Array</span></code> of <a class="reference internal" href="#KRPC.ModRequirementInfo" title="KRPC.ModRequirementInfo"><code class="xref js js-class docutils literal notranslate"><span class="pre">KRPC.ModRequirementInfo</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="js class">
+<dt class="sig sig-object js" id="KRPC.ParameterInfo">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="n"><span class="pre">KRPC</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">ParameterInfo</span></span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fields</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#KRPC.ParameterInfo" title="Link to this definition">#</a></dt>
+<dd><p>A parameter of a procedure.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="#KRPC.getServices" title="KRPC.getServices"><code class="xref js js-func docutils literal notranslate"><span class="pre">KRPC.getServices()</span></code></a>.</p>
+</div>
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.ParameterInfo.name">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">ParameterInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><a class="headerlink" href="#KRPC.ParameterInfo.name" title="Link to this definition">#</a></dt>
+<dd><p>The name of the parameter.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.ParameterInfo.type">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">ParameterInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">type</span></span></span><a class="headerlink" href="#KRPC.ParameterInfo.type" title="Link to this definition">#</a></dt>
+<dd><p>The type of the parameter.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#KRPC.TypeInfo" title="KRPC.TypeInfo"><code class="xref js js-class docutils literal notranslate"><span class="pre">KRPC.TypeInfo</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.ParameterInfo.hasDefaultValue">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">ParameterInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">hasDefaultValue</span></span></span><a class="headerlink" href="#KRPC.ParameterInfo.hasDefaultValue" title="Link to this definition">#</a></dt>
+<dd><p>Whether the parameter has a default value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">boolean</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.ParameterInfo.defaultValue">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">ParameterInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">defaultValue</span></span></span><a class="headerlink" href="#KRPC.ParameterInfo.defaultValue" title="Link to this definition">#</a></dt>
+<dd><p>The default value, encoded as an argument of the parameter’s type.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">Uint8Array</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.ParameterInfo.defaultValueIsNull">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">ParameterInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">defaultValueIsNull</span></span></span><a class="headerlink" href="#KRPC.ParameterInfo.defaultValueIsNull" title="Link to this definition">#</a></dt>
+<dd><p>Whether the default value is null.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">boolean</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="js class">
+<dt class="sig sig-object js" id="KRPC.ClassInfo">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="n"><span class="pre">KRPC</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">ClassInfo</span></span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fields</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#KRPC.ClassInfo" title="Link to this definition">#</a></dt>
+<dd><p>A class of a service.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="#KRPC.getServices" title="KRPC.getServices"><code class="xref js js-func docutils literal notranslate"><span class="pre">KRPC.getServices()</span></code></a>.</p>
+</div>
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.ClassInfo.name">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">ClassInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><a class="headerlink" href="#KRPC.ClassInfo.name" title="Link to this definition">#</a></dt>
+<dd><p>The name of the class.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.ClassInfo.id">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">ClassInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">id</span></span></span><a class="headerlink" href="#KRPC.ClassInfo.id" title="Link to this definition">#</a></dt>
+<dd><p>The id of the class in its service.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">number</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.ClassInfo.base">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">ClassInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">base</span></span></span><a class="headerlink" href="#KRPC.ClassInfo.base" title="Link to this definition">#</a></dt>
+<dd><p>The base class, or <code class="docutils literal notranslate"><span class="pre">null</span></code> for a class with no base.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#KRPC.TypeInfo" title="KRPC.TypeInfo"><code class="xref js js-class docutils literal notranslate"><span class="pre">KRPC.TypeInfo</span></code></a> or <code class="docutils literal notranslate"><span class="pre">null</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.ClassInfo.methods">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">ClassInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">methods</span></span></span><a class="headerlink" href="#KRPC.ClassInfo.methods" title="Link to this definition">#</a></dt>
+<dd><p>The methods, inherited ones included.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">Array</span></code> of <a class="reference internal" href="#KRPC.ProcedureInfo" title="KRPC.ProcedureInfo"><code class="xref js js-class docutils literal notranslate"><span class="pre">KRPC.ProcedureInfo</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.ClassInfo.staticMethods">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">ClassInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">staticMethods</span></span></span><a class="headerlink" href="#KRPC.ClassInfo.staticMethods" title="Link to this definition">#</a></dt>
+<dd><p>The static methods.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">Array</span></code> of <a class="reference internal" href="#KRPC.ProcedureInfo" title="KRPC.ProcedureInfo"><code class="xref js js-class docutils literal notranslate"><span class="pre">KRPC.ProcedureInfo</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.ClassInfo.properties">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">ClassInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">properties</span></span></span><a class="headerlink" href="#KRPC.ClassInfo.properties" title="Link to this definition">#</a></dt>
+<dd><p>The properties, inherited ones included.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">Array</span></code> of <a class="reference internal" href="#KRPC.PropertyInfo" title="KRPC.PropertyInfo"><code class="xref js js-class docutils literal notranslate"><span class="pre">KRPC.PropertyInfo</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.ClassInfo.documentation">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">ClassInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">documentation</span></span></span><a class="headerlink" href="#KRPC.ClassInfo.documentation" title="Link to this definition">#</a></dt>
+<dd><p>The documentation, as XML.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.ClassInfo.deprecated">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">ClassInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">deprecated</span></span></span><a class="headerlink" href="#KRPC.ClassInfo.deprecated" title="Link to this definition">#</a></dt>
+<dd><p>Whether the class is deprecated.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">boolean</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.ClassInfo.deprecatedReason">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">ClassInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">deprecatedReason</span></span></span><a class="headerlink" href="#KRPC.ClassInfo.deprecatedReason" title="Link to this definition">#</a></dt>
+<dd><p>The reason the class is deprecated, or an empty string.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="js class">
+<dt class="sig sig-object js" id="KRPC.EnumerationInfo">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="n"><span class="pre">KRPC</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">EnumerationInfo</span></span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fields</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#KRPC.EnumerationInfo" title="Link to this definition">#</a></dt>
+<dd><p>An enumeration of a service.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="#KRPC.getServices" title="KRPC.getServices"><code class="xref js js-func docutils literal notranslate"><span class="pre">KRPC.getServices()</span></code></a>.</p>
+</div>
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.EnumerationInfo.name">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">EnumerationInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><a class="headerlink" href="#KRPC.EnumerationInfo.name" title="Link to this definition">#</a></dt>
+<dd><p>The name of the enumeration.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.EnumerationInfo.id">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">EnumerationInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">id</span></span></span><a class="headerlink" href="#KRPC.EnumerationInfo.id" title="Link to this definition">#</a></dt>
+<dd><p>The id of the enumeration in its service.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">number</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.EnumerationInfo.values">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">EnumerationInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">values</span></span></span><a class="headerlink" href="#KRPC.EnumerationInfo.values" title="Link to this definition">#</a></dt>
+<dd><p>The values, in the order they are declared.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">Array</span></code> of <a class="reference internal" href="#KRPC.EnumerationValueInfo" title="KRPC.EnumerationValueInfo"><code class="xref js js-class docutils literal notranslate"><span class="pre">KRPC.EnumerationValueInfo</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.EnumerationInfo.flags">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">EnumerationInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">flags</span></span></span><a class="headerlink" href="#KRPC.EnumerationInfo.flags" title="Link to this definition">#</a></dt>
+<dd><p>Whether the values are flags, which combine.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">boolean</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.EnumerationInfo.documentation">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">EnumerationInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">documentation</span></span></span><a class="headerlink" href="#KRPC.EnumerationInfo.documentation" title="Link to this definition">#</a></dt>
+<dd><p>The documentation, as XML.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.EnumerationInfo.deprecated">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">EnumerationInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">deprecated</span></span></span><a class="headerlink" href="#KRPC.EnumerationInfo.deprecated" title="Link to this definition">#</a></dt>
+<dd><p>Whether the enumeration is deprecated.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">boolean</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.EnumerationInfo.deprecatedReason">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">EnumerationInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">deprecatedReason</span></span></span><a class="headerlink" href="#KRPC.EnumerationInfo.deprecatedReason" title="Link to this definition">#</a></dt>
+<dd><p>The reason the enumeration is deprecated, or an empty string.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="js class">
+<dt class="sig sig-object js" id="KRPC.EnumerationValueInfo">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="n"><span class="pre">KRPC</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">EnumerationValueInfo</span></span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fields</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#KRPC.EnumerationValueInfo" title="Link to this definition">#</a></dt>
+<dd><p>A value of an enumeration.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="#KRPC.getServices" title="KRPC.getServices"><code class="xref js js-func docutils literal notranslate"><span class="pre">KRPC.getServices()</span></code></a>.</p>
+</div>
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.EnumerationValueInfo.name">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">EnumerationValueInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><a class="headerlink" href="#KRPC.EnumerationValueInfo.name" title="Link to this definition">#</a></dt>
+<dd><p>The name of the value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.EnumerationValueInfo.value">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">EnumerationValueInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">value</span></span></span><a class="headerlink" href="#KRPC.EnumerationValueInfo.value" title="Link to this definition">#</a></dt>
+<dd><p>The number of the value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">number</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.EnumerationValueInfo.documentation">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">EnumerationValueInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">documentation</span></span></span><a class="headerlink" href="#KRPC.EnumerationValueInfo.documentation" title="Link to this definition">#</a></dt>
+<dd><p>The documentation, as XML.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.EnumerationValueInfo.deprecated">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">EnumerationValueInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">deprecated</span></span></span><a class="headerlink" href="#KRPC.EnumerationValueInfo.deprecated" title="Link to this definition">#</a></dt>
+<dd><p>Whether the value is deprecated.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">boolean</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.EnumerationValueInfo.deprecatedReason">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">EnumerationValueInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">deprecatedReason</span></span></span><a class="headerlink" href="#KRPC.EnumerationValueInfo.deprecatedReason" title="Link to this definition">#</a></dt>
+<dd><p>The reason the value is deprecated, or an empty string.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="js class">
+<dt class="sig sig-object js" id="KRPC.StructInfo">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="n"><span class="pre">KRPC</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">StructInfo</span></span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fields</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#KRPC.StructInfo" title="Link to this definition">#</a></dt>
+<dd><p>A structure of a service.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="#KRPC.getServices" title="KRPC.getServices"><code class="xref js js-func docutils literal notranslate"><span class="pre">KRPC.getServices()</span></code></a>.</p>
+</div>
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.StructInfo.name">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">StructInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><a class="headerlink" href="#KRPC.StructInfo.name" title="Link to this definition">#</a></dt>
+<dd><p>The name of the structure.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.StructInfo.id">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">StructInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">id</span></span></span><a class="headerlink" href="#KRPC.StructInfo.id" title="Link to this definition">#</a></dt>
+<dd><p>The id of the structure in its service.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">number</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.StructInfo.fields">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">StructInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">fields</span></span></span><a class="headerlink" href="#KRPC.StructInfo.fields" title="Link to this definition">#</a></dt>
+<dd><p>The fields, in the order they are declared and sent in.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">Array</span></code> of <a class="reference internal" href="#KRPC.StructFieldInfo" title="KRPC.StructFieldInfo"><code class="xref js js-class docutils literal notranslate"><span class="pre">KRPC.StructFieldInfo</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.StructInfo.documentation">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">StructInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">documentation</span></span></span><a class="headerlink" href="#KRPC.StructInfo.documentation" title="Link to this definition">#</a></dt>
+<dd><p>The documentation, as XML.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.StructInfo.deprecated">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">StructInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">deprecated</span></span></span><a class="headerlink" href="#KRPC.StructInfo.deprecated" title="Link to this definition">#</a></dt>
+<dd><p>Whether the structure is deprecated.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">boolean</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.StructInfo.deprecatedReason">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">StructInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">deprecatedReason</span></span></span><a class="headerlink" href="#KRPC.StructInfo.deprecatedReason" title="Link to this definition">#</a></dt>
+<dd><p>The reason the structure is deprecated, or an empty string.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="js class">
+<dt class="sig sig-object js" id="KRPC.StructFieldInfo">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="n"><span class="pre">KRPC</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">StructFieldInfo</span></span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fields</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#KRPC.StructFieldInfo" title="Link to this definition">#</a></dt>
+<dd><p>A field of a structure.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="#KRPC.getServices" title="KRPC.getServices"><code class="xref js js-func docutils literal notranslate"><span class="pre">KRPC.getServices()</span></code></a>.</p>
+</div>
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.StructFieldInfo.name">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">StructFieldInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><a class="headerlink" href="#KRPC.StructFieldInfo.name" title="Link to this definition">#</a></dt>
+<dd><p>The name of the field.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.StructFieldInfo.type">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">StructFieldInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">type</span></span></span><a class="headerlink" href="#KRPC.StructFieldInfo.type" title="Link to this definition">#</a></dt>
+<dd><p>The type of the field.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#KRPC.TypeInfo" title="KRPC.TypeInfo"><code class="xref js js-class docutils literal notranslate"><span class="pre">KRPC.TypeInfo</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.StructFieldInfo.documentation">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">StructFieldInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">documentation</span></span></span><a class="headerlink" href="#KRPC.StructFieldInfo.documentation" title="Link to this definition">#</a></dt>
+<dd><p>The documentation, as XML.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.StructFieldInfo.deprecated">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">StructFieldInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">deprecated</span></span></span><a class="headerlink" href="#KRPC.StructFieldInfo.deprecated" title="Link to this definition">#</a></dt>
+<dd><p>Whether the field is deprecated.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">boolean</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.StructFieldInfo.deprecatedReason">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">StructFieldInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">deprecatedReason</span></span></span><a class="headerlink" href="#KRPC.StructFieldInfo.deprecatedReason" title="Link to this definition">#</a></dt>
+<dd><p>The reason the field is deprecated, or an empty string.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="js class">
+<dt class="sig sig-object js" id="KRPC.ExceptionInfo">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="n"><span class="pre">KRPC</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">ExceptionInfo</span></span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fields</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#KRPC.ExceptionInfo" title="Link to this definition">#</a></dt>
+<dd><p>An exception of a service.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="#KRPC.getServices" title="KRPC.getServices"><code class="xref js js-func docutils literal notranslate"><span class="pre">KRPC.getServices()</span></code></a>.</p>
+</div>
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.ExceptionInfo.name">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">ExceptionInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><a class="headerlink" href="#KRPC.ExceptionInfo.name" title="Link to this definition">#</a></dt>
+<dd><p>The name of the exception.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.ExceptionInfo.id">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">ExceptionInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">id</span></span></span><a class="headerlink" href="#KRPC.ExceptionInfo.id" title="Link to this definition">#</a></dt>
+<dd><p>The id of the exception in its service.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">number</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.ExceptionInfo.mappedType">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">ExceptionInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">mappedType</span></span></span><a class="headerlink" href="#KRPC.ExceptionInfo.mappedType" title="Link to this definition">#</a></dt>
+<dd><p>The name of the .NET exception the server sends as this one, or an empty string.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.ExceptionInfo.documentation">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">ExceptionInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">documentation</span></span></span><a class="headerlink" href="#KRPC.ExceptionInfo.documentation" title="Link to this definition">#</a></dt>
+<dd><p>The documentation, as XML.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.ExceptionInfo.deprecated">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">ExceptionInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">deprecated</span></span></span><a class="headerlink" href="#KRPC.ExceptionInfo.deprecated" title="Link to this definition">#</a></dt>
+<dd><p>Whether the exception is deprecated.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">boolean</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.ExceptionInfo.deprecatedReason">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">ExceptionInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">deprecatedReason</span></span></span><a class="headerlink" href="#KRPC.ExceptionInfo.deprecatedReason" title="Link to this definition">#</a></dt>
+<dd><p>The reason the exception is deprecated, or an empty string.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="js class">
+<dt class="sig sig-object js" id="KRPC.TypeInfo">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="n"><span class="pre">KRPC</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">TypeInfo</span></span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fields</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#KRPC.TypeInfo" title="Link to this definition">#</a></dt>
+<dd><p>A type in a service definition.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="#KRPC.getServices" title="KRPC.getServices"><code class="xref js js-func docutils literal notranslate"><span class="pre">KRPC.getServices()</span></code></a>.</p>
+</div>
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.TypeInfo.kind">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">TypeInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">kind</span></span></span><a class="headerlink" href="#KRPC.TypeInfo.kind" title="Link to this definition">#</a></dt>
+<dd><p>The kind of the type.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="expressions.html#KRPC.TypeCode" title="KRPC.TypeCode"><code class="xref js js-class docutils literal notranslate"><span class="pre">KRPC.TypeCode</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.TypeInfo.service">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">TypeInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">service</span></span></span><a class="headerlink" href="#KRPC.TypeInfo.service" title="Link to this definition">#</a></dt>
+<dd><p>The service of a class, enumeration or structure, or an empty string.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.TypeInfo.name">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">TypeInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><a class="headerlink" href="#KRPC.TypeInfo.name" title="Link to this definition">#</a></dt>
+<dd><p>The name of a class, enumeration or structure, or an empty string.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.TypeInfo.serviceId">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">TypeInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">serviceId</span></span></span><a class="headerlink" href="#KRPC.TypeInfo.serviceId" title="Link to this definition">#</a></dt>
+<dd><p>The id of the service of a class, enumeration or structure, or 0.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">number</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.TypeInfo.id">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">TypeInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">id</span></span></span><a class="headerlink" href="#KRPC.TypeInfo.id" title="Link to this definition">#</a></dt>
+<dd><p>The id of a class, enumeration or structure in its service, or 0.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">number</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.TypeInfo.nullable">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">TypeInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">nullable</span></span></span><a class="headerlink" href="#KRPC.TypeInfo.nullable" title="Link to this definition">#</a></dt>
+<dd><p>Whether a value of the type may be null.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">boolean</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.TypeInfo.types">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">TypeInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">types</span></span></span><a class="headerlink" href="#KRPC.TypeInfo.types" title="Link to this definition">#</a></dt>
+<dd><p>The value types of a tuple, list, set or dictionary.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">Array</span></code> of <a class="reference internal" href="#KRPC.TypeInfo" title="KRPC.TypeInfo"><code class="xref js js-class docutils literal notranslate"><span class="pre">KRPC.TypeInfo</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="js class">
+<dt class="sig sig-object js" id="KRPC.ModRequirementInfo">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="n"><span class="pre">KRPC</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">ModRequirementInfo</span></span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fields</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#KRPC.ModRequirementInfo" title="Link to this definition">#</a></dt>
+<dd><p>A requirement of a procedure, for one of the named mods to be installed.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See <a class="reference internal" href="#KRPC.getServices" title="KRPC.getServices"><code class="xref js js-func docutils literal notranslate"><span class="pre">KRPC.getServices()</span></code></a>.</p>
+</div>
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.ModRequirementInfo.mods">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">ModRequirementInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">mods</span></span></span><a class="headerlink" href="#KRPC.ModRequirementInfo.mods" title="Link to this definition">#</a></dt>
+<dd><p>The names of the mods, one of which must be installed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">Array</span></code> of <code class="docutils literal notranslate"><span class="pre">string</span></code></p>
 </dd>
 </dl>
 </dd></dl>

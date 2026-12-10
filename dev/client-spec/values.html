@@ -739,11 +739,20 @@ the language’s comparison operators agrees with this order.</p>
 </dd>
 </dl>
 </section>
-<section id="messages">
-<h2>Messages<a class="headerlink" href="#messages" title="Link to this heading">#</a></h2>
-<dl class="simple" id="spec-values-message-result">
-<dt><code class="docutils literal notranslate"><span class="pre">values-message-result</span> <span class="pre">[core]</span> <span class="pre">[MUST]</span></code></dt><dd><p>A procedure that returns a kRPC protocol message, such as <code class="docutils literal notranslate"><span class="pre">KRPC.GetServices</span></code>,
-returns the decoded message.</p>
+<section id="service-definitions">
+<h2>Service definitions<a class="headerlink" href="#service-definitions" title="Link to this heading">#</a></h2>
+<dl class="simple" id="spec-values-services">
+<dt><code class="docutils literal notranslate"><span class="pre">values-services</span> <span class="pre">[core]</span> <span class="pre">[MUST]</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">KRPC.Services</span></code> returns each service the server provides, sorted by name, with its
+procedures, properties, classes, enumerations, structures and exceptions. Each
+procedure appears once, as a procedure, a method, a static method or the getter or
+setter of a property, and each list of members is sorted by name.</p>
+</dd>
+</dl>
+<dl class="simple" id="spec-values-services-members">
+<dt><code class="docutils literal notranslate"><span class="pre">values-services-members</span> <span class="pre">[core]</span> <span class="pre">[MUST]</span></code></dt><dd><p>Each member of <code class="docutils literal notranslate"><span class="pre">KRPC.Services</span></code> carries its wire details. A property has a getter,
+a setter or both, each with its own deprecation and multi-tick flag. A method leaves
+out its instance parameter, and a class names its base class, which can be in another
+service. A type names its kind, and the types it holds.</p>
 </dd>
 </dl>
 </section>
@@ -909,7 +918,7 @@ it as an argument raises the argument error.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#strings-and-bytes">Strings and Bytes</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#collections-and-structures">Collections and Structures</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#equality-and-ordering">Equality and Ordering</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#messages">Messages</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#service-definitions">Service definitions</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#null">Null</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#argument-types">Argument Types</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generated-types">Generated Types</a></li>

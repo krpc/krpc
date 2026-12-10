@@ -606,9 +606,9 @@ enumeration values, structures, structure fields and exceptions. For example:</p
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>The deprecation, along with the message from the attribute, is included in the service definition
-and sent to clients over the wire, as the <code class="docutils literal notranslate"><span class="pre">deprecated</span></code> and <code class="docutils literal notranslate"><span class="pre">deprecated_reason</span></code> fields returned
-by <code class="docutils literal notranslate"><span class="pre">KRPC.GetServices</span></code>. Any <code class="docutils literal notranslate"><span class="pre">&lt;see</span> <span class="pre">cref='...'/&gt;</span></code> references in the message are resolved to the
+<p>The deprecation, along with the message from the attribute, is included in the service
+definitions. A program reads it as the <code class="docutils literal notranslate"><span class="pre">Deprecated</span></code> and <code class="docutils literal notranslate"><span class="pre">DeprecatedReason</span></code> fields of the
+structures <code class="docutils literal notranslate"><span class="pre">KRPC.Services</span></code> returns. Any <code class="docutils literal notranslate"><span class="pre">&lt;see</span> <span class="pre">cref='...'/&gt;</span></code> references in the message are resolved to the
 name of the referenced member; unqualified names are resolved against the declaring type.</p>
 <p>Clients then expose the deprecation using each language’s own mechanism: the Python client emits a
 <code class="docutils literal notranslate"><span class="pre">DeprecationWarning</span></code>, the Lua client writes a warning to standard error, and the generated C#, C++,

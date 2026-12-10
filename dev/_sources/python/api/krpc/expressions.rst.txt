@@ -1932,6 +1932,26 @@ assembled and run.
       A structure defined by a service.
 
 
+   .. data:: event
+
+      An event.
+
+
+   .. data:: procedure_call
+
+      A call of a procedure.
+
+
+   .. data:: stream
+
+      A stream.
+
+
+   .. data:: services
+
+      The definitions of the services, for client libraries.
+
+
    .. data:: tuple
 
       A tuple, with the types of its values in :attr:`Type.types`.

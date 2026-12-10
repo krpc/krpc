@@ -1131,29 +1131,29 @@ More of these can be added with mods like Kerbal Konstructs.
 Passed and returned as an object with these fields:
 
 
-``name`` (string)
+``name`` (``string``)
    The name of the launch site.
 
 
-``body`` (SpaceCenter.CelestialBody)
+``body`` (``SpaceCenter.CelestialBody``)
    The celestial body the launch site is on.
 
 
-``editor_facility`` (SpaceCenter.EditorFacility)
+``editor_facility`` (``SpaceCenter.EditorFacility``)
    Which editor is normally used for this launch site.
 
 
-``latitude`` (double)
+``latitude`` (``double``)
    The latitude of the point vessels launch from, in degrees, or ``NaN`` if the
    site has no spawn point.
 
 
-``longitude`` (double)
+``longitude`` (``double``)
    The longitude of the point vessels launch from, in degrees, or ``NaN`` if the
    site has no spawn point.
 
 
-``altitude`` (double)
+``altitude`` (``double``)
    The altitude above sea level of the point vessels launch from, in meters, or
    ``NaN`` if the site has no spawn point.
 

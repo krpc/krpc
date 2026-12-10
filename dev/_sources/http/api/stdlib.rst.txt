@@ -763,11 +763,11 @@ A rotation as an axis and an angle.
 Passed and returned as an object with these fields:
 
 
-``axis`` (tuple<double, double, double>)
+``axis`` (``tuple<double, double, double>``)
    The axis of the rotation, as a unit vector, or zero for no rotation.
 
 
-``angle`` (double)
+``angle`` (``double``)
    The angle of the rotation, in radians between 0 and :math:`\pi`.
 
 
@@ -781,15 +781,15 @@ A color, as red, green and blue components between 0 and 1.
 Passed and returned as an object with these fields:
 
 
-``r`` (float)
+``r`` (``float``)
    The red component.
 
 
-``g`` (float)
+``g`` (``float``)
    The green component.
 
 
-``b`` (float)
+``b`` (``float``)
    The blue component.
 
 
@@ -808,19 +808,19 @@ A color, as red, green, blue and alpha components between 0 and 1.
 Passed and returned as an object with these fields:
 
 
-``r`` (float)
+``r`` (``float``)
    The red component.
 
 
-``g`` (float)
+``g`` (``float``)
    The green component.
 
 
-``b`` (float)
+``b`` (``float``)
    The blue component.
 
 
-``a`` (float)
+``a`` (``float``)
    The alpha component.
 
 

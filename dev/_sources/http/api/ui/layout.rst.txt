@@ -190,19 +190,19 @@ The gap left inside each edge of a layout, in whole pixels.
 Passed and returned as an object with these fields:
 
 
-``left`` (int32)
+``left`` (``int32``)
    The gap inside the left edge.
 
 
-``right`` (int32)
+``right`` (``int32``)
    The gap inside the right edge.
 
 
-``top`` (int32)
+``top`` (``int32``)
    The gap inside the top edge.
 
 
-``bottom`` (int32)
+``bottom`` (``int32``)
    The gap inside the bottom edge.
 
 

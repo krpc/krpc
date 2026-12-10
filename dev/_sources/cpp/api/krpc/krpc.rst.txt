@@ -36,17 +36,16 @@ Service
 
    
 
-   .. function:: ServerStatus get_status()
+   .. function:: std::vector<ServiceInfo> services()
 
-      Returns the status of the server, with its version, settings and performance statistics.
-
+      The services the server provides, with their procedures, properties, classes,
+      enumerations, structures and exceptions, sorted by name.
 
    
 
-   .. function:: krpc::schema::Services get_services()
+   .. function:: ServerStatus get_status()
 
-      The services the server provides, with their procedures, classes, enumerations,
-      structures and exceptions.
+      Returns the status of the server, with its version, settings and performance statistics.
 
 
    
@@ -360,6 +359,468 @@ Service
    .. member:: uint64_t stream_updates_sent
 
       The number of stream updates sent to clients.
+
+
+.. namespace:: krpc::services::KRPC
+.. struct:: ServiceInfo
+
+   A service, with its procedures, properties, classes, enumerations, structures and
+   exceptions.
+
+   .. note::
+
+      See :func:`services`.
+   .. member:: std::string name
+
+      The name of the service.
+
+   .. member:: uint32_t id
+
+      The id of the service.
+
+   .. member:: std::vector<ProcedureInfo> procedures
+
+      The procedures of the service, internal ones included.
+
+   .. member:: std::vector<PropertyInfo> properties
+
+      The properties of the service.
+
+   .. member:: std::vector<ClassInfo> classes
+
+      The classes.
+
+   .. member:: std::vector<EnumerationInfo> enumerations
+
+      The enumerations.
+
+   .. member:: std::vector<StructInfo> structs
+
+      The structures.
+
+   .. member:: std::vector<ExceptionInfo> exceptions
+
+      The exceptions.
+
+   .. member:: std::string documentation
+
+      The documentation, as XML.
+
+   .. member:: bool deprecated
+
+      Whether the service is deprecated.
+
+   .. member:: std::string deprecated_reason
+
+      The reason the service is deprecated, or an empty string.
+
+
+.. namespace:: krpc::services::KRPC
+.. struct:: ProcedureInfo
+
+   A procedure of a service, or a method or static method of a class.
+
+   .. note::
+
+      See :func:`services`.
+   .. member:: std::string name
+
+      The name of the member.
+
+   .. member:: std::string procedure
+
+      The name of the procedure, which a call gives, such as ``Vessel_GetPosition``.
+
+   .. member:: uint32_t id
+
+      The id of the procedure in its service.
+
+   .. member:: std::vector<ParameterInfo> parameters
+
+      The parameters, without the instance of a method.
+
+   .. member:: std::optional<TypeInfo> return_type
+
+      The type of the return value, or ``NULL`` for none.
+
+   .. member:: std::vector<GameScene> game_scenes
+
+      The game scenes the procedure is available in, or an empty list for every scene.
+
+   .. member:: std::string documentation
+
+      The documentation, as XML.
+
+   .. member:: bool deprecated
+
+      Whether the procedure is deprecated.
+
+   .. member:: std::string deprecated_reason
+
+      The reason the procedure is deprecated, or an empty string.
+
+   .. member:: bool internal
+
+      Whether the procedure is for client libraries only.
+
+   .. member:: bool multi_tick
+
+      Whether a call of the procedure can run over several game ticks.
+
+   .. member:: std::vector<ModRequirementInfo> required_mods
+
+      The mods the procedure requires.
+
+
+.. namespace:: krpc::services::KRPC
+.. struct:: PropertyInfo
+
+   A property of a service or a class.
+
+   .. note::
+
+      See :func:`services`.
+   .. member:: std::string name
+
+      The name of the property.
+
+   .. member:: TypeInfo type
+
+      The type of the property.
+
+   .. member:: std::string documentation
+
+      The documentation, as XML.
+
+   .. member:: std::optional<AccessorInfo> getter
+
+      The getter, or ``NULL`` for a property that cannot be read.
+
+   .. member:: std::optional<AccessorInfo> setter
+
+      The setter, or ``NULL`` for a property that cannot be set.
+
+
+.. namespace:: krpc::services::KRPC
+.. struct:: AccessorInfo
+
+   The getter or setter of a property.
+
+   .. note::
+
+      See :func:`services`.
+   .. member:: std::string procedure
+
+      The name of the procedure, which a call gives, such as ``Vessel_get_Name``.
+
+   .. member:: uint32_t id
+
+      The id of the procedure in its service.
+
+   .. member:: std::vector<GameScene> game_scenes
+
+      The game scenes the accessor is available in, or an empty list for every scene.
+
+   .. member:: bool deprecated
+
+      Whether the accessor is deprecated.
+
+   .. member:: std::string deprecated_reason
+
+      The reason the accessor is deprecated, or an empty string.
+
+   .. member:: bool multi_tick
+
+      Whether a call of the accessor can run over several game ticks.
+
+   .. member:: std::vector<ModRequirementInfo> required_mods
+
+      The mods the accessor requires.
+
+
+.. namespace:: krpc::services::KRPC
+.. struct:: ParameterInfo
+
+   A parameter of a procedure.
+
+   .. note::
+
+      See :func:`services`.
+   .. member:: std::string name
+
+      The name of the parameter.
+
+   .. member:: TypeInfo type
+
+      The type of the parameter.
+
+   .. member:: bool has_default_value
+
+      Whether the parameter has a default value.
+
+   .. member:: std::string default_value
+
+      The default value, encoded as an argument of the parameter's type.
+
+   .. member:: bool default_value_is_null
+
+      Whether the default value is null.
+
+
+.. namespace:: krpc::services::KRPC
+.. struct:: ClassInfo
+
+   A class of a service.
+
+   .. note::
+
+      See :func:`services`.
+   .. member:: std::string name
+
+      The name of the class.
+
+   .. member:: uint32_t id
+
+      The id of the class in its service.
+
+   .. member:: std::optional<TypeInfo> base
+
+      The base class, or ``NULL`` for a class with no base.
+
+   .. member:: std::vector<ProcedureInfo> methods
+
+      The methods, inherited ones included.
+
+   .. member:: std::vector<ProcedureInfo> static_methods
+
+      The static methods.
+
+   .. member:: std::vector<PropertyInfo> properties
+
+      The properties, inherited ones included.
+
+   .. member:: std::string documentation
+
+      The documentation, as XML.
+
+   .. member:: bool deprecated
+
+      Whether the class is deprecated.
+
+   .. member:: std::string deprecated_reason
+
+      The reason the class is deprecated, or an empty string.
+
+
+.. namespace:: krpc::services::KRPC
+.. struct:: EnumerationInfo
+
+   An enumeration of a service.
+
+   .. note::
+
+      See :func:`services`.
+   .. member:: std::string name
+
+      The name of the enumeration.
+
+   .. member:: uint32_t id
+
+      The id of the enumeration in its service.
+
+   .. member:: std::vector<EnumerationValueInfo> values
+
+      The values, in the order they are declared.
+
+   .. member:: bool flags
+
+      Whether the values are flags, which combine.
+
+   .. member:: std::string documentation
+
+      The documentation, as XML.
+
+   .. member:: bool deprecated
+
+      Whether the enumeration is deprecated.
+
+   .. member:: std::string deprecated_reason
+
+      The reason the enumeration is deprecated, or an empty string.
+
+
+.. namespace:: krpc::services::KRPC
+.. struct:: EnumerationValueInfo
+
+   A value of an enumeration.
+
+   .. note::
+
+      See :func:`services`.
+   .. member:: std::string name
+
+      The name of the value.
+
+   .. member:: int32_t value
+
+      The number of the value.
+
+   .. member:: std::string documentation
+
+      The documentation, as XML.
+
+   .. member:: bool deprecated
+
+      Whether the value is deprecated.
+
+   .. member:: std::string deprecated_reason
+
+      The reason the value is deprecated, or an empty string.
+
+
+.. namespace:: krpc::services::KRPC
+.. struct:: StructInfo
+
+   A structure of a service.
+
+   .. note::
+
+      See :func:`services`.
+   .. member:: std::string name
+
+      The name of the structure.
+
+   .. member:: uint32_t id
+
+      The id of the structure in its service.
+
+   .. member:: std::vector<StructFieldInfo> fields
+
+      The fields, in the order they are declared and sent in.
+
+   .. member:: std::string documentation
+
+      The documentation, as XML.
+
+   .. member:: bool deprecated
+
+      Whether the structure is deprecated.
+
+   .. member:: std::string deprecated_reason
+
+      The reason the structure is deprecated, or an empty string.
+
+
+.. namespace:: krpc::services::KRPC
+.. struct:: StructFieldInfo
+
+   A field of a structure.
+
+   .. note::
+
+      See :func:`services`.
+   .. member:: std::string name
+
+      The name of the field.
+
+   .. member:: TypeInfo type
+
+      The type of the field.
+
+   .. member:: std::string documentation
+
+      The documentation, as XML.
+
+   .. member:: bool deprecated
+
+      Whether the field is deprecated.
+
+   .. member:: std::string deprecated_reason
+
+      The reason the field is deprecated, or an empty string.
+
+
+.. namespace:: krpc::services::KRPC
+.. struct:: ExceptionInfo
+
+   An exception of a service.
+
+   .. note::
+
+      See :func:`services`.
+   .. member:: std::string name
+
+      The name of the exception.
+
+   .. member:: uint32_t id
+
+      The id of the exception in its service.
+
+   .. member:: std::string mapped_type
+
+      The name of the .NET exception the server sends as this one, or an empty string.
+
+   .. member:: std::string documentation
+
+      The documentation, as XML.
+
+   .. member:: bool deprecated
+
+      Whether the exception is deprecated.
+
+   .. member:: std::string deprecated_reason
+
+      The reason the exception is deprecated, or an empty string.
+
+
+.. namespace:: krpc::services::KRPC
+.. struct:: TypeInfo
+
+   A type in a service definition.
+
+   .. note::
+
+      See :func:`services`.
+   .. member:: TypeCode kind
+
+      The kind of the type.
+
+   .. member:: std::string service
+
+      The service of a class, enumeration or structure, or an empty string.
+
+   .. member:: std::string name
+
+      The name of a class, enumeration or structure, or an empty string.
+
+   .. member:: uint32_t service_id
+
+      The id of the service of a class, enumeration or structure, or 0.
+
+   .. member:: uint32_t id
+
+      The id of a class, enumeration or structure in its service, or 0.
+
+   .. member:: bool nullable
+
+      Whether a value of the type may be null.
+
+   .. member:: std::vector<TypeInfo> types
+
+      The value types of a tuple, list, set or dictionary.
+
+
+.. namespace:: krpc::services::KRPC
+.. struct:: ModRequirementInfo
+
+   A requirement of a procedure, for one of the named mods to be installed.
+
+   .. note::
+
+      See :func:`services`.
+   .. member:: std::vector<std::string> mods
+
+      The names of the mods, one of which must be installed.
 
 
 .. namespace:: krpc::services::KRPC

@@ -1770,6 +1770,26 @@ assembled and run.
       A structure defined by a service.
 
 
+   .. field:: public TypeCode EVENT
+
+      An event.
+
+
+   .. field:: public TypeCode PROCEDURE_CALL
+
+      A call of a procedure.
+
+
+   .. field:: public TypeCode STREAM
+
+      A stream.
+
+
+   .. field:: public TypeCode SERVICES
+
+      The definitions of the services, for client libraries.
+
+
    .. field:: public TypeCode TUPLE
 
       A tuple, with the types of its values in :meth:`Type.getTypes()`.

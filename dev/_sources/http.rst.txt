@@ -167,6 +167,8 @@ The status is:
    * - 505
      - An HTTP version other than 1.0 or 1.1.
 
+.. _http-values:
+
 Values
 ------
 

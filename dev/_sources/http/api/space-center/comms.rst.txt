@@ -241,23 +241,23 @@ Represents a communication node in the network. For example, a vessel or the KSC
 Passed and returned as an object with these fields:
 
 
-``name`` (string)
+``name`` (``string``)
    Name of the communication node.
 
 
-``is_home`` (bool)
+``is_home`` (``bool``)
    Whether the communication node is on Kerbin.
 
 
-``is_control_point`` (bool)
+``is_control_point`` (``bool``)
    Whether the communication node is a control point, for example a manned vessel.
 
 
-``is_vessel`` (bool)
+``is_vessel`` (``bool``)
    Whether the communication node is a vessel.
 
 
-``vessel`` (SpaceCenter.Vessel?)
+``vessel`` (``SpaceCenter.Vessel?``)
    The vessel for this communication node, or null if the node is not a vessel.
 
 

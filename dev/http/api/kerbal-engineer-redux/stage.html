@@ -1815,60 +1815,60 @@
 <p>A stage of the vessel, from the simulation of Kerbal Engineer Redux.</p>
 <p>Passed and returned as an object with these fields:</p>
 <dl class="simple">
-<dt><code class="docutils literal notranslate"><span class="pre">number</span></code> (int32)</dt><dd><p>The stage number.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">number</span></code> (<code class="docutils literal notranslate"><span class="pre">int32</span></code>)</dt><dd><p>The stage number.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">delta_v</span></code> (double)</dt><dd><p>The delta-v of the stage, in <span class="math notranslate nohighlight">\(\mathrm{m/s}\)</span>.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">delta_v</span></code> (<code class="docutils literal notranslate"><span class="pre">double</span></code>)</dt><dd><p>The delta-v of the stage, in <span class="math notranslate nohighlight">\(\mathrm{m/s}\)</span>.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">total_delta_v</span></code> (double)</dt><dd><p>The delta-v of the stage and the stages after it, in <span class="math notranslate nohighlight">\(\mathrm{m/s}\)</span>.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">total_delta_v</span></code> (<code class="docutils literal notranslate"><span class="pre">double</span></code>)</dt><dd><p>The delta-v of the stage and the stages after it, in <span class="math notranslate nohighlight">\(\mathrm{m/s}\)</span>.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">specific_impulse</span></code> (double)</dt><dd><p>The specific impulse of the stage, in seconds.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">specific_impulse</span></code> (<code class="docutils literal notranslate"><span class="pre">double</span></code>)</dt><dd><p>The specific impulse of the stage, in seconds.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">thrust</span></code> (double)</dt><dd><p>The thrust of the stage at the current throttle, in Newtons.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">thrust</span></code> (<code class="docutils literal notranslate"><span class="pre">double</span></code>)</dt><dd><p>The thrust of the stage at the current throttle, in Newtons.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">available_thrust</span></code> (double)</dt><dd><p>The thrust of the stage at full throttle, in Newtons.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">available_thrust</span></code> (<code class="docutils literal notranslate"><span class="pre">double</span></code>)</dt><dd><p>The thrust of the stage at full throttle, in Newtons.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">twr</span></code> (double)</dt><dd><p>The thrust-to-weight ratio at the start of the stage, at the current throttle.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">twr</span></code> (<code class="docutils literal notranslate"><span class="pre">double</span></code>)</dt><dd><p>The thrust-to-weight ratio at the start of the stage, at the current throttle.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">available_twr</span></code> (double)</dt><dd><p>The thrust-to-weight ratio at the start of the stage, at full throttle.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">available_twr</span></code> (<code class="docutils literal notranslate"><span class="pre">double</span></code>)</dt><dd><p>The thrust-to-weight ratio at the start of the stage, at full throttle.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">max_twr</span></code> (double)</dt><dd><p>The highest thrust-to-weight ratio during the stage, at full throttle.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">max_twr</span></code> (<code class="docutils literal notranslate"><span class="pre">double</span></code>)</dt><dd><p>The highest thrust-to-weight ratio during the stage, at full throttle.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">start_mass</span></code> (double)</dt><dd><p>The mass of the vessel at the start of the stage, in kilograms.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">start_mass</span></code> (<code class="docutils literal notranslate"><span class="pre">double</span></code>)</dt><dd><p>The mass of the vessel at the start of the stage, in kilograms.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">mass_lost</span></code> (double)</dt><dd><p>The mass the vessel loses over the stage, in kilograms.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">mass_lost</span></code> (<code class="docutils literal notranslate"><span class="pre">double</span></code>)</dt><dd><p>The mass the vessel loses over the stage, in kilograms.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">resource_mass</span></code> (double)</dt><dd><p>The mass of the resources the stage burns, in kilograms.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">resource_mass</span></code> (<code class="docutils literal notranslate"><span class="pre">double</span></code>)</dt><dd><p>The mass of the resources the stage burns, in kilograms.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">burn_time</span></code> (double)</dt><dd><p>The burn time of the stage at full throttle, in seconds.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">burn_time</span></code> (<code class="docutils literal notranslate"><span class="pre">double</span></code>)</dt><dd><p>The burn time of the stage at full throttle, in seconds.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">total_burn_time</span></code> (double)</dt><dd><p>The burn time of the stage and the stages after it, in seconds.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">total_burn_time</span></code> (<code class="docutils literal notranslate"><span class="pre">double</span></code>)</dt><dd><p>The burn time of the stage and the stages after it, in seconds.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">available_thrust_torque</span></code> (double)</dt><dd><p>The torque from the thrust at full throttle about the center of mass at the start
+<dt><code class="docutils literal notranslate"><span class="pre">available_thrust_torque</span></code> (<code class="docutils literal notranslate"><span class="pre">double</span></code>)</dt><dd><p>The torque from the thrust at full throttle about the center of mass at the start
 of the stage, in <span class="math notranslate nohighlight">\(\mathrm{N \cdot m}\)</span>.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">thrust_offset_angle</span></code> (double)</dt><dd><p>The angle between the thrust and the direction to the center of mass, in degrees.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">thrust_offset_angle</span></code> (<code class="docutils literal notranslate"><span class="pre">double</span></code>)</dt><dd><p>The angle between the thrust and the direction to the center of mass, in degrees.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">rcs_specific_impulse</span></code> (double)</dt><dd><p>The specific impulse of the RCS thrusters, in seconds.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">rcs_specific_impulse</span></code> (<code class="docutils literal notranslate"><span class="pre">double</span></code>)</dt><dd><p>The specific impulse of the RCS thrusters, in seconds.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">rcs_thrust</span></code> (double)</dt><dd><p>The thrust of the RCS thrusters, in Newtons.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">rcs_thrust</span></code> (<code class="docutils literal notranslate"><span class="pre">double</span></code>)</dt><dd><p>The thrust of the RCS thrusters, in Newtons.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">rcs_start_delta_v</span></code> (double)</dt><dd><p>The RCS delta-v at the start of the stage, in <span class="math notranslate nohighlight">\(\mathrm{m/s}\)</span>.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">rcs_start_delta_v</span></code> (<code class="docutils literal notranslate"><span class="pre">double</span></code>)</dt><dd><p>The RCS delta-v at the start of the stage, in <span class="math notranslate nohighlight">\(\mathrm{m/s}\)</span>.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">rcs_end_delta_v</span></code> (double)</dt><dd><p>The RCS delta-v at the end of the stage, in <span class="math notranslate nohighlight">\(\mathrm{m/s}\)</span>.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">rcs_end_delta_v</span></code> (<code class="docutils literal notranslate"><span class="pre">double</span></code>)</dt><dd><p>The RCS delta-v at the end of the stage, in <span class="math notranslate nohighlight">\(\mathrm{m/s}\)</span>.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">rcs_start_twr</span></code> (double)</dt><dd><p>The RCS thrust-to-weight ratio at the start of the stage.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">rcs_start_twr</span></code> (<code class="docutils literal notranslate"><span class="pre">double</span></code>)</dt><dd><p>The RCS thrust-to-weight ratio at the start of the stage.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">rcs_end_twr</span></code> (double)</dt><dd><p>The RCS thrust-to-weight ratio at the end of the stage.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">rcs_end_twr</span></code> (<code class="docutils literal notranslate"><span class="pre">double</span></code>)</dt><dd><p>The RCS thrust-to-weight ratio at the end of the stage.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">rcs_burn_time</span></code> (double)</dt><dd><p>The burn time of the RCS thrusters, in seconds.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">rcs_burn_time</span></code> (<code class="docutils literal notranslate"><span class="pre">double</span></code>)</dt><dd><p>The burn time of the RCS thrusters, in seconds.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">start_cost</span></code> (double)</dt><dd><p>The cost of the vessel at the start of the stage.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">start_cost</span></code> (<code class="docutils literal notranslate"><span class="pre">double</span></code>)</dt><dd><p>The cost of the vessel at the start of the stage.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">cost_lost</span></code> (double)</dt><dd><p>The cost the vessel loses over the stage.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">cost_lost</span></code> (<code class="docutils literal notranslate"><span class="pre">double</span></code>)</dt><dd><p>The cost the vessel loses over the stage.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">start_part_count</span></code> (int32)</dt><dd><p>The number of parts at the start of the stage.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">start_part_count</span></code> (<code class="docutils literal notranslate"><span class="pre">int32</span></code>)</dt><dd><p>The number of parts at the start of the stage.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">dropped_part_count</span></code> (int32)</dt><dd><p>The number of parts the stage drops.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">dropped_part_count</span></code> (<code class="docutils literal notranslate"><span class="pre">int32</span></code>)</dt><dd><p>The number of parts the stage drops.</p>
 </dd>
 </dl>
 </section>

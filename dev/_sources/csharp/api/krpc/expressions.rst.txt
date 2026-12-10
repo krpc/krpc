@@ -2200,6 +2200,26 @@ assembled and run.
       A structure defined by a service.
 
 
+   .. enumerator:: Event
+
+      An event.
+
+
+   .. enumerator:: ProcedureCall
+
+      A call of a procedure.
+
+
+   .. enumerator:: Stream
+
+      A stream.
+
+
+   .. enumerator:: Services
+
+      The definitions of the services, for client libraries.
+
+
    .. enumerator:: Tuple
 
       A tuple, with the types of its values in :prop:`Type.Types`.

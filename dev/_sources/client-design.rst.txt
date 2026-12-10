@@ -72,7 +72,11 @@ strings or as enumerations of the client. C-nano is the exception, as its
 
 A call form returns a ``Call`` or a ``CallTemplate`` of the client, each a ``Procedure``.
 ``Expression.Call`` takes a ``Procedure``, which has no accessors. The C++ ``Call<T>`` also
-carries its result type. ``KRPC.GetServices`` still returns a message in every client.
+carries its result type.
+
+``KRPC.Services`` gives user code the service definitions as structures of the ``KRPC`` service.
+``KRPC.GetServices`` returns the same definitions as a ``Services`` message. It is internal, as a
+client needs the layout of the structures before it can decode them.
 
 The generated stubs call a runtime API that names messages, such as the encoder and the function
 that invokes a procedure. It is public, as the stubs are in another package or assembly, and it is
