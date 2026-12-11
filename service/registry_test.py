@@ -15,6 +15,8 @@ import changelog
 
 REGISTRY = json.loads(Path("service/registry.json").read_text(encoding="utf-8"))
 SERVICES = REGISTRY["services"]
+# The services that keep a changelog, the removed ones included
+CHANGELOG_SERVICES = SERVICES + REGISTRY["removed_services"]
 MODS = {mod["name"]: mod for mod in REGISTRY["mods"]}
 CORE_SERVICES = {"KRPC", "StdLib"}
 BY_NAME = {service["name"]: service for service in SERVICES}
@@ -90,7 +92,7 @@ class TestRegistry(unittest.TestCase):
         index = Path("CHANGELOG.md").read_text(encoding="utf-8")
         linked = re.findall(r"\]\((service/[^/]+)/CHANGELOG\.md\)", index)
         self.assertEqual(
-            ["service/" + service["package"] for service in SERVICES], linked
+            ["service/" + service["package"] for service in CHANGELOG_SERVICES], linked
         )
 
     def test_changelog_components(self):
@@ -101,9 +103,13 @@ class TestRegistry(unittest.TestCase):
         ]
         expected = [
             ("service/" + service["package"], service["title"] + " service")
-            for service in SERVICES
+            for service in CHANGELOG_SERVICES
         ]
         self.assertEqual(expected, components)
+
+    def test_ids_are_not_reused(self):
+        ids = [service["id"] for service in CHANGELOG_SERVICES]
+        self.assertEqual(len(ids), len(set(ids)))
 
 
 class TestMods(unittest.TestCase):

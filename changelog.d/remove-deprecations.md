@@ -21,3 +21,8 @@
 ## tools/krpctools
 
 - **Breaking:** Remove the `--ksp` option of `krpc-clientgen`. Use `--reference-dir`
+
+## service/LiDAR
+
+- **Breaking:** Remove the `LIDAR` service. Use `SpaceCenter.RaycastDistance`, and delete
+  `GameData/kRPC/KRPC.LiDAR.dll` from an install upgraded by hand

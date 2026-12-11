@@ -672,7 +672,6 @@ API = [
         "orbit",
         "api/drawing/DrawingExample",
         "api/krpc/KRPCExample",
-        "api/lidar/RaycastExample",
         "api/space-center/SpaceCenterExample",
         "api/ui/UIExample",
     ),

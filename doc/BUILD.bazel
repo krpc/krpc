@@ -10,7 +10,7 @@ load("//doc:changelog.bzl", "changeloggen")
 load("//doc:check_documented.bzl", "check_documented_test")
 load("//doc:macros.bzl", "api_toctree")
 load("//doc:mods.bzl", "mod_services_rst", "mods_rst", "supported_mods_rst", "tested_mods_rst")
-load("//service:registry.bzl", "MODS", "SERVICES", "TESTED_MODS")
+load("//service:registry.bzl", "MODS", "REMOVED_SERVICES", "SERVICES", "TESTED_MODS")
 load("//tools/build:cpp.bzl", "clang_format_test", "clang_tidy_test")
 load("//tools/build:image.bzl", "png_images")
 load("//tools/build:lua.bzl", "lua_luacheck_test")
@@ -160,7 +160,7 @@ changeloggen(
     out = "src/changelog.rst",
     changelogs = [
         "//server:CHANGELOG.md",
-    ] + ["//service/%s:CHANGELOG.md" % s.package for s in SERVICES] + [
+    ] + ["//service/%s:CHANGELOG.md" % s.package for s in SERVICES + REMOVED_SERVICES] + [
         "//client/cnano:CHANGELOG.md",
         "//client/csharp:CHANGELOG.md",
         "//client/cpp:CHANGELOG.md",
