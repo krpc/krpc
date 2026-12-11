@@ -306,6 +306,17 @@ class TestPartsEngine(EngineTestBase, TestCase):
         engine = self.get_engine("liquidEngine3.v2")  # LV-909 "Terrier"
         self.assertFalse(engine.has_fuel)
 
+    def test_propellant_totals(self):
+        # The totals are read without the engines ever having been activated
+        engine = self.get_engine("liquidEngine")  # LV-T30 "Reliant"
+        for propellant in engine.propellants:
+            available = propellant.total_resource_available
+            self.assertGreater(available, 0)
+            self.assertGreaterEqual(propellant.total_resource_capacity, available)
+        engine = self.get_engine("liquidEngine3.v2")  # LV-909 "Terrier"
+        for propellant in engine.propellants:
+            self.assertEqual(0, propellant.total_resource_available)
+
     def test_flameout(self):
         engine = self.get_engine("liquidEngine")  # LV-T30 "Reliant"
         self.assertFalse(engine.flameout)
@@ -964,6 +975,17 @@ class TestPartsEngineEditor(EditorCraft, EngineTestBase, TestCase):
         self.assert_flight_only(
             engine, "active", "thrust", "max_thrust", "specific_impulse", "flameout"
         )
+
+    def test_propellants(self):
+        engine = self.get_engine("liquidEngine")  # LV-T30 "Reliant"
+        propellants = engine.propellants
+        self.assertEqual(propellants, engine.propellants)
+        self.assertCountEqual(["LiquidFuel", "Oxidizer"], [x.name for x in propellants])
+        ratios = {x.name: x.ratio for x in propellants}
+        self.assertAlmostEqual(9.0 / 11.0, ratios["LiquidFuel"] / ratios["Oxidizer"])
+        for propellant in propellants:
+            self.assertFalse(propellant.ignore_for_isp)
+            self.assert_flight_only(propellant, "total_resource_available")
 
     def test_thrusters(self):
         engine = self.get_engine("liquidEngine2")  # LV-T45 "Swivel"
