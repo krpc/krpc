@@ -11,10 +11,6 @@
 
 - **Breaking:** Limit `Camera.Image` to flight (#1501)
 
-## service/LiDAR
-
-- **Breaking:** Limit `Laser.Cloud` to flight (#1501)
-
 ## service/RemoteTech
 
 - **Breaking:** Limit `Antenna.HasConnection` and `Antenna.TargetVessel` to flight (#1501)

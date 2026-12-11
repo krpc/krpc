@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import reprlib
 import threading
-import warnings
 from collections.abc import Callable, Iterable
 from types import TracebackType
 from typing import TYPE_CHECKING, Any, TypeGuard, TypeVar, cast
@@ -287,17 +286,6 @@ class Connection:
             and isinstance(name, str)
             and hasattr(owner, "_build_call__" + name)
         )
-
-    def stream(
-        self, func: Callable[..., object] | Expression, *args: object, **kwargs: object
-    ) -> Stream:
-        """Deprecated. Use add_stream in a with statement."""
-        warnings.warn(
-            "Connection.stream is deprecated: use add_stream in a with statement",
-            DeprecationWarning,
-            stacklevel=2,
-        )
-        return self.add_stream(func, *args, **kwargs)
 
     def compile(self, func: Callable[..., object] | Expression) -> Expression:
         """Compile a Python function or lambda into a server side function, a

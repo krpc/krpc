@@ -32,7 +32,6 @@ CONNECTION_MEMBERS = frozenset(
         "get_call_template",
         "remove_stream_update_callback",
         "run",
-        "stream",
         "stream_update_condition",
         "wait_for_stream_update",
     ]

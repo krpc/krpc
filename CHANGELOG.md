@@ -22,12 +22,12 @@ component's unreleased section.
 - [InfernalRobotics](service/InfernalRobotics/CHANGELOG.md)
 - [KerbalAlarmClock](service/KerbalAlarmClock/CHANGELOG.md)
 - [KerbalEngineerRedux](service/KerbalEngineerRedux/CHANGELOG.md)
-- [LiDAR](service/LiDAR/CHANGELOG.md)
 - [MechJeb](service/MechJeb/CHANGELOG.md)
 - [RasterPropMonitor](service/RasterPropMonitor/CHANGELOG.md)
 - [RemoteTech](service/RemoteTech/CHANGELOG.md)
 - [ScanSat](service/ScanSat/CHANGELOG.md)
 - [Trajectories](service/Trajectories/CHANGELOG.md)
+- [LiDAR](service/LiDAR/CHANGELOG.md)
 
 ## Clients
 

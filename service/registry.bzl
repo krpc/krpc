@@ -1,6 +1,6 @@
 " the KSP services, and the mods they wrap or support "
 
-def service(name, id, title, description, doc, deps = [], mods = [], supports = [], package = None):
+def service(name, id, title, description, doc, deps = [], mods = [], supports = []):
     """An entry of SERVICES.
 
     Args:
@@ -15,7 +15,6 @@ def service(name, id, title, description, doc, deps = [], mods = [], supports = 
         whether the mod is installed.
       supports: The mods the service supports without wrapping them, by their names in MODS. Its
         <mod>Available property reports whether each one is installed.
-      package: The service's directory under service/, where it differs from the name.
 
     Returns:
       The entry.
@@ -29,8 +28,22 @@ def service(name, id, title, description, doc, deps = [], mods = [], supports = 
         deps = deps,
         mods = mods,
         supports = supports,
-        package = package or name,
+        package = name,
     )
+
+def removed_service(name, id, title, package):
+    """An entry of REMOVED_SERVICES.
+
+    Args:
+      name: The service's name, as clients called it.
+      id: The service's id, which no other service takes.
+      title: The service's name in the changelog.
+      package: The directory under service/ that holds the service's changelog.
+
+    Returns:
+      The entry.
+    """
+    return struct(name = name, id = id, title = title, package = package)
 
 # The services of the core, which a service can name in its deps
 CORE_SERVICES = ["KRPC", "StdLib"]
@@ -123,16 +136,6 @@ SERVICES = [
         mods = ["KerbalEngineerRedux"],
     ),
     service(
-        name = "LIDAR",
-        id = 10,
-        title = "LIDAR",
-        description = "LiDAR API for kRPC",
-        doc = "lidar",
-        deps = ["SpaceCenter"],
-        mods = ["LiDAR"],
-        package = "LiDAR",
-    ),
-    service(
         name = "MechJeb",
         id = 14,
         title = "MechJeb",
@@ -177,6 +180,12 @@ SERVICES = [
         deps = ["SpaceCenter"],
         mods = ["Trajectories"],
     ),
+]
+
+# The removed services. Each keeps its changelog, listed after those of the services, and its id
+# is not reused
+REMOVED_SERVICES = [
+    removed_service(name = "LIDAR", id = 10, title = "LIDAR", package = "LiDAR"),
 ]
 
 def mod(name, versions, title = None, repo = None, assembly = None):
@@ -420,13 +429,6 @@ MODS = [
     ),
 
     # The mods the services wrap
-    # No version is pinned, as the LIDAR service has no in-game tests
-    mod(
-        name = "LiDAR",
-        repo = "nullprofile/LaserDist",
-        assembly = "LiDAR",
-        versions = [],
-    ),
     mod(
         name = "RemoteTech",
         repo = "RemoteTechnologiesGroup/RemoteTech",

@@ -34,7 +34,6 @@ SHIPPED_MODULES = {
     "InfernalRobotics": "krpc.ksp.infernalrobotics",
     "KerbalAlarmClock": "krpc.ksp.kerbalalarmclock",
     "RemoteTech": "krpc.ksp.remotetech",
-    "LIDAR": "krpc.ksp.lidar",
     "DockingCamera": "krpc.ksp.dockingcamera",
     "Trajectories": "krpc.ksp.trajectories",
     "MechJeb": "krpc.ksp.mechjeb",

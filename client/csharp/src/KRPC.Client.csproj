@@ -92,9 +92,6 @@
     <Compile Include="$(bazel-bin)\client\csharp\Services\RemoteTech.cs">
       <Link>Services\RemoteTech.cs</Link>
     </Compile>
-    <Compile Include="$(bazel-bin)\client\csharp\Services\LIDAR.cs">
-      <Link>Services\LIDAR.cs</Link>
-    </Compile>
     <Compile Include="$(bazel-bin)\client\csharp\Services\DockingCamera.cs">
       <Link>Services\DockingCamera.cs</Link>
     </Compile>

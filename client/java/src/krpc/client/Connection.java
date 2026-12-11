@@ -13,7 +13,6 @@ import java.net.UnknownHostException;
 import java.nio.file.Paths;
 import java.time.Duration;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -764,9 +763,9 @@ public class Connection implements AutoCloseable {
 
   /**
    * Create a stream for a call to a service procedure or a static method. The call runs on this
-   * connection, so the arguments of a static method leave out its connection. Passing the
-   * connection first is deprecated. A method with no return value runs on each update for its
-   * effects, and the stream's value is null, as a {@code Stream<Void>}.
+   * connection, so the arguments of a static method leave out its connection. A method with no
+   * return value runs on each update for its effects, and the stream's value is null, as a
+   * {@code Stream<Void>}.
    *
    * @param clazz
    *            The service, or the class containing the static method.
@@ -778,9 +777,9 @@ public class Connection implements AutoCloseable {
    * @return A stream object.
    */
   public <T> Stream<T> addStream(Class<?> clazz, String method, Object... args) {
-    MethodMatch match = getMethodByName(clazz, true, method, args);
-    KRPC.ProcedureCall call = getCall(match.method, null, match.args);
-    return new Stream<T>(this, streamedType(match.method), call);
+    Method procedure = getMethodByName(clazz, true, method, args);
+    KRPC.ProcedureCall call = getCall(procedure, null, args);
+    return new Stream<T>(this, streamedType(procedure), call);
   }
 
   /**
@@ -797,9 +796,8 @@ public class Connection implements AutoCloseable {
    * @return A stream object.
    */
   public <T> Stream<T> addStream(RemoteObject instance, String method, Object... args) {
-    MethodMatch match = getMethodByName(instance.getClass(), false, method, args);
-    return new Stream<T>(
-        this, streamedType(match.method), getCall(match.method, instance, match.args));
+    Method procedure = getMethodByName(instance.getClass(), false, method, args);
+    return new Stream<T>(this, streamedType(procedure), getCall(procedure, instance, args));
   }
 
   /**
@@ -1040,8 +1038,7 @@ public class Connection implements AutoCloseable {
    * @return The call.
    */
   public Call getCall(Class<?> clazz, String method, Object... args) {
-    MethodMatch match = getMethodByName(clazz, true, method, args);
-    return new Call(getCall(match.method, null, match.args));
+    return new Call(getCall(getMethodByName(clazz, true, method, args), null, args));
   }
 
   /**
@@ -1057,8 +1054,8 @@ public class Connection implements AutoCloseable {
    * @return The call.
    */
   public Call getCall(RemoteObject instance, String method, Object... args) {
-    MethodMatch match = getMethodByName(instance.getClass(), false, method, args);
-    return new Call(getCall(match.method, instance, match.args));
+    return new Call(
+        getCall(getMethodByName(instance.getClass(), false, method, args), instance, args));
   }
 
   private KRPC.ProcedureCall getCall(Method method, Object instance, Object... args) {
@@ -1150,21 +1147,9 @@ public class Connection implements AutoCloseable {
     }
   }
 
-  // A method found by name, and the arguments of the call to it
-  private static final class MethodMatch {
-    final Method method;
-    final Object[] args;
-
-    MethodMatch(Method method, Object[] args) {
-      this.method = method;
-      this.args = args;
-    }
-  }
-
   // Finds a method taking the arguments. Called on a class, the stub of a static method takes
-  // the connection first, which the arguments leave out. The deprecated form passes a connection
-  // there, which the call drops, as the call runs on this connection.
-  private MethodMatch getMethodByName(
+  // the connection first, which the arguments leave out.
+  private Method getMethodByName(
       Class<?> clazz, boolean onClass, String methodName, Object... args) {
     Method[] methods = clazz.getMethods();
     for (Method method : methods) {
@@ -1172,8 +1157,7 @@ public class Connection implements AutoCloseable {
         continue;
       }
       Class<?>[] paramTypes = method.getParameterTypes();
-      boolean stub = onClass && isStaticStub(paramTypes, method);
-      int start = stub && args.length == paramTypes.length - 1 ? 1 : 0;
+      int start = onClass && isStaticStub(paramTypes, method) ? 1 : 0;
       if (args.length != paramTypes.length - start) {
         continue;
       }
@@ -1184,13 +1168,9 @@ public class Connection implements AutoCloseable {
           break;
         }
       }
-      if (!matches) {
-        continue;
+      if (matches) {
+        return method;
       }
-      if (stub && start == 0) {
-        return new MethodMatch(method, Arrays.copyOfRange(args, 1, args.length));
-      }
-      return new MethodMatch(method, args);
     }
     String params = "";
     for (int i = 0; i < args.length; i++) {

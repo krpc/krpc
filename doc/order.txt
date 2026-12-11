@@ -820,9 +820,6 @@ SpaceCenter.Orbit.TrueAnomalyAtRadius
 SpaceCenter.Orbit.UTAtTrueAnomaly
 SpaceCenter.Orbit.TrueAnomalyAtAN
 SpaceCenter.Orbit.TrueAnomalyAtDN
-SpaceCenter.Orbit.OrbitalSpeed
-SpaceCenter.Orbit.OrbitalSpeedAt
-SpaceCenter.Orbit.OrbitalEnergy
 SpaceCenter.Orbit.ReferencePlaneNormal
 SpaceCenter.Orbit.ReferencePlaneDirection
 SpaceCenter.Orbit.RelativeInclination
@@ -1241,8 +1238,6 @@ SpaceCenter.Part.MomentOfInertia
 SpaceCenter.Part.InertiaTensor
 SpaceCenter.Part.ReferenceFrame
 SpaceCenter.Part.CenterOfMassReferenceFrame
-SpaceCenter.Part.AddForce
-SpaceCenter.Part.InstantaneousForce
 SpaceCenter.Part.Glow
 SpaceCenter.Part.AutoStrutMode
 SpaceCenter.Part.HasRealFuelsTank
@@ -2774,11 +2769,6 @@ UI.ContentSizeFit
 UI.ContentSizeFit.Unconstrained
 UI.ContentSizeFit.MinSize
 UI.ContentSizeFit.PreferredSize
-LIDAR
-LIDAR.Available
-LIDAR.Laser
-LIDAR.Laser.Part
-LIDAR.Laser.Cloud
 DockingCamera
 DockingCamera.Available
 DockingCamera.Camera

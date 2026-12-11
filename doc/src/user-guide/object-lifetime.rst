@@ -241,8 +241,8 @@ destroyed by their own removal, by the service's ``Clear``, or by a scene change
 to. The server also removes what a client created when that client disconnects.
 
 An object for something carried by a part lives as long as that part. A RemoteTech antenna, an
-Infernal Robotics servo, a LaserDist laser, a docking camera, a SCANsat scanner, and a Raster
-Prop Monitor computer or external camera are destroyed once their part is destroyed, or once the
+Infernal Robotics servo, a docking camera, a SCANsat scanner, and a Raster Prop Monitor
+computer or external camera are destroyed once their part is destroyed, or once the
 part loses the module that provides them.
 
 A MechJeb rover waypoint is destroyed once the rover autopilot's waypoints are cleared or
