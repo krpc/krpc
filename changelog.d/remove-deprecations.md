@@ -12,3 +12,8 @@
 ## client/lua
 
 - **Breaking:** Remove `krpc.platform.sleep`. Use luasocket's `socket.sleep`
+
+## client/java
+
+- **Breaking:** Stop accepting the connection as the first argument to `addStream` and `getCall`
+  for a static method
