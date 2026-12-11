@@ -598,7 +598,7 @@
 <span id="service-api-other-mods"></span><h1>Wrapping Another Mod<a class="headerlink" href="#wrapping-another-mod" title="Link to this heading">#</a></h1>
 <p>A service that wraps another mod binds to it by name as the game starts, and so runs whether or not
 the mod is installed. A subclass of <code class="docutils literal notranslate"><span class="pre">KRPC.Mods.ModAPI</span></code> holds the binding, and
-<a class="reference internal" href="#attribute-RequiresMod" title="attribute: RequiresMod"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">RequiresMod</span></code></a> names it on the service:</p>
+<a class="reference internal" href="#attribute-KRPCRequiresMod" title="attribute: KRPCRequiresMod"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCRequiresMod</span></code></a> names it on the service:</p>
 <div class="highlight-csharp notranslate"><div class="highlight"><pre><span></span><span class="k">sealed</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">WindAPI</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ModAPI</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="nf">WindAPI</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="k">base</span><span class="w"> </span><span class="p">(</span><span class="s">"Wind"</span><span class="p">,</span><span class="w"> </span><span class="s">"WindMod"</span><span class="p">)</span>
@@ -623,7 +623,7 @@ the mod is installed. A subclass of <code class="docutils literal notranslate"><
 <span class="p">}</span>
 
 <span class="na">[KRPCService (GameScene = GameScene.Flight)]</span>
-<span class="na">[RequiresMod (typeof (WindAPI))]</span>
+<span class="na">[KRPCRequiresMod (typeof (WindAPI))]</span>
 <span class="k">public</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Wind</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="na">[KRPCProperty (GameScene = GameScene.All)]</span>
@@ -653,8 +653,8 @@ log, and the kRPC Problems window names it.</p>
 <p><code class="docutils literal notranslate"><span class="pre">NotReady</span></code> gives the reason the mod cannot serve a call yet, such as before it creates its
 instance in a scene, or null once it can. Each call checks it once the integration is available.</p>
 <dl class="cs attribute">
-<dt class="sig sig-object cs" id="attribute-RequiresMod">
-<span class="sig-name descname"><span class="pre">RequiresMod</span></span><span class="w"> </span><span class="sig-paren">(</span><span class="property"><span class="k"><span class="pre">params</span></span><span class="w"> </span></span><a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Type" title="type: msdn ~&gt; System.Type"><span class="pre">Type</span></a><span class="p"><span class="pre">[]</span></span><span class="w"> </span><span class="n"><span class="pre">Types</span></span><span class="sig-paren">)</span><a class="headerlink" href="#attribute-RequiresMod" title="Link to this definition">#</a></dt>
+<dt class="sig sig-object cs" id="attribute-KRPCRequiresMod">
+<span class="sig-name descname"><span class="pre">KRPCRequiresMod</span></span><span class="w"> </span><span class="sig-paren">(</span><span class="property"><span class="k"><span class="pre">params</span></span><span class="w"> </span></span><a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Type" title="type: msdn ~&gt; System.Type"><span class="pre">Type</span></a><span class="p"><span class="pre">[]</span></span><span class="w"> </span><span class="n"><span class="pre">Types</span></span><span class="sig-paren">)</span><a class="headerlink" href="#attribute-KRPCRequiresMod" title="Link to this definition">#</a></dt>
 <dd><p>The <code class="docutils literal notranslate"><span class="pre">ModAPI</span></code> types a service, class, method or property needs, which must all be
 available. A call fails while a mod it needs is not installed, its integration failed to load
 or the mod is not ready, with the reason, such as “Wind is not available: not installed”. The
@@ -665,6 +665,10 @@ either of two mods.</p>
 definitions report the mods each procedure needs, and the API reference lists them.</p>
 <p>A static property of the service named <code class="docutils literal notranslate"><span class="pre">Available</span></code> is exempt, as it reports whether the mod
 can be used. Give it <code class="docutils literal notranslate"><span class="pre">GameScene</span> <span class="pre">=</span> <span class="pre">GameScene.All</span></code> to report this in every game scene.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The former name of this attribute, <code class="docutils literal notranslate"><span class="pre">RequiresMod</span></code>, still works and is deprecated.</p>
+</div>
 </dd></dl>
 
 <p>A member with a fallback for when the mod is missing calls <code class="docutils literal notranslate"><span class="pre">ModAPI.Get&lt;WindAPI&gt;</span> <span class="pre">().CheckInstalled</span>

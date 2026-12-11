@@ -1320,9 +1320,9 @@ is assigned a default value of <code class="docutils literal notranslate"><span 
 
 <section id="game-scenes-and-required-mods">
 <span id="service-api-availability"></span><h2>Game Scenes and Required Mods<a class="headerlink" href="#game-scenes-and-required-mods" title="Link to this heading">#</a></h2>
-<p>A member’s <a class="reference internal" href="game-scenes.html#service-api-game-scenes"><span class="std std-ref">game scenes</span></a> and <a class="reference internal" href="other-mods.html#attribute-RequiresMod" title="attribute: RequiresMod"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">RequiresMod</span></code></a> mods come from
-the nearest attribute that sets them. Here <code class="docutils literal notranslate"><span class="pre">Beacon</span></code> is available in flight, and <code class="docutils literal notranslate"><span class="pre">Buoy</span></code> and
-<code class="docutils literal notranslate"><span class="pre">Stake</span></code> derive from it:</p>
+<p>A member’s <a class="reference internal" href="game-scenes.html#service-api-game-scenes"><span class="std std-ref">game scenes</span></a> and <a class="reference internal" href="other-mods.html#attribute-KRPCRequiresMod" title="attribute: KRPCRequiresMod"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCRequiresMod</span></code></a> mods come
+from the nearest attribute that sets them. Here <code class="docutils literal notranslate"><span class="pre">Beacon</span></code> is available in flight, and <code class="docutils literal notranslate"><span class="pre">Buoy</span></code>
+and <code class="docutils literal notranslate"><span class="pre">Stake</span></code> derive from it:</p>
 <div class="highlight-csharp notranslate"><div class="highlight"><pre><span></span><span class="na">[KRPCService (GameScene = GameScene.Editor)]</span>
 <span class="k">public</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Survey</span><span class="w"> </span><span class="p">{</span>
 <span class="p">}</span>
@@ -1373,8 +1373,8 @@ service procedure starts at the class or service that declares it.</p>
 <p>Game scenes and mods take the same walk, separately. A class that sets one takes the other from
 further out. A class that sets mods replaces those of its base classes. List the base classes’
 mods as well where its members need them.</p>
-<p>A <a class="reference internal" href="other-mods.html#attribute-RequiresMod" title="attribute: RequiresMod"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">RequiresMod</span></code></a> that the walk never reads is an error, which the server reports when it
-loads the service. On a class it takes effect only on a service, a <a class="reference internal" href="#attribute-KRPCClass" title="attribute: KRPCClass"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCClass</span></code></a>, a base
+<p>A <a class="reference internal" href="other-mods.html#attribute-KRPCRequiresMod" title="attribute: KRPCRequiresMod"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCRequiresMod</span></code></a> that the walk never reads is an error, which the server reports when
+it loads the service. On a class it takes effect only on a service, a <a class="reference internal" href="#attribute-KRPCClass" title="attribute: KRPCClass"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCClass</span></code></a>, a base
 class of one, or a static class of extension members. On a method or property it takes effect only
 on a member with <a class="reference internal" href="#attribute-KRPCProcedure" title="attribute: KRPCProcedure"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCProcedure</span></code></a>, <a class="reference internal" href="#attribute-KRPCMethod" title="attribute: KRPCMethod"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCMethod</span></code></a> or <a class="reference internal" href="#attribute-KRPCProperty" title="attribute: KRPCProperty"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCProperty</span></code></a>.</p>
 </section>

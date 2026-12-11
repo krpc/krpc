@@ -45,7 +45,7 @@ Server
 
   * Add ``Category`` to ``KRPCException``, which sets the HTTP status code for the exception (:issue:`1429`)
   * :breaking:`Breaking` Move ``ModAPI``, ``ModBinder``, ``MemberBinder`` and the other mod integration types from the ``KRPC.Utils`` namespace to ``KRPC.Mods`` (:issue:`1439`)
-  * :breaking:`Breaking` Report an error for a ``RequiresMod`` that no availability check reads, such as one on a method without ``KRPCMethod`` (:issue:`1459`)
+  * :breaking:`Breaking` Report an error for a ``KRPCRequiresMod`` that no availability check reads, such as one on a method without ``KRPCMethod`` (:issue:`1459`)
   * :breaking:`Breaking` Write a procedure that takes several ticks as an ``Operation``, an iterator of steps the server runs, in place of throwing ``YieldException`` (:issue:`1468`)
   * Write a property getter that takes several ticks as an ``Operation<T>`` (:issue:`1468`)
   * Add ``KRPCPropertySetter``, for a property setter that takes several ticks (:issue:`1468`)
@@ -184,6 +184,7 @@ Server
 * :breaking:`Breaking` Group the members of each service in the ``Services`` message into procedures, properties and the members of each class, and give a class's base as a ``Type`` (:issue:`1489`)
 * :breaking:`Breaking` Return the service definitions from ``KRPC.GetServices`` as the bytes of a ``Services`` message, and a stream id from ``KRPC.AddStream`` and ``KRPC.AddFunctionStream`` as a ``uint64`` (:issue:`1489`)
 * :breaking:`Breaking` Remove the ``STREAM`` and ``SERVICES`` type codes (:issue:`1489`)
+* :deprecated:`Deprecated` Rename the ``RequiresMod`` attribute to ``KRPCRequiresMod`` (:issue:`1494`)
 
 
 SpaceCenter service
