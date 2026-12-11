@@ -35,6 +35,14 @@ namespace KRPC.SpaceCenter.Services.Parts
         }
 
         /// <summary>
+        /// Set an axis field of the servo through the field, which runs its change handler.
+        /// </summary>
+        protected static void SetAxisField (BaseAxisField field, float value)
+        {
+            field.SetValue (value, field.module);
+        }
+
+        /// <summary>
         /// The state of the part carrying the servo, or destroyed once that part
         /// loses the module.
         /// </summary>

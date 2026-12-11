@@ -11,6 +11,14 @@ namespace KRPC.SpaceCenter.Services.Parts
     [KRPCClass (Service = "SpaceCenter")]
     public abstract class DeployablePart : Equatable<DeployablePart>
     {
+        // Extend and Retract also move the symmetry counterparts in the editor, and in flight
+        // for a module that sets eventsInSymmwtryAlways. An antenna's Extend checks the
+        // pressure first, so flight keeps them
+        static readonly Action<ModuleDeployablePart> doExtend =
+            Accessor.Method<Action<ModuleDeployablePart>> (typeof (ModuleDeployablePart), "DoExtend");
+        static readonly Action<ModuleDeployablePart> doRetract =
+            Accessor.Method<Action<ModuleDeployablePart>> (typeof (ModuleDeployablePart), "DoRetract");
+
         /// <summary>
         /// Create a deployable part.
         /// </summary>
@@ -33,6 +41,19 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// Deploy or retract the part, which can deploy.
         /// </summary>
         protected abstract void Deploy (bool value);
+
+        /// <summary>
+        /// Deploy or retract a stock deployable module, on this part alone in the editor.
+        /// </summary>
+        protected static void DeployModule (ModuleDeployablePart module, bool value)
+        {
+            if (HighLogic.LoadedSceneIsEditor)
+                (value ? doExtend : doRetract) (module);
+            else if (value)
+                module.Extend ();
+            else
+                module.Retract ();
+        }
 
         /// <summary>
         /// The part object for this deployable part.

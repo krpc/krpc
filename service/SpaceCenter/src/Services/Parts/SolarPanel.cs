@@ -111,10 +111,8 @@ namespace KRPC.SpaceCenter.Services.Parts
         {
             if (curved != null)
                 (value ? curved.Deploy : curved.Retract) (InternalModule);
-            else if (value)
-                InternalPanel.Extend ();
             else
-                InternalPanel.Retract ();
+                DeployModule (InternalPanel, value);
         }
 
         /// <summary>

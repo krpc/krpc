@@ -40,10 +40,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         public float TargetRPM
         {
             get { return InternalServo.rpmLimit; }
-            set {
-                var axisField = rpmLimitAxisField (InternalServo);
-                axisField.SetValue(value, axisField.module);
-            }
+            set { SetAxisField (rpmLimitAxisField (InternalServo), value); }
         }
 
         /// <summary>

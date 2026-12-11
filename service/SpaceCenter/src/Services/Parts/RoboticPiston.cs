@@ -40,7 +40,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         public float TargetExtension
         {
             get { return InternalServo.targetExtension; }
-            set { SetExtension(value); }
+            set { SetAxisField (targetExtensionAxisField (InternalServo), value); }
         }
 
         /// <summary>
@@ -87,13 +87,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <inheritdoc />
         protected override void SetTargetHome ()
         {
-            SetExtension (InternalServo.launchPosition);
-        }
-
-        void SetExtension (float value)
-        {
-            var field = targetExtensionAxisField (InternalServo);
-            field.SetValue (value, field.module);
+            SetAxisField (targetExtensionAxisField (InternalServo), InternalServo.launchPosition);
         }
     }
 }

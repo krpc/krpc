@@ -566,7 +566,6 @@ namespace KRPC.SpaceCenter.Services.Parts
         public IDictionary<string, float> PropellantRatios {
             get
             {
-                UpdateConnectedResources();
                 var max = InternalRCS.propellants.Max (p => p.ratio);
                 return InternalRCS.propellants.ToDictionary (p => p.name, p => p.ratio / max);
             }

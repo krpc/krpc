@@ -180,20 +180,33 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// </summary>
         [KRPCProperty]
         public bool Shielded {
-            get { return HasShield && State == DockingPortState.Shielded; }
+            get {
+                var shield = InternalShield;
+                if (shield == null)
+                    return false;
+                if (Part.InternalPart.vessel != null)
+                    return State == DockingPortState.Shielded;
+                // A port in the editor has no vessel to give it a state. Its shield is closed
+                // at the start of its animation
+                return shield.aniState != ModuleAnimateGeneric.animationStates.MOVING && shield.animTime < 1f;
+            }
             set {
-                // Don't do anything if there is no shield
-                if (!HasShield)
+                // Don't do anything if there is no shield, or it is moving
+                var shield = InternalShield;
+                if (shield == null || shield.aniState == ModuleAnimateGeneric.animationStates.MOVING)
                     return;
-                var state = State;
-                // Don't do anything if we are aren't in a state where the shield can be opened or closed
-                if (state != DockingPortState.Shielded && state != DockingPortState.Ready)
-                    return;
+                // Don't do anything if the port is docked or docking. A port in the editor has
+                // no vessel, and is never docked
+                if (Part.InternalPart.vessel != null) {
+                    var state = State;
+                    if (state != DockingPortState.Shielded && state != DockingPortState.Ready)
+                        return;
+                }
                 // A single event toggles the shield open or closed. It is looked up by id,
                 // the name of the method implementing it, which the game does not translate,
                 // unlike the display name shown on the button
                 if (value != Shielded)
-                    InternalShield.Events ["Toggle"].Invoke ();
+                    shield.Events ["Toggle"].Invoke ();
             }
         }
 
