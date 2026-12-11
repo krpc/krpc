@@ -138,6 +138,42 @@ namespace KRPC.Test.Service
         {
             return 47;
         }
+
+        // A getter that takes the service's mod, and a setter that needs OtherTestMod in its place
+        [KRPCProperty]
+        public static int Tuning {
+            get { return 48; }
+            [KRPCRequiresMod (typeof (OtherTestMod))]
+            set { }
+        }
+
+        // A getter that needs SecondTestMod in place of the property's mod, and a setter that
+        // takes the property's
+        [KRPCProperty]
+        [KRPCRequiresMod (typeof (OtherTestMod))]
+        public static int Trim {
+            [KRPCRequiresMod (typeof (SecondTestMod))]
+            get { return 49; }
+        }
+
+        [KRPCPropertySetter (nameof (Trim))]
+        public static Operation SetTrim (int value)
+        {
+            return Operation.Of ();
+        }
+
+        // A setter operation that needs OtherTestMod in place of the service's mod
+        [KRPCProperty]
+        public static int Gain {
+            get { return 50; }
+        }
+
+        [KRPCPropertySetter (nameof (Gain))]
+        [KRPCRequiresMod (typeof (OtherTestMod))]
+        public static Operation SetGain (int value)
+        {
+            return Operation.Of ();
+        }
     }
 
     [KRPCClass (Service = "TestServiceMod")]
@@ -186,11 +222,6 @@ namespace KRPC.Test.Service
         [KRPCRequiresMod]
         public static void NoMods ()
         {
-        }
-
-        public static int AccessorTagged {
-            [KRPCRequiresMod (typeof (TestMod))]
-            get { return 0; }
         }
     }
 }

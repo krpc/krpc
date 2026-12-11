@@ -706,6 +706,9 @@ property's:
    * - Game scenes
      - **GameScene** on :cs:attr:`KRPCProperty`
      - **GetterGameScene** or **SetterGameScene** on :cs:attr:`KRPCProperty`
+   * - Mods
+     - :cs:attr:`KRPCRequiresMod` on the property
+     - :cs:attr:`KRPCRequiresMod` on the accessor
    * - Not streamable
      - :cs:attr:`KRPCNotStreamable` on the property
      - :cs:attr:`KRPCNotStreamable` on the accessor
@@ -771,7 +774,8 @@ mods as well where its members need them.
 A :cs:attr:`KRPCRequiresMod` that the walk never reads is an error, which the server reports when
 it loads the service. On a class it takes effect only on a service, a :cs:attr:`KRPCClass`, a base
 class of one, or a static class of extension members. On a method or property it takes effect only
-on a member with :cs:attr:`KRPCProcedure`, :cs:attr:`KRPCMethod` or :cs:attr:`KRPCProperty`.
+on a member with :cs:attr:`KRPCProcedure`, :cs:attr:`KRPCMethod` or :cs:attr:`KRPCProperty`, an
+accessor of a :cs:attr:`KRPCProperty`, or a :cs:attr:`KRPCPropertySetter` method.
 
 .. _service-api-nullable-positions:
 

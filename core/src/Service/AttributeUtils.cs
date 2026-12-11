@@ -258,18 +258,14 @@ namespace KRPC.Service
         }
 
         /// <summary>
-        /// Get the mod integrations the given property requires, as
-        /// <see cref="GetRequiredMod"/>. Throws an exception if an accessor of the property
-        /// has a KRPCRequiresMod attribute, as only the property's own attributes apply.
+        /// Get the mod integrations the given accessor of a property requires: from the
+        /// accessor's KRPCRequiresMod attributes, then the property's, then
+        /// <paramref name="inherited"/>. The accessor is the get or set accessor, or the
+        /// KRPCPropertySetter method.
         /// </summary>
-        public static ModRequirement GetPropertyRequiredMod (PropertyInfo property, ModRequirement inherited)
+        public static ModRequirement GetPropertyRequiredMod (PropertyInfo property, MethodInfo accessor, ModRequirement inherited)
         {
-            foreach (var accessor in property.GetAccessors (true)) {
-                if (Reflection.GetAttributes<KRPCRequiresModAttribute> (accessor).Any ())
-                    throw new ServiceException (
-                        "KRPCRequiresMod on an accessor of " + property.Name + ", in place of on the property");
-            }
-            return GetRequiredMod (property, inherited);
+            return GetRequiredMod (accessor, GetRequiredMod (property, inherited));
         }
 
         static ModAPI GetModAPI (ICustomAttributeProvider member, Type type)

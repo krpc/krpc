@@ -89,7 +89,7 @@ namespace KRPC.Service.Scanner
             RemoveUnavailableMembers (signatures, errors);
             CheckRequiresModHasEffect (errors);
             CheckPropertySettersHaveEffect (errors);
-            CheckNotStreamableHasEffect (errors);
+            CheckMemberAttributeHasEffect<KRPCNotStreamableAttribute> (errors);
 
             var classes = ClassesByType (signatures);
             SetSubclassAvailability (signatures, classes);
@@ -332,7 +332,8 @@ namespace KRPC.Service.Scanner
         /// <summary>
         /// Report each KRPCRequiresMod attribute in a public type that no availability check reads:
         /// on a class that is not a service, a KRPCClass, a base class of one or a class of
-        /// extension members, and on a method or property that is not an RPC.
+        /// extension members, and on a method or property that is neither an RPC nor a
+        /// KRPCPropertySetter.
         /// </summary>
         static void CheckRequiresModHasEffect (IList<ScanError> errors)
         {
@@ -342,31 +343,30 @@ namespace KRPC.Service.Scanner
                     HandleError (errors, null, "KRPCRequiresMod on " + type + " has no effect, as it is not a service, " +
                                  "a KRPCClass, a base class of a KRPCClass, or a class of extension members");
             }
-            foreach (var member in Reflection.GetMembersWith<KRPCRequiresModAttribute> ()) {
-                if (member.DeclaringType.IsPublicType () && !IsRPC (member))
-                    HandleError (errors, null, "KRPCRequiresMod on " + member.DeclaringType + "." + member.Name +
-                                 " has no effect, as it is not a KRPCProcedure, a KRPCMethod or a KRPCProperty");
-            }
+            CheckMemberAttributeHasEffect<KRPCRequiresModAttribute> (errors);
         }
 
         /// <summary>
-        /// Report each KRPCNotStreamable attribute in a public type on a method or property that
+        /// Report each attribute of the given type in a public type on a method or property that
         /// is neither an RPC nor a KRPCPropertySetter.
         /// </summary>
-        static void CheckNotStreamableHasEffect (IList<ScanError> errors)
+        static void CheckMemberAttributeHasEffect<TAttribute> (IList<ScanError> errors)
+            where TAttribute : Attribute
         {
-            foreach (var member in Reflection.GetMembersWith<KRPCNotStreamableAttribute> ()) {
-                if (member.DeclaringType.IsPublicType () && !NotStreamableHasEffect (member))
-                    HandleError (errors, null, "KRPCNotStreamable on " + member.DeclaringType + "." + member.Name +
+            var name = typeof (TAttribute).Name.Substring (0, typeof (TAttribute).Name.Length - "Attribute".Length);
+            foreach (var member in Reflection.GetMembersWith<TAttribute> ()) {
+                if (member.DeclaringType.IsPublicType () && !MemberAttributesHaveEffect (member))
+                    HandleError (errors, null, name + " on " + member.DeclaringType + "." + member.Name +
                                  " has no effect, as it is not a KRPCProcedure, a KRPCMethod, a KRPCProperty " +
                                  "or a KRPCPropertySetter");
             }
         }
 
         /// <summary>
-        /// Whether the scanner reads a KRPCNotStreamable on the given method or property.
+        /// Whether the scanner reads a KRPCRequiresMod or a KRPCNotStreamable on the given method
+        /// or property: an RPC, an accessor of a KRPCProperty, or a KRPCPropertySetter.
         /// </summary>
-        internal static bool NotStreamableHasEffect (MemberInfo member)
+        internal static bool MemberAttributesHaveEffect (MemberInfo member)
         {
             return IsRPC (member) || Reflection.HasAttribute<KRPCPropertySetterAttribute> (member);
         }

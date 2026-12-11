@@ -191,11 +191,29 @@ namespace KRPC.Test.Service
         }
 
         [Test]
-        public void AccessorTagged ()
+        public void Accessor ()
         {
-            var error = Assert.Throws<ServiceException> (
-                () => AttributeUtils.GetPropertyRequiredMod (typeof (InvalidRequiresMod).GetProperty ("AccessorTagged"), null));
-            Assert.AreEqual ("KRPCRequiresMod on an accessor of AccessorTagged, in place of on the property", error.Message);
+            TestMod.Load (true);
+            CheckValue (48, Run ("get_Tuning"));
+            CheckError ("OtherTestMod is not available: not installed", Run ("set_Tuning", new Argument (0, 1)));
+        }
+
+        [Test]
+        public void AccessorInPlaceOfTheProperty ()
+        {
+            TestMod.Load (true);
+            CheckValue (49, Run ("get_Trim"));
+            CheckError ("OtherTestMod is not available: not installed", Run ("set_Trim", new Argument (0, 1)));
+            SecondTestMod.Unready = "not ready";
+            CheckError ("SecondTestMod is not ready: not ready", Run ("get_Trim"));
+        }
+
+        [Test]
+        public void PropertySetterMethod ()
+        {
+            TestMod.Load (true);
+            CheckValue (50, Run ("get_Gain"));
+            CheckError ("OtherTestMod is not available: not installed", Run ("set_Gain", new Argument (0, 1)));
         }
 
         [Test]

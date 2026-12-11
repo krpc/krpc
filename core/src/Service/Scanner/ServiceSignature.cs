@@ -219,7 +219,7 @@ namespace KRPC.Service.Scanner
                 AttributeUtils.GetPropertyId (property, isSetter), property.GetDocumentation (), handler,
                 AttributeUtils.GetPropertyGameScene(property, gameScene, isSetter),
                 deprecated, deprecatedReason,
-                requiredMod: GetPropertyRequiredMod (property),
+                requiredMod: GetPropertyRequiredMod (property, method),
                 notStreamable: AttributeUtils.GetPropertyNotStreamable (property, method)));
         }
 
@@ -241,14 +241,13 @@ namespace KRPC.Service.Scanner
         }
 
         /// <summary>
-        /// The mod integrations a property of the service requires. The Available property
-        /// reports whether the mod is present, so it is exempt.
+        /// The mod integrations an accessor of a property of the service requires. The Available
+        /// property reports whether the mod is present, so it is exempt.
         /// </summary>
-        ModRequirement GetPropertyRequiredMod (PropertyInfo property)
+        ModRequirement GetPropertyRequiredMod (PropertyInfo property, MethodInfo accessor)
         {
-            if (property.Name == "Available" && !Reflection.GetAttributes<KRPCRequiresModAttribute> (property).Any ())
-                return null;
-            return AttributeUtils.GetPropertyRequiredMod (property, DeclaredRequiredMods);
+            var inherited = property.Name == "Available" ? null : DeclaredRequiredMods;
+            return AttributeUtils.GetPropertyRequiredMod (property, accessor, inherited);
         }
 
         /// <summary>
@@ -379,7 +378,7 @@ namespace KRPC.Service.Scanner
                 property.GetDocumentation (), handler,
                 AttributeUtils.GetPropertyGameScene(property, Classes [cls].GameScene, isSetter),
                 deprecated, deprecatedReason,
-                requiredMod: AttributeUtils.GetPropertyRequiredMod (property, Classes [cls].RequiredMods),
+                requiredMod: AttributeUtils.GetPropertyRequiredMod (property, method, Classes [cls].RequiredMods),
                 notStreamable: AttributeUtils.GetPropertyNotStreamable (property, method)));
         }
 
