@@ -405,7 +405,7 @@ namespace KRPC.Service.Scanner
             var isSetter = TypeUtils.IsAnExtensionPropertySetter (method);
             var property = TypeUtils.GetExtensionPropertyName (method);
             var kind = isSetter ? ProcedureKind.Setter : ProcedureKind.Getter;
-            CheckOtherAccessor (ProcedureSignature.EncodeName (OtherAccessor (kind), cls, property), method);
+            CheckOtherAccessor (OtherAccessorName (kind, cls, property), method);
             return AddExtensionProcedure (kind, classType, property, AttributeUtils.GetPropertyId (method, isSetter), method);
         }
 
@@ -455,18 +455,17 @@ namespace KRPC.Service.Scanner
             // An accessor takes the other accessor of its property with it
             var procedure = Procedures [procedureName];
             if (procedure.IsProperty)
-                duplicateProcedures.Add (ProcedureSignature.EncodeName (
-                    OtherAccessor (procedure.Kind), procedure.ClassName, procedure.MemberName));
+                duplicateProcedures.Add (OtherAccessorName (procedure.Kind, procedure.ClassName, procedure.MemberName));
         }
 
-        // The getter of a setter, and the setter of a getter
-        static ProcedureKind OtherAccessor (ProcedureKind kind)
+        // The procedure name of the getter of a setter, and of the setter of a getter
+        static string OtherAccessorName (ProcedureKind kind, string cls, string property)
         {
             switch (kind) {
             case ProcedureKind.Getter:
-                return ProcedureKind.Setter;
+                return ProcedureSignature.EncodeName (ProcedureKind.Setter, cls, property);
             case ProcedureKind.Setter:
-                return ProcedureKind.Getter;
+                return ProcedureSignature.EncodeName (ProcedureKind.Getter, cls, property);
             default:
                 throw new ArgumentException (kind + " is not a property accessor");
             }
@@ -500,13 +499,32 @@ namespace KRPC.Service.Scanner
             var procedureName = ProcedureSignature.EncodeName (kind, cls, member);
             if (Procedures.ContainsKey (procedureName))
                 throw Clash (procedureName, method);
-            AddProcedure (new ProcedureSignature (
+            var procedure = new ProcedureSignature (
                 Name, kind, cls, member, id, documentation, handler,
                 availability.GameScene, deprecated, deprecatedReason,
                 requiredMod: availability.RequiredMods,
-                notStreamable: AttributeUtils.GetNotStreamable (method)));
+                notStreamable: AttributeUtils.GetNotStreamable (method));
+            if (procedure.IsProperty)
+                CheckAccessorTypes (procedure, method);
+            AddProcedure (procedure);
             extensionMembers [procedureName] = method.DeclaringType;
             return procedureName;
+        }
+
+        /// <summary>
+        /// Check that the given accessor of an extension property and the other accessor, if the
+        /// class has it, agree on the property's type and its nullability.
+        /// </summary>
+        void CheckAccessorTypes (ProcedureSignature accessor, MethodInfo method)
+        {
+            ProcedureSignature other;
+            if (!Procedures.TryGetValue (OtherAccessorName (accessor.Kind, accessor.ClassName, accessor.MemberName), out other))
+                return;
+            if (!accessor.ValueSpec.Equals (other.ValueSpec))
+                throw new ServiceException (
+                    "Extension property " + method.DeclaringType + "." + method.Name + " and the other accessor of " +
+                    Name + "." + accessor.ClassName + "." + accessor.MemberName +
+                    " differ in the property's type or its nullability");
         }
     }
 }

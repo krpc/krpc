@@ -88,6 +88,28 @@ namespace KRPC.Test.Service
             return obj.Value;
         }
 
+        [KRPCProperty (Nullable = true)]
+        public static void SetPropertyWithANullableFlag (this TestService.TestClass obj, string value)
+        {
+        }
+
+        [KRPCProperty]
+        [KRPCNullable]
+        public static void SetPropertyMarkedNullable (this TestService.TestClass obj, string value)
+        {
+        }
+
+        [KRPCProperty]
+        public static string GetPropertyWithAMismatchedSetter (this TestService.TestClass obj)
+        {
+            return obj.Value;
+        }
+
+        [KRPCProperty]
+        public static void SetPropertyWithAMismatchedSetter (this TestService.TestClass obj, [KRPCNullable] string value)
+        {
+        }
+
         [KRPCProperty (GetterGameScene = GameScene.All)]
         public static string GetPropertyWithAGetterGameScene (this TestService.TestClass obj)
         {

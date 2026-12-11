@@ -15,19 +15,13 @@ namespace KRPC.Service.KRPC
         internal PropertyInfo (string name, ProcedureSignature getter, ProcedureSignature setter) : this ()
         {
             Name = name;
-            if (getter != null) {
-                Type = new TypeInfo (getter.ReturnSpec);
-                Documentation = getter.Documentation;
+            var accessor = getter ?? setter;
+            Type = new TypeInfo (accessor.ValueSpec);
+            Documentation = accessor.Documentation;
+            if (getter != null)
                 Getter = new AccessorInfo (getter);
-            }
-            if (setter != null) {
-                // The value is the last parameter, after the instance of a class property
-                if (getter == null) {
-                    Type = new TypeInfo (setter.Parameters [setter.Parameters.Count - 1].Spec);
-                    Documentation = setter.Documentation;
-                }
+            if (setter != null)
                 Setter = new AccessorInfo (setter);
-            }
         }
 
         /// <summary>

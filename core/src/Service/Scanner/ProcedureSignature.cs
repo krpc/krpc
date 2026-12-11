@@ -230,5 +230,15 @@ namespace KRPC.Service.Scanner
                 return Kind == ProcedureKind.Getter || Kind == ProcedureKind.Setter;
             }
         }
+
+        /// <summary>
+        /// The type of the value of the property the accessor belongs to: the return type of a
+        /// getter, or the last parameter of a setter, after the instance of a class property.
+        /// </summary>
+        public TypeSpec ValueSpec {
+            get {
+                return Kind == ProcedureKind.Setter ? Parameters [Parameters.Count - 1].Spec : ReturnSpec;
+            }
+        }
     }
 }

@@ -640,7 +640,9 @@ to add functionality to the kRPC server.
    ``null``. It can be applied to a parameter of any serializable type, not only class types.
    Applied to a method it marks the return value instead. Applied to a property it marks both
    the getter's return value and the setter's argument, as ``Nullable`` on
-   :cs:attr:`KRPCProperty` does.
+   :cs:attr:`KRPCProperty` does. A property's accessors and its :cs:attr:`KRPCPropertySetter`
+   method share the property's nullability, and do not take the attribute themselves. See
+   :ref:`service-api-property-accessors`.
 
    The server enforces nullability: a call that passes ``null`` for a parameter that is not
    nullable fails with an error. A parameter is nullable if it is marked with ``KRPCNullable``,
@@ -717,7 +719,8 @@ property's:
      - **GetterId** or **SetterId** on :cs:attr:`KRPCProperty`
    * - Nullability
      - **Nullable** on :cs:attr:`KRPCProperty`, or :cs:attr:`KRPCNullable` on the property
-     - None, as the getter's return value and the setter's argument share one type
+     - None, as the getter's return value and the setter's argument share one type. The
+       attribute on an accessor is an error
 
 A :cs:attr:`KRPCPropertySetter` method is the property's setter, and takes the setter's attributes
 on itself. Each method of an :ref:`extension property <service-api-extension-members>` is one

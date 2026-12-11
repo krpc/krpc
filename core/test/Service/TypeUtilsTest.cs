@@ -558,6 +558,16 @@ namespace KRPC.Test.Service
             public int Field { get; set; }
         }
 
+        public struct StructWithANullableAccessor
+        {
+            [KRPCProperty]
+            public string Field {
+                [KRPCNullable]
+                get;
+                set;
+            }
+        }
+
         public struct StructWithANullableFieldThatCannotBeNull
         {
             [KRPCProperty (Nullable = true)]
@@ -578,6 +588,7 @@ namespace KRPC.Test.Service
         [TestCase (typeof(StructWithACallField))]
         [TestCase (typeof(StructWithCallsInAListField))]
         [TestCase (typeof(StructWithAMessageField))]
+        [TestCase (typeof(StructWithANullableAccessor))]
         public void InvalidStructFields (Type type)
         {
             Assert.Throws<ServiceException> (() => ValidationUtils.ValidateStructFields (type));
