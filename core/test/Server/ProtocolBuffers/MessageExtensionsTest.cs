@@ -50,6 +50,18 @@ namespace KRPC.Test.Server.ProtocolBuffers
             Assert.IsTrue (property.Setter.MultiTick);
         }
 
+        [Test]
+        public void EncodeNotStreamable ()
+        {
+            var service = EncodeService ("TestServiceNotStreamable");
+            Assert.IsTrue (service.Procedures.Single (x => x.Name == "NotStreamable").NotStreamable);
+            Assert.IsFalse (service.Procedures.Single (x => x.Name == "Streamable").NotStreamable);
+            var property = service.Properties.Single (x => x.Name == "GetterProperty");
+            Assert.IsTrue (property.Getter.NotStreamable);
+            Assert.IsFalse (property.Setter.NotStreamable);
+            Assert.IsTrue (EncodeService ("TestService").Procedures.Single (x => x.Name == "CreateEvent").NotStreamable);
+        }
+
         [TestCase ("Available", true, "")]
         [TestCase ("Number", true, "TestMod")]
         [TestCase ("AllModsProcedure", false, "TestMod and OtherTestMod")]

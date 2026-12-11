@@ -760,6 +760,27 @@ Service documentation string.
 
 
 
+.. attribute:: not_streamable_getter_property: number
+
+   A property whose getter alone a stream cannot call.
+
+   :Attribute: Can be read or written
+
+   :Streamable: Not when getting it
+
+
+
+
+.. staticmethod:: not_streamable_procedure(): number
+
+   A procedure that a stream cannot call.
+
+
+   :Streamable: No
+
+
+
+
 .. staticmethod:: null_default(obj?: TestService.TestClass | Types.none): string
 
 
@@ -802,6 +823,8 @@ Service documentation string.
 
    :param repeats: Defaults to ``1``.
 
+   :Streamable: No
+
 
 
 
@@ -827,6 +850,8 @@ Service documentation string.
 
 
 
+
+   :Streamable: No
 
 
 

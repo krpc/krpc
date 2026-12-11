@@ -116,12 +116,15 @@ def _scenes_and_mods(result, info):
 
 
 def _flags(result, info):
-    """Whether a method or property accessor is deprecated, internal or takes several ticks"""
+    """Whether a method or property accessor is deprecated, internal, takes several ticks or
+    cannot be streamed"""
     _deprecation(result, info)
     if info.get("internal"):
         result["internal"] = True
     if info["multi_tick"]:
         result["multi_tick"] = True
+    if info["not_streamable"]:
+        result["not_streamable"] = True
     return result
 
 
@@ -200,7 +203,13 @@ def call(service, cls, kind, member, definition):
         if key in source:
             result[key] = source[key]
     result["documentation"] = definition["documentation"]
-    for key in ("deprecated", "deprecated_reason", "internal", "multi_tick"):
+    for key in (
+        "deprecated",
+        "deprecated_reason",
+        "internal",
+        "multi_tick",
+        "not_streamable",
+    ):
         if key in source:
             result[key] = source[key]
     return result

@@ -211,6 +211,24 @@ namespace KRPC.Service
         }
 
         /// <summary>
+        /// Get whether a stream cannot call the given method, i.e. it is annotated with the
+        /// KRPCNotStreamable attribute.
+        /// </summary>
+        public static bool GetNotStreamable (MethodInfo method)
+        {
+            return Reflection.HasAttribute<KRPCNotStreamableAttribute> (method);
+        }
+
+        /// <summary>
+        /// Get whether a stream cannot call the given accessor of a property. The attribute is
+        /// read from the property, which marks both accessors, or from the accessor.
+        /// </summary>
+        public static bool GetPropertyNotStreamable (PropertyInfo property, MethodInfo accessor)
+        {
+            return Reflection.HasAttribute<KRPCNotStreamableAttribute> (property) || GetNotStreamable (accessor);
+        }
+
+        /// <summary>
         /// Get the name of the service for the given KRPCClass annotated type
         /// </summary>
         public static string GetClassServiceName (Type type)

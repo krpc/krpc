@@ -109,6 +109,7 @@
     <Compile Include="Service\KRPC\KRPCTest.cs" />
     <Compile Include="Service\MessageAssert.cs" />
     <Compile Include="Service\MortalObject.cs" />
+    <Compile Include="Service\NotStreamableTest.cs" />
     <Compile Include="Service\ObjectStoreTest.cs" />
     <Compile Include="Service\OperationTest.cs" />
     <Compile Include="Service\ParameterSignatureTest.cs" />
@@ -127,6 +128,7 @@
     <Compile Include="Service\TestServiceExtensions.cs" />
     <Compile Include="Service\TestServiceAvailability.cs" />
     <Compile Include="Service\TestServiceMod.cs" />
+    <Compile Include="Service\TestServiceNotStreamable.cs" />
     <Compile Include="Service\TestTopLevelClass.cs" />
     <Compile Include="Service\TypeSpecTest.cs" />
     <Compile Include="Service\TypeUtilsTest.cs" />

@@ -70,6 +70,7 @@
 
    
       :Multi-Tick: May take more than one game update to complete.
+      :Streamable: No
 
       .. note::
 
@@ -94,6 +95,7 @@
 
    
       :Multi-Tick: May take more than one game update to complete.
+      :Streamable: No
 
       .. note::
 
@@ -121,6 +123,7 @@
       nothing when no tick is held, which is the case once a hold has timed out.
 
    
+      :Streamable: No
 
    .. method:: java.util.List<ServiceInfo> getServices()
 
@@ -1239,6 +1242,7 @@
       :param Expression initialValue: The initial value of the variable.
       :returns: A state variable.
    
+      :Streamable: No
 
       .. note::
 
@@ -1991,7 +1995,7 @@
 
       See :meth:`KRPC.getServices()`.
 
-   .. constructor:: public AccessorInfo(String procedure, int id, java.util.List<GameScene> gameScenes, boolean deprecated, String deprecatedReason, boolean multiTick, java.util.List<ModRequirementInfo> requiredMods)
+   .. constructor:: public AccessorInfo(String procedure, int id, java.util.List<GameScene> gameScenes, boolean deprecated, String deprecatedReason, boolean multiTick, java.util.List<ModRequirementInfo> requiredMods, boolean notStreamable)
 
       Construct a AccessorInfo from the values of its fields.
 
@@ -2023,6 +2027,10 @@
    .. method:: java.util.List<ModRequirementInfo> getRequiredMods()
 
       The mods the accessor requires.
+
+   .. method:: boolean getNotStreamable()
+
+      Whether a stream cannot call the accessor.
 
 
 .. type:: public class ClassInfo
@@ -2275,7 +2283,7 @@
 
       See :meth:`KRPC.getServices()`.
 
-   .. constructor:: public ProcedureInfo(String name, String procedure, int id, java.util.List<ParameterInfo> parameters, TypeInfo returnType, java.util.List<GameScene> gameScenes, String documentation, boolean deprecated, String deprecatedReason, boolean internal, boolean multiTick, java.util.List<ModRequirementInfo> requiredMods)
+   .. constructor:: public ProcedureInfo(String name, String procedure, int id, java.util.List<ParameterInfo> parameters, TypeInfo returnType, java.util.List<GameScene> gameScenes, String documentation, boolean deprecated, String deprecatedReason, boolean internal, boolean multiTick, java.util.List<ModRequirementInfo> requiredMods, boolean notStreamable)
 
       Construct a ProcedureInfo from the values of its fields.
 
@@ -2327,6 +2335,10 @@
    .. method:: java.util.List<ModRequirementInfo> getRequiredMods()
 
       The mods the procedure requires.
+
+   .. method:: boolean getNotStreamable()
+
+      Whether a stream cannot call the procedure.
 
 
 .. type:: public class PropertyInfo

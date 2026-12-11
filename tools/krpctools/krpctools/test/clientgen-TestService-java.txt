@@ -1094,6 +1094,16 @@ public class TestService extends krpc.client.RemoteService {
         return (krpc.client.services.TestService.TestClass) krpc.client.Decoder.decode(_data.getValue(), krpc.client.Types.createClass("TestService", "TestClass"), this.connection);
     }
 
+    /**
+     * A procedure that a stream cannot call.
+     */
+    @java.lang.SuppressWarnings({ "unchecked" })
+    @krpc.client.RPCInfo(service = "TestService", procedure = "NotStreamableProcedure", types = _Types.class)
+    public int notStreamableProcedure() {
+        krpc.schema.KRPC.ProcedureResult _data = this.connection.invoke("TestService", "NotStreamableProcedure");
+        return (int) krpc.client.Decoder.decode(_data.getValue(), krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.SINT32), this.connection);
+    }
+
     @java.lang.SuppressWarnings({ "unchecked" })
     @krpc.client.RPCInfo(service = "TestService", procedure = "NullDefault", types = _Types.class)
     public java.lang.String nullDefault(krpc.client.services.TestService.TestClass obj) {
@@ -1597,6 +1607,28 @@ public class TestService extends krpc.client.RemoteService {
             krpc.client.Encoder.encode(value, krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.SINT32))
         };
         this.connection.invoke("TestService", "set_Level", _args);
+    }
+
+    /**
+     * A property whose getter alone a stream cannot call.
+     */
+    @java.lang.SuppressWarnings({ "unchecked" })
+    @krpc.client.RPCInfo(service = "TestService", procedure = "get_NotStreamableGetterProperty", types = _Types.class)
+    public int getNotStreamableGetterProperty() {
+        krpc.schema.KRPC.ProcedureResult _data = this.connection.invoke("TestService", "get_NotStreamableGetterProperty");
+        return (int) krpc.client.Decoder.decode(_data.getValue(), krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.SINT32), this.connection);
+    }
+
+    /**
+     * A property whose getter alone a stream cannot call.
+     */
+    @java.lang.SuppressWarnings({ "unchecked" })
+    @krpc.client.RPCInfo(service = "TestService", procedure = "set_NotStreamableGetterProperty", types = _Types.class)
+    public void setNotStreamableGetterProperty(int value) {
+        com.google.protobuf.ByteString[] _args = new com.google.protobuf.ByteString[] {
+            krpc.client.Encoder.encode(value, krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.SINT32))
+        };
+        this.connection.invoke("TestService", "set_NotStreamableGetterProperty", _args);
     }
 
     @java.lang.SuppressWarnings({ "unchecked" })
@@ -4628,6 +4660,7 @@ public class TestService extends krpc.client.RemoteService {
             initTypes1();
             initTypes2();
             initTypes3();
+            initTypes4();
         }
 
         private static void initTypes0() {
@@ -4802,6 +4835,8 @@ public class TestService extends krpc.client.RemoteService {
             PARAMETER_TYPES.put("NestedStructEcho", new krpc.schema.KRPC.Type[] { krpc.client.Types.createStruct("TestService", "TestNestedStruct") });
             RETURN_TYPES.put("NotNullableObject", krpc.client.Types.createClass("TestService", "TestClass"));
             PARAMETER_TYPES.put("NotNullableObject", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("TestService", "TestClass") });
+            RETURN_TYPES.put("NotStreamableProcedure", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.SINT32));
+            PARAMETER_TYPES.put("NotStreamableProcedure", new krpc.schema.KRPC.Type[] {  });
             RETURN_TYPES.put("NullDefault", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING));
             PARAMETER_TYPES.put("NullDefault", new krpc.schema.KRPC.Type[] { krpc.client.Types.nullable(krpc.client.Types.createClass("TestService", "TestClass")) });
             RETURN_TYPES.put("NullableStructEcho", krpc.client.Types.createStruct("TestService", "TestNullableStruct"));
@@ -4832,11 +4867,11 @@ public class TestService extends krpc.client.RemoteService {
             PARAMETER_TYPES.put("SetLevelCall", new krpc.schema.KRPC.Type[] {  });
             RETURN_TYPES.put("SomeGameScenesProcedure", null);
             PARAMETER_TYPES.put("SomeGameScenesProcedure", new krpc.schema.KRPC.Type[] {  });
-            RETURN_TYPES.put("SparseEnumToInt", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.SINT32));
-            PARAMETER_TYPES.put("SparseEnumToInt", new krpc.schema.KRPC.Type[] { krpc.client.Types.createEnumeration("TestService", "SparseEnum") });
         }
 
         private static void initTypes2() {
+            RETURN_TYPES.put("SparseEnumToInt", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.SINT32));
+            PARAMETER_TYPES.put("SparseEnumToInt", new krpc.schema.KRPC.Type[] { krpc.client.Types.createEnumeration("TestService", "SparseEnum") });
             RETURN_TYPES.put("StringDefault", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING));
             PARAMETER_TYPES.put("StringDefault", new krpc.schema.KRPC.Type[] { krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING) });
             RETURN_TYPES.put("StringToBool", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.BOOL));
@@ -4903,6 +4938,10 @@ public class TestService extends krpc.client.RemoteService {
             PARAMETER_TYPES.put("get_Level", new krpc.schema.KRPC.Type[] {  });
             RETURN_TYPES.put("set_Level", null);
             PARAMETER_TYPES.put("set_Level", new krpc.schema.KRPC.Type[] { krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.SINT32) });
+            RETURN_TYPES.put("get_NotStreamableGetterProperty", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.SINT32));
+            PARAMETER_TYPES.put("get_NotStreamableGetterProperty", new krpc.schema.KRPC.Type[] {  });
+            RETURN_TYPES.put("set_NotStreamableGetterProperty", null);
+            PARAMETER_TYPES.put("set_NotStreamableGetterProperty", new krpc.schema.KRPC.Type[] { krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.SINT32) });
             RETURN_TYPES.put("get_NullableObject", krpc.client.Types.createClass("TestService", "TestClass"));
             PARAMETER_TYPES.put("get_NullableObject", new krpc.schema.KRPC.Type[] {  });
             RETURN_TYPES.put("set_NullableObject", null);
@@ -4931,15 +4970,15 @@ public class TestService extends krpc.client.RemoteService {
             PARAMETER_TYPES.put("Circle_DescribeCall", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("TestService", "Circle") });
             RETURN_TYPES.put("Circle_get_Radius", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.DOUBLE));
             PARAMETER_TYPES.put("Circle_get_Radius", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("TestService", "Circle") });
+        }
+
+        private static void initTypes3() {
             RETURN_TYPES.put("Circle_set_Radius", null);
             PARAMETER_TYPES.put("Circle_set_Radius", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("TestService", "Circle"), krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.DOUBLE) });
             RETURN_TYPES.put("Circle_static_Unit", krpc.client.Types.createClass("TestService", "Circle"));
             PARAMETER_TYPES.put("Circle_static_Unit", new krpc.schema.KRPC.Type[] { krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING) });
             RETURN_TYPES.put("DeprecatedClass_DeprecatedMethod", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING));
             PARAMETER_TYPES.put("DeprecatedClass_DeprecatedMethod", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("TestService", "DeprecatedClass") });
-        }
-
-        private static void initTypes3() {
             RETURN_TYPES.put("DeprecatedClass_InheritedMethod", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING));
             PARAMETER_TYPES.put("DeprecatedClass_InheritedMethod", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("TestService", "DeprecatedClass") });
             RETURN_TYPES.put("DeprecatedClass_get_InheritedProperty", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING));
@@ -5034,6 +5073,9 @@ public class TestService extends krpc.client.RemoteService {
             PARAMETER_TYPES.put("TestClass_get_StringPropertyPrivateSet", new krpc.schema.KRPC.Type[] { krpc.client.Types.createClass("TestService", "TestClass") });
             RETURN_TYPES.put("TestClass_static_StaticMethod", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING));
             PARAMETER_TYPES.put("TestClass_static_StaticMethod", new krpc.schema.KRPC.Type[] { krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING), krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING) });
+        }
+
+        private static void initTypes4() {
             RETURN_TYPES.put("TestClass_static_StaticNullableObject", krpc.client.Types.createClass("TestService", "TestClass"));
             PARAMETER_TYPES.put("TestClass_static_StaticNullableObject", new krpc.schema.KRPC.Type[] { krpc.client.Types.nullable(krpc.client.Types.createClass("TestService", "TestClass")) });
             RETURN_TYPES.put("TestClass_static_StaticOptionalArguments", krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING));

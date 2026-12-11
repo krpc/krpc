@@ -555,7 +555,7 @@ Details about a procedure are given by a ``Procedure`` message, with the format:
 .. literalinclude:: /communication-protocols/krpc.proto
    :language: protobuf
    :start-at: message Procedure {
-   :end-at: repeated ModRequirement required_mods = 12;
+   :end-at: bool not_streamable = 14;
    :append: }
 
 .. literalinclude:: /communication-protocols/krpc.proto
@@ -643,6 +643,10 @@ The fields are:
      :end-at: }
 
   ``mods`` holds the names of the mods, such as ``FAR``.
+
+* ``not_streamable`` - Whether a stream cannot call the procedure. Adding a stream of it fails
+  with an error. This holds for an internal procedure, a procedure that returns an event, and one
+  its service marks with :cs:attr:`KRPCNotStreamable`.
 
 Properties
 ^^^^^^^^^^

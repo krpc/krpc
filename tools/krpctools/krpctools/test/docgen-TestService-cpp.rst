@@ -897,6 +897,22 @@
 
    
 
+   .. function:: int32_t not_streamable_getter_property()
+   .. function:: void set_not_streamable_getter_property(int32_t value)
+
+      A property whose getter alone a stream cannot call.
+
+   
+      :Streamable: Not when getting it
+
+   .. function:: int32_t not_streamable_procedure()
+
+      A procedure that a stream cannot call.
+
+
+   
+      :Streamable: No
+
    .. function:: std::string null_default(std::optional<TestClass> obj = std::optional<TestClass>())
 
 
@@ -942,6 +958,7 @@
 
 
    
+      :Streamable: No
 
    .. function:: std::string optional_arguments(std::string x, std::string y = "foo", std::string z = "bar", std::optional<TestClass> obj = std::optional<TestClass>())
 
@@ -972,6 +989,7 @@
 
 
    
+      :Streamable: No
 
    .. function:: void remove_test_object(TestClass value)
 

@@ -88,6 +88,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
 
    
    :Multi-Tick: May take more than one game update to complete.
+   :Streamable: No
 
    .. note::
 
@@ -116,6 +117,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
 
    
    :Multi-Tick: May take more than one game update to complete.
+   :Streamable: No
 
    .. note::
 
@@ -149,6 +151,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
 
 
    
+   :Streamable: No
 
 
 
@@ -1563,6 +1566,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
 
       :returns: A state variable.
    
+      :Streamable: No
 
       .. note::
 
@@ -2537,6 +2541,15 @@ Main kRPC service, used by clients to interact with basic server functionality.
          The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
 
 
+   .. member:: bool not_streamable
+
+      Whether a stream cannot call the accessor.
+
+      .. macro:: KRPC_FIELD_KRPC_ACCESSORINFO_NOTSTREAMABLE
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
 
 .. type:: krpc_KRPC_ClassInfo_t
 
@@ -3061,6 +3074,15 @@ Main kRPC service, used by clients to interact with basic server functionality.
       The mods the procedure requires.
 
       .. macro:: KRPC_FIELD_KRPC_PROCEDUREINFO_REQUIREDMODS
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: bool not_streamable
+
+      Whether a stream cannot call the procedure.
+
+      .. macro:: KRPC_FIELD_KRPC_PROCEDUREINFO_NOTSTREAMABLE
 
          The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
 

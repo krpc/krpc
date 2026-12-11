@@ -95,13 +95,13 @@ namespace KRPC.Test.Service
         }
 
         [Test]
-        public void RequiresModOnAMemberHasEffect ()
+        public void IsRPC ()
         {
-            Assert.IsTrue (ScannerType.RequiresModHasEffect (typeof(AvailabilityBase).GetProperty ("Label")));
-            Assert.IsTrue (ScannerType.RequiresModHasEffect (typeof(AvailabilityDerived).GetMethod ("Own")));
-            Assert.IsFalse (ScannerType.RequiresModHasEffect (typeof(AvailabilityHelpers).GetMethod ("NotAnRPC")));
-            Assert.IsTrue (ScannerType.RequiresModHasEffect (typeof(AvailabilityBase).GetProperty ("Label").GetGetMethod ()));
-            Assert.IsFalse (ScannerType.RequiresModHasEffect (
+            Assert.IsTrue (ScannerType.IsRPC (typeof(AvailabilityBase).GetProperty ("Label")));
+            Assert.IsTrue (ScannerType.IsRPC (typeof(AvailabilityDerived).GetMethod ("Own")));
+            Assert.IsFalse (ScannerType.IsRPC (typeof(AvailabilityHelpers).GetMethod ("NotAnRPC")));
+            Assert.IsTrue (ScannerType.IsRPC (typeof(AvailabilityBase).GetProperty ("Label").GetGetMethod ()));
+            Assert.IsFalse (ScannerType.IsRPC (
                 typeof(AvailabilityHelpers).GetProperty ("NotAnRPCProperty").GetGetMethod ()));
         }
     }

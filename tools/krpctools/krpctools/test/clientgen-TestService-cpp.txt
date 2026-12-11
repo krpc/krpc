@@ -507,6 +507,11 @@ class TestService : public ::krpc::RemoteService {
 
   ::krpc::services::TestService::TestClass not_nullable_object(::krpc::services::TestService::TestClass value);
 
+  /**
+   * A procedure that a stream cannot call.
+   */
+  ::std::int32_t not_streamable_procedure();
+
   ::std::string null_default(::std::optional<::krpc::services::TestService::TestClass> obj);
 
   ::krpc::services::TestService::TestNullableStruct nullable_struct_echo(::krpc::services::TestService::TestNullableStruct x);
@@ -664,6 +669,16 @@ class TestService : public ::krpc::RemoteService {
    * A property whose C++ helpers are named as the procedures declared after it.
    */
   void set_level(::std::int32_t value);
+
+  /**
+   * A property whose getter alone a stream cannot call.
+   */
+  ::std::int32_t not_streamable_getter_property();
+
+  /**
+   * A property whose getter alone a stream cannot call.
+   */
+  void set_not_streamable_getter_property(::std::int32_t value);
 
   ::std::optional<::krpc::services::TestService::TestClass> nullable_object();
 
@@ -872,6 +887,8 @@ class TestService : public ::krpc::RemoteService {
 
   ::krpc::Call<::krpc::services::TestService::TestClass> not_nullable_object_call(::krpc::services::TestService::TestClass value);
 
+  ::krpc::Call<::std::int32_t> not_streamable_procedure_call();
+
   ::krpc::Call<::std::string> null_default_call(::std::optional<::krpc::services::TestService::TestClass> obj);
 
   ::krpc::Call<::krpc::services::TestService::TestNullableStruct> nullable_struct_echo_call(::krpc::services::TestService::TestNullableStruct x);
@@ -969,6 +986,10 @@ class TestService : public ::krpc::RemoteService {
   ::krpc::Call<::std::int32_t> level__call();
 
   ::krpc::Call<void> set_level__call(::std::int32_t value);
+
+  ::krpc::Call<::std::int32_t> not_streamable_getter_property_call();
+
+  ::krpc::Call<void> set_not_streamable_getter_property_call(::std::int32_t value);
 
   ::krpc::Call<::std::optional<::krpc::services::TestService::TestClass>> nullable_object_call();
 
@@ -1158,6 +1179,8 @@ class TestService : public ::krpc::RemoteService {
 
   static ::krpc::CallTemplate not_nullable_object_call_template();
 
+  static ::krpc::CallTemplate not_streamable_procedure_call_template();
+
   static ::krpc::CallTemplate null_default_call_template();
 
   static ::krpc::CallTemplate nullable_struct_echo_call_template();
@@ -1255,6 +1278,10 @@ class TestService : public ::krpc::RemoteService {
   static ::krpc::CallTemplate level_call_template();
 
   static ::krpc::CallTemplate set_level_call_template();
+
+  static ::krpc::CallTemplate not_streamable_getter_property_call_template();
+
+  static ::krpc::CallTemplate set_not_streamable_getter_property_call_template();
 
   static ::krpc::CallTemplate nullable_object_call_template();
 
@@ -4302,6 +4329,13 @@ inline ::krpc::services::TestService::TestClass TestService::not_nullable_object
   return _result;
 }
 
+inline ::std::int32_t TestService::not_streamable_procedure() {
+  auto _data = this->_connection.invoke("TestService", "NotStreamableProcedure", {}, ::krpc::Connection::Returns::value);
+  ::std::int32_t _result{};
+  ::krpc::decoder::decode_result(_result, _data, &this->_connection);
+  return _result;
+}
+
 inline ::std::string TestService::null_default(::std::optional<::krpc::services::TestService::TestClass> obj = ::std::optional<::krpc::services::TestService::TestClass>()) {
   ::std::vector<::krpc::encoder::Value> _args;
   _args.reserve(1);
@@ -4728,6 +4762,20 @@ inline void TestService::set_level(::std::int32_t value) {
   _args.reserve(1);
   _args.push_back(::krpc::encoder::encode_arg(value));
   this->_connection.invoke("TestService", "set_Level", _args, ::krpc::Connection::Returns::value);
+}
+
+inline ::std::int32_t TestService::not_streamable_getter_property() {
+  auto _data = this->_connection.invoke("TestService", "get_NotStreamableGetterProperty", {}, ::krpc::Connection::Returns::value);
+  ::std::int32_t _result{};
+  ::krpc::decoder::decode_result(_result, _data, &this->_connection);
+  return _result;
+}
+
+inline void TestService::set_not_streamable_getter_property(::std::int32_t value) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(value));
+  this->_connection.invoke("TestService", "set_NotStreamableGetterProperty", _args, ::krpc::Connection::Returns::value);
 }
 
 inline ::std::optional<::krpc::services::TestService::TestClass> TestService::nullable_object() {
@@ -5391,6 +5439,10 @@ inline ::krpc::Call<::krpc::services::TestService::TestClass> TestService::not_n
   return ::krpc::Call<::krpc::services::TestService::TestClass>(this->_connection, ::krpc::Connection::build_call("TestService", "NotNullableObject", _args));
 }
 
+inline ::krpc::Call<::std::int32_t> TestService::not_streamable_procedure_call() {
+  return ::krpc::Call<::std::int32_t>(this->_connection, ::krpc::Connection::build_call("TestService", "NotStreamableProcedure"));
+}
+
 inline ::krpc::Call<::std::string> TestService::null_default_call(::std::optional<::krpc::services::TestService::TestClass> obj = ::std::optional<::krpc::services::TestService::TestClass>()) {
   ::std::vector<::krpc::encoder::Value> _args;
   _args.reserve(1);
@@ -5691,6 +5743,17 @@ inline ::krpc::Call<void> TestService::set_level__call(::std::int32_t value) {
   _args.reserve(1);
   _args.push_back(::krpc::encoder::encode_arg(value));
   return ::krpc::Call<void>(this->_connection, ::krpc::Connection::build_call("TestService", "set_Level", _args));
+}
+
+inline ::krpc::Call<::std::int32_t> TestService::not_streamable_getter_property_call() {
+  return ::krpc::Call<::std::int32_t>(this->_connection, ::krpc::Connection::build_call("TestService", "get_NotStreamableGetterProperty"));
+}
+
+inline ::krpc::Call<void> TestService::set_not_streamable_getter_property_call(::std::int32_t value) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(value));
+  return ::krpc::Call<void>(this->_connection, ::krpc::Connection::build_call("TestService", "set_NotStreamableGetterProperty", _args));
 }
 
 inline ::krpc::Call<::std::optional<::krpc::services::TestService::TestClass>> TestService::nullable_object_call() {
@@ -6084,6 +6147,10 @@ inline ::krpc::CallTemplate TestService::not_nullable_object_call_template() {
   return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "NotNullableObject"));
 }
 
+inline ::krpc::CallTemplate TestService::not_streamable_procedure_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "NotStreamableProcedure"));
+}
+
 inline ::krpc::CallTemplate TestService::null_default_call_template() {
   return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "NullDefault"));
 }
@@ -6278,6 +6345,14 @@ inline ::krpc::CallTemplate TestService::level_call_template() {
 
 inline ::krpc::CallTemplate TestService::set_level_call_template() {
   return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "set_Level"));
+}
+
+inline ::krpc::CallTemplate TestService::not_streamable_getter_property_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "get_NotStreamableGetterProperty"));
+}
+
+inline ::krpc::CallTemplate TestService::set_not_streamable_getter_property_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "set_NotStreamableGetterProperty"));
 }
 
 inline ::krpc::CallTemplate TestService::nullable_object_call_template() {

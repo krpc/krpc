@@ -22,10 +22,11 @@ namespace KRPC.Test.Service
         [Test]
         public void Services ()
         {
-            Assert.AreEqual (10, services.Count);
+            Assert.AreEqual (11, services.Count);
             CollectionAssert.AreEquivalent (
                 new [] { "KRPC", "StdLib", "TestService", "TestService2", "TestService3Name", "TestServiceAvailability",
-                    "TestServiceAvailabilityEditor", "TestServiceAvailabilityUnset", "TestServiceDeprecated", "TestServiceMod" },
+                    "TestServiceAvailabilityEditor", "TestServiceAvailabilityUnset", "TestServiceDeprecated", "TestServiceMod",
+                    "TestServiceNotStreamable" },
                 services.Keys.ToList ());
         }
 

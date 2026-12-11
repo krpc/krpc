@@ -855,6 +855,26 @@ namespace TestServer
         }
 
         /// <summary>
+        /// A procedure that a stream cannot call.
+        /// </summary>
+        [KRPCProcedure]
+        [KRPCNotStreamable]
+        public static int NotStreamableProcedure ()
+        {
+            return 42;
+        }
+
+        /// <summary>
+        /// A property whose getter alone a stream cannot call.
+        /// </summary>
+        [KRPCProperty]
+        public static int NotStreamableGetterProperty {
+            [KRPCNotStreamable]
+            get;
+            set;
+        }
+
+        /// <summary>
         /// A property whose setter alone is deprecated.
         /// </summary>
         [KRPCProperty]

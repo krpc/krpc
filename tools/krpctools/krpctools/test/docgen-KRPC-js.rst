@@ -96,6 +96,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
 
    
    :Multi-Tick: May take more than one game update to complete.
+   :Streamable: No
 
    .. note::
 
@@ -123,6 +124,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
 
    
    :Multi-Tick: May take more than one game update to complete.
+   :Streamable: No
 
    .. note::
 
@@ -157,6 +159,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
    nothing when no tick is held, which is the case once a hold has timed out.
 
    
+   :Streamable: No
 
 
 
@@ -1550,6 +1553,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
       :returns: A state variable.
       :rtype: :class:`KRPC.Expression`
    
+      :Streamable: No
 
       .. note::
 
@@ -2493,6 +2497,12 @@ Main kRPC service, used by clients to interact with basic server functionality.
 
       :Type: ``Array`` of :class:`KRPC.ModRequirementInfo`
 
+   .. attribute:: notStreamable
+
+      Whether a stream cannot call the accessor.
+
+      :Type: ``boolean``
+
 
 .. class:: ClassInfo(fields)
 
@@ -2844,6 +2854,12 @@ Main kRPC service, used by clients to interact with basic server functionality.
       The mods the procedure requires.
 
       :Type: ``Array`` of :class:`KRPC.ModRequirementInfo`
+
+   .. attribute:: notStreamable
+
+      Whether a stream cannot call the procedure.
+
+      :Type: ``boolean``
 
 
 .. class:: PropertyInfo(fields)

@@ -116,6 +116,7 @@ namespace KRPC.Server.ProtocolBuffers
             result.DeprecatedReason = procedure.DeprecatedReason;
             result.Internal = procedure.Internal;
             result.MultiTick = procedure.MultiTick;
+            result.NotStreamable = procedure.NotStreamable;
             result.RequiredMods.Add (procedure.RequiredMods.Select (ToProtobufMessage));
             return result;
         }
@@ -153,6 +154,7 @@ namespace KRPC.Server.ProtocolBuffers
             result.Deprecated = accessor.Deprecated;
             result.DeprecatedReason = accessor.DeprecatedReason;
             result.MultiTick = accessor.MultiTick;
+            result.NotStreamable = accessor.NotStreamable;
             result.RequiredMods.Add (accessor.RequiredMods.Select (ToProtobufMessage));
             return result;
         }

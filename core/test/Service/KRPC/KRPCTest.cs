@@ -55,7 +55,7 @@ namespace KRPC.Test.Service.KRPC
         [Test]
         public void GetServices ()
         {
-            Assert.AreEqual (10, ServicesMessage ().Count);
+            Assert.AreEqual (11, ServicesMessage ().Count);
 
             var service = global::KRPC.Service.Services.Instance.Signatures ["KRPC"];
             Assert.AreEqual (183, service.Procedures.Count);

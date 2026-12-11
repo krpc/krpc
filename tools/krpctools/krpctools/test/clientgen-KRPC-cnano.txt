@@ -164,6 +164,7 @@ struct krpc_KRPC_AccessorInfo_s {
   char * deprecated_reason;
   bool multi_tick;
   krpc_list_KRPC_ModRequirementInfo_t required_mods;
+  bool not_streamable;
 };
 
 static inline krpc_error_t krpc_encode_KRPC_AccessorInfo(
@@ -531,6 +532,7 @@ struct krpc_KRPC_ProcedureInfo_s {
   bool internal;
   bool multi_tick;
   krpc_list_KRPC_ModRequirementInfo_t required_mods;
+  bool not_streamable;
 };
 
 static inline krpc_error_t krpc_encode_KRPC_ProcedureInfo(
@@ -1150,6 +1152,7 @@ typedef enum {
 #define KRPC_FIELD_KRPC_ACCESSORINFO_DEPRECATEDREASON 4
 #define KRPC_FIELD_KRPC_ACCESSORINFO_MULTITICK 5
 #define KRPC_FIELD_KRPC_ACCESSORINFO_REQUIREDMODS 6
+#define KRPC_FIELD_KRPC_ACCESSORINFO_NOTSTREAMABLE 7
 #define KRPC_STRUCT_KRPC_TYPEINFO 1u, 2726561271u
 #define KRPC_FIELD_KRPC_TYPEINFO_KIND 0
 #define KRPC_FIELD_KRPC_TYPEINFO_SERVICE 1
@@ -1214,6 +1217,7 @@ typedef enum {
 #define KRPC_FIELD_KRPC_PROCEDUREINFO_INTERNAL 9
 #define KRPC_FIELD_KRPC_PROCEDUREINFO_MULTITICK 10
 #define KRPC_FIELD_KRPC_PROCEDUREINFO_REQUIREDMODS 11
+#define KRPC_FIELD_KRPC_PROCEDUREINFO_NOTSTREAMABLE 12
 #define KRPC_STRUCT_KRPC_PROPERTYINFO 1u, 3287851901u
 #define KRPC_FIELD_KRPC_PROPERTYINFO_NAME 0
 #define KRPC_FIELD_KRPC_PROPERTYINFO_TYPE 1
@@ -5562,6 +5566,15 @@ static inline bool krpc_encode_callback_items_KRPC_AccessorInfo(
       KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
     KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_list_KRPC_ModRequirementInfo(stream, &value->required_mods));
   }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_bool(&size, value->not_streamable));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_bool(stream, value->not_streamable));
+  }
   return true;
 }
 
@@ -5622,6 +5635,9 @@ static inline bool krpc_decode_callback_item_KRPC_AccessorInfo(
   case 6:
     KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_list_KRPC_ModRequirementInfo(stream, &value->required_mods));
     break;
+  case 7:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_bool(stream, &value->not_streamable));
+    break;
   default:
     // Fields are only ever appended to a structure, so a value from a newer server may
     // carry more items than this client knows about, and those are skipped
@@ -5641,7 +5657,7 @@ static inline krpc_error_t krpc_decode_KRPC_AccessorInfo(
   State state = { 0, value };
   message.items.arg = &state;
   KRPC_RETURN_ON_ERROR(krpc_decode_message_Tuple(stream, &message));
-  if (state.pos < 7)
+  if (state.pos < 8)
     KRPC_FAIL(ENCODING, "Too few fields for a KRPC_AccessorInfo");
   return KRPC_OK;
 }
@@ -7522,6 +7538,15 @@ static inline bool krpc_encode_callback_items_KRPC_ProcedureInfo(
       KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
     KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_list_KRPC_ModRequirementInfo(stream, &value->required_mods));
   }
+  {
+    if (!pb_encode_tag_for_field(stream, field))
+      KRPC_CALLBACK_RETURN_ERROR("encoding tag for tuple item");
+    size_t size;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_bool(&size, value->not_streamable));
+    if (!pb_encode_varint(stream, size))
+      KRPC_CALLBACK_RETURN_ERROR("encoding size for tuple item");
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_bool(stream, value->not_streamable));
+  }
   return true;
 }
 
@@ -7597,6 +7622,9 @@ static inline bool krpc_decode_callback_item_KRPC_ProcedureInfo(
   case 11:
     KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_list_KRPC_ModRequirementInfo(stream, &value->required_mods));
     break;
+  case 12:
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_bool(stream, &value->not_streamable));
+    break;
   default:
     // Fields are only ever appended to a structure, so a value from a newer server may
     // carry more items than this client knows about, and those are skipped
@@ -7616,7 +7644,7 @@ static inline krpc_error_t krpc_decode_KRPC_ProcedureInfo(
   State state = { 0, value };
   message.items.arg = &state;
   KRPC_RETURN_ON_ERROR(krpc_decode_message_Tuple(stream, &message));
-  if (state.pos < 12)
+  if (state.pos < 13)
     KRPC_FAIL(ENCODING, "Too few fields for a KRPC_ProcedureInfo");
   return KRPC_OK;
 }

@@ -76,6 +76,7 @@
 
    
       :Multi-Tick: May take more than one game update to complete.
+      :Streamable: No
 
       .. note::
 
@@ -101,6 +102,7 @@
 
    
       :Multi-Tick: May take more than one game update to complete.
+      :Streamable: No
 
       .. note::
 
@@ -128,6 +130,7 @@
 
 
    
+      :Streamable: No
 
    .. function:: std::vector<ServiceInfo> services()
 
@@ -1533,6 +1536,7 @@
 
       :returns: A state variable.
    
+      :Streamable: No
 
       .. note::
 
@@ -2457,6 +2461,10 @@
 
       The mods the accessor requires.
 
+   .. member:: bool not_streamable
+
+      Whether a stream cannot call the accessor.
+
 
 .. namespace:: krpc::services::KRPC
 .. struct:: ClassInfo
@@ -2720,6 +2728,10 @@
    .. member:: std::vector<ModRequirementInfo> required_mods
 
       The mods the procedure requires.
+
+   .. member:: bool not_streamable
+
+      Whether a stream cannot call the procedure.
 
 
 .. namespace:: krpc::services::KRPC

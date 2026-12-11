@@ -377,6 +377,10 @@ Passed and returned as an object with these fields:
    The mods the accessor requires.
 
 
+``not_streamable`` (``bool``)
+   Whether a stream cannot call the accessor.
+
+
 
 .. _http-KRPC.ClassInfo:
 
@@ -687,6 +691,10 @@ Passed and returned as an object with these fields:
 
 ``required_mods`` (``list<KRPC.ModRequirementInfo>``)
    The mods the procedure requires.
+
+
+``not_streamable`` (``bool``)
+   Whether a stream cannot call the procedure.
 
 
 

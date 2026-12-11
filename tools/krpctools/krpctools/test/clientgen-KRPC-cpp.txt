@@ -4016,14 +4016,18 @@ class KRPC : public ::krpc::RemoteService {
      * The mods the accessor requires.
      */
     ::std::vector<::krpc::services::KRPC::ModRequirementInfo> required_mods;
+    /**
+     * Whether a stream cannot call the accessor.
+     */
+    bool not_streamable;
 
-    AccessorInfo() : procedure(), id(), game_scenes(), deprecated(), deprecated_reason(), multi_tick(), required_mods() {}
+    AccessorInfo() : procedure(), id(), game_scenes(), deprecated(), deprecated_reason(), multi_tick(), required_mods(), not_streamable() {}
 
-    AccessorInfo(::std::string procedure, ::std::uint32_t id, ::std::vector<::krpc::services::KRPC::GameScene> game_scenes, bool deprecated, ::std::string deprecated_reason, bool multi_tick, ::std::vector<::krpc::services::KRPC::ModRequirementInfo> required_mods) :
-procedure(procedure), id(id), game_scenes(game_scenes), deprecated(deprecated), deprecated_reason(deprecated_reason), multi_tick(multi_tick), required_mods(required_mods) {}
+    AccessorInfo(::std::string procedure, ::std::uint32_t id, ::std::vector<::krpc::services::KRPC::GameScene> game_scenes, bool deprecated, ::std::string deprecated_reason, bool multi_tick, ::std::vector<::krpc::services::KRPC::ModRequirementInfo> required_mods, bool not_streamable) :
+procedure(procedure), id(id), game_scenes(game_scenes), deprecated(deprecated), deprecated_reason(deprecated_reason), multi_tick(multi_tick), required_mods(required_mods), not_streamable(not_streamable) {}
 
     bool operator==(const AccessorInfo& other) const {
-      return this->procedure == other.procedure && this->id == other.id && this->game_scenes == other.game_scenes && this->deprecated == other.deprecated && this->deprecated_reason == other.deprecated_reason && this->multi_tick == other.multi_tick && this->required_mods == other.required_mods;
+      return this->procedure == other.procedure && this->id == other.id && this->game_scenes == other.game_scenes && this->deprecated == other.deprecated && this->deprecated_reason == other.deprecated_reason && this->multi_tick == other.multi_tick && this->required_mods == other.required_mods && this->not_streamable == other.not_streamable;
     }
 
     bool operator!=(const AccessorInfo& other) const {
@@ -4057,6 +4061,10 @@ procedure(procedure), id(id), game_scenes(game_scenes), deprecated(deprecated), 
       if (other.multi_tick < this->multi_tick)
         return false;
       if (this->required_mods < other.required_mods)
+        return true;
+      if (other.required_mods < this->required_mods)
+        return false;
+      if (this->not_streamable < other.not_streamable)
         return true;
       return false;
     }
@@ -4764,14 +4772,18 @@ name(name), type(type), has_default_value(has_default_value), default_value(defa
      * The mods the procedure requires.
      */
     ::std::vector<::krpc::services::KRPC::ModRequirementInfo> required_mods;
+    /**
+     * Whether a stream cannot call the procedure.
+     */
+    bool not_streamable;
 
-    ProcedureInfo() : name(), procedure(), id(), parameters(), return_type(), game_scenes(), documentation(), deprecated(), deprecated_reason(), internal(), multi_tick(), required_mods() {}
+    ProcedureInfo() : name(), procedure(), id(), parameters(), return_type(), game_scenes(), documentation(), deprecated(), deprecated_reason(), internal(), multi_tick(), required_mods(), not_streamable() {}
 
-    ProcedureInfo(::std::string name, ::std::string procedure, ::std::uint32_t id, ::std::vector<::krpc::services::KRPC::ParameterInfo> parameters, ::std::optional<::krpc::services::KRPC::TypeInfo> return_type, ::std::vector<::krpc::services::KRPC::GameScene> game_scenes, ::std::string documentation, bool deprecated, ::std::string deprecated_reason, bool internal, bool multi_tick, ::std::vector<::krpc::services::KRPC::ModRequirementInfo> required_mods) :
-name(name), procedure(procedure), id(id), parameters(parameters), return_type(return_type), game_scenes(game_scenes), documentation(documentation), deprecated(deprecated), deprecated_reason(deprecated_reason), internal(internal), multi_tick(multi_tick), required_mods(required_mods) {}
+    ProcedureInfo(::std::string name, ::std::string procedure, ::std::uint32_t id, ::std::vector<::krpc::services::KRPC::ParameterInfo> parameters, ::std::optional<::krpc::services::KRPC::TypeInfo> return_type, ::std::vector<::krpc::services::KRPC::GameScene> game_scenes, ::std::string documentation, bool deprecated, ::std::string deprecated_reason, bool internal, bool multi_tick, ::std::vector<::krpc::services::KRPC::ModRequirementInfo> required_mods, bool not_streamable) :
+name(name), procedure(procedure), id(id), parameters(parameters), return_type(return_type), game_scenes(game_scenes), documentation(documentation), deprecated(deprecated), deprecated_reason(deprecated_reason), internal(internal), multi_tick(multi_tick), required_mods(required_mods), not_streamable(not_streamable) {}
 
     bool operator==(const ProcedureInfo& other) const {
-      return this->name == other.name && this->procedure == other.procedure && this->id == other.id && this->parameters == other.parameters && this->return_type == other.return_type && this->game_scenes == other.game_scenes && this->documentation == other.documentation && this->deprecated == other.deprecated && this->deprecated_reason == other.deprecated_reason && this->internal == other.internal && this->multi_tick == other.multi_tick && this->required_mods == other.required_mods;
+      return this->name == other.name && this->procedure == other.procedure && this->id == other.id && this->parameters == other.parameters && this->return_type == other.return_type && this->game_scenes == other.game_scenes && this->documentation == other.documentation && this->deprecated == other.deprecated && this->deprecated_reason == other.deprecated_reason && this->internal == other.internal && this->multi_tick == other.multi_tick && this->required_mods == other.required_mods && this->not_streamable == other.not_streamable;
     }
 
     bool operator!=(const ProcedureInfo& other) const {
@@ -4825,6 +4837,10 @@ name(name), procedure(procedure), id(id), parameters(parameters), return_type(re
       if (other.multi_tick < this->multi_tick)
         return false;
       if (this->required_mods < other.required_mods)
+        return true;
+      if (other.required_mods < this->required_mods)
+        return false;
+      if (this->not_streamable < other.not_streamable)
         return true;
       return false;
     }
@@ -5559,6 +5575,7 @@ namespace encoder {
     message->add_items(encode_item(value.deprecated_reason));
     message->add_items(encode_item(value.multi_tick));
     message->add_items(encode_item(value.required_mods));
+    message->add_items(encode_item(value.not_streamable));
     return krpc::encoder::encode(*message);
   }
 
@@ -5677,6 +5694,7 @@ namespace encoder {
     message->add_items(encode_item(value.internal));
     message->add_items(encode_item(value.multi_tick));
     message->add_items(encode_item(value.required_mods));
+    message->add_items(encode_item(value.not_streamable));
     return krpc::encoder::encode(*message);
   }
 
@@ -5804,7 +5822,7 @@ namespace decoder {
   inline void decode(services::KRPC::AccessorInfo& value, const std::string& data, ::krpc::Connection* connection) {
     ::krpc::CodecMessage<::krpc::schema::Tuple> message;
     if (!message->ParseFromString(data)) throw EncodingError("Failed to decode message");
-    if (message->items_size() < 7)
+    if (message->items_size() < 8)
       throw EncodingError("Value for AccessorInfo does not have all of its fields");
     decode_item(value.procedure, message->items(0), connection);
     decode_item(value.id, message->items(1), connection);
@@ -5813,6 +5831,7 @@ namespace decoder {
     decode_item(value.deprecated_reason, message->items(4), connection);
     decode_item(value.multi_tick, message->items(5), connection);
     decode_item(value.required_mods, message->items(6), connection);
+    decode_item(value.not_streamable, message->items(7), connection);
   }
 
   // Fields are only ever appended to a structure, so a value from a newer server may carry
@@ -5935,7 +5954,7 @@ namespace decoder {
   inline void decode(services::KRPC::ProcedureInfo& value, const std::string& data, ::krpc::Connection* connection) {
     ::krpc::CodecMessage<::krpc::schema::Tuple> message;
     if (!message->ParseFromString(data)) throw EncodingError("Failed to decode message");
-    if (message->items_size() < 12)
+    if (message->items_size() < 13)
       throw EncodingError("Value for ProcedureInfo does not have all of its fields");
     decode_item(value.name, message->items(0), connection);
     decode_item(value.procedure, message->items(1), connection);
@@ -5949,6 +5968,7 @@ namespace decoder {
     decode_item(value.internal, message->items(9), connection);
     decode_item(value.multi_tick, message->items(10), connection);
     decode_item(value.required_mods, message->items(11), connection);
+    decode_item(value.not_streamable, message->items(12), connection);
   }
 
   // Fields are only ever appended to a structure, so a value from a newer server may carry
@@ -6079,6 +6099,7 @@ inline std::size_t hash_value(const services::KRPC::AccessorInfo& value) {
   hash_combine(&seed, hash_value(value.deprecated_reason));
   hash_combine(&seed, hash_value(value.multi_tick));
   hash_combine(&seed, hash_value(value.required_mods));
+  hash_combine(&seed, hash_value(value.not_streamable));
   return seed;
 }
 
@@ -6179,6 +6200,7 @@ inline std::size_t hash_value(const services::KRPC::ProcedureInfo& value) {
   hash_combine(&seed, hash_value(value.internal));
   hash_combine(&seed, hash_value(value.multi_tick));
   hash_combine(&seed, hash_value(value.required_mods));
+  hash_combine(&seed, hash_value(value.not_streamable));
   return seed;
 }
 

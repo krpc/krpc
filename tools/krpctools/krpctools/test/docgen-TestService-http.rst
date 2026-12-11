@@ -1093,6 +1093,34 @@ Service documentation string.
 
 
 
+.. http:get:: /test-service/not-streamable-getter-property
+
+   A property whose getter alone a stream cannot call.
+
+
+   :resjson int32 value:
+
+.. http:put:: /test-service/not-streamable-getter-property
+
+   A property whose getter alone a stream cannot call.
+
+
+   :reqjson int32 value: The new value.
+
+
+
+
+.. http:post:: /test-service/not-streamable-procedure
+
+   A procedure that a stream cannot call.
+
+
+   :resjson int32 value:
+
+
+
+
+
 .. http:post:: /test-service/null-default
 
 

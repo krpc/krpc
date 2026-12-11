@@ -21,6 +21,7 @@ namespace KRPC.Service.KRPC
             Deprecated = procedure.Deprecated;
             DeprecatedReason = procedure.DeprecatedReason;
             MultiTick = procedure.IsOperation;
+            NotStreamable = !procedure.Streamable;
             RequiredMods = ProcedureInfo.RequiredModsOf (procedure.RequiredMods);
         }
 
@@ -65,5 +66,11 @@ namespace KRPC.Service.KRPC
         /// </summary>
         [KRPCProperty]
         public IList<ModRequirementInfo> RequiredMods { get; set; }
+
+        /// <summary>
+        /// Whether a stream cannot call the accessor.
+        /// </summary>
+        [KRPCProperty]
+        public bool NotStreamable { get; set; }
     }
 }

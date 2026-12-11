@@ -65,6 +65,9 @@
 {% if x.multi_tick != None %}
    :Multi-Tick: {{ x.multi_tick }}
 {% endif %}
+{% if x.not_streamable != None %}
+   :Streamable: {{ x.not_streamable }}
+{% endif %}
 
 {% if hasdoc(x.documentation, './remarks') %}{{ remarks(x.documentation) | indent }}
 
@@ -97,6 +100,9 @@
 {% if x.multi_tick != None %}
    :Multi-Tick: {{ x.multi_tick }}
 {% endif %}
+{% if x.not_streamable != None %}
+   :Streamable: {{ x.not_streamable }}
+{% endif %}
 
 {% if hasdoc(x.documentation, './remarks') %}{{ remarks(x.documentation) | indent }}
 
@@ -125,6 +131,9 @@
 {% if x.multi_tick != None %}
    :Multi-Tick: {{ x.multi_tick }}
 {% endif %}
+{% if x.not_streamable != None %}
+   :Streamable: {{ x.not_streamable }}
+{% endif %}
 
 {% if hasdoc(x.documentation, './remarks') %}{{ remarks(x.documentation) | indent }}
 
@@ -150,6 +159,9 @@
 {% endif %}
 {% if x.multi_tick != None %}
    :Multi-Tick: {{ x.multi_tick }}
+{% endif %}
+{% if x.not_streamable != None %}
+   :Streamable: {{ x.not_streamable }}
 {% endif %}
 
 {% if hasdoc(x.documentation, './remarks') %}{{ remarks(x.documentation) | indent }}

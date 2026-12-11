@@ -31,6 +31,7 @@
         "deprecated_reason": "",
         "internal": false,
         "multi_tick": false,
+        "not_streamable": false,
         "required_mods": []
       },
       {
@@ -71,6 +72,7 @@
         "deprecated_reason": "",
         "internal": false,
         "multi_tick": false,
+        "not_streamable": false,
         "required_mods": []
       }
     ],

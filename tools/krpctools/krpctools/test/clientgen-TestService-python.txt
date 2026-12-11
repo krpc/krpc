@@ -1124,6 +1124,17 @@ class TestService(metaclass=_DeclaredClass):
         raise _declaration("TestService", None)
 
     @_builtins.property
+    def not_streamable_getter_property(self) -> _builtins.int:
+        """
+        A property whose getter alone a stream cannot call.
+        """
+        raise _declaration("TestService", None)
+
+    @not_streamable_getter_property.setter
+    def not_streamable_getter_property(self, value: _builtins.int) -> None:
+        raise _declaration("TestService", None)
+
+    @_builtins.property
     def nullable_object(self) -> _Optional[TestClass]:
         raise _declaration("TestService", None)
 
@@ -1529,6 +1540,12 @@ class TestService(metaclass=_DeclaredClass):
         raise _declaration("TestService", None)
 
     def not_nullable_object(self, value: TestClass) -> TestClass:
+        raise _declaration("TestService", None)
+
+    def not_streamable_procedure(self) -> _builtins.int:
+        """
+        A procedure that a stream cannot call.
+        """
         raise _declaration("TestService", None)
 
     def null_default(self, obj: _Optional[TestClass] = None) -> _builtins.str:

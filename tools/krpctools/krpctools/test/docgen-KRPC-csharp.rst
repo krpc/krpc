@@ -70,6 +70,7 @@
 
    
       :Multi-Tick: May take more than one game update to complete.
+      :Streamable: No
 
       .. note::
 
@@ -95,6 +96,7 @@
 
    
       :Multi-Tick: May take more than one game update to complete.
+      :Streamable: No
 
       .. note::
 
@@ -121,6 +123,7 @@
 
 
    
+      :Streamable: No
 
    .. property:: System.Collections.Generic.IList<ServiceInfo> Services { get; }
 
@@ -1526,6 +1529,7 @@
 
       :returns: A state variable.
    
+      :Streamable: No
 
       .. note::
 
@@ -2420,7 +2424,7 @@
 
       See :prop:`KRPC.Services <KRPC.KRPC.Services>`.
 
-   .. function:: AccessorInfo(string procedure, uint id, System.Collections.Generic.IList<GameScene> gameScenes, bool deprecated, string deprecatedReason, bool multiTick, System.Collections.Generic.IList<ModRequirementInfo> requiredMods)
+   .. function:: AccessorInfo(string procedure, uint id, System.Collections.Generic.IList<GameScene> gameScenes, bool deprecated, string deprecatedReason, bool multiTick, System.Collections.Generic.IList<ModRequirementInfo> requiredMods, bool notStreamable)
 
       Construct a AccessorInfo from the values of its fields.
 
@@ -2452,6 +2456,10 @@
    .. property:: System.Collections.Generic.IList<ModRequirementInfo> RequiredMods { get; }
 
       The mods the accessor requires.
+
+   .. property:: bool NotStreamable { get; }
+
+      Whether a stream cannot call the accessor.
 
 
 .. struct:: ClassInfo
@@ -2704,7 +2712,7 @@
 
       See :prop:`KRPC.Services <KRPC.KRPC.Services>`.
 
-   .. function:: ProcedureInfo(string name, string procedure, uint id, System.Collections.Generic.IList<ParameterInfo> parameters, TypeInfo? returnType, System.Collections.Generic.IList<GameScene> gameScenes, string documentation, bool deprecated, string deprecatedReason, bool internal_, bool multiTick, System.Collections.Generic.IList<ModRequirementInfo> requiredMods)
+   .. function:: ProcedureInfo(string name, string procedure, uint id, System.Collections.Generic.IList<ParameterInfo> parameters, TypeInfo? returnType, System.Collections.Generic.IList<GameScene> gameScenes, string documentation, bool deprecated, string deprecatedReason, bool internal_, bool multiTick, System.Collections.Generic.IList<ModRequirementInfo> requiredMods, bool notStreamable)
 
       Construct a ProcedureInfo from the values of its fields.
 
@@ -2756,6 +2764,10 @@
    .. property:: System.Collections.Generic.IList<ModRequirementInfo> RequiredMods { get; }
 
       The mods the procedure requires.
+
+   .. property:: bool NotStreamable { get; }
+
+      Whether a stream cannot call the procedure.
 
 
 .. struct:: PropertyInfo

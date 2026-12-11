@@ -187,7 +187,8 @@ namespace KRPC.Service.Scanner
                 AttributeUtils.GetProcedureGameScene(method, gameScene),
                 deprecated, deprecatedReason,
                 AttributeUtils.GetProcedureInternal (method),
-                AttributeUtils.GetRequiredMod (method, DeclaredRequiredMods)));
+                AttributeUtils.GetRequiredMod (method, DeclaredRequiredMods),
+                AttributeUtils.GetNotStreamable (method)));
         }
 
         /// <summary>
@@ -218,7 +219,8 @@ namespace KRPC.Service.Scanner
                 AttributeUtils.GetPropertyId (property, isSetter), property.GetDocumentation (), handler,
                 AttributeUtils.GetPropertyGameScene(property, gameScene),
                 deprecated, deprecatedReason,
-                requiredMod: GetPropertyRequiredMod (property)));
+                requiredMod: GetPropertyRequiredMod (property),
+                notStreamable: AttributeUtils.GetPropertyNotStreamable (property, method)));
         }
 
         /// <summary>
@@ -342,7 +344,8 @@ namespace KRPC.Service.Scanner
                 method.GetDocumentation (), handler,
                 AttributeUtils.GetMethodGameScene(method, Classes [cls].GameScene),
                 deprecated, deprecatedReason,
-                requiredMod: AttributeUtils.GetRequiredMod (method, Classes [cls].RequiredMods)));
+                requiredMod: AttributeUtils.GetRequiredMod (method, Classes [cls].RequiredMods),
+                notStreamable: AttributeUtils.GetNotStreamable (method)));
         }
 
         /// <summary>
@@ -376,7 +379,8 @@ namespace KRPC.Service.Scanner
                 property.GetDocumentation (), handler,
                 AttributeUtils.GetPropertyGameScene(property, Classes [cls].GameScene),
                 deprecated, deprecatedReason,
-                requiredMod: AttributeUtils.GetPropertyRequiredMod (property, Classes [cls].RequiredMods)));
+                requiredMod: AttributeUtils.GetPropertyRequiredMod (property, Classes [cls].RequiredMods),
+                notStreamable: AttributeUtils.GetPropertyNotStreamable (property, method)));
         }
 
         /// <summary>
@@ -500,7 +504,8 @@ namespace KRPC.Service.Scanner
             AddProcedure (new ProcedureSignature (
                 Name, kind, cls, member, id, documentation, handler,
                 availability.GameScene, deprecated, deprecatedReason,
-                requiredMod: availability.RequiredMods));
+                requiredMod: availability.RequiredMods,
+                notStreamable: AttributeUtils.GetNotStreamable (method)));
             extensionMembers [procedureName] = method.DeclaringType;
             return procedureName;
         }

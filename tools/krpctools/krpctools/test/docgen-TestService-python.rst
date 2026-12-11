@@ -1001,6 +1001,29 @@ Service documentation string.
 
 
 
+.. attribute:: not_streamable_getter_property
+
+   A property whose getter alone a stream cannot call.
+
+   :Attribute: Can be read or written
+   :rtype: int
+   
+   :Streamable: Not when getting it
+
+
+
+
+.. staticmethod:: not_streamable_procedure()
+
+   A procedure that a stream cannot call.
+
+   :rtype: int
+   
+   :Streamable: No
+
+
+
+
 .. staticmethod:: null_default([obj = None])
 
 
@@ -1054,6 +1077,7 @@ Service documentation string.
    :param int repeats:
    :rtype: :class:`krpc.event.Event`
    
+   :Streamable: No
 
 
 
@@ -1089,6 +1113,7 @@ Service documentation string.
    :param int milliseconds:
    :rtype: :class:`krpc.event.Event`
    
+   :Streamable: No
 
 
 
