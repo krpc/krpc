@@ -17,3 +17,7 @@
 
 - **Breaking:** Stop accepting the connection as the first argument to `addStream` and `getCall`
   for a static method
+
+## tools/krpctools
+
+- **Breaking:** Remove the `--ksp` option of `krpc-clientgen`. Use `--reference-dir`

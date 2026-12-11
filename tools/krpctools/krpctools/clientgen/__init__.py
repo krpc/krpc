@@ -49,21 +49,6 @@ GENERATORS = {
 }
 
 
-def _reference_dirs(args):
-    """The directories to load the assemblies a service references from. --ksp names
-    those of a Kerbal Space Program install."""
-    reference_dirs = list(args.reference_dir)
-    if args.ksp:
-        for data in ("KSP_Data", "KSP_x64_Data"):
-            path = os.path.join(args.ksp, data, "Managed")
-            if os.path.isdir(path):
-                reference_dirs.append(path)
-                break
-        else:
-            raise RuntimeError("No managed assemblies found in '%s'." % args.ksp)
-    return reference_dirs
-
-
 def _includes(arguments):
     """The include paths of other services, by service, from SERVICE=PATH arguments"""
     includes = {}
@@ -123,11 +108,6 @@ def main():
         + "Can be repeated.",
     )
     parser.add_argument(
-        "--ksp",
-        help="Deprecated: pass the KSP_Data/Managed directory of a Kerbal Space Program "
-        + "install with --reference-dir.",
-    )
-    parser.add_argument(
         "--include",
         action="append",
         default=[],
@@ -149,10 +129,6 @@ def main():
     )
     args = parser.parse_args()
     warnings.showwarning = _show_warning
-    if args.ksp:
-        sys.stderr.write(
-            "Warning: --ksp is deprecated, pass --reference-dir instead.\n"
-        )
 
     try:
         includes = _includes(args.include)
@@ -177,7 +153,7 @@ def main():
         defs = load_services(path for path in inputs if path.endswith(".json"))
         if dlls:
             # From assembly DLLs
-            dll_defs = servicedefs(args.service, dlls, _reference_dirs(args))
+            dll_defs = servicedefs(args.service, dlls, args.reference_dir)
             if args.output_defs:
                 with builtins.open(args.output_defs, "w", encoding="utf-8") as fp:
                     fp.write(dll_defs)
