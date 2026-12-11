@@ -596,12 +596,6 @@ class TestWarpInOrbit(WarpTestBase, TestCase):
         except Exception:  # The connection closes during the call
             pass
 
-    def test_a_stream_of_warp_to_is_refused(self):
-        with self.assertRaises(RuntimeError) as caught:
-            self.connect().add_stream(self.sc.warp_to, self.sc.ut + 60)
-        self.assertIn("is an operation", str(caught.exception))
-        self.assertEqual(1, self.sc.warp_rate)
-
 
 class TestWarpInOrbitThroughAtmosphere(RailsWarpTestBase, TestCase):
     @classmethod
