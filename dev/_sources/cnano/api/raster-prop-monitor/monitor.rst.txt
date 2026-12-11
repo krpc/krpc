@@ -133,6 +133,8 @@ Monitor
 
       :Game Scenes: Flight
 
+      :Streamable: No
+
    .. function:: krpc_error_t krpc_RasterPropMonitor_Monitor_Display(krpc_connection_t connection, krpc_RasterPropMonitor_Display_t * returnValue, krpc_RasterPropMonitor_Monitor_t instance)
 
       The monitor's own display, which its pages show when their ``KRPCDisplay``

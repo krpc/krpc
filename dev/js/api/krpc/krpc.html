@@ -1892,6 +1892,9 @@ advances, so a read, compute and write all happen in the state of one tick.</p>
 <dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
 <dd class="field-odd"><p>May take more than one game update to complete.</p>
 </dd>
+<dt class="field-even">Streamable<span class="colon">:</span></dt>
+<dd class="field-even"><p>No</p>
+</dd>
 </dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -1913,6 +1916,11 @@ stream or an event inside a hold waits out the timeout.</p>
 <span class="sig-prename descclassname"><span class="n"><span class="pre">KRPC</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">releaseTick</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#KRPC.releaseTick" title="Link to this definition">#</a></dt>
 <dd><p>Let the game move on from the tick that <a class="reference internal" href="#KRPC.holdTick" title="KRPC.holdTick"><code class="xref js js-func docutils literal notranslate"><span class="pre">KRPC.holdTick()</span></code></a> held it on. Does
 nothing when no tick is held, which is the case once a hold has timed out.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Streamable<span class="colon">:</span></dt>
+<dd class="field-odd"><p>No</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="js function">
@@ -1924,6 +1932,9 @@ is currently being held.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
 <dd class="field-odd"><p>May take more than one game update to complete.</p>
+</dd>
+<dt class="field-even">Streamable<span class="colon">:</span></dt>
+<dd class="field-even"><p>No</p>
 </dd>
 </dl>
 <div class="admonition note">
@@ -2713,6 +2724,17 @@ exceptions.</p>
 </dl>
 </dd></dl>
 
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.ProcedureInfo.notStreamable">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">ProcedureInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">notStreamable</span></span></span><a class="headerlink" href="#KRPC.ProcedureInfo.notStreamable" title="Link to this definition">#</a></dt>
+<dd><p>Whether a stream cannot call the procedure.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">boolean</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
 </dd></dl>
 
 <dl class="js class">
@@ -2861,6 +2883,17 @@ exceptions.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">Array</span></code> of <a class="reference internal" href="#KRPC.ModRequirementInfo" title="KRPC.ModRequirementInfo"><code class="xref js js-class docutils literal notranslate"><span class="pre">KRPC.ModRequirementInfo</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js attribute">
+<dt class="sig sig-object js" id="KRPC.AccessorInfo.notStreamable">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">AccessorInfo</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">notStreamable</span></span></span><a class="headerlink" href="#KRPC.AccessorInfo.notStreamable" title="Link to this definition">#</a></dt>
+<dd><p>Whether a stream cannot call the accessor.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">boolean</span></code></p>
 </dd>
 </dl>
 </dd></dl>

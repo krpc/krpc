@@ -27,6 +27,20 @@ that creates it. A call that takes several ticks to finish, such as the delta-v 
 after staging, gives its stream a value once it finishes. The stream then makes the call again. A
 stream of a call that acts on the game, such as ``SpaceCenter.WarpTo``, repeats the action.
 
+.. _streams-what-can-be-streamed:
+
+What Can Be Streamed
+--------------------
+
+A stream can call a procedure, a method or a property. The API reference marks each one that a
+stream cannot call as *Streamable: No*. These are the calls whose repeats would break the game,
+such as :meth:`KRPC.hold_tick` and :meth:`SpaceCenter.load`, and the procedures that return an
+event, as each run would create another event.
+
+Adding a stream of one of these fails with an error. A :ref:`server side function
+<server-side-functions>` can call them, so a stream of a function, or an event, can run them on
+every tick.
+
 Limiting the Rate
 -----------------
 

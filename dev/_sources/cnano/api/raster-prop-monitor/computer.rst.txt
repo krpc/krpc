@@ -65,6 +65,8 @@ Computer
 
       :Game Scenes: Flight
 
+      :Streamable: No
+
    .. function:: krpc_error_t krpc_RasterPropMonitor_Computer_VariableType(krpc_connection_t connection, krpc_RasterPropMonitor_VariableType_t * returnValue, krpc_RasterPropMonitor_Computer_t instance, const char * name)
 
       The type of a variable's current value.

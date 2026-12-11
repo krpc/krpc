@@ -1861,6 +1861,9 @@ advances, so a read, compute and write all happen in the state of one tick.</p>
 <dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
 <dd class="field-odd"><p>May take more than one game update to complete.</p>
 </dd>
+<dt class="field-even">Streamable<span class="colon">:</span></dt>
+<dd class="field-even"><p>No</p>
+</dd>
 </dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -1882,6 +1885,11 @@ stream or an event inside a hold waits out the timeout.</p>
 <a class="reference internal" href="../../../cnano.html#c.krpc_error_t" title="krpc_error_t"><span class="n"><span class="pre">krpc_error_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_KRPC_ReleaseTick</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../cnano.html#c.krpc_connection_t" title="krpc_connection_t"><span class="n"><span class="pre">krpc_connection_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">connection</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.krpc_KRPC_ReleaseTick" title="Link to this definition">#</a><br /></dt>
 <dd><p>Let the game move on from the tick that <a class="reference internal" href="#c.krpc_KRPC_HoldTick" title="krpc_KRPC_HoldTick"><code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_HoldTick()</span></code></a> held it on. Does
 nothing when no tick is held, which is the case once a hold has timed out.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Streamable<span class="colon">:</span></dt>
+<dd class="field-odd"><p>No</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="c function">
@@ -1893,6 +1901,9 @@ is currently being held.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
 <dd class="field-odd"><p>May take more than one game update to complete.</p>
+</dd>
+<dt class="field-even">Streamable<span class="colon">:</span></dt>
+<dd class="field-even"><p>No</p>
 </dd>
 </dl>
 <div class="admonition note">
@@ -2730,6 +2741,18 @@ exceptions.</p>
 
 </dd></dl>
 
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ProcedureInfo_t.not_streamable">
+<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">not_streamable</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ProcedureInfo_t.not_streamable" title="Link to this definition">#</a><br /></dt>
+<dd><p>Whether a stream cannot call the procedure.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_ProcedureInfo_t.not_streamable.KRPC_FIELD_KRPC_PROCEDUREINFO_NOTSTREAMABLE">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_PROCEDUREINFO_NOTSTREAMABLE</span></span></span><a class="headerlink" href="#c.krpc_KRPC_ProcedureInfo_t.not_streamable.KRPC_FIELD_KRPC_PROCEDUREINFO_NOTSTREAMABLE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
 </dd></dl>
 
 <dl class="c type">
@@ -2891,6 +2914,18 @@ exceptions.</p>
 <dl class="c macro">
 <dt class="sig sig-object c" id="c.krpc_KRPC_AccessorInfo_t.required_mods.KRPC_FIELD_KRPC_ACCESSORINFO_REQUIREDMODS">
 <span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_ACCESSORINFO_REQUIREDMODS</span></span></span><a class="headerlink" href="#c.krpc_KRPC_AccessorInfo_t.required_mods.KRPC_FIELD_KRPC_ACCESSORINFO_REQUIREDMODS" title="Link to this definition">#</a><br /></dt>
+<dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.krpc_KRPC_AccessorInfo_t.not_streamable">
+<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">not_streamable</span></span></span><a class="headerlink" href="#c.krpc_KRPC_AccessorInfo_t.not_streamable" title="Link to this definition">#</a><br /></dt>
+<dd><p>Whether a stream cannot call the accessor.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.krpc_KRPC_AccessorInfo_t.not_streamable.KRPC_FIELD_KRPC_ACCESSORINFO_NOTSTREAMABLE">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FIELD_KRPC_ACCESSORINFO_NOTSTREAMABLE</span></span></span><a class="headerlink" href="#c.krpc_KRPC_AccessorInfo_t.not_streamable.KRPC_FIELD_KRPC_ACCESSORINFO_NOTSTREAMABLE" title="Link to this definition">#</a><br /></dt>
 <dd><p>The position of the field, for <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_KRPC_Expression_GetFieldByIndex()</span></code>.</p>
 </dd></dl>
 

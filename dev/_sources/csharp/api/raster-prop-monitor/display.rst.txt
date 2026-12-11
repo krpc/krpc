@@ -64,6 +64,8 @@ Display
 
       :Game Scenes: Flight
 
+      :Streamable: No
+
    .. function:: KRPC.Client.Event ButtonReleased(int id)
 
       An event that fires when a monitor showing the display has a button released.
@@ -74,3 +76,5 @@ Display
        * **id** -- The button's index in :prop:`Monitor.Buttons`.
 
       :Game Scenes: Flight
+
+      :Streamable: No

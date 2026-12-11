@@ -119,6 +119,7 @@ Service
 
    
       :Multi-Tick: May take more than one game update to complete.
+      :Streamable: No
 
       .. note::
 
@@ -145,6 +146,7 @@ Service
 
    
       :Multi-Tick: May take more than one game update to complete.
+      :Streamable: No
 
       .. note::
 
@@ -163,6 +165,7 @@ Service
 
    
       :Multi-Tick: May take more than one game update to complete.
+      :Streamable: No
 
       .. note::
 
@@ -200,6 +203,7 @@ Service
 
    
       :Multi-Tick: May take more than one game update to complete.
+      :Streamable: No
 
    .. function:: void Quicksave()
 
@@ -219,6 +223,7 @@ Service
 
    
       :Multi-Tick: May take more than one game update to complete.
+      :Streamable: No
 
       .. note::
 
@@ -251,6 +256,7 @@ Service
 
    
       :Multi-Tick: May take more than one game update to complete.
+      :Streamable: No
 
    .. function:: void TransferCrew(CrewMember crewMember, Part targetPart)
 

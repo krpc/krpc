@@ -196,6 +196,7 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
    :type flagUrl: ``string``
    
    :Multi-Tick: May take more than one game update to complete.
+   :Streamable: No
 
    .. note::
 
@@ -224,6 +225,7 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
    :type recover: ``boolean``
    
    :Multi-Tick: May take more than one game update to complete.
+   :Streamable: No
 
    .. note::
 
@@ -244,6 +246,7 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
    :type recover: ``boolean``
    
    :Multi-Tick: May take more than one game update to complete.
+   :Streamable: No
 
    .. note::
 
@@ -289,6 +292,7 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
    :type name: ``string``
    
    :Multi-Tick: May take more than one game update to complete.
+   :Streamable: No
 
 
 
@@ -312,6 +316,7 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
 
    
    :Multi-Tick: May take more than one game update to complete.
+   :Streamable: No
 
    .. note::
 
@@ -354,6 +359,7 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
 
    
    :Multi-Tick: May take more than one game update to complete.
+   :Streamable: No
 
 
 

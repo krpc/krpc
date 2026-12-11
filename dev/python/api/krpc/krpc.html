@@ -1892,6 +1892,9 @@ advances, so a read, compute and write all happen in the state of one tick.</p>
 <dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
 <dd class="field-odd"><p>May take more than one game update to complete.</p>
 </dd>
+<dt class="field-even">Streamable<span class="colon">:</span></dt>
+<dd class="field-even"><p>No</p>
+</dd>
 </dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -1913,6 +1916,11 @@ stream or an event inside a hold waits out the timeout.</p>
 <span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">release_tick</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#KRPC.release_tick" title="Link to this definition">#</a></dt>
 <dd><p>Let the game move on from the tick that <a class="reference internal" href="#KRPC.hold_tick" title="KRPC.hold_tick"><code class="xref py py-meth docutils literal notranslate"><span class="pre">hold_tick()</span></code></a> held it on. Does
 nothing when no tick is held, which is the case once a hold has timed out.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Streamable<span class="colon">:</span></dt>
+<dd class="field-odd"><p>No</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
@@ -1924,6 +1932,9 @@ is currently being held.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
 <dd class="field-odd"><p>May take more than one game update to complete.</p>
+</dd>
+<dt class="field-even">Streamable<span class="colon">:</span></dt>
+<dd class="field-even"><p>No</p>
 </dd>
 </dl>
 <div class="admonition note">
@@ -2571,7 +2582,7 @@ exceptions.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="KRPC.ProcedureInfo">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ProcedureInfo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">procedure</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameters</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">game_scenes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">documentation</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deprecated</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deprecated_reason</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">internal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">multi_tick</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">required_mods</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#KRPC.ProcedureInfo" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ProcedureInfo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">procedure</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameters</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">game_scenes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">documentation</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deprecated</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deprecated_reason</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">internal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">multi_tick</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">required_mods</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">not_streamable</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#KRPC.ProcedureInfo" title="Link to this definition">#</a></dt>
 <dd><p>A procedure of a service, or a method or static method of a class.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -2709,6 +2720,17 @@ exceptions.</p>
 </dl>
 </dd></dl>
 
+<dl class="py attribute">
+<dt class="sig sig-object py" id="KRPC.ProcedureInfo.not_streamable">
+<span class="sig-name descname"><span class="pre">not_streamable</span></span><a class="headerlink" href="#KRPC.ProcedureInfo.not_streamable" title="Link to this definition">#</a></dt>
+<dd><p>Whether a stream cannot call the procedure.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
 </dd></dl>
 
 <dl class="py class">
@@ -2778,7 +2800,7 @@ exceptions.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="KRPC.AccessorInfo">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">AccessorInfo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">procedure</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">game_scenes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deprecated</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deprecated_reason</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">multi_tick</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">required_mods</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#KRPC.AccessorInfo" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">AccessorInfo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">procedure</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">game_scenes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deprecated</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deprecated_reason</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">multi_tick</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">required_mods</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">not_streamable</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#KRPC.AccessorInfo" title="Link to this definition">#</a></dt>
 <dd><p>The getter or setter of a property.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -2857,6 +2879,17 @@ exceptions.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>list(<a class="reference internal" href="#KRPC.ModRequirementInfo" title="KRPC.ModRequirementInfo"><code class="xref py py-class docutils literal notranslate"><span class="pre">ModRequirementInfo</span></code></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="KRPC.AccessorInfo.not_streamable">
+<span class="sig-name descname"><span class="pre">not_streamable</span></span><a class="headerlink" href="#KRPC.AccessorInfo.not_streamable" title="Link to this definition">#</a></dt>
+<dd><p>Whether a stream cannot call the accessor.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
 </dd>
 </dl>
 </dd></dl>

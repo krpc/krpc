@@ -1870,6 +1870,9 @@ advances, so a read, compute and write all happen in the state of one tick.</p>
 <dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
 <dd class="field-odd"><p>May take more than one game update to complete.</p>
 </dd>
+<dt class="field-even">Streamable<span class="colon">:</span></dt>
+<dd class="field-even"><p>No</p>
+</dd>
 </dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -1891,6 +1894,11 @@ stream or an event inside a hold waits out the timeout.</p>
 <span id="_CPPv3N4krpc8services4KRPC12release_tickEv"></span><span id="_CPPv2N4krpc8services4KRPC12release_tickEv"></span><span id="krpc::services::KRPC::release_tick"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">release_tick</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC12release_tickEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>Let the game move on from the tick that <a class="reference internal" href="#_CPPv4N4krpc8services4KRPC9hold_tickEv" title="krpc::services::KRPC::hold_tick"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">hold_tick()</span></code></a> held it on. Does
 nothing when no tick is held, which is the case once a hold has timed out.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Streamable<span class="colon">:</span></dt>
+<dd class="field-odd"><p>No</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="cpp function">
@@ -1902,6 +1910,9 @@ is currently being held.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
 <dd class="field-odd"><p>May take more than one game update to complete.</p>
+</dd>
+<dt class="field-even">Streamable<span class="colon">:</span></dt>
+<dd class="field-even"><p>No</p>
 </dd>
 </dl>
 <div class="admonition note">
@@ -2410,6 +2421,12 @@ exceptions.</p>
 <dd><p>The mods the procedure requires.</p>
 </dd></dl>
 
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC13ProcedureInfo14not_streamableE">
+<span id="_CPPv3N4krpc8services4KRPC13ProcedureInfo14not_streamableE"></span><span id="_CPPv2N4krpc8services4KRPC13ProcedureInfo14not_streamableE"></span><span id="krpc::services::KRPC::ProcedureInfo::not_streamable__b"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">not_streamable</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC13ProcedureInfo14not_streamableE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Whether a stream cannot call the procedure.</p>
+</dd></dl>
+
 </dd></dl>
 
 <dl class="cpp struct">
@@ -2500,6 +2517,12 @@ exceptions.</p>
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC12AccessorInfo13required_modsE">
 <span id="_CPPv3N4krpc8services4KRPC12AccessorInfo13required_modsE"></span><span id="_CPPv2N4krpc8services4KRPC12AccessorInfo13required_modsE"></span><span id="krpc::services::KRPC::AccessorInfo::required_mods__std::vector:ModRequirementInfo:"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N4krpc8services4KRPC18ModRequirementInfoE" title="krpc::services::KRPC::ModRequirementInfo"><span class="n"><span class="pre">ModRequirementInfo</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">required_mods</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC12AccessorInfo13required_modsE" title="Link to this definition">#</a><br /></dt>
 <dd><p>The mods the accessor requires.</p>
+</dd></dl>
+
+<dl class="cpp member">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services4KRPC12AccessorInfo14not_streamableE">
+<span id="_CPPv3N4krpc8services4KRPC12AccessorInfo14not_streamableE"></span><span id="_CPPv2N4krpc8services4KRPC12AccessorInfo14not_streamableE"></span><span id="krpc::services::KRPC::AccessorInfo::not_streamable__b"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">not_streamable</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services4KRPC12AccessorInfo14not_streamableE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Whether a stream cannot call the accessor.</p>
 </dd></dl>
 
 </dd></dl>

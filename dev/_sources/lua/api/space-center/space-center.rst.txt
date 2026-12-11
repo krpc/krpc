@@ -155,6 +155,8 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
 
    :Multi-Tick: May take more than one game update to complete.
 
+   :Streamable: No
+
    .. note::
 
       The *crew* parameter controls how the craft is crewed:
@@ -181,6 +183,8 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
 
    :Multi-Tick: May take more than one game update to complete.
 
+   :Streamable: No
+
    .. note::
 
       This is equivalent to calling :meth:`SpaceCenter.launch_vessel` with the craft directory
@@ -198,6 +202,8 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
    :param recover: If true and there is a vessel on the runway, recover it before launching. Defaults to ``true``.
 
    :Multi-Tick: May take more than one game update to complete.
+
+   :Streamable: No
 
    .. note::
 
@@ -238,6 +244,8 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
 
    :Multi-Tick: May take more than one game update to complete.
 
+   :Streamable: No
+
 
 
 
@@ -259,6 +267,8 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
 
 
    :Multi-Tick: May take more than one game update to complete.
+
+   :Streamable: No
 
    .. note::
 
@@ -297,6 +307,8 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
 
 
    :Multi-Tick: May take more than one game update to complete.
+
+   :Streamable: No
 
 
 

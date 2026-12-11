@@ -107,6 +107,8 @@ Monitor
 
       :param name: The name of the button.
 
+      :Streamable: No
+
    .. attribute:: display: RasterPropMonitor.Display
 
       The monitor's own display, which its pages show when their ``KRPCDisplay``

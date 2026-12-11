@@ -70,6 +70,8 @@ Display
 
       :Game Scenes: Flight
 
+      :Streamable: No
+
    .. function:: krpc_error_t krpc_RasterPropMonitor_Display_ButtonReleased(krpc_connection_t connection, uint64_t * returnValue, krpc_RasterPropMonitor_Display_t instance, int32_t id)
 
       An event that fires when a monitor showing the display has a button released.
@@ -80,3 +82,5 @@ Display
        * **id** -- The button's index in :func:`krpc_RasterPropMonitor_Monitor_Buttons`.
 
       :Game Scenes: Flight
+
+      :Streamable: No

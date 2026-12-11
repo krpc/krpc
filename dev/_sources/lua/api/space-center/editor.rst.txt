@@ -40,6 +40,8 @@ Editor
 
       :Multi-Tick: May take more than one game update to complete.
 
+      :Streamable: No
+
       .. note::
 
          The vessel is loaded into whichever editor is open, regardless of which
@@ -56,6 +58,8 @@ Editor
       :param flag_url: If not ``nil``, the asset URL of the mission flag to use for the launch. Defaults to ``''``.
 
       :Multi-Tick: May take more than one game update to complete.
+
+      :Streamable: No
 
       .. note::
 

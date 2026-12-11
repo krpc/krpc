@@ -515,6 +515,7 @@ assembled and run.
       :param Expression initialValue: The initial value of the variable.
       :returns: A state variable.
    
+      :Streamable: No
 
       .. note::
 

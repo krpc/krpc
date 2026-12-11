@@ -50,6 +50,8 @@ Computer
       :param String name: The name of the variable, without the ``PERSISTENT_`` prefix.
       :Game Scenes: Flight
 
+      :Streamable: No
+
    .. method:: VariableType variableType(String name)
 
       The type of a variable's current value.

@@ -647,6 +647,7 @@ assembled and run.
       :returns: A state variable.
       :rtype: :class:`KRPC.Expression`
    
+      :Streamable: No
 
       .. note::
 

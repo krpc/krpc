@@ -99,6 +99,8 @@ Service
 
       :Game Scenes: Flight
 
+      :Streamable: No
+
    .. function:: std::vector<Monitor> monitors(SpaceCenter::Vessel vessel)
 
       The monitors in the IVAs of a vessel's parts.

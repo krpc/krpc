@@ -185,6 +185,8 @@ Server
 * :breaking:`Breaking` Return the service definitions from ``KRPC.GetServices`` as the bytes of a ``Services`` message, and a stream id from ``KRPC.AddStream`` and ``KRPC.AddFunctionStream`` as a ``uint64`` (:issue:`1489`)
 * :breaking:`Breaking` Remove the ``STREAM`` and ``SERVICES`` type codes (:issue:`1489`)
 * :deprecated:`Deprecated` Rename the ``RequiresMod`` attribute to ``KRPCRequiresMod`` (:issue:`1494`)
+* Add the ``KRPCNotStreamable`` attribute, which marks a procedure, method or property that a stream cannot call (:issue:`1495`)
+* Report whether a stream can call a procedure, as ``NotStreamable`` in ``KRPC.Services`` and in the service definitions (:issue:`1495`)
 
 
 SpaceCenter service
@@ -223,6 +225,8 @@ SpaceCenter service
 * Stop the time warp of ``WarpTo`` when its client disconnects (:issue:`1468`)
 * :breaking:`Breaking` Fail with a timeout error when a kerbal does not board, leave the vessel or let go of a ladder in time, or the camera does not switch to IVA (:issue:`1468`)
 * Fix ``Control.Throttle`` being undone by MechJeb with "Module disabling does not kill throttle" enabled (:issue:`1475`)
+* :breaking:`Breaking` Make ``SpaceCenter.LaunchVessel``, ``LaunchVesselFromVAB``, ``LaunchVesselFromSPH``, ``Load``, ``Quickload`` and ``RevertToLaunch`` not streamable (:issue:`1495`)
+* :breaking:`Breaking` Make ``Editor.LoadVessel`` and ``Editor.LaunchVessel`` not streamable (:issue:`1495`)
 * Crew
 
   * Make ``CrewMember.EVA`` throw at once with the reason when the game fails to spawn the kerbal
@@ -473,6 +477,7 @@ krpctools
 * List the game scenes of a C# member in the docs ``docgen`` generates only when they are restricted, as for the other languages (:issue:`1473`)
 * List the mods a member requires in the docs ``docgen`` generates (:issue:`1474`)
 * :breaking:`Breaking` Write the service definitions as the HTTP server's JSON form of ``KRPC.Services``, which ``krpc-clientgen`` and ``krpc-docgen`` read (:issue:`1488`)
+* Mark the members a stream cannot call in the docs ``docgen`` generates (:issue:`1495`)
 
 
 v0.8.0

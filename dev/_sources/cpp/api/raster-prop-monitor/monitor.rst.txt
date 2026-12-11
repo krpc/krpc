@@ -129,6 +129,8 @@ Monitor
 
       :Game Scenes: Flight
 
+      :Streamable: No
+
    .. function:: Display display()
 
       The monitor's own display, which its pages show when their ``KRPCDisplay``

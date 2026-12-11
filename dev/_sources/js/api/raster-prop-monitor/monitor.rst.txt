@@ -134,6 +134,8 @@ Monitor
       :rtype: :class:`~@krpc-org/krpc.Event`
       :Game Scenes: Flight
 
+      :Streamable: No
+
    .. method:: getDisplay()
 
       The monitor's own display, which its pages show when their ``KRPCDisplay``

@@ -573,6 +573,15 @@ that creates it. A call that takes several ticks to finish, such as the delta-v 
 after staging, gives its stream a value once it finishes. The stream then makes the call again. A
 stream of a call that acts on the game, such as <code class="docutils literal notranslate"><span class="pre">SpaceCenter.WarpTo</span></code>, repeats the action.</p>
 </section>
+<section id="what-can-be-streamed">
+<span id="streams-what-can-be-streamed"></span><h2>What Can Be Streamed<a class="headerlink" href="#what-can-be-streamed" title="Link to this heading">#</a></h2>
+<p>A stream can call a procedure, a method or a property. The API reference marks each one that a
+stream cannot call as <em>Streamable: No</em>. These are the calls whose repeats would break the game,
+such as <a class="reference internal" href="../python/api/krpc/krpc.html#KRPC.hold_tick" title="KRPC.hold_tick"><code class="xref py py-meth docutils literal notranslate"><span class="pre">KRPC.hold_tick()</span></code></a> and <a class="reference internal" href="../python/api/space-center/space-center.html#SpaceCenter.load" title="SpaceCenter.load"><code class="xref py py-meth docutils literal notranslate"><span class="pre">SpaceCenter.load()</span></code></a>, and the procedures that return an
+event, as each run would create another event.</p>
+<p>Adding a stream of one of these fails with an error. A <a class="reference internal" href="server-side-functions.html#server-side-functions"><span class="std std-ref">server side function</span></a> can call them, so a stream of a function, or an event, can run them on
+every tick.</p>
+</section>
 <section id="limiting-the-rate">
 <h2>Limiting the Rate<a class="headerlink" href="#limiting-the-rate" title="Link to this heading">#</a></h2>
 <p>A stream’s rate limits how many times a second the server updates it. The default, zero, updates
@@ -761,6 +770,7 @@ server with the game</em> setting stops both until the game resumes.</p>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-streams-update">How Streams Update</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-can-be-streamed">What Can Be Streamed</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#limiting-the-rate">Limiting the Rate</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-cost-of-a-stream">The Cost of a Stream</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#events">Events</a></li>

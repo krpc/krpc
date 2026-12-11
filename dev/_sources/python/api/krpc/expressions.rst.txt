@@ -565,6 +565,7 @@ assembled and run.
       :returns: A state variable.
       :rtype: :class:`Expression`
    
+      :Streamable: No
 
       .. note::
 

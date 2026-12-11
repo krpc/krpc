@@ -94,6 +94,8 @@ Service
 
       :Game Scenes: Flight
 
+      :Streamable: No
+
    .. function:: System.Collections.Generic.IList<Monitor> Monitors(SpaceCenter.Vessel vessel)
 
       The monitors in the IVAs of a vessel's parts.

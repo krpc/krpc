@@ -53,6 +53,8 @@ Computer
       :rtype: :class:`krpc.event.Event`
       :Game Scenes: Flight
 
+      :Streamable: No
+
    .. method:: variable_type(name)
 
       The type of a variable's current value.

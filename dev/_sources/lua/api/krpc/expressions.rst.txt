@@ -466,6 +466,8 @@ assembled and run.
       :param initial_value: The initial value of the variable.
       :returns: A state variable.
 
+      :Streamable: No
+
       .. note::
 
          The initial value is evaluated once, when the variable is created, and gives the

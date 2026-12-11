@@ -77,6 +77,8 @@ Service
       :param String name: The name of the variable, without the ``PERSISTENT_`` prefix.
       :Game Scenes: Flight
 
+      :Streamable: No
+
    .. method:: java.util.List<Monitor> monitors(SpaceCenter.Vessel vessel)
 
       The monitors in the IVAs of a vessel's parts.

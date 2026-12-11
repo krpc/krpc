@@ -653,6 +653,7 @@ assembled and run.
 
       :returns: A state variable.
    
+      :Streamable: No
 
       .. note::
 

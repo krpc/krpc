@@ -639,7 +639,7 @@
       </ul></li>
       <li><a href="js/api/krpc/krpc.html#KRPC.AccessorInfo">AccessorInfo() (class)</a>
 </li>
-      <li><a href="java/api/krpc/krpc.html#krpc.client.services.KRPC.AccessorInfo.AccessorInfo(String, int, java.util.List, boolean, String, boolean, java.util.List)">AccessorInfo(String, int, java.util.List, boolean, String, boolean, java.util.List) (Java constructor)</a>
+      <li><a href="java/api/krpc/krpc.html#krpc.client.services.KRPC.AccessorInfo.AccessorInfo(String, int, java.util.List, boolean, String, boolean, java.util.List, boolean)">AccessorInfo(String, int, java.util.List, boolean, String, boolean, java.util.List, boolean) (Java constructor)</a>
 </li>
       <li><a href="js/api/krpc/krpc.html#KRPC.AccessorInfo.deprecated">AccessorInfo.deprecated (AccessorInfo attribute)</a>
 </li>
@@ -650,6 +650,8 @@
       <li><a href="js/api/krpc/krpc.html#KRPC.AccessorInfo.id">AccessorInfo.id (AccessorInfo attribute)</a>
 </li>
       <li><a href="js/api/krpc/krpc.html#KRPC.AccessorInfo.multiTick">AccessorInfo.multiTick (AccessorInfo attribute)</a>
+</li>
+      <li><a href="js/api/krpc/krpc.html#KRPC.AccessorInfo.notStreamable">AccessorInfo.notStreamable (AccessorInfo attribute)</a>
 </li>
       <li><a href="js/api/krpc/krpc.html#KRPC.AccessorInfo.procedure">AccessorInfo.procedure (AccessorInfo attribute)</a>
 </li>
@@ -10241,10 +10243,10 @@
 </li>
       <li><a href="java/api/mechjeb/utilities.html#krpc.client.services.MechJeb.ThrustLimiter.getLimitToPreventUnstableIgnition()">getLimitToPreventUnstableIgnition() (Java method)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="java/api/drawing/text.html#krpc.client.services.Drawing.Text.getLineSpacing()">getLineSpacing() (Java method)</a>, <a href="java/api/ui/text.html#krpc.client.services.UI.Text.getLineSpacing()">[1]</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="java/api/space-center/parts.html#krpc.client.services.SpaceCenter.Undercarriage.getLoad()">getLoad() (Java method)</a>
 </li>
       <li><a href="java/api/space-center/vessel.html#krpc.client.services.SpaceCenter.Vessel.getLoaded()">getLoaded() (Java method)</a>
@@ -10508,6 +10510,8 @@
       <li><a href="java/api/mechjeb/target-controller.html#krpc.client.services.MechJeb.TargetController.getNormalTargetExists()">getNormalTargetExists() (Java method)</a>
 </li>
       <li><a href="java/api/kerbal-alarm-clock/alarm.html#krpc.client.services.KerbalAlarmClock.Alarm.getNotes()">getNotes() (Java method)</a>, <a href="java/api/space-center/contracts.html#krpc.client.services.SpaceCenter.Contract.getNotes()">[1]</a>, <a href="java/api/space-center/contracts.html#krpc.client.services.SpaceCenter.ContractParameter.getNotes()">[2]</a>
+</li>
+      <li><a href="java/api/krpc/krpc.html#krpc.client.services.KRPC.AccessorInfo.getNotStreamable()">getNotStreamable() (Java method)</a>, <a href="java/api/krpc/krpc.html#krpc.client.services.KRPC.ProcedureInfo.getNotStreamable()">[1]</a>
 </li>
       <li><a href="java/api/krpc/expressions.html#krpc.client.services.KRPC.Type.getNullable()">getNullable() (Java method)</a>, <a href="java/api/krpc/krpc.html#krpc.client.services.KRPC.TypeInfo.getNullable()">[1]</a>
 </li>
@@ -14193,6 +14197,8 @@
 </li>
       <li><a href="csharp/api/krpc/krpc.html#property-KRPC.Client.Services.KRPC.AccessorInfo.MultiTick">KRPC.Client.Services.KRPC.AccessorInfo.MultiTick (C# property)</a>
 </li>
+      <li><a href="csharp/api/krpc/krpc.html#property-KRPC.Client.Services.KRPC.AccessorInfo.NotStreamable">KRPC.Client.Services.KRPC.AccessorInfo.NotStreamable (C# property)</a>
+</li>
       <li><a href="csharp/api/krpc/krpc.html#property-KRPC.Client.Services.KRPC.AccessorInfo.Procedure">KRPC.Client.Services.KRPC.AccessorInfo.Procedure (C# property)</a>
 </li>
       <li><a href="csharp/api/krpc/krpc.html#property-KRPC.Client.Services.KRPC.AccessorInfo.RequiredMods">KRPC.Client.Services.KRPC.AccessorInfo.RequiredMods (C# property)</a>
@@ -14662,6 +14668,8 @@
       <li><a href="csharp/api/krpc/krpc.html#property-KRPC.Client.Services.KRPC.ProcedureInfo.MultiTick">KRPC.Client.Services.KRPC.ProcedureInfo.MultiTick (C# property)</a>
 </li>
       <li><a href="csharp/api/krpc/krpc.html#property-KRPC.Client.Services.KRPC.ProcedureInfo.Name">KRPC.Client.Services.KRPC.ProcedureInfo.Name (C# property)</a>
+</li>
+      <li><a href="csharp/api/krpc/krpc.html#property-KRPC.Client.Services.KRPC.ProcedureInfo.NotStreamable">KRPC.Client.Services.KRPC.ProcedureInfo.NotStreamable (C# property)</a>
 </li>
       <li><a href="csharp/api/krpc/krpc.html#property-KRPC.Client.Services.KRPC.ProcedureInfo.Parameters">KRPC.Client.Services.KRPC.ProcedureInfo.Parameters (C# property)</a>
 </li>
@@ -21176,6 +21184,8 @@
 </li>
       <li><a href="cpp/api/krpc/krpc.html#_CPPv4N4krpc8services4KRPC12AccessorInfo10multi_tickE">krpc::services::KRPC::AccessorInfo::multi_tick (C++ member)</a>
 </li>
+      <li><a href="cpp/api/krpc/krpc.html#_CPPv4N4krpc8services4KRPC12AccessorInfo14not_streamableE">krpc::services::KRPC::AccessorInfo::not_streamable (C++ member)</a>
+</li>
       <li><a href="cpp/api/krpc/krpc.html#_CPPv4N4krpc8services4KRPC12AccessorInfo9procedureE">krpc::services::KRPC::AccessorInfo::procedure (C++ member)</a>
 </li>
       <li><a href="cpp/api/krpc/krpc.html#_CPPv4N4krpc8services4KRPC12AccessorInfo13required_modsE">krpc::services::KRPC::AccessorInfo::required_mods (C++ member)</a>
@@ -21627,6 +21637,8 @@
       <li><a href="cpp/api/krpc/krpc.html#_CPPv4N4krpc8services4KRPC13ProcedureInfo10multi_tickE">krpc::services::KRPC::ProcedureInfo::multi_tick (C++ member)</a>
 </li>
       <li><a href="cpp/api/krpc/krpc.html#_CPPv4N4krpc8services4KRPC13ProcedureInfo4nameE">krpc::services::KRPC::ProcedureInfo::name (C++ member)</a>
+</li>
+      <li><a href="cpp/api/krpc/krpc.html#_CPPv4N4krpc8services4KRPC13ProcedureInfo14not_streamableE">krpc::services::KRPC::ProcedureInfo::not_streamable (C++ member)</a>
 </li>
       <li><a href="cpp/api/krpc/krpc.html#_CPPv4N4krpc8services4KRPC13ProcedureInfo10parametersE">krpc::services::KRPC::ProcedureInfo::parameters (C++ member)</a>
 </li>
@@ -29652,6 +29664,10 @@
 </li>
       <li><a href="cnano/api/krpc/krpc.html#c.krpc_KRPC_AccessorInfo_t.multi_tick.KRPC_FIELD_KRPC_ACCESSORINFO_MULTITICK">krpc_KRPC_AccessorInfo_t.multi_tick.KRPC_FIELD_KRPC_ACCESSORINFO_MULTITICK (C macro)</a>
 </li>
+      <li><a href="cnano/api/krpc/krpc.html#c.krpc_KRPC_AccessorInfo_t.not_streamable">krpc_KRPC_AccessorInfo_t.not_streamable (C member)</a>
+</li>
+      <li><a href="cnano/api/krpc/krpc.html#c.krpc_KRPC_AccessorInfo_t.not_streamable.KRPC_FIELD_KRPC_ACCESSORINFO_NOTSTREAMABLE">krpc_KRPC_AccessorInfo_t.not_streamable.KRPC_FIELD_KRPC_ACCESSORINFO_NOTSTREAMABLE (C macro)</a>
+</li>
       <li><a href="cnano/api/krpc/krpc.html#c.krpc_KRPC_AccessorInfo_t.procedure">krpc_KRPC_AccessorInfo_t.procedure (C member)</a>
 </li>
       <li><a href="cnano/api/krpc/krpc.html#c.krpc_KRPC_AccessorInfo_t.procedure.KRPC_FIELD_KRPC_ACCESSORINFO_PROCEDURE">krpc_KRPC_AccessorInfo_t.procedure.KRPC_FIELD_KRPC_ACCESSORINFO_PROCEDURE (C macro)</a>
@@ -30171,6 +30187,10 @@
       <li><a href="cnano/api/krpc/krpc.html#c.krpc_KRPC_ProcedureInfo_t.name">krpc_KRPC_ProcedureInfo_t.name (C member)</a>
 </li>
       <li><a href="cnano/api/krpc/krpc.html#c.krpc_KRPC_ProcedureInfo_t.name.KRPC_FIELD_KRPC_PROCEDUREINFO_NAME">krpc_KRPC_ProcedureInfo_t.name.KRPC_FIELD_KRPC_PROCEDUREINFO_NAME (C macro)</a>
+</li>
+      <li><a href="cnano/api/krpc/krpc.html#c.krpc_KRPC_ProcedureInfo_t.not_streamable">krpc_KRPC_ProcedureInfo_t.not_streamable (C member)</a>
+</li>
+      <li><a href="cnano/api/krpc/krpc.html#c.krpc_KRPC_ProcedureInfo_t.not_streamable.KRPC_FIELD_KRPC_PROCEDUREINFO_NOTSTREAMABLE">krpc_KRPC_ProcedureInfo_t.not_streamable.KRPC_FIELD_KRPC_PROCEDUREINFO_NOTSTREAMABLE (C macro)</a>
 </li>
       <li><a href="cnano/api/krpc/krpc.html#c.krpc_KRPC_ProcedureInfo_t.parameters">krpc_KRPC_ProcedureInfo_t.parameters (C member)</a>
 </li>
@@ -37780,6 +37800,8 @@
 </li>
       <li><a href="extending/attributes.html#attribute-KRPCMethod">KRPCMethod (C# attribute)</a>
 </li>
+      <li><a href="extending/attributes.html#attribute-KRPCNotStreamable">KRPCNotStreamable (C# attribute)</a>
+</li>
       <li><a href="extending/attributes.html#attribute-KRPCNullable">KRPCNullable (C# attribute)</a>
 </li>
       <li><a href="extending/attributes.html#attribute-KRPCProcedure">KRPCProcedure (C# attribute)</a>
@@ -40363,12 +40385,12 @@
 </li>
       <li><a href="java.html#krpc.client.Connection.newInstance(String)">newInstance(String) (Java method)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="java.html#krpc.client.Connection.newInstance(String, java.net.InetAddress)">newInstance(String, java.net.InetAddress) (Java method)</a>
 </li>
       <li><a href="java.html#krpc.client.Connection.newInstance(String, java.net.InetAddress, int)">newInstance(String, java.net.InetAddress, int) (Java method)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="java.html#krpc.client.Connection.newInstance(String, java.net.InetAddress, int, java.time.Duration)">newInstance(String, java.net.InetAddress, int, java.time.Duration) (Java method)</a>
 </li>
       <li><a href="java.html#krpc.client.Connection.newInstance(String, java.net.InetAddress, int, java.time.Duration, java.time.Duration)">newInstance(String, java.net.InetAddress, int, java.time.Duration, java.time.Duration) (Java method)</a>
@@ -40557,6 +40579,16 @@
 </li>
       <li><a href="python/api/krpc/expressions.html#KRPC.Expression.not_equal">not_equal() (Expression static method)</a>
 </li>
+      <li><a href="python/api/krpc/krpc.html#KRPC.AccessorInfo.not_streamable">not_streamable (AccessorInfo attribute)</a>
+
+      <ul>
+        <li><a href="lua/api/krpc/krpc.html#lua-KRPC.AccessorInfo.not_streamable">(attribute in KRPC.AccessorInfo)</a>
+</li>
+        <li><a href="lua/api/krpc/krpc.html#lua-KRPC.ProcedureInfo.not_streamable">(attribute in KRPC.ProcedureInfo)</a>
+</li>
+        <li><a href="python/api/krpc/krpc.html#KRPC.ProcedureInfo.not_streamable">(ProcedureInfo attribute)</a>
+</li>
+      </ul></li>
       <li><a href="lua/api/space-center/auto-pilot.html#lua-SpaceCenter.RateFilterMode.notch">notch (data in SpaceCenter.RateFilterMode)</a>
 </li>
       <li><a href="java/api/space-center/auto-pilot.html#krpc.client.services.SpaceCenter.RateFilterMode.NOTCH">NOTCH (Java field)</a>
@@ -42309,7 +42341,7 @@
       </ul></li>
       <li><a href="js/api/krpc/krpc.html#KRPC.ProcedureInfo">ProcedureInfo() (class)</a>
 </li>
-      <li><a href="java/api/krpc/krpc.html#krpc.client.services.KRPC.ProcedureInfo.ProcedureInfo(String, String, int, java.util.List, TypeInfo, java.util.List, String, boolean, String, boolean, boolean, java.util.List)">ProcedureInfo(String, String, int, java.util.List, TypeInfo, java.util.List, String, boolean, String, boolean, boolean, java.util.List) (Java constructor)</a>
+      <li><a href="java/api/krpc/krpc.html#krpc.client.services.KRPC.ProcedureInfo.ProcedureInfo(String, String, int, java.util.List, TypeInfo, java.util.List, String, boolean, String, boolean, boolean, java.util.List, boolean)">ProcedureInfo(String, String, int, java.util.List, TypeInfo, java.util.List, String, boolean, String, boolean, boolean, java.util.List, boolean) (Java constructor)</a>
 </li>
       <li><a href="js/api/krpc/krpc.html#KRPC.ProcedureInfo.deprecated">ProcedureInfo.deprecated (ProcedureInfo attribute)</a>
 </li>
@@ -42326,6 +42358,8 @@
       <li><a href="js/api/krpc/krpc.html#KRPC.ProcedureInfo.multiTick">ProcedureInfo.multiTick (ProcedureInfo attribute)</a>
 </li>
       <li><a href="js/api/krpc/krpc.html#KRPC.ProcedureInfo.name">ProcedureInfo.name (ProcedureInfo attribute)</a>
+</li>
+      <li><a href="js/api/krpc/krpc.html#KRPC.ProcedureInfo.notStreamable">ProcedureInfo.notStreamable (ProcedureInfo attribute)</a>
 </li>
       <li><a href="js/api/krpc/krpc.html#KRPC.ProcedureInfo.parameters">ProcedureInfo.parameters (ProcedureInfo attribute)</a>
 </li>

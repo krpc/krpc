@@ -117,6 +117,7 @@ This service provides the IVA screens, variables and external cameras of
 
    :Game Scenes: Flight
 
+   :Streamable: No
 
 
 

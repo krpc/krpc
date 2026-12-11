@@ -126,6 +126,8 @@ Monitor
       :rtype: :class:`krpc.event.Event`
       :Game Scenes: Flight
 
+      :Streamable: No
+
    .. attribute:: display
 
       The monitor's own display, which its pages show when their ``KRPCDisplay``

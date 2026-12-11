@@ -120,6 +120,8 @@ Monitor
       :param String name: The name of the button.
       :Game Scenes: Flight
 
+      :Streamable: No
+
    .. method:: Display getDisplay()
 
 

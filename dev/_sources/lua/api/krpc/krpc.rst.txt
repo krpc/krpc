@@ -64,6 +64,8 @@ Main kRPC service, used by clients to interact with basic server functionality.
 
    :Multi-Tick: May take more than one game update to complete.
 
+   :Streamable: No
+
    .. note::
 
       The game renders no frame, takes no input and runs no physics while the tick is
@@ -88,6 +90,8 @@ Main kRPC service, used by clients to interact with basic server functionality.
    nothing when no tick is held, which is the case once a hold has timed out.
 
 
+   :Streamable: No
+
 
 
 
@@ -99,6 +103,8 @@ Main kRPC service, used by clients to interact with basic server functionality.
 
 
    :Multi-Tick: May take more than one game update to complete.
+
+   :Streamable: No
 
    .. note::
 
@@ -533,6 +539,11 @@ Main kRPC service, used by clients to interact with basic server functionality.
       The mods the procedure requires.
 
 
+   .. attribute:: not_streamable: boolean
+
+      Whether a stream cannot call the procedure.
+
+
 
 .. class:: PropertyInfo
 
@@ -607,6 +618,11 @@ Main kRPC service, used by clients to interact with basic server functionality.
    .. attribute:: required_mods: List
 
       The mods the accessor requires.
+
+
+   .. attribute:: not_streamable: boolean
+
+      Whether a stream cannot call the accessor.
 
 
 

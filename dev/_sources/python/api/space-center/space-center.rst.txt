@@ -184,6 +184,7 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
    :param str flag_url: If not ``None``, the asset URL of the mission flag to use for the launch.
    
    :Multi-Tick: May take more than one game update to complete.
+   :Streamable: No
 
    .. note::
 
@@ -210,6 +211,7 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
    :param bool recover: If true and there is a vessel on the launch pad, recover it before launching.
    
    :Multi-Tick: May take more than one game update to complete.
+   :Streamable: No
 
    .. note::
 
@@ -228,6 +230,7 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
    :param bool recover: If true and there is a vessel on the runway, recover it before launching.
    
    :Multi-Tick: May take more than one game update to complete.
+   :Streamable: No
 
    .. note::
 
@@ -271,6 +274,7 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
    :param str name: Name of the save.
    
    :Multi-Tick: May take more than one game update to complete.
+   :Streamable: No
 
 
 
@@ -294,6 +298,7 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
 
    
    :Multi-Tick: May take more than one game update to complete.
+   :Streamable: No
 
    .. note::
 
@@ -336,6 +341,7 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
 
    
    :Multi-Tick: May take more than one game update to complete.
+   :Streamable: No
 
 
 

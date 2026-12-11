@@ -736,7 +736,8 @@ checks the name.</p>
 last value, and the run advances in every update, whatever the stream’s rate. Removing the stream
 disposes the run. A run that fails ends the stream with its error.</p>
 <p>A stream of an operation that acts on the game, such as <code class="docutils literal notranslate"><span class="pre">SpaceCenter.WarpTo</span></code>, repeats the action
-after each run.</p>
+after each run. Mark an operation <a class="reference internal" href="attributes.html#attribute-KRPCNotStreamable" title="attribute: KRPCNotStreamable"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCNotStreamable</span></code></a> when a repeat would break the game,
+such as a scene load, so that a stream of it fails.</p>
 <p>A <a class="reference internal" href="../user-guide/server-side-functions.html#server-side-functions"><span class="std std-ref">server side function</span></a> that calls an operation waits for it, and
 its run ends on a later tick. A function stream or event runs the function as a stream runs an
 operation.</p>

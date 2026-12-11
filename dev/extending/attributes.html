@@ -1318,6 +1318,32 @@ is assigned a default value of <code class="docutils literal notranslate"><span 
 </div>
 </dd></dl>
 
+<dl class="cs attribute">
+<dt class="sig sig-object cs" id="attribute-KRPCNotStreamable">
+<span class="sig-name descname"><span class="pre">KRPCNotStreamable</span></span><a class="headerlink" href="#attribute-KRPCNotStreamable" title="Link to this definition">#</a></dt>
+<dd><p>This <a class="reference external" href="https://msdn.microsoft.com/en-us/library/aa287992.aspx">attribute</a> is applied to a
+kRPC procedure, class method or property that a stream cannot call. It is for a member whose
+repeated call would break the game, such as a scene load:</p>
+<div class="highlight-csharp notranslate"><div class="highlight"><pre><span></span><span class="na">[KRPCService]</span>
+<span class="k">public</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Mission</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="na">[KRPCProcedure]</span>
+<span class="w">    </span><span class="na">[KRPCNotStreamable]</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Restart</span><span class="w"> </span><span class="p">()</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// Loads the save the mission started from</span>
+<span class="w">        </span><span class="c1">// ...</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Applied to a property it marks both accessors. Applied to one accessor, to a
+<a class="reference internal" href="#attribute-KRPCPropertySetter" title="attribute: KRPCPropertySetter"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCPropertySetter</span></code></a> method or to an extension property’s method, it marks that
+accessor alone.</p>
+<p>Adding a stream of the member fails with an error. The service definitions mark it
+<code class="docutils literal notranslate"><span class="pre">not_streamable</span></code>, and the API reference shows it. A server side function can still call it.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">KRPCNotStreamable</span></code> on any other member is an <a class="reference internal" href="errors.html#service-api-errors"><span class="std std-ref">error</span></a>.</p>
+</dd></dl>
+
 <section id="game-scenes-and-required-mods">
 <span id="service-api-availability"></span><h2>Game Scenes and Required Mods<a class="headerlink" href="#game-scenes-and-required-mods" title="Link to this heading">#</a></h2>
 <p>A member’s <a class="reference internal" href="game-scenes.html#service-api-game-scenes"><span class="std std-ref">game scenes</span></a> and <a class="reference internal" href="other-mods.html#attribute-KRPCRequiresMod" title="attribute: KRPCRequiresMod"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCRequiresMod</span></code></a> mods come
