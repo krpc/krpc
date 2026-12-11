@@ -4,3 +4,7 @@
   Use `Orbit.Speed`, `Orbit.SpeedAt` and `Orbit.SpecificEnergy`
 - **Breaking:** Remove `Part.AddForce` and `Part.InstantaneousForce`. Use `Debug.AddForce` and
   `Debug.InstantaneousForce`
+
+## client/python
+
+- **Breaking:** Remove `Connection.stream`. Use `add_stream` in a `with` statement

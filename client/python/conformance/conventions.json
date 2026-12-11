@@ -56,7 +56,6 @@
       "remove_stream_update_callback",
       "return",
       "run",
-      "stream",
       "stream_update_condition",
       "try",
       "wait_for_stream_update",
