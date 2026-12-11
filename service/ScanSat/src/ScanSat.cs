@@ -19,7 +19,7 @@ namespace KRPC.ScanSat
     /// covered it, as the maps of the mod show nothing there.
     /// </remarks>
     [KRPCService (Id = ServiceInfo.Id, GameScene = GameScene.All)]
-    [RequiresMod (typeof (API))]
+    [KRPCRequiresMod (typeof (API))]
     public static class ScanSat
     {
         // The scenes with SCANsat's scenario module, which holds the scan data

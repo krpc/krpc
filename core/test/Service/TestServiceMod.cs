@@ -5,7 +5,7 @@ using KRPC.Service.Attributes;
 
 namespace KRPC.Test.Service
 {
-    // The integrations for the RequiresMod tests. TestMod's main assembly is this test assembly,
+    // The integrations for the KRPCRequiresMod tests. TestMod's main assembly is this test assembly,
     // so a test loads it with the assembly to make it available, or without to make it
     // unavailable. OtherTestMod is never installed.
 
@@ -90,7 +90,7 @@ namespace KRPC.Test.Service
     // Sets its game scenes, so a class derived from another service's class does not take that
     // service's
     [KRPCService (GameScene = GameScene.All)]
-    [RequiresMod (typeof (TestMod))]
+    [KRPCRequiresMod (typeof (TestMod))]
     public static class TestServiceMod
     {
         [KRPCProperty]
@@ -110,30 +110,30 @@ namespace KRPC.Test.Service
         }
 
         [KRPCProcedure]
-        [RequiresMod (typeof (OtherTestMod))]
+        [KRPCRequiresMod (typeof (OtherTestMod))]
         public static int OtherModProcedure ()
         {
             return 43;
         }
 
         [KRPCProcedure]
-        [RequiresMod (typeof (OtherTestMod))]
-        [RequiresMod (typeof (TestMod))]
+        [KRPCRequiresMod (typeof (OtherTestMod))]
+        [KRPCRequiresMod (typeof (TestMod))]
         public static int AnyModProcedure ()
         {
             return 45;
         }
 
         [KRPCProcedure]
-        [RequiresMod (typeof (TestMod), typeof (OtherTestMod))]
+        [KRPCRequiresMod (typeof (TestMod), typeof (OtherTestMod))]
         public static int AllModsProcedure ()
         {
             return 46;
         }
 
         [KRPCProcedure]
-        [RequiresMod (typeof (TestMod))]
-        [RequiresMod (typeof (SecondTestMod))]
+        [KRPCRequiresMod (typeof (TestMod))]
+        [KRPCRequiresMod (typeof (SecondTestMod))]
         public static int EitherModProcedure ()
         {
             return 47;
@@ -173,23 +173,23 @@ namespace KRPC.Test.Service
     // Not a KRPCClass, so that the scan of the test assembly skips it
     internal static class InvalidRequiresMod
     {
-        [RequiresMod (typeof (string))]
+        [KRPCRequiresMod (typeof (string))]
         public static void NotAModAPI ()
         {
         }
 
-        [RequiresMod (typeof (NoConstructorTestMod))]
+        [KRPCRequiresMod (typeof (NoConstructorTestMod))]
         public static void NoConstructor ()
         {
         }
 
-        [RequiresMod]
+        [KRPCRequiresMod]
         public static void NoMods ()
         {
         }
 
         public static int AccessorTagged {
-            [RequiresMod (typeof (TestMod))]
+            [KRPCRequiresMod (typeof (TestMod))]
             get { return 0; }
         }
     }

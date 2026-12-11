@@ -329,21 +329,21 @@ namespace KRPC.Service.Scanner
         }
 
         /// <summary>
-        /// Report each RequiresMod attribute in a public type that no availability check reads:
+        /// Report each KRPCRequiresMod attribute in a public type that no availability check reads:
         /// on a class that is not a service, a KRPCClass, a base class of one or a class of
         /// extension members, and on a method or property that is not an RPC.
         /// </summary>
         static void CheckRequiresModHasEffect (IList<ScanError> errors)
         {
             var bases = BasesOfClasses ();
-            foreach (var type in Reflection.GetTypesWith<RequiresModAttribute> ()) {
+            foreach (var type in Reflection.GetTypesWith<KRPCRequiresModAttribute> ()) {
                 if (type.IsPublicType () && !RequiresModHasEffect (type, bases))
-                    HandleError (errors, null, "RequiresMod on " + type + " has no effect, as it is not a service, " +
+                    HandleError (errors, null, "KRPCRequiresMod on " + type + " has no effect, as it is not a service, " +
                                  "a KRPCClass, a base class of a KRPCClass, or a class of extension members");
             }
-            foreach (var member in Reflection.GetMembersWith<RequiresModAttribute> ()) {
+            foreach (var member in Reflection.GetMembersWith<KRPCRequiresModAttribute> ()) {
                 if (member.DeclaringType.IsPublicType () && !RequiresModHasEffect (member))
-                    HandleError (errors, null, "RequiresMod on " + member.DeclaringType + "." + member.Name +
+                    HandleError (errors, null, "KRPCRequiresMod on " + member.DeclaringType + "." + member.Name +
                                  " has no effect, as it is not a KRPCProcedure, a KRPCMethod or a KRPCProperty");
             }
         }
@@ -376,7 +376,7 @@ namespace KRPC.Service.Scanner
         }
 
         /// <summary>
-        /// Whether an availability check reads a RequiresMod on the given type.
+        /// Whether an availability check reads a KRPCRequiresMod on the given type.
         /// </summary>
         internal static bool RequiresModHasEffect (Type type, ISet<Type> bases)
         {
@@ -385,7 +385,7 @@ namespace KRPC.Service.Scanner
         }
 
         /// <summary>
-        /// Whether an availability check reads a RequiresMod on the given method or property.
+        /// Whether an availability check reads a KRPCRequiresMod on the given method or property.
         /// An accessor of a KRPCProperty counts, as the property's check reads it.
         /// </summary>
         internal static bool RequiresModHasEffect (MemberInfo member)

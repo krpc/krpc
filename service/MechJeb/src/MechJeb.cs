@@ -14,7 +14,7 @@ namespace KRPC.MechJeb
     /// vessel changes.
     /// </remarks>
     [KRPCService (Id = ServiceInfo.Id, GameScene = GameScene.Flight)]
-    [RequiresMod (typeof (Bindings))]
+    [KRPCRequiresMod (typeof (Bindings))]
     public static class MechJeb
     {
         static Func<global::Vessel, object> getMasterMechJeb;

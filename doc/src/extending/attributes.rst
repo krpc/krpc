@@ -655,9 +655,9 @@ to add functionality to the kRPC server.
 Game Scenes and Required Mods
 -----------------------------
 
-A member's :ref:`game scenes <service-api-game-scenes>` and :cs:attr:`RequiresMod` mods come from
-the nearest attribute that sets them. Here ``Beacon`` is available in flight, and ``Buoy`` and
-``Stake`` derive from it:
+A member's :ref:`game scenes <service-api-game-scenes>` and :cs:attr:`KRPCRequiresMod` mods come
+from the nearest attribute that sets them. Here ``Beacon`` is available in flight, and ``Buoy``
+and ``Stake`` derive from it:
 
 .. literalinclude:: /scripts/extending/attributes/Availability.lib.cs
    :language: csharp
@@ -697,8 +697,8 @@ Game scenes and mods take the same walk, separately. A class that sets one takes
 further out. A class that sets mods replaces those of its base classes. List the base classes'
 mods as well where its members need them.
 
-A :cs:attr:`RequiresMod` that the walk never reads is an error, which the server reports when it
-loads the service. On a class it takes effect only on a service, a :cs:attr:`KRPCClass`, a base
+A :cs:attr:`KRPCRequiresMod` that the walk never reads is an error, which the server reports when
+it loads the service. On a class it takes effect only on a service, a :cs:attr:`KRPCClass`, a base
 class of one, or a static class of extension members. On a method or property it takes effect only
 on a member with :cs:attr:`KRPCProcedure`, :cs:attr:`KRPCMethod` or :cs:attr:`KRPCProperty`.
 

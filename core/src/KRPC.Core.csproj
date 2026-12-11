@@ -176,6 +176,7 @@
     <Compile Include="Service\Attributes\KRPCProcedureIdAttribute.cs" />
     <Compile Include="Service\Attributes\KRPCPropertyAttribute.cs" />
     <Compile Include="Service\Attributes\KRPCPropertySetterAttribute.cs" />
+    <Compile Include="Service\Attributes\KRPCRequiresModAttribute.cs" />
     <Compile Include="Service\Attributes\KRPCServiceAttribute.cs" />
     <Compile Include="Service\Attributes\KRPCStructAttribute.cs" />
     <Compile Include="Service\Attributes\RequiresModAttribute.cs" />

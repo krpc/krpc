@@ -12,7 +12,7 @@ namespace KRPC.RemoteTech
     /// Provides functionality to interact with RemoteTech.
     /// </summary>
     [KRPCService (Id = ServiceInfo.Id, GameScene = GameScene.All)]
-    [RequiresMod (typeof (API))]
+    [KRPCRequiresMod (typeof (API))]
     public static class RemoteTech
     {
         /// <summary>

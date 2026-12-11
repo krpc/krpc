@@ -23,7 +23,7 @@ namespace KRPC.Test.Service
     }
 
     [KRPCClass (Service = "TestServiceAvailability", GameScene = GameScene.Flight)]
-    [RequiresMod (typeof (TestMod))]
+    [KRPCRequiresMod (typeof (TestMod))]
     public class AvailabilityBase
     {
         [KRPCProperty]
@@ -84,28 +84,28 @@ namespace KRPC.Test.Service
         }
     }
 
-    // RequiresMod attributes the scanner never reads, which the scanner reports. Not public, so
+    // KRPCRequiresMod attributes the scanner never reads, which the scanner reports. Not public, so
     // the scan of this assembly leaves them out, and the tests check them directly.
 
-    [RequiresMod (typeof (TestMod))]
+    [KRPCRequiresMod (typeof (TestMod))]
     class AvailabilityUnexposedSubclass : AvailabilityDerived
     {
     }
 
     static class AvailabilityHelpers
     {
-        [RequiresMod (typeof (TestMod))]
+        [KRPCRequiresMod (typeof (TestMod))]
         public static void NotAnRPC ()
         {
         }
 
         public static int NotAnRPCProperty {
-            [RequiresMod (typeof (TestMod))]
+            [KRPCRequiresMod (typeof (TestMod))]
             get { return 0; }
         }
     }
 
-    [RequiresMod (typeof (TestMod))]
+    [KRPCRequiresMod (typeof (TestMod))]
     class AvailabilityUnexposedBase
     {
     }
@@ -117,7 +117,7 @@ namespace KRPC.Test.Service
 
     public static class AvailabilityUnexposedBaseHolder
     {
-        [RequiresMod (typeof (TestMod))]
+        [KRPCRequiresMod (typeof (TestMod))]
         public class Base
         {
         }

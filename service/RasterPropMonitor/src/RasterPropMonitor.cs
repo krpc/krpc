@@ -17,7 +17,7 @@ namespace KRPC.RasterPropMonitor
     /// on the vessel only for the active vessel.
     /// </remarks>
     [KRPCService (Id = ServiceInfo.Id, GameScene = GameScene.All)]
-    [RequiresMod (typeof (API))]
+    [KRPCRequiresMod (typeof (API))]
     public static class RasterPropMonitor
     {
         /// <summary>
