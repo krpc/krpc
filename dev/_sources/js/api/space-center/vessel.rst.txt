@@ -213,6 +213,14 @@ Vessel
       :rtype: :class:`SpaceCenter.Comms`
       :Game Scenes: Flight
 
+   .. method:: getSpaceObject()
+
+      The asteroid or comet data, or ``null`` if the vessel is not a space object.
+
+      :Property: Read-only, cannot be set
+      :rtype: :class:`SpaceCenter.SpaceObject` or ``null``
+   
+
    .. method:: getAutoPilot()
 
       An :meth:`SpaceCenter.Vessel.getAutoPilot` object, that can be used to perform

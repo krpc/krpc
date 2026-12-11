@@ -428,3 +428,58 @@ options.
 .. staticmethod:: max_kerbal_experience()
 
    Raise every kerbal in the roster to the highest experience level.
+
+
+
+
+
+.. staticmethod:: spawn_asteroid(body: SpaceCenter.CelestialBody, semi_major_axis: number, eccentricity: number, inclination: number, longitude_of_ascending_node: number, argument_of_periapsis: number, mean_anomaly_at_epoch: number, epoch: number, size_class: SpaceCenter.SpaceObjectSizeClass): SpaceCenter.Vessel
+
+   Spawn an asteroid on the orbit with the given orbital elements.
+
+   :param body: Body to orbit.
+   :param semi_major_axis: Semi-major axis of the orbit, in meters.
+   :param eccentricity: Eccentricity of the orbit.
+   :param inclination: Inclination of the orbit, in radians.
+   :param longitude_of_ascending_node: Longitude of the ascending node, in radians.
+   :param argument_of_periapsis: Argument of periapsis, in radians.
+   :param mean_anomaly_at_epoch: Mean anomaly at epoch, in radians.
+   :param epoch: Universal time of the epoch, in seconds.
+   :param size_class: Size class of the asteroid.
+   :returns: The asteroid.
+
+   :Multi-Tick: May take more than one game update to complete.
+
+   .. note::
+
+      The angles use the same units and conventions as
+      :class:`SpaceCenter.Orbit`. The asteroid is untracked, as one the
+      game spawns, and is lost once its signal fades.
+
+
+
+
+.. staticmethod:: spawn_comet(body: SpaceCenter.CelestialBody, semi_major_axis: number, eccentricity: number, inclination: number, longitude_of_ascending_node: number, argument_of_periapsis: number, mean_anomaly_at_epoch: number, epoch: number, size_class: SpaceCenter.SpaceObjectSizeClass, comet_type: string): SpaceCenter.Vessel
+
+   Spawn a comet on the orbit with the given orbital elements.
+
+   :param body: Body to orbit.
+   :param semi_major_axis: Semi-major axis of the orbit, in meters.
+   :param eccentricity: Eccentricity of the orbit.
+   :param inclination: Inclination of the orbit, in radians.
+   :param longitude_of_ascending_node: Longitude of the ascending node, in radians.
+   :param argument_of_periapsis: Argument of periapsis, in radians.
+   :param mean_anomaly_at_epoch: Mean anomaly at epoch, in radians.
+   :param epoch: Universal time of the epoch, in seconds.
+   :param size_class: Size class of the comet.
+   :param comet_type: The comet's orbit type, in stock ``"short"``, ``"intermediate"``, ``"long"`` or ``"interstellar"``.
+   :returns: The comet.
+
+   :Multi-Tick: May take more than one game update to complete.
+
+   .. note::
+
+      The angles use the same units and conventions as
+      :class:`SpaceCenter.Orbit`. The comet is untracked, as one the game
+      spawns, and is lost once its signal fades.
+      Throws an exception if the game has no comet orbit type with the given name.

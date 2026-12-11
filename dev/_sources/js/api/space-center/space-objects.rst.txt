@@ -1,0 +1,170 @@
+.. default-domain:: js
+.. highlight:: js
+.. module:: SpaceCenter
+   :no-index:
+
+Space Objects
+=============
+
+The following example tracks every asteroid and comet that the tracking station is not yet
+tracking:
+
+.. literalinclude:: /scripts/api/space-center/SpaceObjectsExample.js
+
+
+.. class:: SpaceObject
+
+   An asteroid or comet, and its tracking by the tracking station.
+   Obtained by calling :meth:`SpaceCenter.Vessel.getSpaceObject`.
+
+   .. method:: getVessel()
+
+      The vessel.
+
+      :Property: Read-only, cannot be set
+      :rtype: :class:`SpaceCenter.Vessel`
+   
+
+   .. method:: getKind()
+
+      Whether the space object is an asteroid or a comet.
+
+      :Property: Read-only, cannot be set
+      :rtype: :class:`SpaceCenter.SpaceObjectKind`
+   
+
+   .. method:: getSizeClass()
+
+      The size class.
+
+      :Property: Read-only, cannot be set
+      :rtype: :class:`SpaceCenter.SpaceObjectSizeClass`
+   
+
+   .. method:: getCometType()
+
+      The comet's orbit type, e.g. ``"short"``, or ``null`` for an asteroid.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``string`` or ``null``
+   
+
+   .. method:: getTracked()
+
+      Whether the tracking station is tracking the space object.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``boolean``
+   
+
+      .. note::
+
+         The members of :class:`SpaceCenter.Vessel`, such as its orbit, give the space object's
+         state while it is untracked too.
+
+   .. method:: startTracking()
+
+      Starts tracking the space object.
+
+   
+
+      .. note::
+
+         Throws an exception if the tracking station cannot yet track space objects.
+
+   .. method:: stopTracking()
+
+      Stops tracking the space object.
+
+   
+
+      .. note::
+
+         The space object is lost after :meth:`SpaceCenter.SpaceObject.getTimeToSignalLoss`. Does nothing if
+         the space object is not tracked.
+
+   .. method:: getSignalStrength()
+
+      The tracking station's signal strength, between 0 and 1.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+   
+
+   .. method:: getTimeToSignalLoss()
+
+      The time until an untracked space object is lost, in seconds, or ``NaN`` while it
+      is tracked.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+   
+
+
+
+.. class:: SpaceObjectKind
+
+   The kind of a space object.
+   See :meth:`SpaceCenter.SpaceObject.getKind`.
+
+
+   .. attribute:: asteroid
+
+      An asteroid.
+
+
+   .. attribute:: comet
+
+      A comet.
+
+
+
+.. class:: SpaceObjectSizeClass
+
+   The size class of an asteroid or comet, from A for the smallest to I for the largest.
+   See :meth:`SpaceCenter.SpaceObject.getSizeClass`.
+
+
+   .. attribute:: a
+
+      Class A, the smallest.
+
+
+   .. attribute:: b
+
+      Class B.
+
+
+   .. attribute:: c
+
+      Class C.
+
+
+   .. attribute:: d
+
+      Class D.
+
+
+   .. attribute:: e
+
+      Class E.
+
+
+   .. attribute:: f
+
+      Class F.
+
+
+   .. attribute:: g
+
+      Class G.
+
+
+   .. attribute:: h
+
+      Class H.
+
+
+   .. attribute:: i
+
+      Class I, the largest.

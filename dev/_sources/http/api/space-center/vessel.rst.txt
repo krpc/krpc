@@ -339,6 +339,18 @@ object takes the identifier as ``(id)``.
 
 
 
+.. http:get:: /space-center/vessel/(id)/space-object
+
+   The asteroid or comet data, or ``null`` if the vessel is not a space object.
+
+
+   :param id: The identifier of the :ref:`Vessel <http-SpaceCenter.Vessel>` object.
+
+   :resjson SpaceCenter.SpaceObject? value:
+
+
+
+
 .. http:get:: /space-center/vessel/(id)/auto-pilot
 
    An :http:get:`/space-center/vessel/(id)/auto-pilot` object, that can be used to perform

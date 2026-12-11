@@ -731,6 +731,12 @@
 <li><p>Make <code class="docutils literal notranslate"><span class="pre">Fairing.Jettison</span></code> throw for a ProceduralFairings fairing with its decoupler option off (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1449">#1449</a>)</p></li>
 </ul>
 </li>
+<li><p>Vessels and crew</p>
+<ul>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">SpaceCenter.SpaceObjects</span></code>, the asteroids and comets in the game, and <code class="docutils literal notranslate"><span class="pre">Vessel.SpaceObject</span></code>, with their kind, size class and comet type (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1455">#1455</a>)</p></li>
+<li><p>Start and stop tracking an asteroid or comet, and read its signal strength and time to signal loss (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1455">#1455</a>)</p></li>
+</ul>
+</li>
 <li><p>Auto-pilot</p>
 <ul>
 <li><p>Show the vessel’s name at the top of the auto-pilot info window, in place of its title (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1456">#1456</a>)</p></li>
@@ -776,6 +782,7 @@
 <h3>Debug service<a class="headerlink" href="#debug-service" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Fix <code class="docutils literal notranslate"><span class="pre">SetCircularOrbit</span></code> and <code class="docutils literal notranslate"><span class="pre">SetOrbit</span></code> never returning when called just after a launch (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1427">#1427</a>)</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">SpawnAsteroid</span></code> and <code class="docutils literal notranslate"><span class="pre">SpawnComet</span></code>, which spawn an untracked asteroid or comet on a given orbit (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1455">#1455</a>)</p></li>
 </ul>
 </section>
 <section id="dockingcamera-service">

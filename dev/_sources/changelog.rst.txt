@@ -200,6 +200,11 @@ SpaceCenter service
   * Throw when setting a ``PartField`` in flight that the part menu changes only in the editor, such as a B9PartSwitch subtype (:issue:`1436`)
   * Make ``Fairing.Jettison`` throw for a ProceduralFairings fairing with its decoupler option off (:issue:`1449`)
 
+* Vessels and crew
+
+  * Add ``SpaceCenter.SpaceObjects``, the asteroids and comets in the game, and ``Vessel.SpaceObject``, with their kind, size class and comet type (:issue:`1455`)
+  * Start and stop tracking an asteroid or comet, and read its signal strength and time to signal loss (:issue:`1455`)
+
 * Auto-pilot
 
   * Show the vessel's name at the top of the auto-pilot info window, in place of its title (:issue:`1456`)
@@ -243,6 +248,7 @@ Debug service
 ^^^^^^^^^^^^^
 
 * Fix ``SetCircularOrbit`` and ``SetOrbit`` never returning when called just after a launch (:issue:`1427`)
+* Add ``SpawnAsteroid`` and ``SpawnComet``, which spawn an untracked asteroid or comet on a given orbit (:issue:`1455`)
 
 
 DockingCamera service

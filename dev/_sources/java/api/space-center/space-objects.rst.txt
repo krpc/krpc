@@ -1,0 +1,162 @@
+.. default-domain:: java
+.. highlight:: java
+.. package:: krpc.client.services.SpaceCenter
+
+Space Objects
+=============
+
+The following example tracks every asteroid and comet that the tracking station is not yet
+tracking:
+
+.. literalinclude:: /scripts/api/space-center/SpaceObjectsExample.java
+
+
+.. type:: public class SpaceObject
+
+   An asteroid or comet, and its tracking by the tracking station.
+   Obtained by calling :meth:`Vessel.getSpaceObject()`.
+
+   .. method:: Vessel getVessel()
+
+
+      The vessel.
+
+   
+
+   .. method:: SpaceObjectKind getKind()
+
+
+      Whether the space object is an asteroid or a comet.
+
+   
+
+   .. method:: SpaceObjectSizeClass getSizeClass()
+
+
+      The size class.
+
+   
+
+   .. method:: String getCometType()
+
+
+      The comet's orbit type, e.g. ``"short"``, or ``null`` for an asteroid.
+
+   
+
+   .. method:: boolean getTracked()
+
+
+      Whether the tracking station is tracking the space object.
+
+   
+
+      .. note::
+
+         The members of :type:`Vessel`, such as its orbit, give the space object's
+         state while it is untracked too.
+
+   .. method:: void startTracking()
+
+      Starts tracking the space object.
+
+   
+
+      .. note::
+
+         Throws an exception if the tracking station cannot yet track space objects.
+
+   .. method:: void stopTracking()
+
+      Stops tracking the space object.
+
+   
+
+      .. note::
+
+         The space object is lost after :meth:`SpaceObject.getTimeToSignalLoss()`. Does nothing if
+         the space object is not tracked.
+
+   .. method:: double getSignalStrength()
+
+
+      The tracking station's signal strength, between 0 and 1.
+
+   
+
+   .. method:: double getTimeToSignalLoss()
+
+
+      The time until an untracked space object is lost, in seconds, or ``NaN`` while it
+      is tracked.
+
+   
+
+
+
+.. type:: public enum SpaceObjectKind
+
+   The kind of a space object.
+   See :meth:`SpaceObject.getKind()`.
+
+
+   .. field:: public SpaceObjectKind ASTEROID
+
+      An asteroid.
+
+
+   .. field:: public SpaceObjectKind COMET
+
+      A comet.
+
+
+
+.. type:: public enum SpaceObjectSizeClass
+
+   The size class of an asteroid or comet, from A for the smallest to I for the largest.
+   See :meth:`SpaceObject.getSizeClass()`.
+
+
+   .. field:: public SpaceObjectSizeClass A
+
+      Class A, the smallest.
+
+
+   .. field:: public SpaceObjectSizeClass B
+
+      Class B.
+
+
+   .. field:: public SpaceObjectSizeClass C
+
+      Class C.
+
+
+   .. field:: public SpaceObjectSizeClass D
+
+      Class D.
+
+
+   .. field:: public SpaceObjectSizeClass E
+
+      Class E.
+
+
+   .. field:: public SpaceObjectSizeClass F
+
+      Class F.
+
+
+   .. field:: public SpaceObjectSizeClass G
+
+      Class G.
+
+
+   .. field:: public SpaceObjectSizeClass H
+
+      Class H.
+
+
+   .. field:: public SpaceObjectSizeClass I
+
+      Class I, the largest.

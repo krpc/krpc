@@ -49,6 +49,12 @@ Service
 
    
 
+   .. property:: System.Collections.Generic.IList<Vessel> SpaceObjects { get; }
+
+      The asteroids and comets in the game, tracked or not.
+
+   
+
    .. property:: System.Collections.Generic.IList<LaunchSite> LaunchSites { get; }
 
       A list of available launch sites.

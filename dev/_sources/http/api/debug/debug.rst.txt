@@ -585,3 +585,61 @@ options.
 .. http:post:: /debug/max-kerbal-experience
 
    Raise every kerbal in the roster to the highest experience level.
+
+
+
+
+
+
+
+.. http:post:: /debug/spawn-asteroid
+
+   Spawn an asteroid on the orbit with the given orbital elements.
+
+   .. note::
+
+      The angles use the same units and conventions as
+      :ref:`SpaceCenter.Orbit <http-SpaceCenter.Orbit>`. The asteroid is untracked, as one the
+      game spawns, and is lost once its signal fades.
+
+
+   :reqjson SpaceCenter.CelestialBody body: Body to orbit.
+   :reqjson double semi_major_axis: Semi-major axis of the orbit, in meters.
+   :reqjson double eccentricity: Eccentricity of the orbit.
+   :reqjson double inclination: Inclination of the orbit, in radians.
+   :reqjson double longitude_of_ascending_node: Longitude of the ascending node, in radians.
+   :reqjson double argument_of_periapsis: Argument of periapsis, in radians.
+   :reqjson double mean_anomaly_at_epoch: Mean anomaly at epoch, in radians.
+   :reqjson double epoch: Universal time of the epoch, in seconds.
+   :reqjson SpaceCenter.SpaceObjectSizeClass size_class: Size class of the asteroid.
+   :resjson SpaceCenter.Vessel value: The asteroid.
+   :Multi-Tick: May take more than one game update to complete.
+
+
+
+
+
+.. http:post:: /debug/spawn-comet
+
+   Spawn a comet on the orbit with the given orbital elements.
+
+   .. note::
+
+      The angles use the same units and conventions as
+      :ref:`SpaceCenter.Orbit <http-SpaceCenter.Orbit>`. The comet is untracked, as one the game
+      spawns, and is lost once its signal fades.
+      Throws an exception if the game has no comet orbit type with the given name.
+
+
+   :reqjson SpaceCenter.CelestialBody body: Body to orbit.
+   :reqjson double semi_major_axis: Semi-major axis of the orbit, in meters.
+   :reqjson double eccentricity: Eccentricity of the orbit.
+   :reqjson double inclination: Inclination of the orbit, in radians.
+   :reqjson double longitude_of_ascending_node: Longitude of the ascending node, in radians.
+   :reqjson double argument_of_periapsis: Argument of periapsis, in radians.
+   :reqjson double mean_anomaly_at_epoch: Mean anomaly at epoch, in radians.
+   :reqjson double epoch: Universal time of the epoch, in seconds.
+   :reqjson SpaceCenter.SpaceObjectSizeClass size_class: Size class of the comet.
+   :reqjson string comet_type: The comet's orbit type, in stock ``"short"``, ``"intermediate"``, ``"long"`` or ``"interstellar"``.
+   :resjson SpaceCenter.Vessel value: The comet.
+   :Multi-Tick: May take more than one game update to complete.

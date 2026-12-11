@@ -382,3 +382,55 @@ Service
    .. method:: void maxKerbalExperience()
 
       Raise every kerbal in the roster to the highest experience level.
+
+   
+
+   .. method:: SpaceCenter.Vessel spawnAsteroid(SpaceCenter.CelestialBody body, double semiMajorAxis, double eccentricity, double inclination, double longitudeOfAscendingNode, double argumentOfPeriapsis, double meanAnomalyAtEpoch, double epoch, SpaceCenter.SpaceObjectSizeClass sizeClass)
+
+      Spawn an asteroid on the orbit with the given orbital elements.
+
+      :param SpaceCenter.CelestialBody body: Body to orbit.
+      :param double semiMajorAxis: Semi-major axis of the orbit, in meters.
+      :param double eccentricity: Eccentricity of the orbit.
+      :param double inclination: Inclination of the orbit, in radians.
+      :param double longitudeOfAscendingNode: Longitude of the ascending node, in radians.
+      :param double argumentOfPeriapsis: Argument of periapsis, in radians.
+      :param double meanAnomalyAtEpoch: Mean anomaly at epoch, in radians.
+      :param double epoch: Universal time of the epoch, in seconds.
+      :param SpaceCenter.SpaceObjectSizeClass sizeClass: Size class of the asteroid.
+      :returns: The asteroid.
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         The angles use the same units and conventions as
+         :type:`SpaceCenter.Orbit`. The asteroid is untracked, as one the
+         game spawns, and is lost once its signal fades.
+
+   .. method:: SpaceCenter.Vessel spawnComet(SpaceCenter.CelestialBody body, double semiMajorAxis, double eccentricity, double inclination, double longitudeOfAscendingNode, double argumentOfPeriapsis, double meanAnomalyAtEpoch, double epoch, SpaceCenter.SpaceObjectSizeClass sizeClass, String cometType)
+
+      Spawn a comet on the orbit with the given orbital elements.
+
+      :param SpaceCenter.CelestialBody body: Body to orbit.
+      :param double semiMajorAxis: Semi-major axis of the orbit, in meters.
+      :param double eccentricity: Eccentricity of the orbit.
+      :param double inclination: Inclination of the orbit, in radians.
+      :param double longitudeOfAscendingNode: Longitude of the ascending node, in radians.
+      :param double argumentOfPeriapsis: Argument of periapsis, in radians.
+      :param double meanAnomalyAtEpoch: Mean anomaly at epoch, in radians.
+      :param double epoch: Universal time of the epoch, in seconds.
+      :param SpaceCenter.SpaceObjectSizeClass sizeClass: Size class of the comet.
+      :param String cometType: The comet's orbit type, in stock ``"short"``, ``"intermediate"``, ``"long"`` or ``"interstellar"``.
+      :returns: The comet.
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         The angles use the same units and conventions as
+         :type:`SpaceCenter.Orbit`. The comet is untracked, as one the game
+         spawns, and is lost once its signal fades.
+         Throws an exception if the game has no comet orbit type with the given name.

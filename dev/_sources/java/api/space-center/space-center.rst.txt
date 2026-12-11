@@ -56,6 +56,13 @@ Service
 
    
 
+   .. method:: java.util.List<Vessel> getSpaceObjects()
+
+
+      The asteroids and comets in the game, tracked or not.
+
+   
+
    .. method:: java.util.List<LaunchSite> getLaunchSites()
 
 

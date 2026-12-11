@@ -67,6 +67,15 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
 
 
 
+.. function:: krpc_error_t krpc_SpaceCenter_SpaceObjects(krpc_connection_t connection, krpc_list_object_t * returnValue)
+
+   The asteroids and comets in the game, tracked or not.
+
+   
+
+
+
+
 .. function:: krpc_error_t krpc_SpaceCenter_LaunchSites(krpc_connection_t connection, krpc_list_SpaceCenter_LaunchSite_t * returnValue)
 
    A list of available launch sites.

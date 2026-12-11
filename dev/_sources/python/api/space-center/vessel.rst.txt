@@ -208,6 +208,14 @@ Vessel
       :rtype: :class:`Comms`
       :Game Scenes: Flight
 
+   .. attribute:: space_object
+
+      The asteroid or comet data, or ``None`` if the vessel is not a space object.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: :class:`SpaceObject` or None
+   
+
    .. attribute:: auto_pilot
 
       An :attr:`Vessel.auto_pilot` object, that can be used to perform

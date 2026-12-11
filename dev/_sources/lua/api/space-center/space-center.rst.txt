@@ -69,6 +69,15 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
 
 
 
+.. attribute:: space_objects: List
+
+   The asteroids and comets in the game, tracked or not.
+
+   :Attribute: Read-only, cannot be set
+
+
+
+
 .. attribute:: launch_sites: List
 
    A list of available launch sites.

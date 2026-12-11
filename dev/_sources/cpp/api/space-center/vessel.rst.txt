@@ -189,6 +189,12 @@ Vessel
 
       :Game Scenes: Flight
 
+   .. function:: std::optional<SpaceObject> space_object()
+
+      The asteroid or comet data, or ``NULL`` if the vessel is not a space object.
+
+   
+
    .. function:: AutoPilot auto_pilot()
 
       An :func:`Vessel::auto_pilot` object, that can be used to perform

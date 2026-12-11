@@ -197,6 +197,13 @@ Vessel
 
       :Game Scenes: Flight
 
+   .. method:: SpaceObject getSpaceObject()
+
+
+      The asteroid or comet data, or ``null`` if the vessel is not a space object.
+
+   
+
    .. method:: AutoPilot getAutoPilot()
 
 

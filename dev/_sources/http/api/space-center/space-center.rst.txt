@@ -81,6 +81,16 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
 
 
 
+.. http:get:: /space-center/space-objects
+
+   The asteroids and comets in the game, tracked or not.
+
+
+   :resjson list<SpaceCenter.Vessel> value:
+
+
+
+
 .. http:get:: /space-center/launch-sites
 
    A list of available launch sites.

@@ -55,6 +55,12 @@ Service
 
    
 
+   .. function:: std::vector<Vessel> space_objects()
+
+      The asteroids and comets in the game, tracked or not.
+
+   
+
    .. function:: std::vector<LaunchSite> launch_sites()
 
       A list of available launch sites.

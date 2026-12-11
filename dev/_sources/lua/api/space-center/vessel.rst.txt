@@ -176,6 +176,12 @@ Vessel
 
       :Attribute: Read-only, cannot be set
 
+   .. attribute:: space_object: SpaceCenter.SpaceObject | nil
+
+      The asteroid or comet data, or ``nil`` if the vessel is not a space object.
+
+      :Attribute: Read-only, cannot be set
+
    .. attribute:: auto_pilot: SpaceCenter.AutoPilot
 
       An :attr:`SpaceCenter.Vessel.auto_pilot` object, that can be used to perform

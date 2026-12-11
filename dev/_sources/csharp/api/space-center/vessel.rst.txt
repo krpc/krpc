@@ -186,6 +186,12 @@ Vessel
 
       :Game Scenes: Flight
 
+   .. property:: SpaceObject SpaceObject { get; }
+
+      The asteroid or comet data, or ``null`` if the vessel is not a space object.
+
+   
+
    .. property:: AutoPilot AutoPilot { get; }
 
       An :prop:`Vessel.AutoPilot` object, that can be used to perform

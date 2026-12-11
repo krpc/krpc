@@ -1,0 +1,157 @@
+.. default-domain:: cs
+.. highlight:: csharp
+.. namespace:: KRPC.Client.Services.SpaceCenter
+
+Space Objects
+=============
+
+The following example tracks every asteroid and comet that the tracking station is not yet
+tracking:
+
+.. literalinclude:: /scripts/api/space-center/SpaceObjectsExample.cs
+
+
+.. class:: SpaceObject
+
+   An asteroid or comet, and its tracking by the tracking station.
+   Obtained by calling :prop:`Vessel.SpaceObject`.
+
+   .. property:: Vessel Vessel { get; }
+
+      The vessel.
+
+   
+
+   .. property:: SpaceObjectKind Kind { get; }
+
+      Whether the space object is an asteroid or a comet.
+
+   
+
+   .. property:: SpaceObjectSizeClass SizeClass { get; }
+
+      The size class.
+
+   
+
+   .. property:: string CometType { get; }
+
+      The comet's orbit type, e.g. ``"short"``, or ``null`` for an asteroid.
+
+   
+
+   .. property:: bool Tracked { get; }
+
+      Whether the tracking station is tracking the space object.
+
+   
+
+      .. note::
+
+         The members of :type:`Vessel`, such as its orbit, give the space object's
+         state while it is untracked too.
+
+   .. function:: void StartTracking()
+
+      Starts tracking the space object.
+
+
+   
+
+      .. note::
+
+         Throws an exception if the tracking station cannot yet track space objects.
+
+   .. function:: void StopTracking()
+
+      Stops tracking the space object.
+
+
+   
+
+      .. note::
+
+         The space object is lost after :prop:`SpaceObject.TimeToSignalLoss`. Does nothing if
+         the space object is not tracked.
+
+   .. property:: double SignalStrength { get; }
+
+      The tracking station's signal strength, between 0 and 1.
+
+   
+
+   .. property:: double TimeToSignalLoss { get; }
+
+      The time until an untracked space object is lost, in seconds, or ``NaN`` while it
+      is tracked.
+
+   
+
+
+
+.. enum:: SpaceObjectKind
+
+   The kind of a space object.
+   See :prop:`SpaceObject.Kind`.
+
+
+   .. enumerator:: Asteroid
+
+      An asteroid.
+
+
+   .. enumerator:: Comet
+
+      A comet.
+
+
+
+.. enum:: SpaceObjectSizeClass
+
+   The size class of an asteroid or comet, from A for the smallest to I for the largest.
+   See :prop:`SpaceObject.SizeClass`.
+
+
+   .. enumerator:: A
+
+      Class A, the smallest.
+
+
+   .. enumerator:: B
+
+      Class B.
+
+
+   .. enumerator:: C
+
+      Class C.
+
+
+   .. enumerator:: D
+
+      Class D.
+
+
+   .. enumerator:: E
+
+      Class E.
+
+
+   .. enumerator:: F
+
+      Class F.
+
+
+   .. enumerator:: G
+
+      Class G.
+
+
+   .. enumerator:: H
+
+      Class H.
+
+
+   .. enumerator:: I
+
+      Class I, the largest.

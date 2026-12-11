@@ -1,0 +1,171 @@
+.. default-domain:: c
+.. highlight:: c
+
+
+Space Objects
+=============
+
+The following example tracks every asteroid and comet that the tracking station is not yet
+tracking:
+
+.. literalinclude:: /scripts/api/space-center/SpaceObjectsExample.c
+
+
+.. type:: krpc_SpaceCenter_SpaceObject_t
+
+   An asteroid or comet, and its tracking by the tracking station.
+   Obtained by calling :func:`krpc_SpaceCenter_Vessel_SpaceObject`.
+
+   .. macro:: KRPC_CLASS_SPACECENTER_SPACEOBJECT
+
+      The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
+
+   .. function:: krpc_error_t krpc_SpaceCenter_SpaceObject_Vessel(krpc_connection_t connection, krpc_SpaceCenter_Vessel_t * returnValue, krpc_SpaceCenter_SpaceObject_t instance)
+
+      The vessel.
+
+   
+
+   .. function:: krpc_error_t krpc_SpaceCenter_SpaceObject_Kind(krpc_connection_t connection, krpc_SpaceCenter_SpaceObjectKind_t * returnValue, krpc_SpaceCenter_SpaceObject_t instance)
+
+      Whether the space object is an asteroid or a comet.
+
+   
+
+   .. function:: krpc_error_t krpc_SpaceCenter_SpaceObject_SizeClass(krpc_connection_t connection, krpc_SpaceCenter_SpaceObjectSizeClass_t * returnValue, krpc_SpaceCenter_SpaceObject_t instance)
+
+      The size class.
+
+   
+
+   .. function:: krpc_error_t krpc_SpaceCenter_SpaceObject_CometType(krpc_connection_t connection, char * * returnValue, bool * returnValueIsNull, krpc_SpaceCenter_SpaceObject_t instance)
+
+      The comet's orbit type, e.g. ``"short"``, or ``nullptr`` for an asteroid.
+
+   
+
+   .. function:: krpc_error_t krpc_SpaceCenter_SpaceObject_Tracked(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_SpaceObject_t instance)
+
+      Whether the tracking station is tracking the space object.
+
+   
+
+      .. note::
+
+         The members of :type:`krpc_SpaceCenter_Vessel_t`, such as its orbit, give the space object's
+         state while it is untracked too.
+
+   .. function:: krpc_error_t krpc_SpaceCenter_SpaceObject_StartTracking(krpc_connection_t connection, krpc_SpaceCenter_SpaceObject_t instance)
+
+      Starts tracking the space object.
+
+
+   
+
+      .. note::
+
+         Throws an exception if the tracking station cannot yet track space objects.
+
+   .. function:: krpc_error_t krpc_SpaceCenter_SpaceObject_StopTracking(krpc_connection_t connection, krpc_SpaceCenter_SpaceObject_t instance)
+
+      Stops tracking the space object.
+
+
+   
+
+      .. note::
+
+         The space object is lost after :func:`krpc_SpaceCenter_SpaceObject_TimeToSignalLoss`. Does nothing if
+         the space object is not tracked.
+
+   .. function:: krpc_error_t krpc_SpaceCenter_SpaceObject_SignalStrength(krpc_connection_t connection, double * returnValue, krpc_SpaceCenter_SpaceObject_t instance)
+
+      The tracking station's signal strength, between 0 and 1.
+
+   
+
+   .. function:: krpc_error_t krpc_SpaceCenter_SpaceObject_TimeToSignalLoss(krpc_connection_t connection, double * returnValue, krpc_SpaceCenter_SpaceObject_t instance)
+
+      The time until an untracked space object is lost, in seconds, or ``NaN`` while it
+      is tracked.
+
+   
+
+
+
+.. type:: krpc_SpaceCenter_SpaceObjectKind_t
+
+   The kind of a space object.
+   See :func:`krpc_SpaceCenter_SpaceObject_Kind`.
+
+   .. macro:: KRPC_ENUMERATION_SPACECENTER_SPACEOBJECTKIND
+
+      The service and enumeration ids of the enumeration, for
+      :func:`krpc_KRPC_Type_EnumerationTypeById` and :func:`krpc_KRPC_Expression_ConstantEnumById`.
+
+
+   .. macro:: KRPC_SPACECENTER_SPACEOBJECTKIND_ASTEROID
+
+      An asteroid.
+
+
+   .. macro:: KRPC_SPACECENTER_SPACEOBJECTKIND_COMET
+
+      A comet.
+
+
+
+.. type:: krpc_SpaceCenter_SpaceObjectSizeClass_t
+
+   The size class of an asteroid or comet, from A for the smallest to I for the largest.
+   See :func:`krpc_SpaceCenter_SpaceObject_SizeClass`.
+
+   .. macro:: KRPC_ENUMERATION_SPACECENTER_SPACEOBJECTSIZECLASS
+
+      The service and enumeration ids of the enumeration, for
+      :func:`krpc_KRPC_Type_EnumerationTypeById` and :func:`krpc_KRPC_Expression_ConstantEnumById`.
+
+
+   .. macro:: KRPC_SPACECENTER_SPACEOBJECTSIZECLASS_A
+
+      Class A, the smallest.
+
+
+   .. macro:: KRPC_SPACECENTER_SPACEOBJECTSIZECLASS_B
+
+      Class B.
+
+
+   .. macro:: KRPC_SPACECENTER_SPACEOBJECTSIZECLASS_C
+
+      Class C.
+
+
+   .. macro:: KRPC_SPACECENTER_SPACEOBJECTSIZECLASS_D
+
+      Class D.
+
+
+   .. macro:: KRPC_SPACECENTER_SPACEOBJECTSIZECLASS_E
+
+      Class E.
+
+
+   .. macro:: KRPC_SPACECENTER_SPACEOBJECTSIZECLASS_F
+
+      Class F.
+
+
+   .. macro:: KRPC_SPACECENTER_SPACEOBJECTSIZECLASS_G
+
+      Class G.
+
+
+   .. macro:: KRPC_SPACECENTER_SPACEOBJECTSIZECLASS_H
+
+      Class H.
+
+
+   .. macro:: KRPC_SPACECENTER_SPACEOBJECTSIZECLASS_I
+
+      Class I, the largest.

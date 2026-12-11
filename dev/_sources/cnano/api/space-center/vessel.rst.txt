@@ -193,6 +193,12 @@ Vessel
 
       :Game Scenes: Flight
 
+   .. function:: krpc_error_t krpc_SpaceCenter_Vessel_SpaceObject(krpc_connection_t connection, krpc_SpaceCenter_SpaceObject_t * returnValue, krpc_SpaceCenter_Vessel_t instance)
+
+      The asteroid or comet data, or ``nullptr`` if the vessel is not a space object.
+
+   
+
    .. function:: krpc_error_t krpc_SpaceCenter_Vessel_AutoPilot(krpc_connection_t connection, krpc_SpaceCenter_AutoPilot_t * returnValue, krpc_SpaceCenter_Vessel_t instance)
 
       An :func:`krpc_SpaceCenter_Vessel_AutoPilot` object, that can be used to perform

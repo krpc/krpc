@@ -1,0 +1,208 @@
+.. default-domain:: http
+.. highlight:: json
+
+
+Space Objects
+=============
+
+
+
+.. _http-SpaceCenter.SpaceObject:
+
+.. rubric:: SpaceObject
+
+An asteroid or comet, and its tracking by the tracking station.
+Obtained by calling :http:get:`/space-center/vessel/(id)/space-object`.
+
+A ``SpaceObject`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
+
+
+.. http:get:: /space-center/space-object/(id)/vessel
+
+   The vessel.
+
+
+   :param id: The identifier of the :ref:`SpaceObject <http-SpaceCenter.SpaceObject>` object.
+
+   :resjson SpaceCenter.Vessel value:
+
+
+
+
+.. http:get:: /space-center/space-object/(id)/kind
+
+   Whether the space object is an asteroid or a comet.
+
+
+   :param id: The identifier of the :ref:`SpaceObject <http-SpaceCenter.SpaceObject>` object.
+
+   :resjson SpaceCenter.SpaceObjectKind value:
+
+
+
+
+.. http:get:: /space-center/space-object/(id)/size-class
+
+   The size class.
+
+
+   :param id: The identifier of the :ref:`SpaceObject <http-SpaceCenter.SpaceObject>` object.
+
+   :resjson SpaceCenter.SpaceObjectSizeClass value:
+
+
+
+
+.. http:get:: /space-center/space-object/(id)/comet-type
+
+   The comet's orbit type, e.g. ``"short"``, or ``null`` for an asteroid.
+
+
+   :param id: The identifier of the :ref:`SpaceObject <http-SpaceCenter.SpaceObject>` object.
+
+   :resjson string? value:
+
+
+
+
+.. http:get:: /space-center/space-object/(id)/tracked
+
+   Whether the tracking station is tracking the space object.
+
+   .. note::
+
+      The members of :ref:`Vessel <http-SpaceCenter.Vessel>`, such as its orbit, give the space object's
+      state while it is untracked too.
+
+
+   :param id: The identifier of the :ref:`SpaceObject <http-SpaceCenter.SpaceObject>` object.
+
+   :resjson bool value:
+
+
+
+
+.. http:post:: /space-center/space-object/(id)/start-tracking
+
+   Starts tracking the space object.
+
+   .. note::
+
+      Throws an exception if the tracking station cannot yet track space objects.
+
+
+   :param id: The identifier of the :ref:`SpaceObject <http-SpaceCenter.SpaceObject>` object.
+
+
+
+
+
+
+.. http:post:: /space-center/space-object/(id)/stop-tracking
+
+   Stops tracking the space object.
+
+   .. note::
+
+      The space object is lost after :http:get:`/space-center/space-object/(id)/time-to-signal-loss`. Does nothing if
+      the space object is not tracked.
+
+
+   :param id: The identifier of the :ref:`SpaceObject <http-SpaceCenter.SpaceObject>` object.
+
+
+
+
+
+
+.. http:get:: /space-center/space-object/(id)/signal-strength
+
+   The tracking station's signal strength, between 0 and 1.
+
+
+   :param id: The identifier of the :ref:`SpaceObject <http-SpaceCenter.SpaceObject>` object.
+
+   :resjson double value:
+
+
+
+
+.. http:get:: /space-center/space-object/(id)/time-to-signal-loss
+
+   The time until an untracked space object is lost, in seconds, or ``NaN`` while it
+   is tracked.
+
+
+   :param id: The identifier of the :ref:`SpaceObject <http-SpaceCenter.SpaceObject>` object.
+
+   :resjson double value:
+
+
+
+
+
+.. _http-SpaceCenter.SpaceObjectKind:
+
+.. rubric:: SpaceObjectKind
+
+The kind of a space object.
+See :http:get:`/space-center/space-object/(id)/kind`.
+
+Passed and returned as the name of one of its values:
+
+
+``"asteroid"``
+   An asteroid.
+
+
+``"comet"``
+   A comet.
+
+
+
+.. _http-SpaceCenter.SpaceObjectSizeClass:
+
+.. rubric:: SpaceObjectSizeClass
+
+The size class of an asteroid or comet, from A for the smallest to I for the largest.
+See :http:get:`/space-center/space-object/(id)/size-class`.
+
+Passed and returned as the name of one of its values:
+
+
+``"a"``
+   Class A, the smallest.
+
+
+``"b"``
+   Class B.
+
+
+``"c"``
+   Class C.
+
+
+``"d"``
+   Class D.
+
+
+``"e"``
+   Class E.
+
+
+``"f"``
+   Class F.
+
+
+``"g"``
+   Class G.
+
+
+``"h"``
+   Class H.
+
+
+``"i"``
+   Class I, the largest.
