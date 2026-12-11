@@ -17,7 +17,7 @@ Comms
 
       :Property: Read-only, cannot be set
       :rtype: :class:`SpaceCenter.Vessel`
-   
+      :Game Scenes: Space Center, Flight, Tracking Station
 
    .. method:: getHasLocalControl()
 
@@ -25,7 +25,7 @@ Comms
 
       :Property: Read-only, cannot be set
       :rtype: ``boolean``
-   
+      :Game Scenes: Space Center, Flight, Tracking Station
 
    .. method:: getHasFlightComputer()
 
@@ -33,7 +33,7 @@ Comms
 
       :Property: Read-only, cannot be set
       :rtype: ``boolean``
-   
+      :Game Scenes: Space Center, Flight, Tracking Station
 
    .. method:: getHasConnection()
 
@@ -41,7 +41,7 @@ Comms
 
       :Property: Read-only, cannot be set
       :rtype: ``boolean``
-   
+      :Game Scenes: Space Center, Flight, Tracking Station
 
    .. method:: getHasConnectionToGroundStation()
 
@@ -49,7 +49,7 @@ Comms
 
       :Property: Read-only, cannot be set
       :rtype: ``boolean``
-   
+      :Game Scenes: Space Center, Flight, Tracking Station
 
    .. method:: getSignalDelay()
 
@@ -57,7 +57,7 @@ Comms
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-   
+      :Game Scenes: Space Center, Flight, Tracking Station
 
    .. method:: getSignalDelayToGroundStation()
 
@@ -65,7 +65,7 @@ Comms
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-   
+      :Game Scenes: Space Center, Flight, Tracking Station
 
    .. method:: signalDelayToVessel(other)
 
@@ -74,7 +74,7 @@ Comms
       :param other:
       :type other: :class:`SpaceCenter.Vessel`
       :rtype: ``number``
-   
+      :Game Scenes: Space Center, Flight, Tracking Station
 
    .. method:: getAntennas()
 
@@ -82,3 +82,4 @@ Comms
 
       :Property: Read-only, cannot be set
       :rtype: ``Array`` of :class:`RemoteTech.Antenna`
+      :Game Scenes: Space Center, Flight, Tracking Station

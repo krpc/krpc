@@ -14,43 +14,43 @@ Comms
 
       Get the vessel.
 
-   
+      :Game Scenes: Space Center, Flight, Tracking Station
 
    .. function:: bool has_local_control()
 
       Whether the vessel can be controlled locally.
 
-   
+      :Game Scenes: Space Center, Flight, Tracking Station
 
    .. function:: bool has_flight_computer()
 
       Whether the vessel has a flight computer on board.
 
-   
+      :Game Scenes: Space Center, Flight, Tracking Station
 
    .. function:: bool has_connection()
 
       Whether the vessel has any connection.
 
-   
+      :Game Scenes: Space Center, Flight, Tracking Station
 
    .. function:: bool has_connection_to_ground_station()
 
       Whether the vessel has a connection to a ground station.
 
-   
+      :Game Scenes: Space Center, Flight, Tracking Station
 
    .. function:: double signal_delay()
 
       The shortest signal delay to the vessel, in seconds.
 
-   
+      :Game Scenes: Space Center, Flight, Tracking Station
 
    .. function:: double signal_delay_to_ground_station()
 
       The signal delay between the vessel and the closest ground station, in seconds.
 
-   
+      :Game Scenes: Space Center, Flight, Tracking Station
 
    .. function:: double signal_delay_to_vessel(SpaceCenter::Vessel other)
 
@@ -60,8 +60,10 @@ Comms
 
 
 
-   
+      :Game Scenes: Space Center, Flight, Tracking Station
 
    .. function:: std::vector<Antenna> antennas()
 
       The antennas for this vessel.
+
+      :Game Scenes: Space Center, Flight, Tracking Station

@@ -28,3 +28,4 @@ Laser
 
       :Property: Read-only, cannot be set
       :rtype: ``Array`` of ``number``
+      :Game Scenes: Flight

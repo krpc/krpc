@@ -1824,8 +1824,9 @@
 <span class="pre">public</span> <span class="pre">class</span> <span class="sig-name descname"><span class="pre">Servo</span></span><a class="headerlink" href="#krpc.client.services.InfernalRobotics.Servo" title="Link to this definition">#</a></dt>
 <dd><p>Represents a servo. Obtained using
 <a class="reference internal" href="servo-group.html#krpc.client.services.InfernalRobotics.ServoGroup.getServos()" title="krpc.client.services.InfernalRobotics.ServoGroup.getServos()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">ServoGroup.getServos()</span></code></a>,
-<a class="reference internal" href="servo-group.html#krpc.client.services.InfernalRobotics.ServoGroup.servoWithName(String)" title="krpc.client.services.InfernalRobotics.ServoGroup.servoWithName(String)"><code class="xref java java-meth docutils literal notranslate"><span class="pre">ServoGroup.servoWithName(String)</span></code></a>
-or <a class="reference internal" href="infernal-robotics.html#krpc.client.services.InfernalRobotics.InfernalRobotics.servoWithName(SpaceCenter.Vessel, String)" title="krpc.client.services.InfernalRobotics.InfernalRobotics.servoWithName(SpaceCenter.Vessel, String)"><code class="xref java java-meth docutils literal notranslate"><span class="pre">InfernalRobotics.servoWithName(SpaceCenter.Vessel,</span> <span class="pre">String)</span></code></a>.</p>
+<a class="reference internal" href="servo-group.html#krpc.client.services.InfernalRobotics.ServoGroup.servoWithName(String)" title="krpc.client.services.InfernalRobotics.ServoGroup.servoWithName(String)"><code class="xref java java-meth docutils literal notranslate"><span class="pre">ServoGroup.servoWithName(String)</span></code></a>,
+<a class="reference internal" href="infernal-robotics.html#krpc.client.services.InfernalRobotics.InfernalRobotics.servoWithName(SpaceCenter.Vessel, String)" title="krpc.client.services.InfernalRobotics.InfernalRobotics.servoWithName(SpaceCenter.Vessel, String)"><code class="xref java java-meth docutils literal notranslate"><span class="pre">InfernalRobotics.servoWithName(SpaceCenter.Vessel,</span> <span class="pre">String)</span></code></a>
+or <a class="reference internal" href="infernal-robotics.html#krpc.client.services.InfernalRobotics.InfernalRobotics.servo(SpaceCenter.Part)" title="krpc.client.services.InfernalRobotics.InfernalRobotics.servo(SpaceCenter.Part)"><code class="xref java java-meth docutils literal notranslate"><span class="pre">InfernalRobotics.servo(SpaceCenter.Part)</span></code></a>.</p>
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.InfernalRobotics.Servo.getName()">
 <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="java.lang.String"><span class="pre">String</span></a> <span class="sig-name descname"><span class="pre">getName</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.InfernalRobotics.Servo.getName()" title="Link to this definition">#</a></dt>
@@ -1835,44 +1836,24 @@ or <a class="reference internal" href="infernal-robotics.html#krpc.client.servic
 <dt class="sig sig-object java" id="krpc.client.services.InfernalRobotics.Servo.setName(String)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setName</span></span><span class="sig-paren">(</span><a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="java.lang.String"><span class="pre">String</span></a><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.InfernalRobotics.Servo.setName(String)" title="Link to this definition">#</a></dt>
 <dd><p>The name of the servo.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.InfernalRobotics.Servo.getUID()">
 <span class="pre">int</span> <span class="sig-name descname"><span class="pre">getUID</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.InfernalRobotics.Servo.getUID()" title="Link to this definition">#</a></dt>
 <dd><p>The unique identifier of the servo.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.InfernalRobotics.Servo.getPart()">
 <a class="reference internal" href="../space-center/space-center.html#krpc.client.services.SpaceCenter.SpaceCenter" title="krpc.client.services.SpaceCenter.SpaceCenter"><span class="pre">SpaceCenter</span></a><span class="pre">.</span><a class="reference internal" href="../space-center/parts.html#krpc.client.services.SpaceCenter.Part" title="krpc.client.services.SpaceCenter.Part"><span class="pre">Part</span></a> <span class="sig-name descname"><span class="pre">getPart</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.InfernalRobotics.Servo.getPart()" title="Link to this definition">#</a></dt>
 <dd><p>The part containing the servo.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.InfernalRobotics.Servo.getMode()">
 <a class="reference internal" href="#krpc.client.services.InfernalRobotics.ServoMode" title="krpc.client.services.InfernalRobotics.ServoMode"><span class="pre">ServoMode</span></a> <span class="sig-name descname"><span class="pre">getMode</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.InfernalRobotics.Servo.getMode()" title="Link to this definition">#</a></dt>
 <dd><p>Whether the part acts as a servo or a rotor.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -1901,22 +1882,12 @@ or <a class="reference internal" href="infernal-robotics.html#krpc.client.servic
 <dt class="sig sig-object java" id="krpc.client.services.InfernalRobotics.Servo.getMinConfigPosition()">
 <span class="pre">float</span> <span class="sig-name descname"><span class="pre">getMinConfigPosition</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.InfernalRobotics.Servo.getMinConfigPosition()" title="Link to this definition">#</a></dt>
 <dd><p>The minimum position of the servo, specified by the part configuration.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.InfernalRobotics.Servo.getMaxConfigPosition()">
 <span class="pre">float</span> <span class="sig-name descname"><span class="pre">getMaxConfigPosition</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.InfernalRobotics.Servo.getMaxConfigPosition()" title="Link to this definition">#</a></dt>
 <dd><p>The maximum position of the servo, specified by the part configuration.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -1928,11 +1899,6 @@ or <a class="reference internal" href="infernal-robotics.html#krpc.client.servic
 <dt class="sig sig-object java" id="krpc.client.services.InfernalRobotics.Servo.setMinPosition(float)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setMinPosition</span></span><span class="sig-paren">(</span><span class="pre">float</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.InfernalRobotics.Servo.setMinPosition(float)" title="Link to this definition">#</a></dt>
 <dd><p>The minimum position of the servo, specified by the in-game tweak menu.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -1944,22 +1910,12 @@ or <a class="reference internal" href="infernal-robotics.html#krpc.client.servic
 <dt class="sig sig-object java" id="krpc.client.services.InfernalRobotics.Servo.setMaxPosition(float)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setMaxPosition</span></span><span class="sig-paren">(</span><span class="pre">float</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.InfernalRobotics.Servo.setMaxPosition(float)" title="Link to this definition">#</a></dt>
 <dd><p>The maximum position of the servo, specified by the in-game tweak menu.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.InfernalRobotics.Servo.getConfigSpeed()">
 <span class="pre">float</span> <span class="sig-name descname"><span class="pre">getConfigSpeed</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.InfernalRobotics.Servo.getConfigSpeed()" title="Link to this definition">#</a></dt>
 <dd><p>The speed multiplier of the servo, specified by the part configuration.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -1971,11 +1927,6 @@ or <a class="reference internal" href="infernal-robotics.html#krpc.client.servic
 <dt class="sig sig-object java" id="krpc.client.services.InfernalRobotics.Servo.setSpeed(float)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setSpeed</span></span><span class="sig-paren">(</span><span class="pre">float</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.InfernalRobotics.Servo.setSpeed(float)" title="Link to this definition">#</a></dt>
 <dd><p>The speed multiplier of the servo, specified by the in-game tweak menu.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -1998,11 +1949,6 @@ or <a class="reference internal" href="infernal-robotics.html#krpc.client.servic
 <dt class="sig sig-object java" id="krpc.client.services.InfernalRobotics.Servo.setAcceleration(float)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setAcceleration</span></span><span class="sig-paren">(</span><span class="pre">float</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.InfernalRobotics.Servo.setAcceleration(float)" title="Link to this definition">#</a></dt>
 <dd><p>The current speed multiplier set in the UI.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -2020,11 +1966,6 @@ or <a class="reference internal" href="infernal-robotics.html#krpc.client.servic
 <dt class="sig sig-object java" id="krpc.client.services.InfernalRobotics.Servo.getIsFreeMoving()">
 <span class="pre">boolean</span> <span class="sig-name descname"><span class="pre">getIsFreeMoving</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.InfernalRobotics.Servo.getIsFreeMoving()" title="Link to this definition">#</a></dt>
 <dd><p>Whether the servo is freely moving.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -2036,11 +1977,6 @@ or <a class="reference internal" href="infernal-robotics.html#krpc.client.servic
 <dt class="sig sig-object java" id="krpc.client.services.InfernalRobotics.Servo.setIsLocked(boolean)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setIsLocked</span></span><span class="sig-paren">(</span><span class="pre">boolean</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.InfernalRobotics.Servo.setIsLocked(boolean)" title="Link to this definition">#</a></dt>
 <dd><p>Whether the servo is locked.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -2052,11 +1988,6 @@ or <a class="reference internal" href="infernal-robotics.html#krpc.client.servic
 <dt class="sig sig-object java" id="krpc.client.services.InfernalRobotics.Servo.setIsAxisInverted(boolean)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setIsAxisInverted</span></span><span class="sig-paren">(</span><span class="pre">boolean</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.InfernalRobotics.Servo.setIsAxisInverted(boolean)" title="Link to this definition">#</a></dt>
 <dd><p>Whether the servos axis is inverted.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -2085,22 +2016,12 @@ or <a class="reference internal" href="infernal-robotics.html#krpc.client.servic
 <dt class="sig sig-object java" id="krpc.client.services.InfernalRobotics.Servo.getCommandedPosition()">
 <span class="pre">float</span> <span class="sig-name descname"><span class="pre">getCommandedPosition</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.InfernalRobotics.Servo.getCommandedPosition()" title="Link to this definition">#</a></dt>
 <dd><p>The position the servo is currently being commanded to move to.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.InfernalRobotics.Servo.getDefaultPosition()">
 <span class="pre">float</span> <span class="sig-name descname"><span class="pre">getDefaultPosition</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.InfernalRobotics.Servo.getDefaultPosition()" title="Link to this definition">#</a></dt>
 <dd><p>The default (built) position of the servo.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -2112,44 +2033,24 @@ or <a class="reference internal" href="infernal-robotics.html#krpc.client.servic
 <dt class="sig sig-object java" id="krpc.client.services.InfernalRobotics.Servo.setForceLimit(float)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setForceLimit</span></span><span class="sig-paren">(</span><span class="pre">float</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.InfernalRobotics.Servo.setForceLimit(float)" title="Link to this definition">#</a></dt>
 <dd><p>The force limit of the servo, as a percentage of the maximum force.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.InfernalRobotics.Servo.getMaxForce()">
 <span class="pre">float</span> <span class="sig-name descname"><span class="pre">getMaxForce</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.InfernalRobotics.Servo.getMaxForce()" title="Link to this definition">#</a></dt>
 <dd><p>The maximum force the servo can generate.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.InfernalRobotics.Servo.getMaxAcceleration()">
 <span class="pre">float</span> <span class="sig-name descname"><span class="pre">getMaxAcceleration</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.InfernalRobotics.Servo.getMaxAcceleration()" title="Link to this definition">#</a></dt>
 <dd><p>The maximum acceleration the servo can achieve.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.InfernalRobotics.Servo.getMaxSpeed()">
 <span class="pre">float</span> <span class="sig-name descname"><span class="pre">getMaxSpeed</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.InfernalRobotics.Servo.getMaxSpeed()" title="Link to this definition">#</a></dt>
 <dd><p>The maximum speed the servo can achieve.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -2157,11 +2058,6 @@ or <a class="reference internal" href="infernal-robotics.html#krpc.client.servic
 <span class="pre">float</span> <span class="sig-name descname"><span class="pre">getElectricChargeRequired</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.InfernalRobotics.Servo.getElectricChargeRequired()" title="Link to this definition">#</a></dt>
 <dd><p>The rate at which the servo consumes electric charge, in <span class="math notranslate nohighlight">\(\mathrm{units/s}\)</span>,
 when moving.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -2173,11 +2069,6 @@ when moving.</p>
 <dt class="sig sig-object java" id="krpc.client.services.InfernalRobotics.Servo.setSpringPower(float)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setSpringPower</span></span><span class="sig-paren">(</span><span class="pre">float</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.InfernalRobotics.Servo.setSpringPower(float)" title="Link to this definition">#</a></dt>
 <dd><p>The strength of the servo’s spring, when it has one.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -2189,11 +2080,6 @@ when moving.</p>
 <dt class="sig sig-object java" id="krpc.client.services.InfernalRobotics.Servo.setDampingPower(float)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setDampingPower</span></span><span class="sig-paren">(</span><span class="pre">float</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.InfernalRobotics.Servo.setDampingPower(float)" title="Link to this definition">#</a></dt>
 <dd><p>The strength of the servo’s damping.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -2205,11 +2091,6 @@ when moving.</p>
 <dt class="sig sig-object java" id="krpc.client.services.InfernalRobotics.Servo.setRotorAcceleration(float)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setRotorAcceleration</span></span><span class="sig-paren">(</span><span class="pre">float</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.InfernalRobotics.Servo.setRotorAcceleration(float)" title="Link to this definition">#</a></dt>
 <dd><p>The acceleration of the servo when operating as a rotor.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -2222,55 +2103,30 @@ when moving.</p>
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setIsLimited</span></span><span class="sig-paren">(</span><span class="pre">boolean</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.InfernalRobotics.Servo.setIsLimited(boolean)" title="Link to this definition">#</a></dt>
 <dd><p>Whether the servo’s range of movement is limited to the configured minimum and
 maximum positions.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.InfernalRobotics.Servo.getIsRotational()">
 <span class="pre">boolean</span> <span class="sig-name descname"><span class="pre">getIsRotational</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.InfernalRobotics.Servo.getIsRotational()" title="Link to this definition">#</a></dt>
 <dd><p>Whether the servo moves rotationally (as opposed to linearly).</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.InfernalRobotics.Servo.getIsServo()">
 <span class="pre">boolean</span> <span class="sig-name descname"><span class="pre">getIsServo</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.InfernalRobotics.Servo.getIsServo()" title="Link to this definition">#</a></dt>
 <dd><p>Whether the part is operating as a servo (rather than a rotor).</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.InfernalRobotics.Servo.getCanHaveLimits()">
 <span class="pre">boolean</span> <span class="sig-name descname"><span class="pre">getCanHaveLimits</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.InfernalRobotics.Servo.getCanHaveLimits()" title="Link to this definition">#</a></dt>
 <dd><p>Whether the servo can have its range of movement limited.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.InfernalRobotics.Servo.getHasSpring()">
 <span class="pre">boolean</span> <span class="sig-name descname"><span class="pre">getHasSpring</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.InfernalRobotics.Servo.getHasSpring()" title="Link to this definition">#</a></dt>
 <dd><p>Whether the servo has a spring.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -2288,11 +2144,6 @@ maximum positions.</p>
 <dt class="sig sig-object java" id="krpc.client.services.InfernalRobotics.Servo.getPresetPositions()">
 <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/package-summary.html" title="java.util"><span class="pre">java.util</span></a><span class="pre">.</span><a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="java.util.List"><span class="pre">List</span></a><span class="pre">&lt;</span><a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Float.html" title="java.lang.Float"><span class="pre">Float</span></a><span class="pre">&gt;</span> <span class="sig-name descname"><span class="pre">getPresetPositions</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.InfernalRobotics.Servo.getPresetPositions()" title="Link to this definition">#</a></dt>
 <dd><p>The list of preset positions configured for the servo.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -2321,11 +2172,10 @@ maximum positions.</p>
 <dt class="sig sig-object java" id="krpc.client.services.InfernalRobotics.Servo.moveCenter()">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">moveCenter</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.InfernalRobotics.Servo.moveCenter()" title="Link to this definition">#</a></dt>
 <dd><p>Moves the servo to the center.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In the editor, the servo and its symmetry counterparts move at once.</p>
+</div>
 </dd></dl>
 
 <dl class="java method">
@@ -2340,10 +2190,12 @@ speed multiplier to <em>speed</em>.</p>
 <li><p><strong>speed</strong> (<span><code class="xref java java-type docutils literal notranslate"><span class="pre">float</span></code></span>) – Speed multiplier for the movement.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>Flight</p>
-</dd>
 </dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In the editor, the servo and its symmetry counterparts move at once, and
+<em>speed</em> is ignored.</p>
+</div>
 </dd></dl>
 
 <dl class="java method">
@@ -2367,9 +2219,6 @@ speed multiplier to <em>speed</em>.</p>
 <li><p><strong>position</strong> (<span><code class="xref java java-type docutils literal notranslate"><span class="pre">float</span></code></span>) – The position of the preset.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>Flight</p>
-</dd>
 </dl>
 </dd></dl>
 
@@ -2383,9 +2232,6 @@ speed multiplier to <em>speed</em>.</p>
 <li><p><strong>index</strong> (<span><code class="xref java java-type docutils literal notranslate"><span class="pre">int</span></code></span>) – The index of the preset to remove.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>Flight</p>
-</dd>
 </dl>
 </dd></dl>
 
@@ -2393,11 +2239,6 @@ speed multiplier to <em>speed</em>.</p>
 <dt class="sig sig-object java" id="krpc.client.services.InfernalRobotics.Servo.sortPresets()">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">sortPresets</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.InfernalRobotics.Servo.sortPresets()" title="Link to this definition">#</a></dt>
 <dd><p>Sorts the preset positions of the servo into ascending order.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 </dd></dl>

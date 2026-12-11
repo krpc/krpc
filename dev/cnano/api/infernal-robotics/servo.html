@@ -1824,8 +1824,9 @@
 <span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_t</span></span></span><a class="headerlink" href="#c.krpc_InfernalRobotics_Servo_t" title="Link to this definition">#</a><br /></dt>
 <dd><p>Represents a servo. Obtained using
 <code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_InfernalRobotics_ServoGroup_Servos()</span></code>,
-<code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_InfernalRobotics_ServoGroup_ServoWithName()</span></code>
-or <a class="reference internal" href="infernal-robotics.html#c.krpc_InfernalRobotics_ServoWithName" title="krpc_InfernalRobotics_ServoWithName"><code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_InfernalRobotics_ServoWithName()</span></code></a>.</p>
+<code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_InfernalRobotics_ServoGroup_ServoWithName()</span></code>,
+<a class="reference internal" href="infernal-robotics.html#c.krpc_InfernalRobotics_ServoWithName" title="krpc_InfernalRobotics_ServoWithName"><code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_InfernalRobotics_ServoWithName()</span></code></a>
+or <a class="reference internal" href="infernal-robotics.html#c.krpc_InfernalRobotics_Servo" title="krpc_InfernalRobotics_Servo"><code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_InfernalRobotics_Servo()</span></code></a>.</p>
 <dl class="c macro">
 <dt class="sig sig-object c" id="c.krpc_InfernalRobotics_Servo_t.KRPC_CLASS_INFERNALROBOTICS_SERVO">
 <span class="sig-name descname"><span class="n"><span class="pre">KRPC_CLASS_INFERNALROBOTICS_SERVO</span></span></span><a class="headerlink" href="#c.krpc_InfernalRobotics_Servo_t.KRPC_CLASS_INFERNALROBOTICS_SERVO" title="Link to this definition">#</a><br /></dt>
@@ -1841,44 +1842,24 @@ or <a class="reference internal" href="infernal-robotics.html#c.krpc_InfernalRob
 <dt class="sig sig-object c" id="c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_set_Name">
 <a class="reference internal" href="../../../cnano.html#c.krpc_error_t" title="krpc_error_t"><span class="n"><span class="pre">krpc_error_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_set_Name</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../cnano.html#c.krpc_connection_t" title="krpc_connection_t"><span class="n"><span class="pre">krpc_connection_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">connection</span></span>, <a class="reference internal" href="#c.krpc_InfernalRobotics_Servo_t" title="krpc_InfernalRobotics_Servo_t"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">instance</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_set_Name" title="Link to this definition">#</a><br /></dt>
 <dd><p>The name of the servo.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="c function">
 <dt class="sig sig-object c" id="c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_UID">
 <a class="reference internal" href="../../../cnano.html#c.krpc_error_t" title="krpc_error_t"><span class="n"><span class="pre">krpc_error_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_UID</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../cnano.html#c.krpc_connection_t" title="krpc_connection_t"><span class="n"><span class="pre">krpc_connection_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">connection</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">returnValue</span></span>, <a class="reference internal" href="#c.krpc_InfernalRobotics_Servo_t" title="krpc_InfernalRobotics_Servo_t"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">instance</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_UID" title="Link to this definition">#</a><br /></dt>
 <dd><p>The unique identifier of the servo.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="c function">
 <dt class="sig sig-object c" id="c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_Part">
 <a class="reference internal" href="../../../cnano.html#c.krpc_error_t" title="krpc_error_t"><span class="n"><span class="pre">krpc_error_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_Part</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../cnano.html#c.krpc_connection_t" title="krpc_connection_t"><span class="n"><span class="pre">krpc_connection_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">connection</span></span>, <a class="reference internal" href="../space-center/parts.html#c.krpc_SpaceCenter_Part_t" title="krpc_SpaceCenter_Part_t"><span class="n"><span class="pre">krpc_SpaceCenter_Part_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">returnValue</span></span>, <a class="reference internal" href="#c.krpc_InfernalRobotics_Servo_t" title="krpc_InfernalRobotics_Servo_t"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">instance</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_Part" title="Link to this definition">#</a><br /></dt>
 <dd><p>The part containing the servo.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="c function">
 <dt class="sig sig-object c" id="c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_Mode">
 <a class="reference internal" href="../../../cnano.html#c.krpc_error_t" title="krpc_error_t"><span class="n"><span class="pre">krpc_error_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_Mode</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../cnano.html#c.krpc_connection_t" title="krpc_connection_t"><span class="n"><span class="pre">krpc_connection_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">connection</span></span>, <a class="reference internal" href="#c.krpc_InfernalRobotics_ServoMode_t" title="krpc_InfernalRobotics_ServoMode_t"><span class="n"><span class="pre">krpc_InfernalRobotics_ServoMode_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">returnValue</span></span>, <a class="reference internal" href="#c.krpc_InfernalRobotics_Servo_t" title="krpc_InfernalRobotics_Servo_t"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">instance</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_Mode" title="Link to this definition">#</a><br /></dt>
 <dd><p>Whether the part acts as a servo or a rotor.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="c function">
@@ -1907,22 +1888,12 @@ or <a class="reference internal" href="infernal-robotics.html#c.krpc_InfernalRob
 <dt class="sig sig-object c" id="c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_MinConfigPosition">
 <a class="reference internal" href="../../../cnano.html#c.krpc_error_t" title="krpc_error_t"><span class="n"><span class="pre">krpc_error_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_MinConfigPosition</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../cnano.html#c.krpc_connection_t" title="krpc_connection_t"><span class="n"><span class="pre">krpc_connection_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">connection</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">returnValue</span></span>, <a class="reference internal" href="#c.krpc_InfernalRobotics_Servo_t" title="krpc_InfernalRobotics_Servo_t"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">instance</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_MinConfigPosition" title="Link to this definition">#</a><br /></dt>
 <dd><p>The minimum position of the servo, specified by the part configuration.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="c function">
 <dt class="sig sig-object c" id="c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_MaxConfigPosition">
 <a class="reference internal" href="../../../cnano.html#c.krpc_error_t" title="krpc_error_t"><span class="n"><span class="pre">krpc_error_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_MaxConfigPosition</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../cnano.html#c.krpc_connection_t" title="krpc_connection_t"><span class="n"><span class="pre">krpc_connection_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">connection</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">returnValue</span></span>, <a class="reference internal" href="#c.krpc_InfernalRobotics_Servo_t" title="krpc_InfernalRobotics_Servo_t"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">instance</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_MaxConfigPosition" title="Link to this definition">#</a><br /></dt>
 <dd><p>The maximum position of the servo, specified by the part configuration.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="c function">
@@ -1934,11 +1905,6 @@ or <a class="reference internal" href="infernal-robotics.html#c.krpc_InfernalRob
 <dt class="sig sig-object c" id="c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_set_MinPosition">
 <a class="reference internal" href="../../../cnano.html#c.krpc_error_t" title="krpc_error_t"><span class="n"><span class="pre">krpc_error_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_set_MinPosition</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../cnano.html#c.krpc_connection_t" title="krpc_connection_t"><span class="n"><span class="pre">krpc_connection_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">connection</span></span>, <a class="reference internal" href="#c.krpc_InfernalRobotics_Servo_t" title="krpc_InfernalRobotics_Servo_t"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">instance</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_set_MinPosition" title="Link to this definition">#</a><br /></dt>
 <dd><p>The minimum position of the servo, specified by the in-game tweak menu.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="c function">
@@ -1950,22 +1916,12 @@ or <a class="reference internal" href="infernal-robotics.html#c.krpc_InfernalRob
 <dt class="sig sig-object c" id="c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_set_MaxPosition">
 <a class="reference internal" href="../../../cnano.html#c.krpc_error_t" title="krpc_error_t"><span class="n"><span class="pre">krpc_error_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_set_MaxPosition</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../cnano.html#c.krpc_connection_t" title="krpc_connection_t"><span class="n"><span class="pre">krpc_connection_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">connection</span></span>, <a class="reference internal" href="#c.krpc_InfernalRobotics_Servo_t" title="krpc_InfernalRobotics_Servo_t"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">instance</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_set_MaxPosition" title="Link to this definition">#</a><br /></dt>
 <dd><p>The maximum position of the servo, specified by the in-game tweak menu.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="c function">
 <dt class="sig sig-object c" id="c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_ConfigSpeed">
 <a class="reference internal" href="../../../cnano.html#c.krpc_error_t" title="krpc_error_t"><span class="n"><span class="pre">krpc_error_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_ConfigSpeed</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../cnano.html#c.krpc_connection_t" title="krpc_connection_t"><span class="n"><span class="pre">krpc_connection_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">connection</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">returnValue</span></span>, <a class="reference internal" href="#c.krpc_InfernalRobotics_Servo_t" title="krpc_InfernalRobotics_Servo_t"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">instance</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_ConfigSpeed" title="Link to this definition">#</a><br /></dt>
 <dd><p>The speed multiplier of the servo, specified by the part configuration.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="c function">
@@ -1977,11 +1933,6 @@ or <a class="reference internal" href="infernal-robotics.html#c.krpc_InfernalRob
 <dt class="sig sig-object c" id="c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_set_Speed">
 <a class="reference internal" href="../../../cnano.html#c.krpc_error_t" title="krpc_error_t"><span class="n"><span class="pre">krpc_error_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_set_Speed</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../cnano.html#c.krpc_connection_t" title="krpc_connection_t"><span class="n"><span class="pre">krpc_connection_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">connection</span></span>, <a class="reference internal" href="#c.krpc_InfernalRobotics_Servo_t" title="krpc_InfernalRobotics_Servo_t"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">instance</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_set_Speed" title="Link to this definition">#</a><br /></dt>
 <dd><p>The speed multiplier of the servo, specified by the in-game tweak menu.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="c function">
@@ -2004,11 +1955,6 @@ or <a class="reference internal" href="infernal-robotics.html#c.krpc_InfernalRob
 <dt class="sig sig-object c" id="c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_set_Acceleration">
 <a class="reference internal" href="../../../cnano.html#c.krpc_error_t" title="krpc_error_t"><span class="n"><span class="pre">krpc_error_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_set_Acceleration</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../cnano.html#c.krpc_connection_t" title="krpc_connection_t"><span class="n"><span class="pre">krpc_connection_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">connection</span></span>, <a class="reference internal" href="#c.krpc_InfernalRobotics_Servo_t" title="krpc_InfernalRobotics_Servo_t"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">instance</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_set_Acceleration" title="Link to this definition">#</a><br /></dt>
 <dd><p>The current speed multiplier set in the UI.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="c function">
@@ -2026,11 +1972,6 @@ or <a class="reference internal" href="infernal-robotics.html#c.krpc_InfernalRob
 <dt class="sig sig-object c" id="c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_IsFreeMoving">
 <a class="reference internal" href="../../../cnano.html#c.krpc_error_t" title="krpc_error_t"><span class="n"><span class="pre">krpc_error_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_IsFreeMoving</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../cnano.html#c.krpc_connection_t" title="krpc_connection_t"><span class="n"><span class="pre">krpc_connection_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">connection</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">returnValue</span></span>, <a class="reference internal" href="#c.krpc_InfernalRobotics_Servo_t" title="krpc_InfernalRobotics_Servo_t"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">instance</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_IsFreeMoving" title="Link to this definition">#</a><br /></dt>
 <dd><p>Whether the servo is freely moving.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="c function">
@@ -2042,11 +1983,6 @@ or <a class="reference internal" href="infernal-robotics.html#c.krpc_InfernalRob
 <dt class="sig sig-object c" id="c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_set_IsLocked">
 <a class="reference internal" href="../../../cnano.html#c.krpc_error_t" title="krpc_error_t"><span class="n"><span class="pre">krpc_error_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_set_IsLocked</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../cnano.html#c.krpc_connection_t" title="krpc_connection_t"><span class="n"><span class="pre">krpc_connection_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">connection</span></span>, <a class="reference internal" href="#c.krpc_InfernalRobotics_Servo_t" title="krpc_InfernalRobotics_Servo_t"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">instance</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_set_IsLocked" title="Link to this definition">#</a><br /></dt>
 <dd><p>Whether the servo is locked.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="c function">
@@ -2058,11 +1994,6 @@ or <a class="reference internal" href="infernal-robotics.html#c.krpc_InfernalRob
 <dt class="sig sig-object c" id="c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_set_IsAxisInverted">
 <a class="reference internal" href="../../../cnano.html#c.krpc_error_t" title="krpc_error_t"><span class="n"><span class="pre">krpc_error_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_set_IsAxisInverted</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../cnano.html#c.krpc_connection_t" title="krpc_connection_t"><span class="n"><span class="pre">krpc_connection_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">connection</span></span>, <a class="reference internal" href="#c.krpc_InfernalRobotics_Servo_t" title="krpc_InfernalRobotics_Servo_t"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">instance</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_set_IsAxisInverted" title="Link to this definition">#</a><br /></dt>
 <dd><p>Whether the servos axis is inverted.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="c function">
@@ -2091,22 +2022,12 @@ or <a class="reference internal" href="infernal-robotics.html#c.krpc_InfernalRob
 <dt class="sig sig-object c" id="c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_CommandedPosition">
 <a class="reference internal" href="../../../cnano.html#c.krpc_error_t" title="krpc_error_t"><span class="n"><span class="pre">krpc_error_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_CommandedPosition</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../cnano.html#c.krpc_connection_t" title="krpc_connection_t"><span class="n"><span class="pre">krpc_connection_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">connection</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">returnValue</span></span>, <a class="reference internal" href="#c.krpc_InfernalRobotics_Servo_t" title="krpc_InfernalRobotics_Servo_t"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">instance</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_CommandedPosition" title="Link to this definition">#</a><br /></dt>
 <dd><p>The position the servo is currently being commanded to move to.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="c function">
 <dt class="sig sig-object c" id="c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_DefaultPosition">
 <a class="reference internal" href="../../../cnano.html#c.krpc_error_t" title="krpc_error_t"><span class="n"><span class="pre">krpc_error_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_DefaultPosition</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../cnano.html#c.krpc_connection_t" title="krpc_connection_t"><span class="n"><span class="pre">krpc_connection_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">connection</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">returnValue</span></span>, <a class="reference internal" href="#c.krpc_InfernalRobotics_Servo_t" title="krpc_InfernalRobotics_Servo_t"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">instance</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_DefaultPosition" title="Link to this definition">#</a><br /></dt>
 <dd><p>The default (built) position of the servo.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="c function">
@@ -2118,44 +2039,24 @@ or <a class="reference internal" href="infernal-robotics.html#c.krpc_InfernalRob
 <dt class="sig sig-object c" id="c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_set_ForceLimit">
 <a class="reference internal" href="../../../cnano.html#c.krpc_error_t" title="krpc_error_t"><span class="n"><span class="pre">krpc_error_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_set_ForceLimit</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../cnano.html#c.krpc_connection_t" title="krpc_connection_t"><span class="n"><span class="pre">krpc_connection_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">connection</span></span>, <a class="reference internal" href="#c.krpc_InfernalRobotics_Servo_t" title="krpc_InfernalRobotics_Servo_t"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">instance</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_set_ForceLimit" title="Link to this definition">#</a><br /></dt>
 <dd><p>The force limit of the servo, as a percentage of the maximum force.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="c function">
 <dt class="sig sig-object c" id="c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_MaxForce">
 <a class="reference internal" href="../../../cnano.html#c.krpc_error_t" title="krpc_error_t"><span class="n"><span class="pre">krpc_error_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_MaxForce</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../cnano.html#c.krpc_connection_t" title="krpc_connection_t"><span class="n"><span class="pre">krpc_connection_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">connection</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">returnValue</span></span>, <a class="reference internal" href="#c.krpc_InfernalRobotics_Servo_t" title="krpc_InfernalRobotics_Servo_t"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">instance</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_MaxForce" title="Link to this definition">#</a><br /></dt>
 <dd><p>The maximum force the servo can generate.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="c function">
 <dt class="sig sig-object c" id="c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_MaxAcceleration">
 <a class="reference internal" href="../../../cnano.html#c.krpc_error_t" title="krpc_error_t"><span class="n"><span class="pre">krpc_error_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_MaxAcceleration</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../cnano.html#c.krpc_connection_t" title="krpc_connection_t"><span class="n"><span class="pre">krpc_connection_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">connection</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">returnValue</span></span>, <a class="reference internal" href="#c.krpc_InfernalRobotics_Servo_t" title="krpc_InfernalRobotics_Servo_t"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">instance</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_MaxAcceleration" title="Link to this definition">#</a><br /></dt>
 <dd><p>The maximum acceleration the servo can achieve.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="c function">
 <dt class="sig sig-object c" id="c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_MaxSpeed">
 <a class="reference internal" href="../../../cnano.html#c.krpc_error_t" title="krpc_error_t"><span class="n"><span class="pre">krpc_error_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_MaxSpeed</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../cnano.html#c.krpc_connection_t" title="krpc_connection_t"><span class="n"><span class="pre">krpc_connection_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">connection</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">returnValue</span></span>, <a class="reference internal" href="#c.krpc_InfernalRobotics_Servo_t" title="krpc_InfernalRobotics_Servo_t"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">instance</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_MaxSpeed" title="Link to this definition">#</a><br /></dt>
 <dd><p>The maximum speed the servo can achieve.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="c function">
@@ -2163,11 +2064,6 @@ or <a class="reference internal" href="infernal-robotics.html#c.krpc_InfernalRob
 <a class="reference internal" href="../../../cnano.html#c.krpc_error_t" title="krpc_error_t"><span class="n"><span class="pre">krpc_error_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_ElectricChargeRequired</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../cnano.html#c.krpc_connection_t" title="krpc_connection_t"><span class="n"><span class="pre">krpc_connection_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">connection</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">returnValue</span></span>, <a class="reference internal" href="#c.krpc_InfernalRobotics_Servo_t" title="krpc_InfernalRobotics_Servo_t"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">instance</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_ElectricChargeRequired" title="Link to this definition">#</a><br /></dt>
 <dd><p>The rate at which the servo consumes electric charge, in <span class="math notranslate nohighlight">\(\mathrm{units/s}\)</span>,
 when moving.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="c function">
@@ -2179,11 +2075,6 @@ when moving.</p>
 <dt class="sig sig-object c" id="c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_set_SpringPower">
 <a class="reference internal" href="../../../cnano.html#c.krpc_error_t" title="krpc_error_t"><span class="n"><span class="pre">krpc_error_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_set_SpringPower</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../cnano.html#c.krpc_connection_t" title="krpc_connection_t"><span class="n"><span class="pre">krpc_connection_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">connection</span></span>, <a class="reference internal" href="#c.krpc_InfernalRobotics_Servo_t" title="krpc_InfernalRobotics_Servo_t"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">instance</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_set_SpringPower" title="Link to this definition">#</a><br /></dt>
 <dd><p>The strength of the servo’s spring, when it has one.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="c function">
@@ -2195,11 +2086,6 @@ when moving.</p>
 <dt class="sig sig-object c" id="c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_set_DampingPower">
 <a class="reference internal" href="../../../cnano.html#c.krpc_error_t" title="krpc_error_t"><span class="n"><span class="pre">krpc_error_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_set_DampingPower</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../cnano.html#c.krpc_connection_t" title="krpc_connection_t"><span class="n"><span class="pre">krpc_connection_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">connection</span></span>, <a class="reference internal" href="#c.krpc_InfernalRobotics_Servo_t" title="krpc_InfernalRobotics_Servo_t"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">instance</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_set_DampingPower" title="Link to this definition">#</a><br /></dt>
 <dd><p>The strength of the servo’s damping.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="c function">
@@ -2211,11 +2097,6 @@ when moving.</p>
 <dt class="sig sig-object c" id="c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_set_RotorAcceleration">
 <a class="reference internal" href="../../../cnano.html#c.krpc_error_t" title="krpc_error_t"><span class="n"><span class="pre">krpc_error_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_set_RotorAcceleration</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../cnano.html#c.krpc_connection_t" title="krpc_connection_t"><span class="n"><span class="pre">krpc_connection_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">connection</span></span>, <a class="reference internal" href="#c.krpc_InfernalRobotics_Servo_t" title="krpc_InfernalRobotics_Servo_t"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">instance</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_set_RotorAcceleration" title="Link to this definition">#</a><br /></dt>
 <dd><p>The acceleration of the servo when operating as a rotor.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="c function">
@@ -2228,55 +2109,30 @@ when moving.</p>
 <a class="reference internal" href="../../../cnano.html#c.krpc_error_t" title="krpc_error_t"><span class="n"><span class="pre">krpc_error_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_set_IsLimited</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../cnano.html#c.krpc_connection_t" title="krpc_connection_t"><span class="n"><span class="pre">krpc_connection_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">connection</span></span>, <a class="reference internal" href="#c.krpc_InfernalRobotics_Servo_t" title="krpc_InfernalRobotics_Servo_t"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">instance</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_set_IsLimited" title="Link to this definition">#</a><br /></dt>
 <dd><p>Whether the servo’s range of movement is limited to the configured minimum and
 maximum positions.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="c function">
 <dt class="sig sig-object c" id="c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_IsRotational">
 <a class="reference internal" href="../../../cnano.html#c.krpc_error_t" title="krpc_error_t"><span class="n"><span class="pre">krpc_error_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_IsRotational</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../cnano.html#c.krpc_connection_t" title="krpc_connection_t"><span class="n"><span class="pre">krpc_connection_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">connection</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">returnValue</span></span>, <a class="reference internal" href="#c.krpc_InfernalRobotics_Servo_t" title="krpc_InfernalRobotics_Servo_t"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">instance</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_IsRotational" title="Link to this definition">#</a><br /></dt>
 <dd><p>Whether the servo moves rotationally (as opposed to linearly).</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="c function">
 <dt class="sig sig-object c" id="c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_IsServo">
 <a class="reference internal" href="../../../cnano.html#c.krpc_error_t" title="krpc_error_t"><span class="n"><span class="pre">krpc_error_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_IsServo</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../cnano.html#c.krpc_connection_t" title="krpc_connection_t"><span class="n"><span class="pre">krpc_connection_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">connection</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">returnValue</span></span>, <a class="reference internal" href="#c.krpc_InfernalRobotics_Servo_t" title="krpc_InfernalRobotics_Servo_t"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">instance</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_IsServo" title="Link to this definition">#</a><br /></dt>
 <dd><p>Whether the part is operating as a servo (rather than a rotor).</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="c function">
 <dt class="sig sig-object c" id="c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_CanHaveLimits">
 <a class="reference internal" href="../../../cnano.html#c.krpc_error_t" title="krpc_error_t"><span class="n"><span class="pre">krpc_error_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_CanHaveLimits</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../cnano.html#c.krpc_connection_t" title="krpc_connection_t"><span class="n"><span class="pre">krpc_connection_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">connection</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">returnValue</span></span>, <a class="reference internal" href="#c.krpc_InfernalRobotics_Servo_t" title="krpc_InfernalRobotics_Servo_t"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">instance</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_CanHaveLimits" title="Link to this definition">#</a><br /></dt>
 <dd><p>Whether the servo can have its range of movement limited.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="c function">
 <dt class="sig sig-object c" id="c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_HasSpring">
 <a class="reference internal" href="../../../cnano.html#c.krpc_error_t" title="krpc_error_t"><span class="n"><span class="pre">krpc_error_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_HasSpring</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../cnano.html#c.krpc_connection_t" title="krpc_connection_t"><span class="n"><span class="pre">krpc_connection_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">connection</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">returnValue</span></span>, <a class="reference internal" href="#c.krpc_InfernalRobotics_Servo_t" title="krpc_InfernalRobotics_Servo_t"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">instance</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_HasSpring" title="Link to this definition">#</a><br /></dt>
 <dd><p>Whether the servo has a spring.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="c function">
@@ -2294,11 +2150,6 @@ maximum positions.</p>
 <dt class="sig sig-object c" id="c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_PresetPositions">
 <a class="reference internal" href="../../../cnano.html#c.krpc_error_t" title="krpc_error_t"><span class="n"><span class="pre">krpc_error_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_PresetPositions</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../cnano.html#c.krpc_connection_t" title="krpc_connection_t"><span class="n"><span class="pre">krpc_connection_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">connection</span></span>, <span class="n"><span class="pre">krpc_list_float_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">returnValue</span></span>, <a class="reference internal" href="#c.krpc_InfernalRobotics_Servo_t" title="krpc_InfernalRobotics_Servo_t"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">instance</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_PresetPositions" title="Link to this definition">#</a><br /></dt>
 <dd><p>The list of preset positions configured for the servo.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="c function">
@@ -2327,11 +2178,10 @@ maximum positions.</p>
 <dt class="sig sig-object c" id="c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_MoveCenter">
 <a class="reference internal" href="../../../cnano.html#c.krpc_error_t" title="krpc_error_t"><span class="n"><span class="pre">krpc_error_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_MoveCenter</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../cnano.html#c.krpc_connection_t" title="krpc_connection_t"><span class="n"><span class="pre">krpc_connection_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">connection</span></span>, <a class="reference internal" href="#c.krpc_InfernalRobotics_Servo_t" title="krpc_InfernalRobotics_Servo_t"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">instance</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_MoveCenter" title="Link to this definition">#</a><br /></dt>
 <dd><p>Moves the servo to the center.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In the editor, the servo and its symmetry counterparts move at once.</p>
+</div>
 </dd></dl>
 
 <dl class="c function">
@@ -2346,10 +2196,12 @@ speed multiplier to <em>speed</em>.</p>
 <li><p><strong>speed</strong> – Speed multiplier for the movement.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>Flight</p>
-</dd>
 </dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In the editor, the servo and its symmetry counterparts move at once, and
+<em>speed</em> is ignored.</p>
+</div>
 </dd></dl>
 
 <dl class="c function">
@@ -2373,9 +2225,6 @@ speed multiplier to <em>speed</em>.</p>
 <li><p><strong>position</strong> – The position of the preset.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>Flight</p>
-</dd>
 </dl>
 </dd></dl>
 
@@ -2389,9 +2238,6 @@ speed multiplier to <em>speed</em>.</p>
 <li><p><strong>index</strong> – The index of the preset to remove.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>Flight</p>
-</dd>
 </dl>
 </dd></dl>
 
@@ -2399,11 +2245,6 @@ speed multiplier to <em>speed</em>.</p>
 <dt class="sig sig-object c" id="c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_SortPresets">
 <a class="reference internal" href="../../../cnano.html#c.krpc_error_t" title="krpc_error_t"><span class="n"><span class="pre">krpc_error_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_SortPresets</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../../../cnano.html#c.krpc_connection_t" title="krpc_connection_t"><span class="n"><span class="pre">krpc_connection_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">connection</span></span>, <a class="reference internal" href="#c.krpc_InfernalRobotics_Servo_t" title="krpc_InfernalRobotics_Servo_t"><span class="n"><span class="pre">krpc_InfernalRobotics_Servo_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">instance</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.krpc_InfernalRobotics_Servo_t.krpc_InfernalRobotics_Servo_SortPresets" title="Link to this definition">#</a><br /></dt>
 <dd><p>Sorts the preset positions of the servo into ascending order.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 </dd></dl>

@@ -1824,8 +1824,9 @@
 <span id="_CPPv3N4krpc8services16InfernalRobotics5ServoE"></span><span id="_CPPv2N4krpc8services16InfernalRobotics5ServoE"></span><span id="krpc::services::InfernalRobotics::Servo"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Servo</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services16InfernalRobotics5ServoE" title="Link to this definition">#</a><br /></dt>
 <dd><p>Represents a servo. Obtained using
 <a class="reference internal" href="servo-group.html#_CPPv4N4krpc8services16InfernalRobotics10ServoGroup6servosEv" title="krpc::services::InfernalRobotics::ServoGroup::servos"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">ServoGroup::servos()</span></code></a>,
-<a class="reference internal" href="servo-group.html#_CPPv4N4krpc8services16InfernalRobotics10ServoGroup15servo_with_nameENSt6stringE" title="krpc::services::InfernalRobotics::ServoGroup::servo_with_name"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">ServoGroup::servo_with_name()</span></code></a>
-or <a class="reference internal" href="infernal-robotics.html#_CPPv4N4krpc8services16InfernalRobotics15servo_with_nameEN11SpaceCenter6VesselENSt6stringE" title="krpc::services::InfernalRobotics::servo_with_name"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">servo_with_name()</span></code></a>.</p>
+<a class="reference internal" href="servo-group.html#_CPPv4N4krpc8services16InfernalRobotics10ServoGroup15servo_with_nameENSt6stringE" title="krpc::services::InfernalRobotics::ServoGroup::servo_with_name"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">ServoGroup::servo_with_name()</span></code></a>,
+<a class="reference internal" href="infernal-robotics.html#_CPPv4N4krpc8services16InfernalRobotics15servo_with_nameEN11SpaceCenter6VesselENSt6stringE" title="krpc::services::InfernalRobotics::servo_with_name"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">servo_with_name()</span></code></a>
+or <a class="reference internal" href="infernal-robotics.html#_CPPv4N4krpc8services16InfernalRobotics5servoEN11SpaceCenter4PartE" title="krpc::services::InfernalRobotics::servo"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">servo()</span></code></a>.</p>
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services16InfernalRobotics5Servo4nameEv">
 <span id="_CPPv3N4krpc8services16InfernalRobotics5Servo4nameEv"></span><span id="_CPPv2N4krpc8services16InfernalRobotics5Servo4nameEv"></span><span id="krpc::services::InfernalRobotics::Servo::name"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">name</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services16InfernalRobotics5Servo4nameEv" title="Link to this definition">#</a><br /></dt>
@@ -1835,44 +1836,24 @@ or <a class="reference internal" href="infernal-robotics.html#_CPPv4N4krpc8servi
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services16InfernalRobotics5Servo8set_nameENSt6stringE">
 <span id="_CPPv3N4krpc8services16InfernalRobotics5Servo8set_nameENSt6stringE"></span><span id="_CPPv2N4krpc8services16InfernalRobotics5Servo8set_nameENSt6stringE"></span><span id="krpc::services::InfernalRobotics::Servo::set_name__ss"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_name</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services16InfernalRobotics5Servo8set_nameENSt6stringE" title="Link to this definition">#</a><br /></dt>
 <dd><p>The name of the servo.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services16InfernalRobotics5Servo3uidEv">
 <span id="_CPPv3N4krpc8services16InfernalRobotics5Servo3uidEv"></span><span id="_CPPv2N4krpc8services16InfernalRobotics5Servo3uidEv"></span><span id="krpc::services::InfernalRobotics::Servo::uid"></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">uid</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services16InfernalRobotics5Servo3uidEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>The unique identifier of the servo.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services16InfernalRobotics5Servo4partEv">
 <span id="_CPPv3N4krpc8services16InfernalRobotics5Servo4partEv"></span><span id="_CPPv2N4krpc8services16InfernalRobotics5Servo4partEv"></span><span id="krpc::services::InfernalRobotics::Servo::part"></span><a class="reference internal" href="../space-center/space-center.html#_CPPv4N4krpc8services11SpaceCenterE" title="krpc::services::SpaceCenter"><span class="n"><span class="pre">SpaceCenter</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="../space-center/parts.html#_CPPv4N4krpc8services11SpaceCenter4PartE" title="krpc::services::SpaceCenter::Part"><span class="n"><span class="pre">Part</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">part</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services16InfernalRobotics5Servo4partEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>The part containing the servo.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services16InfernalRobotics5Servo4modeEv">
 <span id="_CPPv3N4krpc8services16InfernalRobotics5Servo4modeEv"></span><span id="_CPPv2N4krpc8services16InfernalRobotics5Servo4modeEv"></span><span id="krpc::services::InfernalRobotics::Servo::mode"></span><a class="reference internal" href="#_CPPv4N4krpc8services16InfernalRobotics9ServoModeE" title="krpc::services::InfernalRobotics::ServoMode"><span class="n"><span class="pre">ServoMode</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">mode</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services16InfernalRobotics5Servo4modeEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>Whether the part acts as a servo or a rotor.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cpp function">
@@ -1901,22 +1882,12 @@ or <a class="reference internal" href="infernal-robotics.html#_CPPv4N4krpc8servi
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services16InfernalRobotics5Servo19min_config_positionEv">
 <span id="_CPPv3N4krpc8services16InfernalRobotics5Servo19min_config_positionEv"></span><span id="_CPPv2N4krpc8services16InfernalRobotics5Servo19min_config_positionEv"></span><span id="krpc::services::InfernalRobotics::Servo::min_config_position"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">min_config_position</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services16InfernalRobotics5Servo19min_config_positionEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>The minimum position of the servo, specified by the part configuration.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services16InfernalRobotics5Servo19max_config_positionEv">
 <span id="_CPPv3N4krpc8services16InfernalRobotics5Servo19max_config_positionEv"></span><span id="_CPPv2N4krpc8services16InfernalRobotics5Servo19max_config_positionEv"></span><span id="krpc::services::InfernalRobotics::Servo::max_config_position"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">max_config_position</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services16InfernalRobotics5Servo19max_config_positionEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>The maximum position of the servo, specified by the part configuration.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cpp function">
@@ -1928,11 +1899,6 @@ or <a class="reference internal" href="infernal-robotics.html#_CPPv4N4krpc8servi
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services16InfernalRobotics5Servo16set_min_positionEf">
 <span id="_CPPv3N4krpc8services16InfernalRobotics5Servo16set_min_positionEf"></span><span id="_CPPv2N4krpc8services16InfernalRobotics5Servo16set_min_positionEf"></span><span id="krpc::services::InfernalRobotics::Servo::set_min_position__float"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_min_position</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services16InfernalRobotics5Servo16set_min_positionEf" title="Link to this definition">#</a><br /></dt>
 <dd><p>The minimum position of the servo, specified by the in-game tweak menu.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cpp function">
@@ -1944,22 +1910,12 @@ or <a class="reference internal" href="infernal-robotics.html#_CPPv4N4krpc8servi
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services16InfernalRobotics5Servo16set_max_positionEf">
 <span id="_CPPv3N4krpc8services16InfernalRobotics5Servo16set_max_positionEf"></span><span id="_CPPv2N4krpc8services16InfernalRobotics5Servo16set_max_positionEf"></span><span id="krpc::services::InfernalRobotics::Servo::set_max_position__float"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_max_position</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services16InfernalRobotics5Servo16set_max_positionEf" title="Link to this definition">#</a><br /></dt>
 <dd><p>The maximum position of the servo, specified by the in-game tweak menu.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services16InfernalRobotics5Servo12config_speedEv">
 <span id="_CPPv3N4krpc8services16InfernalRobotics5Servo12config_speedEv"></span><span id="_CPPv2N4krpc8services16InfernalRobotics5Servo12config_speedEv"></span><span id="krpc::services::InfernalRobotics::Servo::config_speed"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">config_speed</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services16InfernalRobotics5Servo12config_speedEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>The speed multiplier of the servo, specified by the part configuration.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cpp function">
@@ -1971,11 +1927,6 @@ or <a class="reference internal" href="infernal-robotics.html#_CPPv4N4krpc8servi
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services16InfernalRobotics5Servo9set_speedEf">
 <span id="_CPPv3N4krpc8services16InfernalRobotics5Servo9set_speedEf"></span><span id="_CPPv2N4krpc8services16InfernalRobotics5Servo9set_speedEf"></span><span id="krpc::services::InfernalRobotics::Servo::set_speed__float"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_speed</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services16InfernalRobotics5Servo9set_speedEf" title="Link to this definition">#</a><br /></dt>
 <dd><p>The speed multiplier of the servo, specified by the in-game tweak menu.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cpp function">
@@ -1998,11 +1949,6 @@ or <a class="reference internal" href="infernal-robotics.html#_CPPv4N4krpc8servi
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services16InfernalRobotics5Servo16set_accelerationEf">
 <span id="_CPPv3N4krpc8services16InfernalRobotics5Servo16set_accelerationEf"></span><span id="_CPPv2N4krpc8services16InfernalRobotics5Servo16set_accelerationEf"></span><span id="krpc::services::InfernalRobotics::Servo::set_acceleration__float"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_acceleration</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services16InfernalRobotics5Servo16set_accelerationEf" title="Link to this definition">#</a><br /></dt>
 <dd><p>The current speed multiplier set in the UI.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cpp function">
@@ -2020,11 +1966,6 @@ or <a class="reference internal" href="infernal-robotics.html#_CPPv4N4krpc8servi
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services16InfernalRobotics5Servo14is_free_movingEv">
 <span id="_CPPv3N4krpc8services16InfernalRobotics5Servo14is_free_movingEv"></span><span id="_CPPv2N4krpc8services16InfernalRobotics5Servo14is_free_movingEv"></span><span id="krpc::services::InfernalRobotics::Servo::is_free_moving"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">is_free_moving</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services16InfernalRobotics5Servo14is_free_movingEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>Whether the servo is freely moving.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cpp function">
@@ -2036,11 +1977,6 @@ or <a class="reference internal" href="infernal-robotics.html#_CPPv4N4krpc8servi
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services16InfernalRobotics5Servo13set_is_lockedEb">
 <span id="_CPPv3N4krpc8services16InfernalRobotics5Servo13set_is_lockedEb"></span><span id="_CPPv2N4krpc8services16InfernalRobotics5Servo13set_is_lockedEb"></span><span id="krpc::services::InfernalRobotics::Servo::set_is_locked__b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_is_locked</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services16InfernalRobotics5Servo13set_is_lockedEb" title="Link to this definition">#</a><br /></dt>
 <dd><p>Whether the servo is locked.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cpp function">
@@ -2052,11 +1988,6 @@ or <a class="reference internal" href="infernal-robotics.html#_CPPv4N4krpc8servi
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services16InfernalRobotics5Servo20set_is_axis_invertedEb">
 <span id="_CPPv3N4krpc8services16InfernalRobotics5Servo20set_is_axis_invertedEb"></span><span id="_CPPv2N4krpc8services16InfernalRobotics5Servo20set_is_axis_invertedEb"></span><span id="krpc::services::InfernalRobotics::Servo::set_is_axis_inverted__b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_is_axis_inverted</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services16InfernalRobotics5Servo20set_is_axis_invertedEb" title="Link to this definition">#</a><br /></dt>
 <dd><p>Whether the servos axis is inverted.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cpp function">
@@ -2085,22 +2016,12 @@ or <a class="reference internal" href="infernal-robotics.html#_CPPv4N4krpc8servi
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services16InfernalRobotics5Servo18commanded_positionEv">
 <span id="_CPPv3N4krpc8services16InfernalRobotics5Servo18commanded_positionEv"></span><span id="_CPPv2N4krpc8services16InfernalRobotics5Servo18commanded_positionEv"></span><span id="krpc::services::InfernalRobotics::Servo::commanded_position"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">commanded_position</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services16InfernalRobotics5Servo18commanded_positionEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>The position the servo is currently being commanded to move to.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services16InfernalRobotics5Servo16default_positionEv">
 <span id="_CPPv3N4krpc8services16InfernalRobotics5Servo16default_positionEv"></span><span id="_CPPv2N4krpc8services16InfernalRobotics5Servo16default_positionEv"></span><span id="krpc::services::InfernalRobotics::Servo::default_position"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">default_position</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services16InfernalRobotics5Servo16default_positionEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>The default (built) position of the servo.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cpp function">
@@ -2112,44 +2033,24 @@ or <a class="reference internal" href="infernal-robotics.html#_CPPv4N4krpc8servi
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services16InfernalRobotics5Servo15set_force_limitEf">
 <span id="_CPPv3N4krpc8services16InfernalRobotics5Servo15set_force_limitEf"></span><span id="_CPPv2N4krpc8services16InfernalRobotics5Servo15set_force_limitEf"></span><span id="krpc::services::InfernalRobotics::Servo::set_force_limit__float"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_force_limit</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services16InfernalRobotics5Servo15set_force_limitEf" title="Link to this definition">#</a><br /></dt>
 <dd><p>The force limit of the servo, as a percentage of the maximum force.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services16InfernalRobotics5Servo9max_forceEv">
 <span id="_CPPv3N4krpc8services16InfernalRobotics5Servo9max_forceEv"></span><span id="_CPPv2N4krpc8services16InfernalRobotics5Servo9max_forceEv"></span><span id="krpc::services::InfernalRobotics::Servo::max_force"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">max_force</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services16InfernalRobotics5Servo9max_forceEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>The maximum force the servo can generate.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services16InfernalRobotics5Servo16max_accelerationEv">
 <span id="_CPPv3N4krpc8services16InfernalRobotics5Servo16max_accelerationEv"></span><span id="_CPPv2N4krpc8services16InfernalRobotics5Servo16max_accelerationEv"></span><span id="krpc::services::InfernalRobotics::Servo::max_acceleration"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">max_acceleration</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services16InfernalRobotics5Servo16max_accelerationEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>The maximum acceleration the servo can achieve.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services16InfernalRobotics5Servo9max_speedEv">
 <span id="_CPPv3N4krpc8services16InfernalRobotics5Servo9max_speedEv"></span><span id="_CPPv2N4krpc8services16InfernalRobotics5Servo9max_speedEv"></span><span id="krpc::services::InfernalRobotics::Servo::max_speed"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">max_speed</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services16InfernalRobotics5Servo9max_speedEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>The maximum speed the servo can achieve.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cpp function">
@@ -2157,11 +2058,6 @@ or <a class="reference internal" href="infernal-robotics.html#_CPPv4N4krpc8servi
 <span id="_CPPv3N4krpc8services16InfernalRobotics5Servo24electric_charge_requiredEv"></span><span id="_CPPv2N4krpc8services16InfernalRobotics5Servo24electric_charge_requiredEv"></span><span id="krpc::services::InfernalRobotics::Servo::electric_charge_required"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">electric_charge_required</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services16InfernalRobotics5Servo24electric_charge_requiredEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>The rate at which the servo consumes electric charge, in <span class="math notranslate nohighlight">\(\mathrm{units/s}\)</span>,
 when moving.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cpp function">
@@ -2173,11 +2069,6 @@ when moving.</p>
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services16InfernalRobotics5Servo16set_spring_powerEf">
 <span id="_CPPv3N4krpc8services16InfernalRobotics5Servo16set_spring_powerEf"></span><span id="_CPPv2N4krpc8services16InfernalRobotics5Servo16set_spring_powerEf"></span><span id="krpc::services::InfernalRobotics::Servo::set_spring_power__float"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_spring_power</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services16InfernalRobotics5Servo16set_spring_powerEf" title="Link to this definition">#</a><br /></dt>
 <dd><p>The strength of the servo’s spring, when it has one.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cpp function">
@@ -2189,11 +2080,6 @@ when moving.</p>
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services16InfernalRobotics5Servo17set_damping_powerEf">
 <span id="_CPPv3N4krpc8services16InfernalRobotics5Servo17set_damping_powerEf"></span><span id="_CPPv2N4krpc8services16InfernalRobotics5Servo17set_damping_powerEf"></span><span id="krpc::services::InfernalRobotics::Servo::set_damping_power__float"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_damping_power</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services16InfernalRobotics5Servo17set_damping_powerEf" title="Link to this definition">#</a><br /></dt>
 <dd><p>The strength of the servo’s damping.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cpp function">
@@ -2205,11 +2091,6 @@ when moving.</p>
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services16InfernalRobotics5Servo22set_rotor_accelerationEf">
 <span id="_CPPv3N4krpc8services16InfernalRobotics5Servo22set_rotor_accelerationEf"></span><span id="_CPPv2N4krpc8services16InfernalRobotics5Servo22set_rotor_accelerationEf"></span><span id="krpc::services::InfernalRobotics::Servo::set_rotor_acceleration__float"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_rotor_acceleration</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services16InfernalRobotics5Servo22set_rotor_accelerationEf" title="Link to this definition">#</a><br /></dt>
 <dd><p>The acceleration of the servo when operating as a rotor.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cpp function">
@@ -2222,55 +2103,30 @@ when moving.</p>
 <span id="_CPPv3N4krpc8services16InfernalRobotics5Servo14set_is_limitedEb"></span><span id="_CPPv2N4krpc8services16InfernalRobotics5Servo14set_is_limitedEb"></span><span id="krpc::services::InfernalRobotics::Servo::set_is_limited__b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_is_limited</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services16InfernalRobotics5Servo14set_is_limitedEb" title="Link to this definition">#</a><br /></dt>
 <dd><p>Whether the servo’s range of movement is limited to the configured minimum and
 maximum positions.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services16InfernalRobotics5Servo13is_rotationalEv">
 <span id="_CPPv3N4krpc8services16InfernalRobotics5Servo13is_rotationalEv"></span><span id="_CPPv2N4krpc8services16InfernalRobotics5Servo13is_rotationalEv"></span><span id="krpc::services::InfernalRobotics::Servo::is_rotational"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">is_rotational</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services16InfernalRobotics5Servo13is_rotationalEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>Whether the servo moves rotationally (as opposed to linearly).</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services16InfernalRobotics5Servo8is_servoEv">
 <span id="_CPPv3N4krpc8services16InfernalRobotics5Servo8is_servoEv"></span><span id="_CPPv2N4krpc8services16InfernalRobotics5Servo8is_servoEv"></span><span id="krpc::services::InfernalRobotics::Servo::is_servo"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">is_servo</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services16InfernalRobotics5Servo8is_servoEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>Whether the part is operating as a servo (rather than a rotor).</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services16InfernalRobotics5Servo15can_have_limitsEv">
 <span id="_CPPv3N4krpc8services16InfernalRobotics5Servo15can_have_limitsEv"></span><span id="_CPPv2N4krpc8services16InfernalRobotics5Servo15can_have_limitsEv"></span><span id="krpc::services::InfernalRobotics::Servo::can_have_limits"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">can_have_limits</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services16InfernalRobotics5Servo15can_have_limitsEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>Whether the servo can have its range of movement limited.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services16InfernalRobotics5Servo10has_springEv">
 <span id="_CPPv3N4krpc8services16InfernalRobotics5Servo10has_springEv"></span><span id="_CPPv2N4krpc8services16InfernalRobotics5Servo10has_springEv"></span><span id="krpc::services::InfernalRobotics::Servo::has_spring"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">has_spring</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services16InfernalRobotics5Servo10has_springEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>Whether the servo has a spring.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cpp function">
@@ -2288,11 +2144,6 @@ maximum positions.</p>
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services16InfernalRobotics5Servo16preset_positionsEv">
 <span id="_CPPv3N4krpc8services16InfernalRobotics5Servo16preset_positionsEv"></span><span id="_CPPv2N4krpc8services16InfernalRobotics5Servo16preset_positionsEv"></span><span id="krpc::services::InfernalRobotics::Servo::preset_positions"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">float</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">preset_positions</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services16InfernalRobotics5Servo16preset_positionsEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>The list of preset positions configured for the servo.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="cpp function">
@@ -2321,11 +2172,10 @@ maximum positions.</p>
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services16InfernalRobotics5Servo11move_centerEv">
 <span id="_CPPv3N4krpc8services16InfernalRobotics5Servo11move_centerEv"></span><span id="_CPPv2N4krpc8services16InfernalRobotics5Servo11move_centerEv"></span><span id="krpc::services::InfernalRobotics::Servo::move_center"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">move_center</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services16InfernalRobotics5Servo11move_centerEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>Moves the servo to the center.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In the editor, the servo and its symmetry counterparts move at once.</p>
+</div>
 </dd></dl>
 
 <dl class="cpp function">
@@ -2340,10 +2190,12 @@ speed multiplier to <em>speed</em>.</p>
 <li><p><strong>speed</strong> – Speed multiplier for the movement.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>Flight</p>
-</dd>
 </dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In the editor, the servo and its symmetry counterparts move at once, and
+<em>speed</em> is ignored.</p>
+</div>
 </dd></dl>
 
 <dl class="cpp function">
@@ -2367,9 +2219,6 @@ speed multiplier to <em>speed</em>.</p>
 <li><p><strong>position</strong> – The position of the preset.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>Flight</p>
-</dd>
 </dl>
 </dd></dl>
 
@@ -2383,9 +2232,6 @@ speed multiplier to <em>speed</em>.</p>
 <li><p><strong>index</strong> – The index of the preset to remove.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>Flight</p>
-</dd>
 </dl>
 </dd></dl>
 
@@ -2393,11 +2239,6 @@ speed multiplier to <em>speed</em>.</p>
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services16InfernalRobotics5Servo12sort_presetsEv">
 <span id="_CPPv3N4krpc8services16InfernalRobotics5Servo12sort_presetsEv"></span><span id="_CPPv2N4krpc8services16InfernalRobotics5Servo12sort_presetsEv"></span><span id="krpc::services::InfernalRobotics::Servo::sort_presets"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">sort_presets</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services16InfernalRobotics5Servo12sort_presetsEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>Sorts the preset positions of the servo into ascending order.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 </dd></dl>

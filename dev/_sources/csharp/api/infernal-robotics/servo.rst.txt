@@ -10,32 +10,33 @@ Servo
 
    Represents a servo. Obtained using
    :prop:`ServoGroup.Servos`,
-   :meth:`ServoGroup.ServoWithName`
-   or :meth:`InfernalRobotics.ServoWithName <InfernalRobotics.InfernalRobotics.ServoWithName>`.
+   :meth:`ServoGroup.ServoWithName`,
+   :meth:`InfernalRobotics.ServoWithName <InfernalRobotics.InfernalRobotics.ServoWithName>`
+   or :meth:`InfernalRobotics.Servo <InfernalRobotics.InfernalRobotics.Servo>`.
 
    .. property:: string Name { get; set; }
 
       The name of the servo.
 
-      :Game Scenes: Flight
+   
 
    .. property:: uint UID { get; }
 
       The unique identifier of the servo.
 
-      :Game Scenes: Flight
+   
 
    .. property:: SpaceCenter.Part Part { get; }
 
       The part containing the servo.
 
-      :Game Scenes: Flight
+   
 
    .. property:: ServoMode Mode { get; }
 
       Whether the part acts as a servo or a rotor.
 
-      :Game Scenes: Flight
+   
 
    .. property:: bool Highlight { set; }
 
@@ -53,37 +54,37 @@ Servo
 
       The minimum position of the servo, specified by the part configuration.
 
-      :Game Scenes: Flight
+   
 
    .. property:: float MaxConfigPosition { get; }
 
       The maximum position of the servo, specified by the part configuration.
 
-      :Game Scenes: Flight
+   
 
    .. property:: float MinPosition { get; set; }
 
       The minimum position of the servo, specified by the in-game tweak menu.
 
-      :Game Scenes: Flight
+   
 
    .. property:: float MaxPosition { get; set; }
 
       The maximum position of the servo, specified by the in-game tweak menu.
 
-      :Game Scenes: Flight
+   
 
    .. property:: float ConfigSpeed { get; }
 
       The speed multiplier of the servo, specified by the part configuration.
 
-      :Game Scenes: Flight
+   
 
    .. property:: float Speed { get; set; }
 
       The speed multiplier of the servo, specified by the in-game tweak menu.
 
-      :Game Scenes: Flight
+   
 
    .. property:: float CurrentSpeed { get; }
 
@@ -95,7 +96,7 @@ Servo
 
       The current speed multiplier set in the UI.
 
-      :Game Scenes: Flight
+   
 
    .. property:: bool IsMoving { get; }
 
@@ -107,19 +108,19 @@ Servo
 
       Whether the servo is freely moving.
 
-      :Game Scenes: Flight
+   
 
    .. property:: bool IsLocked { get; set; }
 
       Whether the servo is locked.
 
-      :Game Scenes: Flight
+   
 
    .. property:: bool IsAxisInverted { get; set; }
 
       Whether the servos axis is inverted.
 
-      :Game Scenes: Flight
+   
 
    .. property:: float TargetPosition { get; }
 
@@ -137,93 +138,93 @@ Servo
 
       The position the servo is currently being commanded to move to.
 
-      :Game Scenes: Flight
+   
 
    .. property:: float DefaultPosition { get; }
 
       The default (built) position of the servo.
 
-      :Game Scenes: Flight
+   
 
    .. property:: float ForceLimit { get; set; }
 
       The force limit of the servo, as a percentage of the maximum force.
 
-      :Game Scenes: Flight
+   
 
    .. property:: float MaxForce { get; }
 
       The maximum force the servo can generate.
 
-      :Game Scenes: Flight
+   
 
    .. property:: float MaxAcceleration { get; }
 
       The maximum acceleration the servo can achieve.
 
-      :Game Scenes: Flight
+   
 
    .. property:: float MaxSpeed { get; }
 
       The maximum speed the servo can achieve.
 
-      :Game Scenes: Flight
+   
 
    .. property:: float ElectricChargeRequired { get; }
 
       The rate at which the servo consumes electric charge, in :math:`\mathrm{units/s}`,
       when moving.
 
-      :Game Scenes: Flight
+   
 
    .. property:: float SpringPower { get; set; }
 
       The strength of the servo's spring, when it has one.
 
-      :Game Scenes: Flight
+   
 
    .. property:: float DampingPower { get; set; }
 
       The strength of the servo's damping.
 
-      :Game Scenes: Flight
+   
 
    .. property:: float RotorAcceleration { get; set; }
 
       The acceleration of the servo when operating as a rotor.
 
-      :Game Scenes: Flight
+   
 
    .. property:: bool IsLimited { get; set; }
 
       Whether the servo's range of movement is limited to the configured minimum and
       maximum positions.
 
-      :Game Scenes: Flight
+   
 
    .. property:: bool IsRotational { get; }
 
       Whether the servo moves rotationally (as opposed to linearly).
 
-      :Game Scenes: Flight
+   
 
    .. property:: bool IsServo { get; }
 
       Whether the part is operating as a servo (rather than a rotor).
 
-      :Game Scenes: Flight
+   
 
    .. property:: bool CanHaveLimits { get; }
 
       Whether the servo can have its range of movement limited.
 
-      :Game Scenes: Flight
+   
 
    .. property:: bool HasSpring { get; }
 
       Whether the servo has a spring.
 
-      :Game Scenes: Flight
+   
 
    .. property:: bool IsRunning { get; }
 
@@ -235,7 +236,7 @@ Servo
 
       The list of preset positions configured for the servo.
 
-      :Game Scenes: Flight
+   
 
    .. function:: void MoveRight()
 
@@ -256,7 +257,11 @@ Servo
       Moves the servo to the center.
 
 
-      :Game Scenes: Flight
+   
+
+      .. note::
+
+         In the editor, the servo and its symmetry counterparts move at once.
 
    .. function:: void MoveTo(float position, float speed)
 
@@ -268,7 +273,12 @@ Servo
        * **position** -- The position to move the servo to.
        * **speed** -- Speed multiplier for the movement.
 
-      :Game Scenes: Flight
+   
+
+      .. note::
+
+         In the editor, the servo and its symmetry counterparts move at once, and
+         *speed* is ignored.
 
    .. function:: void Stop()
 
@@ -285,7 +295,7 @@ Servo
 
        * **position** -- The position of the preset.
 
-      :Game Scenes: Flight
+   
 
    .. function:: void RemovePresetAt(int index)
 
@@ -295,14 +305,14 @@ Servo
 
        * **index** -- The index of the preset to remove.
 
-      :Game Scenes: Flight
+   
 
    .. function:: void SortPresets()
 
       Sorts the preset positions of the servo into ascending order.
 
 
-      :Game Scenes: Flight
+   
 
 
 

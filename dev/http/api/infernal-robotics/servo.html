@@ -1822,8 +1822,9 @@
 <p class="rubric" id="http-infernalrobotics-servo">Servo</p>
 <p>Represents a servo. Obtained using
 <a class="reference internal" href="servo-group.html#get--infernal-robotics-servo-group-(id)-servos" title="GET /infernal-robotics/servo-group/(id)/servos"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/infernal-robotics/servo-group/(id)/servos</span></code></a>,
-<a class="reference internal" href="servo-group.html#post--infernal-robotics-servo-group-(id)-servo-with-name" title="POST /infernal-robotics/servo-group/(id)/servo-with-name"><code class="xref http http-post docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/infernal-robotics/servo-group/(id)/servo-with-name</span></code></a>
-or <a class="reference internal" href="infernal-robotics.html#post--infernal-robotics-servo-with-name" title="POST /infernal-robotics/servo-with-name"><code class="xref http http-post docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/infernal-robotics/servo-with-name</span></code></a>.</p>
+<a class="reference internal" href="servo-group.html#post--infernal-robotics-servo-group-(id)-servo-with-name" title="POST /infernal-robotics/servo-group/(id)/servo-with-name"><code class="xref http http-post docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/infernal-robotics/servo-group/(id)/servo-with-name</span></code></a>,
+<a class="reference internal" href="infernal-robotics.html#post--infernal-robotics-servo-with-name" title="POST /infernal-robotics/servo-with-name"><code class="xref http http-post docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/infernal-robotics/servo-with-name</span></code></a>
+or <a class="reference internal" href="infernal-robotics.html#post--infernal-robotics-servo" title="POST /infernal-robotics/servo"><code class="xref http http-post docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/infernal-robotics/servo</span></code></a>.</p>
 <p>A <code class="docutils literal notranslate"><span class="pre">Servo</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
 of its own class. An argument is that object or the identifier alone. A path that acts on an
 object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
@@ -2742,6 +2743,10 @@ maximum positions.</p>
 <dt class="sig sig-object http" id="post--infernal-robotics-servo-(id)-move-center">
 <span class="sig-name descname"><span class="pre">POST</span> </span><span class="sig-name descname"><span class="pre">/infernal-robotics/servo/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/move-center</span></span><a class="headerlink" href="#post--infernal-robotics-servo-(id)-move-center" title="Link to this definition">#</a></dt>
 <dd><p>Moves the servo to the center.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In the editor, the servo and its symmetry counterparts move at once.</p>
+</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -2756,6 +2761,11 @@ maximum positions.</p>
 <span class="sig-name descname"><span class="pre">POST</span> </span><span class="sig-name descname"><span class="pre">/infernal-robotics/servo/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/move-to</span></span><a class="headerlink" href="#post--infernal-robotics-servo-(id)-move-to" title="Link to this definition">#</a></dt>
 <dd><p>Moves the servo to <em>position</em> and sets the
 speed multiplier to <em>speed</em>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In the editor, the servo and its symmetry counterparts move at once, and
+<em>speed</em> is ignored.</p>
+</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">

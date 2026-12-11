@@ -22,7 +22,7 @@ Antenna
 
       Whether the antenna has a connection.
 
-   
+      :Game Scenes: Flight
 
    .. function:: Target target()
    .. function:: void set_target(Target value)
@@ -53,7 +53,7 @@ Antenna
 
       The vessel the antenna is targetting.
 
-   
+      :Game Scenes: Flight
 
 
 

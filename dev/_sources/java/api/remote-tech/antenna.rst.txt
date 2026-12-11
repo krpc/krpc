@@ -23,7 +23,7 @@ Antenna
 
       Whether the antenna has a connection.
 
-   
+      :Game Scenes: Flight
 
    .. method:: Target getTarget()
 
@@ -58,7 +58,7 @@ Antenna
 
       The vessel the antenna is targetting.
 
-   
+      :Game Scenes: Flight
 
 
 

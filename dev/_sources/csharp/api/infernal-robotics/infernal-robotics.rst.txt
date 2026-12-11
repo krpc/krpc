@@ -56,3 +56,11 @@ Service
        * **name** -- Name of the servo to find.
 
       :Game Scenes: Flight
+
+   .. function:: Servo Servo(SpaceCenter.Part part)
+
+      The servo on the given *part*, or ``null`` if it has none.
+
+      :parameters:
+
+       * **part** -- The part.

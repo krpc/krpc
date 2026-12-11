@@ -14,43 +14,43 @@ Comms
 
       Get the vessel.
 
-   
+      :Game Scenes: Space Center, Flight, Tracking Station
 
    .. property:: bool HasLocalControl { get; }
 
       Whether the vessel can be controlled locally.
 
-   
+      :Game Scenes: Space Center, Flight, Tracking Station
 
    .. property:: bool HasFlightComputer { get; }
 
       Whether the vessel has a flight computer on board.
 
-   
+      :Game Scenes: Space Center, Flight, Tracking Station
 
    .. property:: bool HasConnection { get; }
 
       Whether the vessel has any connection.
 
-   
+      :Game Scenes: Space Center, Flight, Tracking Station
 
    .. property:: bool HasConnectionToGroundStation { get; }
 
       Whether the vessel has a connection to a ground station.
 
-   
+      :Game Scenes: Space Center, Flight, Tracking Station
 
    .. property:: double SignalDelay { get; }
 
       The shortest signal delay to the vessel, in seconds.
 
-   
+      :Game Scenes: Space Center, Flight, Tracking Station
 
    .. property:: double SignalDelayToGroundStation { get; }
 
       The signal delay between the vessel and the closest ground station, in seconds.
 
-   
+      :Game Scenes: Space Center, Flight, Tracking Station
 
    .. function:: double SignalDelayToVessel(SpaceCenter.Vessel other)
 
@@ -60,8 +60,10 @@ Comms
 
 
 
-   
+      :Game Scenes: Space Center, Flight, Tracking Station
 
    .. property:: System.Collections.Generic.IList<Antenna> Antennas { get; }
 
       The antennas for this vessel.
+
+      :Game Scenes: Space Center, Flight, Tracking Station

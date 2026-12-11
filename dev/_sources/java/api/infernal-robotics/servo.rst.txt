@@ -10,8 +10,9 @@ Servo
 
    Represents a servo. Obtained using
    :meth:`ServoGroup.getServos()`,
-   :meth:`ServoGroup.servoWithName(String)`
-   or :meth:`InfernalRobotics.servoWithName(SpaceCenter.Vessel, String)`.
+   :meth:`ServoGroup.servoWithName(String)`,
+   :meth:`InfernalRobotics.servoWithName(SpaceCenter.Vessel, String)`
+   or :meth:`InfernalRobotics.servo(SpaceCenter.Part)`.
 
    .. method:: String getName()
 
@@ -19,28 +20,28 @@ Servo
 
       The name of the servo.
 
-      :Game Scenes: Flight
+   
 
    .. method:: int getUID()
 
 
       The unique identifier of the servo.
 
-      :Game Scenes: Flight
+   
 
    .. method:: SpaceCenter.Part getPart()
 
 
       The part containing the servo.
 
-      :Game Scenes: Flight
+   
 
    .. method:: ServoMode getMode()
 
 
       Whether the part acts as a servo or a rotor.
 
-      :Game Scenes: Flight
+   
 
    .. method:: void setHighlight(boolean value)
 
@@ -60,14 +61,14 @@ Servo
 
       The minimum position of the servo, specified by the part configuration.
 
-      :Game Scenes: Flight
+   
 
    .. method:: float getMaxConfigPosition()
 
 
       The maximum position of the servo, specified by the part configuration.
 
-      :Game Scenes: Flight
+   
 
    .. method:: float getMinPosition()
 
@@ -75,7 +76,7 @@ Servo
 
       The minimum position of the servo, specified by the in-game tweak menu.
 
-      :Game Scenes: Flight
+   
 
    .. method:: float getMaxPosition()
 
@@ -83,14 +84,14 @@ Servo
 
       The maximum position of the servo, specified by the in-game tweak menu.
 
-      :Game Scenes: Flight
+   
 
    .. method:: float getConfigSpeed()
 
 
       The speed multiplier of the servo, specified by the part configuration.
 
-      :Game Scenes: Flight
+   
 
    .. method:: float getSpeed()
 
@@ -98,7 +99,7 @@ Servo
 
       The speed multiplier of the servo, specified by the in-game tweak menu.
 
-      :Game Scenes: Flight
+   
 
    .. method:: float getCurrentSpeed()
 
@@ -113,7 +114,7 @@ Servo
 
       The current speed multiplier set in the UI.
 
-      :Game Scenes: Flight
+   
 
    .. method:: boolean getIsMoving()
 
@@ -127,7 +128,7 @@ Servo
 
       Whether the servo is freely moving.
 
-      :Game Scenes: Flight
+   
 
    .. method:: boolean getIsLocked()
 
@@ -135,7 +136,7 @@ Servo
 
       Whether the servo is locked.
 
-      :Game Scenes: Flight
+   
 
    .. method:: boolean getIsAxisInverted()
 
@@ -143,7 +144,7 @@ Servo
 
       Whether the servos axis is inverted.
 
-      :Game Scenes: Flight
+   
 
    .. method:: float getTargetPosition()
 
@@ -164,14 +165,14 @@ Servo
 
       The position the servo is currently being commanded to move to.
 
-      :Game Scenes: Flight
+   
 
    .. method:: float getDefaultPosition()
 
 
       The default (built) position of the servo.
 
-      :Game Scenes: Flight
+   
 
    .. method:: float getForceLimit()
 
@@ -179,28 +180,28 @@ Servo
 
       The force limit of the servo, as a percentage of the maximum force.
 
-      :Game Scenes: Flight
+   
 
    .. method:: float getMaxForce()
 
 
       The maximum force the servo can generate.
 
-      :Game Scenes: Flight
+   
 
    .. method:: float getMaxAcceleration()
 
 
       The maximum acceleration the servo can achieve.
 
-      :Game Scenes: Flight
+   
 
    .. method:: float getMaxSpeed()
 
 
       The maximum speed the servo can achieve.
 
-      :Game Scenes: Flight
+   
 
    .. method:: float getElectricChargeRequired()
 
@@ -208,7 +209,7 @@ Servo
       The rate at which the servo consumes electric charge, in :math:`\mathrm{units/s}`,
       when moving.
 
-      :Game Scenes: Flight
+   
 
    .. method:: float getSpringPower()
 
@@ -216,7 +217,7 @@ Servo
 
       The strength of the servo's spring, when it has one.
 
-      :Game Scenes: Flight
+   
 
    .. method:: float getDampingPower()
 
@@ -224,7 +225,7 @@ Servo
 
       The strength of the servo's damping.
 
-      :Game Scenes: Flight
+   
 
    .. method:: float getRotorAcceleration()
 
@@ -232,7 +233,7 @@ Servo
 
       The acceleration of the servo when operating as a rotor.
 
-      :Game Scenes: Flight
+   
 
    .. method:: boolean getIsLimited()
 
@@ -241,35 +242,35 @@ Servo
       Whether the servo's range of movement is limited to the configured minimum and
       maximum positions.
 
-      :Game Scenes: Flight
+   
 
    .. method:: boolean getIsRotational()
 
 
       Whether the servo moves rotationally (as opposed to linearly).
 
-      :Game Scenes: Flight
+   
 
    .. method:: boolean getIsServo()
 
 
       Whether the part is operating as a servo (rather than a rotor).
 
-      :Game Scenes: Flight
+   
 
    .. method:: boolean getCanHaveLimits()
 
 
       Whether the servo can have its range of movement limited.
 
-      :Game Scenes: Flight
+   
 
    .. method:: boolean getHasSpring()
 
 
       Whether the servo has a spring.
 
-      :Game Scenes: Flight
+   
 
    .. method:: boolean getIsRunning()
 
@@ -283,7 +284,7 @@ Servo
 
       The list of preset positions configured for the servo.
 
-      :Game Scenes: Flight
+   
 
    .. method:: void moveRight()
 
@@ -301,7 +302,11 @@ Servo
 
       Moves the servo to the center.
 
-      :Game Scenes: Flight
+   
+
+      .. note::
+
+         In the editor, the servo and its symmetry counterparts move at once.
 
    .. method:: void moveTo(float position, float speed)
 
@@ -310,7 +315,12 @@ Servo
 
       :param float position: The position to move the servo to.
       :param float speed: Speed multiplier for the movement.
-      :Game Scenes: Flight
+   
+
+      .. note::
+
+         In the editor, the servo and its symmetry counterparts move at once, and
+         *speed* is ignored.
 
    .. method:: void stop()
 
@@ -323,20 +333,20 @@ Servo
       Adds a preset position to the servo.
 
       :param float position: The position of the preset.
-      :Game Scenes: Flight
+   
 
    .. method:: void removePresetAt(int index)
 
       Removes the preset position at the given index.
 
       :param int index: The index of the preset to remove.
-      :Game Scenes: Flight
+   
 
    .. method:: void sortPresets()
 
       Sorts the preset positions of the servo into ascending order.
 
-      :Game Scenes: Flight
+   
 
 
 

@@ -18,43 +18,43 @@ Comms
 
       Get the vessel.
 
-   
+      :Game Scenes: Space Center, Flight, Tracking Station
 
    .. function:: krpc_error_t krpc_RemoteTech_Comms_HasLocalControl(krpc_connection_t connection, bool * returnValue, krpc_RemoteTech_Comms_t instance)
 
       Whether the vessel can be controlled locally.
 
-   
+      :Game Scenes: Space Center, Flight, Tracking Station
 
    .. function:: krpc_error_t krpc_RemoteTech_Comms_HasFlightComputer(krpc_connection_t connection, bool * returnValue, krpc_RemoteTech_Comms_t instance)
 
       Whether the vessel has a flight computer on board.
 
-   
+      :Game Scenes: Space Center, Flight, Tracking Station
 
    .. function:: krpc_error_t krpc_RemoteTech_Comms_HasConnection(krpc_connection_t connection, bool * returnValue, krpc_RemoteTech_Comms_t instance)
 
       Whether the vessel has any connection.
 
-   
+      :Game Scenes: Space Center, Flight, Tracking Station
 
    .. function:: krpc_error_t krpc_RemoteTech_Comms_HasConnectionToGroundStation(krpc_connection_t connection, bool * returnValue, krpc_RemoteTech_Comms_t instance)
 
       Whether the vessel has a connection to a ground station.
 
-   
+      :Game Scenes: Space Center, Flight, Tracking Station
 
    .. function:: krpc_error_t krpc_RemoteTech_Comms_SignalDelay(krpc_connection_t connection, double * returnValue, krpc_RemoteTech_Comms_t instance)
 
       The shortest signal delay to the vessel, in seconds.
 
-   
+      :Game Scenes: Space Center, Flight, Tracking Station
 
    .. function:: krpc_error_t krpc_RemoteTech_Comms_SignalDelayToGroundStation(krpc_connection_t connection, double * returnValue, krpc_RemoteTech_Comms_t instance)
 
       The signal delay between the vessel and the closest ground station, in seconds.
 
-   
+      :Game Scenes: Space Center, Flight, Tracking Station
 
    .. function:: krpc_error_t krpc_RemoteTech_Comms_SignalDelayToVessel(krpc_connection_t connection, double * returnValue, krpc_RemoteTech_Comms_t instance, krpc_SpaceCenter_Vessel_t other)
 
@@ -64,8 +64,10 @@ Comms
 
 
 
-   
+      :Game Scenes: Space Center, Flight, Tracking Station
 
    .. function:: krpc_error_t krpc_RemoteTech_Comms_Antennas(krpc_connection_t connection, krpc_list_object_t * returnValue, krpc_RemoteTech_Comms_t instance)
 
       The antennas for this vessel.
+
+      :Game Scenes: Space Center, Flight, Tracking Station

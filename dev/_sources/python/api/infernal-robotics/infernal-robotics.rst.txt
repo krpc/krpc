@@ -63,3 +63,14 @@ Provides functionality to interact with Infernal Robotics Next.
    :param str name: Name of the servo to find.
    :rtype: :class:`Servo` or None
    :Game Scenes: Flight
+
+
+
+
+
+.. staticmethod:: servo(part)
+
+   The servo on the given *part*, or ``None`` if it has none.
+
+   :param SpaceCenter.Part part: The part.
+   :rtype: :class:`Servo` or None

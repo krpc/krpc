@@ -24,7 +24,7 @@ Antenna
 
       :Attribute: Read-only, cannot be set
       :rtype: bool
-   
+      :Game Scenes: Flight
 
    .. attribute:: target
 
@@ -59,7 +59,7 @@ Antenna
 
       :Attribute: Can be read or written
       :rtype: :class:`SpaceCenter.Vessel`
-   
+      :Game Scenes: Flight
 
 
 

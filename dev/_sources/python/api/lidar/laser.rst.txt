@@ -27,3 +27,4 @@ Laser
 
       :Attribute: Read-only, cannot be set
       :rtype: list(float)
+      :Game Scenes: Flight

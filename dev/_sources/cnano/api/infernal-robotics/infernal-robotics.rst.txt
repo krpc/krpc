@@ -65,3 +65,15 @@ Provides functionality to interact with Infernal Robotics Next.
     * **name** -- Name of the servo to find.
 
    :Game Scenes: Flight
+
+
+
+
+
+.. function:: krpc_error_t krpc_InfernalRobotics_Servo(krpc_connection_t connection, krpc_InfernalRobotics_Servo_t * returnValue, krpc_SpaceCenter_Part_t part)
+
+   The servo on the given *part*, or ``nullptr`` if it has none.
+
+   :Parameters:
+
+    * **part** -- The part.

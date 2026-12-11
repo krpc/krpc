@@ -84,7 +84,8 @@ Camera
        * **quality** -- The quality of a JPEG image, from 1 to 100.
 
       :returns: The image data.
-   
+      :Game Scenes: Flight
+
 
       .. note::
 

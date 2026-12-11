@@ -27,7 +27,8 @@ Camera
       :param int quality: The quality of a JPEG image, from 1 to 100.
       :returns: The image data.
       :rtype: bytes
-   
+      :Game Scenes: Flight
+
 
       .. note::
 

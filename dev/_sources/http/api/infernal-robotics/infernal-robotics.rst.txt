@@ -62,3 +62,15 @@ Provides functionality to interact with Infernal Robotics Next.
    :reqjson SpaceCenter.Vessel vessel: Vessel to check.
    :reqjson string name: Name of the servo to find.
    :resjson InfernalRobotics.Servo? value:
+
+
+
+
+
+.. http:post:: /infernal-robotics/servo
+
+   The servo on the given *part*, or ``null`` if it has none.
+
+
+   :reqjson SpaceCenter.Part part: The part.
+   :resjson InfernalRobotics.Servo? value:

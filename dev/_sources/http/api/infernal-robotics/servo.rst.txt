@@ -12,8 +12,9 @@ Servo
 
 Represents a servo. Obtained using
 :http:get:`/infernal-robotics/servo-group/(id)/servos`,
-:http:post:`/infernal-robotics/servo-group/(id)/servo-with-name`
-or :http:post:`/infernal-robotics/servo-with-name`.
+:http:post:`/infernal-robotics/servo-group/(id)/servo-with-name`,
+:http:post:`/infernal-robotics/servo-with-name`
+or :http:post:`/infernal-robotics/servo`.
 
 A ``Servo`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
 of its own class. An argument is that object or the identifier alone. A path that acts on an
@@ -603,6 +604,10 @@ object takes the identifier as ``(id)``.
 
    Moves the servo to the center.
 
+   .. note::
+
+      In the editor, the servo and its symmetry counterparts move at once.
+
 
    :param id: The identifier of the :ref:`Servo <http-InfernalRobotics.Servo>` object.
 
@@ -615,6 +620,11 @@ object takes the identifier as ``(id)``.
 
    Moves the servo to *position* and sets the
    speed multiplier to *speed*.
+
+   .. note::
+
+      In the editor, the servo and its symmetry counterparts move at once, and
+      *speed* is ignored.
 
 
    :param id: The identifier of the :ref:`Servo <http-InfernalRobotics.Servo>` object.

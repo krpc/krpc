@@ -30,7 +30,8 @@ Camera
       :type quality: ``number``
       :returns: The image data.
       :rtype: ``Uint8Array``
-   
+      :Game Scenes: Flight
+
 
       .. note::
 

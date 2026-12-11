@@ -11,8 +11,9 @@ Servo
 
    Represents a servo. Obtained using
    :meth:`InfernalRobotics.ServoGroup.getServos`,
-   :meth:`InfernalRobotics.ServoGroup.servoWithName`
-   or :func:`InfernalRobotics.servoWithName`.
+   :meth:`InfernalRobotics.ServoGroup.servoWithName`,
+   :func:`InfernalRobotics.servoWithName`
+   or :func:`InfernalRobotics.servo`.
 
    .. method:: getName()
                setName(value)
@@ -21,7 +22,7 @@ Servo
 
       :Property: Can be read or written
       :rtype: ``string``
-      :Game Scenes: Flight
+   
 
    .. method:: getUID()
 
@@ -29,7 +30,7 @@ Servo
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight
+   
 
    .. method:: getPart()
 
@@ -37,7 +38,7 @@ Servo
 
       :Property: Read-only, cannot be set
       :rtype: :class:`SpaceCenter.Part`
-      :Game Scenes: Flight
+   
 
    .. method:: getMode()
 
@@ -45,7 +46,7 @@ Servo
 
       :Property: Read-only, cannot be set
       :rtype: :class:`InfernalRobotics.ServoMode`
-      :Game Scenes: Flight
+   
 
    .. method:: setHighlight(value)
 
@@ -69,7 +70,7 @@ Servo
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight
+   
 
    .. method:: getMaxConfigPosition()
 
@@ -77,7 +78,7 @@ Servo
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight
+   
 
    .. method:: getMinPosition()
                setMinPosition(value)
@@ -86,7 +87,7 @@ Servo
 
       :Property: Can be read or written
       :rtype: ``number``
-      :Game Scenes: Flight
+   
 
    .. method:: getMaxPosition()
                setMaxPosition(value)
@@ -95,7 +96,7 @@ Servo
 
       :Property: Can be read or written
       :rtype: ``number``
-      :Game Scenes: Flight
+   
 
    .. method:: getConfigSpeed()
 
@@ -103,7 +104,7 @@ Servo
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight
+   
 
    .. method:: getSpeed()
                setSpeed(value)
@@ -112,7 +113,7 @@ Servo
 
       :Property: Can be read or written
       :rtype: ``number``
-      :Game Scenes: Flight
+   
 
    .. method:: getCurrentSpeed()
 
@@ -129,7 +130,7 @@ Servo
 
       :Property: Can be read or written
       :rtype: ``number``
-      :Game Scenes: Flight
+   
 
    .. method:: getIsMoving()
 
@@ -145,7 +146,7 @@ Servo
 
       :Property: Read-only, cannot be set
       :rtype: ``boolean``
-      :Game Scenes: Flight
+   
 
    .. method:: getIsLocked()
                setIsLocked(value)
@@ -154,7 +155,7 @@ Servo
 
       :Property: Can be read or written
       :rtype: ``boolean``
-      :Game Scenes: Flight
+   
 
    .. method:: getIsAxisInverted()
                setIsAxisInverted(value)
@@ -163,7 +164,7 @@ Servo
 
       :Property: Can be read or written
       :rtype: ``boolean``
-      :Game Scenes: Flight
+   
 
    .. method:: getTargetPosition()
 
@@ -187,7 +188,7 @@ Servo
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight
+   
 
    .. method:: getDefaultPosition()
 
@@ -195,7 +196,7 @@ Servo
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight
+   
 
    .. method:: getForceLimit()
                setForceLimit(value)
@@ -204,7 +205,7 @@ Servo
 
       :Property: Can be read or written
       :rtype: ``number``
-      :Game Scenes: Flight
+   
 
    .. method:: getMaxForce()
 
@@ -212,7 +213,7 @@ Servo
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight
+   
 
    .. method:: getMaxAcceleration()
 
@@ -220,7 +221,7 @@ Servo
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight
+   
 
    .. method:: getMaxSpeed()
 
@@ -228,7 +229,7 @@ Servo
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight
+   
 
    .. method:: getElectricChargeRequired()
 
@@ -237,7 +238,7 @@ Servo
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight
+   
 
    .. method:: getSpringPower()
                setSpringPower(value)
@@ -246,7 +247,7 @@ Servo
 
       :Property: Can be read or written
       :rtype: ``number``
-      :Game Scenes: Flight
+   
 
    .. method:: getDampingPower()
                setDampingPower(value)
@@ -255,7 +256,7 @@ Servo
 
       :Property: Can be read or written
       :rtype: ``number``
-      :Game Scenes: Flight
+   
 
    .. method:: getRotorAcceleration()
                setRotorAcceleration(value)
@@ -264,7 +265,7 @@ Servo
 
       :Property: Can be read or written
       :rtype: ``number``
-      :Game Scenes: Flight
+   
 
    .. method:: getIsLimited()
                setIsLimited(value)
@@ -274,7 +275,7 @@ Servo
 
       :Property: Can be read or written
       :rtype: ``boolean``
-      :Game Scenes: Flight
+   
 
    .. method:: getIsRotational()
 
@@ -282,7 +283,7 @@ Servo
 
       :Property: Read-only, cannot be set
       :rtype: ``boolean``
-      :Game Scenes: Flight
+   
 
    .. method:: getIsServo()
 
@@ -290,7 +291,7 @@ Servo
 
       :Property: Read-only, cannot be set
       :rtype: ``boolean``
-      :Game Scenes: Flight
+   
 
    .. method:: getCanHaveLimits()
 
@@ -298,7 +299,7 @@ Servo
 
       :Property: Read-only, cannot be set
       :rtype: ``boolean``
-      :Game Scenes: Flight
+   
 
    .. method:: getHasSpring()
 
@@ -306,7 +307,7 @@ Servo
 
       :Property: Read-only, cannot be set
       :rtype: ``boolean``
-      :Game Scenes: Flight
+   
 
    .. method:: getIsRunning()
 
@@ -322,7 +323,7 @@ Servo
 
       :Property: Read-only, cannot be set
       :rtype: ``Array`` of ``number``
-      :Game Scenes: Flight
+   
 
    .. method:: moveRight()
 
@@ -340,7 +341,11 @@ Servo
 
       Moves the servo to the center.
 
-      :Game Scenes: Flight
+   
+
+      .. note::
+
+         In the editor, the servo and its symmetry counterparts move at once.
 
    .. method:: moveTo(position, speed)
 
@@ -351,7 +356,12 @@ Servo
       :type position: ``number``
       :param speed: Speed multiplier for the movement.
       :type speed: ``number``
-      :Game Scenes: Flight
+   
+
+      .. note::
+
+         In the editor, the servo and its symmetry counterparts move at once, and
+         *speed* is ignored.
 
    .. method:: stop()
 
@@ -365,7 +375,7 @@ Servo
 
       :param position: The position of the preset.
       :type position: ``number``
-      :Game Scenes: Flight
+   
 
    .. method:: removePresetAt(index)
 
@@ -373,13 +383,13 @@ Servo
 
       :param index: The index of the preset to remove.
       :type index: ``number``
-      :Game Scenes: Flight
+   
 
    .. method:: sortPresets()
 
       Sorts the preset positions of the servo into ascending order.
 
-      :Game Scenes: Flight
+   
 
 
 

@@ -10,8 +10,9 @@ Servo
 
    Represents a servo. Obtained using
    :attr:`ServoGroup.servos`,
-   :meth:`ServoGroup.servo_with_name`
-   or :meth:`servo_with_name`.
+   :meth:`ServoGroup.servo_with_name`,
+   :meth:`servo_with_name`
+   or :meth:`servo`.
 
    .. attribute:: name
 
@@ -19,7 +20,7 @@ Servo
 
       :Attribute: Can be read or written
       :rtype: str
-      :Game Scenes: Flight
+   
 
    .. attribute:: uid
 
@@ -27,7 +28,7 @@ Servo
 
       :Attribute: Read-only, cannot be set
       :rtype: int
-      :Game Scenes: Flight
+   
 
    .. attribute:: part
 
@@ -35,7 +36,7 @@ Servo
 
       :Attribute: Read-only, cannot be set
       :rtype: :class:`SpaceCenter.Part`
-      :Game Scenes: Flight
+   
 
    .. attribute:: mode
 
@@ -43,7 +44,7 @@ Servo
 
       :Attribute: Read-only, cannot be set
       :rtype: :class:`ServoMode`
-      :Game Scenes: Flight
+   
 
    .. attribute:: highlight
 
@@ -67,7 +68,7 @@ Servo
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight
+   
 
    .. attribute:: max_config_position
 
@@ -75,7 +76,7 @@ Servo
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight
+   
 
    .. attribute:: min_position
 
@@ -83,7 +84,7 @@ Servo
 
       :Attribute: Can be read or written
       :rtype: float
-      :Game Scenes: Flight
+   
 
    .. attribute:: max_position
 
@@ -91,7 +92,7 @@ Servo
 
       :Attribute: Can be read or written
       :rtype: float
-      :Game Scenes: Flight
+   
 
    .. attribute:: config_speed
 
@@ -99,7 +100,7 @@ Servo
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight
+   
 
    .. attribute:: speed
 
@@ -107,7 +108,7 @@ Servo
 
       :Attribute: Can be read or written
       :rtype: float
-      :Game Scenes: Flight
+   
 
    .. attribute:: current_speed
 
@@ -123,7 +124,7 @@ Servo
 
       :Attribute: Can be read or written
       :rtype: float
-      :Game Scenes: Flight
+   
 
    .. attribute:: is_moving
 
@@ -139,7 +140,7 @@ Servo
 
       :Attribute: Read-only, cannot be set
       :rtype: bool
-      :Game Scenes: Flight
+   
 
    .. attribute:: is_locked
 
@@ -147,7 +148,7 @@ Servo
 
       :Attribute: Can be read or written
       :rtype: bool
-      :Game Scenes: Flight
+   
 
    .. attribute:: is_axis_inverted
 
@@ -155,7 +156,7 @@ Servo
 
       :Attribute: Can be read or written
       :rtype: bool
-      :Game Scenes: Flight
+   
 
    .. attribute:: target_position
 
@@ -179,7 +180,7 @@ Servo
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight
+   
 
    .. attribute:: default_position
 
@@ -187,7 +188,7 @@ Servo
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight
+   
 
    .. attribute:: force_limit
 
@@ -195,7 +196,7 @@ Servo
 
       :Attribute: Can be read or written
       :rtype: float
-      :Game Scenes: Flight
+   
 
    .. attribute:: max_force
 
@@ -203,7 +204,7 @@ Servo
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight
+   
 
    .. attribute:: max_acceleration
 
@@ -211,7 +212,7 @@ Servo
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight
+   
 
    .. attribute:: max_speed
 
@@ -219,7 +220,7 @@ Servo
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight
+   
 
    .. attribute:: electric_charge_required
 
@@ -228,7 +229,7 @@ Servo
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight
+   
 
    .. attribute:: spring_power
 
@@ -236,7 +237,7 @@ Servo
 
       :Attribute: Can be read or written
       :rtype: float
-      :Game Scenes: Flight
+   
 
    .. attribute:: damping_power
 
@@ -244,7 +245,7 @@ Servo
 
       :Attribute: Can be read or written
       :rtype: float
-      :Game Scenes: Flight
+   
 
    .. attribute:: rotor_acceleration
 
@@ -252,7 +253,7 @@ Servo
 
       :Attribute: Can be read or written
       :rtype: float
-      :Game Scenes: Flight
+   
 
    .. attribute:: is_limited
 
@@ -261,7 +262,7 @@ Servo
 
       :Attribute: Can be read or written
       :rtype: bool
-      :Game Scenes: Flight
+   
 
    .. attribute:: is_rotational
 
@@ -269,7 +270,7 @@ Servo
 
       :Attribute: Read-only, cannot be set
       :rtype: bool
-      :Game Scenes: Flight
+   
 
    .. attribute:: is_servo
 
@@ -277,7 +278,7 @@ Servo
 
       :Attribute: Read-only, cannot be set
       :rtype: bool
-      :Game Scenes: Flight
+   
 
    .. attribute:: can_have_limits
 
@@ -285,7 +286,7 @@ Servo
 
       :Attribute: Read-only, cannot be set
       :rtype: bool
-      :Game Scenes: Flight
+   
 
    .. attribute:: has_spring
 
@@ -293,7 +294,7 @@ Servo
 
       :Attribute: Read-only, cannot be set
       :rtype: bool
-      :Game Scenes: Flight
+   
 
    .. attribute:: is_running
 
@@ -309,7 +310,7 @@ Servo
 
       :Attribute: Read-only, cannot be set
       :rtype: list(float)
-      :Game Scenes: Flight
+   
 
    .. method:: move_right()
 
@@ -327,7 +328,11 @@ Servo
 
       Moves the servo to the center.
 
-      :Game Scenes: Flight
+   
+
+      .. note::
+
+         In the editor, the servo and its symmetry counterparts move at once.
 
    .. method:: move_to(position, speed)
 
@@ -336,7 +341,12 @@ Servo
 
       :param float position: The position to move the servo to.
       :param float speed: Speed multiplier for the movement.
-      :Game Scenes: Flight
+   
+
+      .. note::
+
+         In the editor, the servo and its symmetry counterparts move at once, and
+         *speed* is ignored.
 
    .. method:: stop()
 
@@ -349,20 +359,20 @@ Servo
       Adds a preset position to the servo.
 
       :param float position: The position of the preset.
-      :Game Scenes: Flight
+   
 
    .. method:: remove_preset_at(index)
 
       Removes the preset position at the given index.
 
       :param int index: The index of the preset to remove.
-      :Game Scenes: Flight
+   
 
    .. method:: sort_presets()
 
       Sorts the preset positions of the servo into ascending order.
 
-      :Game Scenes: Flight
+   
 
 
 

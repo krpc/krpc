@@ -10,33 +10,34 @@ Servo
 
    Represents a servo. Obtained using
    :func:`ServoGroup::servos`,
-   :func:`ServoGroup::servo_with_name`
-   or :func:`servo_with_name`.
+   :func:`ServoGroup::servo_with_name`,
+   :func:`servo_with_name`
+   or :func:`servo`.
 
    .. function:: std::string name()
    .. function:: void set_name(std::string value)
 
       The name of the servo.
 
-      :Game Scenes: Flight
+   
 
    .. function:: uint32_t uid()
 
       The unique identifier of the servo.
 
-      :Game Scenes: Flight
+   
 
    .. function:: SpaceCenter::Part part()
 
       The part containing the servo.
 
-      :Game Scenes: Flight
+   
 
    .. function:: ServoMode mode()
 
       Whether the part acts as a servo or a rotor.
 
-      :Game Scenes: Flight
+   
 
    .. function:: void set_highlight(bool value)
 
@@ -54,40 +55,40 @@ Servo
 
       The minimum position of the servo, specified by the part configuration.
 
-      :Game Scenes: Flight
+   
 
    .. function:: float max_config_position()
 
       The maximum position of the servo, specified by the part configuration.
 
-      :Game Scenes: Flight
+   
 
    .. function:: float min_position()
    .. function:: void set_min_position(float value)
 
       The minimum position of the servo, specified by the in-game tweak menu.
 
-      :Game Scenes: Flight
+   
 
    .. function:: float max_position()
    .. function:: void set_max_position(float value)
 
       The maximum position of the servo, specified by the in-game tweak menu.
 
-      :Game Scenes: Flight
+   
 
    .. function:: float config_speed()
 
       The speed multiplier of the servo, specified by the part configuration.
 
-      :Game Scenes: Flight
+   
 
    .. function:: float speed()
    .. function:: void set_speed(float value)
 
       The speed multiplier of the servo, specified by the in-game tweak menu.
 
-      :Game Scenes: Flight
+   
 
    .. function:: float current_speed()
 
@@ -100,7 +101,7 @@ Servo
 
       The current speed multiplier set in the UI.
 
-      :Game Scenes: Flight
+   
 
    .. function:: bool is_moving()
 
@@ -112,21 +113,21 @@ Servo
 
       Whether the servo is freely moving.
 
-      :Game Scenes: Flight
+   
 
    .. function:: bool is_locked()
    .. function:: void set_is_locked(bool value)
 
       Whether the servo is locked.
 
-      :Game Scenes: Flight
+   
 
    .. function:: bool is_axis_inverted()
    .. function:: void set_is_axis_inverted(bool value)
 
       Whether the servos axis is inverted.
 
-      :Game Scenes: Flight
+   
 
    .. function:: float target_position()
 
@@ -144,66 +145,66 @@ Servo
 
       The position the servo is currently being commanded to move to.
 
-      :Game Scenes: Flight
+   
 
    .. function:: float default_position()
 
       The default (built) position of the servo.
 
-      :Game Scenes: Flight
+   
 
    .. function:: float force_limit()
    .. function:: void set_force_limit(float value)
 
       The force limit of the servo, as a percentage of the maximum force.
 
-      :Game Scenes: Flight
+   
 
    .. function:: float max_force()
 
       The maximum force the servo can generate.
 
-      :Game Scenes: Flight
+   
 
    .. function:: float max_acceleration()
 
       The maximum acceleration the servo can achieve.
 
-      :Game Scenes: Flight
+   
 
    .. function:: float max_speed()
 
       The maximum speed the servo can achieve.
 
-      :Game Scenes: Flight
+   
 
    .. function:: float electric_charge_required()
 
       The rate at which the servo consumes electric charge, in :math:`\mathrm{units/s}`,
       when moving.
 
-      :Game Scenes: Flight
+   
 
    .. function:: float spring_power()
    .. function:: void set_spring_power(float value)
 
       The strength of the servo's spring, when it has one.
 
-      :Game Scenes: Flight
+   
 
    .. function:: float damping_power()
    .. function:: void set_damping_power(float value)
 
       The strength of the servo's damping.
 
-      :Game Scenes: Flight
+   
 
    .. function:: float rotor_acceleration()
    .. function:: void set_rotor_acceleration(float value)
 
       The acceleration of the servo when operating as a rotor.
 
-      :Game Scenes: Flight
+   
 
    .. function:: bool is_limited()
    .. function:: void set_is_limited(bool value)
@@ -211,31 +212,31 @@ Servo
       Whether the servo's range of movement is limited to the configured minimum and
       maximum positions.
 
-      :Game Scenes: Flight
+   
 
    .. function:: bool is_rotational()
 
       Whether the servo moves rotationally (as opposed to linearly).
 
-      :Game Scenes: Flight
+   
 
    .. function:: bool is_servo()
 
       Whether the part is operating as a servo (rather than a rotor).
 
-      :Game Scenes: Flight
+   
 
    .. function:: bool can_have_limits()
 
       Whether the servo can have its range of movement limited.
 
-      :Game Scenes: Flight
+   
 
    .. function:: bool has_spring()
 
       Whether the servo has a spring.
 
-      :Game Scenes: Flight
+   
 
    .. function:: bool is_running()
 
@@ -247,7 +248,7 @@ Servo
 
       The list of preset positions configured for the servo.
 
-      :Game Scenes: Flight
+   
 
    .. function:: void move_right()
 
@@ -268,7 +269,11 @@ Servo
       Moves the servo to the center.
 
 
-      :Game Scenes: Flight
+   
+
+      .. note::
+
+         In the editor, the servo and its symmetry counterparts move at once.
 
    .. function:: void move_to(float position, float speed)
 
@@ -280,7 +285,12 @@ Servo
        * **position** -- The position to move the servo to.
        * **speed** -- Speed multiplier for the movement.
 
-      :Game Scenes: Flight
+   
+
+      .. note::
+
+         In the editor, the servo and its symmetry counterparts move at once, and
+         *speed* is ignored.
 
    .. function:: void stop()
 
@@ -297,7 +307,7 @@ Servo
 
        * **position** -- The position of the preset.
 
-      :Game Scenes: Flight
+   
 
    .. function:: void remove_preset_at(int32_t index)
 
@@ -307,14 +317,14 @@ Servo
 
        * **index** -- The index of the preset to remove.
 
-      :Game Scenes: Flight
+   
 
    .. function:: void sort_presets()
 
       Sorts the preset positions of the servo into ascending order.
 
 
-      :Game Scenes: Flight
+   
 
 
 

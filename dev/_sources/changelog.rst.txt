@@ -237,6 +237,7 @@ SpaceCenter service
 * Support the part classes in the editor, for settings such as a servo's target angle (:issue:`1499`)
 * :breaking:`Breaking` Limit ``Wheel.Grounded``, ``MotorState``, ``MotorOutput``, ``Broken``, ``Stress``, ``StressPercentage``, ``Deflection`` and ``Slip`` to flight (:issue:`1499`)
 * :breaking:`Breaking` Limit ``Part.BoiloffRate`` to flight (:issue:`1499`)
+* Fix ``Engine.ThrustReversed`` and ``ToggleThrustReversal`` also reversing the symmetry counterparts of a KerbalActuators propeller (:issue:`1501`)
 * Crew
 
   * Make ``CrewMember.EVA`` throw at once with the reason when the game fails to spawn the kerbal
@@ -270,12 +271,25 @@ DockingCamera service
 ^^^^^^^^^^^^^^^^^^^^^
 
 * Derive ``Camera`` from ``SpaceCenter.Module``, and return a camera module from ``SpaceCenter.Part.modules`` as a ``Camera`` (:issue:`1461`)
+* :breaking:`Breaking` Limit ``Camera.Image`` to flight (:issue:`1501`)
+
+
+InfernalRobotics service
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+* Add ``Servo``, which gives the servo on a part, for servos in the editor (:issue:`1501`)
 
 
 Kerbal Engineer Redux service
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 * :breaking:`Breaking` Fail with a timeout error when Kerbal Engineer Redux does not simulate the vessel in time (:issue:`1468`)
+
+
+LIDAR service
+^^^^^^^^^^^^^
+
+* :breaking:`Breaking` Limit ``Laser.Cloud`` to flight (:issue:`1501`)
 
 
 MechJeb service
@@ -295,6 +309,8 @@ RemoteTech service
 ^^^^^^^^^^^^^^^^^^
 
 * Derive ``Antenna`` from ``SpaceCenter.Module``, and return an antenna module from ``SpaceCenter.Part.modules`` as an ``Antenna`` (:issue:`1461`)
+* :breaking:`Breaking` Limit ``Antenna.HasConnection`` and ``Antenna.TargetVessel`` to flight (:issue:`1501`)
+* :breaking:`Breaking` Limit ``Comms`` to flight, the space center and the tracking station (:issue:`1501`)
 
 
 SCANsat service

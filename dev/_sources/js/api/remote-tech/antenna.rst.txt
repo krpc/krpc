@@ -25,7 +25,7 @@ Antenna
 
       :Property: Read-only, cannot be set
       :rtype: ``boolean``
-   
+      :Game Scenes: Flight
 
    .. method:: getTarget()
                setTarget(value)
@@ -64,7 +64,7 @@ Antenna
 
       :Property: Can be read or written
       :rtype: :class:`SpaceCenter.Vessel`
-   
+      :Game Scenes: Flight
 
 
 

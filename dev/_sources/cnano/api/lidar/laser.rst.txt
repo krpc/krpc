@@ -26,3 +26,5 @@ Laser
 
       Get the point cloud from the LiDAR.
       Returns an empty list on failure.
+
+      :Game Scenes: Flight

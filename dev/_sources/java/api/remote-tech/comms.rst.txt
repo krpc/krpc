@@ -15,58 +15,60 @@ Comms
 
       Get the vessel.
 
-   
+      :Game Scenes: Space Center, Flight, Tracking Station
 
    .. method:: boolean getHasLocalControl()
 
 
       Whether the vessel can be controlled locally.
 
-   
+      :Game Scenes: Space Center, Flight, Tracking Station
 
    .. method:: boolean getHasFlightComputer()
 
 
       Whether the vessel has a flight computer on board.
 
-   
+      :Game Scenes: Space Center, Flight, Tracking Station
 
    .. method:: boolean getHasConnection()
 
 
       Whether the vessel has any connection.
 
-   
+      :Game Scenes: Space Center, Flight, Tracking Station
 
    .. method:: boolean getHasConnectionToGroundStation()
 
 
       Whether the vessel has a connection to a ground station.
 
-   
+      :Game Scenes: Space Center, Flight, Tracking Station
 
    .. method:: double getSignalDelay()
 
 
       The shortest signal delay to the vessel, in seconds.
 
-   
+      :Game Scenes: Space Center, Flight, Tracking Station
 
    .. method:: double getSignalDelayToGroundStation()
 
 
       The signal delay between the vessel and the closest ground station, in seconds.
 
-   
+      :Game Scenes: Space Center, Flight, Tracking Station
 
    .. method:: double signalDelayToVessel(SpaceCenter.Vessel other)
 
       The signal delay between the this vessel and another vessel, in seconds.
 
       :param SpaceCenter.Vessel other:
-   
+      :Game Scenes: Space Center, Flight, Tracking Station
 
    .. method:: java.util.List<Antenna> getAntennas()
 
 
       The antennas for this vessel.
+
+      :Game Scenes: Space Center, Flight, Tracking Station

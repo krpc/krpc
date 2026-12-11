@@ -77,7 +77,7 @@ Antenna
 
       Whether the antenna has a connection.
 
-   
+      :Game Scenes: Flight
 
    .. function:: krpc_error_t krpc_RemoteTech_Antenna_Target(krpc_connection_t connection, krpc_RemoteTech_Target_t * returnValue, krpc_RemoteTech_Antenna_t instance)
    .. function:: krpc_error_t krpc_RemoteTech_Antenna_set_Target(krpc_connection_t connection, krpc_RemoteTech_Antenna_t instance, krpc_RemoteTech_Target_t value)
@@ -108,7 +108,7 @@ Antenna
 
       The vessel the antenna is targetting.
 
-   
+      :Game Scenes: Flight
 
 
 

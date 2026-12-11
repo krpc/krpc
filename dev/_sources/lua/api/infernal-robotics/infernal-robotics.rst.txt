@@ -52,3 +52,12 @@ Provides functionality to interact with Infernal Robotics Next.
 
    :param vessel: Vessel to check.
    :param name: Name of the servo to find.
+
+
+
+
+.. staticmethod:: servo(part: SpaceCenter.Part): InfernalRobotics.Servo | nil
+
+   The servo on the given *part*, or ``nil`` if it has none.
+
+   :param part: The part.
