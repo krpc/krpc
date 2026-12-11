@@ -66,6 +66,9 @@ namespace KRPC.Test.Service
             Assert.IsFalse (ScannerType.MemberAttributesHaveEffect (typeof (NotStreamableHelpers).GetMethod ("NotAnRPC")));
             Assert.IsFalse (ScannerType.MemberAttributesHaveEffect (
                 typeof (NotStreamableHelpers).GetProperty ("NotAnRPCProperty").GetGetMethod ()));
+            var field = typeof (TestService.TestStruct).GetProperty ("IntField");
+            Assert.IsFalse (ScannerType.MemberAttributesHaveEffect (field));
+            Assert.IsFalse (ScannerType.MemberAttributesHaveEffect (field.GetGetMethod ()));
         }
     }
 }

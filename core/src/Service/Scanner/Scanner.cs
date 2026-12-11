@@ -409,10 +409,12 @@ namespace KRPC.Service.Scanner
 
         /// <summary>
         /// Whether the given method or property is an RPC: a KRPCProcedure, a KRPCMethod, a
-        /// KRPCProperty or an accessor of one.
+        /// KRPCProperty or an accessor of one. A KRPCProperty of a KRPCStruct is a field.
         /// </summary>
         internal static bool IsRPC (MemberInfo member)
         {
+            if (TypeUtils.IsAStructType (member.DeclaringType))
+                return false;
             var method = member as MethodInfo;
             return (method != null && IsKRPCPropertyAccessor (method)) ||
                 Reflection.HasAttribute<KRPCProcedureAttribute> (member) || Reflection.HasAttribute<KRPCMethodAttribute> (member) ||
