@@ -8,3 +8,7 @@
 ## client/python
 
 - **Breaking:** Remove `Connection.stream`. Use `add_stream` in a `with` statement
+
+## client/lua
+
+- **Breaking:** Remove `krpc.platform.sleep`. Use luasocket's `socket.sleep`
