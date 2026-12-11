@@ -67,7 +67,7 @@ namespace KRPC.DockingCamera
         /// <c>PartCameraModule</c> or <c>DockingCameraModule</c> to <c>true</c>, which also opens
         /// the camera window.
         /// </remarks>
-        [KRPCMethod]
+        [KRPCMethod(GameScene = GameScene.Flight)]
         public byte[] Image(ImageFormat format = ImageFormat.PNG, int quality = 75)
         {
             ImageEncoder.CheckQuality(format, quality);

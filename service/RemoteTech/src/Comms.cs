@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using KRPC.Service;
 using KRPC.Service.Attributes;
 using KRPC.Utils;
 using API = KRPC.SpaceCenter.ExternalAPI.RemoteTech;
@@ -10,7 +11,7 @@ namespace KRPC.RemoteTech
     /// <summary>
     /// Communications for a vessel.
     /// </summary>
-    [KRPCClass (Service = "RemoteTech")]
+    [KRPCClass (Service = "RemoteTech", GameScene = RemoteTech.CoreScenes)]
     public class Comms : Equatable<Comms>, IGameObjectState
     {
         readonly SpaceCenter.Services.Vessel vessel;

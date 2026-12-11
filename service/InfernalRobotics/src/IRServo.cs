@@ -56,6 +56,8 @@ namespace KRPC.InfernalRobotics
         static Action<object, float> moveRight;
         static Action<object, float, float> moveTo;
         static Action<object> stop;
+        static Action<object, float> editorMoveCenter;
+        static Action<object, float> editorSetTo;
 
         internal static void Bind (ModBinder mod)
         {
@@ -107,6 +109,8 @@ namespace KRPC.InfernalRobotics
             moveRight = servo.Method<Action<object, float>> ("MoveRight");
             moveTo = servo.Method<Action<object, float, float>> ("MoveTo");
             stop = servo.Method<Action<object>> ("Stop");
+            editorMoveCenter = servo.Method<Action<object, float>> ("EditorMoveCenter");
+            editorSetTo = servo.Method<Action<object, float>> ("EditorSetTo");
         }
 
         readonly object module;
@@ -299,9 +303,13 @@ namespace KRPC.InfernalRobotics
             moveLeft (module, DefaultSpeed);
         }
 
+        // The editor runs no queued servo command, so a move there takes IR-Next's Editor method
         public void MoveCenter ()
         {
-            moveCenter (module, DefaultSpeed);
+            if (HighLogic.LoadedSceneIsEditor)
+                editorMoveCenter (module, DefaultSpeed);
+            else
+                moveCenter (module, DefaultSpeed);
         }
 
         public void MoveRight ()
@@ -311,7 +319,10 @@ namespace KRPC.InfernalRobotics
 
         public void MoveTo (float position, float speed)
         {
-            moveTo (module, position, speed);
+            if (HighLogic.LoadedSceneIsEditor)
+                editorSetTo (module, position);
+            else
+                moveTo (module, position, speed);
         }
 
         public void Stop ()

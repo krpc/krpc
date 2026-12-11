@@ -99,9 +99,8 @@ class TestPartsRealFuelsEditor(EditorCraft, TestCase):
 
     RealFuels sets an engine's ignitions, ullage and pressure feeding from its config
     when the part loads, so they read the same in the editor as in flight and are worth
-    knowing before launching. What an engine's propellant is currently doing is not:
-    RealFuels only builds the ullage set once the engine starts, so the settledness and
-    feed pressure properties stay flight-only.
+    knowing before launching. The settledness and feed pressure properties describe what
+    the propellant is currently doing, and stay flight-only.
     """
 
     mods = ["RealFuels", "RealFuels-Stock"]

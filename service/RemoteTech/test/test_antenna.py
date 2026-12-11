@@ -98,5 +98,30 @@ class TestAntenna(TestCase):
         self.antenna.target = self.rt.Target.none
 
 
+class TestAntennaEditor(TestCase):
+    mods = ["RemoteTech"]
+
+    @classmethod
+    def setUpClass(cls):
+        cls.new_save()
+        cls.enter_editor("VAB", craft="RemoteTech")
+        conn = cls.connect()
+        cls.rt = conn.remote_tech
+        cls.unsupported = conn.krpc.UnsupportedSceneException
+        parts = conn.space_center.editor.vessel.parts
+        cls.antenna = cls.rt.antenna(parts.with_name("RTShortDish2")[0])
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.leave_editor()
+
+    def test_antenna(self):
+        self.assertEqual("RTShortDish2", self.antenna.part.name)
+        self.assertEqual(self.rt.Target.none, self.antenna.target)
+        for name in ("has_connection", "target_vessel"):
+            with self.subTest(member=name):
+                self.assertRaises(self.unsupported, getattr, self.antenna, name)
+
+
 if __name__ == "__main__":
     unittest.main()

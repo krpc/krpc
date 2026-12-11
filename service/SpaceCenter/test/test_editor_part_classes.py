@@ -3,7 +3,7 @@ from collections import defaultdict
 
 from krpc.types import RemoteObject
 from krpc.utils import snake_case
-from krpctools.game.ksp import TestCase
+from krpctools.game.ksp import Mixin, TestCase
 
 # The stock test craft that carry the part classes
 CRAFT = (
@@ -24,6 +24,7 @@ CRAFT = (
     "PartsRadiator",
     "PartsRCS",
     "PartsReactionWheel",
+    "PartsResourceDrain",
     "PartsRobotic",
     "PartsSolarPanel",
     "PartsWheelsLegs",
@@ -32,23 +33,20 @@ CRAFT = (
 # Classes with a part that are not part modules
 NOT_PART_CLASSES = ("CrewMember", "Force", "Resource")
 
-# Classes the sweep does not reach, and why
-UNREACHED = {
-    "ResourceDrain": "no test craft carries a drain valve",
-}
-
 # The number of objects of a class swept on each craft
 OBJECTS_PER_CLASS = 3
 
 
-class TestEditorPartClasses(TestCase):
-    """Read every property of the part classes in the editor.
+class EditorSweep(Mixin):
+    """Read every property of the part classes in the editor, on each of the craft.
 
     Each read returns, or raises UnsupportedSceneException for a member that needs
     flight. InvalidOperationException is the error of a member whose mod is not
     installed, or whose part lacks what the member reads. Any other error, such as a
     NullReferenceException, means a member is open in the editor by mistake.
     """
+
+    craft: tuple[str, ...]
 
     @classmethod
     def setUpClass(cls):
@@ -61,7 +59,7 @@ class TestEditorPartClasses(TestCase):
         cls.getters, cls.bases = cls.part_classes(conn)
         cls.failures = []
         cls.swept = set()
-        for craft in CRAFT:
+        for craft in cls.craft:
             cls.enter_editor("VAB", craft=craft)
             cls.sweep(craft, conn.space_center.editor.vessel.parts.all)
 
@@ -134,10 +132,66 @@ class TestEditorPartClasses(TestCase):
     def test_reads_raise_only_scene_errors(self):
         self.assertEqual([], self.failures, "\n".join(self.failures))
 
+
+class TestEditorPartClasses(EditorSweep, TestCase):
+    craft = CRAFT
+
     def test_every_class_swept(self):
-        expected = set(self.getters) - self.bases - set(UNREACHED)
+        expected = set(self.getters) - self.bases
         self.assertEqual(set(), expected - self.swept)
-        self.assertEqual(set(), set(UNREACHED) & self.swept)
+
+
+# The mod craft, which reach the classes through the mods' modules
+
+
+class TestEditorPartClassesB9PartSwitch(EditorSweep, TestCase):
+    mods = ["B9PartSwitch"]
+    craft = ("PartsB9PartSwitch",)
+
+
+class TestEditorPartClassesDMagic(EditorSweep, TestCase):
+    mods = ["DMagic"]
+    craft = ("PartsExperimentDMagic",)
+
+
+class TestEditorPartClassesFirespitter(EditorSweep, TestCase):
+    mods = ["Firespitter"]
+    craft = ("PartsEngineReverserFirespitter",)
+
+
+class TestEditorPartClassesKerbalActuators(EditorSweep, TestCase):
+    mods = ["KerbalActuators"]
+    craft = ("PartsEngineReverserKerbalActuators",)
+
+
+class TestEditorPartClassesNearFutureSolar(EditorSweep, TestCase):
+    mods = ["NearFutureSolar"]
+    craft = ("PartsSolarPanelNearFutureSolar",)
+
+
+class TestEditorPartClassesProceduralFairings(EditorSweep, TestCase):
+    mods = ["ProceduralFairings"]
+    craft = ("PartsFairingProceduralFairings",)
+
+
+class TestEditorPartClassesRealAntennas(EditorSweep, TestCase):
+    mods = ["RealAntennas"]
+    craft = ("PartsAntennaRealAntennas",)
+
+
+class TestEditorPartClassesRealChute(EditorSweep, TestCase):
+    mods = ["RealChute"]
+    craft = ("PartsRealChute",)
+
+
+class TestEditorPartClassesRealFuels(EditorSweep, TestCase):
+    mods = ["RealFuels", "RealFuels-Stock"]
+    craft = ("PartsEngine", "PartsRealFuels")
+
+
+class TestEditorPartClassesTweakScale(EditorSweep, TestCase):
+    mods = ["TweakScaleRescaled"]
+    craft = ("PartsTweakScale",)
 
 
 if __name__ == "__main__":

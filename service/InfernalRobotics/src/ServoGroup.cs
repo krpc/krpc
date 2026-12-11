@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using KRPC.Service;
 using KRPC.Service.Attributes;
 using KRPC.Utils;
 using ObjectDestroyedException = KRPC.Service.KRPC.ObjectDestroyedException;
@@ -13,7 +14,7 @@ namespace KRPC.InfernalRobotics
     /// or <see cref="InfernalRobotics.ServoGroupWithName"/>. Represents the "Servo Groups"
     /// in the InfernalRobotics UI.
     /// </summary>
-    [KRPCClass (Service = "InfernalRobotics")]
+    [KRPCClass (Service = "InfernalRobotics", GameScene = GameScene.Flight)]
     public class ServoGroup : Equatable<ServoGroup>, IGameObjectState
     {
         // The vessel the group belongs to and the name that picks it out among that vessel's
