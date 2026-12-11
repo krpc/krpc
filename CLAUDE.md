@@ -143,7 +143,7 @@ invocation, with no boxing.
    null to detect an optional member.
  * Bind a mod in a subclass of `KRPC.Mods.ModAPI`, one per integration. Its `Bind` sets static
    fields through a `ModBinder`, whose `Type` gives a `MemberBinder` per type. The server runs
-   every `Bind` as the game starts. `[RequiresMod (typeof (T))]` on a service, class or member
+   every `Bind` as the game starts. `[KRPCRequiresMod (typeof (T))]` on a service, class or member
    fails its calls while the integration is not available, or its `NotReady` gives a reason. A
    service's `Available` is exempt.
  * A missing type or member logs a warning and binds a delegate that throws
@@ -231,7 +231,7 @@ all of them, or `doc/test/missing.txt` gives the reason. The game-agnostic parts
    installed-but-unneeded are both wrong.
  * Pytest groups tests by mod set; game restarts at most once per set.
  * A new mod integration adds the mod to the list in `doc/src/user-guide/mods.rst`, the one page
-   that links the mod. docgen lists the mods a member needs, from its `RequiresMod` attributes.
+   that links the mod. docgen lists the mods a member needs, from its `KRPCRequiresMod` attributes.
 
 ### Iterating without reloading
 

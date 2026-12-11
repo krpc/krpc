@@ -23,7 +23,7 @@
   - **Breaking:** Return an object from the HTTP gateway as `{"id", "class"}`, so a program reads
     the object's id from `id` (#1459)
 - Writing services
-  - **Breaking:** Report an error for a `RequiresMod` that no availability check reads, such as
+  - **Breaking:** Report an error for a `KRPCRequiresMod` that no availability check reads, such as
     one on a method without `KRPCMethod` (#1459)
 
 ## client/python

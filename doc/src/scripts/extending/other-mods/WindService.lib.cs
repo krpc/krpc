@@ -30,7 +30,7 @@ namespace Extending
     }
 
     [KRPCService (GameScene = GameScene.Flight)]
-    [RequiresMod (typeof (WindAPI))]
+    [KRPCRequiresMod (typeof (WindAPI))]
     public static class Wind
     {
         [KRPCProperty (GameScene = GameScene.All)]

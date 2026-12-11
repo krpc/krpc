@@ -10,7 +10,7 @@ namespace KRPC.DockingCamera
     /// Provides functionality to interact with Docking Camera (KURS).
     /// </summary>
     [KRPCService(Id = ServiceInfo.Id, GameScene = GameScene.All)]
-    [RequiresMod(typeof(API))]
+    [KRPCRequiresMod(typeof(API))]
     public static class DockingCamera
     {
         /// <summary>

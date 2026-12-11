@@ -12,7 +12,7 @@ namespace KRPC.KerbalAlarmClock
     /// Provides functionality to interact with Kerbal Alarm Clock.
     /// </summary>
     [KRPCService (Id = ServiceInfo.Id, GameScene = GameScene.All & ~GameScene.MissionBuilder)]
-    [RequiresMod (typeof (API))]
+    [KRPCRequiresMod (typeof (API))]
     public static class KerbalAlarmClock
     {
         /// <summary>

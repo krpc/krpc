@@ -137,8 +137,8 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// KSPCommunityPartModules must be version 0.5 or later. It shares the name tag with kOS.
         /// </remarks>
         [KRPCProperty]
-        [RequiresMod (typeof (KSPCommunityPartModules))]
-        [RequiresMod (typeof (KOS))]
+        [KRPCRequiresMod (typeof (KSPCommunityPartModules))]
+        [KRPCRequiresMod (typeof (KOS))]
         public string Tag {
             get { return NameTag.Get (TagModule); }
             set { NameTag.Set (TagModule, value); }
@@ -1477,7 +1477,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// not a RealFuels fuel tank (see <see cref="HasRealFuelsTank"/>).
         /// </summary>
         [KRPCProperty]
-        [RequiresMod (typeof (RealFuels))]
+        [KRPCRequiresMod (typeof (RealFuels))]
         public bool HighlyPressurized {
             get { return RealFuelsTankModule.HighlyPressurized; }
         }
@@ -1492,7 +1492,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// if the part is not a RealFuels fuel tank (see <see cref="HasRealFuelsTank"/>).
         /// </summary>
         [KRPCProperty]
-        [RequiresMod (typeof (RealFuels))]
+        [KRPCRequiresMod (typeof (RealFuels))]
         public double BoiloffRate {
             get { return RealFuelsTankModule.BoiloffRate; }
         }

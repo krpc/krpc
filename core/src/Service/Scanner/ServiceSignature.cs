@@ -244,7 +244,7 @@ namespace KRPC.Service.Scanner
         /// </summary>
         ModRequirement GetPropertyRequiredMod (PropertyInfo property)
         {
-            if (property.Name == "Available" && !Reflection.GetAttributes<RequiresModAttribute> (property).Any ())
+            if (property.Name == "Available" && !Reflection.GetAttributes<KRPCRequiresModAttribute> (property).Any ())
                 return null;
             return AttributeUtils.GetPropertyRequiredMod (property, DeclaredRequiredMods);
         }

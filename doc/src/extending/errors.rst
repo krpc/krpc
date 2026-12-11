@@ -36,7 +36,7 @@ fails with a "procedure not found" error.
        out, and the class keeps its own member
    * - An extension member that shares a name with a member of a base class or a derived class
      - The extension member, and the other member too if it is an extension member
-   * - A :cs:attr:`RequiresMod` that has no effect, as :ref:`service-api-availability` describes
+   * - A :cs:attr:`KRPCRequiresMod` that has no effect, as :ref:`service-api-availability` describes
      - None
    * - Two parameters of a procedure, values of an enumeration or fields of a structure that share
        a name

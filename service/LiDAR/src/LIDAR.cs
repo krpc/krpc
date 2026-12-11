@@ -11,7 +11,7 @@ namespace KRPC.LiDAR
     /// </summary>
     [Obsolete ("Use <see cref=\"M:KRPC.SpaceCenter.Services.SpaceCenter.RaycastDistance\"/> instead.")]
     [KRPCService(Id = ServiceInfo.Id, GameScene = GameScene.All)]
-    [RequiresMod(typeof(API))]
+    [KRPCRequiresMod(typeof(API))]
     public static class LIDAR
     {
         /// <summary>

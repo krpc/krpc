@@ -11,7 +11,7 @@ namespace KRPC.InfernalRobotics
     /// Provides functionality to interact with Infernal Robotics Next.
     /// </summary>
     [KRPCService (Id = ServiceInfo.Id, GameScene = GameScene.Flight)]
-    [RequiresMod (typeof (API))]
+    [KRPCRequiresMod (typeof (API))]
     public static class InfernalRobotics
     {
         /// <summary>

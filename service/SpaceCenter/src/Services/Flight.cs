@@ -1233,7 +1233,7 @@ namespace KRPC.SpaceCenter.Services
         /// The vessels Reynolds number.
         /// </summary>
         [KRPCProperty]
-        [RequiresMod (typeof (FAR))]
+        [KRPCRequiresMod (typeof (FAR))]
         public float ReynoldsNumber {
             get { return (float)FAR.VesselReynoldsNumber (InternalVessel); }
         }
@@ -1334,7 +1334,7 @@ namespace KRPC.SpaceCenter.Services
         /// a minor stall and a value greater than 0.5 indicates a large-scale stall.
         /// </summary>
         [KRPCProperty]
-        [RequiresMod (typeof (FAR))]
+        [KRPCRequiresMod (typeof (FAR))]
         public float StallFraction {
             get {
                 // FAR averages how far each of the vessel's lifting surfaces is stalled,
@@ -1350,7 +1350,7 @@ namespace KRPC.SpaceCenter.Services
         /// It depends on air speed, air density and wing area.
         /// </summary>
         [KRPCProperty]
-        [RequiresMod (typeof (FAR))]
+        [KRPCRequiresMod (typeof (FAR))]
         public float DragCoefficient {
             get { return (float)FAR.VesselDragCoeff (InternalVessel); }
         }
@@ -1360,7 +1360,7 @@ namespace KRPC.SpaceCenter.Services
         /// depends on air speed, air density and wing area.
         /// </summary>
         [KRPCProperty]
-        [RequiresMod (typeof (FAR))]
+        [KRPCRequiresMod (typeof (FAR))]
         public float LiftCoefficient {
             get { return (float)FAR.VesselLiftCoeff (InternalVessel); }
         }
@@ -1369,7 +1369,7 @@ namespace KRPC.SpaceCenter.Services
         /// The <a href="https://en.wikipedia.org/wiki/Ballistic_coefficient">ballistic coefficient</a>.
         /// </summary>
         [KRPCProperty]
-        [RequiresMod (typeof (FAR))]
+        [KRPCRequiresMod (typeof (FAR))]
         public float BallisticCoefficient {
             get { return (float)FAR.VesselBallisticCoeff (InternalVessel); }
         }
@@ -1381,7 +1381,7 @@ namespace KRPC.SpaceCenter.Services
         /// per hour, to produce one newton of thrust.
         /// </summary>
         [KRPCProperty]
-        [RequiresMod (typeof (FAR))]
+        [KRPCRequiresMod (typeof (FAR))]
         public float ThrustSpecificFuelConsumption {
             get { return (float)FAR.VesselTSFC (InternalVessel); }
         }

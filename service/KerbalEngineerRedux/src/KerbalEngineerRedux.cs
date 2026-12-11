@@ -21,7 +21,7 @@ namespace KRPC.KerbalEngineerRedux
     /// the next result.
     /// </remarks>
     [KRPCService (Id = ServiceInfo.Id, GameScene = GameScene.All)]
-    [RequiresMod (typeof (API))]
+    [KRPCRequiresMod (typeof (API))]
     public static class KerbalEngineerRedux
     {
         const double degreesToRadians = Math.PI / 180;
