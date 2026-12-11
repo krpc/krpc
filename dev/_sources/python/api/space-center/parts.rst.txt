@@ -3278,7 +3278,7 @@ Engine
 
       :Attribute: Read-only, cannot be set
       :rtype: list(:class:`Propellant`)
-      :Game Scenes: Flight
+   
 
    .. attribute:: has_fuel
 
@@ -3668,7 +3668,7 @@ Engine
 
       :Attribute: Read-only, cannot be set
       :rtype: str
-      :Game Scenes: Flight
+   
 
    .. attribute:: current_amount
 
@@ -3711,7 +3711,7 @@ Engine
 
       :Attribute: Read-only, cannot be set
       :rtype: bool
-      :Game Scenes: Flight
+   
 
    .. attribute:: ignore_for_thrust_curve
 
@@ -3719,7 +3719,7 @@ Engine
 
       :Attribute: Read-only, cannot be set
       :rtype: bool
-      :Game Scenes: Flight
+   
 
    .. attribute:: draw_stack_gauge
 
@@ -3727,7 +3727,7 @@ Engine
 
       :Attribute: Read-only, cannot be set
       :rtype: bool
-      :Game Scenes: Flight
+   
 
    .. attribute:: is_deprived
 
@@ -3743,7 +3743,7 @@ Engine
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight
+   
 
 
 

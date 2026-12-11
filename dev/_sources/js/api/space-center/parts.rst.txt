@@ -3359,7 +3359,7 @@ Engine
 
       :Property: Read-only, cannot be set
       :rtype: ``Array`` of :class:`SpaceCenter.Propellant`
-      :Game Scenes: Flight
+   
 
    .. method:: getHasFuel()
 
@@ -3761,7 +3761,7 @@ Engine
 
       :Property: Read-only, cannot be set
       :rtype: ``string``
-      :Game Scenes: Flight
+   
 
    .. method:: getCurrentAmount()
 
@@ -3804,7 +3804,7 @@ Engine
 
       :Property: Read-only, cannot be set
       :rtype: ``boolean``
-      :Game Scenes: Flight
+   
 
    .. method:: getIgnoreForThrustCurve()
 
@@ -3812,7 +3812,7 @@ Engine
 
       :Property: Read-only, cannot be set
       :rtype: ``boolean``
-      :Game Scenes: Flight
+   
 
    .. method:: getDrawStackGauge()
 
@@ -3820,7 +3820,7 @@ Engine
 
       :Property: Read-only, cannot be set
       :rtype: ``boolean``
-      :Game Scenes: Flight
+   
 
    .. method:: getIsDeprived()
 
@@ -3836,7 +3836,7 @@ Engine
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight
+   
 
 
 

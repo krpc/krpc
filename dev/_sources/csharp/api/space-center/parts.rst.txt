@@ -2872,7 +2872,7 @@ Engine
 
       The propellants that the engine consumes.
 
-      :Game Scenes: Flight
+   
 
    .. property:: bool HasFuel { get; }
 
@@ -3196,7 +3196,7 @@ Engine
 
       The name of the propellant.
 
-      :Game Scenes: Flight
+   
 
    .. property:: double CurrentAmount { get; }
 
@@ -3229,19 +3229,19 @@ Engine
       If this propellant should be ignored when calculating required mass flow
       given specific impulse.
 
-      :Game Scenes: Flight
+   
 
    .. property:: bool IgnoreForThrustCurve { get; }
 
       If this propellant should be ignored for thrust curve calculations.
 
-      :Game Scenes: Flight
+   
 
    .. property:: bool DrawStackGauge { get; }
 
       If this propellant has a stack gauge or not.
 
-      :Game Scenes: Flight
+   
 
    .. property:: bool IsDeprived { get; }
 
@@ -3253,7 +3253,7 @@ Engine
 
       The propellant ratio.
 
-      :Game Scenes: Flight
+   
 
 
 

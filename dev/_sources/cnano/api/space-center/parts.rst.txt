@@ -3029,7 +3029,7 @@ Engine
 
       The propellants that the engine consumes.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Engine_HasFuel(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Engine_t instance)
 
@@ -3369,7 +3369,7 @@ Engine
 
       The name of the propellant.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Propellant_CurrentAmount(krpc_connection_t connection, double * returnValue, krpc_SpaceCenter_Propellant_t instance)
 
@@ -3402,19 +3402,19 @@ Engine
       If this propellant should be ignored when calculating required mass flow
       given specific impulse.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Propellant_IgnoreForThrustCurve(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Propellant_t instance)
 
       If this propellant should be ignored for thrust curve calculations.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Propellant_DrawStackGauge(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Propellant_t instance)
 
       If this propellant has a stack gauge or not.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Propellant_IsDeprived(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Propellant_t instance)
 
@@ -3426,7 +3426,7 @@ Engine
 
       The propellant ratio.
 
-      :Game Scenes: Flight
+   
 
 
 
