@@ -531,6 +531,11 @@ inherits warns as :ref:`client-design-class-hierarchies` describes. ``clientgen`
 Lua and JavaScript clients apply this to their copy of the definitions when they read them. The protocol and ``docgen`` keep the attributes as declared, so the API reference has one
 notice per page.
 
+Each accessor of a property carries its own deprecation, as the server reports it. A client with a
+function per accessor marks each function. C# marks the property where both accessors share the
+deprecation, and each deprecated ``get`` or ``set`` otherwise. The JavaScript modules split the
+property into ``get`` and ``set`` declarations where the accessors differ.
+
 A deprecated service is marked too: the C# extension method and service class, and the C++, Java
 and Python service class. The Python and Lua clients keep it out of the client's attributes, so
 that reading it reaches the attribute-miss hook, which warns. In JavaScript it is a getter on the

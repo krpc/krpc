@@ -19,6 +19,7 @@ test_objects.py::test_static_method_through_an_object_connection  # A static met
 test_calls.py::test_deprecated_reason  # @Deprecated has no reason
 test_calls.py::test_deprecated_reason_of_container  # As test_deprecated_reason
 test_calls.py::test_deprecated_reason_of_member  # As test_deprecated_reason
+test_calls.py::test_deprecated_reason_of_accessor  # As test_deprecated_reason
 test_calls.py::test_deprecated_reason_of_class  # As test_deprecated_reason
 test_calls.py::test_deprecated_stream  # A stream names its method in a string, which javac does not check
 test_calls.py::test_deprecated_call  # As test_deprecated_stream

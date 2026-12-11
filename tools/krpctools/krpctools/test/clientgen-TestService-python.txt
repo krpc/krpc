@@ -1108,7 +1108,7 @@ class TestService(metaclass=_DeclaredClass):
         raise _declaration("TestService", None)
 
     @deprecated_accessors_property.setter
-    @_deprecated("Use string_property instead.")
+    @_deprecated("Set string_property instead.")
     def deprecated_accessors_property(self, value: _builtins.int) -> None:
         raise _declaration("TestService", None)
 
@@ -1135,6 +1135,7 @@ class TestService(metaclass=_DeclaredClass):
         raise _declaration("TestService", None)
 
     @deprecated_setter_property.setter
+    @_deprecated("Use string_property instead.")
     def deprecated_setter_property(self, value: _builtins.int) -> None:
         raise _declaration("TestService", None)
 

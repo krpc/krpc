@@ -263,7 +263,7 @@ export interface Service extends RemoteService<"TestService"> {
   /**
    * A deprecated property whose setter gives its own reason.
    *
-   * @deprecated Use stringProperty instead.
+   * @deprecated Set stringProperty instead.
    */
   setDeprecatedAccessorsProperty(value: number): Promise<void>;
   /**
@@ -280,7 +280,11 @@ export interface Service extends RemoteService<"TestService"> {
   setDeprecatedProperty(value: string): Promise<void>;
   /** A property whose setter alone is deprecated. */
   getDeprecatedSetterProperty(): Promise<number>;
-  /** A property whose setter alone is deprecated. */
+  /**
+   * A property whose setter alone is deprecated.
+   *
+   * @deprecated Use stringProperty instead.
+   */
   setDeprecatedSetterProperty(value: number): Promise<void>;
   /** A property whose C++ helpers are named as the procedures declared after it. */
   getLevel(): Promise<number>;
@@ -1348,7 +1352,13 @@ export declare namespace Server {
      *
      * @deprecated Use stringProperty instead.
      */
-    deprecatedAccessorsProperty: number;
+    get deprecatedAccessorsProperty(): number;
+    /**
+     * A deprecated property whose setter gives its own reason.
+     *
+     * @deprecated Set stringProperty instead.
+     */
+    set deprecatedAccessorsProperty(value: number);
     /**
      * Deprecated property documentation string.
      *
@@ -1356,7 +1366,13 @@ export declare namespace Server {
      */
     deprecatedProperty: string;
     /** A property whose setter alone is deprecated. */
-    deprecatedSetterProperty: number;
+    get deprecatedSetterProperty(): number;
+    /**
+     * A property whose setter alone is deprecated.
+     *
+     * @deprecated Use stringProperty instead.
+     */
+    set deprecatedSetterProperty(value: number);
     /** A property whose C++ helpers are named as the procedures declared after it. */
     level: number;
     /** A property whose getter alone a stream cannot call. */

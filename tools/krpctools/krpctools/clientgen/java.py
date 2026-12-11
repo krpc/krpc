@@ -195,8 +195,8 @@ class JavaGenerator(Generator[JavaLanguage]):
                     "parameters": [],
                     "return_type": info["type"],
                     "documentation": info["documentation"],
-                    "deprecated": info["deprecated"],
-                    "deprecated_reason": info["deprecated_reason"],
+                    "deprecated": info["getter"]["deprecated"],
+                    "deprecated_reason": info["getter"]["deprecated_reason"],
                 }
             if info["setter"]:
                 properties[
@@ -209,8 +209,8 @@ class JavaGenerator(Generator[JavaLanguage]):
                     ),
                     "return_type": "void",
                     "documentation": info["setter_documentation"],
-                    "deprecated": info["deprecated"],
-                    "deprecated_reason": info["deprecated_reason"],
+                    "deprecated": info["setter"]["deprecated"],
+                    "deprecated_reason": info["setter"]["deprecated_reason"],
                 }
         context["properties"] = properties
 
@@ -229,8 +229,8 @@ class JavaGenerator(Generator[JavaLanguage]):
                         "parameters": [],
                         "return_type": info["type"],
                         "documentation": info["documentation"],
-                        "deprecated": info["deprecated"],
-                        "deprecated_reason": info["deprecated_reason"],
+                        "deprecated": info["getter"]["deprecated"],
+                        "deprecated_reason": info["getter"]["deprecated_reason"],
                     }
                 if info["setter"]:
                     class_properties[
@@ -248,8 +248,8 @@ class JavaGenerator(Generator[JavaLanguage]):
                         ],
                         "return_type": "void",
                         "documentation": info["setter_documentation"],
-                        "deprecated": info["deprecated"],
-                        "deprecated_reason": info["deprecated_reason"],
+                        "deprecated": info["setter"]["deprecated"],
+                        "deprecated_reason": info["setter"]["deprecated_reason"],
                     }
             class_info["properties"] = class_properties
 

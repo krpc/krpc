@@ -1575,7 +1575,7 @@ public class TestService extends krpc.client.RemoteService {
     /**
      * A deprecated property whose setter gives its own reason.
      *
-     * @deprecated Use stringProperty instead.
+     * @deprecated Set stringProperty instead.
      */
     @java.lang.Deprecated
     @java.lang.SuppressWarnings({ "unchecked" })
@@ -1627,7 +1627,10 @@ public class TestService extends krpc.client.RemoteService {
 
     /**
      * A property whose setter alone is deprecated.
+     *
+     * @deprecated Use stringProperty instead.
      */
+    @java.lang.Deprecated
     @java.lang.SuppressWarnings({ "unchecked" })
     @krpc.client.RPCInfo(service = "TestService", procedure = "set_DeprecatedSetterProperty", types = _Types.class)
     public void setDeprecatedSetterProperty(int value) {

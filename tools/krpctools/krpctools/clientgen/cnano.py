@@ -340,8 +340,8 @@ class CnanoGenerator(Generator[CnanoLanguage]):
                     "parameters": [],
                     "return_type": return_type(info["type"]),
                     "documentation": info["documentation"],
-                    "deprecated": info["deprecated"],
-                    "deprecated_reason": info["deprecated_reason"],
+                    "deprecated": info["getter"]["deprecated"],
+                    "deprecated_reason": info["getter"]["deprecated_reason"],
                 }
             if info["setter"]:
                 properties["set_" + name] = {
@@ -351,8 +351,8 @@ class CnanoGenerator(Generator[CnanoLanguage]):
                     ),
                     "return_type": {"ctype": "void", "cvtype": None, "name": None},
                     "documentation": info["setter_documentation"],
-                    "deprecated": info["deprecated"],
-                    "deprecated_reason": info["deprecated_reason"],
+                    "deprecated": info["setter"]["deprecated"],
+                    "deprecated_reason": info["setter"]["deprecated_reason"],
                 }
 
         for _, class_info in context["classes"].items():
@@ -364,8 +364,8 @@ class CnanoGenerator(Generator[CnanoLanguage]):
                         "parameters": [],
                         "return_type": return_type(info["type"]),
                         "documentation": info["documentation"],
-                        "deprecated": info["deprecated"],
-                        "deprecated_reason": info["deprecated_reason"],
+                        "deprecated": info["getter"]["deprecated"],
+                        "deprecated_reason": info["getter"]["deprecated_reason"],
                     }
                 if info["setter"]:
                     class_properties["set_" + name] = {
@@ -379,8 +379,8 @@ class CnanoGenerator(Generator[CnanoLanguage]):
                         "return_type": {"ctype": "void", "cvtype": None, "name": None},
                         "return_set_client": False,
                         "documentation": info["setter_documentation"],
-                        "deprecated": info["deprecated"],
-                        "deprecated_reason": info["deprecated_reason"],
+                        "deprecated": info["setter"]["deprecated"],
+                        "deprecated_reason": info["setter"]["deprecated_reason"],
                     }
             class_info["properties"] = class_properties
 

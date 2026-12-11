@@ -141,8 +141,8 @@ class PythonGenerator(Generator[StubLanguage]):
                     "parameters": [],
                     "return_type": info["type"],
                     "documentation": info["documentation"],
-                    "deprecated": info["deprecated"],
-                    "deprecated_reason": info["deprecated_reason"],
+                    "deprecated": info["getter"]["deprecated"],
+                    "deprecated_reason": info["getter"]["deprecated_reason"],
                 }
             if info["setter"]:
                 properties[name]["setter"] = {
@@ -153,8 +153,8 @@ class PythonGenerator(Generator[StubLanguage]):
                     ),
                     "return_type": "None",
                     "documentation": info["setter_documentation"],
-                    "deprecated": info["deprecated"],
-                    "deprecated_reason": info["deprecated_reason"],
+                    "deprecated": info["setter"]["deprecated"],
+                    "deprecated_reason": info["setter"]["deprecated_reason"],
                 }
         context["properties"] = properties
 
@@ -173,8 +173,8 @@ class PythonGenerator(Generator[StubLanguage]):
                         "parameters": [],
                         "return_type": info["type"],
                         "documentation": info["documentation"],
-                        "deprecated": info["deprecated"],
-                        "deprecated_reason": info["deprecated_reason"],
+                        "deprecated": info["getter"]["deprecated"],
+                        "deprecated_reason": info["getter"]["deprecated_reason"],
                     }
                 if info["setter"]:
                     class_properties[name]["setter"] = {
@@ -188,8 +188,8 @@ class PythonGenerator(Generator[StubLanguage]):
                         ],
                         "return_type": "None",
                         "documentation": info["setter_documentation"],
-                        "deprecated": info["deprecated"],
-                        "deprecated_reason": info["deprecated_reason"],
+                        "deprecated": info["setter"]["deprecated"],
+                        "deprecated_reason": info["setter"]["deprecated_reason"],
                     }
             class_info["properties"] = class_properties
 

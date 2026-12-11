@@ -20,13 +20,20 @@ final class Deprecation {
       throw new Testee.UnsupportedException("A stream or a call names its method in a string");
     }
     Items.Builder items = Items.newBuilder();
-    if (element(command.getService(), command.getMember()).isAnnotationPresent(Deprecated.class)) {
+    boolean setter = isSetter(command.getInvoke().getProcedure());
+    if (element(command.getService(), command.getMember(), setter)
+        .isAnnotationPresent(Deprecated.class)) {
       items.addItems(Value.newBuilder().setString("Deprecated"));
     }
     return Value.newBuilder().setList(items).build();
   }
 
-  private static AnnotatedElement element(String service, String member)
+  // Whether the call is of a property's setter, named set_X or Class_set_X
+  private static boolean isSetter(String procedure) {
+    return procedure.startsWith("set_") || procedure.contains("_set_");
+  }
+
+  private static AnnotatedElement element(String service, String member, boolean setter)
       throws ClassNotFoundException {
     Class<?> serviceClass = Class.forName("krpc.client.services." + service);
     if (member.isEmpty()) {
@@ -35,9 +42,9 @@ final class Deprecation {
     String[] parts = member.split("\\.");
     Class<?> type = nestedClass(serviceClass, parts[0]);
     if (parts.length == 1) {
-      return type != null ? type : member(serviceClass, parts[0]);
+      return type != null ? type : member(serviceClass, parts[0], setter);
     }
-    return member(type, parts[1]);
+    return member(type, parts[1], setter);
   }
 
   private static Class<?> nestedClass(Class<?> outer, String name) {
@@ -49,15 +56,17 @@ final class Deprecation {
     return null;
   }
 
-  // A member by its name on the server: an enumeration value, a method or a getter
-  private static AnnotatedElement member(Class<?> type, String name) {
+  // A member by its name on the server: an enumeration value, a method, or a property's getter
+  // or setter
+  private static AnnotatedElement member(Class<?> type, String name, boolean setter) {
     for (Field field : type.getFields()) {
       if (field.isEnumConstant() && matches(field.getName(), name)) {
         return field;
       }
     }
     for (Method method : type.getMethods()) {
-      if (matches(method.getName(), name) || method.getName().equals("get" + name)) {
+      if (matches(method.getName(), name)
+          || method.getName().equals((setter ? "set" : "get") + name)) {
         return method;
       }
     }

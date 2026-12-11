@@ -655,9 +655,9 @@ class TestService : public ::krpc::RemoteService {
   /**
    * A deprecated property whose setter gives its own reason.
    *
-   * \deprecated Use string_property instead.
+   * \deprecated Set string_property instead.
    */
-  [[deprecated("Use string_property instead.")]]
+  [[deprecated("Set string_property instead.")]]
   void set_deprecated_accessors_property(::std::int32_t value);
 
   /**
@@ -683,7 +683,10 @@ class TestService : public ::krpc::RemoteService {
 
   /**
    * A property whose setter alone is deprecated.
+   *
+   * \deprecated Use string_property instead.
    */
+  [[deprecated("Use string_property instead.")]]
   void set_deprecated_setter_property(::std::int32_t value);
 
   /**
@@ -1007,7 +1010,7 @@ class TestService : public ::krpc::RemoteService {
 
   [[deprecated("Use string_property instead.")]] ::krpc::Call<::std::int32_t> deprecated_accessors_property_call();
 
-  [[deprecated("Use string_property instead.")]] ::krpc::Call<void> set_deprecated_accessors_property_call(::std::int32_t value);
+  [[deprecated("Set string_property instead.")]] ::krpc::Call<void> set_deprecated_accessors_property_call(::std::int32_t value);
 
   [[deprecated("Use string_property instead.")]] ::krpc::Call<::std::string> deprecated_property_call();
 
@@ -1015,7 +1018,7 @@ class TestService : public ::krpc::RemoteService {
 
   ::krpc::Call<::std::int32_t> deprecated_setter_property_call();
 
-  ::krpc::Call<void> set_deprecated_setter_property_call(::std::int32_t value);
+  [[deprecated("Use string_property instead.")]] ::krpc::Call<void> set_deprecated_setter_property_call(::std::int32_t value);
 
   ::krpc::Call<::std::int32_t> level__call();
 
@@ -1307,7 +1310,7 @@ class TestService : public ::krpc::RemoteService {
 
   [[deprecated("Use string_property instead.")]] static ::krpc::CallTemplate deprecated_accessors_property_call_template();
 
-  [[deprecated("Use string_property instead.")]] static ::krpc::CallTemplate set_deprecated_accessors_property_call_template();
+  [[deprecated("Set string_property instead.")]] static ::krpc::CallTemplate set_deprecated_accessors_property_call_template();
 
   [[deprecated("Use string_property instead.")]] static ::krpc::CallTemplate deprecated_property_call_template();
 
@@ -1315,7 +1318,7 @@ class TestService : public ::krpc::RemoteService {
 
   static ::krpc::CallTemplate deprecated_setter_property_call_template();
 
-  static ::krpc::CallTemplate set_deprecated_setter_property_call_template();
+  [[deprecated("Use string_property instead.")]] static ::krpc::CallTemplate set_deprecated_setter_property_call_template();
 
   static ::krpc::CallTemplate level_call_template();
 

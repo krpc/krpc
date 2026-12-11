@@ -197,6 +197,11 @@ class RacePause {
   bool resumed = false;
 };
 
+/** Whether a procedure is a property's setter, named set_X or Class_set_X. */
+bool is_setter(const std::string& procedure) {
+  return procedure.rfind("set_", 0) == 0 || procedure.find("_set_") != std::string::npos;
+}
+
 /** Throws Unsupported for a behavior the language has no way to carry out. */
 void check_behavior(const krpc::conformance::Behavior& behavior) {
   if (behavior.has_fail_fatally())
@@ -826,7 +831,10 @@ class Testee {
         const auto& signals = command.deprecation_signals();
         auto member = signals.service();
         if (!signals.member().empty()) member += "." + signals.member();
-        if (!signals.use().empty()) member += ":" + signals.use();
+        if (!signals.use().empty())
+          member += ":" + signals.use();
+        else if (is_setter(signals.invoke().procedure()))
+          member += ":set";
         auto* list = reply->mutable_value()->mutable_list();
         for (const auto& signal : kDeprecationSignals.at(member))
           list->add_items()->set_string(signal);

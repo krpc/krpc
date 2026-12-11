@@ -3470,14 +3470,14 @@ static inline krpc_error_t krpc_TestService_DeprecatedAccessorsProperty_call_tem
 /**
  * A deprecated property whose setter gives its own reason.
  */
-KRPC_DEPRECATED("Use StringProperty instead.")
+KRPC_DEPRECATED("Set StringProperty instead.")
 static inline krpc_error_t krpc_TestService_set_DeprecatedAccessorsProperty(krpc_connection_t connection, int32_t value);
 
 /**
  * Fills in the call krpc_TestService_set_DeprecatedAccessorsProperty() makes, to pass to krpc_KRPC_Expression_Call(). Free it with
  * krpc_free_procedure_call().
  */
-KRPC_DEPRECATED("Use StringProperty instead.")
+KRPC_DEPRECATED("Set StringProperty instead.")
 static inline krpc_error_t krpc_TestService_set_DeprecatedAccessorsProperty_call(krpc_schema_ProcedureCall * procedureCall, int32_t value);
 
 /**
@@ -3485,7 +3485,7 @@ static inline krpc_error_t krpc_TestService_set_DeprecatedAccessorsProperty_call
  * arguments, to pass to krpc_KRPC_Expression_CallWithArguments(). Free it with
  * krpc_free_procedure_call().
  */
-KRPC_DEPRECATED("Use StringProperty instead.")
+KRPC_DEPRECATED("Set StringProperty instead.")
 static inline krpc_error_t krpc_TestService_set_DeprecatedAccessorsProperty_call_template(krpc_schema_ProcedureCall * procedureCall);
 
 /**
@@ -3551,12 +3551,14 @@ static inline krpc_error_t krpc_TestService_DeprecatedSetterProperty_call_templa
 /**
  * A property whose setter alone is deprecated.
  */
+KRPC_DEPRECATED("Use StringProperty instead.")
 static inline krpc_error_t krpc_TestService_set_DeprecatedSetterProperty(krpc_connection_t connection, int32_t value);
 
 /**
  * Fills in the call krpc_TestService_set_DeprecatedSetterProperty() makes, to pass to krpc_KRPC_Expression_Call(). Free it with
  * krpc_free_procedure_call().
  */
+KRPC_DEPRECATED("Use StringProperty instead.")
 static inline krpc_error_t krpc_TestService_set_DeprecatedSetterProperty_call(krpc_schema_ProcedureCall * procedureCall, int32_t value);
 
 /**
@@ -3564,6 +3566,7 @@ static inline krpc_error_t krpc_TestService_set_DeprecatedSetterProperty_call(kr
  * arguments, to pass to krpc_KRPC_Expression_CallWithArguments(). Free it with
  * krpc_free_procedure_call().
  */
+KRPC_DEPRECATED("Use StringProperty instead.")
 static inline krpc_error_t krpc_TestService_set_DeprecatedSetterProperty_call_template(krpc_schema_ProcedureCall * procedureCall);
 
 /**
