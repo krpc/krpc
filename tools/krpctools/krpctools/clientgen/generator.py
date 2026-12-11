@@ -471,6 +471,9 @@ class Generator(Generic[LanguageT]):
         # specifications the C# stubs number follows
         for name, procedure in self._calls.items():
             self._add_member(context, name, procedure)
+        for owner in [context, *context["classes"].values()]:
+            for prop in owner["properties"].values():
+                _set_property_deprecation(prop)
 
         # Sort the context
         def sort_dict(x):
@@ -507,6 +510,10 @@ class Generator(Generic[LanguageT]):
             "procedure": procedure,
             "remote_name": name,
             "remote_id": procedure["id"],
+            "deprecated": procedure.get("deprecated", False),
+            "deprecated_reason": self.parse_deprecation_reason(
+                procedure.get("deprecated_reason", "")
+            ),
         }
         if kind in ACCESSORS:
             property_name = self.parse_name(member)
@@ -528,10 +535,6 @@ class Generator(Generic[LanguageT]):
                     "getter": None,
                     "setter": None,
                     **self.parse_property_documentation(procedure),
-                    "deprecated": procedure.get("deprecated", False),
-                    "deprecated_reason": self.parse_deprecation_reason(
-                        procedure.get("deprecated_reason", "")
-                    ),
                 }
                 if class_name is not None:
                     owner["properties"][property_name]["inherited"] = self.is_inherited(
@@ -550,10 +553,6 @@ class Generator(Generic[LanguageT]):
                 "return_is_nullable": is_nullable(return_type),
                 "returns": returns_kind(return_type),
                 "documentation": self.parse_documentation(procedure["documentation"]),
-                "deprecated": procedure.get("deprecated", False),
-                "deprecated_reason": self.parse_deprecation_reason(
-                    procedure.get("deprecated_reason", "")
-                ),
             }
         )
         if kind == "procedure":
@@ -590,6 +589,18 @@ class Generator(Generic[LanguageT]):
 
     def parse_default_value(self, value, typ):
         return self.language.parse_default_value(value, typ)
+
+
+def _set_property_deprecation(prop):
+    """Set the deprecation of a property as a whole, which a language with one declaration
+    for both accessors gives the declaration: deprecated where every accessor is, for the
+    same reason. Each accessor also carries its own deprecation."""
+    accessors = [x for x in (prop["getter"], prop["setter"]) if x is not None]
+    reasons = {x["deprecated_reason"] for x in accessors}
+    prop["deprecated"] = all(x["deprecated"] for x in accessors) and len(reasons) == 1
+    prop["deprecated_reason"] = (
+        accessors[0]["deprecated_reason"] if prop["deprecated"] else ""
+    )
 
 
 def returns_kind(typ):

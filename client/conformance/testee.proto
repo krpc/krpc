@@ -567,7 +567,9 @@ message DeprecationSignals {
   // The server's name for the member, such as "DeprecatedProcedure", "DeprecatedProperty",
   // "DeprecatedEnum" or "DeprecatedEnum.ValueB", or empty for the service itself.
   string member = 2;
-  // The call that uses a procedure, method or property, for a testee that uses the member.
+  // The call that uses a procedure, method or property, for a testee that uses the member. A
+  // testee whose language warns at compile time reads the accessor of a property from it: the
+  // setter for a procedure named "set_X" or "Class_set_X", else the getter.
   Invoke invoke = 3;
   // Whether the test reads the reason in the signals. A testee whose language has no reason in a
   // signal replies with an UNSUPPORTED error.

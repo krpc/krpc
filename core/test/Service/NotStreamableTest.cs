@@ -57,15 +57,18 @@ namespace KRPC.Test.Service
         public void AttributeHasEffect ()
         {
             var service = typeof (TestServiceNotStreamable);
-            Assert.IsTrue (ScannerType.NotStreamableHasEffect (service.GetMethod ("NotStreamable")));
-            Assert.IsTrue (ScannerType.NotStreamableHasEffect (service.GetProperty ("Property")));
-            Assert.IsTrue (ScannerType.NotStreamableHasEffect (service.GetProperty ("GetterProperty").GetGetMethod ()));
-            Assert.IsTrue (ScannerType.NotStreamableHasEffect (service.GetMethod ("SetSetterMethodProperty")));
-            Assert.IsTrue (ScannerType.NotStreamableHasEffect (
+            Assert.IsTrue (ScannerType.MemberAttributesHaveEffect (service.GetMethod ("NotStreamable")));
+            Assert.IsTrue (ScannerType.MemberAttributesHaveEffect (service.GetProperty ("Property")));
+            Assert.IsTrue (ScannerType.MemberAttributesHaveEffect (service.GetProperty ("GetterProperty").GetGetMethod ()));
+            Assert.IsTrue (ScannerType.MemberAttributesHaveEffect (service.GetMethod ("SetSetterMethodProperty")));
+            Assert.IsTrue (ScannerType.MemberAttributesHaveEffect (
                 typeof (NotStreamableExtensions).GetMethod ("GetExtensionProperty")));
-            Assert.IsFalse (ScannerType.NotStreamableHasEffect (typeof (NotStreamableHelpers).GetMethod ("NotAnRPC")));
-            Assert.IsFalse (ScannerType.NotStreamableHasEffect (
+            Assert.IsFalse (ScannerType.MemberAttributesHaveEffect (typeof (NotStreamableHelpers).GetMethod ("NotAnRPC")));
+            Assert.IsFalse (ScannerType.MemberAttributesHaveEffect (
                 typeof (NotStreamableHelpers).GetProperty ("NotAnRPCProperty").GetGetMethod ()));
+            var field = typeof (TestService.TestStruct).GetProperty ("IntField");
+            Assert.IsFalse (ScannerType.MemberAttributesHaveEffect (field));
+            Assert.IsFalse (ScannerType.MemberAttributesHaveEffect (field.GetGetMethod ()));
         }
     }
 }

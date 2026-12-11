@@ -96,6 +96,54 @@ namespace KRPC.Test.Service
             StringAssert.Contains ("sets SetterId, but has no setter", exn.Message);
         }
 
+        [TestCase ("GetPropertyWithAGetterGameScene")]
+        [TestCase ("GetPropertyWithASetterGameScene")]
+        public void ExtensionPropertyAccessorGameScene (string method)
+        {
+            var service = ServiceWithTestClass ();
+            var exn = Assert.Throws<ServiceException> (
+                () => service.AddClassExtensionProperty (
+                    typeof(TestService.TestClass), typeof(InvalidExtensions).GetMethod (method)));
+            StringAssert.Contains ("sets its game scenes with GameScene", exn.Message);
+        }
+
+        [TestCase ("SetPropertyWithANullableFlag")]
+        [TestCase ("SetPropertyMarkedNullable")]
+        public void ExtensionPropertySetterMarkedNullable (string method)
+        {
+            var service = ServiceWithTestClass ();
+            var exn = Assert.Throws<ServiceException> (
+                () => service.AddClassExtensionProperty (
+                    typeof(TestService.TestClass), typeof(InvalidExtensions).GetMethod (method)));
+            StringAssert.Contains ("it marks its value parameter KRPCNullable", exn.Message);
+        }
+
+        [Test]
+        public void ExtensionPropertyAccessorsDisagreeOnNullability ()
+        {
+            var service = ServiceWithTestClass ();
+            var classType = typeof(TestService.TestClass);
+            var extensions = typeof(InvalidExtensions);
+            service.AddClassExtensionProperty (classType, extensions.GetMethod ("GetPropertyWithAMismatchedSetter"));
+            var exn = Assert.Throws<ServiceException> (
+                () => service.AddClassExtensionProperty (classType, extensions.GetMethod ("SetPropertyWithAMismatchedSetter")));
+            StringAssert.Contains ("differ in the property's type or its nullability", exn.Message);
+        }
+
+        [TestCase ("GetterGameSceneWithoutAGetter", "sets GetterGameScene, but has no getter")]
+        [TestCase ("SetterGameSceneWithoutASetter", "sets SetterGameScene, but has no setter")]
+        [TestCase ("NullableGetter", "a property's nullability is set on the property")]
+        [TestCase ("NullableGetterElementAndValue", "a property's nullability is set on the property")]
+        [TestCase ("NullableSetterValue", "a property's nullability is set on the property")]
+        [TestCase ("NullablePropertySetter", "a property's nullability is set on the property")]
+        public void InvalidPropertyAccessor (string property, string message)
+        {
+            var type = typeof(InvalidPropertyAccessors);
+            var exn = Assert.Throws<ServiceException> (
+                () => ValidationUtils.ValidateKRPCClassProperty (type, type.GetProperty (property)));
+            StringAssert.Contains (message, exn.Message);
+        }
+
         [Test]
         public void ExtensionPropertyAccessorPair ()
         {

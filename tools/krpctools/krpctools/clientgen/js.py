@@ -612,6 +612,16 @@ class JsGenerator(Generator[JsLanguage]):
             argument = self.ts_type(
                 self.as_type(setter["procedure"]["parameters"][-1]["type"]), True, True
             )
+            if not info["deprecated"] and (
+                getter["deprecated"] or setter["deprecated"]
+            ):
+                # Accessors deprecated apart each carry their own comment
+                documentation = self._server_documentation(documentation)
+                return self._member(
+                    documentation, ["get %s(): %s;" % (name, value)], getter
+                ) + self._member(
+                    documentation, ["set %s(value: %s);" % (name, argument)], setter
+                )
             if argument == value:
                 lines = ["%s: %s;" % (name, value)]
             else:
@@ -647,7 +657,7 @@ class JsGenerator(Generator[JsLanguage]):
                         "%s(): Promise<%s>;"
                         % (name, self._result_type(info["getter"]["procedure"]))
                     ],
-                    info,
+                    info["getter"],
                 )
             )
         if info["setter"] is not None:
@@ -658,7 +668,7 @@ class JsGenerator(Generator[JsLanguage]):
                 self._member(
                     info["setter_documentation"],
                     ["%s(value: %s): Promise<void>;" % (name, value)],
-                    info,
+                    info["setter"],
                 )
             )
         return result

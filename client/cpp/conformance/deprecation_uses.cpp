@@ -49,6 +49,10 @@ void uses(Connection& connection,                                               
           krpc::services::ConformanceService::Rectangle& rectangle) {       // setup
   test_service.deprecated_procedure(1);                                     // use: TestService.DeprecatedProcedure
   test_service.deprecated_property();                                       // use: TestService.DeprecatedProperty
+  test_service.set_deprecated_property("value");                            // use: TestService.DeprecatedProperty:set
+  test_service.deprecated_setter_property();                                // use: TestService.DeprecatedSetterProperty
+  test_service.set_deprecated_setter_property(1);                           // use: TestService.DeprecatedSetterProperty:set
+  test_service.set_deprecated_accessors_property(1);                        // use: TestService.DeprecatedAccessorsProperty:set
   (void)sizeof(TestService::DeprecatedClass);                               // use: TestService.DeprecatedClass
   deprecated_class.deprecated_method();                                     // use: TestService.DeprecatedClass.DeprecatedMethod
   deprecated_class.inherited_method();                                      // use: TestService.DeprecatedClass.InheritedMethod
@@ -90,6 +94,7 @@ void uses(Connection& connection,                                               
   test_service.float_to_string_call(1);                                     // use: TestService.FloatToString:call
   test_service.float_to_string_call_template();                             // use: TestService.FloatToString:template
   test_service.string_property();                                           // use: TestService.StringProperty
+  test_service.set_string_property("value");                                // use: TestService.StringProperty:set
   (void)sizeof(TestService::TestClass);                                     // use: TestService.TestClass
   (void)sizeof(TestService::TestEnum);                                      // use: TestService.TestEnum
   (void)TestService::TestEnum::value_a;                                     // use: TestService.TestEnum.ValueA

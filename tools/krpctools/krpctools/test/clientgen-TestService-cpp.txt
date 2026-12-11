@@ -635,6 +635,32 @@ class TestService : public ::krpc::RemoteService {
   ::std::string uint64_to_string(::std::uint64_t value);
 
   /**
+   * A property whose getter is available in fewer game scenes than its setter.
+   */
+  ::std::int32_t accessor_game_scenes_property();
+
+  /**
+   * A property whose getter is available in fewer game scenes than its setter.
+   */
+  void set_accessor_game_scenes_property(::std::int32_t value);
+
+  /**
+   * A deprecated property whose setter gives its own reason.
+   *
+   * \deprecated Use string_property instead.
+   */
+  [[deprecated("Use string_property instead.")]]
+  ::std::int32_t deprecated_accessors_property();
+
+  /**
+   * A deprecated property whose setter gives its own reason.
+   *
+   * \deprecated Set string_property instead.
+   */
+  [[deprecated("Set string_property instead.")]]
+  void set_deprecated_accessors_property(::std::int32_t value);
+
+  /**
    * Deprecated property documentation string.
    *
    * \deprecated Use string_property instead.
@@ -657,7 +683,10 @@ class TestService : public ::krpc::RemoteService {
 
   /**
    * A property whose setter alone is deprecated.
+   *
+   * \deprecated Use string_property instead.
    */
+  [[deprecated("Use string_property instead.")]]
   void set_deprecated_setter_property(::std::int32_t value);
 
   /**
@@ -975,13 +1004,21 @@ class TestService : public ::krpc::RemoteService {
 
   ::krpc::Call<::std::string> uint64_to_string_call(::std::uint64_t value);
 
+  ::krpc::Call<::std::int32_t> accessor_game_scenes_property_call();
+
+  ::krpc::Call<void> set_accessor_game_scenes_property_call(::std::int32_t value);
+
+  [[deprecated("Use string_property instead.")]] ::krpc::Call<::std::int32_t> deprecated_accessors_property_call();
+
+  [[deprecated("Set string_property instead.")]] ::krpc::Call<void> set_deprecated_accessors_property_call(::std::int32_t value);
+
   [[deprecated("Use string_property instead.")]] ::krpc::Call<::std::string> deprecated_property_call();
 
   [[deprecated("Use string_property instead.")]] ::krpc::Call<void> set_deprecated_property_call(::std::string value);
 
   ::krpc::Call<::std::int32_t> deprecated_setter_property_call();
 
-  ::krpc::Call<void> set_deprecated_setter_property_call(::std::int32_t value);
+  [[deprecated("Use string_property instead.")]] ::krpc::Call<void> set_deprecated_setter_property_call(::std::int32_t value);
 
   ::krpc::Call<::std::int32_t> level__call();
 
@@ -1267,13 +1304,21 @@ class TestService : public ::krpc::RemoteService {
 
   static ::krpc::CallTemplate uint64_to_string_call_template();
 
+  static ::krpc::CallTemplate accessor_game_scenes_property_call_template();
+
+  static ::krpc::CallTemplate set_accessor_game_scenes_property_call_template();
+
+  [[deprecated("Use string_property instead.")]] static ::krpc::CallTemplate deprecated_accessors_property_call_template();
+
+  [[deprecated("Set string_property instead.")]] static ::krpc::CallTemplate set_deprecated_accessors_property_call_template();
+
   [[deprecated("Use string_property instead.")]] static ::krpc::CallTemplate deprecated_property_call_template();
 
   [[deprecated("Use string_property instead.")]] static ::krpc::CallTemplate set_deprecated_property_call_template();
 
   static ::krpc::CallTemplate deprecated_setter_property_call_template();
 
-  static ::krpc::CallTemplate set_deprecated_setter_property_call_template();
+  [[deprecated("Use string_property instead.")]] static ::krpc::CallTemplate set_deprecated_setter_property_call_template();
 
   static ::krpc::CallTemplate level_call_template();
 
@@ -4722,6 +4767,34 @@ inline ::std::string TestService::uint64_to_string(::std::uint64_t value) {
   return _result;
 }
 
+inline ::std::int32_t TestService::accessor_game_scenes_property() {
+  auto _data = this->_connection.invoke("TestService", "get_AccessorGameScenesProperty", {}, ::krpc::Connection::Returns::value);
+  ::std::int32_t _result{};
+  ::krpc::decoder::decode_result(_result, _data, &this->_connection);
+  return _result;
+}
+
+inline void TestService::set_accessor_game_scenes_property(::std::int32_t value) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(value));
+  this->_connection.invoke("TestService", "set_AccessorGameScenesProperty", _args, ::krpc::Connection::Returns::value);
+}
+
+inline ::std::int32_t TestService::deprecated_accessors_property() {
+  auto _data = this->_connection.invoke("TestService", "get_DeprecatedAccessorsProperty", {}, ::krpc::Connection::Returns::value);
+  ::std::int32_t _result{};
+  ::krpc::decoder::decode_result(_result, _data, &this->_connection);
+  return _result;
+}
+
+inline void TestService::set_deprecated_accessors_property(::std::int32_t value) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(value));
+  this->_connection.invoke("TestService", "set_DeprecatedAccessorsProperty", _args, ::krpc::Connection::Returns::value);
+}
+
 inline ::std::string TestService::deprecated_property() {
   auto _data = this->_connection.invoke("TestService", "get_DeprecatedProperty", {}, ::krpc::Connection::Returns::value);
   ::std::string _result{};
@@ -5712,6 +5785,28 @@ inline ::krpc::Call<::std::string> TestService::uint64_to_string_call(::std::uin
   return ::krpc::Call<::std::string>(this->_connection, ::krpc::Connection::build_call("TestService", "UInt64ToString", _args));
 }
 
+inline ::krpc::Call<::std::int32_t> TestService::accessor_game_scenes_property_call() {
+  return ::krpc::Call<::std::int32_t>(this->_connection, ::krpc::Connection::build_call("TestService", "get_AccessorGameScenesProperty"));
+}
+
+inline ::krpc::Call<void> TestService::set_accessor_game_scenes_property_call(::std::int32_t value) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(value));
+  return ::krpc::Call<void>(this->_connection, ::krpc::Connection::build_call("TestService", "set_AccessorGameScenesProperty", _args));
+}
+
+inline ::krpc::Call<::std::int32_t> TestService::deprecated_accessors_property_call() {
+  return ::krpc::Call<::std::int32_t>(this->_connection, ::krpc::Connection::build_call("TestService", "get_DeprecatedAccessorsProperty"));
+}
+
+inline ::krpc::Call<void> TestService::set_deprecated_accessors_property_call(::std::int32_t value) {
+  ::std::vector<::krpc::encoder::Value> _args;
+  _args.reserve(1);
+  _args.push_back(::krpc::encoder::encode_arg(value));
+  return ::krpc::Call<void>(this->_connection, ::krpc::Connection::build_call("TestService", "set_DeprecatedAccessorsProperty", _args));
+}
+
 inline ::krpc::Call<::std::string> TestService::deprecated_property_call() {
   return ::krpc::Call<::std::string>(this->_connection, ::krpc::Connection::build_call("TestService", "get_DeprecatedProperty"));
 }
@@ -6321,6 +6416,22 @@ inline ::krpc::CallTemplate TestService::uint64_special_defaults_call_template()
 
 inline ::krpc::CallTemplate TestService::uint64_to_string_call_template() {
   return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "UInt64ToString"));
+}
+
+inline ::krpc::CallTemplate TestService::accessor_game_scenes_property_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "get_AccessorGameScenesProperty"));
+}
+
+inline ::krpc::CallTemplate TestService::set_accessor_game_scenes_property_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "set_AccessorGameScenesProperty"));
+}
+
+inline ::krpc::CallTemplate TestService::deprecated_accessors_property_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "get_DeprecatedAccessorsProperty"));
+}
+
+inline ::krpc::CallTemplate TestService::set_deprecated_accessors_property_call_template() {
+  return ::krpc::CallTemplate(::krpc::Connection::build_call("TestService", "set_DeprecatedAccessorsProperty"));
 }
 
 inline ::krpc::CallTemplate TestService::deprecated_property_call_template() {

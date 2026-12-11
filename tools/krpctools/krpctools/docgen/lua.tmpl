@@ -263,6 +263,4 @@
 {{ gendoc(x, './remarks') | indent }}
 {% endmacro %}
 
-{% macro deprecated(x) %}
-.. warning:: Deprecated.{% if x.deprecated_reason != '' %} {{ gendesc(x.deprecated_reason) }}{% endif %}
-{% endmacro %}
+{% from "deprecated.tmpl" import deprecated with context %}

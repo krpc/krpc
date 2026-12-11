@@ -58,6 +58,14 @@
    
       :Requires: |mod ModB|
 
+   .. function:: std::string trim()
+   .. function:: void set_trim(std::string value)
+
+      A property whose getter and setter require different mods.
+
+   
+      :Requires: getter: |mod ModA|; setter: |mod ModB|
+
 
 
 .. class:: Antenna

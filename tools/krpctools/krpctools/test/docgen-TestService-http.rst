@@ -9,6 +9,23 @@
 Service documentation string.
 
 
+.. http:get:: /test-service/accessor-game-scenes-property
+
+   A property whose getter is available in fewer game scenes than its setter.
+
+
+   :resjson int32 value:
+
+.. http:put:: /test-service/accessor-game-scenes-property
+
+   A property whose getter is available in fewer game scenes than its setter.
+
+
+   :reqjson int32 value: The new value.
+
+
+
+
 .. http:post:: /test-service/add-multiple-values
 
 
@@ -233,6 +250,27 @@ Service documentation string.
 
 
 
+.. http:get:: /test-service/deprecated-accessors-property
+
+   .. warning:: Deprecated. Use :http:get:`/test-service/string-property` instead.
+
+   A deprecated property whose setter gives its own reason.
+
+
+   :resjson int32 value:
+
+.. http:put:: /test-service/deprecated-accessors-property
+
+   .. warning:: Deprecated. Set :http:get:`/test-service/string-property` instead.
+
+   A deprecated property whose setter gives its own reason.
+
+
+   :reqjson int32 value: The new value.
+
+
+
+
 .. http:post:: /test-service/deprecated-procedure
 
    .. warning:: Deprecated. Use :http:post:`/test-service/float-to-string` instead.
@@ -290,6 +328,8 @@ Service documentation string.
    :resjson int32 value:
 
 .. http:put:: /test-service/deprecated-setter-property
+
+   .. warning:: Deprecated. Use :http:get:`/test-service/string-property` instead.
 
    A property whose setter alone is deprecated.
 

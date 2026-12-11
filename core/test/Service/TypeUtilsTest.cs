@@ -405,7 +405,7 @@ namespace KRPC.Test.Service
         {
             var serviceGameScene = AttributeUtils.GetServiceGameScene (service);
             var property = service.GetProperty(name);
-            Assert.AreEqual (gameScene, AttributeUtils.GetPropertyGameScene (property, serviceGameScene));
+            Assert.AreEqual (gameScene, AttributeUtils.GetPropertyGameScene (property, serviceGameScene, false));
         }
 
         [TestCase (typeof(TestService.TestClass), "TestService")]
@@ -446,7 +446,7 @@ namespace KRPC.Test.Service
         {
             var classGameScene = ClassGameScene (service, cls);
             var property = cls.GetProperty(name);
-            Assert.AreEqual (gameScene, AttributeUtils.GetPropertyGameScene (property, classGameScene));
+            Assert.AreEqual (gameScene, AttributeUtils.GetPropertyGameScene (property, classGameScene, false));
         }
 
         [TestCase (typeof(TestService.TestEnum), "TestService")]
@@ -558,6 +558,16 @@ namespace KRPC.Test.Service
             public int Field { get; set; }
         }
 
+        public struct StructWithANullableAccessor
+        {
+            [KRPCProperty]
+            public string Field {
+                [KRPCNullable]
+                get;
+                set;
+            }
+        }
+
         public struct StructWithANullableFieldThatCannotBeNull
         {
             [KRPCProperty (Nullable = true)]
@@ -578,6 +588,7 @@ namespace KRPC.Test.Service
         [TestCase (typeof(StructWithACallField))]
         [TestCase (typeof(StructWithCallsInAListField))]
         [TestCase (typeof(StructWithAMessageField))]
+        [TestCase (typeof(StructWithANullableAccessor))]
         public void InvalidStructFields (Type type)
         {
             Assert.Throws<ServiceException> (() => ValidationUtils.ValidateStructFields (type));

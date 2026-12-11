@@ -73,6 +73,19 @@ A service whose members require mods.
 
 
 
+.. function:: getTrim()
+              setTrim(value)
+
+   A property whose getter and setter require different mods.
+
+   :Property: Can be read or written
+   :rtype: ``string``
+   
+   :Requires: getter: |mod ModA|; setter: |mod ModB|
+
+
+
+
 
 .. class:: Antenna
 

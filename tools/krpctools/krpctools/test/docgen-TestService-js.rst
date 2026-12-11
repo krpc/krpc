@@ -10,6 +10,19 @@
 Service documentation string.
 
 
+.. function:: getAccessorGameScenesProperty()
+              setAccessorGameScenesProperty(value)
+
+   A property whose getter is available in fewer game scenes than its setter.
+
+   :Property: Can be read or written
+   :rtype: ``number``
+   :Game Scenes: getter: Flight; setter: All
+
+
+
+
+
 .. function:: addMultipleValues(x, y, z)
 
 
@@ -239,6 +252,22 @@ Service documentation string.
 
 
 
+.. function:: getDeprecatedAccessorsProperty()
+              setDeprecatedAccessorsProperty(value)
+
+   .. warning:: Deprecated (getter). Use :func:`TestService.getStringProperty` instead.
+
+   .. warning:: Deprecated (setter). Set :func:`TestService.getStringProperty` instead.
+
+   A deprecated property whose setter gives its own reason.
+
+   :Property: Can be read or written
+   :rtype: ``number``
+   
+
+
+
+
 .. function:: deprecatedProcedure(value)
 
    .. warning:: Deprecated. Use :func:`TestService.floatToString` instead.
@@ -283,6 +312,8 @@ Service documentation string.
 
 .. function:: getDeprecatedSetterProperty()
               setDeprecatedSetterProperty(value)
+
+   .. warning:: Deprecated (setter). Use :func:`TestService.getStringProperty` instead.
 
    A property whose setter alone is deprecated.
 

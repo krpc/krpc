@@ -105,6 +105,7 @@
     <Compile Include="Service\InvalidExtensions.cs" />
     <Compile Include="Service\InvalidInheritance.cs" />
     <Compile Include="Service\InvalidProcedureIds.cs" />
+    <Compile Include="Service\InvalidPropertyAccessors.cs" />
     <Compile Include="Service\InvalidPropertySetters.cs" />
     <Compile Include="Service\KRPC\KRPCTest.cs" />
     <Compile Include="Service\MessageAssert.cs" />
@@ -116,6 +117,7 @@
     <Compile Include="Service\ProcedureSignatureTest.cs" />
     <Compile Include="Service\ProcedureHandlerTest.cs" />
     <Compile Include="Service\ProcedureParameterTest.cs" />
+    <Compile Include="Service\PropertyAccessorsTest.cs" />
     <Compile Include="Service\RequiresModTest.cs" />
     <Compile Include="Service\ScannerTest.cs" />
     <Compile Include="Service\ServiceSignatureTest.cs" />

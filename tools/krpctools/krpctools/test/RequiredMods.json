@@ -157,6 +157,51 @@
             }
           ]
         }
+      },
+      {
+        "name": "Trim",
+        "type": {
+          "kind": "string",
+          "service": "",
+          "name": "",
+          "service_id": 0,
+          "id": 0,
+          "nullable": false,
+          "types": []
+        },
+        "documentation": "<doc>\n<summary>\nA property whose getter and setter require different mods.\n</summary>\n</doc>",
+        "getter": {
+          "procedure": "get_Trim",
+          "id": 11,
+          "game_scenes": [],
+          "deprecated": false,
+          "deprecated_reason": "",
+          "multi_tick": false,
+          "not_streamable": false,
+          "required_mods": [
+            {
+              "mods": [
+                "ModA"
+              ]
+            }
+          ]
+        },
+        "setter": {
+          "procedure": "set_Trim",
+          "id": 12,
+          "game_scenes": [],
+          "deprecated": false,
+          "deprecated_reason": "",
+          "multi_tick": false,
+          "not_streamable": false,
+          "required_mods": [
+            {
+              "mods": [
+                "ModB"
+              ]
+            }
+          ]
+        }
       }
     ],
     "classes": [

@@ -76,7 +76,7 @@ object takes the identifier as ``(id)``.
 {% if x.getter != None %}
 .. http:get:: {{ domain.path(x) }}
 
-{{ description(x) }}
+{{ description(x, x.getter) }}
 {% if x.member_type == 'class_property' %}
 {{ object_parameter(x) }}
 {% endif %}
@@ -92,7 +92,7 @@ object takes the identifier as ``(id)``.
 {% if x.setter != None %}
 .. http:put:: {{ domain.path(x) }}
 
-{{ description(x) }}
+{{ description(x, x.setter) }}
 {% if x.member_type == 'class_property' %}
 {{ object_parameter(x) }}
 {% endif %}
@@ -136,8 +136,9 @@ object takes the identifier as ``(id)``.
 {% endif %}
 {% endmacro %}
 
-{% macro description(x) %}
-{% if x.deprecated %}{{ deprecated(x) | indent }}
+{% macro description(x, accessor=None) %}
+{% set deprecation = accessor or x %}
+{% if deprecation.deprecated %}{{ deprecated(deprecation) | indent }}
 
 {% endif %}
 {{ gendoc(x.documentation) | indent }}
@@ -233,6 +234,4 @@ Passed and returned as an object with these fields:
 {{ gendoc(x, './remarks') | indent }}
 {% endmacro %}
 
-{% macro deprecated(x) %}
-.. warning:: Deprecated.{% if x.deprecated_reason != '' %} {{ gendesc(x.deprecated_reason) }}{% endif %}
-{% endmacro %}
+{% from "deprecated.tmpl" import deprecated with context %}

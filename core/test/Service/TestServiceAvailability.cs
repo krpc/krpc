@@ -29,6 +29,15 @@ namespace KRPC.Test.Service
         [KRPCProperty]
         public int Label { get; set; }
 
+        // A getter that takes the class's scenes, and a setter available in every scene
+        [KRPCProperty (SetterGameScene = GameScene.All)]
+        public int Setting { get; set; }
+
+        // A getter available in the editor in place of the property's scenes, and a setter that
+        // takes the property's
+        [KRPCProperty (GameScene = GameScene.SpaceCenter, GetterGameScene = GameScene.Editor)]
+        public int Reading { get; set; }
+
         [KRPCMethod]
         public void Other (AvailabilityBase other)
         {

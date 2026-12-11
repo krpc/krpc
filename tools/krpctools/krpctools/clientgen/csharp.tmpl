@@ -1,3 +1,5 @@
+{% macro accessor_obsolete(property, accessor) %}{% if accessor.deprecated and not property.deprecated %}            [global::System.Obsolete{% if accessor.deprecated_reason %} ("{{ accessor.deprecated_reason | string_literal }}"){% endif %}]
+{% endif %}{% endmacro %}
 {% macro args(parameters) %}
 var _args = new global::Google.Protobuf.ByteString[] {
 {% for x in parameters %}
@@ -136,13 +138,13 @@ namespace KRPC.Client.Services.{{ service_name }}
         {% endif %}
         public {{ property.type }} {{ property_name }} {
         {% if property.getter %}
-            get {
+{{ accessor_obsolete(property, property.getter) }}            get {
 {{ call(service_name, property.getter.remote_name, true, false, returns=property.getter.returns) | indent(width=16) }}
 {{ return(property.type, property.return_spec, property.return_is_nullable) | indent(width=16) }}
             }
         {% endif %}
         {% if property.setter %}
-            set {
+{{ accessor_obsolete(property, property.setter) }}            set {
 {{ args([{'name': 'value', 'name_value': 'value', 'type': property.type, 'spec': property.return_spec}]) | indent(width=16) }}
 {{ call(service_name, property.setter.remote_name, false, true) | indent(width=16) }}
             }
@@ -437,14 +439,14 @@ namespace KRPC.Client.Services.{{ service_name }}
         {% endif %}
         public {{ property.type }} {{ property_name }} {
         {% if property.getter %}
-            get {
+{{ accessor_obsolete(property, property.getter) }}            get {
 {{ args([{'name': 'this', 'name_value': 'this', 'type': service_name+'.'+class_name, 'spec': cls.spec }]) | indent(width=16) }}
 {{ call(service_name, property.getter.remote_name, true, true, returns=property.getter.returns) | indent(width=16) }}
 {{ return(property.type, property.return_spec, property.return_is_nullable) | indent(width=16) }}
             }
         {% endif %}
         {% if property.setter %}
-            set {
+{{ accessor_obsolete(property, property.setter) }}            set {
 {{ args([{'name': 'this', 'name_value': 'this', 'type': service_name+'.'+class_name, 'spec': cls.spec }, {'name': 'value', 'name_value': 'value', 'type': property.type, 'spec': property.return_spec}]) | indent(width=16) }}
 {{ call(service_name, property.setter.remote_name, false, true) | indent(width=16) }}
             }

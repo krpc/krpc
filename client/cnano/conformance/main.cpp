@@ -112,6 +112,11 @@ const std::map<std::pair<uint32_t, uint32_t>, ExceptionName> kExceptions = {
                                KRPC_EXCEPTION_TESTSERVICE_CUSTOMEXCEPTION),
 };
 
+/** Whether a procedure is a property's setter, named set_X or Class_set_X. */
+bool is_setter(const std::string& procedure) {
+  return procedure.rfind("set_", 0) == 0 || procedure.find("_set_") != std::string::npos;
+}
+
 /** The name of an error code, the testee's native type for an error with no exception. */
 std::string code_name(krpc_error_t code) {
   switch (code) {
@@ -306,7 +311,10 @@ class Testee {
         if (member.find("Exception") != std::string::npos)
           throw Unsupported("An exception has no C type");
         if (signals.member().empty()) throw Unsupported("A service has no C type");
-        if (!signals.use().empty()) member += ":" + signals.use();
+        if (!signals.use().empty())
+          member += ":" + signals.use();
+        else if (is_setter(signals.invoke().procedure()))
+          member += ":set";
         auto* list = reply->mutable_value()->mutable_list();
         for (const auto& signal : kDeprecationSignals.at(member))
           list->add_items()->set_string(signal);

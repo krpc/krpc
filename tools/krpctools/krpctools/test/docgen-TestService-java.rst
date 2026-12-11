@@ -8,6 +8,14 @@
 
    Service documentation string.
 
+   .. method:: int getAccessorGameScenesProperty()
+
+   .. method:: void setAccessorGameScenesProperty(int value)
+
+      A property whose getter is available in fewer game scenes than its setter.
+
+      :Game Scenes: getter: Flight; setter: All
+
    .. method:: String addMultipleValues(float x, int y, long z)
 
 
@@ -143,6 +151,18 @@
       :param String name:
    
 
+   .. method:: int getDeprecatedAccessorsProperty()
+
+   .. method:: void setDeprecatedAccessorsProperty(int value)
+
+      .. warning:: Deprecated (getter). Use :meth:`TestService.getStringProperty()` instead.
+
+      .. warning:: Deprecated (setter). Set :meth:`TestService.getStringProperty()` instead.
+
+      A deprecated property whose setter gives its own reason.
+
+   
+
    .. method:: String deprecatedProcedure(float value)
 
       .. warning:: Deprecated. Use :meth:`TestService.floatToString(float)` instead.
@@ -174,6 +194,8 @@
    .. method:: int getDeprecatedSetterProperty()
 
    .. method:: void setDeprecatedSetterProperty(int value)
+
+      .. warning:: Deprecated (setter). Use :meth:`TestService.getStringProperty()` instead.
 
       A property whose setter alone is deprecated.
 

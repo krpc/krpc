@@ -217,9 +217,9 @@ namespace KRPC.Service.Scanner
             AddProcedure (new ProcedureSignature (
                 Name, isSetter ? ProcedureKind.Setter : ProcedureKind.Getter, null, property.Name,
                 AttributeUtils.GetPropertyId (property, isSetter), property.GetDocumentation (), handler,
-                AttributeUtils.GetPropertyGameScene(property, gameScene),
+                AttributeUtils.GetPropertyGameScene(property, gameScene, isSetter),
                 deprecated, deprecatedReason,
-                requiredMod: GetPropertyRequiredMod (property),
+                requiredMod: GetPropertyRequiredMod (property, method),
                 notStreamable: AttributeUtils.GetPropertyNotStreamable (property, method)));
         }
 
@@ -241,14 +241,13 @@ namespace KRPC.Service.Scanner
         }
 
         /// <summary>
-        /// The mod integrations a property of the service requires. The Available property
-        /// reports whether the mod is present, so it is exempt.
+        /// The mod integrations an accessor of a property of the service requires. The Available
+        /// property reports whether the mod is present, so it is exempt.
         /// </summary>
-        ModRequirement GetPropertyRequiredMod (PropertyInfo property)
+        ModRequirement GetPropertyRequiredMod (PropertyInfo property, MethodInfo accessor)
         {
-            if (property.Name == "Available" && !Reflection.GetAttributes<KRPCRequiresModAttribute> (property).Any ())
-                return null;
-            return AttributeUtils.GetPropertyRequiredMod (property, DeclaredRequiredMods);
+            var inherited = property.Name == "Available" ? null : DeclaredRequiredMods;
+            return AttributeUtils.GetPropertyRequiredMod (property, accessor, inherited);
         }
 
         /// <summary>
@@ -377,9 +376,9 @@ namespace KRPC.Service.Scanner
                 Name, isSetter ? ProcedureKind.Setter : ProcedureKind.Getter, cls, property.Name,
                 AttributeUtils.GetClassPropertyId (classType, property, isSetter),
                 property.GetDocumentation (), handler,
-                AttributeUtils.GetPropertyGameScene(property, Classes [cls].GameScene),
+                AttributeUtils.GetPropertyGameScene(property, Classes [cls].GameScene, isSetter),
                 deprecated, deprecatedReason,
-                requiredMod: AttributeUtils.GetPropertyRequiredMod (property, Classes [cls].RequiredMods),
+                requiredMod: AttributeUtils.GetPropertyRequiredMod (property, method, Classes [cls].RequiredMods),
                 notStreamable: AttributeUtils.GetPropertyNotStreamable (property, method)));
         }
 
@@ -406,7 +405,7 @@ namespace KRPC.Service.Scanner
             var isSetter = TypeUtils.IsAnExtensionPropertySetter (method);
             var property = TypeUtils.GetExtensionPropertyName (method);
             var kind = isSetter ? ProcedureKind.Setter : ProcedureKind.Getter;
-            CheckOtherAccessor (ProcedureSignature.EncodeName (OtherAccessor (kind), cls, property), method);
+            CheckOtherAccessor (OtherAccessorName (kind, cls, property), method);
             return AddExtensionProcedure (kind, classType, property, AttributeUtils.GetPropertyId (method, isSetter), method);
         }
 
@@ -456,18 +455,17 @@ namespace KRPC.Service.Scanner
             // An accessor takes the other accessor of its property with it
             var procedure = Procedures [procedureName];
             if (procedure.IsProperty)
-                duplicateProcedures.Add (ProcedureSignature.EncodeName (
-                    OtherAccessor (procedure.Kind), procedure.ClassName, procedure.MemberName));
+                duplicateProcedures.Add (OtherAccessorName (procedure.Kind, procedure.ClassName, procedure.MemberName));
         }
 
-        // The getter of a setter, and the setter of a getter
-        static ProcedureKind OtherAccessor (ProcedureKind kind)
+        // The procedure name of the getter of a setter, and of the setter of a getter
+        static string OtherAccessorName (ProcedureKind kind, string cls, string property)
         {
             switch (kind) {
             case ProcedureKind.Getter:
-                return ProcedureKind.Setter;
+                return ProcedureSignature.EncodeName (ProcedureKind.Setter, cls, property);
             case ProcedureKind.Setter:
-                return ProcedureKind.Getter;
+                return ProcedureSignature.EncodeName (ProcedureKind.Getter, cls, property);
             default:
                 throw new ArgumentException (kind + " is not a property accessor");
             }
@@ -481,7 +479,7 @@ namespace KRPC.Service.Scanner
         {
             var gameScene = kind == ProcedureKind.Method
                 ? AttributeUtils.GetMethodGameScene (method, cls.GameScene)
-                : AttributeUtils.GetPropertyGameScene (method, cls.GameScene);
+                : AttributeUtils.GetPropertyGameScene (method, cls.GameScene, kind == ProcedureKind.Setter);
             var requiredMods = AttributeUtils.GetRequiredMod (
                 method, AttributeUtils.GetRequiredMod (method.DeclaringType, cls.RequiredMods));
             return new Availability (gameScene, requiredMods);
@@ -501,13 +499,32 @@ namespace KRPC.Service.Scanner
             var procedureName = ProcedureSignature.EncodeName (kind, cls, member);
             if (Procedures.ContainsKey (procedureName))
                 throw Clash (procedureName, method);
-            AddProcedure (new ProcedureSignature (
+            var procedure = new ProcedureSignature (
                 Name, kind, cls, member, id, documentation, handler,
                 availability.GameScene, deprecated, deprecatedReason,
                 requiredMod: availability.RequiredMods,
-                notStreamable: AttributeUtils.GetNotStreamable (method)));
+                notStreamable: AttributeUtils.GetNotStreamable (method));
+            if (procedure.IsProperty)
+                CheckAccessorTypes (procedure, method);
+            AddProcedure (procedure);
             extensionMembers [procedureName] = method.DeclaringType;
             return procedureName;
+        }
+
+        /// <summary>
+        /// Check that the given accessor of an extension property and the other accessor, if the
+        /// class has it, agree on the property's type and its nullability.
+        /// </summary>
+        void CheckAccessorTypes (ProcedureSignature accessor, MethodInfo method)
+        {
+            ProcedureSignature other;
+            if (!Procedures.TryGetValue (OtherAccessorName (accessor.Kind, accessor.ClassName, accessor.MemberName), out other))
+                return;
+            if (!accessor.ValueSpec.Equals (other.ValueSpec))
+                throw new ServiceException (
+                    "Extension property " + method.DeclaringType + "." + method.Name + " and the other accessor of " +
+                    Name + "." + accessor.ClassName + "." + accessor.MemberName +
+                    " differ in the property's type or its nullability");
         }
     }
 }

@@ -9,6 +9,15 @@
 Service documentation string.
 
 
+.. attribute:: accessor_game_scenes_property: number
+
+   A property whose getter is available in fewer game scenes than its setter.
+
+   :Attribute: Can be read or written
+
+
+
+
 .. staticmethod:: add_multiple_values(x: number, y: number, z: number): string
 
 
@@ -165,6 +174,19 @@ Service documentation string.
 
 
 
+.. attribute:: deprecated_accessors_property: number
+
+   .. warning:: Deprecated (getter). Use :attr:`TestService.string_property` instead.
+
+   .. warning:: Deprecated (setter). Set :attr:`TestService.string_property` instead.
+
+   A deprecated property whose setter gives its own reason.
+
+   :Attribute: Can be read or written
+
+
+
+
 .. staticmethod:: deprecated_procedure(value: number): string
 
    .. warning:: Deprecated. Use :meth:`TestService.float_to_string` instead.
@@ -197,6 +219,8 @@ Service documentation string.
 
 
 .. attribute:: deprecated_setter_property: number
+
+   .. warning:: Deprecated (setter). Use :attr:`TestService.string_property` instead.
 
    A property whose setter alone is deprecated.
 

@@ -126,12 +126,28 @@ namespace KRPC.Service
         }
 
         /// <summary>
-        /// Check that a property sets an id only for an accessor it has.
+        /// Check the accessors of a KRPCProperty of a service or a class: its settings name only
+        /// accessors it has, and no accessor sets its own nullability.
         /// </summary>
-        static void ValidatePropertyIds (MemberInfo property, bool hasGetter, bool hasSetter)
+        static void ValidatePropertyAccessors (PropertyInfo property)
+        {
+            var setter = GetPropertySetter (property);
+            ValidatePropertyAccessors (property, property.GetGetMethod () != null, setter != null);
+            ValidateAccessorsNotNullable (property, property.GetAccessors (true).Concat (new [] { setter }));
+        }
+
+        /// <summary>
+        /// Check that a property sets an id or a game scene only for an accessor it has.
+        /// </summary>
+        static void ValidatePropertyAccessors (MemberInfo property, bool hasGetter, bool hasSetter)
         {
             var attribute = Reflection.GetAttribute<KRPCPropertyAttribute> (property);
-            ValidateAccessorIds ("KRPCProperty " + property, attribute.GetterId, attribute.SetterId, hasGetter, hasSetter);
+            var context = "KRPCProperty " + property;
+            ValidateAccessorIds (context, attribute.GetterId, attribute.SetterId, hasGetter, hasSetter);
+            if (attribute.GetterGameScene != GameScene.Inherit && !hasGetter)
+                throw new ServiceException (context + " sets GetterGameScene, but has no getter");
+            if (attribute.SetterGameScene != GameScene.Inherit && !hasSetter)
+                throw new ServiceException (context + " sets SetterGameScene, but has no setter");
         }
 
         /// <summary>
@@ -197,6 +213,28 @@ namespace KRPC.Service
                     (isStatic ? " static" : " non-static") + ", take a " + valueType +
                     ", return an Operation, and be no KRPCProcedure or KRPCMethod");
             return method;
+        }
+
+        /// <summary>
+        /// Check that no accessor of a property, KRPCPropertySetter method included, carries
+        /// KRPCNullable on itself or its parameters. The two accessors share the nullability the
+        /// property sets.
+        /// </summary>
+        static void ValidateAccessorsNotNullable (PropertyInfo property, IEnumerable<MethodInfo> accessors)
+        {
+            foreach (var accessor in accessors.Where (x => x != null)) {
+                if (IsMarkedNullable (accessor))
+                    throw new ServiceException (
+                        "KRPCNullable on " + accessor + " of KRPCProperty " + property.DeclaringType + "." + property.Name +
+                        "; a property's nullability is set on the property, for both accessors");
+            }
+        }
+
+        // Whether KRPCNullable is on the method or one of its parameters
+        static bool IsMarkedNullable (MethodInfo method)
+        {
+            return AttributeUtils.GetNullablePaths (method).Any () ||
+                method.GetParameters ().Any (x => AttributeUtils.GetNullablePaths (x).Any ());
         }
 
         /// <summary>
@@ -300,7 +338,7 @@ namespace KRPC.Service
             var declaringType = property.DeclaringType;
             if (declaringType == null || !Reflection.HasAttribute<KRPCServiceAttribute> (declaringType))
                 throw new ServiceException ("KRPCProperty " + property + " is not declared inside a KRPCService");
-            ValidatePropertyIds (property, property.GetGetMethod () != null, GetPropertySetter (property) != null);
+            ValidatePropertyAccessors (property);
         }
 
         /// <summary>
@@ -409,9 +447,10 @@ namespace KRPC.Service
         /// 2. Every property marked as a field must be a public instance property with both a
         ///    getter and a setter, so that a value can be both read and constructed
         /// 3. Every field must have a valid kRPC type
-        /// 4. A field must not be restricted to a game scene
-        /// 5. There must be at least one field
-        /// 6. The structure may contain itself only through a list
+        /// 4. A field must not set a game scene or an id, for itself or an accessor
+        /// 5. An accessor of a field must not carry KRPCNullable
+        /// 6. There must be at least one field
+        /// 7. The structure may contain itself only through a list
         /// </summary>
         public static void ValidateStructFields (Type type)
         {
@@ -428,10 +467,13 @@ namespace KRPC.Service
                 if (TypeUtils.HoldsACall (property.PropertyType))
                     throw new ServiceException ("KRPCStruct " + type + " field " + property.Name + " holds a call, which a struct field cannot");
                 var propertyAttribute = Reflection.GetAttribute<KRPCPropertyAttribute> (property);
-                if (propertyAttribute.GameScene != GameScene.Inherit)
+                if (propertyAttribute.GameScene != GameScene.Inherit ||
+                    propertyAttribute.GetterGameScene != GameScene.Inherit ||
+                    propertyAttribute.SetterGameScene != GameScene.Inherit)
                     throw new ServiceException ("KRPCStruct " + type + " field " + property.Name + " sets a game scene, which struct fields cannot do");
                 if (propertyAttribute.GetterId != 0 || propertyAttribute.SetterId != 0)
                     throw new ServiceException ("KRPCStruct " + type + " field " + property.Name + " sets an id, which struct fields cannot do");
+                ValidateAccessorsNotNullable (property, property.GetAccessors (true));
             }
             if (TypeUtils.GetStructFields (type).Count == 0)
                 throw new ServiceException ("KRPCStruct " + type + " does not have any fields");
@@ -528,7 +570,7 @@ namespace KRPC.Service
             var declaringType = property.DeclaringType;
             if (declaringType == null || !declaringType.IsAssignableFrom (cls))
                 throw new ServiceException ("KRPCProperty " + property + " is not declared inside a KRPCClass");
-            ValidatePropertyIds (property, property.GetGetMethod () != null, GetPropertySetter (property) != null);
+            ValidatePropertyAccessors (property);
         }
 
         /// <summary>
@@ -571,6 +613,8 @@ namespace KRPC.Service
         /// 4. A getter must take only the instance and return a value
         /// 5. A setter must take the instance and the value to set, and return nothing or an
         ///    operation
+        /// 6. Must set its game scenes with GameScene, as the method is one accessor
+        /// 7. A setter sets its nullability on its value parameter
         /// </summary>
         public static void ValidateKRPCExtensionProperty (MethodInfo method)
         {
@@ -586,7 +630,16 @@ namespace KRPC.Service
                 throw new ServiceException ("KRPCProperty " + method + " is not a property setter; it must take the value to set and return nothing or an Operation");
             if (!isSetter && !(numParameters == 1 && method.ReturnType != typeof(void)))
                 throw new ServiceException ("KRPCProperty " + method + " is not a property getter; it must take no arguments and return a value");
-            ValidatePropertyIds (method, !isSetter, isSetter);
+            var attribute = Reflection.GetAttribute<KRPCPropertyAttribute> (method);
+            if (attribute.GetterGameScene != GameScene.Inherit || attribute.SetterGameScene != GameScene.Inherit)
+                throw new ServiceException (
+                    "KRPCProperty " + method + " sets GetterGameScene or SetterGameScene; " +
+                    "the method of an extension property sets its game scenes with GameScene");
+            if (isSetter && (attribute.Nullable || AttributeUtils.GetNullablePaths (method).Any ()))
+                throw new ServiceException (
+                    "KRPCProperty " + method + " is a setter that sets Nullable or KRPCNullable on itself; " +
+                    "it marks its value parameter KRPCNullable");
+            ValidatePropertyAccessors (method, !isSetter, isSetter);
         }
 
         /// <summary>

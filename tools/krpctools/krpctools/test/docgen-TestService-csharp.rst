@@ -8,6 +8,12 @@
 
    Service documentation string.
 
+   .. property:: int AccessorGameScenesProperty { get; set; }
+
+      A property whose getter is available in fewer game scenes than its setter.
+
+      :Game Scenes: getter: Flight; setter: All
+
    .. function:: string AddMultipleValues(float x, int y, long z)
 
 
@@ -189,6 +195,16 @@
 
    
 
+   .. property:: int DeprecatedAccessorsProperty { get; set; }
+
+      .. warning:: Deprecated (getter). Use :prop:`TestService.StringProperty <TestService.TestService.StringProperty>` instead.
+
+      .. warning:: Deprecated (setter). Set :prop:`TestService.StringProperty <TestService.TestService.StringProperty>` instead.
+
+      A deprecated property whose setter gives its own reason.
+
+   
+
    .. function:: string DeprecatedProcedure(float value)
 
       .. warning:: Deprecated. Use :meth:`TestService.FloatToString <TestService.TestService.FloatToString>` instead.
@@ -222,6 +238,8 @@
    
 
    .. property:: int DeprecatedSetterProperty { get; set; }
+
+      .. warning:: Deprecated (setter). Use :prop:`TestService.StringProperty <TestService.TestService.StringProperty>` instead.
 
       A property whose setter alone is deprecated.
 

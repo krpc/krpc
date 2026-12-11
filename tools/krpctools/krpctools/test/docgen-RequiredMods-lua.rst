@@ -67,6 +67,17 @@ A service whose members require mods.
 
 
 
+.. attribute:: trim: string
+
+   A property whose getter and setter require different mods.
+
+   :Attribute: Can be read or written
+
+   :Requires: getter: |mod ModA|; setter: |mod ModB|
+
+
+
+
 
 .. class:: Antenna
 

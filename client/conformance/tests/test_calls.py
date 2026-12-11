@@ -366,6 +366,24 @@ def test_deprecated_property(connected, procedure, args):
 
 
 @should
+@pytest.mark.parametrize(
+    ("procedure", "args", "deprecated"),
+    [
+        ("get_DeprecatedSetterProperty", (), False),
+        ("set_DeprecatedSetterProperty", (values.sint32(1),), True),
+    ],
+    ids=["getter", "setter"],
+)
+def test_deprecated_accessor(connected, procedure, args, deprecated):
+    """A client signals the use of a property's deprecated accessor, and not of its other
+    accessor."""
+    signals = connected.deprecation_signals(
+        "TestService", "DeprecatedSetterProperty", procedure, *args
+    )
+    assert bool(signals) == deprecated
+
+
+@should
 def test_deprecated_class(connected):
     """A client signals a use of a deprecated class."""
     assert connected.deprecation_signals("TestService", "DeprecatedClass")
@@ -610,6 +628,19 @@ def test_deprecated_reason_of_member(connected):
         reason=True,
     )
     assert_reason(signals, "getvalue")
+
+
+@should
+def test_deprecated_reason_of_accessor(connected):
+    """An accessor with a reason of its own keeps it, in a deprecated property."""
+    signals = connected.deprecation_signals(
+        "TestService",
+        "DeprecatedAccessorsProperty",
+        "set_DeprecatedAccessorsProperty",
+        values.sint32(1),
+        reason=True,
+    )
+    assert_reason(signals, "set stringproperty instead")
 
 
 @should

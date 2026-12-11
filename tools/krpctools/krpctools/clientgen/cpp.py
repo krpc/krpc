@@ -72,8 +72,8 @@ class CppGenerator(Generator[CppLanguage]):
                     ),
                     "returns": info["getter"]["returns"],
                     "documentation": info["documentation"],
-                    "deprecated": info["deprecated"],
-                    "deprecated_reason": info["deprecated_reason"],
+                    "deprecated": info["getter"]["deprecated"],
+                    "deprecated_reason": info["getter"]["deprecated_reason"],
                 }
             if info["setter"]:
                 properties["set_" + name] = {
@@ -85,8 +85,8 @@ class CppGenerator(Generator[CppLanguage]):
                     "return_set_client": False,
                     "returns": "value",
                     "documentation": info["setter_documentation"],
-                    "deprecated": info["deprecated"],
-                    "deprecated_reason": info["deprecated_reason"],
+                    "deprecated": info["setter"]["deprecated"],
+                    "deprecated_reason": info["setter"]["deprecated_reason"],
                 }
 
         for class_info in context["classes"].values():
@@ -108,8 +108,8 @@ class CppGenerator(Generator[CppLanguage]):
                         ),
                         "returns": info["getter"]["returns"],
                         "documentation": info["documentation"],
-                        "deprecated": info["deprecated"],
-                        "deprecated_reason": info["deprecated_reason"],
+                        "deprecated": info["getter"]["deprecated"],
+                        "deprecated_reason": info["getter"]["deprecated_reason"],
                     }
                 if info["setter"]:
                     class_properties["set_" + name] = {
@@ -124,8 +124,8 @@ class CppGenerator(Generator[CppLanguage]):
                         "return_set_client": False,
                         "returns": "value",
                         "documentation": info["setter_documentation"],
-                        "deprecated": info["deprecated"],
-                        "deprecated_reason": info["deprecated_reason"],
+                        "deprecated": info["setter"]["deprecated"],
+                        "deprecated_reason": info["setter"]["deprecated_reason"],
                     }
             class_info["properties"] = class_properties
 

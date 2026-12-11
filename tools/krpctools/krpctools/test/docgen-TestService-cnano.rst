@@ -7,6 +7,17 @@
 Service documentation string.
 
 
+.. function:: krpc_error_t krpc_TestService_AccessorGameScenesProperty(krpc_connection_t connection, int32_t * returnValue)
+.. function:: krpc_error_t krpc_TestService_set_AccessorGameScenesProperty(krpc_connection_t connection, int32_t value)
+
+   A property whose getter is available in fewer game scenes than its setter.
+
+   :Game Scenes: getter: Flight; setter: All
+
+
+
+
+
 .. function:: krpc_error_t krpc_TestService_AddMultipleValues(krpc_connection_t connection, char * * returnValue, float x, int32_t y, int64_t z)
 
 
@@ -242,6 +253,20 @@ Service documentation string.
 
 
 
+.. function:: krpc_error_t krpc_TestService_DeprecatedAccessorsProperty(krpc_connection_t connection, int32_t * returnValue)
+.. function:: krpc_error_t krpc_TestService_set_DeprecatedAccessorsProperty(krpc_connection_t connection, int32_t value)
+
+   .. warning:: Deprecated (getter). Use :func:`krpc_TestService_StringProperty` instead.
+
+   .. warning:: Deprecated (setter). Set :func:`krpc_TestService_StringProperty` instead.
+
+   A deprecated property whose setter gives its own reason.
+
+   
+
+
+
+
 .. function:: krpc_error_t krpc_TestService_DeprecatedProcedure(krpc_connection_t connection, char * * returnValue, float value)
 
    .. warning:: Deprecated. Use :func:`krpc_TestService_FloatToString` instead.
@@ -286,6 +311,8 @@ Service documentation string.
 
 .. function:: krpc_error_t krpc_TestService_DeprecatedSetterProperty(krpc_connection_t connection, int32_t * returnValue)
 .. function:: krpc_error_t krpc_TestService_set_DeprecatedSetterProperty(krpc_connection_t connection, int32_t value)
+
+   .. warning:: Deprecated (setter). Use :func:`krpc_TestService_StringProperty` instead.
 
    A property whose setter alone is deprecated.
 

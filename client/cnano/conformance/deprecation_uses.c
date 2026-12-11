@@ -8,6 +8,7 @@
 
 void uses(krpc_connection_t connection,                                                 // setup
           char ** text,                                                                 // setup
+          int32_t * number,                                                             // setup
           krpc_schema_ProcedureCall * call,                                             // setup
           krpc_TestService_DeprecatedClass_t deprecated_class,                          // setup
           krpc_TestService_DeprecatedStruct_t * deprecated_struct,                      // setup
@@ -17,6 +18,10 @@ void uses(krpc_connection_t connection,                                         
           krpc_ConformanceService_Rectangle_t rectangle) {                              // setup
   krpc_TestService_DeprecatedProcedure(connection, text, 1);                            // use: TestService.DeprecatedProcedure
   krpc_TestService_DeprecatedProperty(connection, text);                                // use: TestService.DeprecatedProperty
+  krpc_TestService_set_DeprecatedProperty(connection, "value");                         // use: TestService.DeprecatedProperty:set
+  krpc_TestService_DeprecatedSetterProperty(connection, number);                        // use: TestService.DeprecatedSetterProperty
+  krpc_TestService_set_DeprecatedSetterProperty(connection, 1);                         // use: TestService.DeprecatedSetterProperty:set
+  krpc_TestService_set_DeprecatedAccessorsProperty(connection, 1);                      // use: TestService.DeprecatedAccessorsProperty:set
   (void)sizeof(krpc_TestService_DeprecatedClass_t);                                     // use: TestService.DeprecatedClass
   krpc_TestService_DeprecatedClass_DeprecatedMethod(connection, text, deprecated_class);  // use: TestService.DeprecatedClass.DeprecatedMethod
   krpc_TestService_DeprecatedClass_InheritedMethod(connection, text, deprecated_class);   // use: TestService.DeprecatedClass.InheritedMethod
@@ -50,6 +55,7 @@ void uses(krpc_connection_t connection,                                         
   krpc_TestService_FloatToString_call(call, 1);                                         // use: TestService.FloatToString:call
   krpc_TestService_FloatToString_call_template(call);                                   // use: TestService.FloatToString:template
   krpc_TestService_StringProperty(connection, text);                                    // use: TestService.StringProperty
+  krpc_TestService_set_StringProperty(connection, "value");                             // use: TestService.StringProperty:set
   (void)sizeof(krpc_TestService_TestClass_t);                                           // use: TestService.TestClass
   (void)sizeof(krpc_TestService_TestEnum_t);                                            // use: TestService.TestEnum
   (void)KRPC_TESTSERVICE_TESTENUM_VALUEA;                                               // use: TestService.TestEnum.ValueA

@@ -267,7 +267,7 @@ to add functionality to the kRPC server.
       :end-before: [/docs]
       :dedent:
 
-.. cs:attribute:: KRPCProperty (bool Nullable = false, KRPC.Service.GameScene GameScene = KRPC.Service.GameScene.Inherit, uint GetterId = 0, uint SetterId = 0)
+.. cs:attribute:: KRPCProperty (bool Nullable = false, KRPC.Service.GameScene GameScene = KRPC.Service.GameScene.Inherit, KRPC.Service.GameScene GetterGameScene = KRPC.Service.GameScene.Inherit, KRPC.Service.GameScene SetterGameScene = KRPC.Service.GameScene.Inherit, uint GetterId = 0, uint SetterId = 0)
 
    :parameters:
 
@@ -278,6 +278,11 @@ to add functionality to the kRPC server.
     * **GameScene** -- The game scenes in which the property is available. Defaults to inherit
       this setting from the class of the object it is called on. See
       :ref:`service-api-availability`.
+
+    * **GetterGameScene**, **SetterGameScene** -- The game scenes in which the getter or the
+      setter is available, in place of **GameScene**. See :ref:`service-api-property-accessors`.
+      Each can only be set if the property has that getter or setter. The method of an
+      extension property and a field of a :cs:attr:`KRPCStruct` set neither.
 
     * **GetterId**, **SetterId** -- Optional integer identifiers for the getter and the setter,
       as for :cs:attr:`KRPCProcedure`, and applying only to the class that declares the property.
@@ -635,7 +640,9 @@ to add functionality to the kRPC server.
    ``null``. It can be applied to a parameter of any serializable type, not only class types.
    Applied to a method it marks the return value instead. Applied to a property it marks both
    the getter's return value and the setter's argument, as ``Nullable`` on
-   :cs:attr:`KRPCProperty` does.
+   :cs:attr:`KRPCProperty` does. A property's accessors and its :cs:attr:`KRPCPropertySetter`
+   method share the property's nullability, and do not take the attribute themselves. See
+   :ref:`service-api-property-accessors`.
 
    The server enforces nullability: a call that passes ``null`` for a parameter that is not
    nullable fails with an error. A parameter is nullable if it is marked with ``KRPCNullable``,
@@ -671,6 +678,57 @@ to add functionality to the kRPC server.
 
    A ``KRPCNotStreamable`` on any other member is an :ref:`error <service-api-errors>`.
 
+.. _service-api-property-accessors:
+
+Property Accessors
+------------------
+
+The getter and the setter of a property are separate procedures, and each takes its own settings.
+A setting that both take is written once, on the property. A setting for one accessor goes on that
+accessor:
+
+.. literalinclude:: /scripts/extending/attributes/PropertyAccessors.lib.cs
+   :language: csharp
+   :start-after: [docs]
+   :end-before: [/docs]
+   :dedent:
+
+``Depth`` is available in flight, to get and to set. A stream can get it, but cannot set it.
+``Label`` can be read only in flight, and set in every game scene.
+
+Each setting is written in one of these forms. An accessor's own setting applies in place of the
+property's:
+
+.. list-table::
+   :header-rows: 1
+
+   * - Setting
+     - Both accessors
+     - One accessor
+   * - Game scenes
+     - **GameScene** on :cs:attr:`KRPCProperty`
+     - **GetterGameScene** or **SetterGameScene** on :cs:attr:`KRPCProperty`
+   * - Mods
+     - :cs:attr:`KRPCRequiresMod` on the property
+     - :cs:attr:`KRPCRequiresMod` on the accessor
+   * - Deprecation
+     - ``Obsolete`` on the property
+     - ``Obsolete`` on the accessor
+   * - Not streamable
+     - :cs:attr:`KRPCNotStreamable` on the property
+     - :cs:attr:`KRPCNotStreamable` on the accessor
+   * - Ids
+     - None, as each accessor is its own procedure
+     - **GetterId** or **SetterId** on :cs:attr:`KRPCProperty`
+   * - Nullability
+     - **Nullable** on :cs:attr:`KRPCProperty`, or :cs:attr:`KRPCNullable` on the property
+     - None, as the getter's return value and the setter's argument share one type. The
+       attribute on an accessor is an error
+
+A :cs:attr:`KRPCPropertySetter` method is the property's setter, and takes the setter's attributes
+on itself. Each method of an :ref:`extension property <service-api-extension-members>` is one
+accessor, and sets its game scenes with **GameScene**.
+
 .. _service-api-availability:
 
 Game Scenes and Required Mods
@@ -694,7 +752,8 @@ available in flight. ``Stake`` belongs to ``Survey``, which sets the editor, so 
 The server finds the setting by walking outward from the member, and stops at the first attribute
 that sets it:
 
-#. The member's own attribute.
+#. The member's own attribute. For a property accessor, its own setting comes first, then the
+   property's. See :ref:`service-api-property-accessors`.
 
 #. For an :ref:`extension member <service-api-extension-members>`, the static class that declares
    it.
@@ -721,7 +780,8 @@ mods as well where its members need them.
 A :cs:attr:`KRPCRequiresMod` that the walk never reads is an error, which the server reports when
 it loads the service. On a class it takes effect only on a service, a :cs:attr:`KRPCClass`, a base
 class of one, or a static class of extension members. On a method or property it takes effect only
-on a member with :cs:attr:`KRPCProcedure`, :cs:attr:`KRPCMethod` or :cs:attr:`KRPCProperty`.
+on a member with :cs:attr:`KRPCProcedure`, :cs:attr:`KRPCMethod` or :cs:attr:`KRPCProperty`, an
+accessor of a :cs:attr:`KRPCProperty`, or a :cs:attr:`KRPCPropertySetter` method.
 
 .. _service-api-nullable-positions:
 

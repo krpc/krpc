@@ -81,6 +81,25 @@ A service whose members require mods.
 
 
 
+.. http:get:: /mods-service/trim
+
+   A property whose getter and setter require different mods.
+
+
+   :resjson string value:
+   :Requires: |mod ModA|
+
+.. http:put:: /mods-service/trim
+
+   A property whose getter and setter require different mods.
+
+
+   :reqjson string value: The new value.
+   :Requires: |mod ModB|
+
+
+
+
 
 .. _http-ModsService.Antenna:
 

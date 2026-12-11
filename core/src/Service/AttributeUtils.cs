@@ -150,12 +150,15 @@ namespace KRPC.Service
         }
 
         /// <summary>
-        /// Get the game scene(s) that the property, class property or extension property
-        /// should be available during
+        /// Get the game scene(s) that the getter or the setter of a property, class property or
+        /// extension property should be available during: the accessor's own, then the
+        /// property's, then the inherited ones
         /// </summary>
-        public static GameScene GetPropertyGameScene (MemberInfo property, GameScene inherited)
+        public static GameScene GetPropertyGameScene (MemberInfo property, GameScene inherited, bool isSetter)
         {
-            return Inherit (Reflection.GetAttribute<KRPCPropertyAttribute> (property).GameScene, inherited);
+            var attribute = Reflection.GetAttribute<KRPCPropertyAttribute> (property);
+            var accessorGameScene = isSetter ? attribute.SetterGameScene : attribute.GetterGameScene;
+            return Inherit (accessorGameScene, Inherit (attribute.GameScene, inherited));
         }
 
         /// <summary>
@@ -200,14 +203,14 @@ namespace KRPC.Service
         }
 
         /// <summary>
-        /// Get whether the given property is deprecated. The [Obsolete] attribute is read
-        /// from the property itself, falling back to the given accessor method.
+        /// Get whether the given accessor of a property is deprecated. The [Obsolete] attribute
+        /// is read from the accessor, falling back to the property.
         /// </summary>
         public static bool GetPropertyDeprecated (PropertyInfo property, MethodInfo accessor, out string reason)
         {
-            if (Reflection.HasAttribute<ObsoleteAttribute> (property))
-                return GetDeprecated (property, out reason);
-            return GetDeprecated (accessor, out reason);
+            if (Reflection.HasAttribute<ObsoleteAttribute> (accessor))
+                return GetDeprecated (accessor, out reason);
+            return GetDeprecated (property, out reason);
         }
 
         /// <summary>
@@ -255,18 +258,14 @@ namespace KRPC.Service
         }
 
         /// <summary>
-        /// Get the mod integrations the given property requires, as
-        /// <see cref="GetRequiredMod"/>. Throws an exception if an accessor of the property
-        /// has a KRPCRequiresMod attribute, as only the property's own attributes apply.
+        /// Get the mod integrations the given accessor of a property requires: from the
+        /// accessor's KRPCRequiresMod attributes, then the property's, then
+        /// <paramref name="inherited"/>. The accessor is the get or set accessor, or the
+        /// KRPCPropertySetter method.
         /// </summary>
-        public static ModRequirement GetPropertyRequiredMod (PropertyInfo property, ModRequirement inherited)
+        public static ModRequirement GetPropertyRequiredMod (PropertyInfo property, MethodInfo accessor, ModRequirement inherited)
         {
-            foreach (var accessor in property.GetAccessors (true)) {
-                if (Reflection.GetAttributes<KRPCRequiresModAttribute> (accessor).Any ())
-                    throw new ServiceException (
-                        "KRPCRequiresMod on an accessor of " + property.Name + ", in place of on the property");
-            }
-            return GetRequiredMod (property, inherited);
+            return GetRequiredMod (accessor, GetRequiredMod (property, inherited));
         }
 
         static ModAPI GetModAPI (ICustomAttributeProvider member, Type type)

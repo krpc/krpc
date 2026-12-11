@@ -9,6 +9,18 @@
 Service documentation string.
 
 
+.. attribute:: accessor_game_scenes_property
+
+   A property whose getter is available in fewer game scenes than its setter.
+
+   :Attribute: Can be read or written
+   :rtype: int
+   :Game Scenes: getter: Flight; setter: All
+
+
+
+
+
 .. staticmethod:: add_multiple_values(x, y, z)
 
 
@@ -216,6 +228,21 @@ Service documentation string.
 
 
 
+.. attribute:: deprecated_accessors_property
+
+   .. warning:: Deprecated (getter). Use :attr:`string_property` instead.
+
+   .. warning:: Deprecated (setter). Set :attr:`string_property` instead.
+
+   A deprecated property whose setter gives its own reason.
+
+   :Attribute: Can be read or written
+   :rtype: int
+   
+
+
+
+
 .. staticmethod:: deprecated_procedure(value)
 
    .. warning:: Deprecated. Use :meth:`float_to_string` instead.
@@ -256,6 +283,8 @@ Service documentation string.
 
 
 .. attribute:: deprecated_setter_property
+
+   .. warning:: Deprecated (setter). Use :attr:`string_property` instead.
 
    A property whose setter alone is deprecated.
 

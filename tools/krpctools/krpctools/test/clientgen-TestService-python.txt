@@ -1087,6 +1087,32 @@ class TestService(metaclass=_DeclaredClass):
     RuntimeError: type[_type_RuntimeError] = RuntimeError
 
     @_builtins.property
+    def accessor_game_scenes_property(self) -> _builtins.int:
+        """
+        A property whose getter is available in fewer game scenes than its setter.
+        """
+        raise _declaration("TestService", None)
+
+    @accessor_game_scenes_property.setter
+    def accessor_game_scenes_property(self, value: _builtins.int) -> None:
+        raise _declaration("TestService", None)
+
+    @_builtins.property
+    @_deprecated("Use string_property instead.")
+    def deprecated_accessors_property(self) -> _builtins.int:
+        """
+        Deprecated. Use string_property instead.
+
+        A deprecated property whose setter gives its own reason.
+        """
+        raise _declaration("TestService", None)
+
+    @deprecated_accessors_property.setter
+    @_deprecated("Set string_property instead.")
+    def deprecated_accessors_property(self, value: _builtins.int) -> None:
+        raise _declaration("TestService", None)
+
+    @_builtins.property
     @_deprecated("Use string_property instead.")
     def deprecated_property(self) -> _builtins.str:
         """
@@ -1109,6 +1135,7 @@ class TestService(metaclass=_DeclaredClass):
         raise _declaration("TestService", None)
 
     @deprecated_setter_property.setter
+    @_deprecated("Use string_property instead.")
     def deprecated_setter_property(self, value: _builtins.int) -> None:
         raise _declaration("TestService", None)
 
