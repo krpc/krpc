@@ -646,6 +646,11 @@ returning a class of a third service.</p>
 <dt><code class="docutils literal notranslate"><span class="pre">calls-deprecated-property</span> <span class="pre">[core]</span> <span class="pre">[SHOULD]</span></code></dt><dd><p>A client signals a read and a write of a deprecated property.</p>
 </dd>
 </dl>
+<dl class="simple" id="spec-calls-deprecated-accessor">
+<dt><code class="docutils literal notranslate"><span class="pre">calls-deprecated-accessor</span> <span class="pre">[core]</span> <span class="pre">[SHOULD]</span></code></dt><dd><p>A client signals the use of a property’s deprecated accessor, and not of its other
+accessor.</p>
+</dd>
+</dl>
 <dl class="simple" id="spec-calls-deprecated-class">
 <dt><code class="docutils literal notranslate"><span class="pre">calls-deprecated-class</span> <span class="pre">[core]</span> <span class="pre">[SHOULD]</span></code></dt><dd><p>A client signals a use of a deprecated class.</p>
 </dd>
@@ -726,6 +731,10 @@ property.</p>
 </dl>
 <dl class="simple" id="spec-calls-deprecated-reason-of-member">
 <dt><code class="docutils literal notranslate"><span class="pre">calls-deprecated-reason-of-member</span> <span class="pre">[core]</span> <span class="pre">[SHOULD]</span></code></dt><dd><p>A member with a reason of its own keeps it, in a deprecated class.</p>
+</dd>
+</dl>
+<dl class="simple" id="spec-calls-deprecated-reason-of-accessor">
+<dt><code class="docutils literal notranslate"><span class="pre">calls-deprecated-reason-of-accessor</span> <span class="pre">[core]</span> <span class="pre">[SHOULD]</span></code></dt><dd><p>An accessor with a reason of its own keeps it, in a deprecated property.</p>
 </dd>
 </dl>
 <dl class="simple" id="spec-calls-deprecated-reason-of-class">

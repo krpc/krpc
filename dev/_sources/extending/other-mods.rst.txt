@@ -41,8 +41,10 @@ instance in a scene, or null once it can. Each call checks it once the integrati
    Several attributes on one member mean any one of them will do, for a member that works with
    either of two mods.
 
-   The nearest attributes apply, as :ref:`service-api-availability` describes. The service
-   definitions report the mods each procedure needs, and the API reference lists them.
+   The nearest attributes apply, as :ref:`service-api-availability` describes. On a property
+   they apply to both accessors, and on one accessor to that accessor alone, as
+   :ref:`service-api-property-accessors` describes. The service definitions report the mods each
+   procedure needs, and the API reference lists them.
 
    A static property of the service named ``Available`` is exempt, as it reports whether the mod
    can be used. Give it ``GameScene = GameScene.All`` to report this in every game scene.

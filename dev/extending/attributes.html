@@ -871,7 +871,7 @@ to true. A parameter that may be <code class="docutils literal notranslate"><spa
 
 <dl class="cs attribute">
 <dt class="sig sig-object cs" id="attribute-KRPCProperty">
-<span class="sig-name descname"><span class="pre">KRPCProperty</span></span><span class="w"> </span><span class="sig-paren">(</span><a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Boolean" title="type: msdn ~&gt; System.Boolean"><span class="pre">bool</span></a><span class="w"> </span><span class="n"><span class="pre">Nullable</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">false</span></span>, <a class="reference internal" href="game-scenes.html#enum-KRPC.Service.GameScene" title="enum: KRPC.Service.GameScene"><span class="pre">KRPC.Service.GameScene</span></a><span class="w"> </span><span class="n"><span class="pre">GameScene</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">KRPC.Service.GameScene.Inherit</span></span>, <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.UInt32" title="type: msdn ~&gt; System.UInt32"><span class="pre">uint</span></a><span class="w"> </span><span class="n"><span class="pre">GetterId</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span>, <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.UInt32" title="type: msdn ~&gt; System.UInt32"><span class="pre">uint</span></a><span class="w"> </span><span class="n"><span class="pre">SetterId</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span><span class="sig-paren">)</span><a class="headerlink" href="#attribute-KRPCProperty" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">KRPCProperty</span></span><span class="w"> </span><span class="sig-paren">(</span><a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.Boolean" title="type: msdn ~&gt; System.Boolean"><span class="pre">bool</span></a><span class="w"> </span><span class="n"><span class="pre">Nullable</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">false</span></span>, <a class="reference internal" href="game-scenes.html#enum-KRPC.Service.GameScene" title="enum: KRPC.Service.GameScene"><span class="pre">KRPC.Service.GameScene</span></a><span class="w"> </span><span class="n"><span class="pre">GameScene</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">KRPC.Service.GameScene.Inherit</span></span>, <a class="reference internal" href="game-scenes.html#enum-KRPC.Service.GameScene" title="enum: KRPC.Service.GameScene"><span class="pre">KRPC.Service.GameScene</span></a><span class="w"> </span><span class="n"><span class="pre">GetterGameScene</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">KRPC.Service.GameScene.Inherit</span></span>, <a class="reference internal" href="game-scenes.html#enum-KRPC.Service.GameScene" title="enum: KRPC.Service.GameScene"><span class="pre">KRPC.Service.GameScene</span></a><span class="w"> </span><span class="n"><span class="pre">SetterGameScene</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">KRPC.Service.GameScene.Inherit</span></span>, <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.UInt32" title="type: msdn ~&gt; System.UInt32"><span class="pre">uint</span></a><span class="w"> </span><span class="n"><span class="pre">GetterId</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span>, <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.UInt32" title="type: msdn ~&gt; System.UInt32"><span class="pre">uint</span></a><span class="w"> </span><span class="n"><span class="pre">SetterId</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span><span class="sig-paren">)</span><a class="headerlink" href="#attribute-KRPCProperty" title="Link to this definition">#</a></dt>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -881,6 +881,10 @@ the field nullable. Defaults to false.</p></li>
 <li><p><strong>GameScene</strong> – The game scenes in which the property is available. Defaults to inherit
 this setting from the class of the object it is called on. See
 <a class="reference internal" href="#service-api-availability"><span class="std std-ref">Game Scenes and Required Mods</span></a>.</p></li>
+<li><p><strong>GetterGameScene</strong>, <strong>SetterGameScene</strong> – The game scenes in which the getter or the
+setter is available, in place of <strong>GameScene</strong>. See <a class="reference internal" href="#service-api-property-accessors"><span class="std std-ref">Property Accessors</span></a>.
+Each can only be set if the property has that getter or setter. The method of an
+extension property and a field of a <a class="reference internal" href="#attribute-KRPCStruct" title="attribute: KRPCStruct"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCStruct</span></code></a> set neither.</p></li>
 <li><p><strong>GetterId</strong>, <strong>SetterId</strong> – Optional integer identifiers for the getter and the setter,
 as for <a class="reference internal" href="#attribute-KRPCProcedure" title="attribute: KRPCProcedure"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCProcedure</span></code></a>, and applying only to the class that declares the property.
 Each can only be set if the property has that getter or setter. A field of a
@@ -1299,7 +1303,9 @@ kRPC procedure or class method parameter to indicate that the parameter is permi
 <code class="docutils literal notranslate"><span class="pre">null</span></code>. It can be applied to a parameter of any serializable type, not only class types.
 Applied to a method it marks the return value instead. Applied to a property it marks both
 the getter’s return value and the setter’s argument, as <code class="docutils literal notranslate"><span class="pre">Nullable</span></code> on
-<a class="reference internal" href="#attribute-KRPCProperty" title="attribute: KRPCProperty"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCProperty</span></code></a> does.</p>
+<a class="reference internal" href="#attribute-KRPCProperty" title="attribute: KRPCProperty"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCProperty</span></code></a> does. A property’s accessors and its <a class="reference internal" href="#attribute-KRPCPropertySetter" title="attribute: KRPCPropertySetter"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCPropertySetter</span></code></a>
+method share the property’s nullability, and do not take the attribute themselves. See
+<a class="reference internal" href="#service-api-property-accessors"><span class="std std-ref">Property Accessors</span></a>.</p>
 <p>The server enforces nullability: a call that passes <code class="docutils literal notranslate"><span class="pre">null</span></code> for a parameter that is not
 nullable fails with an error. A parameter is nullable if it is marked with <code class="docutils literal notranslate"><span class="pre">KRPCNullable</span></code>,
 is assigned a default value of <code class="docutils literal notranslate"><span class="pre">null</span></code>, or has a <code class="docutils literal notranslate"><span class="pre">Nullable&lt;T&gt;</span></code> type. See
@@ -1344,6 +1350,72 @@ accessor alone.</p>
 <p>A <code class="docutils literal notranslate"><span class="pre">KRPCNotStreamable</span></code> on any other member is an <a class="reference internal" href="errors.html#service-api-errors"><span class="std std-ref">error</span></a>.</p>
 </dd></dl>
 
+<section id="property-accessors">
+<span id="service-api-property-accessors"></span><h2>Property Accessors<a class="headerlink" href="#property-accessors" title="Link to this heading">#</a></h2>
+<p>The getter and the setter of a property are separate procedures, and each takes its own settings.
+A setting that both take is written once, on the property. A setting for one accessor goes on that
+accessor:</p>
+<div class="highlight-csharp notranslate"><div class="highlight"><pre><span></span><span class="na">[KRPCClass (Service = "Survey")]</span>
+<span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Probe</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="na">[KRPCProperty (GameScene = GameScene.Flight)]</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">Depth</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">get</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">NotImplementedException</span><span class="w"> </span><span class="p">();</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="na">[KRPCNotStreamable]</span>
+<span class="w">        </span><span class="k">set</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">NotImplementedException</span><span class="w"> </span><span class="p">();</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="na">[KRPCProperty (GetterGameScene = GameScene.Flight)]</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">Label</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">get</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">NotImplementedException</span><span class="w"> </span><span class="p">();</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="k">set</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">NotImplementedException</span><span class="w"> </span><span class="p">();</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Depth</span></code> is available in flight, to get and to set. A stream can get it, but cannot set it.
+<code class="docutils literal notranslate"><span class="pre">Label</span></code> can be read only in flight, and set in every game scene.</p>
+<p>Each setting is written in one of these forms. An accessor’s own setting applies in place of the
+property’s:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Setting</p></th>
+<th class="head"><p>Both accessors</p></th>
+<th class="head"><p>One accessor</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Game scenes</p></td>
+<td><p><strong>GameScene</strong> on <a class="reference internal" href="#attribute-KRPCProperty" title="attribute: KRPCProperty"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCProperty</span></code></a></p></td>
+<td><p><strong>GetterGameScene</strong> or <strong>SetterGameScene</strong> on <a class="reference internal" href="#attribute-KRPCProperty" title="attribute: KRPCProperty"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCProperty</span></code></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Mods</p></td>
+<td><p><a class="reference internal" href="other-mods.html#attribute-KRPCRequiresMod" title="attribute: KRPCRequiresMod"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCRequiresMod</span></code></a> on the property</p></td>
+<td><p><a class="reference internal" href="other-mods.html#attribute-KRPCRequiresMod" title="attribute: KRPCRequiresMod"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCRequiresMod</span></code></a> on the accessor</p></td>
+</tr>
+<tr class="row-even"><td><p>Deprecation</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Obsolete</span></code> on the property</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Obsolete</span></code> on the accessor</p></td>
+</tr>
+<tr class="row-odd"><td><p>Not streamable</p></td>
+<td><p><a class="reference internal" href="#attribute-KRPCNotStreamable" title="attribute: KRPCNotStreamable"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCNotStreamable</span></code></a> on the property</p></td>
+<td><p><a class="reference internal" href="#attribute-KRPCNotStreamable" title="attribute: KRPCNotStreamable"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCNotStreamable</span></code></a> on the accessor</p></td>
+</tr>
+<tr class="row-even"><td><p>Ids</p></td>
+<td><p>None, as each accessor is its own procedure</p></td>
+<td><p><strong>GetterId</strong> or <strong>SetterId</strong> on <a class="reference internal" href="#attribute-KRPCProperty" title="attribute: KRPCProperty"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCProperty</span></code></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Nullability</p></td>
+<td><p><strong>Nullable</strong> on <a class="reference internal" href="#attribute-KRPCProperty" title="attribute: KRPCProperty"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCProperty</span></code></a>, or <a class="reference internal" href="#attribute-KRPCNullable" title="attribute: KRPCNullable"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCNullable</span></code></a> on the property</p></td>
+<td><p>None, as the getter’s return value and the setter’s argument share one type. The
+attribute on an accessor is an error</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A <a class="reference internal" href="#attribute-KRPCPropertySetter" title="attribute: KRPCPropertySetter"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCPropertySetter</span></code></a> method is the property’s setter, and takes the setter’s attributes
+on itself. Each method of an <a class="reference internal" href="extending-other-services.html#service-api-extension-members"><span class="std std-ref">extension property</span></a> is one
+accessor, and sets its game scenes with <strong>GameScene</strong>.</p>
+</section>
 <section id="game-scenes-and-required-mods">
 <span id="service-api-availability"></span><h2>Game Scenes and Required Mods<a class="headerlink" href="#game-scenes-and-required-mods" title="Link to this heading">#</a></h2>
 <p>A member’s <a class="reference internal" href="game-scenes.html#service-api-game-scenes"><span class="std std-ref">game scenes</span></a> and <a class="reference internal" href="other-mods.html#attribute-KRPCRequiresMod" title="attribute: KRPCRequiresMod"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCRequiresMod</span></code></a> mods come
@@ -1382,7 +1454,8 @@ available in flight. <code class="docutils literal notranslate"><span class="pre
 <p>The server finds the setting by walking outward from the member, and stops at the first attribute
 that sets it:</p>
 <ol class="arabic simple">
-<li><p>The member’s own attribute.</p></li>
+<li><p>The member’s own attribute. For a property accessor, its own setting comes first, then the
+property’s. See <a class="reference internal" href="#service-api-property-accessors"><span class="std std-ref">Property Accessors</span></a>.</p></li>
 <li><p>For an <a class="reference internal" href="extending-other-services.html#service-api-extension-members"><span class="std std-ref">extension member</span></a>, the static class that declares
 it.</p></li>
 <li><p>The class of the object the member is called on, then each of its base classes, while they
@@ -1402,7 +1475,8 @@ mods as well where its members need them.</p>
 <p>A <a class="reference internal" href="other-mods.html#attribute-KRPCRequiresMod" title="attribute: KRPCRequiresMod"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCRequiresMod</span></code></a> that the walk never reads is an error, which the server reports when
 it loads the service. On a class it takes effect only on a service, a <a class="reference internal" href="#attribute-KRPCClass" title="attribute: KRPCClass"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCClass</span></code></a>, a base
 class of one, or a static class of extension members. On a method or property it takes effect only
-on a member with <a class="reference internal" href="#attribute-KRPCProcedure" title="attribute: KRPCProcedure"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCProcedure</span></code></a>, <a class="reference internal" href="#attribute-KRPCMethod" title="attribute: KRPCMethod"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCMethod</span></code></a> or <a class="reference internal" href="#attribute-KRPCProperty" title="attribute: KRPCProperty"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCProperty</span></code></a>.</p>
+on a member with <a class="reference internal" href="#attribute-KRPCProcedure" title="attribute: KRPCProcedure"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCProcedure</span></code></a>, <a class="reference internal" href="#attribute-KRPCMethod" title="attribute: KRPCMethod"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCMethod</span></code></a> or <a class="reference internal" href="#attribute-KRPCProperty" title="attribute: KRPCProperty"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCProperty</span></code></a>, an
+accessor of a <a class="reference internal" href="#attribute-KRPCProperty" title="attribute: KRPCProperty"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCProperty</span></code></a>, or a <a class="reference internal" href="#attribute-KRPCPropertySetter" title="attribute: KRPCPropertySetter"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCPropertySetter</span></code></a> method.</p>
 </section>
 <section id="nullable-positions">
 <span id="service-api-nullable-positions"></span><h2>Nullable Positions<a class="headerlink" href="#nullable-positions" title="Link to this heading">#</a></h2>
@@ -1517,6 +1591,7 @@ hold a null only as <code class="docutils literal notranslate"><span class="pre"
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#property-accessors">Property Accessors</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#game-scenes-and-required-mods">Game Scenes and Required Mods</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#nullable-positions">Nullable Positions</a></li>
 </ul>

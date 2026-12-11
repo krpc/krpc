@@ -76,6 +76,10 @@ the game scene setting. Game scene inheritance works as follows:
   in the game scenes of the class of the object it is called on. A class set to
   :cs:value:`KRPC.Service.GameScene.Inherit` takes them from its base classes and services.
 
+* A property getter or setter whose ``GetterGameScene`` or ``SetterGameScene`` is
+  :cs:value:`KRPC.Service.GameScene.Inherit` will be available in the same game scenes as the
+  property. See :ref:`service-api-property-accessors`.
+
 :ref:`service-api-availability` gives the full order, which the required mods share.
 
 **Examples**
@@ -104,6 +108,15 @@ the game scene setting. Game scene inheritance works as follows:
   overrides this and is available in all game scenes:
 
   .. literalinclude:: /scripts/extending/game-scenes/ProcedureInScenes.lib.cs
+     :language: csharp
+     :start-after: [docs]
+     :end-before: [/docs]
+     :dedent:
+
+* Declare a property whose getter is available in the :cs:value:`KRPC.Service.GameScene.Flight`
+  game scene, and whose setter is available in all game scenes:
+
+  .. literalinclude:: /scripts/extending/game-scenes/PropertySetterInScenes.lib.cs
      :language: csharp
      :start-after: [docs]
      :end-before: [/docs]

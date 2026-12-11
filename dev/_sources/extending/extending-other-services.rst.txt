@@ -25,6 +25,10 @@ a value. The setter takes the instance and the value to set. It returns nothing,
 a setter that takes several ticks (see :ref:`service-api-multi-tick`). Either one on its own gives a
 read-only or a write-only property.
 
+The two methods must agree on the value's type and its nullability. The getter marks its return
+value nullable with ``Nullable`` on :cs:attr:`KRPCProperty`, and the setter marks its value
+parameter with :cs:attr:`KRPCNullable`.
+
 .. literalinclude:: /scripts/extending/extending-other-services/ExtensionProperty.lib.cs
    :language: csharp
    :start-after: [docs]

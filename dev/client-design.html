@@ -1183,6 +1183,10 @@ reason of its own takes the reason of its nearest deprecated container. A member
 inherits warns as <a class="reference internal" href="#client-design-class-hierarchies"><span class="std std-ref">Class Hierarchies</span></a> describes. <code class="docutils literal notranslate"><span class="pre">clientgen</span></code> and the Python,
 Lua and JavaScript clients apply this to their copy of the definitions when they read them. The protocol and <code class="docutils literal notranslate"><span class="pre">docgen</span></code> keep the attributes as declared, so the API reference has one
 notice per page.</p>
+<p>Each accessor of a property carries its own deprecation, as the server reports it. A client with a
+function per accessor marks each function. C# marks the property where both accessors share the
+deprecation, and each deprecated <code class="docutils literal notranslate"><span class="pre">get</span></code> or <code class="docutils literal notranslate"><span class="pre">set</span></code> otherwise. The JavaScript modules split the
+property into <code class="docutils literal notranslate"><span class="pre">get</span></code> and <code class="docutils literal notranslate"><span class="pre">set</span></code> declarations where the accessors differ.</p>
 <p>A deprecated service is marked too: the C# extension method and service class, and the C++, Java
 and Python service class. The Python and Lua clients keep it out of the client’s attributes, so
 that reading it reaches the attribute-miss hook, which warns. In JavaScript it is a getter on the

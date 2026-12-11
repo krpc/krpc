@@ -2,8 +2,10 @@ Deprecating Service Members
 ===========================
 
 To deprecate part of a service's API, annotate it with the standard C# ``System.Obsolete``
-attribute. This can be applied to services, procedures, properties, classes, methods, enumerations,
-enumeration values, structures, structure fields and exceptions. For example:
+attribute. This can be applied to services, procedures, properties, property accessors, classes,
+methods, enumerations, enumeration values, structures, structure fields and exceptions. On a
+property it deprecates both accessors, and on one accessor that accessor alone, as
+:ref:`service-api-property-accessors` describes. For example:
 
 .. literalinclude:: /scripts/extending/deprecation/Deprecated.lib.cs
    :language: csharp

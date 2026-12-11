@@ -54,6 +54,10 @@ Server
   * Add ``KRPC.Service.Call``, the parameter type of a call a client passes, such as the argument of ``KRPC.Expression.Call`` (:issue:`1485`)
   * Allow a structure to contain itself through a list, as a tree does (:issue:`1487`)
   * :breaking:`Breaking` Reject a procedure or structure field that takes or returns a type from ``KRPC.Service.Messages`` (:issue:`1489`)
+  * Add ``GetterGameScene`` and ``SetterGameScene`` to ``KRPCProperty``, for an accessor available in other game scenes than its property (:issue:`1496`)
+  * Allow ``KRPCRequiresMod`` on a property accessor and on a ``KRPCPropertySetter`` method (:issue:`1496`)
+  * :breaking:`Breaking` Refuse ``KRPCNullable`` on a property accessor, and an extension property whose getter and setter differ in nullability (:issue:`1496`)
+  * Take the reason for a property accessor's deprecation from its own ``Obsolete``, in place of the property's (:issue:`1496`)
 
 * HTTP and WebSockets
 
@@ -478,6 +482,14 @@ krpctools
 * List the mods a member requires in the docs ``docgen`` generates (:issue:`1474`)
 * :breaking:`Breaking` Write the service definitions as the HTTP server's JSON form of ``KRPC.Services``, which ``krpc-clientgen`` and ``krpc-docgen`` read (:issue:`1488`)
 * Mark the members a stream cannot call in the docs ``docgen`` generates (:issue:`1495`)
+* docgen
+
+  * Show a property's deprecation and mods for each accessor when they differ, in place of the getter's alone (:issue:`1496`)
+
+* clientgen
+
+  * Mark each deprecated property accessor with its own reason, in place of the getter's (:issue:`1496`)
+
 
 
 v0.8.0

@@ -573,6 +573,10 @@
 <li><p>Add <code class="docutils literal notranslate"><span class="pre">KRPC.Service.Call</span></code>, the parameter type of a call a client passes, such as the argument of <code class="docutils literal notranslate"><span class="pre">KRPC.Expression.Call</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1485">#1485</a>)</p></li>
 <li><p>Allow a structure to contain itself through a list, as a tree does (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1487">#1487</a>)</p></li>
 <li><p><span class="changelog-marker breaking">Breaking</span> Reject a procedure or structure field that takes or returns a type from <code class="docutils literal notranslate"><span class="pre">KRPC.Service.Messages</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1489">#1489</a>)</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">GetterGameScene</span></code> and <code class="docutils literal notranslate"><span class="pre">SetterGameScene</span></code> to <code class="docutils literal notranslate"><span class="pre">KRPCProperty</span></code>, for an accessor available in other game scenes than its property (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1496">#1496</a>)</p></li>
+<li><p>Allow <code class="docutils literal notranslate"><span class="pre">KRPCRequiresMod</span></code> on a property accessor and on a <code class="docutils literal notranslate"><span class="pre">KRPCPropertySetter</span></code> method (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1496">#1496</a>)</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Refuse <code class="docutils literal notranslate"><span class="pre">KRPCNullable</span></code> on a property accessor, and an extension property whose getter and setter differ in nullability (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1496">#1496</a>)</p></li>
+<li><p>Take the reason for a property accessor’s deprecation from its own <code class="docutils literal notranslate"><span class="pre">Obsolete</span></code>, in place of the property’s (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1496">#1496</a>)</p></li>
 </ul>
 </li>
 <li><p>HTTP and WebSockets</p>
@@ -1027,6 +1031,16 @@
 <li><p>List the mods a member requires in the docs <code class="docutils literal notranslate"><span class="pre">docgen</span></code> generates (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1474">#1474</a>)</p></li>
 <li><p><span class="changelog-marker breaking">Breaking</span> Write the service definitions as the HTTP server’s JSON form of <code class="docutils literal notranslate"><span class="pre">KRPC.Services</span></code>, which <code class="docutils literal notranslate"><span class="pre">krpc-clientgen</span></code> and <code class="docutils literal notranslate"><span class="pre">krpc-docgen</span></code> read (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1488">#1488</a>)</p></li>
 <li><p>Mark the members a stream cannot call in the docs <code class="docutils literal notranslate"><span class="pre">docgen</span></code> generates (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1495">#1495</a>)</p></li>
+<li><p>docgen</p>
+<ul>
+<li><p>Show a property’s deprecation and mods for each accessor when they differ, in place of the getter’s alone (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1496">#1496</a>)</p></li>
+</ul>
+</li>
+<li><p>clientgen</p>
+<ul>
+<li><p>Mark each deprecated property accessor with its own reason, in place of the getter’s (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1496">#1496</a>)</p></li>
+</ul>
+</li>
 </ul>
 </section>
 </section>

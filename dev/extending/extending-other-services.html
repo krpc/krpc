@@ -620,6 +620,9 @@ and the assembly declaring the service being extended; see <a class="reference i
 a value. The setter takes the instance and the value to set. It returns nothing, or an operation for
 a setter that takes several ticks (see <a class="reference internal" href="multi-tick.html#service-api-multi-tick"><span class="std std-ref">Multi-Tick RPCs</span></a>). Either one on its own gives a
 read-only or a write-only property.</p>
+<p>The two methods must agree on the value’s type and its nullability. The getter marks its return
+value nullable with <code class="docutils literal notranslate"><span class="pre">Nullable</span></code> on <a class="reference internal" href="attributes.html#attribute-KRPCProperty" title="attribute: KRPCProperty"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCProperty</span></code></a>, and the setter marks its value
+parameter with <a class="reference internal" href="attributes.html#attribute-KRPCNullable" title="attribute: KRPCNullable"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCNullable</span></code></a>.</p>
 <div class="highlight-csharp notranslate"><div class="highlight"><pre><span></span><span class="na">[KRPCProperty]</span>
 <span class="k">public</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">GetFailed</span><span class="w"> </span><span class="p">(</span><span class="k">this</span><span class="w"> </span><span class="n">Parts</span><span class="w"> </span><span class="n">parts</span><span class="p">)</span>
 <span class="p">{</span>

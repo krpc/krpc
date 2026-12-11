@@ -661,8 +661,10 @@ or the mod is not ready, with the reason, such as “Wind is not available: not 
 check comes before the <a class="reference internal" href="game-scenes.html#service-api-game-scenes"><span class="std std-ref">game scene check</span></a>.</p>
 <p>Several attributes on one member mean any one of them will do, for a member that works with
 either of two mods.</p>
-<p>The nearest attributes apply, as <a class="reference internal" href="attributes.html#service-api-availability"><span class="std std-ref">Game Scenes and Required Mods</span></a> describes. The service
-definitions report the mods each procedure needs, and the API reference lists them.</p>
+<p>The nearest attributes apply, as <a class="reference internal" href="attributes.html#service-api-availability"><span class="std std-ref">Game Scenes and Required Mods</span></a> describes. On a property
+they apply to both accessors, and on one accessor to that accessor alone, as
+<a class="reference internal" href="attributes.html#service-api-property-accessors"><span class="std std-ref">Property Accessors</span></a> describes. The service definitions report the mods each
+procedure needs, and the API reference lists them.</p>
 <p>A static property of the service named <code class="docutils literal notranslate"><span class="pre">Available</span></code> is exempt, as it reports whether the mod
 can be used. Give it <code class="docutils literal notranslate"><span class="pre">GameScene</span> <span class="pre">=</span> <span class="pre">GameScene.All</span></code> to report this in every game scene.</p>
 <div class="admonition note">
