@@ -565,8 +565,9 @@ public class KRPC extends krpc.client.RemoteService {
         private final java.lang.String deprecatedReason;
         private final boolean multiTick;
         private final java.util.List<krpc.client.services.KRPC.ModRequirementInfo> requiredMods;
+        private final boolean notStreamable;
 
-        public AccessorInfo(java.lang.String procedure, int id, java.util.List<krpc.client.services.KRPC.GameScene> gameScenes, boolean deprecated, java.lang.String deprecatedReason, boolean multiTick, java.util.List<krpc.client.services.KRPC.ModRequirementInfo> requiredMods) {
+        public AccessorInfo(java.lang.String procedure, int id, java.util.List<krpc.client.services.KRPC.GameScene> gameScenes, boolean deprecated, java.lang.String deprecatedReason, boolean multiTick, java.util.List<krpc.client.services.KRPC.ModRequirementInfo> requiredMods, boolean notStreamable) {
             this.procedure = procedure;
             this.id = id;
             this.gameScenes = gameScenes;
@@ -574,6 +575,7 @@ public class KRPC extends krpc.client.RemoteService {
             this.deprecatedReason = deprecatedReason;
             this.multiTick = multiTick;
             this.requiredMods = requiredMods;
+            this.notStreamable = notStreamable;
         }
 
         /**
@@ -625,6 +627,13 @@ public class KRPC extends krpc.client.RemoteService {
             return requiredMods;
         }
 
+        /**
+         * Whether a stream cannot call the accessor.
+         */
+        public boolean getNotStreamable() {
+            return notStreamable;
+        }
+
         private static final java.util.List<krpc.schema.KRPC.Type> FIELD_TYPES =
             java.util.Collections.unmodifiableList(java.util.Arrays.asList(
                 krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING),
@@ -633,7 +642,8 @@ public class KRPC extends krpc.client.RemoteService {
                 krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.BOOL),
                 krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING),
                 krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.BOOL),
-                krpc.client.Types.createList(krpc.client.Types.createStruct("KRPC", "ModRequirementInfo"))
+                krpc.client.Types.createList(krpc.client.Types.createStruct("KRPC", "ModRequirementInfo")),
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.BOOL)
             ));
 
         /** The types of the fields, in the order they are encoded in. */
@@ -651,7 +661,8 @@ public class KRPC extends krpc.client.RemoteService {
                 (boolean) values[3],
                 (java.lang.String) values[4],
                 (boolean) values[5],
-                (java.util.List<krpc.client.services.KRPC.ModRequirementInfo>) values[6]
+                (java.util.List<krpc.client.services.KRPC.ModRequirementInfo>) values[6],
+                (boolean) values[7]
             );
         }
 
@@ -664,7 +675,8 @@ public class KRPC extends krpc.client.RemoteService {
                 deprecated,
                 deprecatedReason,
                 multiTick,
-                requiredMods
+                requiredMods,
+                notStreamable
             };
         }
 
@@ -674,12 +686,12 @@ public class KRPC extends krpc.client.RemoteService {
                 return false;
             }
             AccessorInfo other = (AccessorInfo) obj;
-            return java.util.Objects.deepEquals(this.procedure, other.procedure)                && java.util.Objects.deepEquals(this.id, other.id)                && java.util.Objects.deepEquals(this.gameScenes, other.gameScenes)                && java.util.Objects.deepEquals(this.deprecated, other.deprecated)                && java.util.Objects.deepEquals(this.deprecatedReason, other.deprecatedReason)                && java.util.Objects.deepEquals(this.multiTick, other.multiTick)                && java.util.Objects.deepEquals(this.requiredMods, other.requiredMods);
+            return java.util.Objects.deepEquals(this.procedure, other.procedure)                && java.util.Objects.deepEquals(this.id, other.id)                && java.util.Objects.deepEquals(this.gameScenes, other.gameScenes)                && java.util.Objects.deepEquals(this.deprecated, other.deprecated)                && java.util.Objects.deepEquals(this.deprecatedReason, other.deprecatedReason)                && java.util.Objects.deepEquals(this.multiTick, other.multiTick)                && java.util.Objects.deepEquals(this.requiredMods, other.requiredMods)                && java.util.Objects.deepEquals(this.notStreamable, other.notStreamable);
         }
 
         @java.lang.Override
         public int hashCode() {
-            return java.util.Arrays.deepHashCode(new java.lang.Object[] {procedure, id, gameScenes, deprecated, deprecatedReason, multiTick, requiredMods});
+            return java.util.Arrays.deepHashCode(new java.lang.Object[] {procedure, id, gameScenes, deprecated, deprecatedReason, multiTick, requiredMods, notStreamable});
         }
 
         /**
@@ -714,6 +726,10 @@ public class KRPC extends krpc.client.RemoteService {
                 return result;
             }
             result = krpc.client.RemoteStruct.compareFields(this.requiredMods, other.requiredMods);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.notStreamable, other.notStreamable);
             if (result != 0) {
                 return result;
             }
@@ -1887,8 +1903,9 @@ public class KRPC extends krpc.client.RemoteService {
         private final boolean internal;
         private final boolean multiTick;
         private final java.util.List<krpc.client.services.KRPC.ModRequirementInfo> requiredMods;
+        private final boolean notStreamable;
 
-        public ProcedureInfo(java.lang.String name, java.lang.String procedure, int id, java.util.List<krpc.client.services.KRPC.ParameterInfo> parameters, krpc.client.services.KRPC.TypeInfo returnType, java.util.List<krpc.client.services.KRPC.GameScene> gameScenes, java.lang.String documentation, boolean deprecated, java.lang.String deprecatedReason, boolean internal, boolean multiTick, java.util.List<krpc.client.services.KRPC.ModRequirementInfo> requiredMods) {
+        public ProcedureInfo(java.lang.String name, java.lang.String procedure, int id, java.util.List<krpc.client.services.KRPC.ParameterInfo> parameters, krpc.client.services.KRPC.TypeInfo returnType, java.util.List<krpc.client.services.KRPC.GameScene> gameScenes, java.lang.String documentation, boolean deprecated, java.lang.String deprecatedReason, boolean internal, boolean multiTick, java.util.List<krpc.client.services.KRPC.ModRequirementInfo> requiredMods, boolean notStreamable) {
             this.name = name;
             this.procedure = procedure;
             this.id = id;
@@ -1901,6 +1918,7 @@ public class KRPC extends krpc.client.RemoteService {
             this.internal = internal;
             this.multiTick = multiTick;
             this.requiredMods = requiredMods;
+            this.notStreamable = notStreamable;
         }
 
         /**
@@ -1987,6 +2005,13 @@ public class KRPC extends krpc.client.RemoteService {
             return requiredMods;
         }
 
+        /**
+         * Whether a stream cannot call the procedure.
+         */
+        public boolean getNotStreamable() {
+            return notStreamable;
+        }
+
         private static final java.util.List<krpc.schema.KRPC.Type> FIELD_TYPES =
             java.util.Collections.unmodifiableList(java.util.Arrays.asList(
                 krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING),
@@ -2000,7 +2025,8 @@ public class KRPC extends krpc.client.RemoteService {
                 krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.STRING),
                 krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.BOOL),
                 krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.BOOL),
-                krpc.client.Types.createList(krpc.client.Types.createStruct("KRPC", "ModRequirementInfo"))
+                krpc.client.Types.createList(krpc.client.Types.createStruct("KRPC", "ModRequirementInfo")),
+                krpc.client.Types.createValue(krpc.schema.KRPC.Type.TypeCode.BOOL)
             ));
 
         /** The types of the fields, in the order they are encoded in. */
@@ -2023,7 +2049,8 @@ public class KRPC extends krpc.client.RemoteService {
                 (java.lang.String) values[8],
                 (boolean) values[9],
                 (boolean) values[10],
-                (java.util.List<krpc.client.services.KRPC.ModRequirementInfo>) values[11]
+                (java.util.List<krpc.client.services.KRPC.ModRequirementInfo>) values[11],
+                (boolean) values[12]
             );
         }
 
@@ -2041,7 +2068,8 @@ public class KRPC extends krpc.client.RemoteService {
                 deprecatedReason,
                 internal,
                 multiTick,
-                requiredMods
+                requiredMods,
+                notStreamable
             };
         }
 
@@ -2051,12 +2079,12 @@ public class KRPC extends krpc.client.RemoteService {
                 return false;
             }
             ProcedureInfo other = (ProcedureInfo) obj;
-            return java.util.Objects.deepEquals(this.name, other.name)                && java.util.Objects.deepEquals(this.procedure, other.procedure)                && java.util.Objects.deepEquals(this.id, other.id)                && java.util.Objects.deepEquals(this.parameters, other.parameters)                && java.util.Objects.deepEquals(this.returnType, other.returnType)                && java.util.Objects.deepEquals(this.gameScenes, other.gameScenes)                && java.util.Objects.deepEquals(this.documentation, other.documentation)                && java.util.Objects.deepEquals(this.deprecated, other.deprecated)                && java.util.Objects.deepEquals(this.deprecatedReason, other.deprecatedReason)                && java.util.Objects.deepEquals(this.internal, other.internal)                && java.util.Objects.deepEquals(this.multiTick, other.multiTick)                && java.util.Objects.deepEquals(this.requiredMods, other.requiredMods);
+            return java.util.Objects.deepEquals(this.name, other.name)                && java.util.Objects.deepEquals(this.procedure, other.procedure)                && java.util.Objects.deepEquals(this.id, other.id)                && java.util.Objects.deepEquals(this.parameters, other.parameters)                && java.util.Objects.deepEquals(this.returnType, other.returnType)                && java.util.Objects.deepEquals(this.gameScenes, other.gameScenes)                && java.util.Objects.deepEquals(this.documentation, other.documentation)                && java.util.Objects.deepEquals(this.deprecated, other.deprecated)                && java.util.Objects.deepEquals(this.deprecatedReason, other.deprecatedReason)                && java.util.Objects.deepEquals(this.internal, other.internal)                && java.util.Objects.deepEquals(this.multiTick, other.multiTick)                && java.util.Objects.deepEquals(this.requiredMods, other.requiredMods)                && java.util.Objects.deepEquals(this.notStreamable, other.notStreamable);
         }
 
         @java.lang.Override
         public int hashCode() {
-            return java.util.Arrays.deepHashCode(new java.lang.Object[] {name, procedure, id, parameters, returnType, gameScenes, documentation, deprecated, deprecatedReason, internal, multiTick, requiredMods});
+            return java.util.Arrays.deepHashCode(new java.lang.Object[] {name, procedure, id, parameters, returnType, gameScenes, documentation, deprecated, deprecatedReason, internal, multiTick, requiredMods, notStreamable});
         }
 
         /**
@@ -2111,6 +2139,10 @@ public class KRPC extends krpc.client.RemoteService {
                 return result;
             }
             result = krpc.client.RemoteStruct.compareFields(this.requiredMods, other.requiredMods);
+            if (result != 0) {
+                return result;
+            }
+            result = krpc.client.RemoteStruct.compareFields(this.notStreamable, other.notStreamable);
             if (result != 0) {
                 return result;
             }

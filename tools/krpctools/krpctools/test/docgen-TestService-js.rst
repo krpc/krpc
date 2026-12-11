@@ -1104,6 +1104,30 @@ Service documentation string.
 
 
 
+.. function:: getNotStreamableGetterProperty()
+              setNotStreamableGetterProperty(value)
+
+   A property whose getter alone a stream cannot call.
+
+   :Property: Can be read or written
+   :rtype: ``number``
+   
+   :Streamable: Not when getting it
+
+
+
+
+.. function:: notStreamableProcedure()
+
+   A procedure that a stream cannot call.
+
+   :rtype: ``number``
+   
+   :Streamable: No
+
+
+
+
 .. function:: nullDefault([obj])
 
 
@@ -1163,6 +1187,7 @@ Service documentation string.
    :type repeats: ``number``
    :rtype: :class:`~@krpc-org/krpc.Event`
    
+   :Streamable: No
 
 
 
@@ -1203,6 +1228,7 @@ Service documentation string.
    :type milliseconds: ``number``
    :rtype: :class:`~@krpc-org/krpc.Event`
    
+   :Streamable: No
 
 
 

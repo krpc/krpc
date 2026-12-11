@@ -2,8 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using KRPC.Mods;
-using KRPC.Service.Attributes;
-using KRPC.Utils;
 
 namespace KRPC.Service.Scanner
 {
@@ -89,9 +87,17 @@ namespace KRPC.Service.Scanner
         public bool Internal { get; private set; }
 
         /// <summary>
+        /// Why a stream cannot call the procedure, completing a sentence that starts with its
+        /// name, or null if a stream can.
+        /// </summary>
+        internal string StreamRefusal { get; private set; }
+
+        /// <summary>
         /// Whether a stream can call the procedure.
         /// </summary>
-        internal bool Streamable { get; private set; }
+        internal bool Streamable {
+            get { return StreamRefusal == null; }
+        }
 
         /// <summary>
         /// Whether the procedure is an operation, which spans several ticks. Its method returns
@@ -145,7 +151,7 @@ namespace KRPC.Service.Scanner
         /// <summary>
         /// Create a procedure signature. An id of 0 means the id is generated from the name.
         /// </summary>
-        internal ProcedureSignature (string serviceName, ProcedureKind kind, string className, string memberName, uint id, string documentation, ProcedureHandler handler, GameScene gameScene, bool deprecated, string deprecatedReason, bool isInternal = false, ModRequirement requiredMod = null)
+        internal ProcedureSignature (string serviceName, ProcedureKind kind, string className, string memberName, uint id, string documentation, ProcedureHandler handler, GameScene gameScene, bool deprecated, string deprecatedReason, bool isInternal = false, ModRequirement requiredMod = null, bool notStreamable = false)
         {
             Kind = kind;
             ClassName = className;
@@ -171,7 +177,6 @@ namespace KRPC.Service.Scanner
                 IsOperation = true;
                 returnType = returnType == typeof (Operation) ? typeof (void) : returnType.GetGenericArguments () [0];
             }
-            Streamable = !Reflection.HasAttribute<NotStreamableAttribute> (handler.Method);
             HasReturnType = (returnType != typeof(void));
             if (HasReturnType) {
                 if (!TypeUtils.IsAValidType (returnType))
@@ -185,6 +190,18 @@ namespace KRPC.Service.Scanner
                     returnType, handler.ReturnIsNullable, handler.ReturnNullablePaths,
                     "the return value of " + FullyQualifiedName);
             }
+            StreamRefusal = GetStreamRefusal (Internal, returnType == typeof (Event), notStreamable);
+        }
+
+        static string GetStreamRefusal (bool isInternal, bool returnsAnEvent, bool notStreamable)
+        {
+            // Internal procedures implement streams and functions for the client libraries
+            if (isInternal)
+                return "is internal, and cannot be streamed";
+            // Each evaluation would create an event
+            if (returnsAnEvent)
+                return "returns an event, and cannot be streamed";
+            return notStreamable ? "cannot be streamed" : null;
         }
 
         /// <summary>

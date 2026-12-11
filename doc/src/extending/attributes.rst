@@ -650,6 +650,27 @@ to add functionality to the kRPC server.
       :end-before: [/docs]
       :dedent:
 
+.. cs:attribute:: KRPCNotStreamable
+
+   This `attribute <https://msdn.microsoft.com/en-us/library/aa287992.aspx>`_ is applied to a
+   kRPC procedure, class method or property that a stream cannot call. It is for a member whose
+   repeated call would break the game, such as a scene load:
+
+   .. literalinclude:: /scripts/extending/attributes/NotStreamable.lib.cs
+      :language: csharp
+      :start-after: [docs]
+      :end-before: [/docs]
+      :dedent:
+
+   Applied to a property it marks both accessors. Applied to one accessor, to a
+   :cs:attr:`KRPCPropertySetter` method or to an extension property's method, it marks that
+   accessor alone.
+
+   Adding a stream of the member fails with an error. The service definitions mark it
+   ``not_streamable``, and the API reference shows it. A server side function can still call it.
+
+   A ``KRPCNotStreamable`` on any other member is an :ref:`error <service-api-errors>`.
+
 .. _service-api-availability:
 
 Game Scenes and Required Mods

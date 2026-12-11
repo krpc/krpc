@@ -38,6 +38,9 @@ fails with a "procedure not found" error.
      - The extension member, and the other member too if it is an extension member
    * - A :cs:attr:`KRPCRequiresMod` that has no effect, as :ref:`service-api-availability` describes
      - None
+   * - A :cs:attr:`KRPCNotStreamable` on a member that is not a procedure, method, property or
+       property setter
+     - None
    * - Two parameters of a procedure, values of an enumeration or fields of a structure that share
        a name
      - The procedure, enumeration or structure

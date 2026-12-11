@@ -195,6 +195,7 @@ namespace KRPC.KSA.Services
         /// of the game's kittens.
         /// </remarks>
         [KRPCProcedure]
+        [KRPCNotStreamable]
         public static Operation<Vehicle> LaunchVehicle (string name, string site)
         {
             var save = VehicleDesign.Find (name);
@@ -279,6 +280,7 @@ namespace KRPC.KSA.Services
         /// Throws an exception if the save does not exist.
         /// </remarks>
         [KRPCProcedure]
+        [KRPCNotStreamable]
         public static Operation Load (string name)
         {
             var save = FindSave (name);

@@ -295,16 +295,39 @@ class Parameter(Appendable):
 
 
 MULTI_TICK = "May take more than one game update to complete."
+NOT_STREAMABLE = "No"
+
+
+def _property_note(getter, setter, flag, note, getting_note, setting_note):
+    """The note of a property for a flag of its accessors, or None if neither has it. When
+    only one of two accessors has it, the note names that accessor."""
+    gets = getter is not None and getattr(getter, flag)
+    sets = setter is not None and getattr(setter, flag)
+    if getter is not None and setter is not None and gets != sets:
+        return getting_note if gets else setting_note
+    return note if gets or sets else None
 
 
 def _property_multi_tick(getter, setter):
-    """The multi-tick note of a property, naming the accessor when only one of two is"""
-    gets = getter is not None and getter.is_multi_tick
-    sets = setter is not None and setter.is_multi_tick
-    if getter is not None and setter is not None and gets != sets:
-        accessor = "Getting" if gets else "Setting"
-        return accessor + " it may take more than one game update to complete."
-    return MULTI_TICK if gets or sets else None
+    return _property_note(
+        getter,
+        setter,
+        "is_multi_tick",
+        MULTI_TICK,
+        "Getting it may take more than one game update to complete.",
+        "Setting it may take more than one game update to complete.",
+    )
+
+
+def _property_not_streamable(getter, setter):
+    return _property_note(
+        getter,
+        setter,
+        "is_not_streamable",
+        NOT_STREAMABLE,
+        "Not when getting it",
+        "Not when setting it",
+    )
 
 
 class Procedure(Appendable):
@@ -323,6 +346,7 @@ class Procedure(Appendable):
         deprecated_reason="",
         multi_tick=False,
         required_mods=None,
+        not_streamable=False,
     ):
         super().__init__()
         self.types = types
@@ -346,6 +370,8 @@ class Procedure(Appendable):
         self.is_multi_tick = multi_tick
         self.required_mods = required_mods
         self.multi_tick = MULTI_TICK if multi_tick else None
+        self.is_not_streamable = not_streamable
+        self.not_streamable = NOT_STREAMABLE if not_streamable else None
         self.documentation = documentation
         self.deprecated = deprecated
         self.deprecated_reason = deprecated_reason
@@ -378,6 +404,7 @@ class Property(Appendable):
         self.getter = getter
         self.setter = setter
         self.multi_tick = _property_multi_tick(getter, setter)
+        self.not_streamable = _property_not_streamable(getter, setter)
         self.cref = "M:%s.%s" % (service_name, name)
 
 
@@ -399,6 +426,7 @@ class ClassMethod(Appendable):
         deprecated_reason="",
         multi_tick=False,
         required_mods=None,
+        not_streamable=False,
     ):
         super().__init__()
         self.types = types
@@ -425,6 +453,8 @@ class ClassMethod(Appendable):
         self.is_multi_tick = multi_tick
         self.required_mods = required_mods
         self.multi_tick = MULTI_TICK if multi_tick else None
+        self.is_not_streamable = not_streamable
+        self.not_streamable = NOT_STREAMABLE if not_streamable else None
         self.documentation = documentation
         self.deprecated = deprecated
         self.deprecated_reason = deprecated_reason
@@ -449,6 +479,7 @@ class ClassStaticMethod(Appendable):
         deprecated_reason="",
         multi_tick=False,
         required_mods=None,
+        not_streamable=False,
     ):
         super().__init__()
         self.types = types
@@ -475,6 +506,8 @@ class ClassStaticMethod(Appendable):
         self.is_multi_tick = multi_tick
         self.required_mods = required_mods
         self.multi_tick = MULTI_TICK if multi_tick else None
+        self.is_not_streamable = not_streamable
+        self.not_streamable = NOT_STREAMABLE if not_streamable else None
         self.documentation = documentation
         self.deprecated = deprecated
         self.deprecated_reason = deprecated_reason
@@ -508,6 +541,7 @@ class ClassProperty(Appendable):
         self.getter = getter
         self.setter = setter
         self.multi_tick = _property_multi_tick(getter, setter)
+        self.not_streamable = _property_not_streamable(getter, setter)
         self.cref = "M:%s.%s.%s" % (service_name, class_name, name)
 
 

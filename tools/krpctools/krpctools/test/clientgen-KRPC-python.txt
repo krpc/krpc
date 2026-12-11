@@ -145,6 +145,10 @@ class AccessorInfo(_NamedTuple):
     """
     The mods the accessor requires.
     """
+    not_streamable: _builtins.bool
+    """
+    Whether a stream cannot call the accessor.
+    """
 
 
 class TypeInfo(_NamedTuple):
@@ -440,6 +444,10 @@ class ProcedureInfo(_NamedTuple):
     required_mods: _List[ModRequirementInfo]
     """
     The mods the procedure requires.
+    """
+    not_streamable: _builtins.bool
+    """
+    Whether a stream cannot call the procedure.
     """
 
 

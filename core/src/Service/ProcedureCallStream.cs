@@ -13,15 +13,9 @@ namespace KRPC.Service
         {
             var services = Services.Instance;
             var procedure = services.GetProcedureSignature (call);
-            var name = procedure.FullyQualifiedName;
-            // Internal procedures implement streams and functions for the client libraries
-            if (procedure.Internal)
-                throw new KRPC.InvalidOperationException (name + " is internal, and cannot be streamed.");
-            // Each evaluation would create an event
-            if (procedure.HasReturnType && procedure.ReturnSpec.Type == typeof (Event))
-                throw new KRPC.InvalidOperationException (name + " returns an event, and cannot be streamed.");
             if (!procedure.Streamable)
-                throw new KRPC.InvalidOperationException (name + " cannot be streamed.");
+                throw new KRPC.InvalidOperationException (
+                    procedure.FullyQualifiedName + " " + procedure.StreamRefusal + ".");
             // Decoded to check them when the stream is added
             services.CheckArguments (procedure, call.Arguments);
             this.call = new ProcedureCallContinuation (call);

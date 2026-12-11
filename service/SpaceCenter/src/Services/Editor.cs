@@ -154,6 +154,7 @@ namespace KRPC.SpaceCenter.Services
         /// background afterwards; see <see cref="EditorVessel.DeltaVReady"/>.
         /// </remarks>
         [KRPCMethod]
+        [KRPCNotStreamable]
         public Operation LoadVessel (string craftDirectory, string name)
         {
             var path = SpaceCenter.GetFullCraftDirectory (craftDirectory) + "/" + name + ".craft";
@@ -183,6 +184,7 @@ namespace KRPC.SpaceCenter.Services
         /// Throws an exception if any of the games pre-flight checks fail.
         /// </remarks>
         [KRPCMethod]
+        [KRPCNotStreamable]
         public Operation LaunchVessel (
             string launchSite, IList<string> crew = null, bool recover = true, string flagUrl = "")
         {

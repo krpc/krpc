@@ -1152,6 +1152,28 @@ Service documentation string.
 
 
 
+.. function:: krpc_error_t krpc_TestService_NotStreamableGetterProperty(krpc_connection_t connection, int32_t * returnValue)
+.. function:: krpc_error_t krpc_TestService_set_NotStreamableGetterProperty(krpc_connection_t connection, int32_t value)
+
+   A property whose getter alone a stream cannot call.
+
+   
+   :Streamable: Not when getting it
+
+
+
+
+.. function:: krpc_error_t krpc_TestService_NotStreamableProcedure(krpc_connection_t connection, int32_t * returnValue)
+
+   A procedure that a stream cannot call.
+
+
+   
+   :Streamable: No
+
+
+
+
 .. function:: krpc_error_t krpc_TestService_NullDefault(krpc_connection_t connection, char * * returnValue, krpc_TestService_TestClass_t obj)
 
 
@@ -1209,6 +1231,7 @@ Service documentation string.
 
 
    
+   :Streamable: No
 
 
 
@@ -1248,6 +1271,7 @@ Service documentation string.
 
 
    
+   :Streamable: No
 
 
 

@@ -15,6 +15,7 @@
         "deprecated_reason": "",
         "internal": false,
         "multi_tick": false,
+        "not_streamable": false,
         "required_mods": [
           {
             "mods": [
@@ -36,6 +37,7 @@
         "deprecated_reason": "",
         "internal": false,
         "multi_tick": false,
+        "not_streamable": false,
         "required_mods": [
           {
             "mods": [
@@ -61,6 +63,7 @@
         "deprecated_reason": "",
         "internal": false,
         "multi_tick": false,
+        "not_streamable": false,
         "required_mods": [
           {
             "mods": [
@@ -81,6 +84,7 @@
         "deprecated_reason": "",
         "internal": false,
         "multi_tick": false,
+        "not_streamable": false,
         "required_mods": []
       }
     ],
@@ -104,6 +108,7 @@
           "deprecated": false,
           "deprecated_reason": "",
           "multi_tick": false,
+          "not_streamable": false,
           "required_mods": []
         },
         "setter": null
@@ -127,6 +132,7 @@
           "deprecated": false,
           "deprecated_reason": "",
           "multi_tick": false,
+          "not_streamable": false,
           "required_mods": [
             {
               "mods": [
@@ -142,6 +148,7 @@
           "deprecated": false,
           "deprecated_reason": "",
           "multi_tick": false,
+          "not_streamable": false,
           "required_mods": [
             {
               "mods": [
@@ -170,6 +177,7 @@
             "deprecated_reason": "",
             "internal": false,
             "multi_tick": false,
+            "not_streamable": false,
             "required_mods": [
               {
                 "mods": [
@@ -200,6 +208,7 @@
             "deprecated_reason": "",
             "internal": false,
             "multi_tick": false,
+            "not_streamable": false,
             "required_mods": [
               {
                 "mods": [
@@ -229,6 +238,7 @@
               "deprecated": false,
               "deprecated_reason": "",
               "multi_tick": false,
+              "not_streamable": false,
               "required_mods": [
                 {
                   "mods": [

@@ -66,6 +66,7 @@ def procedure(  # noqa: PLR0913
     deprecated_reason=None,
     internal=False,
     multi_tick=False,
+    not_streamable=False,
 ):
     """A procedure, method or static method. Its procedure name defaults to its name, as
     for a procedure of a service"""
@@ -80,6 +81,7 @@ def procedure(  # noqa: PLR0913
         **_deprecation(deprecated_reason),
         "internal": internal,
         "multi_tick": multi_tick,
+        "not_streamable": not_streamable,
         "required_mods": [{"mods": list(x)} for x in required_mods],
     }
 
@@ -91,6 +93,7 @@ def accessor(
     required_mods=(),
     deprecated_reason=None,
     multi_tick=False,
+    not_streamable=False,
 ):
     return {
         "procedure": procedure_name,
@@ -98,6 +101,7 @@ def accessor(
         "game_scenes": list(game_scenes),
         **_deprecation(deprecated_reason),
         "multi_tick": multi_tick,
+        "not_streamable": not_streamable,
         "required_mods": [{"mods": list(x)} for x in required_mods],
     }
 

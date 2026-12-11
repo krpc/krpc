@@ -655,6 +655,22 @@
       :param TestClass value:
    
 
+   .. method:: int getNotStreamableGetterProperty()
+
+   .. method:: void setNotStreamableGetterProperty(int value)
+
+      A property whose getter alone a stream cannot call.
+
+   
+      :Streamable: Not when getting it
+
+   .. method:: int notStreamableProcedure()
+
+      A procedure that a stream cannot call.
+
+   
+      :Streamable: No
+
    .. method:: String nullDefault(TestClass obj)
 
 
@@ -693,6 +709,7 @@
       :param int milliseconds:
       :param int repeats:
    
+      :Streamable: No
 
    .. method:: String optionalArguments(String x, String y, String z, TestClass obj)
 
@@ -716,6 +733,7 @@
 
       :param int milliseconds:
    
+      :Streamable: No
 
    .. method:: void removeTestObject(TestClass value)
 

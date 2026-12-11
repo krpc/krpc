@@ -173,6 +173,8 @@ export interface Service extends RemoteService<"TestService"> {
   listDefault(options: { x?: readonly number[] }): Promise<number[]>;
   nestedStructEcho(x: TestNestedStruct): Promise<TestNestedStruct>;
   notNullableObject(value: TestClass): Promise<TestClass>;
+  /** A procedure that a stream cannot call. */
+  notStreamableProcedure(): Promise<number>;
   nullDefault(obj?: TestClass | null): Promise<string>;
   nullDefault(options: { obj?: TestClass | null }): Promise<string>;
   nullableStructEcho(x: TestNullableStruct): Promise<TestNullableStruct>;
@@ -268,6 +270,10 @@ export interface Service extends RemoteService<"TestService"> {
   getLevel(): Promise<number>;
   /** A property whose C++ helpers are named as the procedures declared after it. */
   setLevel(value: number): Promise<void>;
+  /** A property whose getter alone a stream cannot call. */
+  getNotStreamableGetterProperty(): Promise<number>;
+  /** A property whose getter alone a stream cannot call. */
+  setNotStreamableGetterProperty(value: number): Promise<void>;
   getNullableObject(): Promise<TestClass | null>;
   setNullableObject(value: TestClass | null): Promise<void>;
   /**
@@ -1242,6 +1248,8 @@ export declare namespace Server {
     listDefault(options: { x?: readonly number[] }): number[];
     nestedStructEcho(x: TestNestedStruct): TestNestedStruct;
     notNullableObject(value: TestClass): TestClass;
+    /** A procedure that a stream cannot call. */
+    notStreamableProcedure(): number;
     nullDefault(obj?: TestClass | null): string;
     nullDefault(options: { obj?: TestClass | null }): string;
     nullableStructEcho(x: TestNullableStruct): TestNullableStruct;
@@ -1327,6 +1335,8 @@ export declare namespace Server {
     deprecatedSetterProperty: number;
     /** A property whose C++ helpers are named as the procedures declared after it. */
     level: number;
+    /** A property whose getter alone a stream cannot call. */
+    notStreamableGetterProperty: number;
     nullableObject: TestClass | null;
     /**
      * A property holding an object.

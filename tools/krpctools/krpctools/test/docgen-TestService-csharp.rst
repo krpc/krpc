@@ -889,6 +889,21 @@
 
    
 
+   .. property:: int NotStreamableGetterProperty { get; set; }
+
+      A property whose getter alone a stream cannot call.
+
+   
+      :Streamable: Not when getting it
+
+   .. function:: int NotStreamableProcedure()
+
+      A procedure that a stream cannot call.
+
+
+   
+      :Streamable: No
+
    .. function:: string NullDefault(TestClass obj = null)
 
 
@@ -932,6 +947,7 @@
 
 
    
+      :Streamable: No
 
    .. function:: string OptionalArguments(string x, string y = "foo", string z = "bar", TestClass obj = null)
 
@@ -962,6 +978,7 @@
 
 
    
+      :Streamable: No
 
    .. function:: void RemoveTestObject(TestClass value)
 

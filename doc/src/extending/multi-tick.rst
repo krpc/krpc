@@ -106,7 +106,8 @@ last value, and the run advances in every update, whatever the stream's rate. Re
 disposes the run. A run that fails ends the stream with its error.
 
 A stream of an operation that acts on the game, such as ``SpaceCenter.WarpTo``, repeats the action
-after each run.
+after each run. Mark an operation :cs:attr:`KRPCNotStreamable` when a repeat would break the game,
+such as a scene load, so that a stream of it fails.
 
 A :ref:`server side function <server-side-functions>` that calls an operation waits for it, and
 its run ends on a later tick. A function stream or event runs the function as a stream runs an

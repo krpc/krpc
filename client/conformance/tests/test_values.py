@@ -790,9 +790,9 @@ def test_services(connected, server):
 
 def test_services_members(connected, server):
     """Each member of ``KRPC.Services`` carries its wire details. A property has a getter,
-    a setter or both, each with its own deprecation and multi-tick flag. A method leaves
-    out its instance parameter, and a class names its base class, which can be in another
-    service. A type names its kind, and the types it holds."""
+    a setter or both, each with its own deprecation, multi-tick and not streamable flags. A
+    method leaves out its instance parameter, and a class names its base class, which can be
+    in another service. A type names its kind, and the types it holds."""
     tree = {x["Name"]: x for x in _services_tree(connected, server)}
     service = tree["TestService"]
     properties = {x["Name"]: x for x in service["Properties"]}
@@ -814,6 +814,9 @@ def test_services_members(connected, server):
     assert not deprecated["Getter"]["Deprecated"]
     assert deprecated["Setter"]["Deprecated"]
     assert deprecated["Setter"]["DeprecatedReason"]
+    not_streamable = properties["NotStreamableGetterProperty"]
+    assert not_streamable["Getter"]["NotStreamable"]
+    assert not not_streamable["Setter"]["NotStreamable"]
 
     procedures = {x["Name"]: x for x in service["Procedures"]}
     assert procedures["CreateTestObject"]["ReturnType"] == {
@@ -829,6 +832,9 @@ def test_services_members(connected, server):
         "value"
     ]
     assert procedures["OnTimer"]["ReturnType"]["Kind"] == values.Enum(KRPC.Type.EVENT)
+    assert procedures["OnTimer"]["NotStreamable"]
+    assert procedures["NotStreamableProcedure"]["NotStreamable"]
+    assert not procedures["CreateTestObject"]["NotStreamable"]
     listed = procedures["EchoNestedListOfNullableObjects"]["ReturnType"]
     assert listed["Kind"] == values.Enum(KRPC.Type.LIST)
     (inner,) = listed["Types"]

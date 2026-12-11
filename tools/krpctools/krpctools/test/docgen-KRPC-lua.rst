@@ -83,6 +83,8 @@ Main kRPC service, used by clients to interact with basic server functionality.
 
    :Multi-Tick: May take more than one game update to complete.
 
+   :Streamable: No
+
    .. note::
 
       The game renders no frame, takes no input and runs no physics while the tick is
@@ -109,6 +111,8 @@ Main kRPC service, used by clients to interact with basic server functionality.
 
 
    :Multi-Tick: May take more than one game update to complete.
+
+   :Streamable: No
 
    .. note::
 
@@ -139,6 +143,8 @@ Main kRPC service, used by clients to interact with basic server functionality.
    Let the game move on from the tick that :meth:`KRPC.hold_tick` held it on. Does
    nothing when no tick is held, which is the case once a hold has timed out.
 
+
+   :Streamable: No
 
 
 
@@ -1157,6 +1163,8 @@ Main kRPC service, used by clients to interact with basic server functionality.
       :param initial_value: The initial value of the variable.
       :returns: A state variable.
 
+      :Streamable: No
+
       .. note::
 
          The initial value is evaluated once, when the variable is created, and gives the
@@ -1873,6 +1881,11 @@ Main kRPC service, used by clients to interact with basic server functionality.
       The mods the accessor requires.
 
 
+   .. attribute:: not_streamable: boolean
+
+      Whether a stream cannot call the accessor.
+
+
 
 .. class:: ClassInfo
 
@@ -2175,6 +2188,11 @@ Main kRPC service, used by clients to interact with basic server functionality.
    .. attribute:: required_mods: List
 
       The mods the procedure requires.
+
+
+   .. attribute:: not_streamable: boolean
+
+      Whether a stream cannot call the procedure.
 
 
 

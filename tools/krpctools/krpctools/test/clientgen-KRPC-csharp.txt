@@ -423,7 +423,7 @@ namespace KRPC.Client.Services.KRPC
         /// <summary>
         /// Construct a AccessorInfo from the values of its fields.
         /// </summary>
-        public AccessorInfo (string procedure, uint id, global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.GameScene> gameScenes, bool deprecated, string deprecatedReason, bool multiTick, global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.ModRequirementInfo> requiredMods) : this ()
+        public AccessorInfo (string procedure, uint id, global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.GameScene> gameScenes, bool deprecated, string deprecatedReason, bool multiTick, global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.ModRequirementInfo> requiredMods, bool notStreamable) : this ()
         {
             Procedure = procedure;
             Id = id;
@@ -432,6 +432,7 @@ namespace KRPC.Client.Services.KRPC
             DeprecatedReason = deprecatedReason;
             MultiTick = multiTick;
             RequiredMods = requiredMods;
+            NotStreamable = notStreamable;
         }
 
         /// <summary>
@@ -470,6 +471,11 @@ namespace KRPC.Client.Services.KRPC
         public global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.ModRequirementInfo> RequiredMods { get; private set; }
 
         /// <summary>
+        /// Whether a stream cannot call the accessor.
+        /// </summary>
+        public bool NotStreamable { get; private set; }
+
+        /// <summary>
         /// Returns true if this AccessorInfo is equal to the given object.
         /// </summary>
         public override bool Equals (object obj)
@@ -482,7 +488,7 @@ namespace KRPC.Client.Services.KRPC
         /// </summary>
         public bool Equals (AccessorInfo other)
         {
-            return global::KRPC.Client.ValueUtils.Equal (Procedure, other.Procedure) && global::KRPC.Client.ValueUtils.Equal (Id, other.Id) && global::KRPC.Client.ValueUtils.Equal (GameScenes, other.GameScenes) && global::KRPC.Client.ValueUtils.Equal (Deprecated, other.Deprecated) && global::KRPC.Client.ValueUtils.Equal (DeprecatedReason, other.DeprecatedReason) && global::KRPC.Client.ValueUtils.Equal (MultiTick, other.MultiTick) && global::KRPC.Client.ValueUtils.Equal (RequiredMods, other.RequiredMods);
+            return global::KRPC.Client.ValueUtils.Equal (Procedure, other.Procedure) && global::KRPC.Client.ValueUtils.Equal (Id, other.Id) && global::KRPC.Client.ValueUtils.Equal (GameScenes, other.GameScenes) && global::KRPC.Client.ValueUtils.Equal (Deprecated, other.Deprecated) && global::KRPC.Client.ValueUtils.Equal (DeprecatedReason, other.DeprecatedReason) && global::KRPC.Client.ValueUtils.Equal (MultiTick, other.MultiTick) && global::KRPC.Client.ValueUtils.Equal (RequiredMods, other.RequiredMods) && global::KRPC.Client.ValueUtils.Equal (NotStreamable, other.NotStreamable);
         }
 
         /// <summary>
@@ -498,6 +504,7 @@ namespace KRPC.Client.Services.KRPC
             hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (DeprecatedReason);
             hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (MultiTick);
             hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (RequiredMods);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (NotStreamable);
             return hash;
         }
 
@@ -545,6 +552,9 @@ namespace KRPC.Client.Services.KRPC
             if (result != 0)
                 return result;
             result = global::System.Collections.Generic.Comparer<global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.ModRequirementInfo>>.Default.Compare (RequiredMods, other.RequiredMods);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<bool>.Default.Compare (NotStreamable, other.NotStreamable);
             if (result != 0)
                 return result;
             return 0;
@@ -1856,7 +1866,7 @@ namespace KRPC.Client.Services.KRPC
         /// <summary>
         /// Construct a ProcedureInfo from the values of its fields.
         /// </summary>
-        public ProcedureInfo (string name, string procedure, uint id, global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.ParameterInfo> parameters, global::KRPC.Client.Services.KRPC.TypeInfo? returnType, global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.GameScene> gameScenes, string documentation, bool deprecated, string deprecatedReason, bool internal_, bool multiTick, global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.ModRequirementInfo> requiredMods) : this ()
+        public ProcedureInfo (string name, string procedure, uint id, global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.ParameterInfo> parameters, global::KRPC.Client.Services.KRPC.TypeInfo? returnType, global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.GameScene> gameScenes, string documentation, bool deprecated, string deprecatedReason, bool internal_, bool multiTick, global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.ModRequirementInfo> requiredMods, bool notStreamable) : this ()
         {
             Name = name;
             Procedure = procedure;
@@ -1870,6 +1880,7 @@ namespace KRPC.Client.Services.KRPC
             Internal = internal_;
             MultiTick = multiTick;
             RequiredMods = requiredMods;
+            NotStreamable = notStreamable;
         }
 
         /// <summary>
@@ -1933,6 +1944,11 @@ namespace KRPC.Client.Services.KRPC
         public global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.ModRequirementInfo> RequiredMods { get; private set; }
 
         /// <summary>
+        /// Whether a stream cannot call the procedure.
+        /// </summary>
+        public bool NotStreamable { get; private set; }
+
+        /// <summary>
         /// Returns true if this ProcedureInfo is equal to the given object.
         /// </summary>
         public override bool Equals (object obj)
@@ -1945,7 +1961,7 @@ namespace KRPC.Client.Services.KRPC
         /// </summary>
         public bool Equals (ProcedureInfo other)
         {
-            return global::KRPC.Client.ValueUtils.Equal (Name, other.Name) && global::KRPC.Client.ValueUtils.Equal (Procedure, other.Procedure) && global::KRPC.Client.ValueUtils.Equal (Id, other.Id) && global::KRPC.Client.ValueUtils.Equal (Parameters, other.Parameters) && global::KRPC.Client.ValueUtils.Equal (ReturnType, other.ReturnType) && global::KRPC.Client.ValueUtils.Equal (GameScenes, other.GameScenes) && global::KRPC.Client.ValueUtils.Equal (Documentation, other.Documentation) && global::KRPC.Client.ValueUtils.Equal (Deprecated, other.Deprecated) && global::KRPC.Client.ValueUtils.Equal (DeprecatedReason, other.DeprecatedReason) && global::KRPC.Client.ValueUtils.Equal (Internal, other.Internal) && global::KRPC.Client.ValueUtils.Equal (MultiTick, other.MultiTick) && global::KRPC.Client.ValueUtils.Equal (RequiredMods, other.RequiredMods);
+            return global::KRPC.Client.ValueUtils.Equal (Name, other.Name) && global::KRPC.Client.ValueUtils.Equal (Procedure, other.Procedure) && global::KRPC.Client.ValueUtils.Equal (Id, other.Id) && global::KRPC.Client.ValueUtils.Equal (Parameters, other.Parameters) && global::KRPC.Client.ValueUtils.Equal (ReturnType, other.ReturnType) && global::KRPC.Client.ValueUtils.Equal (GameScenes, other.GameScenes) && global::KRPC.Client.ValueUtils.Equal (Documentation, other.Documentation) && global::KRPC.Client.ValueUtils.Equal (Deprecated, other.Deprecated) && global::KRPC.Client.ValueUtils.Equal (DeprecatedReason, other.DeprecatedReason) && global::KRPC.Client.ValueUtils.Equal (Internal, other.Internal) && global::KRPC.Client.ValueUtils.Equal (MultiTick, other.MultiTick) && global::KRPC.Client.ValueUtils.Equal (RequiredMods, other.RequiredMods) && global::KRPC.Client.ValueUtils.Equal (NotStreamable, other.NotStreamable);
         }
 
         /// <summary>
@@ -1966,6 +1982,7 @@ namespace KRPC.Client.Services.KRPC
             hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (Internal);
             hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (MultiTick);
             hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (RequiredMods);
+            hash = hash * 31 + global::KRPC.Client.ValueUtils.HashCode (NotStreamable);
             return hash;
         }
 
@@ -2028,6 +2045,9 @@ namespace KRPC.Client.Services.KRPC
             if (result != 0)
                 return result;
             result = global::System.Collections.Generic.Comparer<global::System.Collections.Generic.IList<global::KRPC.Client.Services.KRPC.ModRequirementInfo>>.Default.Compare (RequiredMods, other.RequiredMods);
+            if (result != 0)
+                return result;
+            result = global::System.Collections.Generic.Comparer<bool>.Default.Compare (NotStreamable, other.NotStreamable);
             if (result != 0)
                 return result;
             return 0;

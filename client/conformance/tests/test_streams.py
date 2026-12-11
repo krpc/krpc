@@ -279,6 +279,16 @@ def test_procedure_returning_an_event(connected):
 
 
 @profile("streams")
+def test_not_streamable_procedure(connected, control):
+    """Streaming a procedure that the service marks not streamable raises the server's
+    ``KRPC.InvalidOperationException``."""
+    error = raised(
+        lambda: connected.add_stream("TestService", "NotStreamableProcedure")
+    )
+    assert_native_error(connected, control, error, "InvalidOperationException")
+
+
+@profile("streams")
 @pytest.mark.parametrize("case", ["together", "after-remove"])
 def test_add_twice(connected, control, request, case):
     """Each add makes a new stream with its own id and lifetime, including an add of a

@@ -94,6 +94,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
 
    
    :Multi-Tick: May take more than one game update to complete.
+   :Streamable: No
 
    .. note::
 
@@ -121,6 +122,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
 
    
    :Multi-Tick: May take more than one game update to complete.
+   :Streamable: No
 
    .. note::
 
@@ -154,6 +156,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
    nothing when no tick is held, which is the case once a hold has timed out.
 
    
+   :Streamable: No
 
 
 
@@ -1380,6 +1383,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
       :returns: A state variable.
       :rtype: :class:`Expression`
    
+      :Streamable: No
 
       .. note::
 
@@ -2184,7 +2188,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
 
 
 
-.. class:: AccessorInfo(procedure, id, game_scenes, deprecated, deprecated_reason, multi_tick, required_mods)
+.. class:: AccessorInfo(procedure, id, game_scenes, deprecated, deprecated_reason, multi_tick, required_mods, not_streamable)
 
    The getter or setter of a property.
 
@@ -2232,6 +2236,12 @@ Main kRPC service, used by clients to interact with basic server functionality.
       The mods the accessor requires.
 
       :rtype: list(:class:`ModRequirementInfo`)
+
+   .. attribute:: not_streamable
+
+      Whether a stream cannot call the accessor.
+
+      :rtype: bool
 
 
 .. class:: ClassInfo(name, id, base, methods, static_methods, properties, documentation, deprecated, deprecated_reason)
@@ -2506,7 +2516,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
       :rtype: bool
 
 
-.. class:: ProcedureInfo(name, procedure, id, parameters, return_type, game_scenes, documentation, deprecated, deprecated_reason, internal, multi_tick, required_mods)
+.. class:: ProcedureInfo(name, procedure, id, parameters, return_type, game_scenes, documentation, deprecated, deprecated_reason, internal, multi_tick, required_mods, not_streamable)
 
    A procedure of a service, or a method or static method of a class.
 
@@ -2584,6 +2594,12 @@ Main kRPC service, used by clients to interact with basic server functionality.
       The mods the procedure requires.
 
       :rtype: list(:class:`ModRequirementInfo`)
+
+   .. attribute:: not_streamable
+
+      Whether a stream cannot call the procedure.
+
+      :rtype: bool
 
 
 .. class:: PropertyInfo(name, type, documentation, getter, setter)

@@ -1646,7 +1646,7 @@ export interface Service extends RemoteService<"KRPC"> {
    * See {@link Service.getServices}.
    */
   readonly AccessorInfo: {
-    new (fields: { readonly procedure: string; readonly id: number; readonly gameScenes: readonly GameScene[]; readonly deprecated: boolean; readonly deprecatedReason: string; readonly multiTick: boolean; readonly requiredMods: readonly ModRequirementInfo[] }): AccessorInfo;
+    new (fields: { readonly procedure: string; readonly id: number; readonly gameScenes: readonly GameScene[]; readonly deprecated: boolean; readonly deprecatedReason: string; readonly multiTick: boolean; readonly requiredMods: readonly ModRequirementInfo[]; readonly notStreamable: boolean }): AccessorInfo;
     [Symbol.hasInstance](value: unknown): value is AccessorInfo;
   };
   /**
@@ -1727,7 +1727,7 @@ export interface Service extends RemoteService<"KRPC"> {
    * See {@link Service.getServices}.
    */
   readonly ProcedureInfo: {
-    new (fields: { readonly name: string; readonly procedure: string; readonly id: number; readonly parameters: readonly ParameterInfo[]; readonly returnType: TypeInfo | null; readonly gameScenes: readonly GameScene[]; readonly documentation: string; readonly deprecated: boolean; readonly deprecatedReason: string; readonly internal: boolean; readonly multiTick: boolean; readonly requiredMods: readonly ModRequirementInfo[] }): ProcedureInfo;
+    new (fields: { readonly name: string; readonly procedure: string; readonly id: number; readonly parameters: readonly ParameterInfo[]; readonly returnType: TypeInfo | null; readonly gameScenes: readonly GameScene[]; readonly documentation: string; readonly deprecated: boolean; readonly deprecatedReason: string; readonly internal: boolean; readonly multiTick: boolean; readonly requiredMods: readonly ModRequirementInfo[]; readonly notStreamable: boolean }): ProcedureInfo;
     [Symbol.hasInstance](value: unknown): value is ProcedureInfo;
   };
   /**
@@ -1960,8 +1960,10 @@ export interface AccessorInfo extends RemoteStruct<"KRPC.AccessorInfo"> {
   readonly multiTick: boolean;
   /** The mods the accessor requires. */
   readonly requiredMods: ModRequirementInfo[];
+  /** Whether a stream cannot call the accessor. */
+  readonly notStreamable: boolean;
 }
-export const AccessorInfo = declareStruct<Service["AccessorInfo"]>("KRPC", "AccessorInfo", [["procedure"], ["id"], ["gameScenes"], ["deprecated"], ["deprecatedReason"], ["multiTick"], ["requiredMods"]]);
+export const AccessorInfo = declareStruct<Service["AccessorInfo"]>("KRPC", "AccessorInfo", [["procedure"], ["id"], ["gameScenes"], ["deprecated"], ["deprecatedReason"], ["multiTick"], ["requiredMods"], ["notStreamable"]]);
 
 /**
  * A type in a service definition.
@@ -2159,8 +2161,10 @@ export interface ProcedureInfo extends RemoteStruct<"KRPC.ProcedureInfo"> {
   readonly multiTick: boolean;
   /** The mods the procedure requires. */
   readonly requiredMods: ModRequirementInfo[];
+  /** Whether a stream cannot call the procedure. */
+  readonly notStreamable: boolean;
 }
-export const ProcedureInfo = declareStruct<Service["ProcedureInfo"]>("KRPC", "ProcedureInfo", [["name"], ["procedure"], ["id"], ["parameters"], ["returnType"], ["gameScenes"], ["documentation"], ["deprecated"], ["deprecatedReason"], ["internal"], ["multiTick"], ["requiredMods"]]);
+export const ProcedureInfo = declareStruct<Service["ProcedureInfo"]>("KRPC", "ProcedureInfo", [["name"], ["procedure"], ["id"], ["parameters"], ["returnType"], ["gameScenes"], ["documentation"], ["deprecated"], ["deprecatedReason"], ["internal"], ["multiTick"], ["requiredMods"], ["notStreamable"]]);
 
 /**
  * A property of a service or a class.
