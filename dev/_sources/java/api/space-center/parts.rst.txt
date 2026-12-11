@@ -2955,6 +2955,11 @@ Engine
       :param double pressure: Atmospheric pressure in atmospheres
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
+
+      .. note::
+
+         In the editor, an air-breathing engine has no air flow, and its thrust is close to zero.
+
    .. method:: float getMaxVacuumThrust()
 
 

@@ -2957,6 +2957,11 @@ Engine
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
+
+      .. note::
+
+         In the editor, an air-breathing engine has no air flow, and its thrust is close to zero.
+
    .. function:: krpc_error_t krpc_SpaceCenter_Engine_MaxVacuumThrust(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Engine_t instance)
 
       The maximum amount of thrust that can be produced by the engine in a

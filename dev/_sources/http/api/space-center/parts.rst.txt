@@ -558,7 +558,7 @@ object takes the identifier as ``(id)``.
 
    :param id: The identifier of the :ref:`Part <http-SpaceCenter.Part>` object.
 
-   :resjson SpaceCenter.ConfigNode value:
+   :resjson SpaceCenter.ConfigNode? value:
 
 
 
@@ -2457,7 +2457,7 @@ object takes the identifier as ``(id)``.
 
    :param id: The identifier of the :ref:`Module <http-SpaceCenter.Module>` object.
 
-   :resjson SpaceCenter.ConfigNode value:
+   :resjson SpaceCenter.ConfigNode? value:
 
 
 
@@ -4845,6 +4845,10 @@ object takes the identifier as ``(id)``.
    The amount of thrust, in Newtons, that would be produced by the engine
    when activated and fueled, with its throttle and throttle limiter set to 100%.
    Takes the given pressure into account.
+
+   .. note::
+
+      In the editor, an air-breathing engine has no air flow, and its thrust is close to zero.
 
 
    :param id: The identifier of the :ref:`Engine <http-SpaceCenter.Engine>` object.

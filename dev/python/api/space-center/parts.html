@@ -2450,7 +2450,7 @@ associated configuration node.</p>
 <dd class="field-odd"><p>Read-only, cannot be set</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference internal" href="#SpaceCenter.ConfigNode" title="SpaceCenter.ConfigNode"><code class="xref py py-class docutils literal notranslate"><span class="pre">ConfigNode</span></code></a></p>
+<dd class="field-even"><p><a class="reference internal" href="#SpaceCenter.ConfigNode" title="SpaceCenter.ConfigNode"><code class="xref py py-class docutils literal notranslate"><span class="pre">ConfigNode</span></code></a> or None</p>
 </dd>
 </dl>
 </dd></dl>
@@ -4746,7 +4746,7 @@ configuration node cannot be found.</p>
 <dd class="field-odd"><p>Read-only, cannot be set</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference internal" href="#SpaceCenter.ConfigNode" title="SpaceCenter.ConfigNode"><code class="xref py py-class docutils literal notranslate"><span class="pre">ConfigNode</span></code></a></p>
+<dd class="field-even"><p><a class="reference internal" href="#SpaceCenter.ConfigNode" title="SpaceCenter.ConfigNode"><code class="xref py py-class docutils literal notranslate"><span class="pre">ConfigNode</span></code></a> or None</p>
 </dd>
 </dl>
 </dd></dl>
@@ -7222,6 +7222,10 @@ Takes the given pressure into account.</p>
 <dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
 </dd>
 </dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In the editor, an air-breathing engine has no air flow, and its thrust is close to zero.</p>
+</div>
 </dd></dl>
 
 <dl class="py attribute">

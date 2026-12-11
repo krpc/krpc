@@ -2799,6 +2799,11 @@ Engine
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
+
+      .. note::
+
+         In the editor, an air-breathing engine has no air flow, and its thrust is close to zero.
+
    .. property:: float MaxVacuumThrust { get; }
 
       The maximum amount of thrust that can be produced by the engine in a

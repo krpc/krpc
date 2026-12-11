@@ -2325,7 +2325,7 @@ For example “Mark1-2Pod”.</p>
 
 <dl class="lua attribute">
 <dt class="sig sig-object lua" id="lua-SpaceCenter.Part.config">
-<span class="sig-name descname"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#lua-SpaceCenter.ConfigNode" title="SpaceCenter.ConfigNode"><code class="xref lua lua-_auto docutils literal notranslate"><span class="pre">SpaceCenter.ConfigNode</span></code></a><a class="headerlink" href="#lua-SpaceCenter.Part.config" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#lua-SpaceCenter.ConfigNode" title="SpaceCenter.ConfigNode"><code class="xref lua lua-_auto docutils literal notranslate"><span class="pre">SpaceCenter.ConfigNode</span></code></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><code class="xref lua lua-_auto docutils literal notranslate"><span class="pre">nil</span></code><a class="headerlink" href="#lua-SpaceCenter.Part.config" title="Link to this definition">#</a></dt>
 <dd><p>The static configuration of the part, as found in its
 <a class="reference external" href="https://wiki.kerbalspaceprogram.com/wiki/CFG_File_Documentation">part cfg file</a>.
 This provides access to data that is not exposed elsewhere, such as the
@@ -4073,7 +4073,7 @@ functionality of an engine.</p>
 
 <dl class="lua attribute">
 <dt class="sig sig-object lua" id="lua-SpaceCenter.Module.config">
-<span class="sig-name descname"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#lua-SpaceCenter.ConfigNode" title="SpaceCenter.ConfigNode"><code class="xref lua lua-_auto docutils literal notranslate"><span class="pre">SpaceCenter.ConfigNode</span></code></a><a class="headerlink" href="#lua-SpaceCenter.Module.config" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#lua-SpaceCenter.ConfigNode" title="SpaceCenter.ConfigNode"><code class="xref lua lua-_auto docutils literal notranslate"><span class="pre">SpaceCenter.ConfigNode</span></code></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><code class="xref lua lua-_auto docutils literal notranslate"><span class="pre">nil</span></code><a class="headerlink" href="#lua-SpaceCenter.Module.config" title="Link to this definition">#</a></dt>
 <dd><p>The static configuration of the module, as found in the part’s
 <a class="reference external" href="https://wiki.kerbalspaceprogram.com/wiki/CFG_File_Documentation#MODULES">cfg file</a>.
 This provides access to data that is not exposed as a field, such as the
@@ -5974,6 +5974,10 @@ Takes the given pressure into account.</p>
 <dd class="field-odd"><p><strong>pressure</strong> – Atmospheric pressure in atmospheres</p>
 </dd>
 </dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In the editor, an air-breathing engine has no air flow, and its thrust is close to zero.</p>
+</div>
 </dd></dl>
 
 <dl class="lua attribute">

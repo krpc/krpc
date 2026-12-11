@@ -306,7 +306,7 @@ Part
 
    
 
-   .. function:: ConfigNode config()
+   .. function:: std::optional<ConfigNode> config()
 
       The static configuration of the part, as found in its
       `part cfg file <https://wiki.kerbalspaceprogram.com/wiki/CFG_File_Documentation>`_.
@@ -1482,7 +1482,7 @@ Module
 
    
 
-   .. function:: ConfigNode config()
+   .. function:: std::optional<ConfigNode> config()
 
       The static configuration of the module, as found in the part's
       `cfg file <https://wiki.kerbalspaceprogram.com/wiki/CFG_File_Documentation#MODULES>`_.
@@ -2837,6 +2837,11 @@ Engine
        * **pressure** -- Atmospheric pressure in atmospheres
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
+
+
+      .. note::
+
+         In the editor, an air-breathing engine has no air flow, and its thrust is close to zero.
 
    .. function:: float max_vacuum_thrust()
 

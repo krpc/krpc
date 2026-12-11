@@ -231,6 +231,9 @@ SpaceCenter service
 * Fix ``Control.Throttle`` being undone by MechJeb with "Module disabling does not kill throttle" enabled (:issue:`1475`)
 * :breaking:`Breaking` Make ``SpaceCenter.LaunchVessel``, ``LaunchVesselFromVAB``, ``LaunchVesselFromSPH``, ``Load``, ``Quickload`` and ``RevertToLaunch`` not streamable (:issue:`1495`)
 * :breaking:`Breaking` Make ``Editor.LoadVessel`` and ``Editor.LaunchVessel`` not streamable (:issue:`1495`)
+* Fix ``Engine.Mode`` and ``Engine.AutoModeSwitch`` returning the old value straight after they are set (:issue:`1497`)
+* Fix ``Engine.MaxThrustAt`` throwing for an air-breathing engine in the editor (:issue:`1497`)
+* Fix ``Part.Config`` and ``Module.Config`` failing when there is no configuration, as they return ``null`` (:issue:`1497`)
 * Crew
 
   * Make ``CrewMember.EVA`` throw at once with the reason when the game fails to spawn the kerbal

@@ -375,7 +375,7 @@ Part
       associated configuration node.
 
       :Property: Read-only, cannot be set
-      :rtype: :class:`SpaceCenter.ConfigNode`
+      :rtype: :class:`SpaceCenter.ConfigNode` or ``null``
    
 
    .. method:: getTag()
@@ -1749,7 +1749,7 @@ Module
       configuration node cannot be found.
 
       :Property: Read-only, cannot be set
-      :rtype: :class:`SpaceCenter.ConfigNode`
+      :rtype: :class:`SpaceCenter.ConfigNode` or ``null``
    
 
    .. method:: getFieldList()
@@ -3267,6 +3267,11 @@ Engine
       :type pressure: ``number``
       :rtype: ``number``
       :Game Scenes: Flight, Editor Vab, Editor Sph
+
+
+      .. note::
+
+         In the editor, an air-breathing engine has no air flow, and its thrust is close to zero.
 
    .. method:: getMaxVacuumThrust()
 

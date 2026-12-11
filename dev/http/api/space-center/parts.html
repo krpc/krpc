@@ -2650,7 +2650,7 @@ associated configuration node.</p>
 </dd>
 <dt class="field-even">Response JSON Object<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
-<li><p><strong>value</strong> (<em>SpaceCenter.ConfigNode</em>)</p></li>
+<li><p><strong>value</strong> (<em>SpaceCenter.ConfigNode?</em>)</p></li>
 </ul>
 </dd>
 </dl>
@@ -5362,7 +5362,7 @@ configuration node cannot be found.</p>
 </dd>
 <dt class="field-even">Response JSON Object<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
-<li><p><strong>value</strong> (<em>SpaceCenter.ConfigNode</em>)</p></li>
+<li><p><strong>value</strong> (<em>SpaceCenter.ConfigNode?</em>)</p></li>
 </ul>
 </dd>
 </dl>
@@ -8655,6 +8655,10 @@ when activated and fueled, with its throttle and throttle limiter set to 100%.</
 <dd><p>The amount of thrust, in Newtons, that would be produced by the engine
 when activated and fueled, with its throttle and throttle limiter set to 100%.
 Takes the given pressure into account.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In the editor, an air-breathing engine has no air flow, and its thrust is close to zero.</p>
+</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">

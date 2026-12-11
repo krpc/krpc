@@ -368,7 +368,7 @@ Part
       associated configuration node.
 
       :Attribute: Read-only, cannot be set
-      :rtype: :class:`ConfigNode`
+      :rtype: :class:`ConfigNode` or None
    
 
    .. attribute:: tag
@@ -1716,7 +1716,7 @@ Module
       configuration node cannot be found.
 
       :Attribute: Read-only, cannot be set
-      :rtype: :class:`ConfigNode`
+      :rtype: :class:`ConfigNode` or None
    
 
    .. attribute:: field_list
@@ -3188,6 +3188,11 @@ Engine
       :param float pressure: Atmospheric pressure in atmospheres
       :rtype: float
       :Game Scenes: Flight, Editor Vab, Editor Sph
+
+
+      .. note::
+
+         In the editor, an air-breathing engine has no air flow, and its thrust is close to zero.
 
    .. attribute:: max_vacuum_thrust
 

@@ -60,7 +60,7 @@ object takes the identifier as ``(id)``.
 
    :param id: The identifier of the :ref:`Camera <http-DockingCamera.Camera>` object.
 
-   :resjson SpaceCenter.ConfigNode value:
+   :resjson SpaceCenter.ConfigNode? value:
 
 
 
