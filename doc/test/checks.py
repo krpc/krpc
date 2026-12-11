@@ -367,6 +367,19 @@ def vessels(count: int) -> Callable[[TestCase], None]:
     return check
 
 
+def space_objects_tracked(test: TestCase) -> None:
+    """Checks the objects around Kerbin, where the prepare step spawns one. The game spawns
+    its own around the Sun, and one may appear after the example ran."""
+    space_center = test.connect().space_center
+    kerbin = space_center.bodies["Kerbin"]
+    space_objects = [
+        vessel for vessel in space_center.space_objects if vessel.orbit.body == kerbin
+    ]
+    test.assertGreater(len(space_objects), 0)
+    for vessel in space_objects:
+        test.assertTrue(vessel.space_object.tracked, vessel.name)
+
+
 def map_filter_includes_debris(test: TestCase) -> None:
     space_center = test.connect().space_center
     test.assertIn(space_center.MapFilterType.debris, space_center.map_filter)

@@ -357,6 +357,14 @@ namespace KRPC.SpaceCenter.Services
         }
 
         /// <summary>
+        /// The asteroid or comet data, or <c>null</c> if the vessel is not a space object.
+        /// </summary>
+        [KRPCProperty (Nullable = true)]
+        public SpaceObject SpaceObject {
+            get { return SpaceObject.Is (InternalVessel) ? new SpaceObject (this) : null; }
+        }
+
+        /// <summary>
         /// Returns a <see cref="Comms"/> object that can be used to interact
         /// with CommNet for this vessel.
         /// </summary>

@@ -265,6 +265,7 @@ unowned
 unpaused
 unserialize
 unstaged
+untracked
 vab
 varint
 vcpkg

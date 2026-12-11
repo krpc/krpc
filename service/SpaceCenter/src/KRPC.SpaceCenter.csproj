@@ -81,6 +81,7 @@
     <Compile Include="ExtensionMethods\StockAeroReadout.cs" />
     <Compile Include="ExtensionMethods\StockBuoyancy.cs" />
     <Compile Include="ExtensionMethods\TargetableExtensions.cs" />
+    <Compile Include="ExtensionMethods\UntrackedObjectClassExtensions.cs" />
     <Compile Include="ExtensionMethods\VesselControlStateExtensions.cs" />
     <Compile Include="ExtensionMethods\VesselExtensions.cs" />
     <Compile Include="ExtensionMethods\VesselSituationExtensions.cs" />
@@ -228,6 +229,9 @@
     <Compile Include="Services\SASMode.cs" />
     <Compile Include="Services\SimulatedFlight.cs" />
     <Compile Include="Services\SpaceCenter.cs" />
+    <Compile Include="Services\SpaceObject.cs" />
+    <Compile Include="Services\SpaceObjectKind.cs" />
+    <Compile Include="Services\SpaceObjectSizeClass.cs" />
     <Compile Include="Services\SupportedMods.cs" />
     <Compile Include="Services\SpeedMode.cs" />
     <Compile Include="Services\SuitType.cs" />

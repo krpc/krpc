@@ -678,6 +678,20 @@ namespace KRPC.SpaceCenter.Services
             double inclination, double longitudeOfAscendingNode,
             double argumentOfPeriapsis, double meanAnomalyAtEpoch, double epoch)
         {
+            return Constructed (InternalOrbitFromElements (
+                body, semiMajorAxis, eccentricity, inclination, longitudeOfAscendingNode,
+                argumentOfPeriapsis, meanAnomalyAtEpoch, epoch));
+        }
+
+        /// <summary>
+        /// Build a KSP orbit from orbital elements, as <see cref="CreateFromOrbitalElements"/>
+        /// does.
+        /// </summary>
+        public static global::Orbit InternalOrbitFromElements (
+            CelestialBody body, double semiMajorAxis, double eccentricity,
+            double inclination, double longitudeOfAscendingNode,
+            double argumentOfPeriapsis, double meanAnomalyAtEpoch, double epoch)
+        {
             if (ReferenceEquals (body, null))
                 throw new ArgumentNullException (nameof (body));
             if (!IsFinite (semiMajorAxis) || !IsFinite (eccentricity) ||
@@ -718,7 +732,7 @@ namespace KRPC.SpaceCenter.Services
             // change is reported as one in the past. Zero, the value an orbit is built
             // with, is not in the past at a universal time of zero.
             orbit.UTsoi = -1;
-            return Constructed (orbit);
+            return orbit;
         }
 
         // The object for an orbit a client asked to be built, recorded as the client's so

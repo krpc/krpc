@@ -585,6 +585,142 @@ namespace KRPC.Debug
             KerbalRoster.CheatExperience ();
         }
 
+        /// <summary>
+        /// Spawn an asteroid on the orbit with the given orbital elements.
+        /// </summary>
+        /// <returns>The asteroid.</returns>
+        /// <remarks>
+        /// The angles use the same units and conventions as
+        /// <see cref="SpaceCenter.Services.Orbit"/>. The asteroid is untracked, as one the
+        /// game spawns, and is lost once its signal fades.
+        /// </remarks>
+        /// <param name="body">Body to orbit.</param>
+        /// <param name="semiMajorAxis">Semi-major axis of the orbit, in meters.</param>
+        /// <param name="eccentricity">Eccentricity of the orbit.</param>
+        /// <param name="inclination">Inclination of the orbit, in radians.</param>
+        /// <param name="longitudeOfAscendingNode">Longitude of the ascending node, in radians.</param>
+        /// <param name="argumentOfPeriapsis">Argument of periapsis, in radians.</param>
+        /// <param name="meanAnomalyAtEpoch">Mean anomaly at epoch, in radians.</param>
+        /// <param name="epoch">Universal time of the epoch, in seconds.</param>
+        /// <param name="sizeClass">Size class of the asteroid.</param>
+        [KRPCProcedure (GameScene = SpawnScenes)]
+        public static Operation<SpaceCenter.Services.Vessel> SpawnAsteroid (
+            SpaceCenter.Services.CelestialBody body, double semiMajorAxis, double eccentricity,
+            double inclination, double longitudeOfAscendingNode, double argumentOfPeriapsis,
+            double meanAnomalyAtEpoch, double epoch,
+            SpaceCenter.Services.SpaceObjectSizeClass sizeClass)
+        {
+            return Spawn (
+                body, semiMajorAxis, eccentricity, inclination, longitudeOfAscendingNode,
+                argumentOfPeriapsis, meanAnomalyAtEpoch, epoch, sizeClass,
+                (scenario, orbit, objectClass, seed, lifetime, maxLifetime) => {
+                    var protoVessel = DiscoverableObjectsUtil.SpawnAsteroid (
+                        DiscoverableObjectsUtil.GenerateAsteroidName (), orbit, (uint)seed,
+                        objectClass, lifetime, maxLifetime);
+                    // Registered as an untracked discovery, as the game's asteroid spawner does
+                    scenario.discoveredObjectIDs.Add (protoVessel.persistentId);
+                    scenario.untrackedObjectIDs.Add (protoVessel.persistentId);
+                    return protoVessel;
+                });
+        }
+
+        /// <summary>
+        /// Spawn a comet on the orbit with the given orbital elements.
+        /// </summary>
+        /// <returns>The comet.</returns>
+        /// <remarks>
+        /// The angles use the same units and conventions as
+        /// <see cref="SpaceCenter.Services.Orbit"/>. The comet is untracked, as one the game
+        /// spawns, and is lost once its signal fades.
+        /// Throws an exception if the game has no comet orbit type with the given name.
+        /// </remarks>
+        /// <param name="body">Body to orbit.</param>
+        /// <param name="semiMajorAxis">Semi-major axis of the orbit, in meters.</param>
+        /// <param name="eccentricity">Eccentricity of the orbit.</param>
+        /// <param name="inclination">Inclination of the orbit, in radians.</param>
+        /// <param name="longitudeOfAscendingNode">Longitude of the ascending node, in radians.</param>
+        /// <param name="argumentOfPeriapsis">Argument of periapsis, in radians.</param>
+        /// <param name="meanAnomalyAtEpoch">Mean anomaly at epoch, in radians.</param>
+        /// <param name="epoch">Universal time of the epoch, in seconds.</param>
+        /// <param name="sizeClass">Size class of the comet.</param>
+        /// <param name="cometType">The comet's orbit type, in stock <c>"short"</c>,
+        /// <c>"intermediate"</c>, <c>"long"</c> or <c>"interstellar"</c>.</param>
+        [KRPCProcedure (GameScene = SpawnScenes)]
+        public static Operation<SpaceCenter.Services.Vessel> SpawnComet (
+            SpaceCenter.Services.CelestialBody body, double semiMajorAxis, double eccentricity,
+            double inclination, double longitudeOfAscendingNode, double argumentOfPeriapsis,
+            double meanAnomalyAtEpoch, double epoch,
+            SpaceCenter.Services.SpaceObjectSizeClass sizeClass, string cometType)
+        {
+            var orbitType = CometOrbitType (cometType);
+            return Spawn (
+                body, semiMajorAxis, eccentricity, inclination, longitudeOfAscendingNode,
+                argumentOfPeriapsis, meanAnomalyAtEpoch, epoch, sizeClass,
+                (scenario, orbit, objectClass, seed, lifetime, maxLifetime) => {
+                    var definition = CometManager.GenerateDefinition (orbitType, objectClass, seed);
+                    // The game names a comet once it is tracked. The game's comet spawner keeps
+                    // comets out of the discovery scenario's lists, and so do we
+                    return DiscoverableObjectsUtil.SpawnComet (
+                        "UnknownComet", orbit, definition, (uint)seed, objectClass, lifetime,
+                        maxLifetime, false, 0);
+                });
+        }
+
+        // The scenes with the game's space object scenario
+        const GameScene SpawnScenes =
+            GameScene.Flight | GameScene.SpaceCenter | GameScene.TrackingStation;
+
+        static CometOrbitType CometOrbitType (string name)
+        {
+            var manager = CometManager.Instance;
+            if (manager == null)
+                throw new InvalidOperationException ("Comets not available");
+            var orbitType = manager.cometDefinitions.FirstOrDefault (type => type.name == name);
+            if (orbitType == null)
+                throw new ArgumentException (
+                    "No comet type named '" + name + "'. The comet types are: " +
+                    string.Join (", ", manager.cometDefinitions.Select (type => type.name).ToArray ()),
+                    nameof (name));
+            return orbitType;
+        }
+
+        delegate ProtoVessel Spawner (
+            ScenarioDiscoverableObjects scenario, global::Orbit orbit,
+            UntrackedObjectClass objectClass, int seed, double lifetime, double maxLifetime);
+
+        static Operation<SpaceCenter.Services.Vessel> Spawn (
+            SpaceCenter.Services.CelestialBody body, double semiMajorAxis, double eccentricity,
+            double inclination, double longitudeOfAscendingNode, double argumentOfPeriapsis,
+            double meanAnomalyAtEpoch, double epoch,
+            SpaceCenter.Services.SpaceObjectSizeClass sizeClass, Spawner spawner)
+        {
+            var orbit = SpaceCenter.Services.Orbit.InternalOrbitFromElements (
+                body, SignedSemiMajorAxis (semiMajorAxis, eccentricity), eccentricity,
+                inclination, longitudeOfAscendingNode, argumentOfPeriapsis,
+                meanAnomalyAtEpoch, epoch);
+            return Operation.Of<SpaceCenter.Services.Vessel> (
+                SpawnSteps (orbit, sizeClass.FromSpaceObjectSizeClass (), spawner));
+        }
+
+        // Spawn a space object from the game's frame update, as the game's spawner does
+        static IEnumerable<Step> SpawnSteps (
+            global::Orbit orbit, UntrackedObjectClass objectClass, Spawner spawner)
+        {
+            yield return Step.Update;
+            var scenario = ScenarioDiscoverableObjects.Instance;
+            if (scenario == null)
+                throw new InvalidOperationException ("Space objects not available");
+            // The game draws an untracked object's lifetime between the scenario's limits,
+            // in days
+            const double day = 24 * 60 * 60;
+            var lifetime = UnityEngine.Random.Range (
+                scenario.minUntrackedLifetime, scenario.maxUntrackedLifetime) * day;
+            var protoVessel = spawner (
+                scenario, orbit, objectClass, UnityEngine.Random.Range (0, int.MaxValue),
+                lifetime, scenario.maxUntrackedLifetime * day);
+            yield return Step.Return (new SpaceCenter.Services.Vessel (protoVessel.vesselRef));
+        }
+
         static Funding CheckFunding ()
         {
             if (ReferenceEquals (Funding.Instance, null))
