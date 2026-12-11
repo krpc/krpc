@@ -564,34 +564,6 @@ Orbit
 
    
 
-   .. property:: double OrbitalSpeed { get; }
-
-      .. warning:: Deprecated. Use :prop:`Orbit.Speed` instead.
-
-      The current orbital speed in :math:`\mathrm{m/s}`.
-
-   
-
-   .. function:: double OrbitalSpeedAt(double ut)
-
-      .. warning:: Deprecated. Use :meth:`Orbit.SpeedAt` instead.
-
-      The orbital speed at the given time, in :math:`\mathrm{m/s}`.
-
-      :parameters:
-
-       * **ut** -- The universal time to measure the speed at.
-
-   
-
-   .. property:: double OrbitalEnergy { get; }
-
-      .. warning:: Deprecated. Use :prop:`Orbit.SpecificEnergy` instead.
-
-      The specific orbital energy of the orbit, in :math:`\mathrm{J/kg}`.
-
-   
-
    .. function:: static System.Tuple<double,double,double> ReferencePlaneNormal(IConnection connection, ReferenceFrame referenceFrame)
 
       The direction that is normal to the orbits reference plane,

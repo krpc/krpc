@@ -578,11 +578,6 @@ Client API Reference
       Throws an :type:`~java.lang.IllegalArgumentException` if the class has no method of that
       name taking the arguments.
 
-      .. note::
-
-         Passing the connection first, for a static method, is deprecated. The call runs on this
-         connection, whichever connection is passed.
-
    .. method:: <T> Stream<T> addStream(KRPC.Expression function)
 
       Creates a stream from a server side function, evaluated on each update, and returns a

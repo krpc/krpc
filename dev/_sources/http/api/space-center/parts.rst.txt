@@ -2142,49 +2142,6 @@ object takes the identifier as ``(id)``.
 
 
 
-.. http:post:: /space-center/part/(id)/add-force
-
-   .. warning:: Deprecated. Use ``Debug.AddForce`` instead.
-
-   Exert a constant force on the part, acting at the given position.
-
-   .. note::
-
-      The force is removed when the client that added it disconnects.
-
-
-   :param id: The identifier of the :ref:`Part <http-SpaceCenter.Part>` object.
-
-   :reqjson tuple<double, double, double> force: A vector pointing in the direction that the force acts, with its magnitude equal to the strength of the force in Newtons.
-   :reqjson tuple<double, double, double> position: The position at which the force acts, as a vector.
-   :reqjson SpaceCenter.ReferenceFrame reference_frame: The reference frame that the force and position are in.
-   :resjson SpaceCenter.Force value: An object that can be used to remove or modify the force.
-
-
-
-
-
-.. http:post:: /space-center/part/(id)/instantaneous-force
-
-   .. warning:: Deprecated. Use ``Debug.InstantaneousForce`` instead.
-
-   Exert an instantaneous force on the part, acting at the given position.
-
-   .. note::
-
-      The force is applied instantaneously in a single physics update.
-
-
-   :param id: The identifier of the :ref:`Part <http-SpaceCenter.Part>` object.
-
-   :reqjson tuple<double, double, double> force: A vector pointing in the direction that the force acts, with its magnitude equal to the strength of the force in Newtons.
-   :reqjson tuple<double, double, double> position: The position at which the force acts, as a vector.
-   :reqjson SpaceCenter.ReferenceFrame reference_frame: The reference frame that the force and position are in.
-
-
-
-
-
 .. http:put:: /space-center/part/(id)/glow
 
    Whether the part is glowing.

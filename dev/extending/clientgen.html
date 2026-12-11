@@ -611,7 +611,7 @@ installed using pip:</p>
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>krpc-clientgen<span class="w"> </span>--help
 
 <span class="go">usage: krpc-clientgen [-h] [-v] [-o OUTPUT] [--reference-dir DIR]</span>
-<span class="go">                      [--ksp KSP] [--include SERVICE=PATH]</span>
+<span class="go">                      [--include SERVICE=PATH]</span>
 <span class="go">                      [--client-module CLIENT_MODULE]</span>
 <span class="go">                      [--output-defs OUTPUT_DEFS]</span>
 <span class="go">                      language service input [input ...]</span>
@@ -637,9 +637,6 @@ installed using pip:</p>
 <span class="go">                        load the assemblies the service references from,</span>
 <span class="go">                        such as the game's managed assemblies. Can be</span>
 <span class="go">                        repeated.</span>
-<span class="go">  --ksp KSP             Deprecated: pass the KSP_Data/Managed directory of</span>
-<span class="go">                        a Kerbal Space Program install with</span>
-<span class="go">                        --reference-dir.</span>
 <span class="go">  --include SERVICE=PATH</span>
 <span class="go">                        Include the generated code of another service,</span>
 <span class="go">                        whose types the service uses, from the given path.</span>

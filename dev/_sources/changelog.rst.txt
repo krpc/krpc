@@ -238,6 +238,8 @@ SpaceCenter service
 * :breaking:`Breaking` Limit ``Wheel.Grounded``, ``MotorState``, ``MotorOutput``, ``Broken``, ``Stress``, ``StressPercentage``, ``Deflection`` and ``Slip`` to flight (:issue:`1499`)
 * :breaking:`Breaking` Limit ``Part.BoiloffRate`` to flight (:issue:`1499`)
 * Fix ``Engine.ThrustReversed`` and ``ToggleThrustReversal`` also reversing the symmetry counterparts of a KerbalActuators propeller (:issue:`1501`)
+* :breaking:`Breaking` Remove ``Orbit.OrbitalSpeed``, ``Orbit.OrbitalSpeedAt`` and ``Orbit.OrbitalEnergy``. Use ``Orbit.Speed``, ``Orbit.SpeedAt`` and ``Orbit.SpecificEnergy`` (:issue:`1502`)
+* :breaking:`Breaking` Remove ``Part.AddForce`` and ``Part.InstantaneousForce``. Use ``Debug.AddForce`` and ``Debug.InstantaneousForce`` (:issue:`1502`)
 * Crew
 
   * Make ``CrewMember.EVA`` throw at once with the reason when the game fails to spawn the kerbal
@@ -286,12 +288,6 @@ Kerbal Engineer Redux service
 * :breaking:`Breaking` Fail with a timeout error when Kerbal Engineer Redux does not simulate the vessel in time (:issue:`1468`)
 
 
-LIDAR service
-^^^^^^^^^^^^^
-
-* :breaking:`Breaking` Limit ``Laser.Cloud`` to flight (:issue:`1501`)
-
-
 MechJeb service
 ^^^^^^^^^^^^^^^
 
@@ -319,6 +315,12 @@ SCANsat service
 * Derive ``Scanner`` from ``SpaceCenter.Module``, and return a scanner module from ``SpaceCenter.Part.modules`` as a ``Scanner`` (:issue:`1461`)
 * Make ``Scanner`` and ``ScanSat.Scanner`` available in the editor, except ``Scanner.Active`` and ``Scanner.State`` (:issue:`1461`)
 * Free the map of ``Map`` when its client disconnects during the call (:issue:`1468`)
+
+
+LIDAR service
+^^^^^^^^^^^^^
+
+* :breaking:`Breaking` Remove the ``LIDAR`` service. Use ``SpaceCenter.RaycastDistance``, and delete ``GameData/kRPC/KRPC.LiDAR.dll`` from an install upgraded by hand (:issue:`1502`)
 
 
 C-nano client
@@ -399,6 +401,7 @@ Java client
   * :breaking:`Breaking` Return a ``Call`` from ``Connection.getCall``, and a ``CallTemplate`` from ``getCallTemplate``, in place of the ``ProcedureCall`` message (:issue:`1486`)
   * :breaking:`Breaking` Take a ``Procedure``, which ``Call`` and ``CallTemplate`` extend, in ``KRPC.Expression.call`` and ``callWithArguments`` (:issue:`1486`)
 
+* :breaking:`Breaking` Stop accepting the connection as the first argument to ``addStream`` and ``getCall`` for a static method (:issue:`1502`)
 
 
 JavaScript client
@@ -437,6 +440,7 @@ Lua client
   * :breaking:`Breaking` Return a ``krpc.Call`` from ``Connection:get_call``, and a ``krpc.CallTemplate`` from ``get_call_template``, in place of the ``ProcedureCall`` message table (:issue:`1486`)
   * :breaking:`Breaking` Take a ``krpc.Procedure``, which ``Call`` and ``CallTemplate`` derive from, in ``KRPC.Expression.call`` and ``call_with_arguments`` (:issue:`1486`)
 
+* :breaking:`Breaking` Remove ``krpc.platform.sleep``. Use luasocket's ``socket.sleep`` (:issue:`1502`)
 
 
 Python client
@@ -466,6 +470,7 @@ Python client
   * :breaking:`Breaking` Return a ``Call`` from ``Connection.get_call``, and a ``CallTemplate`` from ``get_call_template``, in place of the ``ProcedureCall`` message (:issue:`1486`)
   * :breaking:`Breaking` Take a ``Procedure``, which ``Call`` and ``CallTemplate`` derive from, in ``KRPC.Expression.call`` and ``call_with_arguments`` (:issue:`1486`)
 
+* :breaking:`Breaking` Remove ``Connection.stream``. Use ``add_stream`` in a ``with`` statement (:issue:`1502`)
 
 
 krpctools
@@ -512,6 +517,7 @@ krpctools
 
   * Mark each deprecated property accessor with its own reason, in place of the getter's (:issue:`1496`)
 
+* :breaking:`Breaking` Remove the ``--ksp`` option of ``krpc-clientgen``. Use ``--reference-dir`` (:issue:`1502`)
 
 
 v0.8.0
@@ -743,12 +749,6 @@ Kerbal Engineer Redux service
 * Add the Kerbal Engineer Redux service, with impact and suicide burn predictions, the staged vessel simulation in flight and the editor, burn times and rendezvous angles (:issue:`1327`)
 
 
-LIDAR service
-^^^^^^^^^^^^^
-
-* :deprecated:`Deprecated` The ``LIDAR`` service, superseded by ``SpaceCenter.RaycastDistance`` (:issue:`1233`)
-
-
 MechJeb service
 ^^^^^^^^^^^^^^^
 
@@ -820,6 +820,12 @@ Trajectories service
 ^^^^^^^^^^^^^^^^^^^^
 
 * Add the Trajectories service, with the predicted trajectory and impact point, the target, and the descent profile (:issue:`1253`)
+
+
+LIDAR service
+^^^^^^^^^^^^^
+
+* :deprecated:`Deprecated` The ``LIDAR`` service, superseded by ``SpaceCenter.RaycastDistance`` (:issue:`1233`)
 
 
 C-nano client
@@ -1522,17 +1528,17 @@ KerbalAlarmClock service
 * An alarm keeps working across a quickload, and raises ``KRPC.ObjectDestroyedException`` once the mod no longer has an alarm with its id (:issue:`1051`)
 
 
+RemoteTech service
+^^^^^^^^^^^^^^^^^^
+
+* An ``Antenna`` whose part is destroyed, or that is no longer an antenna, and a ``Comms`` whose vessel is gone, raise ``KRPC.ObjectDestroyedException`` (:issue:`1051`)
+
+
 LIDAR service
 ^^^^^^^^^^^^^
 
 * :breaking:`Breaking` Rename the service from ``LiDAR`` to ``LIDAR`` (:issue:`1149`)
 * A ``Laser`` whose part is destroyed, or that is no longer a laser, raises ``KRPC.ObjectDestroyedException`` (:issue:`1051`)
-
-
-RemoteTech service
-^^^^^^^^^^^^^^^^^^
-
-* An ``Antenna`` whose part is destroyed, or that is no longer an antenna, and a ``Comms`` whose vessel is gone, raise ``KRPC.ObjectDestroyedException`` (:issue:`1051`)
 
 
 C-nano client
@@ -2028,16 +2034,16 @@ KerbalAlarmClock service
 * Fix accessing an alarm after it has been removed; it now fails with an "Alarm does not exist" error (:issue:`982`)
 
 
-LIDAR service
-^^^^^^^^^^^^^
-
-* Fix ``LiDAR.Available`` incorrectly reporting false in game scenes other than flight (:issue:`937`)
-
-
 RemoteTech service
 ^^^^^^^^^^^^^^^^^^
 
 * Fix ``RemoteTech.Available`` incorrectly reporting false in game scenes other than flight (:issue:`937`)
+
+
+LIDAR service
+^^^^^^^^^^^^^
+
+* Fix ``LiDAR.Available`` incorrectly reporting false in game scenes other than flight (:issue:`937`)
 
 
 C-nano client

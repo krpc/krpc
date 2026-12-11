@@ -814,50 +814,6 @@ object takes the identifier as ``(id)``.
 
 
 
-.. http:get:: /space-center/orbit/(id)/orbital-speed
-
-   .. warning:: Deprecated. Use :http:get:`/space-center/orbit/(id)/speed` instead.
-
-   The current orbital speed in :math:`\mathrm{m/s}`.
-
-
-   :param id: The identifier of the :ref:`Orbit <http-SpaceCenter.Orbit>` object.
-
-   :resjson double value:
-
-
-
-
-.. http:post:: /space-center/orbit/(id)/orbital-speed-at
-
-   .. warning:: Deprecated. Use :http:post:`/space-center/orbit/(id)/speed-at` instead.
-
-   The orbital speed at the given time, in :math:`\mathrm{m/s}`.
-
-
-   :param id: The identifier of the :ref:`Orbit <http-SpaceCenter.Orbit>` object.
-
-   :reqjson double ut: The universal time to measure the speed at.
-   :resjson double value:
-
-
-
-
-
-.. http:get:: /space-center/orbit/(id)/orbital-energy
-
-   .. warning:: Deprecated. Use :http:get:`/space-center/orbit/(id)/specific-energy` instead.
-
-   The specific orbital energy of the orbit, in :math:`\mathrm{J/kg}`.
-
-
-   :param id: The identifier of the :ref:`Orbit <http-SpaceCenter.Orbit>` object.
-
-   :resjson double value:
-
-
-
-
 .. http:post:: /space-center/orbit/reference-plane-normal
 
    The direction that is normal to the orbits reference plane,

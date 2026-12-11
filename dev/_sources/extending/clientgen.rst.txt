@@ -25,7 +25,7 @@ You can then run the script from the command line:
    $ krpc-clientgen --help
 
    usage: krpc-clientgen [-h] [-v] [-o OUTPUT] [--reference-dir DIR]
-                         [--ksp KSP] [--include SERVICE=PATH]
+                         [--include SERVICE=PATH]
                          [--client-module CLIENT_MODULE]
                          [--output-defs OUTPUT_DEFS]
                          language service input [input ...]
@@ -51,9 +51,6 @@ You can then run the script from the command line:
                            load the assemblies the service references from,
                            such as the game's managed assemblies. Can be
                            repeated.
-     --ksp KSP             Deprecated: pass the KSP_Data/Managed directory of
-                           a Kerbal Space Program install with
-                           --reference-dir.
      --include SERVICE=PATH
                            Include the generated code of another service,
                            whose types the service uses, from the given path.

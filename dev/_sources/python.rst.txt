@@ -936,10 +936,6 @@ Client API Reference
       function with parameters. Raises ``TypeError`` for arguments a call does not take, and for
       any other value.
 
-   .. method:: stream(func, *args, **kwargs)
-
-      Deprecated. Use :meth:`add_stream` in a ``with`` statement.
-
    .. attribute:: stream_update_condition
 
       A condition variable, of type ``threading.Condition``, notified after each stream update

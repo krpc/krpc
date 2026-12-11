@@ -771,6 +771,8 @@
 <li><p><span class="changelog-marker breaking">Breaking</span> Limit <code class="docutils literal notranslate"><span class="pre">Wheel.Grounded</span></code>, <code class="docutils literal notranslate"><span class="pre">MotorState</span></code>, <code class="docutils literal notranslate"><span class="pre">MotorOutput</span></code>, <code class="docutils literal notranslate"><span class="pre">Broken</span></code>, <code class="docutils literal notranslate"><span class="pre">Stress</span></code>, <code class="docutils literal notranslate"><span class="pre">StressPercentage</span></code>, <code class="docutils literal notranslate"><span class="pre">Deflection</span></code> and <code class="docutils literal notranslate"><span class="pre">Slip</span></code> to flight (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1499">#1499</a>)</p></li>
 <li><p><span class="changelog-marker breaking">Breaking</span> Limit <code class="docutils literal notranslate"><span class="pre">Part.BoiloffRate</span></code> to flight (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1499">#1499</a>)</p></li>
 <li><p>Fix <code class="docutils literal notranslate"><span class="pre">Engine.ThrustReversed</span></code> and <code class="docutils literal notranslate"><span class="pre">ToggleThrustReversal</span></code> also reversing the symmetry counterparts of a KerbalActuators propeller (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1501">#1501</a>)</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Remove <code class="docutils literal notranslate"><span class="pre">Orbit.OrbitalSpeed</span></code>, <code class="docutils literal notranslate"><span class="pre">Orbit.OrbitalSpeedAt</span></code> and <code class="docutils literal notranslate"><span class="pre">Orbit.OrbitalEnergy</span></code>. Use <code class="docutils literal notranslate"><span class="pre">Orbit.Speed</span></code>, <code class="docutils literal notranslate"><span class="pre">Orbit.SpeedAt</span></code> and <code class="docutils literal notranslate"><span class="pre">Orbit.SpecificEnergy</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1502">#1502</a>)</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Remove <code class="docutils literal notranslate"><span class="pre">Part.AddForce</span></code> and <code class="docutils literal notranslate"><span class="pre">Part.InstantaneousForce</span></code>. Use <code class="docutils literal notranslate"><span class="pre">Debug.AddForce</span></code> and <code class="docutils literal notranslate"><span class="pre">Debug.InstantaneousForce</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1502">#1502</a>)</p></li>
 <li><p>Crew</p>
 <ul>
 <li><p>Make <code class="docutils literal notranslate"><span class="pre">CrewMember.EVA</span></code> throw at once with the reason when the game fails to spawn the kerbal</p></li>
@@ -820,12 +822,6 @@
 <li><p><span class="changelog-marker breaking">Breaking</span> Fail with a timeout error when Kerbal Engineer Redux does not simulate the vessel in time (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1468">#1468</a>)</p></li>
 </ul>
 </section>
-<section id="lidar-service">
-<h3>LIDAR service<a class="headerlink" href="#lidar-service" title="Link to this heading">#</a></h3>
-<ul class="simple">
-<li><p><span class="changelog-marker breaking">Breaking</span> Limit <code class="docutils literal notranslate"><span class="pre">Laser.Cloud</span></code> to flight (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1501">#1501</a>)</p></li>
-</ul>
-</section>
 <section id="mechjeb-service">
 <h3>MechJeb service<a class="headerlink" href="#mechjeb-service" title="Link to this heading">#</a></h3>
 <ul class="simple">
@@ -853,6 +849,12 @@
 <li><p>Derive <code class="docutils literal notranslate"><span class="pre">Scanner</span></code> from <code class="docutils literal notranslate"><span class="pre">SpaceCenter.Module</span></code>, and return a scanner module from <code class="docutils literal notranslate"><span class="pre">SpaceCenter.Part.modules</span></code> as a <code class="docutils literal notranslate"><span class="pre">Scanner</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1461">#1461</a>)</p></li>
 <li><p>Make <code class="docutils literal notranslate"><span class="pre">Scanner</span></code> and <code class="docutils literal notranslate"><span class="pre">ScanSat.Scanner</span></code> available in the editor, except <code class="docutils literal notranslate"><span class="pre">Scanner.Active</span></code> and <code class="docutils literal notranslate"><span class="pre">Scanner.State</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1461">#1461</a>)</p></li>
 <li><p>Free the map of <code class="docutils literal notranslate"><span class="pre">Map</span></code> when its client disconnects during the call (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1468">#1468</a>)</p></li>
+</ul>
+</section>
+<section id="lidar-service">
+<h3>LIDAR service<a class="headerlink" href="#lidar-service" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><span class="changelog-marker breaking">Breaking</span> Remove the <code class="docutils literal notranslate"><span class="pre">LIDAR</span></code> service. Use <code class="docutils literal notranslate"><span class="pre">SpaceCenter.RaycastDistance</span></code>, and delete <code class="docutils literal notranslate"><span class="pre">GameData/kRPC/KRPC.LiDAR.dll</span></code> from an install upgraded by hand (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1502">#1502</a>)</p></li>
 </ul>
 </section>
 <section id="c-nano-client">
@@ -941,6 +943,7 @@
 <li><p><span class="changelog-marker breaking">Breaking</span> Take a <code class="docutils literal notranslate"><span class="pre">Procedure</span></code>, which <code class="docutils literal notranslate"><span class="pre">Call</span></code> and <code class="docutils literal notranslate"><span class="pre">CallTemplate</span></code> extend, in <code class="docutils literal notranslate"><span class="pre">KRPC.Expression.call</span></code> and <code class="docutils literal notranslate"><span class="pre">callWithArguments</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1486">#1486</a>)</p></li>
 </ul>
 </li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Stop accepting the connection as the first argument to <code class="docutils literal notranslate"><span class="pre">addStream</span></code> and <code class="docutils literal notranslate"><span class="pre">getCall</span></code> for a static method (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1502">#1502</a>)</p></li>
 </ul>
 </section>
 <section id="javascript-client">
@@ -981,6 +984,7 @@
 <li><p><span class="changelog-marker breaking">Breaking</span> Take a <code class="docutils literal notranslate"><span class="pre">krpc.Procedure</span></code>, which <code class="docutils literal notranslate"><span class="pre">Call</span></code> and <code class="docutils literal notranslate"><span class="pre">CallTemplate</span></code> derive from, in <code class="docutils literal notranslate"><span class="pre">KRPC.Expression.call</span></code> and <code class="docutils literal notranslate"><span class="pre">call_with_arguments</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1486">#1486</a>)</p></li>
 </ul>
 </li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Remove <code class="docutils literal notranslate"><span class="pre">krpc.platform.sleep</span></code>. Use luasocket’s <code class="docutils literal notranslate"><span class="pre">socket.sleep</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1502">#1502</a>)</p></li>
 </ul>
 </section>
 <section id="python-client">
@@ -1012,6 +1016,7 @@
 <li><p><span class="changelog-marker breaking">Breaking</span> Take a <code class="docutils literal notranslate"><span class="pre">Procedure</span></code>, which <code class="docutils literal notranslate"><span class="pre">Call</span></code> and <code class="docutils literal notranslate"><span class="pre">CallTemplate</span></code> derive from, in <code class="docutils literal notranslate"><span class="pre">KRPC.Expression.call</span></code> and <code class="docutils literal notranslate"><span class="pre">call_with_arguments</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1486">#1486</a>)</p></li>
 </ul>
 </li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Remove <code class="docutils literal notranslate"><span class="pre">Connection.stream</span></code>. Use <code class="docutils literal notranslate"><span class="pre">add_stream</span></code> in a <code class="docutils literal notranslate"><span class="pre">with</span></code> statement (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1502">#1502</a>)</p></li>
 </ul>
 </section>
 <section id="krpctools">
@@ -1063,6 +1068,7 @@
 <li><p>Mark each deprecated property accessor with its own reason, in place of the getter’s (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1496">#1496</a>)</p></li>
 </ul>
 </li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Remove the <code class="docutils literal notranslate"><span class="pre">--ksp</span></code> option of <code class="docutils literal notranslate"><span class="pre">krpc-clientgen</span></code>. Use <code class="docutils literal notranslate"><span class="pre">--reference-dir</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1502">#1502</a>)</p></li>
 </ul>
 </section>
 </section>
@@ -1314,13 +1320,7 @@
 </ul>
 </section>
 <section id="id7">
-<h3>LIDAR service<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
-<ul class="simple">
-<li><p><span class="changelog-marker deprecated">Deprecated</span> The <code class="docutils literal notranslate"><span class="pre">LIDAR</span></code> service, superseded by <code class="docutils literal notranslate"><span class="pre">SpaceCenter.RaycastDistance</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1233">#1233</a>)</p></li>
-</ul>
-</section>
-<section id="id8">
-<h3>MechJeb service<a class="headerlink" href="#id8" title="Link to this heading">#</a></h3>
+<h3>MechJeb service<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Move the MechJeb service into kRPC from Genhis’ KRPC.MechJeb 0.7.1, and update it for MechJeb 2.15.4.0 (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1326">#1326</a>)</p></li>
 <li><p>Log a MechJeb member the service cannot bind, and fail only the calls that use it, in place of an error pop-up (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1326">#1326</a>)</p></li>
@@ -1377,16 +1377,16 @@
 </li>
 </ul>
 </section>
-<section id="id9">
-<h3>Raster Prop Monitor service<a class="headerlink" href="#id9" title="Link to this heading">#</a></h3>
+<section id="id8">
+<h3>Raster Prop Monitor service<a class="headerlink" href="#id8" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Add the Raster Prop Monitor service, with the persistent variables that IVA props show and switches set, reads of any RPM variable, and the pages, buttons, text and images of IVA monitors (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1335">#1335</a>)</p></li>
 <li><p>Add screen pages that a script draws and whose button presses it answers, and page button captures that show a script’s page (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1335">#1335</a>)</p></li>
 <li><p>Add PNG and JPEG images from RPM’s external cameras, which a stream turns into video (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/424">#424</a>)</p></li>
 </ul>
 </section>
-<section id="id10">
-<h3>SCANsat service<a class="headerlink" href="#id10" title="Link to this heading">#</a></h3>
+<section id="id9">
+<h3>SCANsat service<a class="headerlink" href="#id9" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Add the SCANsat service, with scan coverage, the terrain, biome, anomaly and resource data the scans reveal, control of the scanners, and maps of a body as PNG or JPEG images (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1328">#1328</a>)</p></li>
 </ul>
@@ -1395,6 +1395,12 @@
 <h3>Trajectories service<a class="headerlink" href="#trajectories-service" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Add the Trajectories service, with the predicted trajectory and impact point, the target, and the descent profile (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1253">#1253</a>)</p></li>
+</ul>
+</section>
+<section id="id10">
+<h3>LIDAR service<a class="headerlink" href="#id10" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><span class="changelog-marker deprecated">Deprecated</span> The <code class="docutils literal notranslate"><span class="pre">LIDAR</span></code> service, superseded by <code class="docutils literal notranslate"><span class="pre">SpaceCenter.RaycastDistance</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1233">#1233</a>)</p></li>
 </ul>
 </section>
 <section id="id11">
@@ -2161,16 +2167,16 @@
 </ul>
 </section>
 <section id="id27">
-<h3>LIDAR service<a class="headerlink" href="#id27" title="Link to this heading">#</a></h3>
+<h3>RemoteTech service<a class="headerlink" href="#id27" title="Link to this heading">#</a></h3>
 <ul class="simple">
-<li><p><span class="changelog-marker breaking">Breaking</span> Rename the service from <code class="docutils literal notranslate"><span class="pre">LiDAR</span></code> to <code class="docutils literal notranslate"><span class="pre">LIDAR</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1149">#1149</a>)</p></li>
-<li><p>A <code class="docutils literal notranslate"><span class="pre">Laser</span></code> whose part is destroyed, or that is no longer a laser, raises <code class="docutils literal notranslate"><span class="pre">KRPC.ObjectDestroyedException</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1051">#1051</a>)</p></li>
+<li><p>An <code class="docutils literal notranslate"><span class="pre">Antenna</span></code> whose part is destroyed, or that is no longer an antenna, and a <code class="docutils literal notranslate"><span class="pre">Comms</span></code> whose vessel is gone, raise <code class="docutils literal notranslate"><span class="pre">KRPC.ObjectDestroyedException</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1051">#1051</a>)</p></li>
 </ul>
 </section>
 <section id="id28">
-<h3>RemoteTech service<a class="headerlink" href="#id28" title="Link to this heading">#</a></h3>
+<h3>LIDAR service<a class="headerlink" href="#id28" title="Link to this heading">#</a></h3>
 <ul class="simple">
-<li><p>An <code class="docutils literal notranslate"><span class="pre">Antenna</span></code> whose part is destroyed, or that is no longer an antenna, and a <code class="docutils literal notranslate"><span class="pre">Comms</span></code> whose vessel is gone, raise <code class="docutils literal notranslate"><span class="pre">KRPC.ObjectDestroyedException</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1051">#1051</a>)</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Rename the service from <code class="docutils literal notranslate"><span class="pre">LiDAR</span></code> to <code class="docutils literal notranslate"><span class="pre">LIDAR</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1149">#1149</a>)</p></li>
+<li><p>A <code class="docutils literal notranslate"><span class="pre">Laser</span></code> whose part is destroyed, or that is no longer a laser, raises <code class="docutils literal notranslate"><span class="pre">KRPC.ObjectDestroyedException</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1051">#1051</a>)</p></li>
 </ul>
 </section>
 <section id="id29">
@@ -2702,15 +2708,15 @@
 </ul>
 </section>
 <section id="id42">
-<h3>LIDAR service<a class="headerlink" href="#id42" title="Link to this heading">#</a></h3>
+<h3>RemoteTech service<a class="headerlink" href="#id42" title="Link to this heading">#</a></h3>
 <ul class="simple">
-<li><p>Fix <code class="docutils literal notranslate"><span class="pre">LiDAR.Available</span></code> incorrectly reporting false in game scenes other than flight (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/937">#937</a>)</p></li>
+<li><p>Fix <code class="docutils literal notranslate"><span class="pre">RemoteTech.Available</span></code> incorrectly reporting false in game scenes other than flight (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/937">#937</a>)</p></li>
 </ul>
 </section>
 <section id="id43">
-<h3>RemoteTech service<a class="headerlink" href="#id43" title="Link to this heading">#</a></h3>
+<h3>LIDAR service<a class="headerlink" href="#id43" title="Link to this heading">#</a></h3>
 <ul class="simple">
-<li><p>Fix <code class="docutils literal notranslate"><span class="pre">RemoteTech.Available</span></code> incorrectly reporting false in game scenes other than flight (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/937">#937</a>)</p></li>
+<li><p>Fix <code class="docutils literal notranslate"><span class="pre">LiDAR.Available</span></code> incorrectly reporting false in game scenes other than flight (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/937">#937</a>)</p></li>
 </ul>
 </section>
 <section id="id44">
@@ -4742,11 +4748,11 @@
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dockingcamera-service">DockingCamera service</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#infernalrobotics-service">InfernalRobotics service</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kerbal-engineer-redux-service">Kerbal Engineer Redux service</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lidar-service">LIDAR service</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mechjeb-service">MechJeb service</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#raster-prop-monitor-service">Raster Prop Monitor service</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#remotetech-service">RemoteTech service</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#scansat-service">SCANsat service</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lidar-service">LIDAR service</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-nano-client">C-nano client</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-client">C# client</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">C++ client</a></li>
@@ -4764,11 +4770,11 @@
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">InfernalRobotics service</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kerbalalarmclock-service">KerbalAlarmClock service</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">Kerbal Engineer Redux service</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">LIDAR service</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">MechJeb service</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">Raster Prop Monitor service</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">SCANsat service</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">MechJeb service</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">Raster Prop Monitor service</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">SCANsat service</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trajectories-service">Trajectories service</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">LIDAR service</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">C-nano client</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">C# client</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">C++ client</a></li>
@@ -4788,8 +4794,8 @@
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id24">DockingCamera service</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id25">InfernalRobotics service</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id26">KerbalAlarmClock service</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id27">LIDAR service</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id28">RemoteTech service</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id27">RemoteTech service</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id28">LIDAR service</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id29">C-nano client</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id30">C# client</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id31">C++ client</a></li>
@@ -4806,8 +4812,8 @@
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id39">DockingCamera service</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id40">InfernalRobotics service</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id41">KerbalAlarmClock service</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id42">LIDAR service</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id43">RemoteTech service</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id42">RemoteTech service</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id43">LIDAR service</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id44">C-nano client</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id45">C# client</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id46">C++ client</a></li>

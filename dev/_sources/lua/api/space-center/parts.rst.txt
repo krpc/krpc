@@ -1185,35 +1185,6 @@ Part
          reference frame for the docking port, returned by
          :attr:`SpaceCenter.DockingPort.reference_frame`.
 
-   .. method:: add_force(force: Tuple, position: Tuple, reference_frame: SpaceCenter.ReferenceFrame): SpaceCenter.Force
-
-      .. warning:: Deprecated. Use ``Debug.AddForce`` instead.
-
-      Exert a constant force on the part, acting at the given position.
-
-      :param force: A vector pointing in the direction that the force acts, with its magnitude equal to the strength of the force in Newtons.
-      :param position: The position at which the force acts, as a vector.
-      :param reference_frame: The reference frame that the force and position are in.
-      :returns: An object that can be used to remove or modify the force.
-
-      .. note::
-
-         The force is removed when the client that added it disconnects.
-
-   .. method:: instantaneous_force(force: Tuple, position: Tuple, reference_frame: SpaceCenter.ReferenceFrame)
-
-      .. warning:: Deprecated. Use ``Debug.InstantaneousForce`` instead.
-
-      Exert an instantaneous force on the part, acting at the given position.
-
-      :param force: A vector pointing in the direction that the force acts, with its magnitude equal to the strength of the force in Newtons.
-      :param position: The position at which the force acts, as a vector.
-      :param reference_frame: The reference frame that the force and position are in.
-
-      .. note::
-
-         The force is applied instantaneously in a single physics update.
-
    .. attribute:: glow: boolean
 
       Whether the part is glowing.
