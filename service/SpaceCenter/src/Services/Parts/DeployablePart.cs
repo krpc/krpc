@@ -58,7 +58,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The part object for this deployable part.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public Part Part { get; private set; }
 
         /// <summary>
@@ -76,7 +76,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Whether the part is deployable.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public bool Deployable {
             get { return CanDeploy; }
         }

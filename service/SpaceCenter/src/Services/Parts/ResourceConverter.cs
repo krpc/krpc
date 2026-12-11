@@ -12,7 +12,7 @@ namespace KRPC.SpaceCenter.Services.Parts
     /// <summary>
     /// A resource converter. Obtained by calling <see cref="Part.ResourceConverter"/>.
     /// </summary>
-    [KRPCClass (Service = "SpaceCenter", GameScene = GameScene.Flight)]
+    [KRPCClass (Service = "SpaceCenter")]
     public class ResourceConverter: Equatable<ResourceConverter>, IGameObjectState
     {
         // One reference per converter the part has, in the order the part lists them, which
@@ -72,7 +72,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The part object for this converter.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public Part Part { get; private set; }
 
         /// <summary>
@@ -93,7 +93,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// True if the specified converter is active.
         /// </summary>
         /// <param name="index">Index of the converter.</param>
-        [KRPCMethod]
+        [KRPCMethod (GameScene = GameScene.Flight)]
         public bool Active (int index)
         {
             CheckConverterExists (index);
@@ -115,7 +115,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// Start the specified converter.
         /// </summary>
         /// <param name="index">Index of the converter.</param>
-        [KRPCMethod]
+        [KRPCMethod (GameScene = GameScene.Flight)]
         public void Start (int index)
         {
             CheckConverterExists (index);
@@ -126,7 +126,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// Stop the specified converter.
         /// </summary>
         /// <param name="index">Index of the converter.</param>
-        [KRPCMethod]
+        [KRPCMethod (GameScene = GameScene.Flight)]
         public void Stop (int index)
         {
             CheckConverterExists (index);
@@ -137,7 +137,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// The state of the specified converter.
         /// </summary>
         /// <param name="index">Index of the converter.</param>
-        [KRPCMethod]
+        [KRPCMethod (GameScene = GameScene.Flight)]
         public ResourceConverterState State (int index)
         {
             CheckConverterExists (index);
@@ -195,7 +195,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// This is the full status message shown in the in-game UI.
         /// </summary>
         /// <param name="index">Index of the converter.</param>
-        [KRPCMethod]
+        [KRPCMethod (GameScene = GameScene.Flight)]
         public string StatusInfo (int index)
         {
             CheckConverterExists (index);
@@ -227,7 +227,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The thermal efficiency of the converter, as a percentage of its maximum.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public float ThermalEfficiency {
             get {
                 var core = Converter (0);
@@ -239,7 +239,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The core temperature of the converter, in Kelvin.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public float CoreTemperature {
             get { return (float)Converter (0).GetCoreTemperature (); }
         }

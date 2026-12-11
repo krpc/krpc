@@ -1,6 +1,7 @@
 import unittest
 
 from krpctools.game.ksp import TestCase
+from service.SpaceCenter.test.editor_craft import EditorCraft
 
 
 class TestPartsRobotic(TestCase):
@@ -220,6 +221,83 @@ class TestPartsRobotic(TestCase):
 
         # The display name is not accepted
         self.assertFalse(controller.add_axis(module, "Target Angle"))
+
+
+class TestPartsRoboticEditor(EditorCraft, TestCase):
+    expansions = ["Serenity"]
+    craft = "PartsRobotic"
+
+    def check_target_moves_servo(self, servo, attribute, offset):
+        """Setting the target moves the servo in the VAB, which changes its bounding box"""
+        part = servo.part
+        before = part.bounding_box(part.reference_frame)
+        original = getattr(servo, attribute)
+        try:
+            setattr(servo, attribute, original + offset)
+            self.assertAlmostEqual(
+                original + offset, getattr(servo, attribute), places=3
+            )
+            self.wait_until(
+                lambda: (
+                    max(
+                        abs(a - b)
+                        for x, y in zip(part.bounding_box(part.reference_frame), before)
+                        for a, b in zip(x, y)
+                    )
+                    > 0.01
+                ),
+                message="the servo to move",
+            )
+        finally:
+            setattr(servo, attribute, original)
+
+    def test_hinge(self):
+        hinge = self.parts.robotic_hinges[0]
+        self.assertLessEqual(hinge.min_angle, hinge.max_angle)
+        hinge.rate = 20
+        self.assertAlmostEqual(20, hinge.rate, places=3)
+        hinge.damping = 5
+        self.assertAlmostEqual(5, hinge.damping, places=3)
+        self.check_toggle(hinge, "locked")
+        offset = 30 if hinge.target_angle + 30 <= hinge.max_angle else -30
+        self.check_target_moves_servo(hinge, "target_angle", offset)
+        self.assert_flight_only(hinge, "current_angle", "is_moving")
+
+    def test_rotation(self):
+        rotation = self.parts.robotic_rotations[0]
+        self.check_toggle(rotation, "allow_full_rotation")
+        angle = rotation.target_angle
+        try:
+            rotation.target_angle = angle + 45
+            self.assertAlmostEqual(angle + 45, rotation.target_angle, places=3)
+        finally:
+            rotation.target_angle = angle
+
+    def test_piston(self):
+        piston = self.parts.robotic_pistons[0]
+        self.assertLessEqual(piston.min_extension, piston.max_extension)
+        offset = piston.max_extension - piston.target_extension
+        if offset < 0.1:
+            offset = piston.min_extension - piston.target_extension
+        self.check_target_moves_servo(piston, "target_extension", offset)
+
+    def test_rotor(self):
+        rotor = self.parts.robotic_rotors[0]
+        self.assertGreater(rotor.max_torque, 0)
+        self.check_toggle(rotor, "inverted")
+        rpm = rotor.target_rpm
+        try:
+            rotor.target_rpm = 50
+            self.assertAlmostEqual(50, rotor.target_rpm, places=3)
+        finally:
+            rotor.target_rpm = rpm
+        self.assert_flight_only(rotor, "current_rpm")
+
+    def test_controller(self):
+        controller = self.parts.robotic_controllers[0]
+        self.assertGreater(controller.play_speed, 0)
+        self.assertFalse(controller.playing)
+        self.check_toggle(controller, "enabled")
 
 
 if __name__ == "__main__":

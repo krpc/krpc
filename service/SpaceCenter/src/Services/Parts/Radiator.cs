@@ -9,7 +9,7 @@ namespace KRPC.SpaceCenter.Services.Parts
     /// <summary>
     /// A radiator. Obtained by calling <see cref="Part.Radiator"/>.
     /// </summary>
-    [KRPCClass (Service = "SpaceCenter", GameScene = GameScene.Flight)]
+    [KRPCClass (Service = "SpaceCenter")]
     public class Radiator : DeployablePart, IGameObjectState
     {
         ModuleRef activeRadiatorRef;

@@ -331,7 +331,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <remarks>
         /// See <see cref="DisplacedVolume"/> for the volume it is displacing now.
         /// </remarks>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public double Displacement {
             get { return StockBuoyancy.Displacement (InternalPart); }
         }
@@ -339,7 +339,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The multiplier applied to the buoyant force on the part. One for most parts.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public float BuoyancyMultiplier {
             get { return InternalPart.buoyancy; }
         }
@@ -357,7 +357,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <a href="https://en.wikipedia.org/wiki/Archimedes%27_principle">Archimedes'
         /// principle</a> alone gives.
         /// </remarks>
-        [KRPCMethod (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCMethod]
         public double BuoyantForceAt (double density, double gravity)
         {
             return StockBuoyancy.BuoyantForceAt (InternalPart, density * 0.001d, gravity) * 1000d;
@@ -462,7 +462,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// Part of the part's configuration rather than a live readout, so it reads the same
         /// in the editor and at a body with no ocean.
         /// </remarks>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public float WaterAngularDragMultiplier {
             get { return InternalPart.waterAngularDragMultiplier; }
         }
@@ -493,7 +493,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// The joint to the parent part takes the lower breaking force of the two parts,
         /// scaled by the size of the attachment node. See <see cref="JointBreakForce"/>.
         /// </remarks>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public float BreakingForce {
             get { return InternalPart.breakingForce; }
         }
@@ -505,7 +505,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// The joint to the parent part takes the lower breaking torque of the two parts,
         /// scaled by the size of the attachment node. See <see cref="JointBreakTorque"/>.
         /// </remarks>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public float BreakingTorque {
             get { return InternalPart.breakingTorque; }
         }
@@ -1116,7 +1116,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// It s not necessarily the same as the parts center of mass.
         /// Use <see cref="CenterOfMass"/> to get the parts center of mass.
         /// </remarks>
-        [KRPCMethod (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCMethod]
         public Tuple3 Position (ReferenceFrame referenceFrame)
         {
             return referenceFrame.PositionFromWorldSpace (InternalPart.transform.position).ToTuple ();
@@ -1129,7 +1129,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <returns>The position as a vector.</returns>
         /// <param name="referenceFrame">The reference frame that the returned
         /// position vector is in.</param>
-        [KRPCMethod (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCMethod]
         public Tuple3 CenterOfMass (ReferenceFrame referenceFrame)
         {
             return referenceFrame.PositionFromWorldSpace (InternalPart.CenterOfMass ()).ToTuple ();
@@ -1147,7 +1147,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// If the part has no visible model, the box has zero volume and is centered on
         /// the <see cref="CenterOfMass"/> of the part.
         /// </remarks>
-        [KRPCMethod (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCMethod]
         public BoundingBox BoundingBox (ReferenceFrame referenceFrame)
         {
             return new BoundingBox (InternalPart.GetBounds (referenceFrame));
@@ -1159,7 +1159,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <returns>The direction as a unit vector.</returns>
         /// <param name="referenceFrame">The reference frame that the returned
         /// direction is in.</param>
-        [KRPCMethod (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCMethod]
         public Tuple3 Direction (ReferenceFrame referenceFrame)
         {
             return referenceFrame.DirectionFromWorldSpace (InternalPart.transform.up).ToTuple ();
@@ -1185,7 +1185,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <returns>The rotation as a quaternion of the form <c>(x, y, z, w)</c>.</returns>
         /// <param name="referenceFrame">The reference frame that the returned
         /// rotation is in.</param>
-        [KRPCMethod (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCMethod]
         public Tuple4 Rotation (ReferenceFrame referenceFrame)
         {
             return referenceFrame.RotationFromWorldSpace (InternalPart.transform.rotation).ToTuple ();
@@ -1238,7 +1238,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// towards the submerged part of the hull. Any other part reports its configured
         /// center of buoyancy.
         /// </remarks>
-        [KRPCMethod (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCMethod]
         public Tuple3 CenterOfBuoyancy (ReferenceFrame referenceFrame)
         {
             return referenceFrame.PositionFromWorldSpace (
@@ -1251,7 +1251,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <returns>The position as a vector.</returns>
         /// <param name="referenceFrame">The reference frame that the returned
         /// position vector is in.</param>
-        [KRPCMethod (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCMethod]
         public Tuple3 CenterOfDisplacement (ReferenceFrame referenceFrame)
         {
             return referenceFrame.PositionFromWorldSpace (
@@ -1311,7 +1311,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// The moment of inertia of the part in <unit>kg.m^2</unit> around its center of mass
         /// in the parts center of mass reference frame (<see cref="CenterOfMassReferenceFrame"/>).
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public Tuple3 MomentOfInertia {
             get { return ComputeInertiaTensor ().Diagonal ().ToTuple (); }
         }
@@ -1321,7 +1321,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// mass reference frame (<see cref="CenterOfMassReferenceFrame"/>).
         /// Returns the 3x3 matrix as a list of elements, in row-major order.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public IList<double> InertiaTensor {
             get { return ComputeInertiaTensor ().ToList (); }
         }
@@ -1358,7 +1358,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// reference frame for the docking port, returned by
         /// <see cref="DockingPort.ReferenceFrame"/>.
         /// </remarks>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public ReferenceFrame ReferenceFrame {
             get { return ReferenceFrame.Object (InternalPart); }
         }
@@ -1379,7 +1379,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// reference frame for the docking port, returned by
         /// <see cref="DockingPort.ReferenceFrame"/>.
         /// </remarks>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public ReferenceFrame CenterOfMassReferenceFrame {
             get { return ReferenceFrame.ObjectCenterOfMass (InternalPart); }
         }
@@ -1487,11 +1487,11 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// second of in-game time, measured over the last update RealFuels computed it in.
         /// The contents keep boiling off under time warp, where that update covers a much
         /// longer span of in-game time than a physics frame does. The rate is zero for a
-        /// tank holding nothing cryogenic, for one still being fed by a launch clamp, whose
-        /// temperature RealFuels holds down instead, and in the editor. Throws an exception
+        /// tank holding nothing cryogenic, and for one still being fed by a launch clamp, whose
+        /// temperature RealFuels holds down instead. Throws an exception
         /// if the part is not a RealFuels fuel tank (see <see cref="HasRealFuelsTank"/>).
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         [KRPCRequiresMod (typeof (RealFuels))]
         public double BoiloffRate {
             get { return RealFuelsTankModule.BoiloffRate; }

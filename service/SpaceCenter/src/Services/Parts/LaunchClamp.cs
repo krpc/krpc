@@ -9,7 +9,7 @@ namespace KRPC.SpaceCenter.Services.Parts
     /// <summary>
     /// A launch clamp. Obtained by calling <see cref="Part.LaunchClamp"/>.
     /// </summary>
-    [KRPCClass (Service = "SpaceCenter", GameScene = GameScene.Flight)]
+    [KRPCClass (Service = "SpaceCenter")]
     public class LaunchClamp : Equatable<LaunchClamp>, IGameObjectState
     {
         ModuleRef launchClampRef;
@@ -58,13 +58,13 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The part object for this launch clamp.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public Part Part { get; private set; }
 
         /// <summary>
         /// Releases the docking clamp. Has no effect if the clamp has already been released.
         /// </summary>
-        [KRPCMethod]
+        [KRPCMethod (GameScene = GameScene.Flight)]
         public void Release ()
         {
             InternalLaunchClamp.Release ();

@@ -13,7 +13,7 @@ namespace KRPC.SpaceCenter.Services.Parts
     /// <summary>
     /// An antenna. Obtained by calling <see cref="Part.Antenna"/>.
     /// </summary>
-    [KRPCClass (Service = "SpaceCenter", GameScene = GameScene.Flight)]
+    [KRPCClass (Service = "SpaceCenter")]
     public class Antenna : DeployablePart, IGameObjectState
     {
         ModuleRef transmitterRef;
@@ -100,7 +100,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Whether data can be transmitted by this antenna.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public bool CanTransmit {
             get { return InternalTransmitter.CanTransmit(); }
         }
@@ -108,7 +108,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Transmit data.
         /// </summary>
-        [KRPCMethod]
+        [KRPCMethod (GameScene = GameScene.Flight)]
         public void Transmit ()
         {
             InternalTransmitter.StartTransmission ();
@@ -117,7 +117,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Cancel current transmission of data.
         /// </summary>
-        [KRPCMethod]
+        [KRPCMethod (GameScene = GameScene.Flight)]
         public void Cancel ()
         {
             InternalTransmitter.StopTransmission ();
@@ -126,7 +126,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Whether partial data transmission is permitted.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public bool AllowPartial
         {
             get { return InternalTransmitter.xmitIncomplete; }
@@ -142,7 +142,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <remarks>
         /// Not used by RealAntennas, which replaces the stock range model.
         /// </remarks>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public double Power {
             get { return InternalTransmitter.CommPower; }
         }
@@ -154,7 +154,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <remarks>
         /// Not used by RealAntennas, which replaces the stock range model.
         /// </remarks>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public bool Combinable {
             get { return InternalTransmitter.CommCombinable; }
         }
@@ -165,7 +165,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <remarks>
         /// Not used by RealAntennas, which replaces the stock range model.
         /// </remarks>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public double CombinableExponent {
             get { return InternalTransmitter.CommCombinableExponent; }
         }
@@ -173,7 +173,11 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Interval between sending packets in seconds.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        /// <remarks>
+        /// RealAntennas sets it from the antenna's link in flight. In the editor it is the
+        /// stock configuration.
+        /// </remarks>
+        [KRPCProperty]
         public float PacketInterval {
             get { return InternalTransmitter.packetInterval; }
         }
@@ -181,7 +185,11 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Amount of data sent per packet in Mits.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        /// <remarks>
+        /// RealAntennas sets it from the antenna's link in flight. In the editor it is the
+        /// stock configuration.
+        /// </remarks>
+        [KRPCProperty]
         public float PacketSize {
             get { return InternalTransmitter.packetSize; }
         }
@@ -189,7 +197,11 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Units of electric charge consumed per packet sent.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        /// <remarks>
+        /// RealAntennas sets it from the antenna's link in flight. In the editor it is the
+        /// stock configuration.
+        /// </remarks>
+        [KRPCProperty]
         public double PacketResourceCost {
             get { return InternalTransmitter.packetResourceCost; }
         }
@@ -229,7 +241,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The gain of the antenna, in <unit>dBi</unit>.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         [KRPCRequiresMod (typeof (RealAntennasAPI))]
         public float Gain {
             get { return RealAntennasAPI.Gain (RealAntenna); }
@@ -239,7 +251,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// Returns the transmit power of the antenna, in <unit>dBm</unit>, and sets it in the editor.
         /// Throws an exception if set in flight, or outside zero to <see cref="MaxTransmitPower"/>.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         [KRPCRequiresMod (typeof (RealAntennasAPI))]
         public float TransmitPower {
             get { return RealAntennasAPI.TxPower (RealAntenna); }
@@ -254,7 +266,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The largest transmit power the antenna can be set to, in <unit>dBm</unit>.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         [KRPCRequiresMod (typeof (RealAntennasAPI))]
         public float MaxTransmitPower {
             get { return RealAntennasAPI.MaxTxPower (RealAntennaModule); }
@@ -264,7 +276,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// Returns the tech level of the antenna, and sets it in the editor. Throws an
         /// exception if set in flight, or outside zero to <see cref="MaxTechLevel"/>.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         [KRPCRequiresMod (typeof (RealAntennasAPI))]
         public int TechLevel {
             get { return RealAntennasAPI.TechLevel (RealAntenna); }
@@ -279,7 +291,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The highest tech level the antenna can be set to.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         [KRPCRequiresMod (typeof (RealAntennasAPI))]
         public int MaxTechLevel {
             get { return RealAntennasAPI.MaxTechLevel (RealAntennaModule); }
@@ -288,7 +300,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The name of the radio frequency band the antenna uses, e.g. <c>"S"</c>.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         [KRPCRequiresMod (typeof (RealAntennasAPI))]
         public string Band {
             get { return RealAntennasAPI.Band (RealAntenna); }
@@ -297,7 +309,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The frequency of the antenna's band, in Hz.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         [KRPCRequiresMod (typeof (RealAntennasAPI))]
         public double Frequency {
             get { return RealAntennasAPI.Frequency (RealAntenna); }
@@ -306,7 +318,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The highest data rate the antenna supports, in bits per second.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         [KRPCRequiresMod (typeof (RealAntennasAPI))]
         public double DataRate {
             get { return RealAntennasAPI.DataRate (RealAntenna); }
@@ -315,7 +327,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The half-power beamwidth of the antenna, in degrees.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         [KRPCRequiresMod (typeof (RealAntennasAPI))]
         public double Beamwidth {
             get { return RealAntennasAPI.Beamwidth (RealAntenna); }
@@ -324,7 +336,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The power the antenna draws while idle, in watts.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         [KRPCRequiresMod (typeof (RealAntennasAPI))]
         public double IdlePowerDraw {
             get { return RealAntennasAPI.IdlePowerDraw (RealAntenna) * 1000d; }
@@ -334,7 +346,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// The power the antenna draws while transmitting, in watts. This includes
         /// <see cref="IdlePowerDraw"/>.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         [KRPCRequiresMod (typeof (RealAntennasAPI))]
         public double ActivePowerDraw {
             get {
@@ -350,7 +362,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <remarks>
         /// A disabled antenna does not communicate and draws no power.
         /// </remarks>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         [KRPCRequiresMod (typeof (RealAntennasAPI))]
         public bool Enabled {
             get { return RealAntennasAPI.Enabled (RealAntennaModule); }
@@ -363,7 +375,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Disable the antenna for the rest of the flight. It then draws no power.
         /// </summary>
-        [KRPCMethod]
+        [KRPCMethod (GameScene = GameScene.Flight)]
         [KRPCRequiresMod (typeof (RealAntennasAPI))]
         public void DisablePermanently ()
         {
@@ -401,7 +413,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The kind of target the antenna points at.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         [KRPCRequiresMod (typeof (RealAntennasAPI))]
         public AntennaTargetMode TargetMode {
             get {
@@ -436,7 +448,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <c>null</c> if the antenna does not point at a vessel. Throws an exception if set to
         /// <c>null</c>, or if the antenna cannot be pointed (see <see cref="CanTarget"/>).
         /// </remarks>
-        [KRPCProperty (Nullable = true)]
+        [KRPCProperty (Nullable = true, GameScene = GameScene.Flight)]
         [KRPCRequiresMod (typeof (RealAntennasAPI))]
         public Vessel TargetVessel {
             get {
@@ -461,7 +473,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// neither. Throws an exception if set to <c>null</c>, or if the antenna cannot be pointed
         /// (see <see cref="CanTarget"/>).
         /// </remarks>
-        [KRPCProperty (Nullable = true)]
+        [KRPCProperty (Nullable = true, GameScene = GameScene.Flight)]
         [KRPCRequiresMod (typeof (RealAntennasAPI))]
         public CelestialBody TargetBody {
             get {
@@ -483,7 +495,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <returns>The direction as a unit vector.</returns>
         /// <param name="referenceFrame">The reference frame that the returned
         /// direction is in.</param>
-        [KRPCMethod]
+        [KRPCMethod (GameScene = GameScene.Flight)]
         [KRPCRequiresMod (typeof (RealAntennasAPI))]
         public Tuple3 TargetDirection (ReferenceFrame referenceFrame)
         {
@@ -520,7 +532,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <remarks>
         /// Throws an exception if the antenna cannot be pointed (see <see cref="CanTarget"/>).
         /// </remarks>
-        [KRPCMethod]
+        [KRPCMethod (GameScene = GameScene.Flight)]
         [KRPCRequiresMod (typeof (RealAntennasAPI))]
         public void SetTargetPosition (CelestialBody body, double latitude, double longitude, double altitude)
         {
@@ -540,7 +552,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <remarks>
         /// Throws an exception if the antenna cannot be pointed (see <see cref="CanTarget"/>).
         /// </remarks>
-        [KRPCMethod]
+        [KRPCMethod (GameScene = GameScene.Flight)]
         [KRPCRequiresMod (typeof (RealAntennasAPI))]
         public void SetTargetAzimuthElevation (double azimuth, double elevation)
         {
@@ -563,7 +575,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <remarks>
         /// Throws an exception if the antenna cannot be pointed (see <see cref="CanTarget"/>).
         /// </remarks>
-        [KRPCMethod]
+        [KRPCMethod (GameScene = GameScene.Flight)]
         [KRPCRequiresMod (typeof (RealAntennasAPI))]
         public void SetTargetOrbitRelative (double deflection, double elevation)
         {

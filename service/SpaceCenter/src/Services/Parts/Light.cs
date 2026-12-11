@@ -11,7 +11,7 @@ namespace KRPC.SpaceCenter.Services.Parts
     /// <summary>
     /// A light. Obtained by calling <see cref="Part.Light"/>.
     /// </summary>
-    [KRPCClass (Service = "SpaceCenter", GameScene = GameScene.Flight)]
+    [KRPCClass (Service = "SpaceCenter")]
     public class Light : Equatable<Light>, IGameObjectState
     {
         ModuleRef lightRef;
@@ -60,7 +60,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The part object for this light.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public Part Part { get; private set; }
 
         /// <summary>
@@ -75,7 +75,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The color of the light.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public ColorRGB Color {
             get { return new ColorRGB (InternalLight.lightR, InternalLight.lightG, InternalLight.lightB); }
             set {
@@ -92,7 +92,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Whether blinking is enabled.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public bool Blink
         {
             get { return InternalLight.blinkState; }
@@ -102,7 +102,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The blink rate of the light.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public float BlinkRate
         {
             get { return InternalLight.blinkRate; }

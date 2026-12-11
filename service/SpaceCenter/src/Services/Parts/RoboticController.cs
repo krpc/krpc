@@ -11,7 +11,7 @@ namespace KRPC.SpaceCenter.Services.Parts
     /// <summary>
     /// A robotic controller. Obtained by calling <see cref="Part.RoboticController"/>.
     /// </summary>
-    [KRPCClass(Service = "SpaceCenter", GameScene = GameScene.Flight)]
+    [KRPCClass(Service = "SpaceCenter")]
     public class RoboticController : Equatable<RoboticController>, IGameObjectState
     {
         ModuleRef controllerRef;
@@ -61,7 +61,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The part object for this controller.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public Part Part { get; private set; }
 
         /// <summary>

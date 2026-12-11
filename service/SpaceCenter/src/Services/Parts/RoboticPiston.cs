@@ -11,7 +11,7 @@ namespace KRPC.SpaceCenter.Services.Parts
     /// <summary>
     /// A robotic piston part. Obtained by calling <see cref="Part.RoboticPiston"/>.
     /// </summary>
-    [KRPCClass(Service = "SpaceCenter", GameScene = GameScene.Flight)]
+    [KRPCClass(Service = "SpaceCenter")]
     public class RoboticPiston : RoboticPositionServo
     {
         static readonly Func<ModuleRoboticServoPiston, BaseAxisField> targetExtensionAxisField =
@@ -46,7 +46,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Current extension of the piston.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public float CurrentExtension
         {
             get { return InternalServo.currentExtension; }

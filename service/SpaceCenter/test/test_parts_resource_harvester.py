@@ -1,6 +1,7 @@
 import unittest
 
 from krpctools.game.ksp import TestCase
+from service.SpaceCenter.test.editor_craft import EditorCraft
 
 
 class TestPartsResourceHarvester(TestCase):
@@ -195,6 +196,25 @@ class TestPartsResourceHarvester(TestCase):
             self.assertEqual(self.state.retracted, drill.state)
             self.assertFalse(drill.deployed)
             self.assertFalse(drill.active)
+
+
+class TestPartsResourceHarvesterEditor(EditorCraft, TestCase):
+    craft = "PartsHarvester"
+
+    def test_deploy(self):
+        state = self.connect().space_center.DeployableState
+        drill = self.parts.with_name("RadialDrill")[0].resource_harvester
+        self.assertEqual(500, drill.optimum_core_temperature)
+        self.assertEqual(state.retracted, drill.state)
+        self.assertFalse(drill.deployed)
+        drill.deployed = True
+        self.wait_until(lambda: drill.deployed, message="the drill to deploy")
+        self.assertEqual(state.deployed, drill.state)
+        drill.deployed = False
+        self.wait_until(
+            lambda: drill.state == state.retracted, message="the drill to retract"
+        )
+        self.assert_flight_only(drill, "active", "extraction_rate", "core_temperature")
 
 
 if __name__ == "__main__":

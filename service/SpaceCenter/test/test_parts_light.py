@@ -2,6 +2,7 @@ import unittest
 
 from krpc.services.stdlib import ColorRGB
 from krpctools.game.ksp import TestCase
+from service.SpaceCenter.test.editor_craft import EditorCraft
 
 
 class TestPartsLight(TestCase):
@@ -44,6 +45,22 @@ class TestPartsLight(TestCase):
         self.light.active = False
         while self.light.active:
             self.wait()
+
+
+class TestPartsLightEditor(EditorCraft, TestCase):
+    craft = "Parts"
+
+    def test_light(self):
+        light = self.parts.with_name("spotLight1")[0].light
+        self.assertFalse(light.active)
+        self.assertEqual(0, light.power_usage)
+        try:
+            light.active = True
+            self.wait_until(lambda: light.active, message="the light to switch on")
+            self.assertAlmostEqual(0.04, light.power_usage)
+        finally:
+            light.active = False
+        self.wait_while(lambda: light.active, message="the light to switch off")
 
 
 if __name__ == "__main__":

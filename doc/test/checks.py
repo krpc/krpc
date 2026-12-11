@@ -156,6 +156,13 @@ def solar_panels_extended(test: TestCase) -> None:
         test.assertIn(panel.state, states)
 
 
+def editor_cargo_bays_open(test: TestCase) -> None:
+    bays = test.connect().space_center.editor.vessel.parts.cargo_bays
+    test.assertTrue(bays)
+    for bay in bays:
+        test.assertTrue(bay.open)
+
+
 def all_of(*checks: Callable[[TestCase], None]) -> Callable[[TestCase], None]:
     def check(test: TestCase) -> None:
         for each in checks:
@@ -332,6 +339,11 @@ def prograde(test: TestCase) -> list[float]:
 def part_titles(test: TestCase) -> list[str]:
     parts = test.connect().space_center.active_vessel.parts.all
     return [part.title for part in parts]
+
+
+def editor_cargo_bay_titles(test: TestCase) -> list[str]:
+    bays = test.connect().space_center.editor.vessel.parts.cargo_bays
+    return [bay.part.title for bay in bays]
 
 
 def attachment_modes(test: TestCase) -> list[str]:

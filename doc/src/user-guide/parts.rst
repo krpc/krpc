@@ -347,3 +347,72 @@ field had when the part was loaded.
 ``PartEvent.Trigger`` clicks an event's button, and ``PartAction.Activated`` triggers an action as
 its action group does. ``Module.Config`` gives the module's configuration from the part's
 configuration file, for values the module does not expose as fields.
+
+.. _user-guide-parts-editor:
+
+In the Editor
+-------------
+
+The part classes also work in the VAB and the SPH, on the parts of ``Editor.Vessel``. This example
+opens each cargo bay of the vessel being built, and prints its title:
+
+.. tabs::
+
+   .. group-tab:: Python
+
+      .. literalinclude:: /scripts/user-guide/parts/EditorCargoBays.py
+         :language: python
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
+   .. group-tab:: C#
+
+      .. literalinclude:: /scripts/user-guide/parts/EditorCargoBays.cs
+         :language: csharp
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
+   .. group-tab:: C++
+
+      .. literalinclude:: /scripts/user-guide/parts/EditorCargoBays.cpp
+         :language: cpp
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
+   .. group-tab:: C
+
+      .. literalinclude:: /scripts/user-guide/parts/EditorCargoBays.c
+         :language: c
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
+   .. group-tab:: Java
+
+      .. literalinclude:: /scripts/user-guide/parts/EditorCargoBays.java
+         :language: java
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
+   .. group-tab:: Lua
+
+      .. literalinclude:: /scripts/user-guide/parts/EditorCargoBays.lua
+         :language: lua
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
+   .. group-tab:: JavaScript
+
+      .. literalinclude:: /scripts/user-guide/parts/EditorCargoBays.js
+         :language: javascript
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
+The API reference lists the game scenes of each member limited to some scenes, such as
+``Engine.Thrust``. :doc:`/user-guide/game-scenes-and-saves` describes what works in each scene.

@@ -1,6 +1,7 @@
 import unittest
 
 from krpctools.game.ksp import TestCase
+from service.SpaceCenter.test.editor_craft import EditorCraft
 
 
 class TestPartsResourceConverter(TestCase):
@@ -77,6 +78,21 @@ class TestPartsResourceConverter(TestCase):
         self.assertFalse(self.converter.active(index))
         self.assertEqual(self.converter_state.idle, self.converter.state(index))
         self.assertEqual("Inactive", self.converter.status_info(index))
+
+
+class TestPartsResourceConverterEditor(EditorCraft, TestCase):
+    craft = "PartsHarvester"
+
+    def test_design_members(self):
+        converter = self.parts.with_name("ISRU")[0].resource_converter
+        self.assertEqual(1000, converter.optimum_core_temperature)
+        self.assertEqual(4, converter.count)
+        self.assertEqual("Lf+Ox", converter.name(0))
+        self.assertCountEqual(["Ore", "ElectricCharge"], converter.inputs(0))
+        self.assertCountEqual(["LiquidFuel", "Oxidizer"], converter.outputs(0))
+        self.assertRaises(self.unsupported, converter.active, 0)
+        self.assertRaises(self.unsupported, converter.start, 0)
+        self.assert_flight_only(converter, "core_temperature")
 
 
 if __name__ == "__main__":

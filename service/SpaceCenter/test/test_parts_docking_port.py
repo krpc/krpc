@@ -2,6 +2,7 @@ import unittest
 
 from krpctools.game.geometry import norm
 from krpctools.game.ksp import TestCase
+from service.SpaceCenter.test.editor_craft import EditorCraft
 
 
 class TestPartsDockingPort(TestCase):
@@ -301,6 +302,58 @@ class TestPartsDockingPortPreAttachedTo(TestCase):
     def test_facing_child_part(self):
         self.assertEqual(self.port6.docked_part, self.parts[7])
         self.assertEqual(self.state.docked, self.port6.state)
+
+
+class TestPartsDockingPortEditor(EditorCraft, TestCase):
+    craft = "PartsDockingPort"
+
+    def test_design_members(self):
+        port = self.parts.with_name("dockingPort3")[0].docking_port
+        self.assertEqual(1, port.reengage_distance)
+        self.assertFalse(port.has_shield)
+        self.assertFalse(port.shielded)
+        self.assertTrue(port.can_rotate)
+        self.assertLess(port.minimum_rotation, port.maximum_rotation)
+        self.assert_flight_only(port, "state", "docked_part")
+
+    def test_rotation(self):
+        port = self.parts.with_name("dockingPort3")[0].docking_port
+        locked = port.rotation_locked
+        target = port.rotation_target
+        try:
+            port.rotation_locked = not locked
+            self.assertEqual(not locked, port.rotation_locked)
+            port.rotation_target = 10
+            self.assertAlmostEqual(10, port.rotation_target, places=3)
+        finally:
+            port.rotation_locked = locked
+            port.rotation_target = target
+
+    def test_shield(self):
+        port = self.parts.with_name("dockingPort1")[0].docking_port
+        self.assertTrue(port.has_shield)
+        self.assertTrue(port.shielded)
+        port.shielded = False
+        self.wait_until(lambda: not port.shielded, message="the shield to open")
+        self.wait(1)
+        self.assertFalse(port.shielded)
+        port.shielded = True
+        self.wait_until(lambda: port.shielded, message="the shield to close")
+
+    def test_position(self):
+        # The port's frame lies on the port, and is at rest in the editor
+        space_center = self.connect().space_center
+        port = self.parts.with_name("dockingPort3")[0].docking_port
+        frame = port.reference_frame
+        self.assertAlmostEqual((0, 0, 0), port.position(frame), places=3)
+        self.assertAlmostEqual((0, 1, 0), port.direction(frame), places=3)
+        self.assertAlmostEqual(1, abs(port.rotation(frame)[3]), places=3)
+        vessel_frame = space_center.editor.vessel.reference_frame
+        self.assertAlmostEqual(
+            (0, 0, 0),
+            space_center.transform_velocity((1, 2, 3), (0, 0, 0), frame, vessel_frame),
+            places=3,
+        )
 
 
 if __name__ == "__main__":

@@ -26,6 +26,7 @@ SETUPS = {
     "docking-ports": Setup(craft="PartsDockingPort", placement=Pad()),
     "splashed": Setup(craft="Buoyancy", placement=Splashed()),
     "editor": Setup(craft="Buoyancy", scene="editor"),
+    "editor-fresh": Setup(craft="Buoyancy", scene="editor", fresh=True),
     "orbit-fresh": Setup(fresh=True),
     "parts-tree-fresh": Setup(
         craft="PartsTree", directory=DOC_CRAFT, placement=Pad(), fresh=True
@@ -291,6 +292,12 @@ USER_GUIDE = [
         lines=checks.attachment_modes,
     ),
     Example("user-guide/parts/TreeTraversal", "parts-tree", lines=checks.part_titles),
+    Example(
+        "user-guide/parts/EditorCargoBays",
+        "editor-fresh",
+        lines=checks.editor_cargo_bay_titles,
+        check=checks.editor_cargo_bays_open,
+    ),
     Example(
         "user-guide/parts/PartModules",
         "orbit-fresh",

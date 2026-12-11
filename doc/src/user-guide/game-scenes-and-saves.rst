@@ -25,6 +25,8 @@ A call outside the scenes it supports raises ``KRPC.UnsupportedSceneException``.
 
 * ``Control``, ``Flight``, ``AutoPilot``, ``Camera`` and ``Node`` work in flight only.
 * ``SpaceCenter.Editor`` works in the VAB and the SPH only.
+* The part classes, such as ``Engine``, work in flight and the editors. Members that need a
+  launched vessel, such as ``Engine.Thrust``, work in flight only.
 * Time warp works in flight, the space center and the tracking station.
 * Saving, loading and launching work in every scene.
 

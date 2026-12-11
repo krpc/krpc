@@ -11,7 +11,7 @@ namespace KRPC.SpaceCenter.Services.Parts
     /// <summary>
     /// A reaction wheel. Obtained by calling <see cref="Part.ReactionWheel"/>.
     /// </summary>
-    [KRPCClass (Service = "SpaceCenter", GameScene = GameScene.Flight)]
+    [KRPCClass (Service = "SpaceCenter")]
     public class ReactionWheel : Equatable<ReactionWheel>, IGameObjectState
     {
         ModuleRef reactionWheelRef;
@@ -65,7 +65,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The part object for this reaction wheel.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public Part Part { get; private set; }
 
         /// <summary>
@@ -93,7 +93,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// The authority limiter for the reaction wheel, as a percentage of maximum torque.
         /// A value between 0 and 1.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public float AuthorityLimiter {
             get { return InternalReactionWheel.authorityLimiter / 100f; }
             set { InternalReactionWheel.authorityLimiter = (value * 100f).Clamp (0f, 100f); }
@@ -115,7 +115,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// when it is active, in the positive and negative pitch, roll and yaw axes of the vessel.
         /// These axes correspond to the coordinate axes of the <see cref="Vessel.ReferenceFrame"/>.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public AxisRange MaxTorque {
             get { return new AxisRange (MaxTorqueVectors); }
         }

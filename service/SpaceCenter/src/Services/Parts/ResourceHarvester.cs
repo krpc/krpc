@@ -9,7 +9,7 @@ namespace KRPC.SpaceCenter.Services.Parts
     /// <summary>
     /// A resource harvester (drill). Obtained by calling <see cref="Part.ResourceHarvester"/>.
     /// </summary>
-    [KRPCClass (Service = "SpaceCenter", GameScene = GameScene.Flight)]
+    [KRPCClass (Service = "SpaceCenter")]
     public class ResourceHarvester : Equatable<ResourceHarvester>, IGameObjectState
     {
         ModuleRef harvesterRef;
@@ -71,7 +71,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The part object for this harvester.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public Part Part { get; private set; }
 
         /// <summary>
@@ -123,7 +123,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// Setting it has no effect while the harvester is retracted or
         /// retracting.
         /// </remarks>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public bool Active {
             get { return InternalHarvester.IsActivated; }
             set {
@@ -148,7 +148,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The rate at which the drill is extracting ore, in <unit>units/s</unit>.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public float ExtractionRate {
             get {
                 if (!Active)
@@ -160,7 +160,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The thermal efficiency of the drill, as a percentage of its maximum.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public float ThermalEfficiency {
             get {
                 if (!Active)
@@ -178,7 +178,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The core temperature of the drill, in Kelvin.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public float CoreTemperature {
             get { return (float)InternalHarvester.GetCoreTemperature (); }
         }

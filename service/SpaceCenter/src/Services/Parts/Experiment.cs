@@ -16,7 +16,7 @@ namespace KRPC.SpaceCenter.Services.Parts
     /// <remarks>
     /// Includes the experiments of DMagic's DMModuleScienceAnimateGeneric.
     /// </remarks>
-    [KRPCClass (Service = "SpaceCenter", GameScene = GameScene.Flight)]
+    [KRPCClass (Service = "SpaceCenter")]
     public class Experiment : Equatable<Experiment>, IGameObjectState
     {
         ModuleRef experimentRef;
@@ -67,7 +67,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The part object for this experiment.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public Part Part { get; private set; }
 
 
@@ -101,7 +101,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Run the experiment.
         /// </summary>
-        [KRPCMethod]
+        [KRPCMethod (GameScene = GameScene.Flight)]
         public void Run ()
         {
             if (HasData)
@@ -138,7 +138,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Transmit all experimental data contained by this part.
         /// </summary>
-        [KRPCMethod]
+        [KRPCMethod (GameScene = GameScene.Flight)]
         public void Transmit ()
         {
             var data = InternalDataContainer.GetData ();
@@ -164,7 +164,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Dump the experimental data contained by the experiment.
         /// </summary>
-        [KRPCMethod]
+        [KRPCMethod (GameScene = GameScene.Flight)]
         public void Dump ()
         {
             foreach (var data in InternalDataContainer.GetData ())
@@ -174,7 +174,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Reset the experiment.
         /// </summary>
-        [KRPCMethod]
+        [KRPCMethod (GameScene = GameScene.Flight)]
         public void Reset ()
         {
             if (Inoperable)
@@ -190,7 +190,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Whether the experiment is inoperable.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public bool Inoperable {
             get { return InternalExperiment.Inoperable; }
         }
@@ -198,7 +198,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Whether the experiment has been deployed.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public bool Deployed {
             get { return InternalExperiment.Deployed; }
         }
@@ -214,7 +214,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Whether the experiment contains data.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public bool HasData {
             get { return InternalDataContainer.GetData().Any (); }
         }
@@ -222,7 +222,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The data contained in this experiment.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public IList<ScienceData> Data {
             get { return InternalDataContainer.GetData().Select (data => new ScienceData (Part.InternalPart, data)).ToList (); }
         }
@@ -230,7 +230,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Determines if the experiment is available given the current conditions.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public bool Available {
             get {
                 var vessel = Part.InternalPart.vessel;
@@ -243,7 +243,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The name of the biome the experiment is currently in.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public string Biome {
             get {
                 var vessel = Part.InternalPart.vessel;
@@ -263,7 +263,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// Containing information on the corresponding specific science result for the current
         /// conditions. Returns <c>null</c> if the experiment is unavailable.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public ScienceSubject? ScienceSubject {
             get {
                 if (!Available)

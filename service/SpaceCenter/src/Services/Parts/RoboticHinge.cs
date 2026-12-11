@@ -11,7 +11,7 @@ namespace KRPC.SpaceCenter.Services.Parts
     /// <summary>
     /// A robotic hinge. Obtained by calling <see cref="Part.RoboticHinge"/>.
     /// </summary>
-    [KRPCClass(Service = "SpaceCenter", GameScene = GameScene.Flight)]
+    [KRPCClass(Service = "SpaceCenter")]
     public class RoboticHinge : RoboticPositionServo
     {
         static readonly Func<ModuleRoboticServoHinge, BaseAxisField> targetAngleAxisField =
@@ -45,7 +45,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Current angle.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public float CurrentAngle
         {
             get

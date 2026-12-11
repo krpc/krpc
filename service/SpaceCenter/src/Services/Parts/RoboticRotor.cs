@@ -11,7 +11,7 @@ namespace KRPC.SpaceCenter.Services.Parts
     /// <summary>
     /// A robotic rotor. Obtained by calling <see cref="Part.RoboticRotor"/>.
     /// </summary>
-    [KRPCClass(Service = "SpaceCenter", GameScene = GameScene.Flight)]
+    [KRPCClass(Service = "SpaceCenter")]
     public class RoboticRotor : RoboticServo
     {
         static readonly Func<ModuleRoboticServoRotor, BaseAxisField> rpmLimitAxisField =
@@ -46,7 +46,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Current RPM.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public float CurrentRPM
         {
             // servo.currentRPM is only refreshed while the part action window is open, so read the

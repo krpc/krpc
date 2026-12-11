@@ -10,7 +10,7 @@ namespace KRPC.SpaceCenter.Services.Parts
     /// <summary>
     /// A decoupler. Obtained by calling <see cref="Part.Decoupler"/>
     /// </summary>
-    [KRPCClass (Service = "SpaceCenter", GameScene = GameScene.Flight)]
+    [KRPCClass (Service = "SpaceCenter")]
     public class Decoupler : Equatable<Decoupler>, IGameObjectState
     {
         ModuleRef decouplerRef;
@@ -67,7 +67,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The part object for this decoupler.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public Part Part { get; private set; }
 
         /// <summary>
@@ -79,7 +79,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// after calling this function, the object(s) returned by previous call(s) to
         /// <see cref="SpaceCenter.ActiveVessel"/> no longer refer to the active vessel.
         /// </remarks>
-        [KRPCMethod]
+        [KRPCMethod (GameScene = GameScene.Flight)]
         public Operation<Vessel> Decouple ()
         {
             if (Decoupled)
@@ -96,7 +96,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Whether the decoupler has fired.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public bool Decoupled {
             get {
                 return InternalDecoupler.isDecoupled;
@@ -106,7 +106,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Whether the decoupler is enabled in the staging sequence.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public bool Staged {
             get { return InternalDecoupler.StagingEnabled (); }
         }
@@ -114,7 +114,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The impulse that the decoupler imparts when it is fired, in <unit>N.s</unit>.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public float Impulse {
             get { return InternalDecoupler.ejectionForce * 10f; }
         }
@@ -122,7 +122,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Whether the decoupler is an omni-decoupler (e.g. stack separator)
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public bool IsOmniDecoupler
         {
             get { return InternalDecoupler.isOmniDecoupler; }
@@ -131,7 +131,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The part attached to this decoupler's explosive node.
         /// </summary>
-        [KRPCProperty (Nullable = true, GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty (Nullable = true)]
         public Part AttachedPart
         {
             get

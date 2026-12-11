@@ -1,6 +1,7 @@
 import unittest
 
 from krpctools.game.ksp import TestCase
+from service.SpaceCenter.test.editor_craft import EditorCraft
 
 
 class TestPartsControlSurface(TestCase):
@@ -303,6 +304,15 @@ class TestPartsControlSurfaceFlight(TestCase):
             abs(deflected_torque - torque),
             delta=0.05 * available * abs(deflection),
         )
+
+
+class TestPartsControlSurfaceEditor(EditorCraft, TestCase):
+    craft = "PartsControlSurface"
+
+    def test_settings(self):
+        surface = self.parts.with_name("winglet3")[0].control_surface
+        self.check_toggle(surface, "inverted")
+        self.assert_flight_only(surface, "deflection", "available_torque")
 
 
 if __name__ == "__main__":

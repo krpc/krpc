@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 
 from krpctools.game.geometry import angle_between, dot, norm
 from krpctools.game.ksp import Mixin, TestCase
+from service.SpaceCenter.test.editor_craft import EditorCraft
 
 if TYPE_CHECKING:
     from krpc.ksp.spacecenter import Parts, Vessel
@@ -136,6 +137,29 @@ class EngineTestBase(Mixin):
         self.wait(1)
         if not data["throttle_locked"]:
             self.assertAlmostEqual(value, engine.throttle)
+
+    def check_thrust_reverser(self, name):
+        engine = self.get_engine(name)
+        self.assertTrue(engine.can_reverse_thrust)
+        self.assertFalse(engine.thrust_reversed)
+
+        # Engage the reverser. The read-back reflects the commanded state while
+        # the animation is still running, so re-issuing the set mid-animation is
+        # a no-op rather than a second toggle that would cancel the first.
+        engine.thrust_reversed = True
+        self.assertTrue(engine.thrust_reversed)
+        engine.thrust_reversed = True
+        self.wait(2)  # the reverser animation takes time
+        self.assertTrue(engine.thrust_reversed)
+
+        # Setting to the same state once settled is also a no-op
+        engine.thrust_reversed = True
+        self.assertTrue(engine.thrust_reversed)
+
+        # Toggle back off
+        engine.toggle_thrust_reversal()
+        self.wait(2)
+        self.assertFalse(engine.thrust_reversed)
 
 
 class EngineTest(EngineTestBase):
@@ -721,29 +745,6 @@ class TestPartsEngineReverser(EngineTestBase, TestCase):
         cls.vessel = cls.launch("PartsEngineReverser")
         cls.parts = cls.vessel.parts
 
-    def check_thrust_reverser(self, name):
-        engine = self.get_engine(name)
-        self.assertTrue(engine.can_reverse_thrust)
-        self.assertFalse(engine.thrust_reversed)
-
-        # Engage the reverser. The read-back reflects the commanded state while
-        # the animation is still running, so re-issuing the set mid-animation is
-        # a no-op rather than a second toggle that would cancel the first.
-        engine.thrust_reversed = True
-        self.assertTrue(engine.thrust_reversed)
-        engine.thrust_reversed = True
-        self.wait(2)  # the reverser animation takes time
-        self.assertTrue(engine.thrust_reversed)
-
-        # Setting to the same state once settled is also a no-op
-        engine.thrust_reversed = True
-        self.assertTrue(engine.thrust_reversed)
-
-        # Toggle back off
-        engine.toggle_thrust_reversal()
-        self.wait(2)
-        self.assertFalse(engine.thrust_reversed)
-
     def test_goliath_thrust_reverser(self):
         self.check_thrust_reverser("turboFanSize2")  # J-90 "Goliath"
 
@@ -941,17 +942,9 @@ class TestPartsEngineSupersonic(EngineTestBase, TestCase):
         engine.active = False
 
 
-class TestPartsEngineEditor(EngineTestBase, TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.new_save()
-        cls.enter_editor("VAB", craft="PartsEngine")
-        cls.vessel = None
-        cls.parts = cls.connect().space_center.editor.vessel.parts
-
-    @classmethod
-    def tearDownClass(cls):
-        cls.leave_editor()
+class TestPartsEngineEditor(EditorCraft, EngineTestBase, TestCase):
+    craft = "PartsEngine"
+    vessel = None
 
     def test_max_thrust_at(self):
         engine = self.get_engine("liquidEngine")  # LV-T30 "Reliant"
@@ -963,6 +956,62 @@ class TestPartsEngineEditor(EngineTestBase, TestCase):
         # A jet in the editor is at rest and has no air flow
         engine = self.get_engine("JetEngine")  # J-33 "Wheesley"
         self.assertLess(engine.max_thrust_at(1), 0.01 * engine.max_vacuum_thrust)
+
+    def test_design_members(self):
+        engine = self.get_engine("liquidEngine")  # LV-T30 "Reliant"
+        data = self.engine_data["liquidEngine"]
+        self.assertAlmostEqual(data["propellants"], engine.propellant_ratios, places=3)
+        self.assert_flight_only(
+            engine, "active", "thrust", "max_thrust", "specific_impulse", "flameout"
+        )
+
+    def test_thrusters(self):
+        engine = self.get_engine("liquidEngine2")  # LV-T45 "Swivel"
+        frame = engine.part.reference_frame
+        self.assertGreater(len(engine.thrusters), 0)
+        for thruster in engine.thrusters:
+            self.assertEqual(engine.part, thruster.part)
+            self.assertAlmostEqual(1, norm(thruster.thrust_direction(frame)), places=3)
+            self.assertTrue(thruster.gimballed)
+
+    def test_independent_throttle(self):
+        engine = self.get_engine("liquidEngine")  # LV-T30 "Reliant"
+        module = next(m for m in engine.part.modules if m.name == "ModuleEngines")
+        field = next(
+            f for f in module.field_list if f.name == "independentThrottlePercentage"
+        )
+        self.assertFalse(engine.independent_throttle)
+        try:
+            engine.independent_throttle = True
+            self.assertTrue(engine.independent_throttle)
+            engine.throttle = 0.4
+            self.assertAlmostEqual(40, float(field.value), places=3)
+            # The current throttle needs a running engine
+            self.assert_flight_only(engine, "throttle")
+        finally:
+            engine.throttle = 0
+            engine.independent_throttle = False
+
+    def test_modes(self):
+        engine = self.get_engine("RAPIER")  # CR-7 R.A.P.I.E.R.
+        self.assertCountEqual(["AirBreathing", "ClosedCycle"], engine.modes.keys())
+        mode = engine.mode
+        try:
+            engine.toggle_mode()
+            self.assertNotEqual(mode, engine.mode)
+            engine.mode = mode
+            self.assertEqual(mode, engine.mode)
+            self.check_toggle(engine, "auto_mode_switch")
+        finally:
+            engine.mode = mode
+
+
+class TestPartsEngineReverserEditor(EditorCraft, EngineTestBase, TestCase):
+    craft = "PartsEngineReverser"
+    vessel = None
+
+    def test_thrust_reverser(self):
+        self.check_thrust_reverser("JetEngine")  # J-33 "Wheesley"
 
 
 if __name__ == "__main__":

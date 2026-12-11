@@ -114,7 +114,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Whether the part is touching the ground.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public bool Grounded {
             get { return InternalWheel.isGrounded; }
         }
@@ -122,7 +122,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Whether the part has suspension.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public bool HasSuspension {
             get { return InternalSuspension != null; }
         }
@@ -131,7 +131,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// Suspension spring strength, as set in the editor.
         /// Throws an exception if the part has no suspension.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public float SuspensionSpringStrength {
             get {
                 CheckSuspension ();
@@ -143,7 +143,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// Suspension damper strength, as set in the editor.
         /// Throws an exception if the part has no suspension.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public float SuspensionDamperStrength {
             get {
                 CheckSuspension ();
@@ -216,7 +216,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// The game scales the rise by the local gravity divided by standard gravity before
         /// comparing it with this tolerance.
         /// </remarks>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public float ImpactTolerance {
             get { return CheckedDamage.impactTolerance; }
         }
@@ -226,7 +226,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// breaking it.
         /// Throws an exception if the part is not breakable.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public float ExplodeMultiplier {
             get { return CheckedDamage.explodeMultiplier; }
         }

@@ -19,7 +19,7 @@ namespace KRPC.SpaceCenter.Services.Parts
     /// <remarks>
     /// For RCS thrusters <see cref="Part.RCS"/>.
     /// </remarks>
-    [KRPCClass (Service = "SpaceCenter", GameScene = GameScene.Flight)]
+    [KRPCClass (Service = "SpaceCenter")]
     public class Engine : Equatable<Engine>, IGameObjectState
     {
         // A multi-mode engine has two ModuleEngines, one per mode; every other engine has one.
@@ -140,14 +140,14 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The part object for this engine.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public Part Part { get; private set; }
 
         /// <summary>
         /// Whether the engine is active. Setting this attribute may have no effect,
         /// depending on <see cref="CanShutdown"/> and <see cref="CanRestart"/>.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public bool Active {
             get { return CurrentEngine.EngineIgnited; }
             set {
@@ -202,7 +202,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The current amount of thrust being produced by the engine, in Newtons.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public float Thrust {
             get {
                 if (!Active || !HasFuel)
@@ -218,7 +218,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// Takes the engine's current <see cref="ThrustLimit"/> and atmospheric conditions
         /// into account.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public float AvailableThrust {
             get {
                 if (!HasFuel)
@@ -234,7 +234,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// Takes the given pressure into account.
         /// </summary>
         /// <param name="pressure">Atmospheric pressure in atmospheres</param>
-        [KRPCMethod]
+        [KRPCMethod (GameScene = GameScene.Flight)]
         public float AvailableThrustAt (double pressure)
         {
             if (!HasFuel)
@@ -246,7 +246,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// The amount of thrust, in Newtons, that would be produced by the engine
         /// when activated and fueled, with its throttle and throttle limiter set to 100%.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public float MaxThrust {
             get { return GetThrust (1f, Part.InternalPart.staticPressureAtm); }
         }
@@ -260,7 +260,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// In the editor, an air-breathing engine has no air flow, and its thrust is close to zero.
         /// </remarks>
         /// <param name="pressure">Atmospheric pressure in atmospheres</param>
-        [KRPCMethod (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCMethod]
         public float MaxThrustAt (double pressure)
         {
             return GetThrust (1f, pressure);
@@ -272,7 +272,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// when activated, <see cref="ThrustLimit"/> is set to 100%, the main
         /// vessel's throttle is set to 100% and the engine is in a vacuum.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public float MaxVacuumThrust {
             get { return CurrentEngine.maxThrust * 1000f; }
         }
@@ -282,7 +282,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// attribute may have no effect, for example the thrust limit for a solid
         /// rocket booster cannot be changed in flight.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public float ThrustLimit {
             get { return CurrentEngine.thrustPercentage / 100f; }
             set { CurrentEngine.thrustPercentage = (value * 100f).Clamp (0f, 100f); }
@@ -309,7 +309,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// The current specific impulse of the engine, in seconds. Returns zero
         /// if the engine is not active.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public float SpecificImpulse {
             get {
                 var engine = CurrentEngine;
@@ -329,7 +329,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// if the engine is not active.
         /// </summary>
         /// <param name="pressure">Atmospheric pressure in atmospheres</param>
-        [KRPCMethod (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCMethod]
         public float SpecificImpulseAt (double pressure)
         {
             return CurrentEngine.atmosphereCurve.Evaluate ((float)pressure);
@@ -338,7 +338,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The vacuum specific impulse of the engine, in seconds.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public float VacuumSpecificImpulse {
             get { return CurrentEngine.atmosphereCurve.Evaluate (0); }
         }
@@ -346,7 +346,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The specific impulse of the engine at sea level on Kerbin, in seconds.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public float KerbinSeaLevelSpecificImpulse {
             get { return CurrentEngine.atmosphereCurve.Evaluate (1); }
         }
@@ -354,7 +354,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The names of the propellants that the engine consumes.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public IList<string> PropellantNames {
             get { return CurrentEngine.propellants.Select (x => x.name).ToList (); }
         }
@@ -362,7 +362,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// The propellants that the engine consumes.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public IList<Propellant> Propellants {
             get
             {
@@ -391,7 +391,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Whether the engine has any fuel available.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public bool HasFuel {
             get
             {
@@ -410,7 +410,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// vessel with drop tanks or asparagus staging some engines can flame out
         /// while others keep burning.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public bool Flameout {
             get { return CurrentEngine.flameout; }
         }
@@ -424,7 +424,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// When the engine's independent throttle is enabled
         /// (see <see cref="IndependentThrottle"/>), can be used to set the throttle percentage.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GetterGameScene = GameScene.Flight)]
         public float Throttle {
             get { return CurrentEngine.currentThrottle; }
             set { CurrentEngine.independentThrottlePercentage = value * 100; }
@@ -435,7 +435,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// this is <c>true</c> for liquid fueled rockets, and <c>false</c> for solid rocket
         /// boosters.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public bool ThrottleLocked {
             get { return CurrentEngine.throttleLocked; }
         }
@@ -454,7 +454,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// returns <c>false</c>. For example, this is <c>true</c> for liquid fueled rockets
         /// and <c>false</c> for solid rocket boosters.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public bool CanRestart {
             get { return CanShutdown && CurrentEngine.allowRestart; }
         }
@@ -463,7 +463,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// Whether the engine can be shutdown once activated. For example, this is
         /// <c>true</c> for liquid fueled rockets and <c>false</c> for solid rocket boosters.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public bool CanShutdown {
             get { return CurrentEngine.allowShutdown; }
         }
@@ -484,7 +484,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Whether the engine has multiple modes of operation.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public bool HasModes {
             get { return InternalMultiModeEngine != null; }
         }
@@ -568,7 +568,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <summary>
         /// Whether the engine is gimballed.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public bool Gimballed {
             get { return InternalGimbal != null; }
         }
@@ -577,7 +577,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// The range over which the gimbal can move, in degrees.
         /// Returns 0 if the engine is not gimballed.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public float GimbalRange {
             get { return InternalGimbal != null && !InternalGimbal.gimbalLock ? InternalGimbal.gimbalRange : 0f; }
         }
@@ -586,7 +586,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// Whether the engines gimbal is locked in place. Setting this attribute has
         /// no effect if the engine is not gimballed.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public bool GimbalLocked {
             get {
                 CheckGimballed ();
@@ -606,7 +606,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// The gimbal limiter of the engine. A value between 0 and 1.
         /// Returns 0 if the gimbal is locked.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public float GimbalLimit {
             get {
                 CheckGimballed ();
@@ -624,7 +624,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// commanded deflection in one physics tick.
         /// Throws an exception if the engine is not gimballed.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public bool GimbalResponseSpeedEnabled {
             get {
                 CheckGimballed ();
@@ -643,7 +643,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// physics warp the gimbal can reach its commanded deflection in one tick. This lag
         /// only applies when <see cref="GimbalResponseSpeedEnabled"/> is <c>true</c>.
         /// </remarks>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public float GimbalResponseSpeed {
             get {
                 CheckGimballed ();
@@ -655,7 +655,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// Whether the gimbal responds to pitch control input.
         /// Throws an exception if the engine is not gimballed.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public bool GimbalPitchEnabled {
             get {
                 CheckGimballed ();
@@ -671,7 +671,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// Whether the gimbal responds to yaw control input.
         /// Throws an exception if the engine is not gimballed.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public bool GimbalYawEnabled {
             get {
                 CheckGimballed ();
@@ -687,7 +687,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// Whether the gimbal responds to roll control input.
         /// Throws an exception if the engine is not gimballed.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public bool GimbalRollEnabled {
             get {
                 CheckGimballed ();
@@ -706,7 +706,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// The override is automatically released if the controlling client disconnects or the
         /// vessel changes. Has no effect if the engine is not gimballed.
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public bool GimbalOverride {
             get {
                 CheckGimballed ();
@@ -729,7 +729,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// The gimbal ignores the component for an axis it is disabled for, such as pitch when
         /// <see cref="GimbalPitchEnabled"/> is <c>false</c>.
         /// </remarks>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public Tuple3 GimbalActuation {
             get {
                 CheckGimballed ();
@@ -751,7 +751,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// The torque is zero about an axis the gimbal is disabled for, such as pitch when
         /// <see cref="GimbalPitchEnabled"/> is <c>false</c>.
         /// </remarks>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         public AxisRange AvailableTorque {
             get { return new AxisRange (AvailableTorqueVectors); }
         }
@@ -783,7 +783,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <remarks>
         /// Recognizes the thrust reversers of Firespitter and KerbalActuators.
         /// </remarks>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public bool CanReverseThrust {
             get { return InternalThrustReverser != null; }
         }
@@ -837,7 +837,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// Whether the engine is managed by RealFuels.
         /// The remaining properties in this section are only available when it is.
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         public bool HasRealFuels {
             get { return RealFuelsEngine.Is (CurrentEngine); }
         }
@@ -847,7 +847,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// unlimited number of times. Throws an exception if the engine is not managed by
         /// RealFuels (see <see cref="HasRealFuels"/>).
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         [KRPCRequiresMod (typeof (ExternalAPI.RealFuels))]
         public int Ignitions {
             get { return RealFuelsEngineModule.Ignitions; }
@@ -859,7 +859,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// light if they are not available. Throws an exception if the engine is not managed by
         /// RealFuels (see <see cref="HasRealFuels"/>).
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         [KRPCRequiresMod (typeof (ExternalAPI.RealFuels))]
         public IDictionary<string, double> IgnitionResources {
             get { return RealFuelsEngineModule.IgnitionResources; }
@@ -870,7 +870,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// before the engine will run reliably. Throws an exception if the engine is not
         /// managed by RealFuels (see <see cref="HasRealFuels"/>).
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         [KRPCRequiresMod (typeof (ExternalAPI.RealFuels))]
         public bool HasUllage {
             get { return RealFuelsEngineModule.HasUllage; }
@@ -882,7 +882,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// coasting and rotation unsettle it. Throws an exception if the engine is not managed
         /// by RealFuels (see <see cref="HasRealFuels"/>).
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         [KRPCRequiresMod (typeof (ExternalAPI.RealFuels))]
         public double PropellantStability {
             get { return RealFuelsEngineModule.PropellantStability; }
@@ -895,7 +895,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// engine runs. Throws an exception if the engine is not managed by RealFuels
         /// (see <see cref="HasRealFuels"/>).
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         [KRPCRequiresMod (typeof (ExternalAPI.RealFuels))]
         public double PropellantReliability {
             get { return RealFuelsEngineModule.PropellantReliability; }
@@ -906,7 +906,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// draw from a highly pressurized tank. Throws an exception if the engine is not
         /// managed by RealFuels (see <see cref="HasRealFuels"/>).
         /// </summary>
-        [KRPCProperty (GameScene = GameScene.Flight | GameScene.Editor)]
+        [KRPCProperty]
         [KRPCRequiresMod (typeof (ExternalAPI.RealFuels))]
         public bool PressureFed {
             get { return RealFuelsEngineModule.PressureFed; }
@@ -917,7 +917,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// <c>true</c> for an engine that is not pressure fed. Throws an exception if the
         /// engine is not managed by RealFuels (see <see cref="HasRealFuels"/>).
         /// </summary>
-        [KRPCProperty]
+        [KRPCProperty (GameScene = GameScene.Flight)]
         [KRPCRequiresMod (typeof (ExternalAPI.RealFuels))]
         public bool HasFeedPressure {
             get { return RealFuelsEngineModule.HasFeedPressure; }

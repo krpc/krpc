@@ -1,6 +1,7 @@
 import unittest
 
 from krpctools.game.ksp import TestCase
+from service.SpaceCenter.test.editor_craft import EditorCraft
 
 
 class TestPartsAntenna(TestCase):
@@ -137,6 +138,28 @@ class TestPartsAntennaBreak(TestCase):
         self.assertEqual(self.state.broken, self.antenna.state)
         self.assertFalse(self.antenna.deployed)
         self.assertFalse(self.antenna.can_transmit)
+
+
+class TestPartsAntennaEditor(EditorCraft, TestCase):
+    craft = "PartsAntenna"
+
+    def test_deploy(self):
+        state = self.connect().space_center.DeployableState
+        antenna = self.parts.with_name("HighGainAntenna5")[0].antenna
+        self.assertTrue(antenna.deployable)
+        self.assertEqual(state.retracted, antenna.state)
+        self.assertEqual(5e6, antenna.power)
+        antenna.deployed = True
+        self.wait_until(lambda: antenna.state == state.deployed, message="deployed")
+        self.assertTrue(antenna.deployed)
+        antenna.deployed = False
+        self.wait_until(lambda: antenna.state == state.retracted, message="retracted")
+        self.assertFalse(antenna.deployed)
+
+    def test_flight_members(self):
+        antenna = self.parts.with_name("RelayAntenna5")[0].antenna
+        self.assert_flight_only(antenna, "can_transmit", "allow_partial")
+        self.assertRaises(self.unsupported, antenna.transmit)
 
 
 if __name__ == "__main__":
