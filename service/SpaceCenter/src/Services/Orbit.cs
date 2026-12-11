@@ -862,35 +862,6 @@ namespace KRPC.SpaceCenter.Services
         }
 
         /// <summary>
-        /// The current orbital speed in <unit>m/s</unit>.
-        /// </summary>
-        [Obsolete ("Use <see cref='Speed'/> instead.")]
-        [KRPCProperty]
-        public double OrbitalSpeed {
-            get { return Speed; }
-        }
-
-        /// <summary>
-        /// The orbital speed at the given time, in <unit>m/s</unit>.
-        /// </summary>
-        /// <param name="ut">The universal time to measure the speed at.</param>
-        [Obsolete ("Use <see cref='SpeedAt'/> instead.")]
-        [KRPCMethod]
-        public double OrbitalSpeedAt (double ut)
-        {
-            return SpeedAt (ut);
-        }
-
-        /// <summary>
-        /// The specific orbital energy of the orbit, in <unit>J/kg</unit>.
-        /// </summary>
-        [Obsolete ("Use <see cref='SpecificEnergy'/> instead.")]
-        [KRPCProperty]
-        public double OrbitalEnergy {
-            get { return SpecificEnergy; }
-        }
-
-        /// <summary>
         /// The orbital radius at the given time, in meters.
         /// </summary>
         /// <param name="ut">The universal time to measure the radius at.</param>

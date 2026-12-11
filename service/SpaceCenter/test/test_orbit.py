@@ -159,9 +159,7 @@ class TestOrbit(TestCase):
         self.assertAlmostEqual(orbit.speed, orbit.speed_at(ut), delta=1)
 
     def test_speed_of_a_vessel_under_physics(self):
-        """The speed of a vessel under physics follows its orbit as the game runs.
-        KSP caches an orbital speed of its own and leaves it behind while a vessel is
-        off rails, so orbital_speed is read here too."""
+        """The speed of a vessel under physics follows its orbit as the game runs."""
         self.set_orbit("Kerbin", 1000000, 0.32, 0, 0, 0, 0.6, 0)
         orbit = self.space_center.active_vessel.orbit
         frame = orbit.body.non_rotating_reference_frame
@@ -173,23 +171,10 @@ class TestOrbit(TestCase):
                 mu * ((2 / orbit.radius) - (1 / orbit.semi_major_axis))
             )
             self.assertAlmostEqual(expected, orbit.speed, delta=1)
-            self.assertAlmostEqual(expected, orbit.orbital_speed, delta=1)
             self.assertAlmostEqual(expected, norm(orbit.velocity(frame)), delta=1)
         # The orbit sheds about 1.4 m/s of speed each second here, so a value cached
         # when the vessel went off rails fails the checks above within one wait
         self.assertGreater(abs(first - orbit.speed), 10)
-
-    def test_the_deprecated_speed_and_energy_members(self):
-        """orbital_speed, orbital_speed_at and orbital_energy report what the
-        members that supersede them report."""
-        self.set_orbit("Bop", 320000, 0.18, 27, 38, 241, 2.3, 0)
-        orbit = self.space_center.active_vessel.orbit
-        ut = self.space_center.ut
-        self.assertAlmostEqual(orbit.speed, orbit.orbital_speed, delta=1)
-        self.assertAlmostEqual(orbit.speed_at(ut), orbit.orbital_speed_at(ut), delta=1)
-        self.assertAlmostEqual(
-            orbit.specific_energy / orbit.orbital_energy, 1, places=3
-        )
 
     def test_position_and_velocity(self):
         """position and velocity are the point the orbit has reached now, so their
