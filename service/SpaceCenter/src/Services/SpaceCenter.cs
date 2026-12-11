@@ -446,6 +446,7 @@ namespace KRPC.SpaceCenter.Services
         /// Throws an exception if any of the games pre-flight checks fail.
         /// </remarks>
         [KRPCProcedure]
+        [KRPCNotStreamable]
         public static Operation LaunchVessel (
             string craftDirectory, string name, string launchSite, IList<string> crew = null,
             bool recover = true, string flagUrl = "")
@@ -539,6 +540,7 @@ namespace KRPC.SpaceCenter.Services
         /// Throws an exception if any of the games pre-flight checks fail.
         /// </remarks>
         [KRPCProcedure]
+        [KRPCNotStreamable]
         public static Operation LaunchVesselFromVAB (string name, bool recover = true)
         {
             return LaunchVessel ("VAB", name, "LaunchPad", recover: recover);
@@ -556,6 +558,7 @@ namespace KRPC.SpaceCenter.Services
         /// Throws an exception if any of the games pre-flight checks fail.
         /// </remarks>
         [KRPCProcedure]
+        [KRPCNotStreamable]
         public static Operation LaunchVesselFromSPH (string name, bool recover = true)
         {
             return LaunchVessel ("SPH", name, "Runway", recover: recover);
@@ -580,6 +583,7 @@ namespace KRPC.SpaceCenter.Services
         /// </summary>
         /// <param name="name">Name of the save.</param>
         [KRPCProcedure]
+        [KRPCNotStreamable]
         public static Operation Load (string name)
         {
             CloseDialogs ();
@@ -611,6 +615,7 @@ namespace KRPC.SpaceCenter.Services
         /// This is the same as calling <see cref="Load"/> with the name "quicksave".
         /// </remarks>
         [KRPCProcedure]
+        [KRPCNotStreamable]
         public static Operation Quickload ()
         {
             return Load ("quicksave");
@@ -646,6 +651,7 @@ namespace KRPC.SpaceCenter.Services
         /// Revert the current flight to launch.
         /// </summary>
         [KRPCProcedure]
+        [KRPCNotStreamable]
         public static Operation RevertToLaunch()
         {
             if (!FlightDriver.CanRevert)
