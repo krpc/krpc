@@ -1,0 +1,10 @@
+{# The deprecation warnings of a member, one per accessor of a property whose accessors differ #}
+{% macro deprecated(x) %}
+{% for accessor, reason in x.deprecation_warnings() %}
+{% if not loop.first %}
+
+
+{% endif %}
+.. warning:: Deprecated{% if accessor %} ({{ accessor }}){% endif %}.{% if reason != '' %} {{ gendesc(reason) }}{% endif %}
+{% endfor %}
+{% endmacro %}

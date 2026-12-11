@@ -895,6 +895,17 @@ namespace TestServer
             set;
         }
 
+        /// <summary>
+        /// A deprecated property whose setter gives its own reason.
+        /// </summary>
+        [KRPCProperty]
+        [Obsolete ("Use <see cref='StringProperty'/> instead.")]
+        public static int DeprecatedAccessorsProperty {
+            get;
+            [Obsolete ("Set <see cref='StringProperty'/> instead.")]
+            set;
+        }
+
         [KRPCProcedure]
         public static Operation<int> BlockingProcedure (int n, int sum = 0)
         {

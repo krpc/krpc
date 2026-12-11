@@ -51,6 +51,15 @@
    
       :Requires: |mod ModB|
 
+   .. method:: String getTrim()
+
+   .. method:: void setTrim(String value)
+
+      A property whose getter and setter require different mods.
+
+   
+      :Requires: getter: |mod ModA|; setter: |mod ModB|
+
 
 
 .. type:: public class Antenna

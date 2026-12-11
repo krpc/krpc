@@ -1,4 +1,5 @@
 from collections import OrderedDict, defaultdict
+from typing import Any
 
 from ..definitions import call, calls, members, procedure_of
 from ..utils import as_type, decode_default_value
@@ -14,6 +15,8 @@ class Appendable:
     # link_class_bases for a member a class inherits
     inherited_from = None
     inherited_member = None
+    deprecated = False
+    deprecated_reason = ""
 
     def __init__(self):
         self._appended = []
@@ -27,6 +30,11 @@ class Appendable:
     @property
     def appended(self):
         return "\n\n".join(self._appended)
+
+    def deprecation_warnings(self) -> list[tuple[str | None, str]]:
+        """The deprecation warnings of the node, as pairs of the accessor each names, or
+        None, and the reason"""
+        return [(None, self.deprecated_reason)] if self.deprecated else []
 
 
 def _service_required_mods(procedures):
@@ -298,45 +306,32 @@ MULTI_TICK = "May take more than one game update to complete."
 NOT_STREAMABLE = "No"
 
 
-def _property_note(getter, setter, flag, note, getting_note, setting_note):
-    """The note of a property for a flag of its accessors, or None if neither has it. When
-    only one of two accessors has it, the note names that accessor."""
-    gets = getter is not None and getattr(getter, flag)
-    sets = setter is not None and getattr(setter, flag)
-    if getter is not None and setter is not None and gets != sets:
-        return getting_note if gets else setting_note
-    return note if gets or sets else None
+def _accessor_values(getter, setter, value) -> list[tuple[str | None, Any]]:
+    """The values a field of a property takes, as pairs of the accessor and its value. A
+    property whose accessors agree, or that has one accessor, gives one pair with no accessor.
+    Otherwise each accessor whose value is not None gives a pair naming it."""
+    accessors = [
+        (name, x)
+        for name, x in (("getter", getter), ("setter", setter))
+        if x is not None
+    ]
+    values = [(name, value(x)) for name, x in accessors]
+    if all(v == values[0][1] for _, v in values):
+        return [] if values[0][1] is None else [(None, values[0][1])]
+    return [(name, v) for name, v in values if v is not None]
 
 
-def _property_multi_tick(getter, setter):
-    return _property_note(
-        getter,
-        setter,
-        "is_multi_tick",
-        MULTI_TICK,
-        "Getting it may take more than one game update to complete.",
-        "Setting it may take more than one game update to complete.",
-    )
-
-
-def _property_not_streamable(getter, setter):
-    return _property_note(
-        getter,
-        setter,
-        "is_not_streamable",
-        NOT_STREAMABLE,
-        "Not when getting it",
-        "Not when setting it",
-    )
-
-
-def _property_game_scenes(getter, setter):
-    """The game scenes of a property, naming the accessor when the two differ"""
-    if getter is None:
-        return setter.game_scenes
-    if setter is None or setter.game_scenes == getter.game_scenes:
-        return getter.game_scenes
-    return "%s (getter); %s (setter)" % (getter.game_scenes, setter.game_scenes)
+def _property_field(
+    getter, setter, value, describe=lambda accessor, v: "%s: %s" % (accessor, v)
+):
+    """The text of a field of a property: its one value, or each accessor's value described
+    with the accessor's name, or None when no accessor has a value"""
+    values = _accessor_values(getter, setter, value)
+    if not values:
+        return None
+    if values[0][0] is None:
+        return values[0][1]
+    return "; ".join(describe(accessor, v) for accessor, v in values)
 
 
 class Procedure(Appendable):
@@ -376,10 +371,8 @@ class Procedure(Appendable):
             for info in parameters
         ]
         self.game_scenes = game_scenes
-        self.is_multi_tick = multi_tick
         self.required_mods = required_mods
         self.multi_tick = MULTI_TICK if multi_tick else None
-        self.is_not_streamable = not_streamable
         self.not_streamable = NOT_STREAMABLE if not_streamable else None
         self.documentation = documentation
         self.deprecated = deprecated
@@ -387,32 +380,58 @@ class Procedure(Appendable):
         self.cref = "M:%s.%s" % (service_name, name)
 
 
-class Property(Appendable):
+_VERBS = {"getter": "getting", "setter": "setting"}
+
+
+class _Accessors(Appendable):
+    """A property node, whose fields its getter and setter give: the type and the
+    documentation from either accessor, and each setting from both"""
+
+    def __init__(self, getter, setter):
+        super().__init__()
+        self.getter = getter
+        self.setter = setter
+        if getter is not None:
+            self.type = getter.return_type
+            self.documentation = getter.documentation
+        else:
+            # The value is the last parameter, after the instance of a class property
+            self.type = setter.parameters[-1].type
+            self.documentation = setter.documentation
+        self.game_scenes = _property_field(getter, setter, lambda x: x.game_scenes)
+        self.required_mods = _property_field(getter, setter, lambda x: x.required_mods)
+        self.multi_tick = _property_field(
+            getter,
+            setter,
+            lambda x: x.multi_tick,
+            lambda accessor, _: (
+                "%s it may take more than one game update to complete."
+                % _VERBS[accessor].capitalize()
+            ),
+        )
+        self.not_streamable = _property_field(
+            getter,
+            setter,
+            lambda x: x.not_streamable,
+            lambda accessor, _: "Not when %s it" % _VERBS[accessor],
+        )
+        self.deprecations = _accessor_values(
+            getter, setter, lambda x: x.deprecated_reason if x.deprecated else None
+        )
+        self.deprecated = bool(self.deprecations)
+
+    def deprecation_warnings(self) -> list[tuple[str | None, str]]:
+        return self.deprecations
+
+
+class Property(_Accessors):
     member_type = "property"
 
     def __init__(self, service_name, name, getter=None, setter=None):
-        super().__init__()
+        super().__init__(getter, setter)
         self.service_name = service_name
         self.name = name
         self.fullname = service_name + "." + name
-        if getter is not None:
-            self.type = getter.return_type
-            self.required_mods = getter.required_mods
-            self.documentation = getter.documentation
-            self.deprecated = getter.deprecated
-            self.deprecated_reason = getter.deprecated_reason
-        else:
-            assert setter is not None
-            self.type = setter.parameters[0].type
-            self.required_mods = setter.required_mods
-            self.documentation = setter.documentation
-            self.deprecated = setter.deprecated
-            self.deprecated_reason = setter.deprecated_reason
-        self.getter = getter
-        self.setter = setter
-        self.game_scenes = _property_game_scenes(getter, setter)
-        self.multi_tick = _property_multi_tick(getter, setter)
-        self.not_streamable = _property_not_streamable(getter, setter)
         self.cref = "M:%s.%s" % (service_name, name)
 
 
@@ -458,10 +477,8 @@ class ClassMethod(Appendable):
             for info in parameters
         ]
         self.game_scenes = game_scenes
-        self.is_multi_tick = multi_tick
         self.required_mods = required_mods
         self.multi_tick = MULTI_TICK if multi_tick else None
-        self.is_not_streamable = not_streamable
         self.not_streamable = NOT_STREAMABLE if not_streamable else None
         self.documentation = documentation
         self.deprecated = deprecated
@@ -511,10 +528,8 @@ class ClassStaticMethod(Appendable):
             for info in parameters
         ]
         self.game_scenes = game_scenes
-        self.is_multi_tick = multi_tick
         self.required_mods = required_mods
         self.multi_tick = MULTI_TICK if multi_tick else None
-        self.is_not_streamable = not_streamable
         self.not_streamable = NOT_STREAMABLE if not_streamable else None
         self.documentation = documentation
         self.deprecated = deprecated
@@ -522,33 +537,15 @@ class ClassStaticMethod(Appendable):
         self.cref = "M:%s.%s.%s" % (service_name, class_name, name)
 
 
-class ClassProperty(Appendable):
+class ClassProperty(_Accessors):
     member_type = "class_property"
 
     def __init__(self, service_name, class_name, name, getter=None, setter=None):
-        super().__init__()
+        super().__init__(getter, setter)
         self.service_name = service_name
         self.class_name = class_name
-        if getter is not None:
-            self.type = getter.return_type
-            self.required_mods = getter.required_mods
-            self.documentation = getter.documentation
-            self.deprecated = getter.deprecated
-            self.deprecated_reason = getter.deprecated_reason
-        else:
-            assert setter is not None
-            self.type = setter.parameters[1].type
-            self.required_mods = setter.required_mods
-            self.documentation = setter.documentation
-            self.deprecated = setter.deprecated
-            self.deprecated_reason = setter.deprecated_reason
         self.name = name
         self.fullname = service_name + "." + class_name + "." + name
-        self.getter = getter
-        self.setter = setter
-        self.game_scenes = _property_game_scenes(getter, setter)
-        self.multi_tick = _property_multi_tick(getter, setter)
-        self.not_streamable = _property_not_streamable(getter, setter)
         self.cref = "M:%s.%s.%s" % (service_name, class_name, name)
 
 

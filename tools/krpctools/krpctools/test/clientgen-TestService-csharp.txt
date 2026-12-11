@@ -1630,6 +1630,25 @@ namespace KRPC.Client.Services.TestService
         }
 
         /// <summary>
+        /// A deprecated property whose setter gives its own reason.
+        /// </summary>
+        [global::System.Obsolete ("Use StringProperty instead.")]
+        [global::KRPC.Client.Attributes.RPCAttribute ("TestService", "get_DeprecatedAccessorsProperty", typeof(_TypeSpecs))]
+        [global::KRPC.Client.Attributes.RPCSetterAttribute ("TestService", "set_DeprecatedAccessorsProperty", typeof(_TypeSpecs))]
+        public int DeprecatedAccessorsProperty {
+            get {
+                var _result = connection.Invoke ("TestService", "get_DeprecatedAccessorsProperty");
+                return (int)global::KRPC.Client.Decoder.Decode (_result.Value, _TypeSpecs.Spec1, connection);
+            }
+            set {
+                var _args = new global::Google.Protobuf.ByteString[] {
+                    global::KRPC.Client.Encoder.Encode (value, _TypeSpecs.Spec1)
+                };
+                connection.Invoke ("TestService", "set_DeprecatedAccessorsProperty", _args);
+            }
+        }
+
+        /// <summary>
         /// Deprecated property documentation string.
         /// </summary>
         [global::System.Obsolete ("Use StringProperty instead.")]

@@ -52,6 +52,13 @@
    
       :Requires: |mod ModB|
 
+   .. property:: string Trim { get; set; }
+
+      A property whose getter and setter require different mods.
+
+   
+      :Requires: getter: |mod ModA|; setter: |mod ModB|
+
 
 
 .. class:: Antenna

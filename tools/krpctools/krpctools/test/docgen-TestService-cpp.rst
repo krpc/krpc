@@ -18,7 +18,7 @@
 
       A property whose getter is available in fewer game scenes than its setter.
 
-      :Game Scenes: Flight (getter); All (setter)
+      :Game Scenes: getter: Flight; setter: All
 
    .. function:: std::string add_multiple_values(float x, int32_t y, int64_t z)
 
@@ -201,6 +201,17 @@
 
    
 
+   .. function:: int32_t deprecated_accessors_property()
+   .. function:: void set_deprecated_accessors_property(int32_t value)
+
+      .. warning:: Deprecated (getter). Use :func:`string_property` instead.
+
+      .. warning:: Deprecated (setter). Set :func:`string_property` instead.
+
+      A deprecated property whose setter gives its own reason.
+
+   
+
    .. function:: std::string deprecated_procedure(float value)
 
       .. warning:: Deprecated. Use :func:`float_to_string` instead.
@@ -236,6 +247,8 @@
 
    .. function:: int32_t deprecated_setter_property()
    .. function:: void set_deprecated_setter_property(int32_t value)
+
+      .. warning:: Deprecated (setter). Use :func:`string_property` instead.
 
       A property whose setter alone is deprecated.
 

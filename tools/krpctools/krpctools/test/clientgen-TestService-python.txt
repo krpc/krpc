@@ -1099,6 +1099,21 @@ class TestService(metaclass=_DeclaredClass):
 
     @_builtins.property
     @_deprecated("Use string_property instead.")
+    def deprecated_accessors_property(self) -> _builtins.int:
+        """
+        Deprecated. Use string_property instead.
+
+        A deprecated property whose setter gives its own reason.
+        """
+        raise _declaration("TestService", None)
+
+    @deprecated_accessors_property.setter
+    @_deprecated("Use string_property instead.")
+    def deprecated_accessors_property(self, value: _builtins.int) -> None:
+        raise _declaration("TestService", None)
+
+    @_builtins.property
+    @_deprecated("Use string_property instead.")
     def deprecated_property(self) -> _builtins.str:
         """
         Deprecated. Use string_property instead.

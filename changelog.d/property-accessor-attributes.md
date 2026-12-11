@@ -19,3 +19,9 @@
     getter and setter differ in nullability
   - Take the reason for a property accessor's deprecation from its own `Obsolete`, in place of
     the property's
+
+## tools/krpctools
+
+- docgen
+  - Show a property's deprecation and mods for each accessor when they differ, in place of the
+    getter's alone

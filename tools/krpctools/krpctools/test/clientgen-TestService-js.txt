@@ -255,6 +255,18 @@ export interface Service extends RemoteService<"TestService"> {
   /** A property whose getter is available in fewer game scenes than its setter. */
   setAccessorGameScenesProperty(value: number): Promise<void>;
   /**
+   * A deprecated property whose setter gives its own reason.
+   *
+   * @deprecated Use stringProperty instead.
+   */
+  getDeprecatedAccessorsProperty(): Promise<number>;
+  /**
+   * A deprecated property whose setter gives its own reason.
+   *
+   * @deprecated Use stringProperty instead.
+   */
+  setDeprecatedAccessorsProperty(value: number): Promise<void>;
+  /**
    * Deprecated property documentation string.
    *
    * @deprecated Use stringProperty instead.
@@ -1331,6 +1343,12 @@ export declare namespace Server {
     uint64ToString(value: number | bigint): string;
     /** A property whose getter is available in fewer game scenes than its setter. */
     accessorGameScenesProperty: number;
+    /**
+     * A deprecated property whose setter gives its own reason.
+     *
+     * @deprecated Use stringProperty instead.
+     */
+    deprecatedAccessorsProperty: number;
     /**
      * Deprecated property documentation string.
      *

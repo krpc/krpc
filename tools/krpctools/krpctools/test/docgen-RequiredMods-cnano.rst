@@ -70,6 +70,17 @@ A service whose members require mods.
 
 
 
+.. function:: krpc_error_t krpc_ModsService_Trim(krpc_connection_t connection, char * * returnValue)
+.. function:: krpc_error_t krpc_ModsService_set_Trim(krpc_connection_t connection, const char * value)
+
+   A property whose getter and setter require different mods.
+
+   
+   :Requires: getter: |mod ModA|; setter: |mod ModB|
+
+
+
+
 
 .. type:: krpc_ModsService_Antenna_t
 
