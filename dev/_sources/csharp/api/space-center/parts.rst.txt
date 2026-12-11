@@ -462,8 +462,7 @@ Part
 
       The volume of water the part displaces when fully submerged, in :math:`\mathrm{m^{3}}`.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -473,7 +472,7 @@ Part
 
       The multiplier applied to the buoyant force on the part. One for most parts.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: double BuoyantForceAt(double density, double gravity)
 
@@ -485,8 +484,7 @@ Part
        * **density** -- The density of the fluid, in :math:`\mathrm{kg/m^{3}}`.
        * **gravity** -- The acceleration due to gravity, in :math:`\mathrm{m/s^{2}}`.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -570,8 +568,7 @@ Part
 
       The multiplier applied to the angular drag on the part while it is submerged.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -588,8 +585,7 @@ Part
 
       The breaking force of the part's attachments, in :math:`\mathrm{kN}`.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -600,8 +596,7 @@ Part
 
       The breaking torque of the part's attachments, in :math:`\mathrm{kN \cdot m}`.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -1065,8 +1060,7 @@ Part
        * **referenceFrame** -- The reference frame that the returned position vector is in.
 
       :returns: The position as a vector.
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -1084,7 +1078,7 @@ Part
        * **referenceFrame** -- The reference frame that the returned position vector is in.
 
       :returns: The position as a vector.
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: BoundingBox BoundingBox(ReferenceFrame referenceFrame)
 
@@ -1095,8 +1089,7 @@ Part
        * **referenceFrame** -- The reference frame that the returned position vectors are in.
 
       :returns: The positions of the minimum and maximum vertices of the box.
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -1114,7 +1107,7 @@ Part
        * **referenceFrame** -- The reference frame that the returned direction is in.
 
       :returns: The direction as a unit vector.
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: System.Tuple<double,double,double> Velocity(ReferenceFrame referenceFrame)
 
@@ -1136,7 +1129,7 @@ Part
        * **referenceFrame** -- The reference frame that the returned rotation is in.
 
       :returns: The rotation as a quaternion of the form ``(x, y, z, w)``.
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: System.Tuple<double,double,double> Lift(ReferenceFrame referenceFrame)
 
@@ -1181,8 +1174,7 @@ Part
        * **referenceFrame** -- The reference frame that the returned position vector is in.
 
       :returns: The position as a vector.
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -1199,7 +1191,7 @@ Part
        * **referenceFrame** -- The reference frame that the returned position vector is in.
 
       :returns: The position as a vector.
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: System.Tuple<double,double,double> BuoyantForce(ReferenceFrame referenceFrame)
 
@@ -1224,7 +1216,7 @@ Part
       The moment of inertia of the part in :math:`\mathrm{kg \cdot m^{2}}` around its center of mass
       in the parts center of mass reference frame (:prop:`Part.CenterOfMassReferenceFrame`).
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: System.Collections.Generic.IList<double> InertiaTensor { get; }
 
@@ -1232,7 +1224,7 @@ Part
       mass reference frame (:prop:`Part.CenterOfMassReferenceFrame`).
       Returns the 3x3 matrix as a list of elements, in row-major order.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: ReferenceFrame ReferenceFrame { get; }
 
@@ -1244,8 +1236,7 @@ Part
       * The axes rotate with the part.
       * The x, y and z axis directions depend on the design of the part.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -1268,8 +1259,7 @@ Part
       * The axes rotate with the part.
       * The x, y and z axis directions depend on the design of the part.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -1350,11 +1340,12 @@ Part
       second of in-game time, measured over the last update RealFuels computed it in.
       The contents keep boiling off under time warp, where that update covers a much
       longer span of in-game time than a physics frame does. The rate is zero for a
-      tank holding nothing cryogenic, for one still being fed by a launch clamp, whose
-      temperature RealFuels holds down instead, and in the editor. Throws an exception
+      tank holding nothing cryogenic, and for one still being fed by a launch clamp, whose
+      temperature RealFuels holds down instead. Throws an exception
       if the part is not a RealFuels fuel tank (see :prop:`Part.HasRealFuelsTank`).
 
-   
+      :Game Scenes: Flight
+
       :Requires: |mod RealFuels|
 
 
@@ -1894,8 +1885,7 @@ Antenna
 
       The power of the antenna.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -1906,8 +1896,7 @@ Antenna
       Whether the antenna can be combined with other antennae on the vessel
       to boost the power.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -1917,8 +1906,7 @@ Antenna
 
       Exponent used to calculate the combined power of multiple antennae on a vessel.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -1928,26 +1916,40 @@ Antenna
 
       Interval between sending packets in seconds.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
+
+      .. note::
+
+         RealAntennas sets it from the antenna's link in flight. In the editor it is the
+         stock configuration.
 
    .. property:: float PacketSize { get; }
 
       Amount of data sent per packet in Mits.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
+
+      .. note::
+
+         RealAntennas sets it from the antenna's link in flight. In the editor it is the
+         stock configuration.
 
    .. property:: double PacketResourceCost { get; }
 
       Units of electric charge consumed per packet sent.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
+
+      .. note::
+
+         RealAntennas sets it from the antenna's link in flight. In the editor it is the
+         stock configuration.
 
    .. property:: float Gain { get; }
 
       The gain of the antenna, in :math:`\mathrm{dBi}`.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
       :Requires: |mod RealAntennas|
 
    .. property:: float TransmitPower { get; set; }
@@ -1955,16 +1957,14 @@ Antenna
       Returns the transmit power of the antenna, in :math:`\mathrm{dBm}`, and sets it in the editor.
       Throws an exception if set in flight, or outside zero to :prop:`Antenna.MaxTransmitPower`.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
       :Requires: |mod RealAntennas|
 
    .. property:: float MaxTransmitPower { get; }
 
       The largest transmit power the antenna can be set to, in :math:`\mathrm{dBm}`.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
       :Requires: |mod RealAntennas|
 
    .. property:: int TechLevel { get; set; }
@@ -1972,56 +1972,49 @@ Antenna
       Returns the tech level of the antenna, and sets it in the editor. Throws an
       exception if set in flight, or outside zero to :prop:`Antenna.MaxTechLevel`.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
       :Requires: |mod RealAntennas|
 
    .. property:: int MaxTechLevel { get; }
 
       The highest tech level the antenna can be set to.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
       :Requires: |mod RealAntennas|
 
    .. property:: string Band { get; }
 
       The name of the radio frequency band the antenna uses, e.g. ``"S"``.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
       :Requires: |mod RealAntennas|
 
    .. property:: double Frequency { get; }
 
       The frequency of the antenna's band, in Hz.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
       :Requires: |mod RealAntennas|
 
    .. property:: double DataRate { get; }
 
       The highest data rate the antenna supports, in bits per second.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
       :Requires: |mod RealAntennas|
 
    .. property:: double Beamwidth { get; }
 
       The half-power beamwidth of the antenna, in degrees.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
       :Requires: |mod RealAntennas|
 
    .. property:: double IdlePowerDraw { get; }
 
       The power the antenna draws while idle, in watts.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
       :Requires: |mod RealAntennas|
 
    .. property:: double ActivePowerDraw { get; }
@@ -2029,8 +2022,7 @@ Antenna
       The power the antenna draws while transmitting, in watts. This includes
       :prop:`Antenna.IdlePowerDraw`.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
       :Requires: |mod RealAntennas|
 
    .. property:: bool Enabled { get; set; }
@@ -2038,8 +2030,7 @@ Antenna
       Returns whether the antenna is enabled, and sets it in the editor. Throws an
       exception if set in flight.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
       :Requires: |mod RealAntennas|
 
       .. note::
@@ -2060,8 +2051,7 @@ Antenna
       Whether the antenna can be pointed at a target. Omnidirectional antennas
       cannot.
 
-      :Game Scenes: Flight
-
+   
       :Requires: |mod RealAntennas|
 
    .. property:: AntennaTargetMode TargetMode { get; }
@@ -2214,14 +2204,13 @@ Cargo Bay
 
       The part object for this cargo bay.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: DeployableState State { get; }
 
       The state of the cargo bay.
 
-      :Game Scenes: Flight
-
+   
 
       .. note::
 
@@ -2236,7 +2225,7 @@ Cargo Bay
 
       Whether the cargo bay is open.
 
-      :Game Scenes: Flight
+   
 
 
 
@@ -2252,52 +2241,51 @@ Control Surface
 
       The part object for this control surface.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: bool PitchEnabled { get; set; }
 
       Whether the control surface has pitch control enabled.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: bool YawEnabled { get; set; }
 
       Whether the control surface has yaw control enabled.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: bool RollEnabled { get; set; }
 
       Whether the control surface has roll control enabled.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: float AuthorityLimiter { get; set; }
 
       The authority limiter for the control surface, which controls how far the
       control surface will move.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: bool Inverted { get; set; }
 
       Whether the control surface movement is inverted.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: bool Deployed { get; set; }
 
       Whether the control surface has been fully deployed. Throws an exception if set
       while :prop:`ControlSurface.DeflectionOverride` is enabled, which holds the surface deployed.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: float DeployAngle { get; set; }
 
       The deploy angle of the control surface, in degrees.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -2310,13 +2298,13 @@ Control Surface
 
       The minimum :prop:`ControlSurface.DeployAngle` of the control surface, in degrees.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: float MaxDeployAngle { get; }
 
       The maximum :prop:`ControlSurface.DeployAngle` of the control surface, in degrees.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: bool DeflectionOverride { get; set; }
 
@@ -2347,19 +2335,19 @@ Control Surface
       The angle the control surface deflects by for a full control input, in degrees,
       before the :prop:`ControlSurface.AuthorityLimiter` is applied.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: float ActuatorSpeed { get; }
 
       The rate the control surface deflects at, in degrees per second.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: float SurfaceArea { get; }
 
       Surface area of the control surface in :math:`\mathrm{m^{2}}`.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: AxisRange AvailableTorque { get; }
 
@@ -2383,7 +2371,7 @@ Decoupler
 
       The part object for this decoupler.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: Vessel Decouple()
 
@@ -2411,25 +2399,25 @@ Decoupler
 
       Whether the decoupler is enabled in the staging sequence.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: float Impulse { get; }
 
       The impulse that the decoupler imparts when it is fired, in :math:`\mathrm{N \cdot s}`.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: bool IsOmniDecoupler { get; }
 
       Whether the decoupler is an omni-decoupler (e.g. stack separator)
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: Part AttachedPart { get; }
 
       The part attached to this decoupler's explosive node.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
 
 
@@ -2447,7 +2435,7 @@ Deployable Part
 
       The part object for this deployable part.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: DeployableState State { get; }
 
@@ -2464,7 +2452,7 @@ Deployable Part
 
       Whether the part is deployable.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: bool Deployed { get; set; }
 
@@ -2534,7 +2522,7 @@ Docking Port
 
       The part object for this docking port.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: DockingPortState State { get; }
 
@@ -2571,13 +2559,13 @@ Docking Port
       The distance a docking port must move away when it undocks before it
       becomes ready to dock with another port, in meters.
 
-      :Game Scenes: Flight
+   
 
    .. property:: bool HasShield { get; }
 
       Whether the docking port has a shield.
 
-      :Game Scenes: Flight
+   
 
    .. property:: bool Shielded { get; set; }
 
@@ -2588,37 +2576,37 @@ Docking Port
       closed, and when set to ``false`` the shield is opened. If the docking
       port does not have a shield, setting this attribute has no effect.
 
-      :Game Scenes: Flight
+   
 
    .. property:: bool CanRotate { get; }
 
       Whether the docking port can be commanded to rotate while docked.
 
-      :Game Scenes: Flight
+   
 
    .. property:: float MaximumRotation { get; }
 
       Maximum rotation angle in degrees.
 
-      :Game Scenes: Flight
+   
 
    .. property:: float MinimumRotation { get; }
 
       Minimum rotation angle in degrees.
 
-      :Game Scenes: Flight
+   
 
    .. property:: float RotationTarget { get; set; }
 
       Rotation target angle in degrees.
 
-      :Game Scenes: Flight
+   
 
    .. property:: bool RotationLocked { get; set; }
 
       Lock rotation. When locked, allows auto-strut to work across the joint.
 
-      :Game Scenes: Flight
+   
 
    .. function:: System.Tuple<double,double,double> Position(ReferenceFrame referenceFrame)
 
@@ -2629,7 +2617,7 @@ Docking Port
        * **referenceFrame** -- The reference frame that the returned position vector is in.
 
       :returns: The position as a vector.
-      :Game Scenes: Flight
+   
 
    .. function:: System.Tuple<double,double,double> Direction(ReferenceFrame referenceFrame)
 
@@ -2640,7 +2628,7 @@ Docking Port
        * **referenceFrame** -- The reference frame that the returned direction is in.
 
       :returns: The direction as a unit vector.
-      :Game Scenes: Flight
+   
 
    .. function:: System.Tuple<double,double,double,double> Rotation(ReferenceFrame referenceFrame)
 
@@ -2651,7 +2639,7 @@ Docking Port
        * **referenceFrame** -- The reference frame that the returned rotation is in.
 
       :returns: The rotation as a quaternion of the form ``(x, y, z, w)``.
-      :Game Scenes: Flight
+   
 
    .. property:: ReferenceFrame ReferenceFrame { get; }
 
@@ -2664,8 +2652,7 @@ Docking Port
       * The y-axis points in the direction the docking port is facing.
       * The z-axis points out of the bottom off the docking port.
 
-      :Game Scenes: Flight
-
+   
 
       .. note::
 
@@ -2742,7 +2729,7 @@ Engine
 
       The part object for this engine.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: bool Active { get; set; }
 
@@ -2797,8 +2784,7 @@ Engine
 
        * **pressure** -- Atmospheric pressure in atmospheres
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -2811,7 +2797,7 @@ Engine
       when activated, :prop:`Engine.ThrustLimit` is set to 100%, the main
       vessel's throttle is set to 100% and the engine is in a vacuum.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: float ThrustLimit { get; set; }
 
@@ -2819,14 +2805,13 @@ Engine
       attribute may have no effect, for example the thrust limit for a solid
       rocket booster cannot be changed in flight.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: System.Collections.Generic.IList<Thruster> Thrusters { get; }
 
       The components of the engine that generate thrust.
 
-      :Game Scenes: Flight
-
+   
 
       .. note::
 
@@ -2851,33 +2836,32 @@ Engine
 
        * **pressure** -- Atmospheric pressure in atmospheres
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: float VacuumSpecificImpulse { get; }
 
       The vacuum specific impulse of the engine, in seconds.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: float KerbinSeaLevelSpecificImpulse { get; }
 
       The specific impulse of the engine at sea level on Kerbin, in seconds.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: System.Collections.Generic.IList<string> PropellantNames { get; }
 
       The names of the propellants that the engine consumes.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: System.Collections.Generic.IDictionary<string,float> PropellantRatios { get; }
 
       The ratio of resources that the engine consumes. A dictionary mapping resource names
       to the ratio at which they are consumed by the engine.
 
-      :Game Scenes: Flight
-
+   
 
       .. note::
 
@@ -2916,7 +2900,7 @@ Engine
       When the engine's independent throttle is enabled
       (see :prop:`Engine.IndependentThrottle`), can be used to set the throttle percentage.
 
-      :Game Scenes: Flight
+      :Game Scenes: getter: Flight; setter: All
 
    .. property:: bool ThrottleLocked { get; }
 
@@ -2924,13 +2908,13 @@ Engine
       this is ``true`` for liquid fueled rockets, and ``false`` for solid rocket
       boosters.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: bool IndependentThrottle { get; set; }
 
       Whether the independent throttle is enabled for the engine.
 
-      :Game Scenes: Flight
+   
 
    .. property:: bool CanRestart { get; }
 
@@ -2938,73 +2922,73 @@ Engine
       returns ``false``. For example, this is ``true`` for liquid fueled rockets
       and ``false`` for solid rocket boosters.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: bool CanShutdown { get; }
 
       Whether the engine can be shutdown once activated. For example, this is
       ``true`` for liquid fueled rockets and ``false`` for solid rocket boosters.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: bool HasModes { get; }
 
       Whether the engine has multiple modes of operation.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: string Mode { get; set; }
 
       The name of the current engine mode.
 
-      :Game Scenes: Flight
+   
 
    .. property:: System.Collections.Generic.IDictionary<string,Engine> Modes { get; }
 
       The available modes for the engine.
       A dictionary mapping mode names to :type:`Engine` objects.
 
-      :Game Scenes: Flight
+   
 
    .. function:: void ToggleMode()
 
       Toggle the current engine mode.
 
 
-      :Game Scenes: Flight
+   
 
    .. property:: bool AutoModeSwitch { get; set; }
 
       Whether the engine will automatically switch modes.
 
-      :Game Scenes: Flight
+   
 
    .. property:: bool Gimballed { get; }
 
       Whether the engine is gimballed.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: float GimbalRange { get; }
 
       The range over which the gimbal can move, in degrees.
       Returns 0 if the engine is not gimballed.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: bool GimbalLocked { get; set; }
 
       Whether the engines gimbal is locked in place. Setting this attribute has
       no effect if the engine is not gimballed.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: float GimbalLimit { get; set; }
 
       The gimbal limiter of the engine. A value between 0 and 1.
       Returns 0 if the gimbal is locked.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: bool GimbalResponseSpeedEnabled { get; }
 
@@ -3013,15 +2997,14 @@ Engine
       commanded deflection in one physics tick.
       Throws an exception if the engine is not gimballed.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: float GimbalResponseSpeed { get; }
 
       The response speed of the gimbal, in :math:`\mathrm{s^{-1}}`.
       Throws an exception if the engine is not gimballed.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -3036,21 +3019,21 @@ Engine
       Whether the gimbal responds to pitch control input.
       Throws an exception if the engine is not gimballed.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: bool GimbalYawEnabled { get; set; }
 
       Whether the gimbal responds to yaw control input.
       Throws an exception if the engine is not gimballed.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: bool GimbalRollEnabled { get; set; }
 
       Whether the gimbal responds to roll control input.
       Throws an exception if the engine is not gimballed.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: bool GimbalOverride { get; set; }
 
@@ -3101,8 +3084,7 @@ Engine
       ``false`` for engines whose reverser is not recognized, as KSP provides no
       standard way to detect one.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -3117,7 +3099,7 @@ Engine
       Throws an exception if the engine does not have a thrust reverser
       (see :prop:`Engine.CanReverseThrust`).
 
-      :Game Scenes: Flight
+   
 
    .. function:: void ToggleThrustReversal()
 
@@ -3125,14 +3107,14 @@ Engine
       does not have a thrust reverser (see :prop:`Engine.CanReverseThrust`).
 
 
-      :Game Scenes: Flight
+   
 
    .. property:: bool HasRealFuels { get; }
 
       Whether the engine is managed by RealFuels.
       The remaining properties in this section are only available when it is.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: int Ignitions { get; }
 
@@ -3140,8 +3122,7 @@ Engine
       unlimited number of times. Throws an exception if the engine is not managed by
       RealFuels (see :prop:`Engine.HasRealFuels`).
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
       :Requires: |mod RealFuels|
 
    .. property:: System.Collections.Generic.IDictionary<string,double> IgnitionResources { get; }
@@ -3151,8 +3132,7 @@ Engine
       light if they are not available. Throws an exception if the engine is not managed by
       RealFuels (see :prop:`Engine.HasRealFuels`).
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
       :Requires: |mod RealFuels|
 
    .. property:: bool HasUllage { get; }
@@ -3161,8 +3141,7 @@ Engine
       before the engine will run reliably. Throws an exception if the engine is not
       managed by RealFuels (see :prop:`Engine.HasRealFuels`).
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
       :Requires: |mod RealFuels|
 
    .. property:: double PropellantStability { get; }
@@ -3194,8 +3173,7 @@ Engine
       draw from a highly pressurized tank. Throws an exception if the engine is not
       managed by RealFuels (see :prop:`Engine.HasRealFuels`).
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
       :Requires: |mod RealFuels|
 
    .. property:: bool HasFeedPressure { get; }
@@ -3295,14 +3273,14 @@ Experiment
 
       The part object for this experiment.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: string Name { get; }
 
       Internal name of the experiment, as used in
       `part cfg files <https://wiki.kerbalspaceprogram.com/wiki/CFG_File_Documentation>`_.
 
-      :Game Scenes: Flight
+   
 
    .. property:: string Title { get; }
 
@@ -3310,7 +3288,7 @@ Experiment
       Throws an exception if the game has no definition of the experiment, as for the
       scanning arms of Breaking Ground.
 
-      :Game Scenes: Flight
+   
 
    .. function:: void Run()
 
@@ -3350,7 +3328,7 @@ Experiment
 
       Whether the experiment can be re-run.
 
-      :Game Scenes: Flight
+   
 
    .. property:: bool Inoperable { get; }
 
@@ -3478,7 +3456,7 @@ Fairing
 
       The part object for this fairing.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: void Jettison()
 
@@ -3509,13 +3487,13 @@ Intake
 
       The part object for this intake.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: bool Open { get; set; }
 
       Whether the intake is open.
 
-      :Game Scenes: Flight
+   
 
    .. property:: float Speed { get; }
 
@@ -3533,7 +3511,7 @@ Intake
 
       The area of the intake's opening, in :math:`\mathrm{m^{2}}`.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
 
 
@@ -3576,7 +3554,7 @@ Launch Clamp
 
       The part object for this launch clamp.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: void Release()
 
@@ -3599,37 +3577,37 @@ Light
 
       The part object for this light.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: bool Active { get; set; }
 
       Whether the light is switched on.
 
-      :Game Scenes: Flight
+   
 
    .. property:: StdLib.ColorRGB Color { get; set; }
 
       The color of the light.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: bool Blink { get; set; }
 
       Whether blinking is enabled.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: float BlinkRate { get; set; }
 
       The blink rate of the light.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: float PowerUsage { get; }
 
       The current power usage, in units of charge per second.
 
-      :Game Scenes: Flight
+   
 
 
 
@@ -3649,7 +3627,7 @@ Parachute
 
       The part object for this parachute.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: void Deploy()
 
@@ -3697,14 +3675,14 @@ Parachute
       The altitude at which the parachute will full deploy, in meters.
       Only applicable to stock parachutes.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: float DeployMinPressure { get; set; }
 
       The minimum pressure at which the parachute will semi-deploy, in atmospheres.
       Only applicable to stock parachutes.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: ParachuteSafeState SafeState { get; }
 
@@ -3807,13 +3785,13 @@ Resource Converter
 
       The part object for this converter.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: int Count { get; }
 
       The number of converters in the part.
 
-      :Game Scenes: Flight
+   
 
    .. function:: string Name(int index)
 
@@ -3823,7 +3801,7 @@ Resource Converter
 
        * **index** -- Index of the converter.
 
-      :Game Scenes: Flight
+   
 
    .. function:: bool Active(int index)
 
@@ -3884,7 +3862,7 @@ Resource Converter
 
        * **index** -- Index of the converter.
 
-      :Game Scenes: Flight
+   
 
    .. function:: System.Collections.Generic.IList<string> Outputs(int index)
 
@@ -3894,13 +3872,13 @@ Resource Converter
 
        * **index** -- Index of the converter.
 
-      :Game Scenes: Flight
+   
 
    .. property:: float OptimumCoreTemperature { get; }
 
       The core temperature at which the converter will operate with peak efficiency, in Kelvin.
 
-      :Game Scenes: Flight
+   
 
    .. property:: float CoreTemperature { get; }
 
@@ -3965,15 +3943,14 @@ Resource Harvester
 
       The part object for this harvester.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: DeployableState State { get; }
 
       The deployment state of the harvester. Whether it is drilling is
       reported separately by :prop:`ResourceHarvester.Active`.
 
-      :Game Scenes: Flight
-
+   
 
       .. note::
 
@@ -3984,7 +3961,7 @@ Resource Harvester
 
       Whether the harvester is deployed.
 
-      :Game Scenes: Flight
+   
 
    .. property:: bool Active { get; set; }
 
@@ -4023,7 +4000,7 @@ Resource Harvester
 
       The core temperature at which the drill will operate with peak efficiency, in Kelvin.
 
-      :Game Scenes: Flight
+   
 
 
 
@@ -4039,19 +4016,19 @@ Reaction Wheel
 
       The part object for this reaction wheel.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: bool Active { get; set; }
 
       Whether the reaction wheel is active.
 
-      :Game Scenes: Flight
+   
 
    .. property:: bool Broken { get; }
 
       Whether the reaction wheel is broken.
 
-      :Game Scenes: Flight
+   
 
    .. property:: AxisRange AvailableTorque { get; }
 
@@ -4060,7 +4037,7 @@ Reaction Wheel
       correspond to the coordinate axes of the :prop:`Vessel.ReferenceFrame`.
       Returns zero if the reaction wheel is inactive or broken.
 
-      :Game Scenes: Flight
+   
 
    .. property:: AxisRange MaxTorque { get; }
 
@@ -4068,14 +4045,14 @@ Reaction Wheel
       when it is active, in the positive and negative pitch, roll and yaw axes of the vessel.
       These axes correspond to the coordinate axes of the :prop:`Vessel.ReferenceFrame`.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: float AuthorityLimiter { get; set; }
 
       The authority limiter for the reaction wheel, as a percentage of maximum torque.
       A value between 0 and 1.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
 
 
@@ -4091,13 +4068,13 @@ Resource Drain
 
       The part object for this resource drain.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: System.Collections.Generic.IList<Resource> AvailableResources { get; }
 
       List of available resources.
 
-      :Game Scenes: Flight
+   
 
    .. function:: void SetResource(Resource resource, bool enabled)
 
@@ -4108,7 +4085,7 @@ Resource Drain
 
 
 
-      :Game Scenes: Flight
+   
 
    .. function:: bool CheckResource(Resource resource)
 
@@ -4118,31 +4095,31 @@ Resource Drain
 
 
 
-      :Game Scenes: Flight
+   
 
    .. property:: DrainMode DrainMode { get; set; }
 
       The drain mode.
 
-      :Game Scenes: Flight
+   
 
    .. property:: float MinRate { get; }
 
       Minimum possible drain rate
 
-      :Game Scenes: Flight
+   
 
    .. property:: float MaxRate { get; }
 
       Maximum possible drain rate.
 
-      :Game Scenes: Flight
+   
 
    .. property:: float Rate { get; set; }
 
       Current drain rate.
 
-      :Game Scenes: Flight
+   
 
    .. function:: void Start()
 
@@ -4189,51 +4166,51 @@ Robotic Controller
 
       The part object for this controller.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: bool Enabled { get; set; }
 
       Whether the controller is enabled.
 
-      :Game Scenes: Flight
+   
 
    .. property:: bool Playing { get; }
 
       Whether the controller's sequence is currently playing.
 
-      :Game Scenes: Flight
+   
 
    .. property:: float Position { get; set; }
 
       The current position along the sequence, in seconds.
 
-      :Game Scenes: Flight
+   
 
    .. property:: float Length { get; }
 
       The length of the sequence, in seconds.
 
-      :Game Scenes: Flight
+   
 
    .. property:: float PlaySpeed { get; }
 
       The speed at which the sequence is played back, as a multiple of normal speed.
 
-      :Game Scenes: Flight
+   
 
    .. function:: void Play()
 
       Start playing the controller's sequence.
 
 
-      :Game Scenes: Flight
+   
 
    .. function:: void Stop()
 
       Stop playing the controller's sequence.
 
 
-      :Game Scenes: Flight
+   
 
    .. function:: bool HasPart(Part part)
 
@@ -4243,14 +4220,14 @@ Robotic Controller
 
 
 
-      :Game Scenes: Flight
+   
 
    .. function:: System.Collections.Generic.IList<RoboticAxis> Axes()
 
       The axes for the controller.
 
 
-      :Game Scenes: Flight
+   
 
    .. function:: bool AddAxis(Module module, string fieldName)
 
@@ -4262,7 +4239,7 @@ Robotic Controller
        * **fieldName** -- The name of the axis field, as returned by :meth:`RoboticController.Axes`.
 
       :returns: Returns ``true`` if the axis is added successfully.
-      :Game Scenes: Flight
+   
 
    .. function:: bool AddKeyFrame(Module module, string fieldName, float time, float value)
 
@@ -4276,7 +4253,7 @@ Robotic Controller
        * **value** -- The value of the key frame.
 
       :returns: Returns ``true`` if the key frame is added successfully.
-      :Game Scenes: Flight
+   
 
    .. function:: bool ClearAxis(Module module, string fieldName)
 
@@ -4288,7 +4265,7 @@ Robotic Controller
        * **fieldName** -- The name of the axis field, as returned by :meth:`RoboticController.Axes`.
 
       :returns: Returns ``true`` if the axis is cleared successfully.
-      :Game Scenes: Flight
+   
 
 
 
@@ -4335,7 +4312,7 @@ Robotic Hinge
 
       Target angle.
 
-      :Game Scenes: Flight
+   
 
    .. property:: float CurrentAngle { get; }
 
@@ -4347,13 +4324,13 @@ Robotic Hinge
 
       The minimum angle the hinge can move to, in degrees.
 
-      :Game Scenes: Flight
+   
 
    .. property:: float MaxAngle { get; set; }
 
       The maximum angle the hinge can move to, in degrees.
 
-      :Game Scenes: Flight
+   
 
 
 
@@ -4378,7 +4355,7 @@ Robotic Piston
 
       Target extension of the piston.
 
-      :Game Scenes: Flight
+   
 
    .. property:: float CurrentExtension { get; }
 
@@ -4390,13 +4367,13 @@ Robotic Piston
 
       The minimum extension of the piston, in meters.
 
-      :Game Scenes: Flight
+   
 
    .. property:: float MaxExtension { get; set; }
 
       The maximum extension of the piston, in meters.
 
-      :Game Scenes: Flight
+   
 
 
 
@@ -4423,13 +4400,13 @@ Robotic Position Servo
       Target movement rate, in :math:`\mathrm{{}^{\circ}/s}` for a hinge or rotation servo and
       :math:`\mathrm{m/s}` for a piston.
 
-      :Game Scenes: Flight
+   
 
    .. property:: float Damping { get; set; }
 
       The damping, as a percentage.
 
-      :Game Scenes: Flight
+   
 
    .. function:: void MoveHome()
 
@@ -4461,7 +4438,7 @@ Robotic Rotation
 
       Target angle.
 
-      :Game Scenes: Flight
+   
 
    .. property:: float CurrentAngle { get; }
 
@@ -4473,20 +4450,20 @@ Robotic Rotation
 
       The minimum angle the servo can rotate to, in degrees.
 
-      :Game Scenes: Flight
+   
 
    .. property:: float MaxAngle { get; set; }
 
       The maximum angle the servo can rotate to, in degrees.
 
-      :Game Scenes: Flight
+   
 
    .. property:: bool AllowFullRotation { get; set; }
 
       Whether the servo is allowed to rotate freely through a full revolution,
       ignoring the angle limits.
 
-      :Game Scenes: Flight
+   
 
 
 
@@ -4510,7 +4487,7 @@ Robotic Rotor
 
       Target RPM.
 
-      :Game Scenes: Flight
+   
 
    .. property:: float CurrentRPM { get; }
 
@@ -4522,25 +4499,25 @@ Robotic Rotor
 
       Whether the rotor direction is inverted.
 
-      :Game Scenes: Flight
+   
 
    .. property:: float TorqueLimit { get; set; }
 
       Torque limit percentage.
 
-      :Game Scenes: Flight
+   
 
    .. property:: float MaxTorque { get; set; }
 
       The maximum torque the rotor can generate, in kilonewtons.
 
-      :Game Scenes: Flight
+   
 
    .. property:: float BrakePercentage { get; set; }
 
       The percentage of braking force applied to the rotor.
 
-      :Game Scenes: Flight
+   
 
 
 
@@ -4558,19 +4535,19 @@ Robotic Servo
 
       The part object for this servo.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: bool Locked { get; set; }
 
       Whether the servo is locked.
 
-      :Game Scenes: Flight
+   
 
    .. property:: bool MotorEngaged { get; set; }
 
       Whether the motor is engaged.
 
-      :Game Scenes: Flight
+   
 
    .. property:: bool IsMoving { get; }
 
@@ -4592,7 +4569,7 @@ RCS
 
       The part object for this RCS.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: bool Active { get; }
 
@@ -4608,43 +4585,43 @@ RCS
 
       Whether the RCS thrusters are enabled.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: bool PitchEnabled { get; set; }
 
       Whether the RCS thruster will fire when pitch control input is given.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: bool YawEnabled { get; set; }
 
       Whether the RCS thruster will fire when yaw control input is given.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: bool RollEnabled { get; set; }
 
       Whether the RCS thruster will fire when roll control input is given.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: bool ForwardEnabled { get; set; }
 
       Whether the RCS thruster will fire when forward control input is given.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: bool UpEnabled { get; set; }
 
       Whether the RCS thruster will fire when up control input is given.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: bool RightEnabled { get; set; }
 
       Whether the RCS thruster will fire when right control input is given.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: bool InputOverride { get; set; }
 
@@ -4772,13 +4749,13 @@ RCS
       The maximum amount of thrust that can be produced by the RCS thrusters when active
       in a vacuum, in Newtons.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: float ThrustLimit { get; set; }
 
       The thrust limiter of the thruster. A value between 0 and 1.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: System.Collections.Generic.IList<Thruster> Thrusters { get; }
 
@@ -4797,26 +4774,26 @@ RCS
 
       The vacuum specific impulse of the RCS, in seconds.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: float KerbinSeaLevelSpecificImpulse { get; }
 
       The specific impulse of the RCS at sea level on Kerbin, in seconds.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: System.Collections.Generic.IList<string> Propellants { get; }
 
       The names of resources that the RCS consumes.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: System.Collections.Generic.IDictionary<string,float> PropellantRatios { get; }
 
       The ratios of resources that the RCS consumes. A dictionary mapping resource names
       to the ratios at which they are consumed by the RCS.
 
-      :Game Scenes: Flight
+   
 
    .. property:: bool HasFuel { get; }
 
@@ -4838,7 +4815,7 @@ Sensor
 
       The part object for this sensor.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: bool Active { get; set; }
 
@@ -4921,7 +4898,7 @@ Thruster
 
       The :prop:`Thruster.Part` that contains this thruster.
 
-      :Game Scenes: Flight
+   
 
    .. property:: float Thrust { get; }
 
@@ -4939,7 +4916,7 @@ Thruster
        * **referenceFrame** -- The reference frame that the returned position vector is in.
 
       :returns: The position as a vector.
-      :Game Scenes: Flight
+   
 
    .. function:: System.Tuple<double,double,double> ThrustDirection(ReferenceFrame referenceFrame)
 
@@ -4952,7 +4929,7 @@ Thruster
        * **referenceFrame** -- The reference frame that the returned direction is in.
 
       :returns: The direction as a unit vector.
-      :Game Scenes: Flight
+   
 
    .. property:: ReferenceFrame ThrustReferenceFrame { get; }
 
@@ -4967,13 +4944,13 @@ Thruster
       * The y-axis points along the thrust direction.
       * The x-axis and z-axis are perpendicular to the thrust direction.
 
-      :Game Scenes: Flight
+   
 
    .. property:: bool Gimballed { get; }
 
       Whether the thruster is gimballed.
 
-      :Game Scenes: Flight
+   
 
    .. function:: System.Tuple<double,double,double> GimbalPosition(ReferenceFrame referenceFrame)
 
@@ -4984,7 +4961,7 @@ Thruster
        * **referenceFrame** -- The reference frame that the returned position vector is in.
 
       :returns: The position as a vector.
-      :Game Scenes: Flight
+   
 
    .. property:: System.Tuple<double,double,double> GimbalAngle { get; }
 
@@ -5002,8 +4979,7 @@ Thruster
        * **referenceFrame** -- The reference frame that the returned position vector is in.
 
       :returns: The position as a vector.
-      :Game Scenes: Flight
-
+   
 
       .. note::
 
@@ -5021,7 +4997,7 @@ Thruster
        * **referenceFrame** -- The reference frame that the returned direction is in.
 
       :returns: The direction as a unit vector.
-      :Game Scenes: Flight
+   
 
 
 
@@ -5046,27 +5022,27 @@ Undercarriage
 
       Whether the part is touching the ground.
 
-   
+      :Game Scenes: Flight
 
    .. property:: bool HasSuspension { get; }
 
       Whether the part has suspension.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: float SuspensionSpringStrength { get; }
 
       Suspension spring strength, as set in the editor.
       Throws an exception if the part has no suspension.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: float SuspensionDamperStrength { get; }
 
       Suspension damper strength, as set in the editor.
       Throws an exception if the part has no suspension.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. property:: float? SuspensionSpring { get; }
 
@@ -5134,8 +5110,7 @@ Undercarriage
       :math:`\mathrm{kN}`.
       Throws an exception if the part is not breakable.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -5148,7 +5123,7 @@ Undercarriage
       breaking it.
       Throws an exception if the part is not breakable.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
 
 
@@ -5224,14 +5199,14 @@ Wheel
 
       Whether the direction of the motor is inverted.
 
-   
+      :Game Scenes: Flight
 
    .. property:: float MotorOutput { get; }
 
       The output of the motor. This is the torque currently being generated, in
       :math:`\mathrm{N \cdot m}`.
 
-   
+      :Game Scenes: Flight
 
    .. property:: bool TractionControlEnabled { get; set; }
 
@@ -5298,7 +5273,7 @@ Wheel
 
       Whether the wheel is broken.
 
-   
+      :Game Scenes: Flight
 
    .. property:: bool Repairable { get; }
 
@@ -5310,7 +5285,7 @@ Wheel
 
       Current stress on the wheel.
 
-   
+      :Game Scenes: Flight
 
    .. property:: float StressTolerance { get; }
 
@@ -5322,19 +5297,19 @@ Wheel
 
       Current stress on the wheel as a percentage of its stress tolerance.
 
-   
+      :Game Scenes: Flight
 
    .. property:: float Deflection { get; }
 
       Current deflection of the wheel.
 
-   
+      :Game Scenes: Flight
 
    .. property:: float Slip { get; }
 
       Current slip of the wheel.
 
-   
+      :Game Scenes: Flight
 
 
 

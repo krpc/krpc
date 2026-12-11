@@ -572,6 +572,8 @@ connection. A server you stop stays stopped across scene changes, until you load
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">Control</span></code>, <code class="docutils literal notranslate"><span class="pre">Flight</span></code>, <code class="docutils literal notranslate"><span class="pre">AutoPilot</span></code>, <code class="docutils literal notranslate"><span class="pre">Camera</span></code> and <code class="docutils literal notranslate"><span class="pre">Node</span></code> work in flight only.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">SpaceCenter.Editor</span></code> works in the VAB and the SPH only.</p></li>
+<li><p>The part classes, such as <code class="docutils literal notranslate"><span class="pre">Engine</span></code>, work in flight and the editors. Members that need a
+launched vessel, such as <code class="docutils literal notranslate"><span class="pre">Engine.Thrust</span></code>, work in flight only.</p></li>
 <li><p>Time warp works in flight, the space center and the tracking station.</p></li>
 <li><p>Saving, loading and launching work in every scene.</p></li>
 </ul>

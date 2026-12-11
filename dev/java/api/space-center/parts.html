@@ -2405,11 +2405,6 @@ includes the pressure of the water.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.Part.getDisplacement()">
 <span class="pre">double</span> <span class="sig-name descname"><span class="pre">getDisplacement</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Part.getDisplacement()" title="Link to this definition">#</a></dt>
 <dd><p>The volume of water the part displaces when fully submerged, in <span class="math notranslate nohighlight">\(\mathrm{m^{3}}\)</span>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>See <a class="reference internal" href="#krpc.client.services.SpaceCenter.Part.getDisplacedVolume()" title="krpc.client.services.SpaceCenter.Part.getDisplacedVolume()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Part.getDisplacedVolume()</span></code></a> for the volume it is displacing now.</p>
@@ -2420,11 +2415,6 @@ includes the pressure of the water.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.Part.getBuoyancyMultiplier()">
 <span class="pre">float</span> <span class="sig-name descname"><span class="pre">getBuoyancyMultiplier</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Part.getBuoyancyMultiplier()" title="Link to this definition">#</a></dt>
 <dd><p>The multiplier applied to the buoyant force on the part. One for most parts.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -2438,9 +2428,6 @@ density, in Newtons.</p>
 <li><p><strong>density</strong> (<span><code class="xref java java-type docutils literal notranslate"><span class="pre">double</span></code></span>) – The density of the fluid, in <span class="math notranslate nohighlight">\(\mathrm{kg/m^{3}}\)</span>.</p></li>
 <li><p><strong>gravity</strong> (<span><code class="xref java java-type docutils literal notranslate"><span class="pre">double</span></code></span>) – The acceleration due to gravity, in <span class="math notranslate nohighlight">\(\mathrm{m/s^{2}}\)</span>.</p></li>
 </ul>
-</dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>Flight, Editor Vab, Editor Sph</p>
 </dd>
 </dl>
 <div class="admonition note">
@@ -2570,11 +2557,6 @@ reads lower than one lying still.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.Part.getWaterAngularDragMultiplier()">
 <span class="pre">float</span> <span class="sig-name descname"><span class="pre">getWaterAngularDragMultiplier</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Part.getWaterAngularDragMultiplier()" title="Link to this definition">#</a></dt>
 <dd><p>The multiplier applied to the angular drag on the part while it is submerged.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Part of the part’s configuration rather than a live readout, so it reads the same
@@ -2592,11 +2574,6 @@ in the editor and at a body with no ocean.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.Part.getBreakingForce()">
 <span class="pre">float</span> <span class="sig-name descname"><span class="pre">getBreakingForce</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Part.getBreakingForce()" title="Link to this definition">#</a></dt>
 <dd><p>The breaking force of the part’s attachments, in <span class="math notranslate nohighlight">\(\mathrm{kN}\)</span>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>The joint to the parent part takes the lower breaking force of the two parts,
@@ -2608,11 +2585,6 @@ scaled by the size of the attachment node. See <a class="reference internal" hre
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.Part.getBreakingTorque()">
 <span class="pre">float</span> <span class="sig-name descname"><span class="pre">getBreakingTorque</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Part.getBreakingTorque()" title="Link to this definition">#</a></dt>
 <dd><p>The breaking torque of the part’s attachments, in <span class="math notranslate nohighlight">\(\mathrm{kN \cdot m}\)</span>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>The joint to the parent part takes the lower breaking torque of the two parts,
@@ -3177,9 +3149,6 @@ otherwise <code class="docutils literal notranslate"><span class="pre">null</spa
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The position as a vector.</p>
 </dd>
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
 </dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -3203,9 +3172,6 @@ If the part is physicsless in flight, this is equivalent to <a class="reference 
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The position as a vector.</p>
 </dd>
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
 </dl>
 </dd></dl>
 
@@ -3221,9 +3187,6 @@ If the part is physicsless in flight, this is equivalent to <a class="reference 
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The positions of the minimum and maximum vertices of the box.</p>
-</dd>
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
 </dd>
 </dl>
 <div class="admonition note">
@@ -3247,9 +3210,6 @@ the <a class="reference internal" href="#krpc.client.services.SpaceCenter.Part.c
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The direction as a unit vector.</p>
-</dd>
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
 </dd>
 </dl>
 </dd></dl>
@@ -3285,9 +3245,6 @@ the <a class="reference internal" href="#krpc.client.services.SpaceCenter.Part.c
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The rotation as a quaternion of the form <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y,</span> <span class="pre">z,</span> <span class="pre">w)</span></code>.</p>
-</dd>
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
 </dd>
 </dl>
 </dd></dl>
@@ -3353,9 +3310,6 @@ currently acting on the part.</p>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The position as a vector.</p>
 </dd>
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
 </dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -3377,9 +3331,6 @@ center of buoyancy.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The position as a vector.</p>
-</dd>
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
 </dd>
 </dl>
 </dd></dl>
@@ -3414,11 +3365,6 @@ it are reported by <a class="reference internal" href="#krpc.client.services.Spa
 <a class="reference external" href="https://javadoc.io/static/org.javatuples/javatuples/1.2/org/javatuples/package-summary.html" title="org.javatuples"><span class="pre">org.javatuples</span></a><span class="pre">.</span><a class="reference external" href="https://javadoc.io/static/org.javatuples/javatuples/1.2/org/javatuples/Triplet.html" title="org.javatuples.Triplet"><span class="pre">Triplet</span></a><span class="pre">&lt;</span><a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Double.html" title="java.lang.Double"><span class="pre">Double</span></a><span class="pre">,</span> <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Double.html" title="java.lang.Double"><span class="pre">Double</span></a><span class="pre">,</span> <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Double.html" title="java.lang.Double"><span class="pre">Double</span></a><span class="pre">&gt;</span> <span class="sig-name descname"><span class="pre">getMomentOfInertia</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Part.getMomentOfInertia()" title="Link to this definition">#</a></dt>
 <dd><p>The moment of inertia of the part in <span class="math notranslate nohighlight">\(\mathrm{kg \cdot m^{2}}\)</span> around its center of mass
 in the parts center of mass reference frame (<a class="reference internal" href="#krpc.client.services.SpaceCenter.Part.getCenterOfMassReferenceFrame()" title="krpc.client.services.SpaceCenter.Part.getCenterOfMassReferenceFrame()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Part.getCenterOfMassReferenceFrame()</span></code></a>).</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -3427,11 +3373,6 @@ in the parts center of mass reference frame (<a class="reference internal" href=
 <dd><p>The inertia tensor of the part around its center of mass, in the parts center of
 mass reference frame (<a class="reference internal" href="#krpc.client.services.SpaceCenter.Part.getCenterOfMassReferenceFrame()" title="krpc.client.services.SpaceCenter.Part.getCenterOfMassReferenceFrame()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Part.getCenterOfMassReferenceFrame()</span></code></a>).
 Returns the 3x3 matrix as a list of elements, in row-major order.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -3445,11 +3386,6 @@ position within the part, defined by the parts model.</p>
 <li><p>The axes rotate with the part.</p></li>
 <li><p>The x, y and z axis directions depend on the design of the part.</p></li>
 </ul>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>For docking port parts, this reference frame is not necessarily equivalent to the
@@ -3475,11 +3411,6 @@ center of mass.</p>
 <li><p>The axes rotate with the part.</p></li>
 <li><p>The x, y and z axis directions depend on the design of the part.</p></li>
 </ul>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>For docking port parts, this reference frame is not necessarily equivalent to the
@@ -3587,12 +3518,15 @@ not a RealFuels fuel tank (see <a class="reference internal" href="#krpc.client.
 second of in-game time, measured over the last update RealFuels computed it in.
 The contents keep boiling off under time warp, where that update covers a much
 longer span of in-game time than a physics frame does. The rate is zero for a
-tank holding nothing cryogenic, for one still being fed by a launch clamp, whose
-temperature RealFuels holds down instead, and in the editor. Throws an exception
+tank holding nothing cryogenic, and for one still being fed by a launch clamp, whose
+temperature RealFuels holds down instead. Throws an exception
 if the part is not a RealFuels fuel tank (see <a class="reference internal" href="#krpc.client.services.SpaceCenter.Part.getHasRealFuelsTank()" title="krpc.client.services.SpaceCenter.Part.getHasRealFuelsTank()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Part.getHasRealFuelsTank()</span></code></a>).</p>
 <dl class="field-list simple">
-<dt class="field-odd">Requires<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealFuels">RealFuels</a></p>
+<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Flight</p>
+</dd>
+<dt class="field-even">Requires<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/KSP-RO/RealFuels">RealFuels</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -4285,11 +4219,6 @@ This class covers stock and RealAntennas antennas.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.Antenna.getPower()">
 <span class="pre">double</span> <span class="sig-name descname"><span class="pre">getPower</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Antenna.getPower()" title="Link to this definition">#</a></dt>
 <dd><p>The power of the antenna.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Not used by RealAntennas, which replaces the stock range model.</p>
@@ -4301,11 +4230,6 @@ This class covers stock and RealAntennas antennas.</p>
 <span class="pre">boolean</span> <span class="sig-name descname"><span class="pre">getCombinable</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Antenna.getCombinable()" title="Link to this definition">#</a></dt>
 <dd><p>Whether the antenna can be combined with other antennae on the vessel
 to boost the power.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Not used by RealAntennas, which replaces the stock range model.</p>
@@ -4316,11 +4240,6 @@ to boost the power.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.Antenna.getCombinableExponent()">
 <span class="pre">double</span> <span class="sig-name descname"><span class="pre">getCombinableExponent</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Antenna.getCombinableExponent()" title="Link to this definition">#</a></dt>
 <dd><p>Exponent used to calculate the combined power of multiple antennae on a vessel.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Not used by RealAntennas, which replaces the stock range model.</p>
@@ -4331,33 +4250,33 @@ to boost the power.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.Antenna.getPacketInterval()">
 <span class="pre">float</span> <span class="sig-name descname"><span class="pre">getPacketInterval</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Antenna.getPacketInterval()" title="Link to this definition">#</a></dt>
 <dd><p>Interval between sending packets in seconds.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>RealAntennas sets it from the antenna’s link in flight. In the editor it is the
+stock configuration.</p>
+</div>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.Antenna.getPacketSize()">
 <span class="pre">float</span> <span class="sig-name descname"><span class="pre">getPacketSize</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Antenna.getPacketSize()" title="Link to this definition">#</a></dt>
 <dd><p>Amount of data sent per packet in Mits.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>RealAntennas sets it from the antenna’s link in flight. In the editor it is the
+stock configuration.</p>
+</div>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.Antenna.getPacketResourceCost()">
 <span class="pre">double</span> <span class="sig-name descname"><span class="pre">getPacketResourceCost</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Antenna.getPacketResourceCost()" title="Link to this definition">#</a></dt>
 <dd><p>Units of electric charge consumed per packet sent.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>RealAntennas sets it from the antenna’s link in flight. In the editor it is the
+stock configuration.</p>
+</div>
 </dd></dl>
 
 <dl class="java method">
@@ -4365,11 +4284,8 @@ to boost the power.</p>
 <span class="pre">float</span> <span class="sig-name descname"><span class="pre">getGain</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Antenna.getGain()" title="Link to this definition">#</a></dt>
 <dd><p>The gain of the antenna, in <span class="math notranslate nohighlight">\(\mathrm{dBi}\)</span>.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-<dt class="field-even">Requires<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -4385,11 +4301,8 @@ to boost the power.</p>
 <dd><p>Returns the transmit power of the antenna, in <span class="math notranslate nohighlight">\(\mathrm{dBm}\)</span>, and sets it in the editor.
 Throws an exception if set in flight, or outside zero to <a class="reference internal" href="#krpc.client.services.SpaceCenter.Antenna.getMaxTransmitPower()" title="krpc.client.services.SpaceCenter.Antenna.getMaxTransmitPower()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Antenna.getMaxTransmitPower()</span></code></a>.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-<dt class="field-even">Requires<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -4399,11 +4312,8 @@ Throws an exception if set in flight, or outside zero to <a class="reference int
 <span class="pre">float</span> <span class="sig-name descname"><span class="pre">getMaxTransmitPower</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Antenna.getMaxTransmitPower()" title="Link to this definition">#</a></dt>
 <dd><p>The largest transmit power the antenna can be set to, in <span class="math notranslate nohighlight">\(\mathrm{dBm}\)</span>.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-<dt class="field-even">Requires<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -4419,11 +4329,8 @@ Throws an exception if set in flight, or outside zero to <a class="reference int
 <dd><p>Returns the tech level of the antenna, and sets it in the editor. Throws an
 exception if set in flight, or outside zero to <a class="reference internal" href="#krpc.client.services.SpaceCenter.Antenna.getMaxTechLevel()" title="krpc.client.services.SpaceCenter.Antenna.getMaxTechLevel()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Antenna.getMaxTechLevel()</span></code></a>.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-<dt class="field-even">Requires<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -4433,11 +4340,8 @@ exception if set in flight, or outside zero to <a class="reference internal" hre
 <span class="pre">int</span> <span class="sig-name descname"><span class="pre">getMaxTechLevel</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Antenna.getMaxTechLevel()" title="Link to this definition">#</a></dt>
 <dd><p>The highest tech level the antenna can be set to.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-<dt class="field-even">Requires<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -4447,11 +4351,8 @@ exception if set in flight, or outside zero to <a class="reference internal" hre
 <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="java.lang.String"><span class="pre">String</span></a> <span class="sig-name descname"><span class="pre">getBand</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Antenna.getBand()" title="Link to this definition">#</a></dt>
 <dd><p>The name of the radio frequency band the antenna uses, e.g. <code class="docutils literal notranslate"><span class="pre">&quot;S&quot;</span></code>.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-<dt class="field-even">Requires<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -4461,11 +4362,8 @@ exception if set in flight, or outside zero to <a class="reference internal" hre
 <span class="pre">double</span> <span class="sig-name descname"><span class="pre">getFrequency</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Antenna.getFrequency()" title="Link to this definition">#</a></dt>
 <dd><p>The frequency of the antenna’s band, in Hz.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-<dt class="field-even">Requires<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -4475,11 +4373,8 @@ exception if set in flight, or outside zero to <a class="reference internal" hre
 <span class="pre">double</span> <span class="sig-name descname"><span class="pre">getDataRate</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Antenna.getDataRate()" title="Link to this definition">#</a></dt>
 <dd><p>The highest data rate the antenna supports, in bits per second.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-<dt class="field-even">Requires<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -4489,11 +4384,8 @@ exception if set in flight, or outside zero to <a class="reference internal" hre
 <span class="pre">double</span> <span class="sig-name descname"><span class="pre">getBeamwidth</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Antenna.getBeamwidth()" title="Link to this definition">#</a></dt>
 <dd><p>The half-power beamwidth of the antenna, in degrees.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-<dt class="field-even">Requires<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -4503,11 +4395,8 @@ exception if set in flight, or outside zero to <a class="reference internal" hre
 <span class="pre">double</span> <span class="sig-name descname"><span class="pre">getIdlePowerDraw</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Antenna.getIdlePowerDraw()" title="Link to this definition">#</a></dt>
 <dd><p>The power the antenna draws while idle, in watts.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-<dt class="field-even">Requires<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -4518,11 +4407,8 @@ exception if set in flight, or outside zero to <a class="reference internal" hre
 <dd><p>The power the antenna draws while transmitting, in watts. This includes
 <a class="reference internal" href="#krpc.client.services.SpaceCenter.Antenna.getIdlePowerDraw()" title="krpc.client.services.SpaceCenter.Antenna.getIdlePowerDraw()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Antenna.getIdlePowerDraw()</span></code></a>.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-<dt class="field-even">Requires<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -4538,11 +4424,8 @@ exception if set in flight, or outside zero to <a class="reference internal" hre
 <dd><p>Returns whether the antenna is enabled, and sets it in the editor. Throws an
 exception if set in flight.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-<dt class="field-even">Requires<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
 </dd>
 </dl>
 <div class="admonition note">
@@ -4571,11 +4454,8 @@ exception if set in flight.</p>
 <dd><p>Whether the antenna can be pointed at a target. Omnidirectional antennas
 cannot.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-<dt class="field-even">Requires<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealAntennas">RealAntennas</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -4792,22 +4672,12 @@ exception if the antenna has no target (see <a class="reference internal" href="
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.CargoBay.getPart()">
 <a class="reference internal" href="#krpc.client.services.SpaceCenter.Part" title="krpc.client.services.SpaceCenter.Part"><span class="pre">Part</span></a> <span class="sig-name descname"><span class="pre">getPart</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.CargoBay.getPart()" title="Link to this definition">#</a></dt>
 <dd><p>The part object for this cargo bay.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.CargoBay.getState()">
 <a class="reference internal" href="#krpc.client.services.SpaceCenter.DeployableState" title="krpc.client.services.SpaceCenter.DeployableState"><span class="pre">DeployableState</span></a> <span class="sig-name descname"><span class="pre">getState</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.CargoBay.getState()" title="Link to this definition">#</a></dt>
 <dd><p>The state of the cargo bay.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>This describes where the bay’s doors are, which is not the same as whether the parts
@@ -4827,11 +4697,6 @@ does not track damage for them.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.CargoBay.setOpen(boolean)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setOpen</span></span><span class="sig-paren">(</span><span class="pre">boolean</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.CargoBay.setOpen(boolean)" title="Link to this definition">#</a></dt>
 <dd><p>Whether the cargo bay is open.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 </dd></dl>
@@ -4847,11 +4712,6 @@ does not track damage for them.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.ControlSurface.getPart()">
 <a class="reference internal" href="#krpc.client.services.SpaceCenter.Part" title="krpc.client.services.SpaceCenter.Part"><span class="pre">Part</span></a> <span class="sig-name descname"><span class="pre">getPart</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.ControlSurface.getPart()" title="Link to this definition">#</a></dt>
 <dd><p>The part object for this control surface.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -4863,11 +4723,6 @@ does not track damage for them.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.ControlSurface.setPitchEnabled(boolean)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setPitchEnabled</span></span><span class="sig-paren">(</span><span class="pre">boolean</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.ControlSurface.setPitchEnabled(boolean)" title="Link to this definition">#</a></dt>
 <dd><p>Whether the control surface has pitch control enabled.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -4879,11 +4734,6 @@ does not track damage for them.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.ControlSurface.setYawEnabled(boolean)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setYawEnabled</span></span><span class="sig-paren">(</span><span class="pre">boolean</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.ControlSurface.setYawEnabled(boolean)" title="Link to this definition">#</a></dt>
 <dd><p>Whether the control surface has yaw control enabled.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -4895,11 +4745,6 @@ does not track damage for them.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.ControlSurface.setRollEnabled(boolean)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setRollEnabled</span></span><span class="sig-paren">(</span><span class="pre">boolean</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.ControlSurface.setRollEnabled(boolean)" title="Link to this definition">#</a></dt>
 <dd><p>Whether the control surface has roll control enabled.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -4912,11 +4757,6 @@ does not track damage for them.</p>
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setAuthorityLimiter</span></span><span class="sig-paren">(</span><span class="pre">float</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.ControlSurface.setAuthorityLimiter(float)" title="Link to this definition">#</a></dt>
 <dd><p>The authority limiter for the control surface, which controls how far the
 control surface will move.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -4928,11 +4768,6 @@ control surface will move.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.ControlSurface.setInverted(boolean)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setInverted</span></span><span class="sig-paren">(</span><span class="pre">boolean</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.ControlSurface.setInverted(boolean)" title="Link to this definition">#</a></dt>
 <dd><p>Whether the control surface movement is inverted.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -4945,11 +4780,6 @@ control surface will move.</p>
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setDeployed</span></span><span class="sig-paren">(</span><span class="pre">boolean</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.ControlSurface.setDeployed(boolean)" title="Link to this definition">#</a></dt>
 <dd><p>Whether the control surface has been fully deployed. Throws an exception if set
 while <a class="reference internal" href="#krpc.client.services.SpaceCenter.ControlSurface.getDeflectionOverride()" title="krpc.client.services.SpaceCenter.ControlSurface.getDeflectionOverride()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">ControlSurface.getDeflectionOverride()</span></code></a> is enabled, which holds the surface deployed.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -4961,11 +4791,6 @@ while <a class="reference internal" href="#krpc.client.services.SpaceCenter.Cont
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.ControlSurface.setDeployAngle(float)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setDeployAngle</span></span><span class="sig-paren">(</span><span class="pre">float</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.ControlSurface.setDeployAngle(float)" title="Link to this definition">#</a></dt>
 <dd><p>The deploy angle of the control surface, in degrees.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Applied when <a class="reference internal" href="#krpc.client.services.SpaceCenter.ControlSurface.getDeployed()" title="krpc.client.services.SpaceCenter.ControlSurface.getDeployed()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">ControlSurface.getDeployed()</span></code></a> is true, and clamped to the range given by
@@ -4979,22 +4804,12 @@ angle. A value set here takes effect when the override is released.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.ControlSurface.getMinDeployAngle()">
 <span class="pre">float</span> <span class="sig-name descname"><span class="pre">getMinDeployAngle</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.ControlSurface.getMinDeployAngle()" title="Link to this definition">#</a></dt>
 <dd><p>The minimum <a class="reference internal" href="#krpc.client.services.SpaceCenter.ControlSurface.getDeployAngle()" title="krpc.client.services.SpaceCenter.ControlSurface.getDeployAngle()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">ControlSurface.getDeployAngle()</span></code></a> of the control surface, in degrees.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.ControlSurface.getMaxDeployAngle()">
 <span class="pre">float</span> <span class="sig-name descname"><span class="pre">getMaxDeployAngle</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.ControlSurface.getMaxDeployAngle()" title="Link to this definition">#</a></dt>
 <dd><p>The maximum <a class="reference internal" href="#krpc.client.services.SpaceCenter.ControlSurface.getDeployAngle()" title="krpc.client.services.SpaceCenter.ControlSurface.getDeployAngle()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">ControlSurface.getDeployAngle()</span></code></a> of the control surface, in degrees.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -5051,33 +4866,18 @@ Includes the <a class="reference internal" href="#krpc.client.services.SpaceCent
 <span class="pre">float</span> <span class="sig-name descname"><span class="pre">getControlRange</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.ControlSurface.getControlRange()" title="Link to this definition">#</a></dt>
 <dd><p>The angle the control surface deflects by for a full control input, in degrees,
 before the <a class="reference internal" href="#krpc.client.services.SpaceCenter.ControlSurface.getAuthorityLimiter()" title="krpc.client.services.SpaceCenter.ControlSurface.getAuthorityLimiter()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">ControlSurface.getAuthorityLimiter()</span></code></a> is applied.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.ControlSurface.getActuatorSpeed()">
 <span class="pre">float</span> <span class="sig-name descname"><span class="pre">getActuatorSpeed</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.ControlSurface.getActuatorSpeed()" title="Link to this definition">#</a></dt>
 <dd><p>The rate the control surface deflects at, in degrees per second.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.ControlSurface.getSurfaceArea()">
 <span class="pre">float</span> <span class="sig-name descname"><span class="pre">getSurfaceArea</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.ControlSurface.getSurfaceArea()" title="Link to this definition">#</a></dt>
 <dd><p>Surface area of the control surface in <span class="math notranslate nohighlight">\(\mathrm{m^{2}}\)</span>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -5106,11 +4906,6 @@ correspond to the coordinate axes of the <a class="reference internal" href="ves
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.Decoupler.getPart()">
 <a class="reference internal" href="#krpc.client.services.SpaceCenter.Part" title="krpc.client.services.SpaceCenter.Part"><span class="pre">Part</span></a> <span class="sig-name descname"><span class="pre">getPart</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Decoupler.getPart()" title="Link to this definition">#</a></dt>
 <dd><p>The part object for this decoupler.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -5149,44 +4944,24 @@ after calling this function, the object(s) returned by previous call(s) to
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.Decoupler.getStaged()">
 <span class="pre">boolean</span> <span class="sig-name descname"><span class="pre">getStaged</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Decoupler.getStaged()" title="Link to this definition">#</a></dt>
 <dd><p>Whether the decoupler is enabled in the staging sequence.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.Decoupler.getImpulse()">
 <span class="pre">float</span> <span class="sig-name descname"><span class="pre">getImpulse</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Decoupler.getImpulse()" title="Link to this definition">#</a></dt>
 <dd><p>The impulse that the decoupler imparts when it is fired, in <span class="math notranslate nohighlight">\(\mathrm{N \cdot s}\)</span>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.Decoupler.getIsOmniDecoupler()">
 <span class="pre">boolean</span> <span class="sig-name descname"><span class="pre">getIsOmniDecoupler</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Decoupler.getIsOmniDecoupler()" title="Link to this definition">#</a></dt>
 <dd><p>Whether the decoupler is an omni-decoupler (e.g. stack separator)</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.Decoupler.getAttachedPart()">
 <a class="reference internal" href="#krpc.client.services.SpaceCenter.Part" title="krpc.client.services.SpaceCenter.Part"><span class="pre">Part</span></a> <span class="sig-name descname"><span class="pre">getAttachedPart</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Decoupler.getAttachedPart()" title="Link to this definition">#</a></dt>
 <dd><p>The part attached to this decoupler’s explosive node.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 </dd></dl>
@@ -5205,11 +4980,6 @@ after calling this function, the object(s) returned by previous call(s) to
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.DeployablePart.getPart()">
 <a class="reference internal" href="#krpc.client.services.SpaceCenter.Part" title="krpc.client.services.SpaceCenter.Part"><span class="pre">Part</span></a> <span class="sig-name descname"><span class="pre">getPart</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.DeployablePart.getPart()" title="Link to this definition">#</a></dt>
 <dd><p>The part object for this deployable part.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -5227,11 +4997,6 @@ broken.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.DeployablePart.getDeployable()">
 <span class="pre">boolean</span> <span class="sig-name descname"><span class="pre">getDeployable</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.DeployablePart.getDeployable()" title="Link to this definition">#</a></dt>
 <dd><p>Whether the part is deployable.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -5309,11 +5074,6 @@ this state, as the game does not track damage for them.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.DockingPort.getPart()">
 <a class="reference internal" href="#krpc.client.services.SpaceCenter.Part" title="krpc.client.services.SpaceCenter.Part"><span class="pre">Part</span></a> <span class="sig-name descname"><span class="pre">getPart</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.DockingPort.getPart()" title="Link to this definition">#</a></dt>
 <dd><p>The part object for this docking port.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -5366,22 +5126,12 @@ after calling this function, the object(s) returned by previous call(s) to
 <span class="pre">float</span> <span class="sig-name descname"><span class="pre">getReengageDistance</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.DockingPort.getReengageDistance()" title="Link to this definition">#</a></dt>
 <dd><p>The distance a docking port must move away when it undocks before it
 becomes ready to dock with another port, in meters.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.DockingPort.getHasShield()">
 <span class="pre">boolean</span> <span class="sig-name descname"><span class="pre">getHasShield</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.DockingPort.getHasShield()" title="Link to this definition">#</a></dt>
 <dd><p>Whether the docking port has a shield.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -5397,44 +5147,24 @@ becomes ready to dock with another port, in meters.</p>
 closed. Otherwise returns <code class="docutils literal notranslate"><span class="pre">false</span></code>. When set to <code class="docutils literal notranslate"><span class="pre">true</span></code>, the shield is
 closed, and when set to <code class="docutils literal notranslate"><span class="pre">false</span></code> the shield is opened. If the docking
 port does not have a shield, setting this attribute has no effect.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.DockingPort.getCanRotate()">
 <span class="pre">boolean</span> <span class="sig-name descname"><span class="pre">getCanRotate</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.DockingPort.getCanRotate()" title="Link to this definition">#</a></dt>
 <dd><p>Whether the docking port can be commanded to rotate while docked.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.DockingPort.getMaximumRotation()">
 <span class="pre">float</span> <span class="sig-name descname"><span class="pre">getMaximumRotation</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.DockingPort.getMaximumRotation()" title="Link to this definition">#</a></dt>
 <dd><p>Maximum rotation angle in degrees.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.DockingPort.getMinimumRotation()">
 <span class="pre">float</span> <span class="sig-name descname"><span class="pre">getMinimumRotation</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.DockingPort.getMinimumRotation()" title="Link to this definition">#</a></dt>
 <dd><p>Minimum rotation angle in degrees.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -5446,11 +5176,6 @@ port does not have a shield, setting this attribute has no effect.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.DockingPort.setRotationTarget(float)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setRotationTarget</span></span><span class="sig-paren">(</span><span class="pre">float</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.DockingPort.setRotationTarget(float)" title="Link to this definition">#</a></dt>
 <dd><p>Rotation target angle in degrees.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -5462,11 +5187,6 @@ port does not have a shield, setting this attribute has no effect.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.DockingPort.setRotationLocked(boolean)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setRotationLocked</span></span><span class="sig-paren">(</span><span class="pre">boolean</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.DockingPort.setRotationLocked(boolean)" title="Link to this definition">#</a></dt>
 <dd><p>Lock rotation. When locked, allows auto-strut to work across the joint.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -5481,9 +5201,6 @@ port does not have a shield, setting this attribute has no effect.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The position as a vector.</p>
-</dd>
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
 </dd>
 </dl>
 </dd></dl>
@@ -5501,9 +5218,6 @@ port does not have a shield, setting this attribute has no effect.</p>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The direction as a unit vector.</p>
 </dd>
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
 </dl>
 </dd></dl>
 
@@ -5520,9 +5234,6 @@ port does not have a shield, setting this attribute has no effect.</p>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The rotation as a quaternion of the form <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y,</span> <span class="pre">z,</span> <span class="pre">w)</span></code>.</p>
 </dd>
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
 </dl>
 </dd></dl>
 
@@ -5538,11 +5249,6 @@ oriented with the port.</p>
 <li><p>The y-axis points in the direction the docking port is facing.</p></li>
 <li><p>The z-axis points out of the bottom off the docking port.</p></li>
 </ul>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>This reference frame is not necessarily equivalent to the reference frame
@@ -5627,11 +5333,6 @@ Obtained by calling <a class="reference internal" href="#krpc.client.services.Sp
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.Engine.getPart()">
 <a class="reference internal" href="#krpc.client.services.SpaceCenter.Part" title="krpc.client.services.SpaceCenter.Part"><span class="pre">Part</span></a> <span class="sig-name descname"><span class="pre">getPart</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Engine.getPart()" title="Link to this definition">#</a></dt>
 <dd><p>The part object for this engine.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -5720,9 +5421,6 @@ Takes the given pressure into account.</p>
 <li><p><strong>pressure</strong> (<span><code class="xref java java-type docutils literal notranslate"><span class="pre">double</span></code></span>) – Atmospheric pressure in atmospheres</p></li>
 </ul>
 </dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
 </dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -5737,11 +5435,6 @@ Takes the given pressure into account.</p>
 vacuum, in Newtons. This is the amount of thrust produced by the engine
 when activated, <a class="reference internal" href="#krpc.client.services.SpaceCenter.Engine.getThrustLimit()" title="krpc.client.services.SpaceCenter.Engine.getThrustLimit()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Engine.getThrustLimit()</span></code></a> is set to 100%, the main
 vessel’s throttle is set to 100% and the engine is in a vacuum.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -5755,22 +5448,12 @@ vessel’s throttle is set to 100% and the engine is in a vacuum.</p>
 <dd><p>The thrust limiter of the engine. A value between 0 and 1. Setting this
 attribute may have no effect, for example the thrust limit for a solid
 rocket booster cannot be changed in flight.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.Engine.getThrusters()">
 <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/package-summary.html" title="java.util"><span class="pre">java.util</span></a><span class="pre">.</span><a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="java.util.List"><span class="pre">List</span></a><span class="pre">&lt;</span><a class="reference internal" href="#krpc.client.services.SpaceCenter.Thruster" title="krpc.client.services.SpaceCenter.Thruster"><span class="pre">Thruster</span></a><span class="pre">&gt;</span> <span class="sig-name descname"><span class="pre">getThrusters</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Engine.getThrusters()" title="Link to this definition">#</a></dt>
 <dd><p>The components of the engine that generate thrust.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>For example, this corresponds to the rocket nozzel on a solid rocket booster,
@@ -5803,9 +5486,6 @@ if the engine is not active.</p>
 <li><p><strong>pressure</strong> (<span><code class="xref java java-type docutils literal notranslate"><span class="pre">double</span></code></span>) – Atmospheric pressure in atmospheres</p></li>
 </ul>
 </dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
 </dl>
 </dd></dl>
 
@@ -5813,33 +5493,18 @@ if the engine is not active.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.Engine.getVacuumSpecificImpulse()">
 <span class="pre">float</span> <span class="sig-name descname"><span class="pre">getVacuumSpecificImpulse</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Engine.getVacuumSpecificImpulse()" title="Link to this definition">#</a></dt>
 <dd><p>The vacuum specific impulse of the engine, in seconds.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.Engine.getKerbinSeaLevelSpecificImpulse()">
 <span class="pre">float</span> <span class="sig-name descname"><span class="pre">getKerbinSeaLevelSpecificImpulse</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Engine.getKerbinSeaLevelSpecificImpulse()" title="Link to this definition">#</a></dt>
 <dd><p>The specific impulse of the engine at sea level on Kerbin, in seconds.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.Engine.getPropellantNames()">
 <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/package-summary.html" title="java.util"><span class="pre">java.util</span></a><span class="pre">.</span><a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="java.util.List"><span class="pre">List</span></a><span class="pre">&lt;</span><a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="java.lang.String"><span class="pre">String</span></a><span class="pre">&gt;</span> <span class="sig-name descname"><span class="pre">getPropellantNames</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Engine.getPropellantNames()" title="Link to this definition">#</a></dt>
 <dd><p>The names of the propellants that the engine consumes.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -5847,11 +5512,6 @@ if the engine is not active.</p>
 <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/package-summary.html" title="java.util"><span class="pre">java.util</span></a><span class="pre">.</span><a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="java.util.Map"><span class="pre">Map</span></a><span class="pre">&lt;</span><a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="java.lang.String"><span class="pre">String</span></a><span class="pre">,</span> <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Float.html" title="java.lang.Float"><span class="pre">Float</span></a><span class="pre">&gt;</span> <span class="sig-name descname"><span class="pre">getPropellantRatios</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Engine.getPropellantRatios()" title="Link to this definition">#</a></dt>
 <dd><p>The ratio of resources that the engine consumes. A dictionary mapping resource names
 to the ratio at which they are consumed by the engine.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>For example, if the ratios are 0.6 for LiquidFuel and 0.4 for Oxidizer, then for every
@@ -5912,7 +5572,7 @@ setting, as some engines take time to adjust their throttle
 (see <a class="reference internal" href="#krpc.client.services.SpaceCenter.Engine.getIndependentThrottle()" title="krpc.client.services.SpaceCenter.Engine.getIndependentThrottle()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Engine.getIndependentThrottle()</span></code></a>), can be used to set the throttle percentage.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
+<dd class="field-odd"><p>getter: Flight; setter: All</p>
 </dd>
 </dl>
 </dd></dl>
@@ -5923,11 +5583,6 @@ setting, as some engines take time to adjust their throttle
 <dd><p>Whether the <a class="reference internal" href="control.html#krpc.client.services.SpaceCenter.Control.getThrottle()" title="krpc.client.services.SpaceCenter.Control.getThrottle()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Control.getThrottle()</span></code></a> affects the engine. For example,
 this is <code class="docutils literal notranslate"><span class="pre">true</span></code> for liquid fueled rockets, and <code class="docutils literal notranslate"><span class="pre">false</span></code> for solid rocket
 boosters.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -5939,11 +5594,6 @@ boosters.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.Engine.setIndependentThrottle(boolean)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setIndependentThrottle</span></span><span class="sig-paren">(</span><span class="pre">boolean</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Engine.setIndependentThrottle(boolean)" title="Link to this definition">#</a></dt>
 <dd><p>Whether the independent throttle is enabled for the engine.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -5952,11 +5602,6 @@ boosters.</p>
 <dd><p>Whether the engine can be restarted once shutdown. If the engine cannot be shutdown,
 returns <code class="docutils literal notranslate"><span class="pre">false</span></code>. For example, this is <code class="docutils literal notranslate"><span class="pre">true</span></code> for liquid fueled rockets
 and <code class="docutils literal notranslate"><span class="pre">false</span></code> for solid rocket boosters.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -5964,22 +5609,12 @@ and <code class="docutils literal notranslate"><span class="pre">false</span></c
 <span class="pre">boolean</span> <span class="sig-name descname"><span class="pre">getCanShutdown</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Engine.getCanShutdown()" title="Link to this definition">#</a></dt>
 <dd><p>Whether the engine can be shutdown once activated. For example, this is
 <code class="docutils literal notranslate"><span class="pre">true</span></code> for liquid fueled rockets and <code class="docutils literal notranslate"><span class="pre">false</span></code> for solid rocket boosters.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.Engine.getHasModes()">
 <span class="pre">boolean</span> <span class="sig-name descname"><span class="pre">getHasModes</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Engine.getHasModes()" title="Link to this definition">#</a></dt>
 <dd><p>Whether the engine has multiple modes of operation.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -5991,11 +5626,6 @@ and <code class="docutils literal notranslate"><span class="pre">false</span></c
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.Engine.setMode(String)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setMode</span></span><span class="sig-paren">(</span><a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="java.lang.String"><span class="pre">String</span></a><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Engine.setMode(String)" title="Link to this definition">#</a></dt>
 <dd><p>The name of the current engine mode.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -6003,22 +5633,12 @@ and <code class="docutils literal notranslate"><span class="pre">false</span></c
 <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/package-summary.html" title="java.util"><span class="pre">java.util</span></a><span class="pre">.</span><a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="java.util.Map"><span class="pre">Map</span></a><span class="pre">&lt;</span><a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="java.lang.String"><span class="pre">String</span></a><span class="pre">,</span> <a class="reference internal" href="#krpc.client.services.SpaceCenter.Engine" title="krpc.client.services.SpaceCenter.Engine"><span class="pre">Engine</span></a><span class="pre">&gt;</span> <span class="sig-name descname"><span class="pre">getModes</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Engine.getModes()" title="Link to this definition">#</a></dt>
 <dd><p>The available modes for the engine.
 A dictionary mapping mode names to <a class="reference internal" href="#krpc.client.services.SpaceCenter.Engine" title="krpc.client.services.SpaceCenter.Engine"><code class="xref java java-type docutils literal notranslate"><span class="pre">Engine</span></code></a> objects.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.Engine.toggleMode()">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">toggleMode</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Engine.toggleMode()" title="Link to this definition">#</a></dt>
 <dd><p>Toggle the current engine mode.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -6030,22 +5650,12 @@ A dictionary mapping mode names to <a class="reference internal" href="#krpc.cli
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.Engine.setAutoModeSwitch(boolean)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setAutoModeSwitch</span></span><span class="sig-paren">(</span><span class="pre">boolean</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Engine.setAutoModeSwitch(boolean)" title="Link to this definition">#</a></dt>
 <dd><p>Whether the engine will automatically switch modes.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.Engine.getGimballed()">
 <span class="pre">boolean</span> <span class="sig-name descname"><span class="pre">getGimballed</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Engine.getGimballed()" title="Link to this definition">#</a></dt>
 <dd><p>Whether the engine is gimballed.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -6053,11 +5663,6 @@ A dictionary mapping mode names to <a class="reference internal" href="#krpc.cli
 <span class="pre">float</span> <span class="sig-name descname"><span class="pre">getGimbalRange</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Engine.getGimbalRange()" title="Link to this definition">#</a></dt>
 <dd><p>The range over which the gimbal can move, in degrees.
 Returns 0 if the engine is not gimballed.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -6070,11 +5675,6 @@ Returns 0 if the engine is not gimballed.</p>
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setGimbalLocked</span></span><span class="sig-paren">(</span><span class="pre">boolean</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Engine.setGimbalLocked(boolean)" title="Link to this definition">#</a></dt>
 <dd><p>Whether the engines gimbal is locked in place. Setting this attribute has
 no effect if the engine is not gimballed.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -6087,11 +5687,6 @@ no effect if the engine is not gimballed.</p>
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setGimbalLimit</span></span><span class="sig-paren">(</span><span class="pre">float</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Engine.setGimbalLimit(float)" title="Link to this definition">#</a></dt>
 <dd><p>The gimbal limiter of the engine. A value between 0 and 1.
 Returns 0 if the gimbal is locked.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -6101,11 +5696,6 @@ Returns 0 if the gimbal is locked.</p>
 <a class="reference internal" href="#krpc.client.services.SpaceCenter.Engine.getGimbalResponseSpeed()" title="krpc.client.services.SpaceCenter.Engine.getGimbalResponseSpeed()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Engine.getGimbalResponseSpeed()</span></code></a>. When <code class="docutils literal notranslate"><span class="pre">false</span></code>, the gimbal reaches its
 commanded deflection in one physics tick.
 Throws an exception if the engine is not gimballed.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -6113,11 +5703,6 @@ Throws an exception if the engine is not gimballed.</p>
 <span class="pre">float</span> <span class="sig-name descname"><span class="pre">getGimbalResponseSpeed</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Engine.getGimbalResponseSpeed()" title="Link to this definition">#</a></dt>
 <dd><p>The response speed of the gimbal, in <span class="math notranslate nohighlight">\(\mathrm{s^{-1}}\)</span>.
 Throws an exception if the engine is not gimballed.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Each physics tick of length <span class="math notranslate nohighlight">\(\Delta t\)</span>, the gimbal moves a fraction
@@ -6138,11 +5723,6 @@ only applies when <a class="reference internal" href="#krpc.client.services.Spac
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setGimbalPitchEnabled</span></span><span class="sig-paren">(</span><span class="pre">boolean</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Engine.setGimbalPitchEnabled(boolean)" title="Link to this definition">#</a></dt>
 <dd><p>Whether the gimbal responds to pitch control input.
 Throws an exception if the engine is not gimballed.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -6155,11 +5735,6 @@ Throws an exception if the engine is not gimballed.</p>
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setGimbalYawEnabled</span></span><span class="sig-paren">(</span><span class="pre">boolean</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Engine.setGimbalYawEnabled(boolean)" title="Link to this definition">#</a></dt>
 <dd><p>Whether the gimbal responds to yaw control input.
 Throws an exception if the engine is not gimballed.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -6172,11 +5747,6 @@ Throws an exception if the engine is not gimballed.</p>
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setGimbalRollEnabled</span></span><span class="sig-paren">(</span><span class="pre">boolean</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Engine.setGimbalRollEnabled(boolean)" title="Link to this definition">#</a></dt>
 <dd><p>Whether the gimbal responds to roll control input.
 Throws an exception if the engine is not gimballed.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -6251,11 +5821,6 @@ stock engines with a thrust reverser (such as the J-33 “Wheesley” and
 J-90 “Goliath” turbofan engines) and for supported mod engines. It is
 <code class="docutils literal notranslate"><span class="pre">false</span></code> for engines whose reverser is not recognized, as KSP provides no
 standard way to detect one.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Recognizes the thrust reversers of Firespitter and KerbalActuators.</p>
@@ -6276,11 +5841,6 @@ the state it is moving to, so a read immediately after a set returns
 the value that was set and setting the same value again has no effect.
 Throws an exception if the engine does not have a thrust reverser
 (see <a class="reference internal" href="#krpc.client.services.SpaceCenter.Engine.getCanReverseThrust()" title="krpc.client.services.SpaceCenter.Engine.getCanReverseThrust()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Engine.getCanReverseThrust()</span></code></a>).</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -6288,11 +5848,6 @@ Throws an exception if the engine does not have a thrust reverser
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">toggleThrustReversal</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Engine.toggleThrustReversal()" title="Link to this definition">#</a></dt>
 <dd><p>Toggle the engine’s thrust reverser. Throws an exception if the engine
 does not have a thrust reverser (see <a class="reference internal" href="#krpc.client.services.SpaceCenter.Engine.getCanReverseThrust()" title="krpc.client.services.SpaceCenter.Engine.getCanReverseThrust()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Engine.getCanReverseThrust()</span></code></a>).</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -6300,11 +5855,6 @@ does not have a thrust reverser (see <a class="reference internal" href="#krpc.c
 <span class="pre">boolean</span> <span class="sig-name descname"><span class="pre">getHasRealFuels</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Engine.getHasRealFuels()" title="Link to this definition">#</a></dt>
 <dd><p>Whether the engine is managed by RealFuels.
 The remaining properties in this section are only available when it is.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -6314,11 +5864,8 @@ The remaining properties in this section are only available when it is.</p>
 unlimited number of times. Throws an exception if the engine is not managed by
 RealFuels (see <a class="reference internal" href="#krpc.client.services.SpaceCenter.Engine.getHasRealFuels()" title="krpc.client.services.SpaceCenter.Engine.getHasRealFuels()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Engine.getHasRealFuels()</span></code></a>).</p>
 <dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-<dt class="field-even">Requires<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://github.com/KSP-RO/RealFuels">RealFuels</a></p>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealFuels">RealFuels</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -6331,11 +5878,8 @@ the amount of each that is required. The engine uses up an ignition and fails to
 light if they are not available. Throws an exception if the engine is not managed by
 RealFuels (see <a class="reference internal" href="#krpc.client.services.SpaceCenter.Engine.getHasRealFuels()" title="krpc.client.services.SpaceCenter.Engine.getHasRealFuels()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Engine.getHasRealFuels()</span></code></a>).</p>
 <dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-<dt class="field-even">Requires<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://github.com/KSP-RO/RealFuels">RealFuels</a></p>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealFuels">RealFuels</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -6347,11 +5891,8 @@ RealFuels (see <a class="reference internal" href="#krpc.client.services.SpaceCe
 before the engine will run reliably. Throws an exception if the engine is not
 managed by RealFuels (see <a class="reference internal" href="#krpc.client.services.SpaceCenter.Engine.getHasRealFuels()" title="krpc.client.services.SpaceCenter.Engine.getHasRealFuels()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Engine.getHasRealFuels()</span></code></a>).</p>
 <dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-<dt class="field-even">Requires<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://github.com/KSP-RO/RealFuels">RealFuels</a></p>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealFuels">RealFuels</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -6398,11 +5939,8 @@ engine runs. Throws an exception if the engine is not managed by RealFuels
 draw from a highly pressurized tank. Throws an exception if the engine is not
 managed by RealFuels (see <a class="reference internal" href="#krpc.client.services.SpaceCenter.Engine.getHasRealFuels()" title="krpc.client.services.SpaceCenter.Engine.getHasRealFuels()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Engine.getHasRealFuels()</span></code></a>).</p>
 <dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-<dt class="field-even">Requires<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://github.com/KSP-RO/RealFuels">RealFuels</a></p>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSP-RO/RealFuels">RealFuels</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -6559,11 +6097,6 @@ given specific impulse.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.Experiment.getPart()">
 <a class="reference internal" href="#krpc.client.services.SpaceCenter.Part" title="krpc.client.services.SpaceCenter.Part"><span class="pre">Part</span></a> <span class="sig-name descname"><span class="pre">getPart</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Experiment.getPart()" title="Link to this definition">#</a></dt>
 <dd><p>The part object for this experiment.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -6571,11 +6104,6 @@ given specific impulse.</p>
 <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="java.lang.String"><span class="pre">String</span></a> <span class="sig-name descname"><span class="pre">getName</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Experiment.getName()" title="Link to this definition">#</a></dt>
 <dd><p>Internal name of the experiment, as used in
 <a class="reference external" href="https://wiki.kerbalspaceprogram.com/wiki/CFG_File_Documentation">part cfg files</a>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -6584,11 +6112,6 @@ given specific impulse.</p>
 <dd><p>Title of the experiment, as shown on the in-game UI.
 Throws an exception if the game has no definition of the experiment, as for the
 scanning arms of Breaking Ground.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -6650,11 +6173,6 @@ scanning arms of Breaking Ground.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.Experiment.getRerunnable()">
 <span class="pre">boolean</span> <span class="sig-name descname"><span class="pre">getRerunnable</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Experiment.getRerunnable()" title="Link to this definition">#</a></dt>
 <dd><p>Whether the experiment can be re-run.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -6838,11 +6356,6 @@ experiments.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.Fairing.getPart()">
 <a class="reference internal" href="#krpc.client.services.SpaceCenter.Part" title="krpc.client.services.SpaceCenter.Part"><span class="pre">Part</span></a> <span class="sig-name descname"><span class="pre">getPart</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Fairing.getPart()" title="Link to this definition">#</a></dt>
 <dd><p>The part object for this fairing.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -6882,11 +6395,6 @@ fairing with its “Fairing Decoupler” option off.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.Intake.getPart()">
 <a class="reference internal" href="#krpc.client.services.SpaceCenter.Part" title="krpc.client.services.SpaceCenter.Part"><span class="pre">Part</span></a> <span class="sig-name descname"><span class="pre">getPart</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Intake.getPart()" title="Link to this definition">#</a></dt>
 <dd><p>The part object for this intake.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -6898,11 +6406,6 @@ fairing with its “Fairing Decoupler” option off.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.Intake.setOpen(boolean)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setOpen</span></span><span class="sig-paren">(</span><span class="pre">boolean</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Intake.setOpen(boolean)" title="Link to this definition">#</a></dt>
 <dd><p>Whether the intake is open.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -6931,11 +6434,6 @@ fairing with its “Fairing Decoupler” option off.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.Intake.getArea()">
 <span class="pre">float</span> <span class="sig-name descname"><span class="pre">getArea</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Intake.getArea()" title="Link to this definition">#</a></dt>
 <dd><p>The area of the intake’s opening, in <span class="math notranslate nohighlight">\(\mathrm{m^{2}}\)</span>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 </dd></dl>
@@ -6985,11 +6483,6 @@ fairing with its “Fairing Decoupler” option off.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.LaunchClamp.getPart()">
 <a class="reference internal" href="#krpc.client.services.SpaceCenter.Part" title="krpc.client.services.SpaceCenter.Part"><span class="pre">Part</span></a> <span class="sig-name descname"><span class="pre">getPart</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.LaunchClamp.getPart()" title="Link to this definition">#</a></dt>
 <dd><p>The part object for this launch clamp.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -7016,11 +6509,6 @@ fairing with its “Fairing Decoupler” option off.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.Light.getPart()">
 <a class="reference internal" href="#krpc.client.services.SpaceCenter.Part" title="krpc.client.services.SpaceCenter.Part"><span class="pre">Part</span></a> <span class="sig-name descname"><span class="pre">getPart</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Light.getPart()" title="Link to this definition">#</a></dt>
 <dd><p>The part object for this light.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -7032,11 +6520,6 @@ fairing with its “Fairing Decoupler” option off.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.Light.setActive(boolean)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setActive</span></span><span class="sig-paren">(</span><span class="pre">boolean</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Light.setActive(boolean)" title="Link to this definition">#</a></dt>
 <dd><p>Whether the light is switched on.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -7048,11 +6531,6 @@ fairing with its “Fairing Decoupler” option off.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.Light.setColor(StdLib.ColorRGB)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setColor</span></span><span class="sig-paren">(</span><a class="reference internal" href="../stdlib.html#krpc.client.services.StdLib.StdLib" title="krpc.client.services.StdLib.StdLib"><span class="pre">StdLib</span></a><span class="pre">.</span><a class="reference internal" href="../stdlib.html#krpc.client.services.StdLib.ColorRGB" title="krpc.client.services.StdLib.ColorRGB"><span class="pre">ColorRGB</span></a><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Light.setColor(StdLib.ColorRGB)" title="Link to this definition">#</a></dt>
 <dd><p>The color of the light.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -7064,11 +6542,6 @@ fairing with its “Fairing Decoupler” option off.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.Light.setBlink(boolean)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setBlink</span></span><span class="sig-paren">(</span><span class="pre">boolean</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Light.setBlink(boolean)" title="Link to this definition">#</a></dt>
 <dd><p>Whether blinking is enabled.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -7080,22 +6553,12 @@ fairing with its “Fairing Decoupler” option off.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.Light.setBlinkRate(float)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setBlinkRate</span></span><span class="sig-paren">(</span><span class="pre">float</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Light.setBlinkRate(float)" title="Link to this definition">#</a></dt>
 <dd><p>The blink rate of the light.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.Light.getPowerUsage()">
 <span class="pre">float</span> <span class="sig-name descname"><span class="pre">getPowerUsage</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Light.getPowerUsage()" title="Link to this definition">#</a></dt>
 <dd><p>The current power usage, in units of charge per second.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 </dd></dl>
@@ -7115,11 +6578,6 @@ fairing with its “Fairing Decoupler” option off.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.Parachute.getPart()">
 <a class="reference internal" href="#krpc.client.services.SpaceCenter.Part" title="krpc.client.services.SpaceCenter.Part"><span class="pre">Part</span></a> <span class="sig-name descname"><span class="pre">getPart</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Parachute.getPart()" title="Link to this definition">#</a></dt>
 <dd><p>The part object for this parachute.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -7200,11 +6658,6 @@ been armed or deployed.</p>
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setDeployAltitude</span></span><span class="sig-paren">(</span><span class="pre">float</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Parachute.setDeployAltitude(float)" title="Link to this definition">#</a></dt>
 <dd><p>The altitude at which the parachute will full deploy, in meters.
 Only applicable to stock parachutes.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -7217,11 +6670,6 @@ Only applicable to stock parachutes.</p>
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setDeployMinPressure</span></span><span class="sig-paren">(</span><span class="pre">float</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Parachute.setDeployMinPressure(float)" title="Link to this definition">#</a></dt>
 <dd><p>The minimum pressure at which the parachute will semi-deploy, in atmospheres.
 Only applicable to stock parachutes.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -7338,22 +6786,12 @@ atmosphere or the parachute has already been deployed or cut.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.ResourceConverter.getPart()">
 <a class="reference internal" href="#krpc.client.services.SpaceCenter.Part" title="krpc.client.services.SpaceCenter.Part"><span class="pre">Part</span></a> <span class="sig-name descname"><span class="pre">getPart</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.ResourceConverter.getPart()" title="Link to this definition">#</a></dt>
 <dd><p>The part object for this converter.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.ResourceConverter.getCount()">
 <span class="pre">int</span> <span class="sig-name descname"><span class="pre">getCount</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.ResourceConverter.getCount()" title="Link to this definition">#</a></dt>
 <dd><p>The number of converters in the part.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -7365,9 +6803,6 @@ atmosphere or the parachute has already been deployed or cut.</p>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>index</strong> (<span><code class="xref java java-type docutils literal notranslate"><span class="pre">int</span></code></span>) – Index of the converter.</p></li>
 </ul>
-</dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>Flight</p>
 </dd>
 </dl>
 </dd></dl>
@@ -7463,9 +6898,6 @@ This is the full status message shown in the in-game UI.</p>
 <li><p><strong>index</strong> (<span><code class="xref java java-type docutils literal notranslate"><span class="pre">int</span></code></span>) – Index of the converter.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>Flight</p>
-</dd>
 </dl>
 </dd></dl>
 
@@ -7479,9 +6911,6 @@ This is the full status message shown in the in-game UI.</p>
 <li><p><strong>index</strong> (<span><code class="xref java java-type docutils literal notranslate"><span class="pre">int</span></code></span>) – Index of the converter.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>Flight</p>
-</dd>
 </dl>
 </dd></dl>
 
@@ -7489,11 +6918,6 @@ This is the full status message shown in the in-game UI.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.ResourceConverter.getOptimumCoreTemperature()">
 <span class="pre">float</span> <span class="sig-name descname"><span class="pre">getOptimumCoreTemperature</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.ResourceConverter.getOptimumCoreTemperature()" title="Link to this definition">#</a></dt>
 <dd><p>The core temperature at which the converter will operate with peak efficiency, in Kelvin.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -7574,11 +6998,6 @@ In this case, check <a class="reference internal" href="#krpc.client.services.Sp
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.ResourceHarvester.getPart()">
 <a class="reference internal" href="#krpc.client.services.SpaceCenter.Part" title="krpc.client.services.SpaceCenter.Part"><span class="pre">Part</span></a> <span class="sig-name descname"><span class="pre">getPart</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.ResourceHarvester.getPart()" title="Link to this definition">#</a></dt>
 <dd><p>The part object for this harvester.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -7586,11 +7005,6 @@ In this case, check <a class="reference internal" href="#krpc.client.services.Sp
 <a class="reference internal" href="#krpc.client.services.SpaceCenter.DeployableState" title="krpc.client.services.SpaceCenter.DeployableState"><span class="pre">DeployableState</span></a> <span class="sig-name descname"><span class="pre">getState</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.ResourceHarvester.getState()" title="Link to this definition">#</a></dt>
 <dd><p>The deployment state of the harvester. Whether it is drilling is
 reported separately by <a class="reference internal" href="#krpc.client.services.SpaceCenter.ResourceHarvester.getActive()" title="krpc.client.services.SpaceCenter.ResourceHarvester.getActive()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">ResourceHarvester.getActive()</span></code></a>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>A harvester is never <a class="reference internal" href="#krpc.client.services.SpaceCenter.DeployableState.BROKEN" title="krpc.client.services.SpaceCenter.DeployableState.BROKEN"><code class="xref java java-field docutils literal notranslate"><span class="pre">DeployableState.BROKEN</span></code></a>, as the game
@@ -7607,11 +7021,6 @@ does not track damage for them.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.ResourceHarvester.setDeployed(boolean)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setDeployed</span></span><span class="sig-paren">(</span><span class="pre">boolean</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.ResourceHarvester.setDeployed(boolean)" title="Link to this definition">#</a></dt>
 <dd><p>Whether the harvester is deployed.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -7675,11 +7084,6 @@ retracting.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.ResourceHarvester.getOptimumCoreTemperature()">
 <span class="pre">float</span> <span class="sig-name descname"><span class="pre">getOptimumCoreTemperature</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.ResourceHarvester.getOptimumCoreTemperature()" title="Link to this definition">#</a></dt>
 <dd><p>The core temperature at which the drill will operate with peak efficiency, in Kelvin.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 </dd></dl>
@@ -7695,11 +7099,6 @@ retracting.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.ReactionWheel.getPart()">
 <a class="reference internal" href="#krpc.client.services.SpaceCenter.Part" title="krpc.client.services.SpaceCenter.Part"><span class="pre">Part</span></a> <span class="sig-name descname"><span class="pre">getPart</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.ReactionWheel.getPart()" title="Link to this definition">#</a></dt>
 <dd><p>The part object for this reaction wheel.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -7711,22 +7110,12 @@ retracting.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.ReactionWheel.setActive(boolean)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setActive</span></span><span class="sig-paren">(</span><span class="pre">boolean</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.ReactionWheel.setActive(boolean)" title="Link to this definition">#</a></dt>
 <dd><p>Whether the reaction wheel is active.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.ReactionWheel.getBroken()">
 <span class="pre">boolean</span> <span class="sig-name descname"><span class="pre">getBroken</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.ReactionWheel.getBroken()" title="Link to this definition">#</a></dt>
 <dd><p>Whether the reaction wheel is broken.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -7736,11 +7125,6 @@ retracting.</p>
 in the positive and negative pitch, roll and yaw axes of the vessel. These axes
 correspond to the coordinate axes of the <a class="reference internal" href="vessel.html#krpc.client.services.SpaceCenter.Vessel.getReferenceFrame()" title="krpc.client.services.SpaceCenter.Vessel.getReferenceFrame()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Vessel.getReferenceFrame()</span></code></a>.
 Returns zero if the reaction wheel is inactive or broken.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -7749,11 +7133,6 @@ Returns zero if the reaction wheel is inactive or broken.</p>
 <dd><p>The maximum torque, in <span class="math notranslate nohighlight">\(\mathrm{N \cdot m}\)</span>, that can be produced by this reaction wheel,
 when it is active, in the positive and negative pitch, roll and yaw axes of the vessel.
 These axes correspond to the coordinate axes of the <a class="reference internal" href="vessel.html#krpc.client.services.SpaceCenter.Vessel.getReferenceFrame()" title="krpc.client.services.SpaceCenter.Vessel.getReferenceFrame()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Vessel.getReferenceFrame()</span></code></a>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -7766,11 +7145,6 @@ These axes correspond to the coordinate axes of the <a class="reference internal
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setAuthorityLimiter</span></span><span class="sig-paren">(</span><span class="pre">float</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.ReactionWheel.setAuthorityLimiter(float)" title="Link to this definition">#</a></dt>
 <dd><p>The authority limiter for the reaction wheel, as a percentage of maximum torque.
 A value between 0 and 1.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 </dd></dl>
@@ -7786,22 +7160,12 @@ A value between 0 and 1.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.ResourceDrain.getPart()">
 <a class="reference internal" href="#krpc.client.services.SpaceCenter.Part" title="krpc.client.services.SpaceCenter.Part"><span class="pre">Part</span></a> <span class="sig-name descname"><span class="pre">getPart</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.ResourceDrain.getPart()" title="Link to this definition">#</a></dt>
 <dd><p>The part object for this resource drain.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.ResourceDrain.getAvailableResources()">
 <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/package-summary.html" title="java.util"><span class="pre">java.util</span></a><span class="pre">.</span><a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="java.util.List"><span class="pre">List</span></a><span class="pre">&lt;</span><a class="reference internal" href="resources.html#krpc.client.services.SpaceCenter.Resource" title="krpc.client.services.SpaceCenter.Resource"><span class="pre">Resource</span></a><span class="pre">&gt;</span> <span class="sig-name descname"><span class="pre">getAvailableResources</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.ResourceDrain.getAvailableResources()" title="Link to this definition">#</a></dt>
 <dd><p>List of available resources.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -7814,9 +7178,6 @@ A value between 0 and 1.</p>
 <li><p><strong>resource</strong> (<span><a class="reference internal" href="resources.html#krpc.client.services.SpaceCenter.Resource" title="krpc.client.services.SpaceCenter.Resource"><code class="xref java java-type docutils literal notranslate"><span class="pre">Resource</span></code></a></span>)</p></li>
 <li><p><strong>enabled</strong> (<span><code class="xref java java-type docutils literal notranslate"><span class="pre">boolean</span></code></span>)</p></li>
 </ul>
-</dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>Flight</p>
 </dd>
 </dl>
 </dd></dl>
@@ -7831,9 +7192,6 @@ A value between 0 and 1.</p>
 <li><p><strong>resource</strong> (<span><a class="reference internal" href="resources.html#krpc.client.services.SpaceCenter.Resource" title="krpc.client.services.SpaceCenter.Resource"><code class="xref java java-type docutils literal notranslate"><span class="pre">Resource</span></code></a></span>)</p></li>
 </ul>
 </dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>Flight</p>
-</dd>
 </dl>
 </dd></dl>
 
@@ -7846,33 +7204,18 @@ A value between 0 and 1.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.ResourceDrain.setDrainMode(DrainMode)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setDrainMode</span></span><span class="sig-paren">(</span><a class="reference internal" href="#krpc.client.services.SpaceCenter.DrainMode" title="krpc.client.services.SpaceCenter.DrainMode"><span class="pre">DrainMode</span></a><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.ResourceDrain.setDrainMode(DrainMode)" title="Link to this definition">#</a></dt>
 <dd><p>The drain mode.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.ResourceDrain.getMinRate()">
 <span class="pre">float</span> <span class="sig-name descname"><span class="pre">getMinRate</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.ResourceDrain.getMinRate()" title="Link to this definition">#</a></dt>
 <dd><p>Minimum possible drain rate</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.ResourceDrain.getMaxRate()">
 <span class="pre">float</span> <span class="sig-name descname"><span class="pre">getMaxRate</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.ResourceDrain.getMaxRate()" title="Link to this definition">#</a></dt>
 <dd><p>Maximum possible drain rate.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -7884,11 +7227,6 @@ A value between 0 and 1.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.ResourceDrain.setRate(float)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setRate</span></span><span class="sig-paren">(</span><span class="pre">float</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.ResourceDrain.setRate(float)" title="Link to this definition">#</a></dt>
 <dd><p>Current drain rate.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -7945,11 +7283,6 @@ See <a class="reference internal" href="#krpc.client.services.SpaceCenter.Resour
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.RoboticController.getPart()">
 <a class="reference internal" href="#krpc.client.services.SpaceCenter.Part" title="krpc.client.services.SpaceCenter.Part"><span class="pre">Part</span></a> <span class="sig-name descname"><span class="pre">getPart</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.RoboticController.getPart()" title="Link to this definition">#</a></dt>
 <dd><p>The part object for this controller.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -7961,22 +7294,12 @@ See <a class="reference internal" href="#krpc.client.services.SpaceCenter.Resour
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.RoboticController.setEnabled(boolean)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setEnabled</span></span><span class="sig-paren">(</span><span class="pre">boolean</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.RoboticController.setEnabled(boolean)" title="Link to this definition">#</a></dt>
 <dd><p>Whether the controller is enabled.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.RoboticController.getPlaying()">
 <span class="pre">boolean</span> <span class="sig-name descname"><span class="pre">getPlaying</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.RoboticController.getPlaying()" title="Link to this definition">#</a></dt>
 <dd><p>Whether the controller’s sequence is currently playing.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -7988,55 +7311,30 @@ See <a class="reference internal" href="#krpc.client.services.SpaceCenter.Resour
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.RoboticController.setPosition(float)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setPosition</span></span><span class="sig-paren">(</span><span class="pre">float</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.RoboticController.setPosition(float)" title="Link to this definition">#</a></dt>
 <dd><p>The current position along the sequence, in seconds.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.RoboticController.getLength()">
 <span class="pre">float</span> <span class="sig-name descname"><span class="pre">getLength</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.RoboticController.getLength()" title="Link to this definition">#</a></dt>
 <dd><p>The length of the sequence, in seconds.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.RoboticController.getPlaySpeed()">
 <span class="pre">float</span> <span class="sig-name descname"><span class="pre">getPlaySpeed</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.RoboticController.getPlaySpeed()" title="Link to this definition">#</a></dt>
 <dd><p>The speed at which the sequence is played back, as a multiple of normal speed.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.RoboticController.play()">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">play</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.RoboticController.play()" title="Link to this definition">#</a></dt>
 <dd><p>Start playing the controller’s sequence.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.RoboticController.stop()">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">stop</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.RoboticController.stop()" title="Link to this definition">#</a></dt>
 <dd><p>Stop playing the controller’s sequence.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -8049,9 +7347,6 @@ See <a class="reference internal" href="#krpc.client.services.SpaceCenter.Resour
 <li><p><strong>part</strong> (<span><a class="reference internal" href="#krpc.client.services.SpaceCenter.Part" title="krpc.client.services.SpaceCenter.Part"><code class="xref java java-type docutils literal notranslate"><span class="pre">Part</span></code></a></span>)</p></li>
 </ul>
 </dd>
-<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-even"><p>Flight</p>
-</dd>
 </dl>
 </dd></dl>
 
@@ -8059,11 +7354,6 @@ See <a class="reference internal" href="#krpc.client.services.SpaceCenter.Resour
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.RoboticController.axes()">
 <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/package-summary.html" title="java.util"><span class="pre">java.util</span></a><span class="pre">.</span><a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="java.util.List"><span class="pre">List</span></a><span class="pre">&lt;</span><a class="reference internal" href="#krpc.client.services.SpaceCenter.RoboticAxis" title="krpc.client.services.SpaceCenter.RoboticAxis"><span class="pre">RoboticAxis</span></a><span class="pre">&gt;</span> <span class="sig-name descname"><span class="pre">axes</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.RoboticController.axes()" title="Link to this definition">#</a></dt>
 <dd><p>The axes for the controller.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -8079,9 +7369,6 @@ See <a class="reference internal" href="#krpc.client.services.SpaceCenter.Resour
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Returns <code class="docutils literal notranslate"><span class="pre">true</span></code> if the axis is added successfully.</p>
-</dd>
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
 </dd>
 </dl>
 </dd></dl>
@@ -8102,9 +7389,6 @@ See <a class="reference internal" href="#krpc.client.services.SpaceCenter.Resour
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Returns <code class="docutils literal notranslate"><span class="pre">true</span></code> if the key frame is added successfully.</p>
 </dd>
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
 </dl>
 </dd></dl>
 
@@ -8121,9 +7405,6 @@ See <a class="reference internal" href="#krpc.client.services.SpaceCenter.Resour
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Returns <code class="docutils literal notranslate"><span class="pre">true</span></code> if the axis is cleared successfully.</p>
-</dd>
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
 </dd>
 </dl>
 </dd></dl>
@@ -8184,11 +7465,6 @@ See <a class="reference internal" href="#krpc.client.services.SpaceCenter.Resour
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.RoboticHinge.setTargetAngle(float)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setTargetAngle</span></span><span class="sig-paren">(</span><span class="pre">float</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.RoboticHinge.setTargetAngle(float)" title="Link to this definition">#</a></dt>
 <dd><p>Target angle.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -8211,11 +7487,6 @@ See <a class="reference internal" href="#krpc.client.services.SpaceCenter.Resour
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.RoboticHinge.setMinAngle(float)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setMinAngle</span></span><span class="sig-paren">(</span><span class="pre">float</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.RoboticHinge.setMinAngle(float)" title="Link to this definition">#</a></dt>
 <dd><p>The minimum angle the hinge can move to, in degrees.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -8227,11 +7498,6 @@ See <a class="reference internal" href="#krpc.client.services.SpaceCenter.Resour
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.RoboticHinge.setMaxAngle(float)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setMaxAngle</span></span><span class="sig-paren">(</span><span class="pre">float</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.RoboticHinge.setMaxAngle(float)" title="Link to this definition">#</a></dt>
 <dd><p>The maximum angle the hinge can move to, in degrees.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 </dd></dl>
@@ -8262,11 +7528,6 @@ See <a class="reference internal" href="#krpc.client.services.SpaceCenter.Resour
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.RoboticPiston.setTargetExtension(float)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setTargetExtension</span></span><span class="sig-paren">(</span><span class="pre">float</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.RoboticPiston.setTargetExtension(float)" title="Link to this definition">#</a></dt>
 <dd><p>Target extension of the piston.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -8289,11 +7550,6 @@ See <a class="reference internal" href="#krpc.client.services.SpaceCenter.Resour
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.RoboticPiston.setMinExtension(float)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setMinExtension</span></span><span class="sig-paren">(</span><span class="pre">float</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.RoboticPiston.setMinExtension(float)" title="Link to this definition">#</a></dt>
 <dd><p>The minimum extension of the piston, in meters.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -8305,11 +7561,6 @@ See <a class="reference internal" href="#krpc.client.services.SpaceCenter.Resour
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.RoboticPiston.setMaxExtension(float)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setMaxExtension</span></span><span class="sig-paren">(</span><span class="pre">float</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.RoboticPiston.setMaxExtension(float)" title="Link to this definition">#</a></dt>
 <dd><p>The maximum extension of the piston, in meters.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 </dd></dl>
@@ -8342,11 +7593,6 @@ position.</p>
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setRate</span></span><span class="sig-paren">(</span><span class="pre">float</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.RoboticPositionServo.setRate(float)" title="Link to this definition">#</a></dt>
 <dd><p>Target movement rate, in <span class="math notranslate nohighlight">\(\mathrm{{}^{\circ}/s}\)</span> for a hinge or rotation servo and
 <span class="math notranslate nohighlight">\(\mathrm{m/s}\)</span> for a piston.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -8358,11 +7604,6 @@ position.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.RoboticPositionServo.setDamping(float)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setDamping</span></span><span class="sig-paren">(</span><span class="pre">float</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.RoboticPositionServo.setDamping(float)" title="Link to this definition">#</a></dt>
 <dd><p>The damping, as a percentage.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -8404,11 +7645,6 @@ position.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.RoboticRotation.setTargetAngle(float)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setTargetAngle</span></span><span class="sig-paren">(</span><span class="pre">float</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.RoboticRotation.setTargetAngle(float)" title="Link to this definition">#</a></dt>
 <dd><p>Target angle.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -8431,11 +7667,6 @@ position.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.RoboticRotation.setMinAngle(float)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setMinAngle</span></span><span class="sig-paren">(</span><span class="pre">float</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.RoboticRotation.setMinAngle(float)" title="Link to this definition">#</a></dt>
 <dd><p>The minimum angle the servo can rotate to, in degrees.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -8447,11 +7678,6 @@ position.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.RoboticRotation.setMaxAngle(float)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setMaxAngle</span></span><span class="sig-paren">(</span><span class="pre">float</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.RoboticRotation.setMaxAngle(float)" title="Link to this definition">#</a></dt>
 <dd><p>The maximum angle the servo can rotate to, in degrees.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -8464,11 +7690,6 @@ position.</p>
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setAllowFullRotation</span></span><span class="sig-paren">(</span><span class="pre">boolean</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.RoboticRotation.setAllowFullRotation(boolean)" title="Link to this definition">#</a></dt>
 <dd><p>Whether the servo is allowed to rotate freely through a full revolution,
 ignoring the angle limits.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 </dd></dl>
@@ -8498,11 +7719,6 @@ ignoring the angle limits.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.RoboticRotor.setTargetRPM(float)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setTargetRPM</span></span><span class="sig-paren">(</span><span class="pre">float</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.RoboticRotor.setTargetRPM(float)" title="Link to this definition">#</a></dt>
 <dd><p>Target RPM.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -8525,11 +7741,6 @@ ignoring the angle limits.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.RoboticRotor.setInverted(boolean)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setInverted</span></span><span class="sig-paren">(</span><span class="pre">boolean</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.RoboticRotor.setInverted(boolean)" title="Link to this definition">#</a></dt>
 <dd><p>Whether the rotor direction is inverted.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -8541,11 +7752,6 @@ ignoring the angle limits.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.RoboticRotor.setTorqueLimit(float)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setTorqueLimit</span></span><span class="sig-paren">(</span><span class="pre">float</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.RoboticRotor.setTorqueLimit(float)" title="Link to this definition">#</a></dt>
 <dd><p>Torque limit percentage.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -8557,11 +7763,6 @@ ignoring the angle limits.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.RoboticRotor.setMaxTorque(float)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setMaxTorque</span></span><span class="sig-paren">(</span><span class="pre">float</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.RoboticRotor.setMaxTorque(float)" title="Link to this definition">#</a></dt>
 <dd><p>The maximum torque the rotor can generate, in kilonewtons.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -8573,11 +7774,6 @@ ignoring the angle limits.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.RoboticRotor.setBrakePercentage(float)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setBrakePercentage</span></span><span class="sig-paren">(</span><span class="pre">float</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.RoboticRotor.setBrakePercentage(float)" title="Link to this definition">#</a></dt>
 <dd><p>The percentage of braking force applied to the rotor.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 </dd></dl>
@@ -8596,11 +7792,6 @@ ignoring the angle limits.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.RoboticServo.getPart()">
 <a class="reference internal" href="#krpc.client.services.SpaceCenter.Part" title="krpc.client.services.SpaceCenter.Part"><span class="pre">Part</span></a> <span class="sig-name descname"><span class="pre">getPart</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.RoboticServo.getPart()" title="Link to this definition">#</a></dt>
 <dd><p>The part object for this servo.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -8612,11 +7803,6 @@ ignoring the angle limits.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.RoboticServo.setLocked(boolean)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setLocked</span></span><span class="sig-paren">(</span><span class="pre">boolean</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.RoboticServo.setLocked(boolean)" title="Link to this definition">#</a></dt>
 <dd><p>Whether the servo is locked.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -8628,11 +7814,6 @@ ignoring the angle limits.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.RoboticServo.setMotorEngaged(boolean)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setMotorEngaged</span></span><span class="sig-paren">(</span><span class="pre">boolean</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.RoboticServo.setMotorEngaged(boolean)" title="Link to this definition">#</a></dt>
 <dd><p>Whether the motor is engaged.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -8659,11 +7840,6 @@ ignoring the angle limits.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.RCS.getPart()">
 <a class="reference internal" href="#krpc.client.services.SpaceCenter.Part" title="krpc.client.services.SpaceCenter.Part"><span class="pre">Part</span></a> <span class="sig-name descname"><span class="pre">getPart</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.RCS.getPart()" title="Link to this definition">#</a></dt>
 <dd><p>The part object for this RCS.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -8690,11 +7866,6 @@ An RCS thruster is inactive if the RCS action group is disabled
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.RCS.setEnabled(boolean)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setEnabled</span></span><span class="sig-paren">(</span><span class="pre">boolean</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.RCS.setEnabled(boolean)" title="Link to this definition">#</a></dt>
 <dd><p>Whether the RCS thrusters are enabled.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -8706,11 +7877,6 @@ An RCS thruster is inactive if the RCS action group is disabled
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.RCS.setPitchEnabled(boolean)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setPitchEnabled</span></span><span class="sig-paren">(</span><span class="pre">boolean</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.RCS.setPitchEnabled(boolean)" title="Link to this definition">#</a></dt>
 <dd><p>Whether the RCS thruster will fire when pitch control input is given.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -8722,11 +7888,6 @@ An RCS thruster is inactive if the RCS action group is disabled
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.RCS.setYawEnabled(boolean)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setYawEnabled</span></span><span class="sig-paren">(</span><span class="pre">boolean</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.RCS.setYawEnabled(boolean)" title="Link to this definition">#</a></dt>
 <dd><p>Whether the RCS thruster will fire when yaw control input is given.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -8738,11 +7899,6 @@ An RCS thruster is inactive if the RCS action group is disabled
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.RCS.setRollEnabled(boolean)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setRollEnabled</span></span><span class="sig-paren">(</span><span class="pre">boolean</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.RCS.setRollEnabled(boolean)" title="Link to this definition">#</a></dt>
 <dd><p>Whether the RCS thruster will fire when roll control input is given.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -8754,11 +7910,6 @@ An RCS thruster is inactive if the RCS action group is disabled
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.RCS.setForwardEnabled(boolean)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setForwardEnabled</span></span><span class="sig-paren">(</span><span class="pre">boolean</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.RCS.setForwardEnabled(boolean)" title="Link to this definition">#</a></dt>
 <dd><p>Whether the RCS thruster will fire when forward control input is given.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -8770,11 +7921,6 @@ An RCS thruster is inactive if the RCS action group is disabled
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.RCS.setUpEnabled(boolean)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setUpEnabled</span></span><span class="sig-paren">(</span><span class="pre">boolean</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.RCS.setUpEnabled(boolean)" title="Link to this definition">#</a></dt>
 <dd><p>Whether the RCS thruster will fire when up control input is given.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -8786,11 +7932,6 @@ An RCS thruster is inactive if the RCS action group is disabled
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.RCS.setRightEnabled(boolean)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setRightEnabled</span></span><span class="sig-paren">(</span><span class="pre">boolean</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.RCS.setRightEnabled(boolean)" title="Link to this definition">#</a></dt>
 <dd><p>Whether the RCS thruster will fire when right control input is given.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -8982,11 +8123,6 @@ Takes atmospheric conditions into account.</p>
 <span class="pre">float</span> <span class="sig-name descname"><span class="pre">getMaxVacuumThrust</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.RCS.getMaxVacuumThrust()" title="Link to this definition">#</a></dt>
 <dd><p>The maximum amount of thrust that can be produced by the RCS thrusters when active
 in a vacuum, in Newtons.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -8998,11 +8134,6 @@ in a vacuum, in Newtons.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.RCS.setThrustLimit(float)">
 <span class="pre">void</span> <span class="sig-name descname"><span class="pre">setThrustLimit</span></span><span class="sig-paren">(</span><span class="pre">float</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.RCS.setThrustLimit(float)" title="Link to this definition">#</a></dt>
 <dd><p>The thrust limiter of the thruster. A value between 0 and 1.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -9032,33 +8163,18 @@ if the RCS is not active.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.RCS.getVacuumSpecificImpulse()">
 <span class="pre">float</span> <span class="sig-name descname"><span class="pre">getVacuumSpecificImpulse</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.RCS.getVacuumSpecificImpulse()" title="Link to this definition">#</a></dt>
 <dd><p>The vacuum specific impulse of the RCS, in seconds.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.RCS.getKerbinSeaLevelSpecificImpulse()">
 <span class="pre">float</span> <span class="sig-name descname"><span class="pre">getKerbinSeaLevelSpecificImpulse</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.RCS.getKerbinSeaLevelSpecificImpulse()" title="Link to this definition">#</a></dt>
 <dd><p>The specific impulse of the RCS at sea level on Kerbin, in seconds.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.RCS.getPropellants()">
 <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/package-summary.html" title="java.util"><span class="pre">java.util</span></a><span class="pre">.</span><a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="java.util.List"><span class="pre">List</span></a><span class="pre">&lt;</span><a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="java.lang.String"><span class="pre">String</span></a><span class="pre">&gt;</span> <span class="sig-name descname"><span class="pre">getPropellants</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.RCS.getPropellants()" title="Link to this definition">#</a></dt>
 <dd><p>The names of resources that the RCS consumes.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -9066,11 +8182,6 @@ if the RCS is not active.</p>
 <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/package-summary.html" title="java.util"><span class="pre">java.util</span></a><span class="pre">.</span><a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="java.util.Map"><span class="pre">Map</span></a><span class="pre">&lt;</span><a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="java.lang.String"><span class="pre">String</span></a><span class="pre">,</span> <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Float.html" title="java.lang.Float"><span class="pre">Float</span></a><span class="pre">&gt;</span> <span class="sig-name descname"><span class="pre">getPropellantRatios</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.RCS.getPropellantRatios()" title="Link to this definition">#</a></dt>
 <dd><p>The ratios of resources that the RCS consumes. A dictionary mapping resource names
 to the ratios at which they are consumed by the RCS.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -9097,11 +8208,6 @@ to the ratios at which they are consumed by the RCS.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.Sensor.getPart()">
 <a class="reference internal" href="#krpc.client.services.SpaceCenter.Part" title="krpc.client.services.SpaceCenter.Part"><span class="pre">Part</span></a> <span class="sig-name descname"><span class="pre">getPart</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Sensor.getPart()" title="Link to this definition">#</a></dt>
 <dd><p>The part object for this sensor.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -9208,11 +8314,6 @@ four thrusters.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.Thruster.getPart()">
 <a class="reference internal" href="#krpc.client.services.SpaceCenter.Part" title="krpc.client.services.SpaceCenter.Part"><span class="pre">Part</span></a> <span class="sig-name descname"><span class="pre">getPart</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Thruster.getPart()" title="Link to this definition">#</a></dt>
 <dd><p>The <a class="reference internal" href="#krpc.client.services.SpaceCenter.Thruster.getPart()" title="krpc.client.services.SpaceCenter.Thruster.getPart()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Thruster.getPart()</span></code></a> that contains this thruster.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -9240,9 +8341,6 @@ For gimballed engines, this takes into account the current rotation of the gimba
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The position as a vector.</p>
 </dd>
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
 </dl>
 </dd></dl>
 
@@ -9261,9 +8359,6 @@ For gimballed engines, this takes into account the current rotation of the gimba
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The direction as a unit vector.</p>
 </dd>
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
 </dl>
 </dd></dl>
 
@@ -9281,22 +8376,12 @@ This is the direction in which the thruster expels propellant, including any gim
 <li><p>The y-axis points along the thrust direction.</p></li>
 <li><p>The x-axis and z-axis are perpendicular to the thrust direction.</p></li>
 </ul>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.Thruster.getGimballed()">
 <span class="pre">boolean</span> <span class="sig-name descname"><span class="pre">getGimballed</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Thruster.getGimballed()" title="Link to this definition">#</a></dt>
 <dd><p>Whether the thruster is gimballed.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -9311,9 +8396,6 @@ This is the direction in which the thruster expels propellant, including any gim
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The position as a vector.</p>
-</dd>
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
 </dd>
 </dl>
 </dd></dl>
@@ -9343,9 +8425,6 @@ initial position (no gimballing), in the given reference frame.</p>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The position as a vector.</p>
 </dd>
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
-</dd>
 </dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -9368,9 +8447,6 @@ This is opposite to the direction in which the thruster expels propellant.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The direction as a unit vector.</p>
-</dd>
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight</p>
 </dd>
 </dl>
 </dd></dl>
@@ -9398,17 +8474,17 @@ This is opposite to the direction in which the thruster expels propellant.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.Undercarriage.getGrounded()">
 <span class="pre">boolean</span> <span class="sig-name descname"><span class="pre">getGrounded</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Undercarriage.getGrounded()" title="Link to this definition">#</a></dt>
 <dd><p>Whether the part is touching the ground.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Flight</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.Undercarriage.getHasSuspension()">
 <span class="pre">boolean</span> <span class="sig-name descname"><span class="pre">getHasSuspension</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Undercarriage.getHasSuspension()" title="Link to this definition">#</a></dt>
 <dd><p>Whether the part has suspension.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -9416,11 +8492,6 @@ This is opposite to the direction in which the thruster expels propellant.</p>
 <span class="pre">float</span> <span class="sig-name descname"><span class="pre">getSuspensionSpringStrength</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Undercarriage.getSuspensionSpringStrength()" title="Link to this definition">#</a></dt>
 <dd><p>Suspension spring strength, as set in the editor.
 Throws an exception if the part has no suspension.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -9428,11 +8499,6 @@ Throws an exception if the part has no suspension.</p>
 <span class="pre">float</span> <span class="sig-name descname"><span class="pre">getSuspensionDamperStrength</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Undercarriage.getSuspensionDamperStrength()" title="Link to this definition">#</a></dt>
 <dd><p>Suspension damper strength, as set in the editor.
 Throws an exception if the part has no suspension.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -9526,11 +8592,6 @@ part is grounded, this is where it touches the ground.</p>
 <dd><p>The rise in <a class="reference internal" href="#krpc.client.services.SpaceCenter.Undercarriage.getLoad()" title="krpc.client.services.SpaceCenter.Undercarriage.getLoad()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Undercarriage.getLoad()</span></code></a> over one physics tick that breaks the part, in
 <span class="math notranslate nohighlight">\(\mathrm{kN}\)</span>.
 Throws an exception if the part is not breakable.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>The game scales the rise by the local gravity divided by standard gravity before
@@ -9544,11 +8605,6 @@ comparing it with this tolerance.</p>
 <dd><p>The multiple of <a class="reference internal" href="#krpc.client.services.SpaceCenter.Undercarriage.getImpactTolerance()" title="krpc.client.services.SpaceCenter.Undercarriage.getImpactTolerance()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Undercarriage.getImpactTolerance()</span></code></a> that destroys the part, in place of
 breaking it.
 Throws an exception if the part is not breakable.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Flight, Editor Vab, Editor Sph</p>
-</dd>
-</dl>
 </dd></dl>
 
 </dd></dl>
@@ -9650,6 +8706,11 @@ A value between 0 and 5 inclusive.</p>
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.Wheel.getMotorState()">
 <a class="reference internal" href="#krpc.client.services.SpaceCenter.MotorState" title="krpc.client.services.SpaceCenter.MotorState"><span class="pre">MotorState</span></a> <span class="sig-name descname"><span class="pre">getMotorState</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Wheel.getMotorState()" title="Link to this definition">#</a></dt>
 <dd><p>Whether the direction of the motor is inverted.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Flight</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -9657,6 +8718,11 @@ A value between 0 and 5 inclusive.</p>
 <span class="pre">float</span> <span class="sig-name descname"><span class="pre">getMotorOutput</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Wheel.getMotorOutput()" title="Link to this definition">#</a></dt>
 <dd><p>The output of the motor. This is the torque currently being generated, in
 <span class="math notranslate nohighlight">\(\mathrm{N \cdot m}\)</span>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Flight</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -9764,6 +8830,11 @@ reducing the maximum angle as the vessel moves faster. See also
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.Wheel.getBroken()">
 <span class="pre">boolean</span> <span class="sig-name descname"><span class="pre">getBroken</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Wheel.getBroken()" title="Link to this definition">#</a></dt>
 <dd><p>Whether the wheel is broken.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Flight</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -9776,6 +8847,11 @@ reducing the maximum angle as the vessel moves faster. See also
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.Wheel.getStress()">
 <span class="pre">float</span> <span class="sig-name descname"><span class="pre">getStress</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Wheel.getStress()" title="Link to this definition">#</a></dt>
 <dd><p>Current stress on the wheel.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Flight</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="java method">
@@ -9788,18 +8864,33 @@ reducing the maximum angle as the vessel moves faster. See also
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.Wheel.getStressPercentage()">
 <span class="pre">float</span> <span class="sig-name descname"><span class="pre">getStressPercentage</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Wheel.getStressPercentage()" title="Link to this definition">#</a></dt>
 <dd><p>Current stress on the wheel as a percentage of its stress tolerance.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Flight</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.Wheel.getDeflection()">
 <span class="pre">float</span> <span class="sig-name descname"><span class="pre">getDeflection</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Wheel.getDeflection()" title="Link to this definition">#</a></dt>
 <dd><p>Current deflection of the wheel.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Flight</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.SpaceCenter.Wheel.getSlip()">
 <span class="pre">float</span> <span class="sig-name descname"><span class="pre">getSlip</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.SpaceCenter.Wheel.getSlip()" title="Link to this definition">#</a></dt>
 <dd><p>Current slip of the wheel.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Flight</p>
+</dd>
+</dl>
 </dd></dl>
 
 </dd></dl>

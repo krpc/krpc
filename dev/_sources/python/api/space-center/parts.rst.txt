@@ -556,8 +556,7 @@ Part
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -569,7 +568,7 @@ Part
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: buoyant_force_at(density, gravity)
 
@@ -579,8 +578,7 @@ Part
       :param float density: The density of the fluid, in :math:`\mathrm{kg/m^{3}}`.
       :param float gravity: The acceleration due to gravity, in :math:`\mathrm{m/s^{2}}`.
       :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -684,8 +682,7 @@ Part
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -706,8 +703,7 @@ Part
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -720,8 +716,7 @@ Part
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -1295,8 +1290,7 @@ Part
       :param ReferenceFrame reference_frame: The reference frame that the returned position vector is in.
       :returns: The position as a vector.
       :rtype: tuple(float, float, float)
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -1312,7 +1306,7 @@ Part
       :param ReferenceFrame reference_frame: The reference frame that the returned position vector is in.
       :returns: The position as a vector.
       :rtype: tuple(float, float, float)
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: bounding_box(reference_frame)
 
@@ -1321,8 +1315,7 @@ Part
       :param ReferenceFrame reference_frame: The reference frame that the returned position vectors are in.
       :returns: The positions of the minimum and maximum vertices of the box.
       :rtype: :class:`BoundingBox`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -1338,7 +1331,7 @@ Part
       :param ReferenceFrame reference_frame: The reference frame that the returned direction is in.
       :returns: The direction as a unit vector.
       :rtype: tuple(float, float, float)
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: velocity(reference_frame)
 
@@ -1356,7 +1349,7 @@ Part
       :param ReferenceFrame reference_frame: The reference frame that the returned rotation is in.
       :returns: The rotation as a quaternion of the form ``(x, y, z, w)``.
       :rtype: tuple(float, float, float, float)
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: lift(reference_frame)
 
@@ -1395,8 +1388,7 @@ Part
       :param ReferenceFrame reference_frame: The reference frame that the returned position vector is in.
       :returns: The position as a vector.
       :rtype: tuple(float, float, float)
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -1411,7 +1403,7 @@ Part
       :param ReferenceFrame reference_frame: The reference frame that the returned position vector is in.
       :returns: The position as a vector.
       :rtype: tuple(float, float, float)
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: buoyant_force(reference_frame)
 
@@ -1436,7 +1428,7 @@ Part
 
       :Attribute: Read-only, cannot be set
       :rtype: tuple(float, float, float)
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: inertia_tensor
 
@@ -1446,7 +1438,7 @@ Part
 
       :Attribute: Read-only, cannot be set
       :rtype: list(float)
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: reference_frame
 
@@ -1460,8 +1452,7 @@ Part
 
       :Attribute: Read-only, cannot be set
       :rtype: :class:`ReferenceFrame`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -1486,8 +1477,7 @@ Part
 
       :Attribute: Read-only, cannot be set
       :rtype: :class:`ReferenceFrame`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -1571,13 +1561,14 @@ Part
       second of in-game time, measured over the last update RealFuels computed it in.
       The contents keep boiling off under time warp, where that update covers a much
       longer span of in-game time than a physics frame does. The rate is zero for a
-      tank holding nothing cryogenic, for one still being fed by a launch clamp, whose
-      temperature RealFuels holds down instead, and in the editor. Throws an exception
+      tank holding nothing cryogenic, and for one still being fed by a launch clamp, whose
+      temperature RealFuels holds down instead. Throws an exception
       if the part is not a RealFuels fuel tank (see :attr:`Part.has_real_fuels_tank`).
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-   
+      :Game Scenes: Flight
+
       :Requires: |mod RealFuels|
 
 
@@ -2170,8 +2161,7 @@ Antenna
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -2184,8 +2174,7 @@ Antenna
 
       :Attribute: Read-only, cannot be set
       :rtype: bool
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -2197,8 +2186,7 @@ Antenna
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -2210,7 +2198,12 @@ Antenna
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
+
+      .. note::
+
+         RealAntennas sets it from the antenna's link in flight. In the editor it is the
+         stock configuration.
 
    .. attribute:: packet_size
 
@@ -2218,7 +2211,12 @@ Antenna
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
+
+      .. note::
+
+         RealAntennas sets it from the antenna's link in flight. In the editor it is the
+         stock configuration.
 
    .. attribute:: packet_resource_cost
 
@@ -2226,7 +2224,12 @@ Antenna
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
+
+      .. note::
+
+         RealAntennas sets it from the antenna's link in flight. In the editor it is the
+         stock configuration.
 
    .. attribute:: gain
 
@@ -2234,8 +2237,7 @@ Antenna
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
       :Requires: |mod RealAntennas|
 
    .. attribute:: transmit_power
@@ -2245,8 +2247,7 @@ Antenna
 
       :Attribute: Can be read or written
       :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
       :Requires: |mod RealAntennas|
 
    .. attribute:: max_transmit_power
@@ -2255,8 +2256,7 @@ Antenna
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
       :Requires: |mod RealAntennas|
 
    .. attribute:: tech_level
@@ -2266,8 +2266,7 @@ Antenna
 
       :Attribute: Can be read or written
       :rtype: int
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
       :Requires: |mod RealAntennas|
 
    .. attribute:: max_tech_level
@@ -2276,8 +2275,7 @@ Antenna
 
       :Attribute: Read-only, cannot be set
       :rtype: int
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
       :Requires: |mod RealAntennas|
 
    .. attribute:: band
@@ -2286,8 +2284,7 @@ Antenna
 
       :Attribute: Read-only, cannot be set
       :rtype: str
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
       :Requires: |mod RealAntennas|
 
    .. attribute:: frequency
@@ -2296,8 +2293,7 @@ Antenna
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
       :Requires: |mod RealAntennas|
 
    .. attribute:: data_rate
@@ -2306,8 +2302,7 @@ Antenna
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
       :Requires: |mod RealAntennas|
 
    .. attribute:: beamwidth
@@ -2316,8 +2311,7 @@ Antenna
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
       :Requires: |mod RealAntennas|
 
    .. attribute:: idle_power_draw
@@ -2326,8 +2320,7 @@ Antenna
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
       :Requires: |mod RealAntennas|
 
    .. attribute:: active_power_draw
@@ -2337,8 +2330,7 @@ Antenna
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
       :Requires: |mod RealAntennas|
 
    .. attribute:: enabled
@@ -2348,8 +2340,7 @@ Antenna
 
       :Attribute: Can be read or written
       :rtype: bool
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
       :Requires: |mod RealAntennas|
 
       .. note::
@@ -2371,8 +2362,7 @@ Antenna
 
       :Attribute: Read-only, cannot be set
       :rtype: bool
-      :Game Scenes: Flight
-
+   
       :Requires: |mod RealAntennas|
 
    .. attribute:: target_mode
@@ -2522,7 +2512,7 @@ Cargo Bay
 
       :Attribute: Read-only, cannot be set
       :rtype: :class:`Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: state
 
@@ -2530,8 +2520,7 @@ Cargo Bay
 
       :Attribute: Read-only, cannot be set
       :rtype: :class:`DeployableState`
-      :Game Scenes: Flight
-
+   
 
       .. note::
 
@@ -2548,7 +2537,7 @@ Cargo Bay
 
       :Attribute: Can be read or written
       :rtype: bool
-      :Game Scenes: Flight
+   
 
 
 
@@ -2566,7 +2555,7 @@ Control Surface
 
       :Attribute: Read-only, cannot be set
       :rtype: :class:`Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: pitch_enabled
 
@@ -2574,7 +2563,7 @@ Control Surface
 
       :Attribute: Can be read or written
       :rtype: bool
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: yaw_enabled
 
@@ -2582,7 +2571,7 @@ Control Surface
 
       :Attribute: Can be read or written
       :rtype: bool
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: roll_enabled
 
@@ -2590,7 +2579,7 @@ Control Surface
 
       :Attribute: Can be read or written
       :rtype: bool
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: authority_limiter
 
@@ -2599,7 +2588,7 @@ Control Surface
 
       :Attribute: Can be read or written
       :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: inverted
 
@@ -2607,7 +2596,7 @@ Control Surface
 
       :Attribute: Can be read or written
       :rtype: bool
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: deployed
 
@@ -2616,7 +2605,7 @@ Control Surface
 
       :Attribute: Can be read or written
       :rtype: bool
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: deploy_angle
 
@@ -2624,8 +2613,7 @@ Control Surface
 
       :Attribute: Can be read or written
       :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -2640,7 +2628,7 @@ Control Surface
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: max_deploy_angle
 
@@ -2648,7 +2636,7 @@ Control Surface
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: deflection_override
 
@@ -2687,7 +2675,7 @@ Control Surface
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: actuator_speed
 
@@ -2695,7 +2683,7 @@ Control Surface
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: surface_area
 
@@ -2703,7 +2691,7 @@ Control Surface
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: available_torque
 
@@ -2731,7 +2719,7 @@ Decoupler
 
       :Attribute: Read-only, cannot be set
       :rtype: :class:`Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: decouple()
 
@@ -2763,7 +2751,7 @@ Decoupler
 
       :Attribute: Read-only, cannot be set
       :rtype: bool
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: impulse
 
@@ -2771,7 +2759,7 @@ Decoupler
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: is_omni_decoupler
 
@@ -2779,7 +2767,7 @@ Decoupler
 
       :Attribute: Read-only, cannot be set
       :rtype: bool
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: attached_part
 
@@ -2787,7 +2775,7 @@ Decoupler
 
       :Attribute: Read-only, cannot be set
       :rtype: :class:`Part` or None
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
 
 
@@ -2807,7 +2795,7 @@ Deployable Part
 
       :Attribute: Read-only, cannot be set
       :rtype: :class:`Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: state
 
@@ -2828,7 +2816,7 @@ Deployable Part
 
       :Attribute: Read-only, cannot be set
       :rtype: bool
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: deployed
 
@@ -2902,7 +2890,7 @@ Docking Port
 
       :Attribute: Read-only, cannot be set
       :rtype: :class:`Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: state
 
@@ -2945,7 +2933,7 @@ Docking Port
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight
+   
 
    .. attribute:: has_shield
 
@@ -2953,7 +2941,7 @@ Docking Port
 
       :Attribute: Read-only, cannot be set
       :rtype: bool
-      :Game Scenes: Flight
+   
 
    .. attribute:: shielded
 
@@ -2966,7 +2954,7 @@ Docking Port
 
       :Attribute: Can be read or written
       :rtype: bool
-      :Game Scenes: Flight
+   
 
    .. attribute:: can_rotate
 
@@ -2974,7 +2962,7 @@ Docking Port
 
       :Attribute: Read-only, cannot be set
       :rtype: bool
-      :Game Scenes: Flight
+   
 
    .. attribute:: maximum_rotation
 
@@ -2982,7 +2970,7 @@ Docking Port
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight
+   
 
    .. attribute:: minimum_rotation
 
@@ -2990,7 +2978,7 @@ Docking Port
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight
+   
 
    .. attribute:: rotation_target
 
@@ -2998,7 +2986,7 @@ Docking Port
 
       :Attribute: Can be read or written
       :rtype: float
-      :Game Scenes: Flight
+   
 
    .. attribute:: rotation_locked
 
@@ -3006,7 +2994,7 @@ Docking Port
 
       :Attribute: Can be read or written
       :rtype: bool
-      :Game Scenes: Flight
+   
 
    .. method:: position(reference_frame)
 
@@ -3015,7 +3003,7 @@ Docking Port
       :param ReferenceFrame reference_frame: The reference frame that the returned position vector is in.
       :returns: The position as a vector.
       :rtype: tuple(float, float, float)
-      :Game Scenes: Flight
+   
 
    .. method:: direction(reference_frame)
 
@@ -3024,7 +3012,7 @@ Docking Port
       :param ReferenceFrame reference_frame: The reference frame that the returned direction is in.
       :returns: The direction as a unit vector.
       :rtype: tuple(float, float, float)
-      :Game Scenes: Flight
+   
 
    .. method:: rotation(reference_frame)
 
@@ -3033,7 +3021,7 @@ Docking Port
       :param ReferenceFrame reference_frame: The reference frame that the returned rotation is in.
       :returns: The rotation as a quaternion of the form ``(x, y, z, w)``.
       :rtype: tuple(float, float, float, float)
-      :Game Scenes: Flight
+   
 
    .. attribute:: reference_frame
 
@@ -3048,8 +3036,7 @@ Docking Port
 
       :Attribute: Read-only, cannot be set
       :rtype: :class:`ReferenceFrame`
-      :Game Scenes: Flight
-
+   
 
       .. note::
 
@@ -3128,7 +3115,7 @@ Engine
 
       :Attribute: Read-only, cannot be set
       :rtype: :class:`Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: active
 
@@ -3187,8 +3174,7 @@ Engine
 
       :param float pressure: Atmospheric pressure in atmospheres
       :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -3203,7 +3189,7 @@ Engine
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: thrust_limit
 
@@ -3213,7 +3199,7 @@ Engine
 
       :Attribute: Can be read or written
       :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: thrusters
 
@@ -3221,8 +3207,7 @@ Engine
 
       :Attribute: Read-only, cannot be set
       :rtype: list(:class:`Thruster`)
-      :Game Scenes: Flight
-
+   
 
       .. note::
 
@@ -3247,7 +3232,7 @@ Engine
 
       :param float pressure: Atmospheric pressure in atmospheres
       :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: vacuum_specific_impulse
 
@@ -3255,7 +3240,7 @@ Engine
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: kerbin_sea_level_specific_impulse
 
@@ -3263,7 +3248,7 @@ Engine
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: propellant_names
 
@@ -3271,7 +3256,7 @@ Engine
 
       :Attribute: Read-only, cannot be set
       :rtype: list(str)
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: propellant_ratios
 
@@ -3280,8 +3265,7 @@ Engine
 
       :Attribute: Read-only, cannot be set
       :rtype: dict(str, float)
-      :Game Scenes: Flight
-
+   
 
       .. note::
 
@@ -3328,7 +3312,7 @@ Engine
 
       :Attribute: Can be read or written
       :rtype: float
-      :Game Scenes: Flight
+      :Game Scenes: getter: Flight; setter: All
 
    .. attribute:: throttle_locked
 
@@ -3338,7 +3322,7 @@ Engine
 
       :Attribute: Read-only, cannot be set
       :rtype: bool
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: independent_throttle
 
@@ -3346,7 +3330,7 @@ Engine
 
       :Attribute: Can be read or written
       :rtype: bool
-      :Game Scenes: Flight
+   
 
    .. attribute:: can_restart
 
@@ -3356,7 +3340,7 @@ Engine
 
       :Attribute: Read-only, cannot be set
       :rtype: bool
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: can_shutdown
 
@@ -3365,7 +3349,7 @@ Engine
 
       :Attribute: Read-only, cannot be set
       :rtype: bool
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: has_modes
 
@@ -3373,7 +3357,7 @@ Engine
 
       :Attribute: Read-only, cannot be set
       :rtype: bool
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: mode
 
@@ -3381,7 +3365,7 @@ Engine
 
       :Attribute: Can be read or written
       :rtype: str
-      :Game Scenes: Flight
+   
 
    .. attribute:: modes
 
@@ -3390,13 +3374,13 @@ Engine
 
       :Attribute: Read-only, cannot be set
       :rtype: dict(str, :class:`Engine`)
-      :Game Scenes: Flight
+   
 
    .. method:: toggle_mode()
 
       Toggle the current engine mode.
 
-      :Game Scenes: Flight
+   
 
    .. attribute:: auto_mode_switch
 
@@ -3404,7 +3388,7 @@ Engine
 
       :Attribute: Can be read or written
       :rtype: bool
-      :Game Scenes: Flight
+   
 
    .. attribute:: gimballed
 
@@ -3412,7 +3396,7 @@ Engine
 
       :Attribute: Read-only, cannot be set
       :rtype: bool
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: gimbal_range
 
@@ -3421,7 +3405,7 @@ Engine
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: gimbal_locked
 
@@ -3430,7 +3414,7 @@ Engine
 
       :Attribute: Can be read or written
       :rtype: bool
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: gimbal_limit
 
@@ -3439,7 +3423,7 @@ Engine
 
       :Attribute: Can be read or written
       :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: gimbal_response_speed_enabled
 
@@ -3450,7 +3434,7 @@ Engine
 
       :Attribute: Read-only, cannot be set
       :rtype: bool
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: gimbal_response_speed
 
@@ -3459,8 +3443,7 @@ Engine
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -3477,7 +3460,7 @@ Engine
 
       :Attribute: Can be read or written
       :rtype: bool
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: gimbal_yaw_enabled
 
@@ -3486,7 +3469,7 @@ Engine
 
       :Attribute: Can be read or written
       :rtype: bool
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: gimbal_roll_enabled
 
@@ -3495,7 +3478,7 @@ Engine
 
       :Attribute: Can be read or written
       :rtype: bool
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: gimbal_override
 
@@ -3554,8 +3537,7 @@ Engine
 
       :Attribute: Read-only, cannot be set
       :rtype: bool
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -3572,14 +3554,14 @@ Engine
 
       :Attribute: Can be read or written
       :rtype: bool
-      :Game Scenes: Flight
+   
 
    .. method:: toggle_thrust_reversal()
 
       Toggle the engine's thrust reverser. Throws an exception if the engine
       does not have a thrust reverser (see :attr:`Engine.can_reverse_thrust`).
 
-      :Game Scenes: Flight
+   
 
    .. attribute:: has_real_fuels
 
@@ -3588,7 +3570,7 @@ Engine
 
       :Attribute: Read-only, cannot be set
       :rtype: bool
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: ignitions
 
@@ -3598,8 +3580,7 @@ Engine
 
       :Attribute: Read-only, cannot be set
       :rtype: int
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
       :Requires: |mod RealFuels|
 
    .. attribute:: ignition_resources
@@ -3611,8 +3592,7 @@ Engine
 
       :Attribute: Read-only, cannot be set
       :rtype: dict(str, float)
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
       :Requires: |mod RealFuels|
 
    .. attribute:: has_ullage
@@ -3623,8 +3603,7 @@ Engine
 
       :Attribute: Read-only, cannot be set
       :rtype: bool
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
       :Requires: |mod RealFuels|
 
    .. attribute:: propellant_stability
@@ -3662,8 +3641,7 @@ Engine
 
       :Attribute: Read-only, cannot be set
       :rtype: bool
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
       :Requires: |mod RealFuels|
 
    .. attribute:: has_feed_pressure
@@ -3787,7 +3765,7 @@ Experiment
 
       :Attribute: Read-only, cannot be set
       :rtype: :class:`Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: name
 
@@ -3796,7 +3774,7 @@ Experiment
 
       :Attribute: Read-only, cannot be set
       :rtype: str
-      :Game Scenes: Flight
+   
 
    .. attribute:: title
 
@@ -3806,7 +3784,7 @@ Experiment
 
       :Attribute: Read-only, cannot be set
       :rtype: str
-      :Game Scenes: Flight
+   
 
    .. method:: run()
 
@@ -3846,7 +3824,7 @@ Experiment
 
       :Attribute: Read-only, cannot be set
       :rtype: bool
-      :Game Scenes: Flight
+   
 
    .. attribute:: inoperable
 
@@ -4002,7 +3980,7 @@ Fairing
 
       :Attribute: Read-only, cannot be set
       :rtype: :class:`Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: jettison()
 
@@ -4036,7 +4014,7 @@ Intake
 
       :Attribute: Read-only, cannot be set
       :rtype: :class:`Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: open
 
@@ -4044,7 +4022,7 @@ Intake
 
       :Attribute: Can be read or written
       :rtype: bool
-      :Game Scenes: Flight
+   
 
    .. attribute:: speed
 
@@ -4068,7 +4046,7 @@ Intake
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
 
 
@@ -4115,7 +4093,7 @@ Launch Clamp
 
       :Attribute: Read-only, cannot be set
       :rtype: :class:`Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: release()
 
@@ -4139,7 +4117,7 @@ Light
 
       :Attribute: Read-only, cannot be set
       :rtype: :class:`Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: active
 
@@ -4147,7 +4125,7 @@ Light
 
       :Attribute: Can be read or written
       :rtype: bool
-      :Game Scenes: Flight
+   
 
    .. attribute:: color
 
@@ -4155,7 +4133,7 @@ Light
 
       :Attribute: Can be read or written
       :rtype: :class:`StdLib.ColorRGB`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: blink
 
@@ -4163,7 +4141,7 @@ Light
 
       :Attribute: Can be read or written
       :rtype: bool
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: blink_rate
 
@@ -4171,7 +4149,7 @@ Light
 
       :Attribute: Can be read or written
       :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: power_usage
 
@@ -4179,7 +4157,7 @@ Light
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight
+   
 
 
 
@@ -4201,7 +4179,7 @@ Parachute
 
       :Attribute: Read-only, cannot be set
       :rtype: :class:`Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: deploy()
 
@@ -4254,7 +4232,7 @@ Parachute
 
       :Attribute: Can be read or written
       :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: deploy_min_pressure
 
@@ -4263,7 +4241,7 @@ Parachute
 
       :Attribute: Can be read or written
       :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: safe_state
 
@@ -4370,7 +4348,7 @@ Resource Converter
 
       :Attribute: Read-only, cannot be set
       :rtype: :class:`Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: count
 
@@ -4378,7 +4356,7 @@ Resource Converter
 
       :Attribute: Read-only, cannot be set
       :rtype: int
-      :Game Scenes: Flight
+   
 
    .. method:: name(index)
 
@@ -4386,7 +4364,7 @@ Resource Converter
 
       :param int index: Index of the converter.
       :rtype: str
-      :Game Scenes: Flight
+   
 
    .. method:: active(index)
 
@@ -4433,7 +4411,7 @@ Resource Converter
 
       :param int index: Index of the converter.
       :rtype: list(str)
-      :Game Scenes: Flight
+   
 
    .. method:: outputs(index)
 
@@ -4441,7 +4419,7 @@ Resource Converter
 
       :param int index: Index of the converter.
       :rtype: list(str)
-      :Game Scenes: Flight
+   
 
    .. attribute:: optimum_core_temperature
 
@@ -4449,7 +4427,7 @@ Resource Converter
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight
+   
 
    .. attribute:: core_temperature
 
@@ -4520,7 +4498,7 @@ Resource Harvester
 
       :Attribute: Read-only, cannot be set
       :rtype: :class:`Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: state
 
@@ -4529,8 +4507,7 @@ Resource Harvester
 
       :Attribute: Read-only, cannot be set
       :rtype: :class:`DeployableState`
-      :Game Scenes: Flight
-
+   
 
       .. note::
 
@@ -4543,7 +4520,7 @@ Resource Harvester
 
       :Attribute: Can be read or written
       :rtype: bool
-      :Game Scenes: Flight
+   
 
    .. attribute:: active
 
@@ -4592,7 +4569,7 @@ Resource Harvester
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight
+   
 
 
 
@@ -4610,7 +4587,7 @@ Reaction Wheel
 
       :Attribute: Read-only, cannot be set
       :rtype: :class:`Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: active
 
@@ -4618,7 +4595,7 @@ Reaction Wheel
 
       :Attribute: Can be read or written
       :rtype: bool
-      :Game Scenes: Flight
+   
 
    .. attribute:: broken
 
@@ -4626,7 +4603,7 @@ Reaction Wheel
 
       :Attribute: Read-only, cannot be set
       :rtype: bool
-      :Game Scenes: Flight
+   
 
    .. attribute:: available_torque
 
@@ -4637,7 +4614,7 @@ Reaction Wheel
 
       :Attribute: Read-only, cannot be set
       :rtype: :class:`AxisRange`
-      :Game Scenes: Flight
+   
 
    .. attribute:: max_torque
 
@@ -4647,7 +4624,7 @@ Reaction Wheel
 
       :Attribute: Read-only, cannot be set
       :rtype: :class:`AxisRange`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: authority_limiter
 
@@ -4656,7 +4633,7 @@ Reaction Wheel
 
       :Attribute: Can be read or written
       :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
 
 
@@ -4674,7 +4651,7 @@ Resource Drain
 
       :Attribute: Read-only, cannot be set
       :rtype: :class:`Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: available_resources
 
@@ -4682,7 +4659,7 @@ Resource Drain
 
       :Attribute: Read-only, cannot be set
       :rtype: list(:class:`Resource`)
-      :Game Scenes: Flight
+   
 
    .. method:: set_resource(resource, enabled)
 
@@ -4690,7 +4667,7 @@ Resource Drain
 
       :param Resource resource:
       :param bool enabled:
-      :Game Scenes: Flight
+   
 
    .. method:: check_resource(resource)
 
@@ -4698,7 +4675,7 @@ Resource Drain
 
       :param Resource resource:
       :rtype: bool
-      :Game Scenes: Flight
+   
 
    .. attribute:: drain_mode
 
@@ -4706,7 +4683,7 @@ Resource Drain
 
       :Attribute: Can be read or written
       :rtype: :class:`DrainMode`
-      :Game Scenes: Flight
+   
 
    .. attribute:: min_rate
 
@@ -4714,7 +4691,7 @@ Resource Drain
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight
+   
 
    .. attribute:: max_rate
 
@@ -4722,7 +4699,7 @@ Resource Drain
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight
+   
 
    .. attribute:: rate
 
@@ -4730,7 +4707,7 @@ Resource Drain
 
       :Attribute: Can be read or written
       :rtype: float
-      :Game Scenes: Flight
+   
 
    .. method:: start()
 
@@ -4777,7 +4754,7 @@ Robotic Controller
 
       :Attribute: Read-only, cannot be set
       :rtype: :class:`Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: enabled
 
@@ -4785,7 +4762,7 @@ Robotic Controller
 
       :Attribute: Can be read or written
       :rtype: bool
-      :Game Scenes: Flight
+   
 
    .. attribute:: playing
 
@@ -4793,7 +4770,7 @@ Robotic Controller
 
       :Attribute: Read-only, cannot be set
       :rtype: bool
-      :Game Scenes: Flight
+   
 
    .. attribute:: position
 
@@ -4801,7 +4778,7 @@ Robotic Controller
 
       :Attribute: Can be read or written
       :rtype: float
-      :Game Scenes: Flight
+   
 
    .. attribute:: length
 
@@ -4809,7 +4786,7 @@ Robotic Controller
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight
+   
 
    .. attribute:: play_speed
 
@@ -4817,19 +4794,19 @@ Robotic Controller
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight
+   
 
    .. method:: play()
 
       Start playing the controller's sequence.
 
-      :Game Scenes: Flight
+   
 
    .. method:: stop()
 
       Stop playing the controller's sequence.
 
-      :Game Scenes: Flight
+   
 
    .. method:: has_part(part)
 
@@ -4837,14 +4814,14 @@ Robotic Controller
 
       :param Part part:
       :rtype: bool
-      :Game Scenes: Flight
+   
 
    .. method:: axes()
 
       The axes for the controller.
 
       :rtype: list(:class:`RoboticAxis`)
-      :Game Scenes: Flight
+   
 
    .. method:: add_axis(module, field_name)
 
@@ -4854,7 +4831,7 @@ Robotic Controller
       :param str field_name: The name of the axis field, as returned by :meth:`RoboticController.axes`.
       :returns: Returns ``True`` if the axis is added successfully.
       :rtype: bool
-      :Game Scenes: Flight
+   
 
    .. method:: add_key_frame(module, field_name, time, value)
 
@@ -4866,7 +4843,7 @@ Robotic Controller
       :param float value: The value of the key frame.
       :returns: Returns ``True`` if the key frame is added successfully.
       :rtype: bool
-      :Game Scenes: Flight
+   
 
    .. method:: clear_axis(module, field_name)
 
@@ -4876,7 +4853,7 @@ Robotic Controller
       :param str field_name: The name of the axis field, as returned by :meth:`RoboticController.axes`.
       :returns: Returns ``True`` if the axis is cleared successfully.
       :rtype: bool
-      :Game Scenes: Flight
+   
 
 
 
@@ -4923,7 +4900,7 @@ Robotic Hinge
 
       :Attribute: Can be read or written
       :rtype: float
-      :Game Scenes: Flight
+   
 
    .. attribute:: current_angle
 
@@ -4939,7 +4916,7 @@ Robotic Hinge
 
       :Attribute: Can be read or written
       :rtype: float
-      :Game Scenes: Flight
+   
 
    .. attribute:: max_angle
 
@@ -4947,7 +4924,7 @@ Robotic Hinge
 
       :Attribute: Can be read or written
       :rtype: float
-      :Game Scenes: Flight
+   
 
 
 
@@ -4974,7 +4951,7 @@ Robotic Piston
 
       :Attribute: Can be read or written
       :rtype: float
-      :Game Scenes: Flight
+   
 
    .. attribute:: current_extension
 
@@ -4990,7 +4967,7 @@ Robotic Piston
 
       :Attribute: Can be read or written
       :rtype: float
-      :Game Scenes: Flight
+   
 
    .. attribute:: max_extension
 
@@ -4998,7 +4975,7 @@ Robotic Piston
 
       :Attribute: Can be read or written
       :rtype: float
-      :Game Scenes: Flight
+   
 
 
 
@@ -5027,7 +5004,7 @@ Robotic Position Servo
 
       :Attribute: Can be read or written
       :rtype: float
-      :Game Scenes: Flight
+   
 
    .. attribute:: damping
 
@@ -5035,7 +5012,7 @@ Robotic Position Servo
 
       :Attribute: Can be read or written
       :rtype: float
-      :Game Scenes: Flight
+   
 
    .. method:: move_home()
 
@@ -5068,7 +5045,7 @@ Robotic Rotation
 
       :Attribute: Can be read or written
       :rtype: float
-      :Game Scenes: Flight
+   
 
    .. attribute:: current_angle
 
@@ -5084,7 +5061,7 @@ Robotic Rotation
 
       :Attribute: Can be read or written
       :rtype: float
-      :Game Scenes: Flight
+   
 
    .. attribute:: max_angle
 
@@ -5092,7 +5069,7 @@ Robotic Rotation
 
       :Attribute: Can be read or written
       :rtype: float
-      :Game Scenes: Flight
+   
 
    .. attribute:: allow_full_rotation
 
@@ -5101,7 +5078,7 @@ Robotic Rotation
 
       :Attribute: Can be read or written
       :rtype: bool
-      :Game Scenes: Flight
+   
 
 
 
@@ -5127,7 +5104,7 @@ Robotic Rotor
 
       :Attribute: Can be read or written
       :rtype: float
-      :Game Scenes: Flight
+   
 
    .. attribute:: current_rpm
 
@@ -5143,7 +5120,7 @@ Robotic Rotor
 
       :Attribute: Can be read or written
       :rtype: bool
-      :Game Scenes: Flight
+   
 
    .. attribute:: torque_limit
 
@@ -5151,7 +5128,7 @@ Robotic Rotor
 
       :Attribute: Can be read or written
       :rtype: float
-      :Game Scenes: Flight
+   
 
    .. attribute:: max_torque
 
@@ -5159,7 +5136,7 @@ Robotic Rotor
 
       :Attribute: Can be read or written
       :rtype: float
-      :Game Scenes: Flight
+   
 
    .. attribute:: brake_percentage
 
@@ -5167,7 +5144,7 @@ Robotic Rotor
 
       :Attribute: Can be read or written
       :rtype: float
-      :Game Scenes: Flight
+   
 
 
 
@@ -5187,7 +5164,7 @@ Robotic Servo
 
       :Attribute: Read-only, cannot be set
       :rtype: :class:`Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: locked
 
@@ -5195,7 +5172,7 @@ Robotic Servo
 
       :Attribute: Can be read or written
       :rtype: bool
-      :Game Scenes: Flight
+   
 
    .. attribute:: motor_engaged
 
@@ -5203,7 +5180,7 @@ Robotic Servo
 
       :Attribute: Can be read or written
       :rtype: bool
-      :Game Scenes: Flight
+   
 
    .. attribute:: is_moving
 
@@ -5229,7 +5206,7 @@ RCS
 
       :Attribute: Read-only, cannot be set
       :rtype: :class:`Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: active
 
@@ -5249,7 +5226,7 @@ RCS
 
       :Attribute: Can be read or written
       :rtype: bool
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: pitch_enabled
 
@@ -5257,7 +5234,7 @@ RCS
 
       :Attribute: Can be read or written
       :rtype: bool
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: yaw_enabled
 
@@ -5265,7 +5242,7 @@ RCS
 
       :Attribute: Can be read or written
       :rtype: bool
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: roll_enabled
 
@@ -5273,7 +5250,7 @@ RCS
 
       :Attribute: Can be read or written
       :rtype: bool
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: forward_enabled
 
@@ -5281,7 +5258,7 @@ RCS
 
       :Attribute: Can be read or written
       :rtype: bool
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: up_enabled
 
@@ -5289,7 +5266,7 @@ RCS
 
       :Attribute: Can be read or written
       :rtype: bool
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: right_enabled
 
@@ -5297,7 +5274,7 @@ RCS
 
       :Attribute: Can be read or written
       :rtype: bool
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: input_override
 
@@ -5443,7 +5420,7 @@ RCS
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: thrust_limit
 
@@ -5451,7 +5428,7 @@ RCS
 
       :Attribute: Can be read or written
       :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: thrusters
 
@@ -5476,7 +5453,7 @@ RCS
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: kerbin_sea_level_specific_impulse
 
@@ -5484,7 +5461,7 @@ RCS
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: propellants
 
@@ -5492,7 +5469,7 @@ RCS
 
       :Attribute: Read-only, cannot be set
       :rtype: list(str)
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: propellant_ratios
 
@@ -5501,7 +5478,7 @@ RCS
 
       :Attribute: Read-only, cannot be set
       :rtype: dict(str, float)
-      :Game Scenes: Flight
+   
 
    .. attribute:: has_fuel
 
@@ -5527,7 +5504,7 @@ Sensor
 
       :Attribute: Read-only, cannot be set
       :rtype: :class:`Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: active
 
@@ -5620,7 +5597,7 @@ Thruster
 
       :Attribute: Read-only, cannot be set
       :rtype: :class:`Part`
-      :Game Scenes: Flight
+   
 
    .. attribute:: thrust
 
@@ -5638,7 +5615,7 @@ Thruster
       :param ReferenceFrame reference_frame: The reference frame that the returned position vector is in.
       :returns: The position as a vector.
       :rtype: tuple(float, float, float)
-      :Game Scenes: Flight
+   
 
    .. method:: thrust_direction(reference_frame)
 
@@ -5649,7 +5626,7 @@ Thruster
       :param ReferenceFrame reference_frame: The reference frame that the returned direction is in.
       :returns: The direction as a unit vector.
       :rtype: tuple(float, float, float)
-      :Game Scenes: Flight
+   
 
    .. attribute:: thrust_reference_frame
 
@@ -5666,7 +5643,7 @@ Thruster
 
       :Attribute: Read-only, cannot be set
       :rtype: :class:`ReferenceFrame`
-      :Game Scenes: Flight
+   
 
    .. attribute:: gimballed
 
@@ -5674,7 +5651,7 @@ Thruster
 
       :Attribute: Read-only, cannot be set
       :rtype: bool
-      :Game Scenes: Flight
+   
 
    .. method:: gimbal_position(reference_frame)
 
@@ -5683,7 +5660,7 @@ Thruster
       :param ReferenceFrame reference_frame: The reference frame that the returned position vector is in.
       :returns: The position as a vector.
       :rtype: tuple(float, float, float)
-      :Game Scenes: Flight
+   
 
    .. attribute:: gimbal_angle
 
@@ -5701,8 +5678,7 @@ Thruster
       :param ReferenceFrame reference_frame: The reference frame that the returned position vector is in.
       :returns: The position as a vector.
       :rtype: tuple(float, float, float)
-      :Game Scenes: Flight
-
+   
 
       .. note::
 
@@ -5718,7 +5694,7 @@ Thruster
       :param ReferenceFrame reference_frame: The reference frame that the returned direction is in.
       :returns: The direction as a unit vector.
       :rtype: tuple(float, float, float)
-      :Game Scenes: Flight
+   
 
 
 
@@ -5745,7 +5721,7 @@ Undercarriage
 
       :Attribute: Read-only, cannot be set
       :rtype: bool
-   
+      :Game Scenes: Flight
 
    .. attribute:: has_suspension
 
@@ -5753,7 +5729,7 @@ Undercarriage
 
       :Attribute: Read-only, cannot be set
       :rtype: bool
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: suspension_spring_strength
 
@@ -5762,7 +5738,7 @@ Undercarriage
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: suspension_damper_strength
 
@@ -5771,7 +5747,7 @@ Undercarriage
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. attribute:: suspension_spring
 
@@ -5847,8 +5823,7 @@ Undercarriage
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -5863,7 +5838,7 @@ Undercarriage
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
 
 
@@ -5957,7 +5932,7 @@ Wheel
 
       :Attribute: Read-only, cannot be set
       :rtype: :class:`MotorState`
-   
+      :Game Scenes: Flight
 
    .. attribute:: motor_output
 
@@ -5966,7 +5941,7 @@ Wheel
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-   
+      :Game Scenes: Flight
 
    .. attribute:: traction_control_enabled
 
@@ -6053,7 +6028,7 @@ Wheel
 
       :Attribute: Read-only, cannot be set
       :rtype: bool
-   
+      :Game Scenes: Flight
 
    .. attribute:: repairable
 
@@ -6069,7 +6044,7 @@ Wheel
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-   
+      :Game Scenes: Flight
 
    .. attribute:: stress_tolerance
 
@@ -6085,7 +6060,7 @@ Wheel
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-   
+      :Game Scenes: Flight
 
    .. attribute:: deflection
 
@@ -6093,7 +6068,7 @@ Wheel
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-   
+      :Game Scenes: Flight
 
    .. attribute:: slip
 
@@ -6101,7 +6076,7 @@ Wheel
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-   
+      :Game Scenes: Flight
 
 
 

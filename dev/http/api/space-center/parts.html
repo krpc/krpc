@@ -5106,8 +5106,8 @@ not a RealFuels fuel tank (see <a class="reference internal" href="#get--space-c
 second of in-game time, measured over the last update RealFuels computed it in.
 The contents keep boiling off under time warp, where that update covers a much
 longer span of in-game time than a physics frame does. The rate is zero for a
-tank holding nothing cryogenic, for one still being fed by a launch clamp, whose
-temperature RealFuels holds down instead, and in the editor. Throws an exception
+tank holding nothing cryogenic, and for one still being fed by a launch clamp, whose
+temperature RealFuels holds down instead. Throws an exception
 if the part is not a RealFuels fuel tank (see <a class="reference internal" href="#get--space-center-part-(id)-has-real-fuels-tank" title="GET /space-center/part/(id)/has-real-fuels-tank"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/part/(id)/has-real-fuels-tank</span></code></a>).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -6520,6 +6520,11 @@ to boost the power.</p>
 <dt class="sig sig-object http" id="get--space-center-antenna-(id)-packet-interval">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/antenna/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/packet-interval</span></span><a class="headerlink" href="#get--space-center-antenna-(id)-packet-interval" title="Link to this definition">#</a></dt>
 <dd><p>Interval between sending packets in seconds.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>RealAntennas sets it from the antenna’s link in flight. In the editor it is the
+stock configuration.</p>
+</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -6538,6 +6543,11 @@ to boost the power.</p>
 <dt class="sig sig-object http" id="get--space-center-antenna-(id)-packet-size">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/antenna/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/packet-size</span></span><a class="headerlink" href="#get--space-center-antenna-(id)-packet-size" title="Link to this definition">#</a></dt>
 <dd><p>Amount of data sent per packet in Mits.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>RealAntennas sets it from the antenna’s link in flight. In the editor it is the
+stock configuration.</p>
+</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -6556,6 +6566,11 @@ to boost the power.</p>
 <dt class="sig sig-object http" id="get--space-center-antenna-(id)-packet-resource-cost">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/antenna/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/packet-resource-cost</span></span><a class="headerlink" href="#get--space-center-antenna-(id)-packet-resource-cost" title="Link to this definition">#</a></dt>
 <dd><p>Units of electric charge consumed per packet sent.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>RealAntennas sets it from the antenna’s link in flight. In the editor it is the
+stock configuration.</p>
+</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">

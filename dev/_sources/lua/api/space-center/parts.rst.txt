@@ -1249,8 +1249,8 @@ Part
       second of in-game time, measured over the last update RealFuels computed it in.
       The contents keep boiling off under time warp, where that update covers a much
       longer span of in-game time than a physics frame does. The rate is zero for a
-      tank holding nothing cryogenic, for one still being fed by a launch clamp, whose
-      temperature RealFuels holds down instead, and in the editor. Throws an exception
+      tank holding nothing cryogenic, and for one still being fed by a launch clamp, whose
+      temperature RealFuels holds down instead. Throws an exception
       if the part is not a RealFuels fuel tank (see :attr:`SpaceCenter.Part.has_real_fuels_tank`).
 
       :Attribute: Read-only, cannot be set
@@ -1791,17 +1791,32 @@ Antenna
 
       :Attribute: Read-only, cannot be set
 
+      .. note::
+
+         RealAntennas sets it from the antenna's link in flight. In the editor it is the
+         stock configuration.
+
    .. attribute:: packet_size: number
 
       Amount of data sent per packet in Mits.
 
       :Attribute: Read-only, cannot be set
 
+      .. note::
+
+         RealAntennas sets it from the antenna's link in flight. In the editor it is the
+         stock configuration.
+
    .. attribute:: packet_resource_cost: number
 
       Units of electric charge consumed per packet sent.
 
       :Attribute: Read-only, cannot be set
+
+      .. note::
+
+         RealAntennas sets it from the antenna's link in flight. In the editor it is the
+         stock configuration.
 
    .. attribute:: gain: number
 

@@ -504,8 +504,7 @@ Part
 
       The volume of water the part displaces when fully submerged, in :math:`\mathrm{m^{3}}`.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -516,7 +515,7 @@ Part
 
       The multiplier applied to the buoyant force on the part. One for most parts.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: double buoyantForceAt(double density, double gravity)
 
@@ -525,8 +524,7 @@ Part
 
       :param double density: The density of the fluid, in :math:`\mathrm{kg/m^{3}}`.
       :param double gravity: The acceleration due to gravity, in :math:`\mathrm{m/s^{2}}`.
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -620,8 +618,7 @@ Part
 
       The multiplier applied to the angular drag on the part while it is submerged.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -640,8 +637,7 @@ Part
 
       The breaking force of the part's attachments, in :math:`\mathrm{kN}`.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -653,8 +649,7 @@ Part
 
       The breaking torque of the part's attachments, in :math:`\mathrm{kN \cdot m}`.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -1171,8 +1166,7 @@ Part
 
       :param ReferenceFrame referenceFrame: The reference frame that the returned position vector is in.
       :returns: The position as a vector.
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -1187,7 +1181,7 @@ Part
 
       :param ReferenceFrame referenceFrame: The reference frame that the returned position vector is in.
       :returns: The position as a vector.
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: BoundingBox boundingBox(ReferenceFrame referenceFrame)
 
@@ -1195,8 +1189,7 @@ Part
 
       :param ReferenceFrame referenceFrame: The reference frame that the returned position vectors are in.
       :returns: The positions of the minimum and maximum vertices of the box.
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -1211,7 +1204,7 @@ Part
 
       :param ReferenceFrame referenceFrame: The reference frame that the returned direction is in.
       :returns: The direction as a unit vector.
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: org.javatuples.Triplet<Double,Double,Double> velocity(ReferenceFrame referenceFrame)
 
@@ -1227,7 +1220,7 @@ Part
 
       :param ReferenceFrame referenceFrame: The reference frame that the returned rotation is in.
       :returns: The rotation as a quaternion of the form ``(x, y, z, w)``.
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: org.javatuples.Triplet<Double,Double,Double> lift(ReferenceFrame referenceFrame)
 
@@ -1263,8 +1256,7 @@ Part
 
       :param ReferenceFrame referenceFrame: The reference frame that the returned position vector is in.
       :returns: The position as a vector.
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -1278,7 +1270,7 @@ Part
 
       :param ReferenceFrame referenceFrame: The reference frame that the returned position vector is in.
       :returns: The position as a vector.
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: org.javatuples.Triplet<Double,Double,Double> buoyantForce(ReferenceFrame referenceFrame)
 
@@ -1301,7 +1293,7 @@ Part
       The moment of inertia of the part in :math:`\mathrm{kg \cdot m^{2}}` around its center of mass
       in the parts center of mass reference frame (:meth:`Part.getCenterOfMassReferenceFrame()`).
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: java.util.List<Double> getInertiaTensor()
 
@@ -1310,7 +1302,7 @@ Part
       mass reference frame (:meth:`Part.getCenterOfMassReferenceFrame()`).
       Returns the 3x3 matrix as a list of elements, in row-major order.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: ReferenceFrame getReferenceFrame()
 
@@ -1323,8 +1315,7 @@ Part
       * The axes rotate with the part.
       * The x, y and z axis directions depend on the design of the part.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -1348,8 +1339,7 @@ Part
       * The axes rotate with the part.
       * The x, y and z axis directions depend on the design of the part.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -1428,11 +1418,12 @@ Part
       second of in-game time, measured over the last update RealFuels computed it in.
       The contents keep boiling off under time warp, where that update covers a much
       longer span of in-game time than a physics frame does. The rate is zero for a
-      tank holding nothing cryogenic, for one still being fed by a launch clamp, whose
-      temperature RealFuels holds down instead, and in the editor. Throws an exception
+      tank holding nothing cryogenic, and for one still being fed by a launch clamp, whose
+      temperature RealFuels holds down instead. Throws an exception
       if the part is not a RealFuels fuel tank (see :meth:`Part.getHasRealFuelsTank()`).
 
-   
+      :Game Scenes: Flight
+
       :Requires: |mod RealFuels|
 
 
@@ -1992,8 +1983,7 @@ Antenna
 
       The power of the antenna.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -2005,8 +1995,7 @@ Antenna
       Whether the antenna can be combined with other antennae on the vessel
       to boost the power.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -2017,8 +2006,7 @@ Antenna
 
       Exponent used to calculate the combined power of multiple antennae on a vessel.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -2029,29 +2017,43 @@ Antenna
 
       Interval between sending packets in seconds.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
+
+      .. note::
+
+         RealAntennas sets it from the antenna's link in flight. In the editor it is the
+         stock configuration.
 
    .. method:: float getPacketSize()
 
 
       Amount of data sent per packet in Mits.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
+
+      .. note::
+
+         RealAntennas sets it from the antenna's link in flight. In the editor it is the
+         stock configuration.
 
    .. method:: double getPacketResourceCost()
 
 
       Units of electric charge consumed per packet sent.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
+
+      .. note::
+
+         RealAntennas sets it from the antenna's link in flight. In the editor it is the
+         stock configuration.
 
    .. method:: float getGain()
 
 
       The gain of the antenna, in :math:`\mathrm{dBi}`.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
       :Requires: |mod RealAntennas|
 
    .. method:: float getTransmitPower()
@@ -2061,8 +2063,7 @@ Antenna
       Returns the transmit power of the antenna, in :math:`\mathrm{dBm}`, and sets it in the editor.
       Throws an exception if set in flight, or outside zero to :meth:`Antenna.getMaxTransmitPower()`.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
       :Requires: |mod RealAntennas|
 
    .. method:: float getMaxTransmitPower()
@@ -2070,8 +2071,7 @@ Antenna
 
       The largest transmit power the antenna can be set to, in :math:`\mathrm{dBm}`.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
       :Requires: |mod RealAntennas|
 
    .. method:: int getTechLevel()
@@ -2081,8 +2081,7 @@ Antenna
       Returns the tech level of the antenna, and sets it in the editor. Throws an
       exception if set in flight, or outside zero to :meth:`Antenna.getMaxTechLevel()`.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
       :Requires: |mod RealAntennas|
 
    .. method:: int getMaxTechLevel()
@@ -2090,8 +2089,7 @@ Antenna
 
       The highest tech level the antenna can be set to.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
       :Requires: |mod RealAntennas|
 
    .. method:: String getBand()
@@ -2099,8 +2097,7 @@ Antenna
 
       The name of the radio frequency band the antenna uses, e.g. ``"S"``.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
       :Requires: |mod RealAntennas|
 
    .. method:: double getFrequency()
@@ -2108,8 +2105,7 @@ Antenna
 
       The frequency of the antenna's band, in Hz.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
       :Requires: |mod RealAntennas|
 
    .. method:: double getDataRate()
@@ -2117,8 +2113,7 @@ Antenna
 
       The highest data rate the antenna supports, in bits per second.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
       :Requires: |mod RealAntennas|
 
    .. method:: double getBeamwidth()
@@ -2126,8 +2121,7 @@ Antenna
 
       The half-power beamwidth of the antenna, in degrees.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
       :Requires: |mod RealAntennas|
 
    .. method:: double getIdlePowerDraw()
@@ -2135,8 +2129,7 @@ Antenna
 
       The power the antenna draws while idle, in watts.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
       :Requires: |mod RealAntennas|
 
    .. method:: double getActivePowerDraw()
@@ -2145,8 +2138,7 @@ Antenna
       The power the antenna draws while transmitting, in watts. This includes
       :meth:`Antenna.getIdlePowerDraw()`.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
       :Requires: |mod RealAntennas|
 
    .. method:: boolean getEnabled()
@@ -2156,8 +2148,7 @@ Antenna
       Returns whether the antenna is enabled, and sets it in the editor. Throws an
       exception if set in flight.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
       :Requires: |mod RealAntennas|
 
       .. note::
@@ -2178,8 +2169,7 @@ Antenna
       Whether the antenna can be pointed at a target. Omnidirectional antennas
       cannot.
 
-      :Game Scenes: Flight
-
+   
       :Requires: |mod RealAntennas|
 
    .. method:: AntennaTargetMode getTargetMode()
@@ -2326,15 +2316,14 @@ Cargo Bay
 
       The part object for this cargo bay.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: DeployableState getState()
 
 
       The state of the cargo bay.
 
-      :Game Scenes: Flight
-
+   
 
       .. note::
 
@@ -2351,7 +2340,7 @@ Cargo Bay
 
       Whether the cargo bay is open.
 
-      :Game Scenes: Flight
+   
 
 
 
@@ -2368,7 +2357,7 @@ Control Surface
 
       The part object for this control surface.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: boolean getPitchEnabled()
 
@@ -2376,7 +2365,7 @@ Control Surface
 
       Whether the control surface has pitch control enabled.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: boolean getYawEnabled()
 
@@ -2384,7 +2373,7 @@ Control Surface
 
       Whether the control surface has yaw control enabled.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: boolean getRollEnabled()
 
@@ -2392,7 +2381,7 @@ Control Surface
 
       Whether the control surface has roll control enabled.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: float getAuthorityLimiter()
 
@@ -2401,7 +2390,7 @@ Control Surface
       The authority limiter for the control surface, which controls how far the
       control surface will move.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: boolean getInverted()
 
@@ -2409,7 +2398,7 @@ Control Surface
 
       Whether the control surface movement is inverted.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: boolean getDeployed()
 
@@ -2418,7 +2407,7 @@ Control Surface
       Whether the control surface has been fully deployed. Throws an exception if set
       while :meth:`ControlSurface.getDeflectionOverride()` is enabled, which holds the surface deployed.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: float getDeployAngle()
 
@@ -2426,8 +2415,7 @@ Control Surface
 
       The deploy angle of the control surface, in degrees.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -2441,14 +2429,14 @@ Control Surface
 
       The minimum :meth:`ControlSurface.getDeployAngle()` of the control surface, in degrees.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: float getMaxDeployAngle()
 
 
       The maximum :meth:`ControlSurface.getDeployAngle()` of the control surface, in degrees.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: boolean getDeflectionOverride()
 
@@ -2485,21 +2473,21 @@ Control Surface
       The angle the control surface deflects by for a full control input, in degrees,
       before the :meth:`ControlSurface.getAuthorityLimiter()` is applied.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: float getActuatorSpeed()
 
 
       The rate the control surface deflects at, in degrees per second.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: float getSurfaceArea()
 
 
       Surface area of the control surface in :math:`\mathrm{m^{2}}`.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: AxisRange getAvailableTorque()
 
@@ -2525,7 +2513,7 @@ Decoupler
 
       The part object for this decoupler.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: Vessel decouple()
 
@@ -2554,28 +2542,28 @@ Decoupler
 
       Whether the decoupler is enabled in the staging sequence.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: float getImpulse()
 
 
       The impulse that the decoupler imparts when it is fired, in :math:`\mathrm{N \cdot s}`.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: boolean getIsOmniDecoupler()
 
 
       Whether the decoupler is an omni-decoupler (e.g. stack separator)
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: Part getAttachedPart()
 
 
       The part attached to this decoupler's explosive node.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
 
 
@@ -2594,7 +2582,7 @@ Deployable Part
 
       The part object for this deployable part.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: DeployableState getState()
 
@@ -2613,7 +2601,7 @@ Deployable Part
 
       Whether the part is deployable.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: boolean getDeployed()
 
@@ -2686,7 +2674,7 @@ Docking Port
 
       The part object for this docking port.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: DockingPortState getState()
 
@@ -2725,14 +2713,14 @@ Docking Port
       The distance a docking port must move away when it undocks before it
       becomes ready to dock with another port, in meters.
 
-      :Game Scenes: Flight
+   
 
    .. method:: boolean getHasShield()
 
 
       Whether the docking port has a shield.
 
-      :Game Scenes: Flight
+   
 
    .. method:: boolean getShielded()
 
@@ -2745,28 +2733,28 @@ Docking Port
       closed, and when set to ``false`` the shield is opened. If the docking
       port does not have a shield, setting this attribute has no effect.
 
-      :Game Scenes: Flight
+   
 
    .. method:: boolean getCanRotate()
 
 
       Whether the docking port can be commanded to rotate while docked.
 
-      :Game Scenes: Flight
+   
 
    .. method:: float getMaximumRotation()
 
 
       Maximum rotation angle in degrees.
 
-      :Game Scenes: Flight
+   
 
    .. method:: float getMinimumRotation()
 
 
       Minimum rotation angle in degrees.
 
-      :Game Scenes: Flight
+   
 
    .. method:: float getRotationTarget()
 
@@ -2774,7 +2762,7 @@ Docking Port
 
       Rotation target angle in degrees.
 
-      :Game Scenes: Flight
+   
 
    .. method:: boolean getRotationLocked()
 
@@ -2782,7 +2770,7 @@ Docking Port
 
       Lock rotation. When locked, allows auto-strut to work across the joint.
 
-      :Game Scenes: Flight
+   
 
    .. method:: org.javatuples.Triplet<Double,Double,Double> position(ReferenceFrame referenceFrame)
 
@@ -2790,7 +2778,7 @@ Docking Port
 
       :param ReferenceFrame referenceFrame: The reference frame that the returned position vector is in.
       :returns: The position as a vector.
-      :Game Scenes: Flight
+   
 
    .. method:: org.javatuples.Triplet<Double,Double,Double> direction(ReferenceFrame referenceFrame)
 
@@ -2798,7 +2786,7 @@ Docking Port
 
       :param ReferenceFrame referenceFrame: The reference frame that the returned direction is in.
       :returns: The direction as a unit vector.
-      :Game Scenes: Flight
+   
 
    .. method:: org.javatuples.Quartet<Double,Double,Double,Double> rotation(ReferenceFrame referenceFrame)
 
@@ -2806,7 +2794,7 @@ Docking Port
 
       :param ReferenceFrame referenceFrame: The reference frame that the returned rotation is in.
       :returns: The rotation as a quaternion of the form ``(x, y, z, w)``.
-      :Game Scenes: Flight
+   
 
    .. method:: ReferenceFrame getReferenceFrame()
 
@@ -2820,8 +2808,7 @@ Docking Port
       * The y-axis points in the direction the docking port is facing.
       * The z-axis points out of the bottom off the docking port.
 
-      :Game Scenes: Flight
-
+   
 
       .. note::
 
@@ -2899,7 +2886,7 @@ Engine
 
       The part object for this engine.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: boolean getActive()
 
@@ -2953,8 +2940,7 @@ Engine
       Takes the given pressure into account.
 
       :param double pressure: Atmospheric pressure in atmospheres
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -2968,7 +2954,7 @@ Engine
       when activated, :meth:`Engine.getThrustLimit()` is set to 100%, the main
       vessel's throttle is set to 100% and the engine is in a vacuum.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: float getThrustLimit()
 
@@ -2978,15 +2964,14 @@ Engine
       attribute may have no effect, for example the thrust limit for a solid
       rocket booster cannot be changed in flight.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: java.util.List<Thruster> getThrusters()
 
 
       The components of the engine that generate thrust.
 
-      :Game Scenes: Flight
-
+   
 
       .. note::
 
@@ -3009,28 +2994,28 @@ Engine
       if the engine is not active.
 
       :param double pressure: Atmospheric pressure in atmospheres
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: float getVacuumSpecificImpulse()
 
 
       The vacuum specific impulse of the engine, in seconds.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: float getKerbinSeaLevelSpecificImpulse()
 
 
       The specific impulse of the engine at sea level on Kerbin, in seconds.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: java.util.List<String> getPropellantNames()
 
 
       The names of the propellants that the engine consumes.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: java.util.Map<String,Float> getPropellantRatios()
 
@@ -3038,8 +3023,7 @@ Engine
       The ratio of resources that the engine consumes. A dictionary mapping resource names
       to the ratio at which they are consumed by the engine.
 
-      :Game Scenes: Flight
-
+   
 
       .. note::
 
@@ -3083,7 +3067,7 @@ Engine
       When the engine's independent throttle is enabled
       (see :meth:`Engine.getIndependentThrottle()`), can be used to set the throttle percentage.
 
-      :Game Scenes: Flight
+      :Game Scenes: getter: Flight; setter: All
 
    .. method:: boolean getThrottleLocked()
 
@@ -3092,7 +3076,7 @@ Engine
       this is ``true`` for liquid fueled rockets, and ``false`` for solid rocket
       boosters.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: boolean getIndependentThrottle()
 
@@ -3100,7 +3084,7 @@ Engine
 
       Whether the independent throttle is enabled for the engine.
 
-      :Game Scenes: Flight
+   
 
    .. method:: boolean getCanRestart()
 
@@ -3109,7 +3093,7 @@ Engine
       returns ``false``. For example, this is ``true`` for liquid fueled rockets
       and ``false`` for solid rocket boosters.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: boolean getCanShutdown()
 
@@ -3117,14 +3101,14 @@ Engine
       Whether the engine can be shutdown once activated. For example, this is
       ``true`` for liquid fueled rockets and ``false`` for solid rocket boosters.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: boolean getHasModes()
 
 
       Whether the engine has multiple modes of operation.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: String getMode()
 
@@ -3132,7 +3116,7 @@ Engine
 
       The name of the current engine mode.
 
-      :Game Scenes: Flight
+   
 
    .. method:: java.util.Map<String,Engine> getModes()
 
@@ -3140,13 +3124,13 @@ Engine
       The available modes for the engine.
       A dictionary mapping mode names to :type:`Engine` objects.
 
-      :Game Scenes: Flight
+   
 
    .. method:: void toggleMode()
 
       Toggle the current engine mode.
 
-      :Game Scenes: Flight
+   
 
    .. method:: boolean getAutoModeSwitch()
 
@@ -3154,14 +3138,14 @@ Engine
 
       Whether the engine will automatically switch modes.
 
-      :Game Scenes: Flight
+   
 
    .. method:: boolean getGimballed()
 
 
       Whether the engine is gimballed.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: float getGimbalRange()
 
@@ -3169,7 +3153,7 @@ Engine
       The range over which the gimbal can move, in degrees.
       Returns 0 if the engine is not gimballed.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: boolean getGimbalLocked()
 
@@ -3178,7 +3162,7 @@ Engine
       Whether the engines gimbal is locked in place. Setting this attribute has
       no effect if the engine is not gimballed.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: float getGimbalLimit()
 
@@ -3187,7 +3171,7 @@ Engine
       The gimbal limiter of the engine. A value between 0 and 1.
       Returns 0 if the gimbal is locked.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: boolean getGimbalResponseSpeedEnabled()
 
@@ -3197,7 +3181,7 @@ Engine
       commanded deflection in one physics tick.
       Throws an exception if the engine is not gimballed.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: float getGimbalResponseSpeed()
 
@@ -3205,8 +3189,7 @@ Engine
       The response speed of the gimbal, in :math:`\mathrm{s^{-1}}`.
       Throws an exception if the engine is not gimballed.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -3223,7 +3206,7 @@ Engine
       Whether the gimbal responds to pitch control input.
       Throws an exception if the engine is not gimballed.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: boolean getGimbalYawEnabled()
 
@@ -3232,7 +3215,7 @@ Engine
       Whether the gimbal responds to yaw control input.
       Throws an exception if the engine is not gimballed.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: boolean getGimbalRollEnabled()
 
@@ -3241,7 +3224,7 @@ Engine
       Whether the gimbal responds to roll control input.
       Throws an exception if the engine is not gimballed.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: boolean getGimbalOverride()
 
@@ -3298,8 +3281,7 @@ Engine
       ``false`` for engines whose reverser is not recognized, as KSP provides no
       standard way to detect one.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -3316,14 +3298,14 @@ Engine
       Throws an exception if the engine does not have a thrust reverser
       (see :meth:`Engine.getCanReverseThrust()`).
 
-      :Game Scenes: Flight
+   
 
    .. method:: void toggleThrustReversal()
 
       Toggle the engine's thrust reverser. Throws an exception if the engine
       does not have a thrust reverser (see :meth:`Engine.getCanReverseThrust()`).
 
-      :Game Scenes: Flight
+   
 
    .. method:: boolean getHasRealFuels()
 
@@ -3331,7 +3313,7 @@ Engine
       Whether the engine is managed by RealFuels.
       The remaining properties in this section are only available when it is.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: int getIgnitions()
 
@@ -3340,8 +3322,7 @@ Engine
       unlimited number of times. Throws an exception if the engine is not managed by
       RealFuels (see :meth:`Engine.getHasRealFuels()`).
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
       :Requires: |mod RealFuels|
 
    .. method:: java.util.Map<String,Double> getIgnitionResources()
@@ -3352,8 +3333,7 @@ Engine
       light if they are not available. Throws an exception if the engine is not managed by
       RealFuels (see :meth:`Engine.getHasRealFuels()`).
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
       :Requires: |mod RealFuels|
 
    .. method:: boolean getHasUllage()
@@ -3363,8 +3343,7 @@ Engine
       before the engine will run reliably. Throws an exception if the engine is not
       managed by RealFuels (see :meth:`Engine.getHasRealFuels()`).
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
       :Requires: |mod RealFuels|
 
    .. method:: double getPropellantStability()
@@ -3399,8 +3378,7 @@ Engine
       draw from a highly pressurized tank. Throws an exception if the engine is not
       managed by RealFuels (see :meth:`Engine.getHasRealFuels()`).
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
       :Requires: |mod RealFuels|
 
    .. method:: boolean getHasFeedPressure()
@@ -3512,7 +3490,7 @@ Experiment
 
       The part object for this experiment.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: String getName()
 
@@ -3520,7 +3498,7 @@ Experiment
       Internal name of the experiment, as used in
       `part cfg files <https://wiki.kerbalspaceprogram.com/wiki/CFG_File_Documentation>`_.
 
-      :Game Scenes: Flight
+   
 
    .. method:: String getTitle()
 
@@ -3529,7 +3507,7 @@ Experiment
       Throws an exception if the game has no definition of the experiment, as for the
       scanning arms of Breaking Ground.
 
-      :Game Scenes: Flight
+   
 
    .. method:: void run()
 
@@ -3567,7 +3545,7 @@ Experiment
 
       Whether the experiment can be re-run.
 
-      :Game Scenes: Flight
+   
 
    .. method:: boolean getInoperable()
 
@@ -3702,7 +3680,7 @@ Fairing
 
       The part object for this fairing.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: void jettison()
 
@@ -3734,7 +3712,7 @@ Intake
 
       The part object for this intake.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: boolean getOpen()
 
@@ -3742,7 +3720,7 @@ Intake
 
       Whether the intake is open.
 
-      :Game Scenes: Flight
+   
 
    .. method:: float getSpeed()
 
@@ -3763,7 +3741,7 @@ Intake
 
       The area of the intake's opening, in :math:`\mathrm{m^{2}}`.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
 
 
@@ -3808,7 +3786,7 @@ Launch Clamp
 
       The part object for this launch clamp.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: void release()
 
@@ -3831,7 +3809,7 @@ Light
 
       The part object for this light.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: boolean getActive()
 
@@ -3839,7 +3817,7 @@ Light
 
       Whether the light is switched on.
 
-      :Game Scenes: Flight
+   
 
    .. method:: StdLib.ColorRGB getColor()
 
@@ -3847,7 +3825,7 @@ Light
 
       The color of the light.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: boolean getBlink()
 
@@ -3855,7 +3833,7 @@ Light
 
       Whether blinking is enabled.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: float getBlinkRate()
 
@@ -3863,14 +3841,14 @@ Light
 
       The blink rate of the light.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: float getPowerUsage()
 
 
       The current power usage, in units of charge per second.
 
-      :Game Scenes: Flight
+   
 
 
 
@@ -3891,7 +3869,7 @@ Parachute
 
       The part object for this parachute.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: void deploy()
 
@@ -3941,7 +3919,7 @@ Parachute
       The altitude at which the parachute will full deploy, in meters.
       Only applicable to stock parachutes.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: float getDeployMinPressure()
 
@@ -3950,7 +3928,7 @@ Parachute
       The minimum pressure at which the parachute will semi-deploy, in atmospheres.
       Only applicable to stock parachutes.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: ParachuteSafeState getSafeState()
 
@@ -4055,21 +4033,21 @@ Resource Converter
 
       The part object for this converter.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: int getCount()
 
 
       The number of converters in the part.
 
-      :Game Scenes: Flight
+   
 
    .. method:: String name(int index)
 
       The name of the specified converter.
 
       :param int index: Index of the converter.
-      :Game Scenes: Flight
+   
 
    .. method:: boolean active(int index)
 
@@ -4112,21 +4090,21 @@ Resource Converter
       List of the names of resources consumed by the specified converter.
 
       :param int index: Index of the converter.
-      :Game Scenes: Flight
+   
 
    .. method:: java.util.List<String> outputs(int index)
 
       List of the names of resources produced by the specified converter.
 
       :param int index: Index of the converter.
-      :Game Scenes: Flight
+   
 
    .. method:: float getOptimumCoreTemperature()
 
 
       The core temperature at which the converter will operate with peak efficiency, in Kelvin.
 
-      :Game Scenes: Flight
+   
 
    .. method:: float getCoreTemperature()
 
@@ -4194,7 +4172,7 @@ Resource Harvester
 
       The part object for this harvester.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: DeployableState getState()
 
@@ -4202,8 +4180,7 @@ Resource Harvester
       The deployment state of the harvester. Whether it is drilling is
       reported separately by :meth:`ResourceHarvester.getActive()`.
 
-      :Game Scenes: Flight
-
+   
 
       .. note::
 
@@ -4216,7 +4193,7 @@ Resource Harvester
 
       Whether the harvester is deployed.
 
-      :Game Scenes: Flight
+   
 
    .. method:: boolean getActive()
 
@@ -4261,7 +4238,7 @@ Resource Harvester
 
       The core temperature at which the drill will operate with peak efficiency, in Kelvin.
 
-      :Game Scenes: Flight
+   
 
 
 
@@ -4278,7 +4255,7 @@ Reaction Wheel
 
       The part object for this reaction wheel.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: boolean getActive()
 
@@ -4286,14 +4263,14 @@ Reaction Wheel
 
       Whether the reaction wheel is active.
 
-      :Game Scenes: Flight
+   
 
    .. method:: boolean getBroken()
 
 
       Whether the reaction wheel is broken.
 
-      :Game Scenes: Flight
+   
 
    .. method:: AxisRange getAvailableTorque()
 
@@ -4303,7 +4280,7 @@ Reaction Wheel
       correspond to the coordinate axes of the :meth:`Vessel.getReferenceFrame()`.
       Returns zero if the reaction wheel is inactive or broken.
 
-      :Game Scenes: Flight
+   
 
    .. method:: AxisRange getMaxTorque()
 
@@ -4312,7 +4289,7 @@ Reaction Wheel
       when it is active, in the positive and negative pitch, roll and yaw axes of the vessel.
       These axes correspond to the coordinate axes of the :meth:`Vessel.getReferenceFrame()`.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: float getAuthorityLimiter()
 
@@ -4321,7 +4298,7 @@ Reaction Wheel
       The authority limiter for the reaction wheel, as a percentage of maximum torque.
       A value between 0 and 1.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
 
 
@@ -4338,14 +4315,14 @@ Resource Drain
 
       The part object for this resource drain.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: java.util.List<Resource> getAvailableResources()
 
 
       List of available resources.
 
-      :Game Scenes: Flight
+   
 
    .. method:: void setResource(Resource resource, boolean enabled)
 
@@ -4353,14 +4330,14 @@ Resource Drain
 
       :param Resource resource:
       :param boolean enabled:
-      :Game Scenes: Flight
+   
 
    .. method:: boolean checkResource(Resource resource)
 
       Whether the provided resource is enabled for draining.
 
       :param Resource resource:
-      :Game Scenes: Flight
+   
 
    .. method:: DrainMode getDrainMode()
 
@@ -4368,21 +4345,21 @@ Resource Drain
 
       The drain mode.
 
-      :Game Scenes: Flight
+   
 
    .. method:: float getMinRate()
 
 
       Minimum possible drain rate
 
-      :Game Scenes: Flight
+   
 
    .. method:: float getMaxRate()
 
 
       Maximum possible drain rate.
 
-      :Game Scenes: Flight
+   
 
    .. method:: float getRate()
 
@@ -4390,7 +4367,7 @@ Resource Drain
 
       Current drain rate.
 
-      :Game Scenes: Flight
+   
 
    .. method:: void start()
 
@@ -4436,7 +4413,7 @@ Robotic Controller
 
       The part object for this controller.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: boolean getEnabled()
 
@@ -4444,14 +4421,14 @@ Robotic Controller
 
       Whether the controller is enabled.
 
-      :Game Scenes: Flight
+   
 
    .. method:: boolean getPlaying()
 
 
       Whether the controller's sequence is currently playing.
 
-      :Game Scenes: Flight
+   
 
    .. method:: float getPosition()
 
@@ -4459,46 +4436,46 @@ Robotic Controller
 
       The current position along the sequence, in seconds.
 
-      :Game Scenes: Flight
+   
 
    .. method:: float getLength()
 
 
       The length of the sequence, in seconds.
 
-      :Game Scenes: Flight
+   
 
    .. method:: float getPlaySpeed()
 
 
       The speed at which the sequence is played back, as a multiple of normal speed.
 
-      :Game Scenes: Flight
+   
 
    .. method:: void play()
 
       Start playing the controller's sequence.
 
-      :Game Scenes: Flight
+   
 
    .. method:: void stop()
 
       Stop playing the controller's sequence.
 
-      :Game Scenes: Flight
+   
 
    .. method:: boolean hasPart(Part part)
 
       Whether the controller has a part.
 
       :param Part part:
-      :Game Scenes: Flight
+   
 
    .. method:: java.util.List<RoboticAxis> axes()
 
       The axes for the controller.
 
-      :Game Scenes: Flight
+   
 
    .. method:: boolean addAxis(Module module, String fieldName)
 
@@ -4507,7 +4484,7 @@ Robotic Controller
       :param Module module: The part module that the axis belongs to.
       :param String fieldName: The name of the axis field, as returned by :meth:`RoboticController.axes()`.
       :returns: Returns ``true`` if the axis is added successfully.
-      :Game Scenes: Flight
+   
 
    .. method:: boolean addKeyFrame(Module module, String fieldName, float time, float value)
 
@@ -4518,7 +4495,7 @@ Robotic Controller
       :param float time: The time of the key frame.
       :param float value: The value of the key frame.
       :returns: Returns ``true`` if the key frame is added successfully.
-      :Game Scenes: Flight
+   
 
    .. method:: boolean clearAxis(Module module, String fieldName)
 
@@ -4527,7 +4504,7 @@ Robotic Controller
       :param Module module: The part module that the axis belongs to.
       :param String fieldName: The name of the axis field, as returned by :meth:`RoboticController.axes()`.
       :returns: Returns ``true`` if the axis is cleared successfully.
-      :Game Scenes: Flight
+   
 
 
 
@@ -4576,7 +4553,7 @@ Robotic Hinge
 
       Target angle.
 
-      :Game Scenes: Flight
+   
 
    .. method:: float getCurrentAngle()
 
@@ -4591,7 +4568,7 @@ Robotic Hinge
 
       The minimum angle the hinge can move to, in degrees.
 
-      :Game Scenes: Flight
+   
 
    .. method:: float getMaxAngle()
 
@@ -4599,7 +4576,7 @@ Robotic Hinge
 
       The maximum angle the hinge can move to, in degrees.
 
-      :Game Scenes: Flight
+   
 
 
 
@@ -4626,7 +4603,7 @@ Robotic Piston
 
       Target extension of the piston.
 
-      :Game Scenes: Flight
+   
 
    .. method:: float getCurrentExtension()
 
@@ -4641,7 +4618,7 @@ Robotic Piston
 
       The minimum extension of the piston, in meters.
 
-      :Game Scenes: Flight
+   
 
    .. method:: float getMaxExtension()
 
@@ -4649,7 +4626,7 @@ Robotic Piston
 
       The maximum extension of the piston, in meters.
 
-      :Game Scenes: Flight
+   
 
 
 
@@ -4678,7 +4655,7 @@ Robotic Position Servo
       Target movement rate, in :math:`\mathrm{{}^{\circ}/s}` for a hinge or rotation servo and
       :math:`\mathrm{m/s}` for a piston.
 
-      :Game Scenes: Flight
+   
 
    .. method:: float getDamping()
 
@@ -4686,7 +4663,7 @@ Robotic Position Servo
 
       The damping, as a percentage.
 
-      :Game Scenes: Flight
+   
 
    .. method:: void moveHome()
 
@@ -4719,7 +4696,7 @@ Robotic Rotation
 
       Target angle.
 
-      :Game Scenes: Flight
+   
 
    .. method:: float getCurrentAngle()
 
@@ -4734,7 +4711,7 @@ Robotic Rotation
 
       The minimum angle the servo can rotate to, in degrees.
 
-      :Game Scenes: Flight
+   
 
    .. method:: float getMaxAngle()
 
@@ -4742,7 +4719,7 @@ Robotic Rotation
 
       The maximum angle the servo can rotate to, in degrees.
 
-      :Game Scenes: Flight
+   
 
    .. method:: boolean getAllowFullRotation()
 
@@ -4751,7 +4728,7 @@ Robotic Rotation
       Whether the servo is allowed to rotate freely through a full revolution,
       ignoring the angle limits.
 
-      :Game Scenes: Flight
+   
 
 
 
@@ -4777,7 +4754,7 @@ Robotic Rotor
 
       Target RPM.
 
-      :Game Scenes: Flight
+   
 
    .. method:: float getCurrentRPM()
 
@@ -4792,7 +4769,7 @@ Robotic Rotor
 
       Whether the rotor direction is inverted.
 
-      :Game Scenes: Flight
+   
 
    .. method:: float getTorqueLimit()
 
@@ -4800,7 +4777,7 @@ Robotic Rotor
 
       Torque limit percentage.
 
-      :Game Scenes: Flight
+   
 
    .. method:: float getMaxTorque()
 
@@ -4808,7 +4785,7 @@ Robotic Rotor
 
       The maximum torque the rotor can generate, in kilonewtons.
 
-      :Game Scenes: Flight
+   
 
    .. method:: float getBrakePercentage()
 
@@ -4816,7 +4793,7 @@ Robotic Rotor
 
       The percentage of braking force applied to the rotor.
 
-      :Game Scenes: Flight
+   
 
 
 
@@ -4835,7 +4812,7 @@ Robotic Servo
 
       The part object for this servo.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: boolean getLocked()
 
@@ -4843,7 +4820,7 @@ Robotic Servo
 
       Whether the servo is locked.
 
-      :Game Scenes: Flight
+   
 
    .. method:: boolean getMotorEngaged()
 
@@ -4851,7 +4828,7 @@ Robotic Servo
 
       Whether the motor is engaged.
 
-      :Game Scenes: Flight
+   
 
    .. method:: boolean getIsMoving()
 
@@ -4875,7 +4852,7 @@ RCS
 
       The part object for this RCS.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: boolean getActive()
 
@@ -4894,7 +4871,7 @@ RCS
 
       Whether the RCS thrusters are enabled.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: boolean getPitchEnabled()
 
@@ -4902,7 +4879,7 @@ RCS
 
       Whether the RCS thruster will fire when pitch control input is given.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: boolean getYawEnabled()
 
@@ -4910,7 +4887,7 @@ RCS
 
       Whether the RCS thruster will fire when yaw control input is given.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: boolean getRollEnabled()
 
@@ -4918,7 +4895,7 @@ RCS
 
       Whether the RCS thruster will fire when roll control input is given.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: boolean getForwardEnabled()
 
@@ -4926,7 +4903,7 @@ RCS
 
       Whether the RCS thruster will fire when forward control input is given.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: boolean getUpEnabled()
 
@@ -4934,7 +4911,7 @@ RCS
 
       Whether the RCS thruster will fire when up control input is given.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: boolean getRightEnabled()
 
@@ -4942,7 +4919,7 @@ RCS
 
       Whether the RCS thruster will fire when right control input is given.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: boolean getInputOverride()
 
@@ -5080,7 +5057,7 @@ RCS
       The maximum amount of thrust that can be produced by the RCS thrusters when active
       in a vacuum, in Newtons.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: float getThrustLimit()
 
@@ -5088,7 +5065,7 @@ RCS
 
       The thrust limiter of the thruster. A value between 0 and 1.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: java.util.List<Thruster> getThrusters()
 
@@ -5110,21 +5087,21 @@ RCS
 
       The vacuum specific impulse of the RCS, in seconds.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: float getKerbinSeaLevelSpecificImpulse()
 
 
       The specific impulse of the RCS at sea level on Kerbin, in seconds.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: java.util.List<String> getPropellants()
 
 
       The names of resources that the RCS consumes.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: java.util.Map<String,Float> getPropellantRatios()
 
@@ -5132,7 +5109,7 @@ RCS
       The ratios of resources that the RCS consumes. A dictionary mapping resource names
       to the ratios at which they are consumed by the RCS.
 
-      :Game Scenes: Flight
+   
 
    .. method:: boolean getHasFuel()
 
@@ -5156,7 +5133,7 @@ Sensor
 
       The part object for this sensor.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: boolean getActive()
 
@@ -5245,7 +5222,7 @@ Thruster
 
       The :meth:`Thruster.getPart()` that contains this thruster.
 
-      :Game Scenes: Flight
+   
 
    .. method:: float getThrust()
 
@@ -5261,7 +5238,7 @@ Thruster
 
       :param ReferenceFrame referenceFrame: The reference frame that the returned position vector is in.
       :returns: The position as a vector.
-      :Game Scenes: Flight
+   
 
    .. method:: org.javatuples.Triplet<Double,Double,Double> thrustDirection(ReferenceFrame referenceFrame)
 
@@ -5271,7 +5248,7 @@ Thruster
 
       :param ReferenceFrame referenceFrame: The reference frame that the returned direction is in.
       :returns: The direction as a unit vector.
-      :Game Scenes: Flight
+   
 
    .. method:: ReferenceFrame getThrustReferenceFrame()
 
@@ -5287,14 +5264,14 @@ Thruster
       * The y-axis points along the thrust direction.
       * The x-axis and z-axis are perpendicular to the thrust direction.
 
-      :Game Scenes: Flight
+   
 
    .. method:: boolean getGimballed()
 
 
       Whether the thruster is gimballed.
 
-      :Game Scenes: Flight
+   
 
    .. method:: org.javatuples.Triplet<Double,Double,Double> gimbalPosition(ReferenceFrame referenceFrame)
 
@@ -5302,7 +5279,7 @@ Thruster
 
       :param ReferenceFrame referenceFrame: The reference frame that the returned position vector is in.
       :returns: The position as a vector.
-      :Game Scenes: Flight
+   
 
    .. method:: org.javatuples.Triplet<Double,Double,Double> getGimbalAngle()
 
@@ -5318,8 +5295,7 @@ Thruster
 
       :param ReferenceFrame referenceFrame: The reference frame that the returned position vector is in.
       :returns: The position as a vector.
-      :Game Scenes: Flight
-
+   
 
       .. note::
 
@@ -5334,7 +5310,7 @@ Thruster
 
       :param ReferenceFrame referenceFrame: The reference frame that the returned direction is in.
       :returns: The direction as a unit vector.
-      :Game Scenes: Flight
+   
 
 
 
@@ -5360,14 +5336,14 @@ Undercarriage
 
       Whether the part is touching the ground.
 
-   
+      :Game Scenes: Flight
 
    .. method:: boolean getHasSuspension()
 
 
       Whether the part has suspension.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: float getSuspensionSpringStrength()
 
@@ -5375,7 +5351,7 @@ Undercarriage
       Suspension spring strength, as set in the editor.
       Throws an exception if the part has no suspension.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: float getSuspensionDamperStrength()
 
@@ -5383,7 +5359,7 @@ Undercarriage
       Suspension damper strength, as set in the editor.
       Throws an exception if the part has no suspension.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: Float getSuspensionSpring()
 
@@ -5453,8 +5429,7 @@ Undercarriage
       :math:`\mathrm{kN}`.
       Throws an exception if the part is not breakable.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -5468,7 +5443,7 @@ Undercarriage
       breaking it.
       Throws an exception if the part is not breakable.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
 
 
@@ -5558,7 +5533,7 @@ Wheel
 
       Whether the direction of the motor is inverted.
 
-   
+      :Game Scenes: Flight
 
    .. method:: float getMotorOutput()
 
@@ -5566,7 +5541,7 @@ Wheel
       The output of the motor. This is the torque currently being generated, in
       :math:`\mathrm{N \cdot m}`.
 
-   
+      :Game Scenes: Flight
 
    .. method:: boolean getTractionControlEnabled()
 
@@ -5651,7 +5626,7 @@ Wheel
 
       Whether the wheel is broken.
 
-   
+      :Game Scenes: Flight
 
    .. method:: boolean getRepairable()
 
@@ -5665,7 +5640,7 @@ Wheel
 
       Current stress on the wheel.
 
-   
+      :Game Scenes: Flight
 
    .. method:: float getStressTolerance()
 
@@ -5679,21 +5654,21 @@ Wheel
 
       Current stress on the wheel as a percentage of its stress tolerance.
 
-   
+      :Game Scenes: Flight
 
    .. method:: float getDeflection()
 
 
       Current deflection of the wheel.
 
-   
+      :Game Scenes: Flight
 
    .. method:: float getSlip()
 
 
       Current slip of the wheel.
 
-   
+      :Game Scenes: Flight
 
 
 
