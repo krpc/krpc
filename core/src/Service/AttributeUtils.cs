@@ -203,14 +203,14 @@ namespace KRPC.Service
         }
 
         /// <summary>
-        /// Get whether the given property is deprecated. The [Obsolete] attribute is read
-        /// from the property itself, falling back to the given accessor method.
+        /// Get whether the given accessor of a property is deprecated. The [Obsolete] attribute
+        /// is read from the accessor, falling back to the property.
         /// </summary>
         public static bool GetPropertyDeprecated (PropertyInfo property, MethodInfo accessor, out string reason)
         {
-            if (Reflection.HasAttribute<ObsoleteAttribute> (property))
-                return GetDeprecated (property, out reason);
-            return GetDeprecated (accessor, out reason);
+            if (Reflection.HasAttribute<ObsoleteAttribute> (accessor))
+                return GetDeprecated (accessor, out reason);
+            return GetDeprecated (property, out reason);
         }
 
         /// <summary>

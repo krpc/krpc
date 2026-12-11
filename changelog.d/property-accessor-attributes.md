@@ -6,6 +6,8 @@
   - Allow `KRPCRequiresMod` on a property accessor and on a `KRPCPropertySetter` method
   - **Breaking:** Refuse `KRPCNullable` on a property accessor, and an extension property whose
     getter and setter differ in nullability
+  - Take the reason for a property accessor's deprecation from its own `Obsolete`, in place of
+    the property's
 
 ## experimental/ksa
 
@@ -15,3 +17,5 @@
   - Allow `KRPCRequiresMod` on a property accessor and on a `KRPCPropertySetter` method
   - **Breaking:** Refuse `KRPCNullable` on a property accessor, and an extension property whose
     getter and setter differ in nullability
+  - Take the reason for a property accessor's deprecation from its own `Obsolete`, in place of
+    the property's

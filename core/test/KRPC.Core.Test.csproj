@@ -117,6 +117,7 @@
     <Compile Include="Service\ProcedureSignatureTest.cs" />
     <Compile Include="Service\ProcedureHandlerTest.cs" />
     <Compile Include="Service\ProcedureParameterTest.cs" />
+    <Compile Include="Service\PropertyAccessorsTest.cs" />
     <Compile Include="Service\RequiresModTest.cs" />
     <Compile Include="Service\ScannerTest.cs" />
     <Compile Include="Service\ServiceSignatureTest.cs" />

@@ -711,6 +711,9 @@ property's:
    * - Mods
      - :cs:attr:`KRPCRequiresMod` on the property
      - :cs:attr:`KRPCRequiresMod` on the accessor
+   * - Deprecation
+     - ``Obsolete`` on the property
+     - ``Obsolete`` on the accessor
    * - Not streamable
      - :cs:attr:`KRPCNotStreamable` on the property
      - :cs:attr:`KRPCNotStreamable` on the accessor
