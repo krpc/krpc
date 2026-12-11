@@ -1238,8 +1238,6 @@ SpaceCenter.Part.MomentOfInertia
 SpaceCenter.Part.InertiaTensor
 SpaceCenter.Part.ReferenceFrame
 SpaceCenter.Part.CenterOfMassReferenceFrame
-SpaceCenter.Part.AddForce
-SpaceCenter.Part.InstantaneousForce
 SpaceCenter.Part.Glow
 SpaceCenter.Part.AutoStrutMode
 SpaceCenter.Part.HasRealFuelsTank

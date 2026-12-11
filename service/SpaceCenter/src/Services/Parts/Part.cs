@@ -1385,41 +1385,6 @@ namespace KRPC.SpaceCenter.Services.Parts
         }
 
         /// <summary>
-        /// Exert a constant force on the part, acting at the given position.
-        /// </summary>
-        /// <returns>An object that can be used to remove or modify the force.</returns>
-        /// <param name="force">A vector pointing in the direction that the force acts,
-        /// with its magnitude equal to the strength of the force in Newtons.</param>
-        /// <param name="position">The position at which the force acts, as a vector.</param>
-        /// <param name="referenceFrame">The reference frame that the
-        /// force and position are in.</param>
-        /// <remarks>
-        /// The force is removed when the client that added it disconnects.
-        /// </remarks>
-        [Obsolete ("Use <c>Debug.AddForce</c> instead.")]
-        [KRPCMethod (GameScene = GameScene.Flight)]
-        public Force AddForce (Tuple3 force, Tuple3 position, ReferenceFrame referenceFrame)
-        {
-            return Force.Add (this, force, position, referenceFrame);
-        }
-
-        /// <summary>
-        /// Exert an instantaneous force on the part, acting at the given position.
-        /// </summary>
-        /// <param name="force">A vector pointing in the direction that the force acts,
-        /// with its magnitude equal to the strength of the force in Newtons.</param>
-        /// <param name="position">The position at which the force acts, as a vector.</param>
-        /// <param name="referenceFrame">The reference frame that the
-        /// force and position are in.</param>
-        /// <remarks>The force is applied instantaneously in a single physics update.</remarks>
-        [Obsolete ("Use <c>Debug.InstantaneousForce</c> instead.")]
-        [KRPCMethod (GameScene = GameScene.Flight)]
-        public void InstantaneousForce (Tuple3 force, Tuple3 position, ReferenceFrame referenceFrame)
-        {
-            Force.AddInstantaneous (this, force, position, referenceFrame);
-        }
-
-        /// <summary>
         /// Whether the part is glowing.
         /// </summary>
         [KRPCProperty (GameScene = GameScene.Flight)]
