@@ -197,21 +197,20 @@ namespace KRPC.SpaceCenter.Services.Parts
             set { ActuatorControlAddon.SetRCSTranslation (InternalRCS, value.ToVector ()); }
         }
 
-		/// <summary>
-		/// Whether individual thrust nozzles are controlled directly, bypassing the vessel's
-		/// normal flight controls and <see cref="InputOverride"/>. When enabled, each nozzle in <see cref="Thrusters"/>
-		/// will be overridden by its <see cref="Thruster.ThrustLevel"/> instead of automatic inputs.
-		///
-		/// The override is automatically released if the
-		/// controlling client disconnects or the vessel changes.
-		///
-		/// Requires IndividualRCS (<see cref="SpaceCenter.IndividualRCSAvailable"/>), otherwise will throw exception.
-		/// </summary>
-		[KRPCProperty]
-        public bool ThrustersOverride
-        {
-            get { return ActuatorControlAddon.GetThrusterOverride(InternalRCS); }
-            set { ActuatorControlAddon.SetThrusterOverride(InternalRCS, value); }
+        /// <summary>
+        /// Whether the thrusters are being set individually, bypassing the vessel's normal flight
+        /// controls and <see cref="InputOverride"/>. When enabled, each thruster in
+        /// <see cref="Thrusters"/> fires at its <see cref="Thruster.ThrustLevel"/>, which starts
+        /// at zero. The override is automatically released if the controlling client disconnects
+        /// or the vessel changes.
+        /// Precision mode and the axis toggles, such as <see cref="PitchEnabled"/>, do not affect
+        /// an overridden block.
+        /// </summary>
+        [KRPCProperty (GameScene = GameScene.Flight)]
+        [KRPCRequiresMod (typeof (ExternalAPI.Harmony))]
+        public bool ThrustersOverride {
+            get { return ActuatorControlAddon.GetRCSThrustersOverride (InternalRCS); }
+            set { ActuatorControlAddon.SetRCSThrustersOverride (InternalRCS, value); }
         }
 
         /// <summary>
@@ -222,8 +221,10 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// </summary>
         /// <remarks>
         /// Precision mode weakens the block, and the available torque follows it. A block
-        /// driven by <see cref="InputOverride"/> is exempt, so <see cref="OverrideWrench"/>
-        /// can report the larger torque an override reaches.
+        /// driven by <see cref="InputOverride"/> or <see cref="ThrustersOverride"/> is exempt, so
+        /// <see cref="OverrideWrench"/> can report the larger torque an override reaches.
+        /// The axis toggles, such as <see cref="PitchEnabled"/>, remove the torque in their axes,
+        /// except from a block driven by <see cref="ThrustersOverride"/>.
         /// </remarks>
         [KRPCProperty (GameScene = GameScene.Flight)]
         public AxisRange AvailableTorque {
@@ -246,8 +247,8 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// </summary>
         /// <remarks>
         /// Precision mode weakens the block, and the available force follows it. A block
-        /// driven by <see cref="InputOverride"/> is exempt, so <see cref="OverrideWrench"/>
-        /// can report the larger force an override reaches.
+        /// driven by <see cref="InputOverride"/> or <see cref="ThrustersOverride"/> is exempt, so
+        /// <see cref="OverrideWrench"/> can report the larger force an override reaches.
         /// </remarks>
         [KRPCProperty (GameScene = GameScene.Flight)]
         public AxisRange AvailableForce {
@@ -372,13 +373,14 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// The factor precision mode applies to a nozzle's thrust. The game either divides by
         /// the nozzle's lever arm about the center of mass, or scales by a fixed factor. The
         /// vessel reference frame is centered on the center of mass, so the thrust position is
-        /// the lever arm. Reading the module's own two fields keeps an overridden block, whose
-        /// install neutralizes them, at full thrust.
+        /// the lever arm. Reading the module's own two fields keeps a block with an input
+        /// override, whose install neutralizes them, at full thrust. A thruster level replaces
+        /// the demand after the game has applied the factor to it.
         /// </summary>
         double PrecisionFactor (Tuple3 direction, Tuple3 position)
         {
             var handler = FlightInputHandler.fetch;
-            if (handler == null || !handler.precisionMode)
+            if (handler == null || !handler.precisionMode || ActuatorControlAddon.GetRCSThrustersOverride (InternalRCS))
                 return 1;
             if (!InternalRCS.useLever)
                 return InternalRCS.precisionFactor;
@@ -394,6 +396,8 @@ namespace KRPC.SpaceCenter.Services.Parts
         {
             var frame = Part.Vessel.ReferenceFrame;
             var thrust = AvailableThrust;
+            // The thruster levels bypass the axis toggles
+            var allAxes = ActuatorControlAddon.GetRCSThrustersOverride (InternalRCS);
             double torqueX = 0;
             double torqueXn = 0;
             double torqueY = 0;
@@ -413,15 +417,15 @@ namespace KRPC.SpaceCenter.Services.Parts
                 var posZ = thrustPosition.Item3;
                 double torque = 0;
                 // Torque around X axis (pitch)
-                torque = InternalRCS.enablePitch ? posY * forceZ - posZ * forceY : 0d;
+                torque = allAxes || InternalRCS.enablePitch ? posY * forceZ - posZ * forceY : 0d;
                 if (torque > 0) torqueX += torque;
                 else torqueXn += -torque;
                 // Torque around Y axis (roll)
-                torque = InternalRCS.enableRoll ? posZ * forceX - posX * forceZ : 0d;
+                torque = allAxes || InternalRCS.enableRoll ? posZ * forceX - posX * forceZ : 0d;
                 if (torque > 0) torqueY += torque;
                 else torqueYn += -torque;
                 // Torque around Z axis (yaw)
-                torque = InternalRCS.enableYaw ? posX * forceY - posY * forceX : 0d;
+                torque = allAxes || InternalRCS.enableYaw ? posX * forceY - posY * forceX : 0d;
                 if (torque > 0) torqueZ += torque;
                 else torqueZn += -torque;
             }

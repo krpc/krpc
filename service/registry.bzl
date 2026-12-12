@@ -73,6 +73,7 @@ SERVICES = [
             "B9PartSwitch",
             "TweakScaleRescaled",
             "RealAntennas",
+            "Harmony",
         ],
     ),
     service(
@@ -270,18 +271,7 @@ def version(
 MODS = [
     # Dependencies, never requested on their own
 
-    # Runtime patching, which most of the mods below reference. Its absence crashes kRPC's
-    # assembly scanner at startup.
-    mod(
-        name = "Harmony",
-        repo = "KSPModdingLibs/HarmonyKSP",
-        versions = [version(
-            "2.2.1.0",
-            source = "releases/download/{version}/HarmonyKSP_{version}_for_KSP1.8%2B.zip",
-            sha256 = "51d63f6739eaf22f12ce9456adace54385520c67cc13735d5300d5aa15c79476",
-            folders = ["000_Harmony"],
-        )],
-    ),
+    # Keeps a click on a mod's window from reaching the game behind it
     mod(
         name = "ClickThroughBlocker",
         repo = "linuxgurugamer/ClickThroughBlocker",
@@ -787,6 +777,20 @@ MODS = [
             folders = ["TweakScale"],
             files = ["999_Scale_Redist.dll"],
             requires = ["Harmony"],
+        )],
+    ),
+    # Runtime patching, which SpaceCenter patches the game with. Many of the other mods reference
+    # it, and installing one of them without it crashes kRPC's assembly scanner at startup.
+    mod(
+        name = "Harmony",
+        repo = "KSPModdingLibs/HarmonyKSP",
+        assembly = "0Harmony",
+        versions = [version(
+            "2.2.1.0",
+            source = "releases/download/{version}/HarmonyKSP_{version}_for_KSP1.8%2B.zip",
+            sha256 = "51d63f6739eaf22f12ce9456adace54385520c67cc13735d5300d5aa15c79476",
+            assembly_sha256 = "19ce60ac3280f72ec1751d36a40cb7e2fece2934df8345969dc7feb83bd633e4",
+            folders = ["000_Harmony"],
         )],
     ),
 

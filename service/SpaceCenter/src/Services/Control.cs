@@ -600,7 +600,8 @@ namespace KRPC.SpaceCenter.Services
         /// </summary>
         /// <remarks>
         /// Precision mode weakens the RCS thrust that the control inputs produce. A block
-        /// driven by <see cref="Parts.RCS.InputOverride"/> is exempt.
+        /// driven by <see cref="Parts.RCS.InputOverride"/> or
+        /// <see cref="Parts.RCS.ThrustersOverride"/> is exempt.
         /// </remarks>
         [KRPCProperty]
         public bool PrecisionMode {

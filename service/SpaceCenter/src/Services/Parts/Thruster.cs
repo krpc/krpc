@@ -129,7 +129,7 @@ namespace KRPC.SpaceCenter.Services.Parts
         /// Commanded thruster level, setting it requires <see cref="RCS.ThrustersOverride"/> or
         /// <see cref="Engine.IndependentThrottle"/> to be enabled.
         ///
-        /// IndividualRCS (<see cref="SpaceCenter.IndividualRCSAvailable"/>) is required to set on RCS.
+        /// Harmony (<see cref="SpaceCenter.HarmonyAvailable"/>) is required to set on RCS.
         /// Engine works the same as <see cref="Engine.Throttle"/>.
         ///
         /// Reading returns commanded thrust level in the previous physics frame.
@@ -150,7 +150,7 @@ namespace KRPC.SpaceCenter.Services.Parts
                 if (InternalEngine)
                     InternalEngine.independentThrottlePercentage = value * 100;
                 else
-                    ActuatorControlAddon.SetRCSThruster(InternalRCS, transformIndex, value);
+                    ActuatorControlAddon.SetRCSThrusterLevel (InternalRCS, transformIndex, value);
             }
         }
 

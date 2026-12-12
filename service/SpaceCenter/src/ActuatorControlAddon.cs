@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Reflection;
 using Expansions.Missions.Adjusters;
 using KRPC.SpaceCenter.ExtensionMethods;
 using KRPC.Utils;
@@ -109,13 +108,12 @@ namespace KRPC.SpaceCenter
         }
 
         /// <summary>
-        /// Override individual RCS thrusters using IndividualRCS.
+        /// An override of the nozzles of an RCS block, which <see cref="RCSThrusterPatch"/>
+        /// applies. The levels are indexed as the module's thruster transforms.
         /// </summary>
         sealed class ThrusterEntry : ClientOwnedEntry
         {
-            // Actual type is IndividualRCS.AdjusterIndividualRCS
-            public object Adjuster;
-            public float[] ThrusterLevels;
+            public float[] Levels;
         }
 
         /// <summary>
@@ -140,7 +138,7 @@ namespace KRPC.SpaceCenter
         static readonly ClientOwnedOverrides<ModuleRCS, RCSEntry> rcs =
             new ClientOwnedOverrides<ModuleRCS, RCSEntry> (InstallRCS, ReleaseRCS, Destroyed);
         static readonly ClientOwnedOverrides<ModuleRCS, ThrusterEntry> thrusters =
-            new ClientOwnedOverrides<ModuleRCS, ThrusterEntry>(InstallThrusters, ReleaseThrusters, Destroyed);
+            new ClientOwnedOverrides<ModuleRCS, ThrusterEntry> (InstallThrusters, ReleaseThrusters, Destroyed);
         static readonly ClientOwnedOverrides<ModuleControlSurface, ControlSurfaceEntry> controlSurfaces =
             new ClientOwnedOverrides<ModuleControlSurface, ControlSurfaceEntry> (
                 InstallControlSurface, RestoreControlSurface, Destroyed);
@@ -341,53 +339,40 @@ namespace KRPC.SpaceCenter
                 entry.Adjuster.Linear = translation.Clamp (-1f, 1f);
         }
 
-        static ThrusterEntry InstallThrusters(ModuleRCS module)
+        static ThrusterEntry InstallThrusters (ModuleRCS module)
         {
-            System.Type type = System.Type.GetType("IndividualRCS.AdjusterIndividualRCS, IndividualRCS", true);
-            PropertyInfo prop = type.GetProperty("ThrusterLevels");
-            object adjuster = System.Activator.CreateInstance(type);
-
-            prop.SetValue(adjuster, new float[module.thrusterTransforms.Count]);
-            var entry = new ThrusterEntry
-            {
-                Adjuster = adjuster,
-                // So we don't have to use reflection each time it's accessed
-                ThrusterLevels = (float[])prop.GetValue(adjuster),
-            };
-
-            CacheAdd(rcsAdjusterCache, module, entry.Adjuster);
-            return entry;
+            return new ThrusterEntry { Levels = new float [module.thrusterTransforms.Count] };
         }
 
-        static void ReleaseThrusters(ModuleRCS module, ThrusterEntry entry)
+        static void ReleaseThrusters (ModuleRCS module, ThrusterEntry entry)
         {
-            if (Destroyed(module))
-                return;
-            CacheRemove(rcsAdjusterCache, module, entry.Adjuster);
+            // The patch looks the entry up on every update, so there is no state to restore
         }
 
-        internal static void SetRCSThruster(ModuleRCS module, int transformIndex, float thrusterLevel)
+        internal static bool GetRCSThrustersOverride (ModuleRCS module)
         {
-            var entry = thrusters.Own(module);
+            return thrusters.IsSet (module);
+        }
+
+        internal static void SetRCSThrustersOverride (ModuleRCS module, bool enabled)
+        {
+            thrusters.Set (module, enabled);
+        }
+
+        /// <summary>
+        /// The level of each nozzle of the module, or null if its thrusters are not overridden.
+        /// </summary>
+        internal static float[] GetRCSThrusterLevels (ModuleRCS module)
+        {
+            var entry = thrusters.Get (module);
+            return entry != null ? entry.Levels : null;
+        }
+
+        internal static void SetRCSThrusterLevel (ModuleRCS module, int index, float level)
+        {
+            var entry = thrusters.Own (module);
             if (entry != null)
-            {
-                entry.ThrusterLevels[transformIndex] = thrusterLevel.Clamp(0f, 1f);
-            }
-        }
-
-        internal static bool GetThrusterOverride(ModuleRCS module)
-        {
-            return thrusters.IsSet(module);
-        }
-
-        internal static void SetThrusterOverride(ModuleRCS module, bool enabled)
-        {
-            if (!KRPC.SpaceCenter.Services.SpaceCenter.IndividualRCSAvailable)
-            {
-                throw new InvalidOperationException("IndividualRCS is required to override RCS thrusters");
-            }
-
-            thrusters.Set(module, enabled);
+                entry.Levels [index] = level.Clamp (0f, 1f);
         }
 
         static ControlSurfaceEntry InstallControlSurface (ModuleControlSurface module)
