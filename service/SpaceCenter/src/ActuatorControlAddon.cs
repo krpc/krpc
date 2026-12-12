@@ -368,6 +368,12 @@ namespace KRPC.SpaceCenter
             return entry != null ? entry.Levels : null;
         }
 
+        internal static float GetRCSThrusterLevel (ModuleRCS module, int index)
+        {
+            var levels = GetRCSThrusterLevels (module);
+            return levels != null ? levels [index] : 0f;
+        }
+
         internal static void SetRCSThrusterLevel (ModuleRCS module, int index, float level)
         {
             var entry = thrusters.Own (module);

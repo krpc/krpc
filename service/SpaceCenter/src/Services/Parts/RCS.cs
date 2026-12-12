@@ -214,6 +214,14 @@ namespace KRPC.SpaceCenter.Services.Parts
         }
 
         /// <summary>
+        /// The thrust level at or below which a thruster does not fire, between 0 and 1.
+        /// </summary>
+        [KRPCProperty]
+        public float MinThrustLevel {
+            get { return InternalRCS.EPSILON; }
+        }
+
+        /// <summary>
         /// The available torque, in <unit>N.m</unit>, that can be produced by this RCS,
         /// in the positive and negative pitch, roll and yaw axes of the vessel. These axes
         /// correspond to the coordinate axes of the <see cref="Vessel.ReferenceFrame"/>.
