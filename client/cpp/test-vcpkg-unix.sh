@@ -1,7 +1,7 @@
 #!/bin/bash
 # Test installing the kRPC C++ client via vcpkg overlay port.
 # Builds the release archive with Bazel, or uses a provided archive.
-# Usage: test-vcpkg.sh [/path/to/krpc-cpp-VERSION.zip]
+# Usage: test-vcpkg-unix.sh [/path/to/krpc-cpp-VERSION.zip]
 # Requires: VCPKG_ROOT environment variable pointing to a vcpkg installation.
 set -e
 set -o pipefail
@@ -36,16 +36,18 @@ fi
 version_semver=$(echo "$version" | grep -oE '^[0-9]+\.[0-9]+\.[0-9]+')
 
 # Create a temporary overlay port that points to the local archive
-sha512=$(sha512sum "$archive" | awk '{print $1}')
+sha512=$(shasum -a 512 "$archive" | awk '{print $1}')
 tmpport=$(mktemp -d)
 trap 'rm -rf "$tmpport"' EXIT
 cp "$scriptroot/vcpkg-port/"* "$tmpport/"
-sed -i \
+# GNU and BSD sed both take an attached backup suffix, which we then remove
+sed -i.orig \
   -e "s|URLS \"https://[^\"]*\"|URLS \"file://${archive}\"|" \
   -e "s|FILENAME \"krpc-cpp-[^\"]*\"|FILENAME \"krpc-cpp-$version.zip\"|" \
   -e "s|SHA512 0|SHA512 $sha512|" \
   "$tmpport/portfile.cmake"
-sed -i "s/\"version\": \"[^\"]*\"/\"version\": \"$version_semver\"/" "$tmpport/vcpkg.json"
+sed -i.orig "s/\"version\": \"[^\"]*\"/\"version\": \"$version_semver\"/" "$tmpport/vcpkg.json"
+rm "$tmpport"/*.orig
 
 # Install via the overlay port into a local directory
 out=$(pwd)/bazel-bin/client/cpp/test-vcpkg
@@ -60,4 +62,4 @@ cmake -S "$scriptroot/test-consumer" -B "$out/consumer" \
   "-DCMAKE_TOOLCHAIN_FILE=$toolchain" \
   "-DVCPKG_INSTALLED_DIR=$out/vcpkg_installed" \
   -DCMAKE_BUILD_TYPE=Release
-cmake --build "$out/consumer" --parallel "$(nproc)"
+cmake --build "$out/consumer" --parallel "$(getconf _NPROCESSORS_ONLN)"

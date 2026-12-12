@@ -5,7 +5,7 @@
 #   system) a system-installed nanopb
 #   fetch)  nanopb fetched via FetchContent (KRPC_FETCH_DEPS=ON)
 # Each is followed by a consumer test using find_package(krpc_cnano CONFIG REQUIRED).
-# Usage: test-cmake-linux.sh ARCHIVE [SCENARIO]  (default: run all)
+# Usage: test-cmake-unix.sh ARCHIVE [SCENARIO]  (default: run all)
 set -e
 set -o pipefail
 set -x
@@ -13,7 +13,7 @@ set -o functrace
 
 scenarios="system fetch"
 
-archive="$(realpath "${1:?Usage: test-cmake-linux.sh ARCHIVE [$(echo $scenarios | tr ' ' '|')]}")"
+archive="$(realpath "${1:?Usage: test-cmake-unix.sh ARCHIVE [$(echo $scenarios | tr ' ' '|')]}")"
 scenario="${2:-all}"
 
 scriptroot="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
@@ -54,7 +54,7 @@ function build_install {
   local log_file=$3
   shift 3
   cmake_configure "$build_dir" "$install_dir" "$log_file" "$@"
-  cmake --build "$build_dir" --parallel $(nproc)
+  cmake --build "$build_dir" --parallel "$(getconf _NPROCESSORS_ONLN)"
   cmake --install "$build_dir"
 }
 
@@ -86,7 +86,7 @@ function consumer_test {
   cmake -S "$scriptroot/test-consumer" -B "$build_dir" \
     -DCMAKE_PREFIX_PATH="$install_dir" \
     -DCMAKE_BUILD_TYPE=Release
-  cmake --build "$build_dir" --parallel $(nproc)
+  cmake --build "$build_dir" --parallel "$(getconf _NPROCESSORS_ONLN)"
 }
 
 # Build, install and consume the library for one scenario, named for how nanopb is provided
