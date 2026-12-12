@@ -362,6 +362,8 @@ C# client
 
   * Hide the API that generated code calls, such as ``Connection.Invoke``, ``Encoder`` and ``Decoder``, from IntelliSense (:issue:`1484`)
 
+* Fix a stream value that arrives during a callback's first call being dropped when the stream ends soon after (:issue:`1503`)
+* Fix a wait on a stream skipping a value when values arrive quickly (:issue:`1503`)
 
 
 C++ client
@@ -382,6 +384,8 @@ C++ client
   * :breaking:`Breaking` Return a ``CallTemplate`` from the ``_call_template`` functions, in place of the ``ProcedureCall`` message (:issue:`1486`)
   * :breaking:`Breaking` Take a ``Procedure``, which ``Call<T>`` and ``CallTemplate`` derive, in ``KRPC::Expression::call`` and ``call_with_arguments``. ``Call<T>`` no longer converts to the message (:issue:`1486`)
 
+* Fix a stream value that arrives during a callback's first call being dropped when the stream ends soon after (:issue:`1503`)
+* Fix a wait on a stream skipping a value when values arrive quickly (:issue:`1503`)
 
 
 Java client
@@ -402,6 +406,8 @@ Java client
   * :breaking:`Breaking` Take a ``Procedure``, which ``Call`` and ``CallTemplate`` extend, in ``KRPC.Expression.call`` and ``callWithArguments`` (:issue:`1486`)
 
 * :breaking:`Breaking` Stop accepting the connection as the first argument to ``addStream`` and ``getCall`` for a static method (:issue:`1502`)
+* Fix a stream value that arrives during a callback's first call being dropped when the stream ends soon after (:issue:`1503`)
+* Fix a wait on a stream skipping a value when values arrive quickly (:issue:`1503`)
 
 
 JavaScript client
@@ -471,6 +477,9 @@ Python client
   * :breaking:`Breaking` Take a ``Procedure``, which ``Call`` and ``CallTemplate`` derive from, in ``KRPC.Expression.call`` and ``call_with_arguments`` (:issue:`1486`)
 
 * :breaking:`Breaking` Remove ``Connection.stream``. Use ``add_stream`` in a ``with`` statement (:issue:`1502`)
+* Fix a stream value that arrives during a callback's first call being dropped when the stream ends soon after (:issue:`1503`)
+* Fix closing a connection on macOS hanging while streams are open (:issue:`1503`)
+* Fix a wait on a stream skipping a value when values arrive quickly (:issue:`1503`)
 
 
 krpctools

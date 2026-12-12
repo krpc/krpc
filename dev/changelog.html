@@ -900,6 +900,8 @@
 <li><p>Hide the API that generated code calls, such as <code class="docutils literal notranslate"><span class="pre">Connection.Invoke</span></code>, <code class="docutils literal notranslate"><span class="pre">Encoder</span></code> and <code class="docutils literal notranslate"><span class="pre">Decoder</span></code>, from IntelliSense (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1484">#1484</a>)</p></li>
 </ul>
 </li>
+<li><p>Fix a stream value that arrives during a callback’s first call being dropped when the stream ends soon after (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1503">#1503</a>)</p></li>
+<li><p>Fix a wait on a stream skipping a value when values arrive quickly (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1503">#1503</a>)</p></li>
 </ul>
 </section>
 <section id="id1">
@@ -922,6 +924,8 @@
 <li><p><span class="changelog-marker breaking">Breaking</span> Take a <code class="docutils literal notranslate"><span class="pre">Procedure</span></code>, which <code class="docutils literal notranslate"><span class="pre">Call&lt;T&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">CallTemplate</span></code> derive, in <code class="docutils literal notranslate"><span class="pre">KRPC::Expression::call</span></code> and <code class="docutils literal notranslate"><span class="pre">call_with_arguments</span></code>. <code class="docutils literal notranslate"><span class="pre">Call&lt;T&gt;</span></code> no longer converts to the message (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1486">#1486</a>)</p></li>
 </ul>
 </li>
+<li><p>Fix a stream value that arrives during a callback’s first call being dropped when the stream ends soon after (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1503">#1503</a>)</p></li>
+<li><p>Fix a wait on a stream skipping a value when values arrive quickly (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1503">#1503</a>)</p></li>
 </ul>
 </section>
 <section id="java-client">
@@ -944,6 +948,8 @@
 </ul>
 </li>
 <li><p><span class="changelog-marker breaking">Breaking</span> Stop accepting the connection as the first argument to <code class="docutils literal notranslate"><span class="pre">addStream</span></code> and <code class="docutils literal notranslate"><span class="pre">getCall</span></code> for a static method (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1502">#1502</a>)</p></li>
+<li><p>Fix a stream value that arrives during a callback’s first call being dropped when the stream ends soon after (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1503">#1503</a>)</p></li>
+<li><p>Fix a wait on a stream skipping a value when values arrive quickly (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1503">#1503</a>)</p></li>
 </ul>
 </section>
 <section id="javascript-client">
@@ -1017,6 +1023,9 @@
 </ul>
 </li>
 <li><p><span class="changelog-marker breaking">Breaking</span> Remove <code class="docutils literal notranslate"><span class="pre">Connection.stream</span></code>. Use <code class="docutils literal notranslate"><span class="pre">add_stream</span></code> in a <code class="docutils literal notranslate"><span class="pre">with</span></code> statement (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1502">#1502</a>)</p></li>
+<li><p>Fix a stream value that arrives during a callback’s first call being dropped when the stream ends soon after (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1503">#1503</a>)</p></li>
+<li><p>Fix closing a connection on macOS hanging while streams are open (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1503">#1503</a>)</p></li>
+<li><p>Fix a wait on a stream skipping a value when values arrive quickly (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1503">#1503</a>)</p></li>
 </ul>
 </section>
 <section id="krpctools">
