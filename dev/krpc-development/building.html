@@ -657,6 +657,20 @@ common:windows "--repo_env=BAZEL_SH=D:/Git/usr/bin/bash.exe"
 <p>Under Git Bash, set <code class="docutils literal notranslate"><span class="pre">MSYS2_ARG_CONV_EXCL=&quot;*&quot;</span></code>. Without it, Git Bash rewrites <code class="docutils literal notranslate"><span class="pre">//core:test</span></code> into
 the path <code class="docutils literal notranslate"><span class="pre">/core:test</span></code>.</p>
 </section>
+<section id="macos">
+<h3>macOS<a class="headerlink" href="#macos" title="Link to this heading">#</a></h3>
+<p>Install Bazel with <code class="docutils literal notranslate"><span class="pre">brew</span> <span class="pre">install</span> <span class="pre">bazelisk</span></code>. Bazel skips the targets that need Linux, or a
+binary the build pins for Linux and Windows only: the serial IO tests, clang-tidy, clang-format
+and the Python lock file check. The pinned Doxygen is for Apple silicon, so an Intel Mac also skips
+the targets that need it.</p>
+<p>The protoc that compiles the mod’s protocol buffers has no Apple silicon release, so it runs
+under Rosetta:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>softwareupdate<span class="w"> </span>--install-rosetta<span class="w"> </span>--agree-to-license
+</pre></div>
+</div>
+<p>The C and C++ clients build with the LLVM toolchain that Bazel downloads. Pass
+<code class="docutils literal notranslate"><span class="pre">--config=xcode</span></code> to build them with Xcode’s clang, as the CI builds do.</p>
+</section>
 </section>
 <section id="building">
 <h2>Building<a class="headerlink" href="#building" title="Link to this heading">#</a></h2>
@@ -817,6 +831,7 @@ bazel<span class="w"> </span><span class="nb">test</span><span class="w"> </span
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#requirements">Requirements</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#windows">Windows</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#macos">macOS</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#building">Building</a></li>
