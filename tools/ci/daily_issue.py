@@ -2,7 +2,8 @@
 
 A failed daily run opens an issue assigned to the maintainer, and each later
 failed run comments on it. The first daily run that passes closes it. GitHub
-emails the assignee for each of these.
+emails the assignee for each of these. A run whose only failures are jobs
+GitHub found no runner for, as happens to macOS jobs, posts nothing.
 
 Usage: daily_issue.py --repo OWNER/NAME --run ID --sha SHA --result RESULT
 
@@ -22,6 +23,8 @@ from gh_cli import BOT, MAINTAINER, gh, gh_create, gh_lines
 MARKER = "<!-- daily-failure -->"
 TITLE = "Daily CI run failed"
 LABELS = ["bug", "build"]
+# The annotation of a job GitHub cancelled for want of a runner
+NO_RUNNER = "was not acquired by Runner"
 
 Gh = Callable[..., str]
 
@@ -33,6 +36,22 @@ class Job:
     name: str
     conclusion: str
     url: str
+    no_runner: bool = False
+
+
+def got_no_runner(repo: str, job: dict, api: Gh = gh) -> bool:
+    """Whether GitHub cancelled the job as it found no runner for it."""
+    if job["conclusion"] != "cancelled" or job["runner_name"]:
+        return False
+    # A job's id is also the id of its check run
+    annotations = gh_lines(
+        "api",
+        f"repos/{repo}/check-runs/{job['id']}/annotations",
+        "--jq",
+        ".[] | {message}",
+        api=api,
+    )
+    return any(NO_RUNNER in a["message"] for a in annotations)
 
 
 def failed_jobs(repo: str, run_id: str, api: Gh = gh) -> list[Job]:
@@ -42,7 +61,7 @@ def failed_jobs(repo: str, run_id: str, api: Gh = gh) -> list[Job]:
         "--paginate",
         f"repos/{repo}/actions/runs/{run_id}/jobs",
         "--jq",
-        ".jobs[] | {name, conclusion, html_url}",
+        ".jobs[] | {id, name, conclusion, html_url, runner_name}",
         api=api,
     )
     # The jobs of a called workflow are named after the calling job, as in "ci / test-core"
@@ -54,7 +73,14 @@ def failed_jobs(repo: str, run_id: str, api: Gh = gh) -> list[Job]:
             and name != GATE
             and job["conclusion"] in ("failure", "cancelled")
         ):
-            found.append(Job(name, job["conclusion"], job["html_url"]))
+            found.append(
+                Job(
+                    name,
+                    job["conclusion"],
+                    job["html_url"],
+                    got_no_runner(repo, job, api),
+                )
+            )
     return found
 
 
@@ -86,12 +112,17 @@ def job_lines(jobs: list[Job]) -> str:
     """The list of the jobs that did not pass."""
     if not jobs:
         return "No job of ci failed.\n"
-    lines = [
-        f"- [{job.name}]({job.url})"
-        + (" (cancelled)" if job.conclusion == "cancelled" else "")
-        for job in jobs
-    ]
+    lines = [f"- [{job.name}]({job.url}){job_note(job)}" for job in jobs]
     return "Jobs that did not pass:\n\n" + "\n".join(lines) + "\n"
+
+
+def job_note(job: Job) -> str:
+    """The note after a job that did not fail outright."""
+    if job.no_runner:
+        return " (no runner)"
+    if job.conclusion == "cancelled":
+        return " (cancelled)"
+    return ""
 
 
 def report(repo: str, run_id: str, sha: str, result: str, api: Gh = gh) -> str:
@@ -114,11 +145,11 @@ def report(repo: str, run_id: str, sha: str, result: str, api: Gh = gh) -> str:
             stdin=json.dumps({"state": "closed", "state_reason": "completed"}),
         )
         return f"passed, closed #{number}"
-    body = (
-        run_line(repo, run_id, sha, "failed")
-        + "\n\n"
-        + job_lines(failed_jobs(repo, run_id, api))
-    )
+    jobs = failed_jobs(repo, run_id, api)
+    # A job with no runner says nothing of the code, and the next run repeats it
+    if jobs and all(job.no_runner for job in jobs):
+        return "failed for want of runners only, posted nothing"
+    body = run_line(repo, run_id, sha, "failed") + "\n\n" + job_lines(jobs)
     if number is not None:
         gh_create(f"repos/{repo}/issues/{number}/comments", {"body": body}, api=api)
         return f"failed, commented on #{number}"
