@@ -6,6 +6,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Queue;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.ReentrantLock;
 import java.util.function.Consumer;
@@ -51,6 +53,11 @@ class StreamImpl {
   // The ending as a thread holding the condition reads it. An ending from the server reaches the
   // holder when its waiters are woken, as a value does.
   private volatile Exception announcedEnding = null;
+  // The threads waiting on the condition, and a count of those the last announce woke that have
+  // not taken it back yet. Changed with the condition held.
+  private int waiters = 0;
+  private CountDownLatch woken = new CountDownLatch(0);
+  private long wakes = 0;
   // Whether a remove or a close ended the stream, which discards an unseen firing
   private volatile boolean endedByClient = false;
   private float rate = 0;
@@ -123,7 +130,7 @@ class StreamImpl {
     if (!getUpdated()) {
       synchronized (condition) {
         while (!announced && ending == null) {
-          Stream.waitOn(condition, 0);
+          waitOnCondition(0);
         }
       }
     }
@@ -232,11 +239,67 @@ class StreamImpl {
     }
   }
 
-  /** Announces a stored value to waiters, and wakes them. */
+  /**
+   * Announces a stored value to waiters, and wakes them, once the waiters the last announce woke
+   * have taken the condition back. The condition is free while this waits for them, so that a close
+   * can stop the wait.
+   */
   void announce(Object value, long version) {
-    synchronized (condition) {
-      announceLocked(value, version);
-      condition.notifyAll();
+    boolean interrupted = false;
+    while (true) {
+      CountDownLatch pending;
+      synchronized (condition) {
+        if (woken.getCount() == 0 || interrupted || manager.isCloseRequested()) {
+          announceLocked(value, version);
+          if (waiters > 0) {
+            wakes++;
+            woken = new CountDownLatch(waiters);
+          }
+          condition.notifyAll();
+          break;
+        }
+        pending = woken;
+      }
+      try {
+        pending.await(50, TimeUnit.MILLISECONDS);
+      } catch (InterruptedException exn) {
+        interrupted = true;
+      }
+    }
+    if (interrupted) {
+      Thread.currentThread().interrupt();
+    }
+  }
+
+  /**
+   * Waits on the condition, which the caller holds, until notified or the deadline passes. Returns
+   * false if the deadline had passed on entry. A deadline of zero waits indefinitely.
+   */
+  boolean waitOnCondition(long deadline) {
+    long generation = wakes;
+    waiters++;
+    try {
+      if (deadline == 0) {
+        condition.wait();
+        return true;
+      }
+      long remaining = deadline - System.nanoTime();
+      if (remaining <= 0) {
+        return false;
+      }
+      condition.wait(remaining / 1000000, (int) (remaining % 1000000));
+      return true;
+    } catch (InterruptedException exn) {
+      Thread.currentThread().interrupt();
+      CancellationException cancelled = new CancellationException("Wait was interrupted");
+      cancelled.initCause(exn);
+      throw cancelled;
+    } finally {
+      waiters--;
+      // The last woken waiter to take the condition back lets the next value through
+      if (generation != wakes) {
+        woken.countDown();
+      }
     }
   }
 
@@ -376,6 +439,13 @@ class StreamImpl {
     boolean interrupted = false;
     try {
       while (true) {
+        // Checked before each wait for the lock, as the first call can return during the wait
+        synchronized (updateLock) {
+          if (callback.adding) {
+            callback.missed.add(new Missed(version, value));
+            return false;
+          }
+        }
         try {
           if (callback.lock.tryLock(CALLBACK_LOCK_MILLISECONDS, TimeUnit.MILLISECONDS)) {
             return true;
@@ -385,12 +455,6 @@ class StreamImpl {
         }
         if (manager.isCloseRequested()) {
           return false;
-        }
-        synchronized (updateLock) {
-          if (callback.adding) {
-            callback.missed.add(new Missed(version, value));
-            return false;
-          }
         }
       }
     } finally {

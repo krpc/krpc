@@ -28,6 +28,13 @@ namespace KRPC.Client
         volatile bool endedByClient;
         volatile bool updated;
         float rate = 0;
+        // The threads waiting on the condition, and those an announce woke that have not
+        // taken it back yet. Changed under the condition.
+        int waiters;
+        int woken;
+        long wakes;
+        // Set while no woken thread is still to take the condition back
+        readonly ManualResetEventSlim handedOver = new ManualResetEventSlim (true);
 
         public StreamImpl (Connection connection, ulong id,
                            TypeSpec returnType, object updateLock)
@@ -152,6 +159,23 @@ namespace KRPC.Client
         public long AnnouncedVersion { get; private set; }
 
         /// <summary>
+        /// Whether the waiters the last announce woke have all taken the condition back. Read
+        /// with the condition held.
+        /// </summary>
+        public bool HandedOver {
+            get { return woken == 0; }
+        }
+
+        /// <summary>
+        /// Wait a short time for the woken waiters to take the condition back. Called without
+        /// the condition held.
+        /// </summary>
+        public void AwaitHandover ()
+        {
+            handedOver.Wait (50);
+        }
+
+        /// <summary>
         /// Announce a stored value to waiters, with the condition held.
         /// </summary>
         public void Announce (object value, long version)
@@ -241,16 +265,43 @@ namespace KRPC.Client
             while (!done ()) {
                 ThrowIfEnded ();
                 if (timer == null) {
-                    Monitor.Wait (condition);
+                    WaitOnCondition (Timeout.Infinite);
                     continue;
                 }
                 // The timeout is a deadline, so a wake with nothing new waits for the remainder
                 var remaining = timeout * 1000.0 - timer.Elapsed.TotalMilliseconds;
                 if (remaining <= 0)
                     return false;
-                Monitor.Wait (condition, (int)Math.Min (Math.Ceiling (remaining), int.MaxValue));
+                WaitOnCondition ((int)Math.Min (Math.Ceiling (remaining), int.MaxValue));
             }
             return true;
+        }
+
+        void WaitOnCondition (int timeout)
+        {
+            var generation = wakes;
+            waiters++;
+            try {
+                Monitor.Wait (condition, timeout);
+            } finally {
+                waiters--;
+                // The last woken waiter to take the condition back lets the next value through
+                if (generation != wakes && woken > 0 && --woken == 0)
+                    handedOver.Set ();
+            }
+        }
+
+        /// <summary>
+        /// Wake the threads waiting on the condition, with it held.
+        /// </summary>
+        public void WakeWaiters ()
+        {
+            if (waiters > 0) {
+                wakes++;
+                woken = waiters;
+                handedOver.Reset ();
+            }
+            Monitor.PulseAll (condition);
         }
 
         /// <summary>
@@ -417,17 +468,19 @@ namespace KRPC.Client
         /// the value is queued for the adding thread or the connection is closing.
         /// </summary>
         bool EnterOnDispatcherThread (Callback callback, long version, object value) {
-            while (!Monitor.TryEnter (callback, 10)) {
-                if (connection.StreamManager.CloseRequested)
-                    return false;
+            while (true) {
+                // Checked before each wait for the lock, as the first call can return during the wait
                 lock (updateLock) {
                     if (callback.Adding) {
                         callback.Missed.Enqueue (new KeyValuePair<long, object> (version, value));
                         return false;
                     }
                 }
+                if (Monitor.TryEnter (callback, 10))
+                    return true;
+                if (connection.StreamManager.CloseRequested)
+                    return false;
             }
-            return true;
         }
 
         /// <summary>

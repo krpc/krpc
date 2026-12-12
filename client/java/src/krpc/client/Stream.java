@@ -1,6 +1,5 @@
 package krpc.client;
 
-import java.util.concurrent.CancellationException;
 import java.util.function.Consumer;
 import krpc.schema.KRPC.ProcedureCall;
 import krpc.schema.KRPC.Type;
@@ -112,7 +111,7 @@ public class Stream<T> implements Comparable<Stream<T>>, AutoCloseable {
         return true;
       }
       stream.throwIfEnded();
-      if (!waitOn(stream.getCondition(), deadline)) {
+      if (!stream.waitOnCondition(deadline)) {
         return false;
       }
     }
@@ -134,30 +133,6 @@ public class Stream<T> implements Comparable<Stream<T>>, AutoCloseable {
     // Zero is reserved for no deadline
     long deadline = System.nanoTime() + (long) (timeout * 1e9);
     return deadline == 0 ? 1 : deadline;
-  }
-
-  /**
-   * Waits on a condition the caller holds, until notified or the deadline passes. Returns false
-   * if the deadline had passed on entry. A deadline of zero waits indefinitely.
-   */
-  static boolean waitOn(Object condition, long deadline) {
-    try {
-      if (deadline == 0) {
-        condition.wait();
-        return true;
-      }
-      long remaining = deadline - System.nanoTime();
-      if (remaining <= 0) {
-        return false;
-      }
-      condition.wait(remaining / 1000000, (int) (remaining % 1000000));
-      return true;
-    } catch (InterruptedException exn) {
-      Thread.currentThread().interrupt();
-      CancellationException cancelled = new CancellationException("Wait was interrupted");
-      cancelled.initCause(exn);
-      throw cancelled;
-    }
   }
 
   /**

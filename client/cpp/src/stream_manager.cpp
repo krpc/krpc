@@ -292,12 +292,23 @@ bool StreamManager::lock(RecursiveMutex* mutex) {
   return true;
 }
 
+bool StreamManager::lock_to_announce(StreamImpl* stream) {
+  auto& mutex = stream->get_condition_mutex();
+  while (lock(&mutex)) {
+    if (stream->is_handed_over() || close_requested) return true;
+    mutex.unlock();
+    stream->await_handover();
+  }
+  return false;
+}
+
 void StreamManager::apply(const std::vector<Change>& changes, const Callbacks& update_callbacks) {
   for (const auto& change : changes) {
     const auto& stream = change.stream;
     detail::reach_race_point(change.ending ? RacePoint::stream_ending : RacePoint::stream_value,
                              -1);
-    bool locked = lock(&stream->get_condition_mutex());
+    bool locked =
+        change.ending ? lock(&stream->get_condition_mutex()) : lock_to_announce(stream.get());
     if (locked) {
       std::lock_guard<RecursiveMutex> held(stream->get_condition_mutex(), std::adopt_lock);
       if (change.ending)

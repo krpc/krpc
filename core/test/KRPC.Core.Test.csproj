@@ -152,6 +152,7 @@
     <Compile Include="Utils\SettingsFileTest.cs" />
     <Compile Include="Utils\SettleDetectorTest.cs" />
     <Compile Include="Utils\TextTest.cs" />
+    <Compile Include="Utils\TimedWaitsTest.cs" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Service\KRPC\" />

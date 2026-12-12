@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.Globalization;
 using System.Threading;
 using KRPC;
+using KRPC.Utils;
 
 namespace TestServer
 {
@@ -112,15 +113,22 @@ namespace TestServer
             }
         }
 
+        // A sleep, as a timed wait that always runs to its timeout
+        static readonly Func<int, bool> sleep = ms => {
+            Thread.Sleep (ms);
+            return false;
+        };
+
         // Sleep most of the remaining time, so that the process does not burn a core during
-        // profiling and benchmarks, then spin to the end
+        // profiling and benchmarks, then spin to the end. Where timed waits wake late, spin
+        // all of it.
         static void WaitUntil (long end)
         {
             var remaining = end - Stopwatch.GetTimestamp ();
-            if (remaining > Stopwatch.Frequency / 1000) {
+            if (!TimedWaits.Shared.Spin && remaining > Stopwatch.Frequency / 1000) {
                 var sleepMs = (int)(remaining * 1000L / Stopwatch.Frequency) - 1;
                 if (sleepMs > 0)
-                    Thread.Sleep (sleepMs);
+                    TimedWaits.Shared.Block (sleep, sleepMs);
             }
             while (Stopwatch.GetTimestamp () < end) {
             }
