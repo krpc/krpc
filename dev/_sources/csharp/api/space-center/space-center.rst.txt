@@ -578,6 +578,12 @@ Service
 
    
 
+   .. property:: bool HarmonyAvailable { get; }
+
+      Whether Harmony is installed, and kRPC has patched the game with it.
+
+   
+
    .. property:: System.Collections.Generic.IList<CrewMember> Kerbals { get; }
 
       The Kerbals in the roster.

@@ -381,7 +381,8 @@ Control
       .. note::
 
          Precision mode weakens the RCS thrust that the control inputs produce. A block
-         driven by :prop:`RCS.InputOverride` is exempt.
+         driven by :prop:`RCS.InputOverride` or
+         :prop:`RCS.ThrustersOverride` is exempt.
 
    .. property:: float Forward { get; set; }
 

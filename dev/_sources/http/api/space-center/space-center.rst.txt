@@ -832,6 +832,16 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
 
 
 
+.. http:get:: /space-center/harmony-available
+
+   Whether Harmony is installed, and kRPC has patched the game with it.
+
+
+   :resjson bool value:
+
+
+
+
 .. http:get:: /space-center/kerbals
 
    The Kerbals in the roster.

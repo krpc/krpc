@@ -449,7 +449,8 @@ Control
       .. note::
 
          Precision mode weakens the RCS thrust that the control inputs produce. A block
-         driven by :attr:`RCS.input_override` is exempt.
+         driven by :attr:`RCS.input_override` or
+         :attr:`RCS.thrusters_override` is exempt.
 
    .. attribute:: forward
 

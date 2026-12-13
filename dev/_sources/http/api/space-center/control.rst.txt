@@ -963,7 +963,8 @@ object takes the identifier as ``(id)``.
    .. note::
 
       Precision mode weakens the RCS thrust that the control inputs produce. A block
-      driven by :http:get:`/space-center/rcs/(id)/input-override` is exempt.
+      driven by :http:get:`/space-center/rcs/(id)/input-override` or
+      :http:get:`/space-center/rcs/(id)/thrusters-override` is exempt.
 
 
    :param id: The identifier of the :ref:`Control <http-SpaceCenter.Control>` object.
@@ -982,7 +983,8 @@ object takes the identifier as ``(id)``.
    .. note::
 
       Precision mode weakens the RCS thrust that the control inputs produce. A block
-      driven by :http:get:`/space-center/rcs/(id)/input-override` is exempt.
+      driven by :http:get:`/space-center/rcs/(id)/input-override` or
+      :http:get:`/space-center/rcs/(id)/thrusters-override` is exempt.
 
 
    :param id: The identifier of the :ref:`Control <http-SpaceCenter.Control>` object.

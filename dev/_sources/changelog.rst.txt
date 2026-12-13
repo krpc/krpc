@@ -240,6 +240,9 @@ SpaceCenter service
 * Fix ``Engine.ThrustReversed`` and ``ToggleThrustReversal`` also reversing the symmetry counterparts of a KerbalActuators propeller (:issue:`1501`)
 * :breaking:`Breaking` Remove ``Orbit.OrbitalSpeed``, ``Orbit.OrbitalSpeedAt`` and ``Orbit.OrbitalEnergy``. Use ``Orbit.Speed``, ``Orbit.SpeedAt`` and ``Orbit.SpecificEnergy`` (:issue:`1502`)
 * :breaking:`Breaking` Remove ``Part.AddForce`` and ``Part.InstantaneousForce``. Use ``Debug.AddForce`` and ``Debug.InstantaneousForce`` (:issue:`1502`)
+* Add ``RCS.ThrustersOverride`` and ``Thruster.ThrustLevel``, which set the thrust of each thruster of an RCS block and need the Harmony mod (:issue:`1506`)
+* Add ``RCS.MinThrustLevel``, the level at or below which a thruster does not fire (:issue:`1506`)
+* Add ``SpaceCenter.HarmonyAvailable`` (:issue:`1506`)
 * Crew
 
   * Make ``CrewMember.EVA`` throw at once with the reason when the game fails to spawn the kerbal

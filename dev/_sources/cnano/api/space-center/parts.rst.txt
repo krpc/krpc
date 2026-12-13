@@ -5425,6 +5425,27 @@ RCS
          The block ignores the component for an axis it is disabled for, such as right when
          :func:`krpc_SpaceCenter_RCS_RightEnabled` is ``false``.
 
+   .. function:: krpc_error_t krpc_SpaceCenter_RCS_ThrustersOverride(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_RCS_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_RCS_set_ThrustersOverride(krpc_connection_t connection, krpc_SpaceCenter_RCS_t instance, bool value)
+
+      Whether the thrusters are being set individually, bypassing the vessel's normal flight
+      controls and :func:`krpc_SpaceCenter_RCS_InputOverride`. When enabled, each thruster in
+      :func:`krpc_SpaceCenter_RCS_Thrusters` fires at its :func:`krpc_SpaceCenter_Thruster_ThrustLevel`, which starts
+      at zero. The override is automatically released if the controlling client disconnects
+      or the vessel changes.
+      Precision mode and the axis toggles, such as :func:`krpc_SpaceCenter_RCS_PitchEnabled`, do not affect
+      an overridden block.
+
+      :Game Scenes: Flight
+
+      :Requires: |mod Harmony|
+
+   .. function:: krpc_error_t krpc_SpaceCenter_RCS_MinThrustLevel(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_RCS_t instance)
+
+      The thrust level at or below which a thruster does not fire, between 0 and 1.
+
+   
+
    .. function:: krpc_error_t krpc_SpaceCenter_RCS_AvailableTorque(krpc_connection_t connection, krpc_SpaceCenter_AxisRange_t * returnValue, krpc_SpaceCenter_RCS_t instance)
 
       The available torque, in :math:`\mathrm{N \cdot m}`, that can be produced by this RCS,
@@ -5438,8 +5459,10 @@ RCS
       .. note::
 
          Precision mode weakens the block, and the available torque follows it. A block
-         driven by :func:`krpc_SpaceCenter_RCS_InputOverride` is exempt, so :func:`krpc_SpaceCenter_RCS_OverrideWrench`
-         can report the larger torque an override reaches.
+         driven by :func:`krpc_SpaceCenter_RCS_InputOverride` or :func:`krpc_SpaceCenter_RCS_ThrustersOverride` is exempt, so
+         :func:`krpc_SpaceCenter_RCS_OverrideWrench` can report the larger torque an override reaches.
+         The axis toggles, such as :func:`krpc_SpaceCenter_RCS_PitchEnabled`, remove the torque in their axes,
+         except from a block driven by :func:`krpc_SpaceCenter_RCS_ThrustersOverride`.
 
    .. function:: krpc_error_t krpc_SpaceCenter_RCS_AvailableForce(krpc_connection_t connection, krpc_SpaceCenter_AxisRange_t * returnValue, krpc_SpaceCenter_RCS_t instance)
 
@@ -5454,8 +5477,8 @@ RCS
       .. note::
 
          Precision mode weakens the block, and the available force follows it. A block
-         driven by :func:`krpc_SpaceCenter_RCS_InputOverride` is exempt, so :func:`krpc_SpaceCenter_RCS_OverrideWrench`
-         can report the larger force an override reaches.
+         driven by :func:`krpc_SpaceCenter_RCS_InputOverride` or :func:`krpc_SpaceCenter_RCS_ThrustersOverride` is exempt, so
+         :func:`krpc_SpaceCenter_RCS_OverrideWrench` can report the larger force an override reaches.
 
    .. function:: krpc_error_t krpc_SpaceCenter_RCS_Force(krpc_connection_t connection, krpc_tuple_double_double_double_t * returnValue, krpc_SpaceCenter_RCS_t instance)
 
@@ -5720,6 +5743,19 @@ Thruster
       The thrust being produced by the thruster, in Newtons.
 
       :Game Scenes: Flight
+
+   .. function:: krpc_error_t krpc_SpaceCenter_Thruster_ThrustLevel(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Thruster_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_Thruster_set_ThrustLevel(krpc_connection_t connection, krpc_SpaceCenter_Thruster_t instance, float value)
+
+      The thrust level applied when :func:`krpc_SpaceCenter_RCS_ThrustersOverride` is enabled. A value
+      between 0 and 1, which the block's :func:`krpc_SpaceCenter_RCS_ThrustLimit` scales. The thruster
+      fires when it is above :func:`krpc_SpaceCenter_RCS_MinThrustLevel`.
+      Throws an exception if the thruster is part of an engine, whose thrust is set by
+      :func:`krpc_SpaceCenter_Engine_Throttle`.
+
+      :Game Scenes: Flight
+
+      :Requires: |mod Harmony|
 
    .. function:: krpc_error_t krpc_SpaceCenter_Thruster_ThrustPosition(krpc_connection_t connection, krpc_tuple_double_double_double_t * returnValue, krpc_SpaceCenter_Thruster_t instance, krpc_SpaceCenter_ReferenceFrame_t referenceFrame)
 

@@ -481,7 +481,8 @@ Control
       .. note::
 
          Precision mode weakens the RCS thrust that the control inputs produce. A block
-         driven by :meth:`SpaceCenter.RCS.getInputOverride` is exempt.
+         driven by :meth:`SpaceCenter.RCS.getInputOverride` or
+         :meth:`SpaceCenter.RCS.getThrustersOverride` is exempt.
 
    .. method:: getForward()
                setForward(value)

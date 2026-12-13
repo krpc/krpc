@@ -576,6 +576,13 @@ Service
 
    
 
+   .. method:: boolean getHarmonyAvailable()
+
+
+      Whether Harmony is installed, and kRPC has patched the game with it.
+
+   
+
    .. method:: java.util.List<CrewMember> getKerbals()
 
 

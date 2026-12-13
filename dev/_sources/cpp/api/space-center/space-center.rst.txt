@@ -592,6 +592,12 @@ Service
 
    
 
+   .. function:: bool harmony_available()
+
+      Whether Harmony is installed, and kRPC has patched the game with it.
+
+   
+
    .. function:: std::vector<CrewMember> kerbals()
 
       The Kerbals in the roster.

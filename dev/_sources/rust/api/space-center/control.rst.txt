@@ -446,7 +446,8 @@ Control
       .. note::
 
          Precision mode weakens the RCS thrust that the control inputs produce. A block
-         driven by :rust:fn:`~krpc::space_center::Rcs::input_override` is exempt.
+         driven by :rust:fn:`~krpc::space_center::Rcs::input_override` or
+         :rust:fn:`~krpc::space_center::Rcs::thrusters_override` is exempt.
 
    .. rust:fn:: forward(&self) -> krpc::Result<f32>
               set_forward(&self, value: f32) -> krpc::Result<()>

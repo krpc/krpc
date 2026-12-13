@@ -9508,6 +9508,42 @@ and 1.</p>
 </dd></dl>
 
 <dl class="rust fn">
+<dt class="sig sig-object rust" id="rust-krpc.space_center.Rcs.thrusters_override">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">thrusters_override</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">)</span> <span class="pre">-&gt;</span> <a class="reference internal" href="../../../rust.html#rust-krpc.Result" title="krpc::Result"><span><span class="pre">krpc::Result</span></span></a><span class="pre">&lt;</span><span class="pre">bool</span><span class="pre">&gt;</span><a class="headerlink" href="#rust-krpc.space_center.Rcs.thrusters_override" title="Link to this definition">#</a></dt>
+<dt class="sig sig-object rust" id="rust-krpc.space_center.Rcs.set_thrusters_override">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">set_thrusters_override</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">,</span> <span class="pre">value</span><span class="pre">:</span> <span class="pre">bool</span><span class="pre">)</span> <span class="pre">-&gt;</span> <a class="reference internal" href="../../../rust.html#rust-krpc.Result" title="krpc::Result"><span><span class="pre">krpc::Result</span></span></a><span class="pre">&lt;()&gt;</span><a class="headerlink" href="#rust-krpc.space_center.Rcs.set_thrusters_override" title="Link to this definition">#</a></dt>
+<dd><p>Whether the thrusters are being set individually, bypassing the vessel’s normal flight
+controls and <a class="reference internal" href="#rust-krpc.space_center.Rcs.input_override" title="krpc::space_center::Rcs::input_override"><code class="xref rust rust-fn docutils literal notranslate"><span class="pre">input_override</span></code></a>. When enabled, each thruster in
+<a class="reference internal" href="#rust-krpc.space_center.Rcs.thrusters" title="krpc::space_center::Rcs::thrusters"><code class="xref rust rust-fn docutils literal notranslate"><span class="pre">thrusters</span></code></a> fires at its <a class="reference internal" href="#rust-krpc.space_center.Thruster.thrust_level" title="krpc::space_center::Thruster::thrust_level"><code class="xref rust rust-fn docutils literal notranslate"><span class="pre">thrust_level</span></code></a>, which starts
+at zero. The override is automatically released if the controlling client disconnects
+or the vessel changes.
+Precision mode and the axis toggles, such as <a class="reference internal" href="#rust-krpc.space_center.Rcs.pitch_enabled" title="krpc::space_center::Rcs::pitch_enabled"><code class="xref rust rust-fn docutils literal notranslate"><span class="pre">pitch_enabled</span></code></a>, do not affect
+an overridden block.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Can be read or written</p>
+</dd>
+<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
+<dd class="field-even"><p>Flight</p>
+</dd>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSPModdingLibs/HarmonyKSP">Harmony</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="rust fn">
+<dt class="sig sig-object rust" id="rust-krpc.space_center.Rcs.min_thrust_level">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">min_thrust_level</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">)</span> <span class="pre">-&gt;</span> <a class="reference internal" href="../../../rust.html#rust-krpc.Result" title="krpc::Result"><span><span class="pre">krpc::Result</span></span></a><span class="pre">&lt;</span><span class="pre">f32</span><span class="pre">&gt;</span><a class="headerlink" href="#rust-krpc.space_center.Rcs.min_thrust_level" title="Link to this definition">#</a></dt>
+<dd><p>The thrust level at or below which a thruster does not fire, between 0 and 1.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="rust fn">
 <dt class="sig sig-object rust" id="rust-krpc.space_center.Rcs.available_torque">
 <span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">available_torque</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">)</span> <span class="pre">-&gt;</span> <a class="reference internal" href="../../../rust.html#rust-krpc.Result" title="krpc::Result"><span><span class="pre">krpc::Result</span></span></a><span class="pre">&lt;</span><a class="reference internal" href="vessel.html#rust-krpc.space_center.AxisRange" title="krpc::space_center::AxisRange"><span><span class="pre">AxisRange</span></span></a><span class="pre">&gt;</span><a class="headerlink" href="#rust-krpc.space_center.Rcs.available_torque" title="Link to this definition">#</a></dt>
 <dd><p>The available torque, in <span class="math notranslate nohighlight">\(\mathrm{N \cdot m}\)</span>, that can be produced by this RCS,
@@ -9525,8 +9561,10 @@ Returns zero if RCS is disable.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Precision mode weakens the block, and the available torque follows it. A block
-driven by <a class="reference internal" href="#rust-krpc.space_center.Rcs.input_override" title="krpc::space_center::Rcs::input_override"><code class="xref rust rust-fn docutils literal notranslate"><span class="pre">input_override</span></code></a> is exempt, so <a class="reference internal" href="#rust-krpc.space_center.Rcs.override_wrench" title="krpc::space_center::Rcs::override_wrench"><code class="xref rust rust-fn docutils literal notranslate"><span class="pre">override_wrench</span></code></a>
-can report the larger torque an override reaches.</p>
+driven by <a class="reference internal" href="#rust-krpc.space_center.Rcs.input_override" title="krpc::space_center::Rcs::input_override"><code class="xref rust rust-fn docutils literal notranslate"><span class="pre">input_override</span></code></a> or <a class="reference internal" href="#rust-krpc.space_center.Rcs.thrusters_override" title="krpc::space_center::Rcs::thrusters_override"><code class="xref rust rust-fn docutils literal notranslate"><span class="pre">thrusters_override</span></code></a> is exempt, so
+<a class="reference internal" href="#rust-krpc.space_center.Rcs.override_wrench" title="krpc::space_center::Rcs::override_wrench"><code class="xref rust rust-fn docutils literal notranslate"><span class="pre">override_wrench</span></code></a> can report the larger torque an override reaches.
+The axis toggles, such as <a class="reference internal" href="#rust-krpc.space_center.Rcs.pitch_enabled" title="krpc::space_center::Rcs::pitch_enabled"><code class="xref rust rust-fn docutils literal notranslate"><span class="pre">pitch_enabled</span></code></a>, remove the torque in their axes,
+except from a block driven by <a class="reference internal" href="#rust-krpc.space_center.Rcs.thrusters_override" title="krpc::space_center::Rcs::thrusters_override"><code class="xref rust rust-fn docutils literal notranslate"><span class="pre">thrusters_override</span></code></a>.</p>
 </div>
 </dd></dl>
 
@@ -9548,8 +9586,8 @@ Returns zero if RCS is disabled.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Precision mode weakens the block, and the available force follows it. A block
-driven by <a class="reference internal" href="#rust-krpc.space_center.Rcs.input_override" title="krpc::space_center::Rcs::input_override"><code class="xref rust rust-fn docutils literal notranslate"><span class="pre">input_override</span></code></a> is exempt, so <a class="reference internal" href="#rust-krpc.space_center.Rcs.override_wrench" title="krpc::space_center::Rcs::override_wrench"><code class="xref rust rust-fn docutils literal notranslate"><span class="pre">override_wrench</span></code></a>
-can report the larger force an override reaches.</p>
+driven by <a class="reference internal" href="#rust-krpc.space_center.Rcs.input_override" title="krpc::space_center::Rcs::input_override"><code class="xref rust rust-fn docutils literal notranslate"><span class="pre">input_override</span></code></a> or <a class="reference internal" href="#rust-krpc.space_center.Rcs.thrusters_override" title="krpc::space_center::Rcs::thrusters_override"><code class="xref rust rust-fn docutils literal notranslate"><span class="pre">thrusters_override</span></code></a> is exempt, so
+<a class="reference internal" href="#rust-krpc.space_center.Rcs.override_wrench" title="krpc::space_center::Rcs::override_wrench"><code class="xref rust rust-fn docutils literal notranslate"><span class="pre">override_wrench</span></code></a> can report the larger force an override reaches.</p>
 </div>
 </dd></dl>
 
@@ -9906,6 +9944,29 @@ four thrusters.</p>
 </dd>
 <dt class="field-even">Game Scenes<span class="colon">:</span></dt>
 <dd class="field-even"><p>Flight</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="rust fn">
+<dt class="sig sig-object rust" id="rust-krpc.space_center.Thruster.thrust_level">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">thrust_level</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">)</span> <span class="pre">-&gt;</span> <a class="reference internal" href="../../../rust.html#rust-krpc.Result" title="krpc::Result"><span><span class="pre">krpc::Result</span></span></a><span class="pre">&lt;</span><span class="pre">f32</span><span class="pre">&gt;</span><a class="headerlink" href="#rust-krpc.space_center.Thruster.thrust_level" title="Link to this definition">#</a></dt>
+<dt class="sig sig-object rust" id="rust-krpc.space_center.Thruster.set_thrust_level">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">set_thrust_level</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">,</span> <span class="pre">value</span><span class="pre">:</span> <span class="pre">f32</span><span class="pre">)</span> <span class="pre">-&gt;</span> <a class="reference internal" href="../../../rust.html#rust-krpc.Result" title="krpc::Result"><span><span class="pre">krpc::Result</span></span></a><span class="pre">&lt;()&gt;</span><a class="headerlink" href="#rust-krpc.space_center.Thruster.set_thrust_level" title="Link to this definition">#</a></dt>
+<dd><p>The thrust level applied when <a class="reference internal" href="#rust-krpc.space_center.Rcs.thrusters_override" title="krpc::space_center::Rcs::thrusters_override"><code class="xref rust rust-fn docutils literal notranslate"><span class="pre">thrusters_override</span></code></a> is enabled. A value
+between 0 and 1, which the block’s <a class="reference internal" href="#rust-krpc.space_center.Rcs.thrust_limit" title="krpc::space_center::Rcs::thrust_limit"><code class="xref rust rust-fn docutils literal notranslate"><span class="pre">thrust_limit</span></code></a> scales. The thruster
+fires when it is above <a class="reference internal" href="#rust-krpc.space_center.Rcs.min_thrust_level" title="krpc::space_center::Rcs::min_thrust_level"><code class="xref rust rust-fn docutils literal notranslate"><span class="pre">min_thrust_level</span></code></a>.
+Throws an exception if the thruster is part of an engine, whose thrust is set by
+<a class="reference internal" href="#rust-krpc.space_center.Engine.throttle" title="krpc::space_center::Engine::throttle"><code class="xref rust rust-fn docutils literal notranslate"><span class="pre">throttle</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Can be read or written</p>
+</dd>
+<dt class="field-even">Game Scenes<span class="colon">:</span></dt>
+<dd class="field-even"><p>Flight</p>
+</dd>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSPModdingLibs/HarmonyKSP">Harmony</a></p>
 </dd>
 </dl>
 </dd></dl>

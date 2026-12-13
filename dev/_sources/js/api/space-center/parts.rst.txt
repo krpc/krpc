@@ -5437,6 +5437,31 @@ RCS
          The block ignores the component for an axis it is disabled for, such as right when
          :meth:`SpaceCenter.RCS.getRightEnabled` is ``false``.
 
+   .. method:: getThrustersOverride()
+               setThrustersOverride(value)
+
+      Whether the thrusters are being set individually, bypassing the vessel's normal flight
+      controls and :meth:`SpaceCenter.RCS.getInputOverride`. When enabled, each thruster in
+      :meth:`SpaceCenter.RCS.getThrusters` fires at its :meth:`SpaceCenter.Thruster.getThrustLevel`, which starts
+      at zero. The override is automatically released if the controlling client disconnects
+      or the vessel changes.
+      Precision mode and the axis toggles, such as :meth:`SpaceCenter.RCS.getPitchEnabled`, do not affect
+      an overridden block.
+
+      :Property: Can be read or written
+      :rtype: ``boolean``
+      :Game Scenes: Flight
+
+      :Requires: |mod Harmony|
+
+   .. method:: getMinThrustLevel()
+
+      The thrust level at or below which a thruster does not fire, between 0 and 1.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+   
+
    .. method:: getAvailableTorque()
 
       The available torque, in :math:`\mathrm{N \cdot m}`, that can be produced by this RCS,
@@ -5452,8 +5477,10 @@ RCS
       .. note::
 
          Precision mode weakens the block, and the available torque follows it. A block
-         driven by :meth:`SpaceCenter.RCS.getInputOverride` is exempt, so :meth:`SpaceCenter.RCS.overrideWrench`
-         can report the larger torque an override reaches.
+         driven by :meth:`SpaceCenter.RCS.getInputOverride` or :meth:`SpaceCenter.RCS.getThrustersOverride` is exempt, so
+         :meth:`SpaceCenter.RCS.overrideWrench` can report the larger torque an override reaches.
+         The axis toggles, such as :meth:`SpaceCenter.RCS.getPitchEnabled`, remove the torque in their axes,
+         except from a block driven by :meth:`SpaceCenter.RCS.getThrustersOverride`.
 
    .. method:: getAvailableForce()
 
@@ -5470,8 +5497,8 @@ RCS
       .. note::
 
          Precision mode weakens the block, and the available force follows it. A block
-         driven by :meth:`SpaceCenter.RCS.getInputOverride` is exempt, so :meth:`SpaceCenter.RCS.overrideWrench`
-         can report the larger force an override reaches.
+         driven by :meth:`SpaceCenter.RCS.getInputOverride` or :meth:`SpaceCenter.RCS.getThrustersOverride` is exempt, so
+         :meth:`SpaceCenter.RCS.overrideWrench` can report the larger force an override reaches.
 
    .. method:: getForce()
 
@@ -5727,6 +5754,21 @@ Thruster
       :Property: Read-only, cannot be set
       :rtype: ``number``
       :Game Scenes: Flight
+
+   .. method:: getThrustLevel()
+               setThrustLevel(value)
+
+      The thrust level applied when :meth:`SpaceCenter.RCS.getThrustersOverride` is enabled. A value
+      between 0 and 1, which the block's :meth:`SpaceCenter.RCS.getThrustLimit` scales. The thruster
+      fires when it is above :meth:`SpaceCenter.RCS.getMinThrustLevel`.
+      Throws an exception if the thruster is part of an engine, whose thrust is set by
+      :meth:`SpaceCenter.Engine.getThrottle`.
+
+      :Property: Can be read or written
+      :rtype: ``number``
+      :Game Scenes: Flight
+
+      :Requires: |mod Harmony|
 
    .. method:: thrustPosition(referenceFrame)
 

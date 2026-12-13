@@ -854,6 +854,17 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
 
 
 
+.. function:: getHarmonyAvailable()
+
+   Whether Harmony is installed, and kRPC has patched the game with it.
+
+   :Property: Read-only, cannot be set
+   :rtype: ``boolean``
+   
+
+
+
+
 .. function:: getKerbals()
 
    The Kerbals in the roster.

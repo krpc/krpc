@@ -412,7 +412,8 @@ Control
       .. note::
 
          Precision mode weakens the RCS thrust that the control inputs produce. A block
-         driven by :func:`RCS::input_override` is exempt.
+         driven by :func:`RCS::input_override` or
+         :func:`RCS::thrusters_override` is exempt.
 
    .. function:: float forward()
    .. function:: void set_forward(float value)

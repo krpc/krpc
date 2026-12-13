@@ -4922,6 +4922,29 @@ RCS
          The block ignores the component for an axis it is disabled for, such as right when
          :rust:fn:`~krpc::space_center::Rcs::right_enabled` is ``false``.
 
+   .. rust:fn:: thrusters_override(&self) -> krpc::Result<bool>
+              set_thrusters_override(&self, value: bool) -> krpc::Result<()>
+
+      Whether the thrusters are being set individually, bypassing the vessel's normal flight
+      controls and :rust:fn:`~krpc::space_center::Rcs::input_override`. When enabled, each thruster in
+      :rust:fn:`~krpc::space_center::Rcs::thrusters` fires at its :rust:fn:`~krpc::space_center::Thruster::thrust_level`, which starts
+      at zero. The override is automatically released if the controlling client disconnects
+      or the vessel changes.
+      Precision mode and the axis toggles, such as :rust:fn:`~krpc::space_center::Rcs::pitch_enabled`, do not affect
+      an overridden block.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+      :Requires: |mod Harmony|
+
+   .. rust:fn:: min_thrust_level(&self) -> krpc::Result<f32>
+
+      The thrust level at or below which a thruster does not fire, between 0 and 1.
+
+      :Property: Read-only, cannot be set
+   
+
    .. rust:fn:: available_torque(&self) -> krpc::Result<AxisRange>
 
       The available torque, in :math:`\mathrm{N \cdot m}`, that can be produced by this RCS,
@@ -4936,8 +4959,10 @@ RCS
       .. note::
 
          Precision mode weakens the block, and the available torque follows it. A block
-         driven by :rust:fn:`~krpc::space_center::Rcs::input_override` is exempt, so :rust:fn:`~krpc::space_center::Rcs::override_wrench`
-         can report the larger torque an override reaches.
+         driven by :rust:fn:`~krpc::space_center::Rcs::input_override` or :rust:fn:`~krpc::space_center::Rcs::thrusters_override` is exempt, so
+         :rust:fn:`~krpc::space_center::Rcs::override_wrench` can report the larger torque an override reaches.
+         The axis toggles, such as :rust:fn:`~krpc::space_center::Rcs::pitch_enabled`, remove the torque in their axes,
+         except from a block driven by :rust:fn:`~krpc::space_center::Rcs::thrusters_override`.
 
    .. rust:fn:: available_force(&self) -> krpc::Result<AxisRange>
 
@@ -4953,8 +4978,8 @@ RCS
       .. note::
 
          Precision mode weakens the block, and the available force follows it. A block
-         driven by :rust:fn:`~krpc::space_center::Rcs::input_override` is exempt, so :rust:fn:`~krpc::space_center::Rcs::override_wrench`
-         can report the larger force an override reaches.
+         driven by :rust:fn:`~krpc::space_center::Rcs::input_override` or :rust:fn:`~krpc::space_center::Rcs::thrusters_override` is exempt, so
+         :rust:fn:`~krpc::space_center::Rcs::override_wrench` can report the larger force an override reaches.
 
    .. rust:fn:: force(&self) -> krpc::Result<[f64; 3]>
 
@@ -5187,6 +5212,20 @@ Thruster
 
       :Property: Read-only, cannot be set
       :Game Scenes: Flight
+
+   .. rust:fn:: thrust_level(&self) -> krpc::Result<f32>
+              set_thrust_level(&self, value: f32) -> krpc::Result<()>
+
+      The thrust level applied when :rust:fn:`~krpc::space_center::Rcs::thrusters_override` is enabled. A value
+      between 0 and 1, which the block's :rust:fn:`~krpc::space_center::Rcs::thrust_limit` scales. The thruster
+      fires when it is above :rust:fn:`~krpc::space_center::Rcs::min_thrust_level`.
+      Throws an exception if the thruster is part of an engine, whose thrust is set by
+      :rust:fn:`~krpc::space_center::Engine::throttle`.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+      :Requires: |mod Harmony|
 
    .. rust:fn:: thrust_position(&self, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 3]>
 

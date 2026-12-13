@@ -9352,6 +9352,53 @@ object takes the identifier as ``(id)``.
 
 
 
+.. http:get:: /space-center/rcs/(id)/thrusters-override
+
+   Whether the thrusters are being set individually, bypassing the vessel's normal flight
+   controls and :http:get:`/space-center/rcs/(id)/input-override`. When enabled, each thruster in
+   :http:get:`/space-center/rcs/(id)/thrusters` fires at its :http:get:`/space-center/thruster/(id)/thrust-level`, which starts
+   at zero. The override is automatically released if the controlling client disconnects
+   or the vessel changes.
+   Precision mode and the axis toggles, such as :http:get:`/space-center/rcs/(id)/pitch-enabled`, do not affect
+   an overridden block.
+
+
+   :param id: The identifier of the :ref:`RCS <http-SpaceCenter.RCS>` object.
+
+   :resjson bool value:
+   :Requires: |mod Harmony|
+
+.. http:put:: /space-center/rcs/(id)/thrusters-override
+
+   Whether the thrusters are being set individually, bypassing the vessel's normal flight
+   controls and :http:get:`/space-center/rcs/(id)/input-override`. When enabled, each thruster in
+   :http:get:`/space-center/rcs/(id)/thrusters` fires at its :http:get:`/space-center/thruster/(id)/thrust-level`, which starts
+   at zero. The override is automatically released if the controlling client disconnects
+   or the vessel changes.
+   Precision mode and the axis toggles, such as :http:get:`/space-center/rcs/(id)/pitch-enabled`, do not affect
+   an overridden block.
+
+
+   :param id: The identifier of the :ref:`RCS <http-SpaceCenter.RCS>` object.
+
+   :reqjson bool value: The new value.
+   :Requires: |mod Harmony|
+
+
+
+
+.. http:get:: /space-center/rcs/(id)/min-thrust-level
+
+   The thrust level at or below which a thruster does not fire, between 0 and 1.
+
+
+   :param id: The identifier of the :ref:`RCS <http-SpaceCenter.RCS>` object.
+
+   :resjson float value:
+
+
+
+
 .. http:get:: /space-center/rcs/(id)/available-torque
 
    The available torque, in :math:`\mathrm{N \cdot m}`, that can be produced by this RCS,
@@ -9362,8 +9409,10 @@ object takes the identifier as ``(id)``.
    .. note::
 
       Precision mode weakens the block, and the available torque follows it. A block
-      driven by :http:get:`/space-center/rcs/(id)/input-override` is exempt, so :http:post:`/space-center/rcs/(id)/override-wrench`
-      can report the larger torque an override reaches.
+      driven by :http:get:`/space-center/rcs/(id)/input-override` or :http:get:`/space-center/rcs/(id)/thrusters-override` is exempt, so
+      :http:post:`/space-center/rcs/(id)/override-wrench` can report the larger torque an override reaches.
+      The axis toggles, such as :http:get:`/space-center/rcs/(id)/pitch-enabled`, remove the torque in their axes,
+      except from a block driven by :http:get:`/space-center/rcs/(id)/thrusters-override`.
 
 
    :param id: The identifier of the :ref:`RCS <http-SpaceCenter.RCS>` object.
@@ -9383,8 +9432,8 @@ object takes the identifier as ``(id)``.
    .. note::
 
       Precision mode weakens the block, and the available force follows it. A block
-      driven by :http:get:`/space-center/rcs/(id)/input-override` is exempt, so :http:post:`/space-center/rcs/(id)/override-wrench`
-      can report the larger force an override reaches.
+      driven by :http:get:`/space-center/rcs/(id)/input-override` or :http:get:`/space-center/rcs/(id)/thrusters-override` is exempt, so
+      :http:post:`/space-center/rcs/(id)/override-wrench` can report the larger force an override reaches.
 
 
    :param id: The identifier of the :ref:`RCS <http-SpaceCenter.RCS>` object.
@@ -9838,6 +9887,37 @@ object takes the identifier as ``(id)``.
    :param id: The identifier of the :ref:`Thruster <http-SpaceCenter.Thruster>` object.
 
    :resjson float value:
+
+
+
+
+.. http:get:: /space-center/thruster/(id)/thrust-level
+
+   The thrust level applied when :http:get:`/space-center/rcs/(id)/thrusters-override` is enabled. A value
+   between 0 and 1, which the block's :http:get:`/space-center/rcs/(id)/thrust-limit` scales. The thruster
+   fires when it is above :http:get:`/space-center/rcs/(id)/min-thrust-level`.
+   Throws an exception if the thruster is part of an engine, whose thrust is set by
+   :http:get:`/space-center/engine/(id)/throttle`.
+
+
+   :param id: The identifier of the :ref:`Thruster <http-SpaceCenter.Thruster>` object.
+
+   :resjson float value:
+   :Requires: |mod Harmony|
+
+.. http:put:: /space-center/thruster/(id)/thrust-level
+
+   The thrust level applied when :http:get:`/space-center/rcs/(id)/thrusters-override` is enabled. A value
+   between 0 and 1, which the block's :http:get:`/space-center/rcs/(id)/thrust-limit` scales. The thruster
+   fires when it is above :http:get:`/space-center/rcs/(id)/min-thrust-level`.
+   Throws an exception if the thruster is part of an engine, whose thrust is set by
+   :http:get:`/space-center/engine/(id)/throttle`.
+
+
+   :param id: The identifier of the :ref:`Thruster <http-SpaceCenter.Thruster>` object.
+
+   :reqjson float value: The new value.
+   :Requires: |mod Harmony|
 
 
 

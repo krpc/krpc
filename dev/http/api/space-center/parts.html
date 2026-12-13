@@ -15126,6 +15126,78 @@ and 1.</p>
 </dd></dl>
 
 <dl class="http get">
+<dt class="sig sig-object http" id="get--space-center-rcs-(id)-thrusters-override">
+<span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/rcs/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/thrusters-override</span></span><a class="headerlink" href="#get--space-center-rcs-(id)-thrusters-override" title="Link to this definition">#</a></dt>
+<dd><p>Whether the thrusters are being set individually, bypassing the vessel’s normal flight
+controls and <a class="reference internal" href="#get--space-center-rcs-(id)-input-override" title="GET /space-center/rcs/(id)/input-override"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/rcs/(id)/input-override</span></code></a>. When enabled, each thruster in
+<a class="reference internal" href="#get--space-center-rcs-(id)-thrusters" title="GET /space-center/rcs/(id)/thrusters"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/rcs/(id)/thrusters</span></code></a> fires at its <a class="reference internal" href="#get--space-center-thruster-(id)-thrust-level" title="GET /space-center/thruster/(id)/thrust-level"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/thruster/(id)/thrust-level</span></code></a>, which starts
+at zero. The override is automatically released if the controlling client disconnects
+or the vessel changes.
+Precision mode and the axis toggles, such as <a class="reference internal" href="#get--space-center-rcs-(id)-pitch-enabled" title="GET /space-center/rcs/(id)/pitch-enabled"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/rcs/(id)/pitch-enabled</span></code></a>, do not affect
+an overridden block.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-spacecenter-rcs"><span class="std std-ref">RCS</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Response JSON Object<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>value</strong> (<em>bool</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSPModdingLibs/HarmonyKSP">Harmony</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http put">
+<dt class="sig sig-object http" id="put--space-center-rcs-(id)-thrusters-override">
+<span class="sig-name descname"><span class="pre">PUT</span> </span><span class="sig-name descname"><span class="pre">/space-center/rcs/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/thrusters-override</span></span><a class="headerlink" href="#put--space-center-rcs-(id)-thrusters-override" title="Link to this definition">#</a></dt>
+<dd><p>Whether the thrusters are being set individually, bypassing the vessel’s normal flight
+controls and <a class="reference internal" href="#get--space-center-rcs-(id)-input-override" title="GET /space-center/rcs/(id)/input-override"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/rcs/(id)/input-override</span></code></a>. When enabled, each thruster in
+<a class="reference internal" href="#get--space-center-rcs-(id)-thrusters" title="GET /space-center/rcs/(id)/thrusters"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/rcs/(id)/thrusters</span></code></a> fires at its <a class="reference internal" href="#get--space-center-thruster-(id)-thrust-level" title="GET /space-center/thruster/(id)/thrust-level"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/thruster/(id)/thrust-level</span></code></a>, which starts
+at zero. The override is automatically released if the controlling client disconnects
+or the vessel changes.
+Precision mode and the axis toggles, such as <a class="reference internal" href="#get--space-center-rcs-(id)-pitch-enabled" title="GET /space-center/rcs/(id)/pitch-enabled"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/rcs/(id)/pitch-enabled</span></code></a>, do not affect
+an overridden block.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-spacecenter-rcs"><span class="std std-ref">RCS</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Request JSON Object<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>value</strong> (<em>bool</em>) – The new value.</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSPModdingLibs/HarmonyKSP">Harmony</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http get">
+<dt class="sig sig-object http" id="get--space-center-rcs-(id)-min-thrust-level">
+<span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/rcs/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/min-thrust-level</span></span><a class="headerlink" href="#get--space-center-rcs-(id)-min-thrust-level" title="Link to this definition">#</a></dt>
+<dd><p>The thrust level at or below which a thruster does not fire, between 0 and 1.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-spacecenter-rcs"><span class="std std-ref">RCS</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Response JSON Object<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>value</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http get">
 <dt class="sig sig-object http" id="get--space-center-rcs-(id)-available-torque">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/rcs/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/available-torque</span></span><a class="headerlink" href="#get--space-center-rcs-(id)-available-torque" title="Link to this definition">#</a></dt>
 <dd><p>The available torque, in <span class="math notranslate nohighlight">\(\mathrm{N \cdot m}\)</span>, that can be produced by this RCS,
@@ -15135,8 +15207,10 @@ Returns zero if RCS is disable.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Precision mode weakens the block, and the available torque follows it. A block
-driven by <a class="reference internal" href="#get--space-center-rcs-(id)-input-override" title="GET /space-center/rcs/(id)/input-override"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/rcs/(id)/input-override</span></code></a> is exempt, so <a class="reference internal" href="#post--space-center-rcs-(id)-override-wrench" title="POST /space-center/rcs/(id)/override-wrench"><code class="xref http http-post docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/space-center/rcs/(id)/override-wrench</span></code></a>
-can report the larger torque an override reaches.</p>
+driven by <a class="reference internal" href="#get--space-center-rcs-(id)-input-override" title="GET /space-center/rcs/(id)/input-override"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/rcs/(id)/input-override</span></code></a> or <a class="reference internal" href="#get--space-center-rcs-(id)-thrusters-override" title="GET /space-center/rcs/(id)/thrusters-override"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/rcs/(id)/thrusters-override</span></code></a> is exempt, so
+<a class="reference internal" href="#post--space-center-rcs-(id)-override-wrench" title="POST /space-center/rcs/(id)/override-wrench"><code class="xref http http-post docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/space-center/rcs/(id)/override-wrench</span></code></a> can report the larger torque an override reaches.
+The axis toggles, such as <a class="reference internal" href="#get--space-center-rcs-(id)-pitch-enabled" title="GET /space-center/rcs/(id)/pitch-enabled"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/rcs/(id)/pitch-enabled</span></code></a>, remove the torque in their axes,
+except from a block driven by <a class="reference internal" href="#get--space-center-rcs-(id)-thrusters-override" title="GET /space-center/rcs/(id)/thrusters-override"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/rcs/(id)/thrusters-override</span></code></a>.</p>
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -15162,8 +15236,8 @@ Returns zero if RCS is disabled.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Precision mode weakens the block, and the available force follows it. A block
-driven by <a class="reference internal" href="#get--space-center-rcs-(id)-input-override" title="GET /space-center/rcs/(id)/input-override"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/rcs/(id)/input-override</span></code></a> is exempt, so <a class="reference internal" href="#post--space-center-rcs-(id)-override-wrench" title="POST /space-center/rcs/(id)/override-wrench"><code class="xref http http-post docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/space-center/rcs/(id)/override-wrench</span></code></a>
-can report the larger force an override reaches.</p>
+driven by <a class="reference internal" href="#get--space-center-rcs-(id)-input-override" title="GET /space-center/rcs/(id)/input-override"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/rcs/(id)/input-override</span></code></a> or <a class="reference internal" href="#get--space-center-rcs-(id)-thrusters-override" title="GET /space-center/rcs/(id)/thrusters-override"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/rcs/(id)/thrusters-override</span></code></a> is exempt, so
+<a class="reference internal" href="#post--space-center-rcs-(id)-override-wrench" title="POST /space-center/rcs/(id)/override-wrench"><code class="xref http http-post docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/space-center/rcs/(id)/override-wrench</span></code></a> can report the larger force an override reaches.</p>
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -15773,6 +15847,56 @@ object takes the identifier as <code class="docutils literal notranslate"><span 
 <dd class="field-even"><ul class="simple">
 <li><p><strong>value</strong> (<em>float</em>)</p></li>
 </ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http get">
+<dt class="sig sig-object http" id="get--space-center-thruster-(id)-thrust-level">
+<span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/space-center/thruster/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/thrust-level</span></span><a class="headerlink" href="#get--space-center-thruster-(id)-thrust-level" title="Link to this definition">#</a></dt>
+<dd><p>The thrust level applied when <a class="reference internal" href="#get--space-center-rcs-(id)-thrusters-override" title="GET /space-center/rcs/(id)/thrusters-override"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/rcs/(id)/thrusters-override</span></code></a> is enabled. A value
+between 0 and 1, which the block’s <a class="reference internal" href="#get--space-center-rcs-(id)-thrust-limit" title="GET /space-center/rcs/(id)/thrust-limit"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/rcs/(id)/thrust-limit</span></code></a> scales. The thruster
+fires when it is above <a class="reference internal" href="#get--space-center-rcs-(id)-min-thrust-level" title="GET /space-center/rcs/(id)/min-thrust-level"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/rcs/(id)/min-thrust-level</span></code></a>.
+Throws an exception if the thruster is part of an engine, whose thrust is set by
+<a class="reference internal" href="#get--space-center-engine-(id)-throttle" title="GET /space-center/engine/(id)/throttle"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/engine/(id)/throttle</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-spacecenter-thruster"><span class="std std-ref">Thruster</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Response JSON Object<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>value</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSPModdingLibs/HarmonyKSP">Harmony</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http put">
+<dt class="sig sig-object http" id="put--space-center-thruster-(id)-thrust-level">
+<span class="sig-name descname"><span class="pre">PUT</span> </span><span class="sig-name descname"><span class="pre">/space-center/thruster/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/thrust-level</span></span><a class="headerlink" href="#put--space-center-thruster-(id)-thrust-level" title="Link to this definition">#</a></dt>
+<dd><p>The thrust level applied when <a class="reference internal" href="#get--space-center-rcs-(id)-thrusters-override" title="GET /space-center/rcs/(id)/thrusters-override"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/rcs/(id)/thrusters-override</span></code></a> is enabled. A value
+between 0 and 1, which the block’s <a class="reference internal" href="#get--space-center-rcs-(id)-thrust-limit" title="GET /space-center/rcs/(id)/thrust-limit"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/rcs/(id)/thrust-limit</span></code></a> scales. The thruster
+fires when it is above <a class="reference internal" href="#get--space-center-rcs-(id)-min-thrust-level" title="GET /space-center/rcs/(id)/min-thrust-level"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/rcs/(id)/min-thrust-level</span></code></a>.
+Throws an exception if the thruster is part of an engine, whose thrust is set by
+<a class="reference internal" href="#get--space-center-engine-(id)-throttle" title="GET /space-center/engine/(id)/throttle"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/space-center/engine/(id)/throttle</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-spacecenter-thruster"><span class="std std-ref">Thruster</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Request JSON Object<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>value</strong> (<em>float</em>) – The new value.</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Requires<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://github.com/KSPModdingLibs/HarmonyKSP">Harmony</a></p>
 </dd>
 </dl>
 </dd></dl>

@@ -481,7 +481,8 @@ Control
       .. note::
 
          Precision mode weakens the RCS thrust that the control inputs produce. A block
-         driven by :go:meth:`~spacecenter.RCS.InputOverride` is exempt.
+         driven by :go:meth:`~spacecenter.RCS.InputOverride` or
+         :go:meth:`~spacecenter.RCS.ThrustersOverride` is exempt.
 
    .. go:method:: Forward(ctx context.Context) (float32, error)
                   SetForward(ctx context.Context, value float32) error

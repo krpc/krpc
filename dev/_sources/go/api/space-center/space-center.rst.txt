@@ -623,6 +623,14 @@ Service
       :rtype: ``bool``
    
 
+   .. go:method:: HarmonyAvailable(ctx context.Context) (bool, error)
+
+      Whether Harmony is installed, and kRPC has patched the game with it.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
    .. go:method:: Kerbals(ctx context.Context) ([]CrewMember, error)
 
       The Kerbals in the roster.

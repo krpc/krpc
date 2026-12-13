@@ -4356,6 +4356,26 @@ RCS
          The block ignores the component for an axis it is disabled for, such as right when
          :attr:`SpaceCenter.RCS.right_enabled` is ``False``.
 
+   .. attribute:: thrusters_override: boolean
+
+      Whether the thrusters are being set individually, bypassing the vessel's normal flight
+      controls and :attr:`SpaceCenter.RCS.input_override`. When enabled, each thruster in
+      :attr:`SpaceCenter.RCS.thrusters` fires at its :attr:`SpaceCenter.Thruster.thrust_level`, which starts
+      at zero. The override is automatically released if the controlling client disconnects
+      or the vessel changes.
+      Precision mode and the axis toggles, such as :attr:`SpaceCenter.RCS.pitch_enabled`, do not affect
+      an overridden block.
+
+      :Attribute: Can be read or written
+
+      :Requires: |mod Harmony|
+
+   .. attribute:: min_thrust_level: number
+
+      The thrust level at or below which a thruster does not fire, between 0 and 1.
+
+      :Attribute: Read-only, cannot be set
+
    .. attribute:: available_torque: SpaceCenter.AxisRange
 
       The available torque, in :math:`\mathrm{N \cdot m}`, that can be produced by this RCS,
@@ -4368,8 +4388,10 @@ RCS
       .. note::
 
          Precision mode weakens the block, and the available torque follows it. A block
-         driven by :attr:`SpaceCenter.RCS.input_override` is exempt, so :meth:`SpaceCenter.RCS.override_wrench`
-         can report the larger torque an override reaches.
+         driven by :attr:`SpaceCenter.RCS.input_override` or :attr:`SpaceCenter.RCS.thrusters_override` is exempt, so
+         :meth:`SpaceCenter.RCS.override_wrench` can report the larger torque an override reaches.
+         The axis toggles, such as :attr:`SpaceCenter.RCS.pitch_enabled`, remove the torque in their axes,
+         except from a block driven by :attr:`SpaceCenter.RCS.thrusters_override`.
 
    .. attribute:: available_force: SpaceCenter.AxisRange
 
@@ -4383,8 +4405,8 @@ RCS
       .. note::
 
          Precision mode weakens the block, and the available force follows it. A block
-         driven by :attr:`SpaceCenter.RCS.input_override` is exempt, so :meth:`SpaceCenter.RCS.override_wrench`
-         can report the larger force an override reaches.
+         driven by :attr:`SpaceCenter.RCS.input_override` or :attr:`SpaceCenter.RCS.thrusters_override` is exempt, so
+         :meth:`SpaceCenter.RCS.override_wrench` can report the larger force an override reaches.
 
    .. attribute:: force: Tuple
 
@@ -4592,6 +4614,18 @@ Thruster
       The thrust being produced by the thruster, in Newtons.
 
       :Attribute: Read-only, cannot be set
+
+   .. attribute:: thrust_level: number
+
+      The thrust level applied when :attr:`SpaceCenter.RCS.thrusters_override` is enabled. A value
+      between 0 and 1, which the block's :attr:`SpaceCenter.RCS.thrust_limit` scales. The thruster
+      fires when it is above :attr:`SpaceCenter.RCS.min_thrust_level`.
+      Throws an exception if the thruster is part of an engine, whose thrust is set by
+      :attr:`SpaceCenter.Engine.throttle`.
+
+      :Attribute: Can be read or written
+
+      :Requires: |mod Harmony|
 
    .. method:: thrust_position(reference_frame: SpaceCenter.ReferenceFrame): Tuple
 

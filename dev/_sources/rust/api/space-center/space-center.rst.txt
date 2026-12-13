@@ -574,6 +574,13 @@ Service
       :Property: Read-only, cannot be set
    
 
+   .. rust:fn:: harmony_available(&self) -> krpc::Result<bool>
+
+      Whether Harmony is installed, and kRPC has patched the game with it.
+
+      :Property: Read-only, cannot be set
+   
+
    .. rust:fn:: kerbals(&self) -> krpc::Result<Vec<CrewMember>>
 
       The Kerbals in the roster.

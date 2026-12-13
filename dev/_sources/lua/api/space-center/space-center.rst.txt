@@ -696,6 +696,15 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
 
 
 
+.. attribute:: harmony_available: boolean
+
+   Whether Harmony is installed, and kRPC has patched the game with it.
+
+   :Attribute: Read-only, cannot be set
+
+
+
+
 .. attribute:: kerbals: List
 
    The Kerbals in the roster.

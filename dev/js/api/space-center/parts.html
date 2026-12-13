@@ -10946,6 +10946,48 @@ and 1.</p>
 </dd></dl>
 
 <dl class="js method">
+<dt class="sig sig-object js" id="SpaceCenter.RCS.getThrustersOverride">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">RCS</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">getThrustersOverride</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#SpaceCenter.RCS.getThrustersOverride" title="Link to this definition">#</a></dt>
+<dt class="sig sig-object js" id="SpaceCenter.RCS.setThrustersOverride">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">RCS</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">setThrustersOverride</span></span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#SpaceCenter.RCS.setThrustersOverride" title="Link to this definition">#</a></dt>
+<dd><p>Whether the thrusters are being set individually, bypassing the vessel’s normal flight
+controls and <a class="reference internal" href="#SpaceCenter.RCS.getInputOverride" title="SpaceCenter.RCS.getInputOverride"><code class="xref js js-meth docutils literal notranslate"><span class="pre">SpaceCenter.RCS.getInputOverride()</span></code></a>. When enabled, each thruster in
+<a class="reference internal" href="#SpaceCenter.RCS.getThrusters" title="SpaceCenter.RCS.getThrusters"><code class="xref js js-meth docutils literal notranslate"><span class="pre">SpaceCenter.RCS.getThrusters()</span></code></a> fires at its <a class="reference internal" href="#SpaceCenter.Thruster.getThrustLevel" title="SpaceCenter.Thruster.getThrustLevel"><code class="xref js js-meth docutils literal notranslate"><span class="pre">SpaceCenter.Thruster.getThrustLevel()</span></code></a>, which starts
+at zero. The override is automatically released if the controlling client disconnects
+or the vessel changes.
+Precision mode and the axis toggles, such as <a class="reference internal" href="#SpaceCenter.RCS.getPitchEnabled" title="SpaceCenter.RCS.getPitchEnabled"><code class="xref js js-meth docutils literal notranslate"><span class="pre">SpaceCenter.RCS.getPitchEnabled()</span></code></a>, do not affect
+an overridden block.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Can be read or written</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">boolean</span></code></p>
+</dd>
+<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Flight</p>
+</dd>
+<dt class="field-even">Requires<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/KSPModdingLibs/HarmonyKSP">Harmony</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js method">
+<dt class="sig sig-object js" id="SpaceCenter.RCS.getMinThrustLevel">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">RCS</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">getMinThrustLevel</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#SpaceCenter.RCS.getMinThrustLevel" title="Link to this definition">#</a></dt>
+<dd><p>The thrust level at or below which a thruster does not fire, between 0 and 1.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">number</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js method">
 <dt class="sig sig-object js" id="SpaceCenter.RCS.getAvailableTorque">
 <span class="sig-prename descclassname"><span class="n"><span class="pre">RCS</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">getAvailableTorque</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#SpaceCenter.RCS.getAvailableTorque" title="Link to this definition">#</a></dt>
 <dd><p>The available torque, in <span class="math notranslate nohighlight">\(\mathrm{N \cdot m}\)</span>, that can be produced by this RCS,
@@ -10966,8 +11008,10 @@ Returns zero if RCS is disable.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Precision mode weakens the block, and the available torque follows it. A block
-driven by <a class="reference internal" href="#SpaceCenter.RCS.getInputOverride" title="SpaceCenter.RCS.getInputOverride"><code class="xref js js-meth docutils literal notranslate"><span class="pre">SpaceCenter.RCS.getInputOverride()</span></code></a> is exempt, so <a class="reference internal" href="#SpaceCenter.RCS.overrideWrench" title="SpaceCenter.RCS.overrideWrench"><code class="xref js js-meth docutils literal notranslate"><span class="pre">SpaceCenter.RCS.overrideWrench()</span></code></a>
-can report the larger torque an override reaches.</p>
+driven by <a class="reference internal" href="#SpaceCenter.RCS.getInputOverride" title="SpaceCenter.RCS.getInputOverride"><code class="xref js js-meth docutils literal notranslate"><span class="pre">SpaceCenter.RCS.getInputOverride()</span></code></a> or <a class="reference internal" href="#SpaceCenter.RCS.getThrustersOverride" title="SpaceCenter.RCS.getThrustersOverride"><code class="xref js js-meth docutils literal notranslate"><span class="pre">SpaceCenter.RCS.getThrustersOverride()</span></code></a> is exempt, so
+<a class="reference internal" href="#SpaceCenter.RCS.overrideWrench" title="SpaceCenter.RCS.overrideWrench"><code class="xref js js-meth docutils literal notranslate"><span class="pre">SpaceCenter.RCS.overrideWrench()</span></code></a> can report the larger torque an override reaches.
+The axis toggles, such as <a class="reference internal" href="#SpaceCenter.RCS.getPitchEnabled" title="SpaceCenter.RCS.getPitchEnabled"><code class="xref js js-meth docutils literal notranslate"><span class="pre">SpaceCenter.RCS.getPitchEnabled()</span></code></a>, remove the torque in their axes,
+except from a block driven by <a class="reference internal" href="#SpaceCenter.RCS.getThrustersOverride" title="SpaceCenter.RCS.getThrustersOverride"><code class="xref js js-meth docutils literal notranslate"><span class="pre">SpaceCenter.RCS.getThrustersOverride()</span></code></a>.</p>
 </div>
 </dd></dl>
 
@@ -10992,8 +11036,8 @@ Returns zero if RCS is disabled.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Precision mode weakens the block, and the available force follows it. A block
-driven by <a class="reference internal" href="#SpaceCenter.RCS.getInputOverride" title="SpaceCenter.RCS.getInputOverride"><code class="xref js js-meth docutils literal notranslate"><span class="pre">SpaceCenter.RCS.getInputOverride()</span></code></a> is exempt, so <a class="reference internal" href="#SpaceCenter.RCS.overrideWrench" title="SpaceCenter.RCS.overrideWrench"><code class="xref js js-meth docutils literal notranslate"><span class="pre">SpaceCenter.RCS.overrideWrench()</span></code></a>
-can report the larger force an override reaches.</p>
+driven by <a class="reference internal" href="#SpaceCenter.RCS.getInputOverride" title="SpaceCenter.RCS.getInputOverride"><code class="xref js js-meth docutils literal notranslate"><span class="pre">SpaceCenter.RCS.getInputOverride()</span></code></a> or <a class="reference internal" href="#SpaceCenter.RCS.getThrustersOverride" title="SpaceCenter.RCS.getThrustersOverride"><code class="xref js js-meth docutils literal notranslate"><span class="pre">SpaceCenter.RCS.getThrustersOverride()</span></code></a> is exempt, so
+<a class="reference internal" href="#SpaceCenter.RCS.overrideWrench" title="SpaceCenter.RCS.overrideWrench"><code class="xref js js-meth docutils literal notranslate"><span class="pre">SpaceCenter.RCS.overrideWrench()</span></code></a> can report the larger force an override reaches.</p>
 </div>
 </dd></dl>
 
@@ -11413,6 +11457,32 @@ four thrusters.</p>
 </dd>
 <dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Flight</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="js method">
+<dt class="sig sig-object js" id="SpaceCenter.Thruster.getThrustLevel">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">Thruster</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">getThrustLevel</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#SpaceCenter.Thruster.getThrustLevel" title="Link to this definition">#</a></dt>
+<dt class="sig sig-object js" id="SpaceCenter.Thruster.setThrustLevel">
+<span class="sig-prename descclassname"><span class="n"><span class="pre">Thruster</span></span><span class="p"><span class="pre">.</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">setThrustLevel</span></span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#SpaceCenter.Thruster.setThrustLevel" title="Link to this definition">#</a></dt>
+<dd><p>The thrust level applied when <a class="reference internal" href="#SpaceCenter.RCS.getThrustersOverride" title="SpaceCenter.RCS.getThrustersOverride"><code class="xref js js-meth docutils literal notranslate"><span class="pre">SpaceCenter.RCS.getThrustersOverride()</span></code></a> is enabled. A value
+between 0 and 1, which the block’s <a class="reference internal" href="#SpaceCenter.RCS.getThrustLimit" title="SpaceCenter.RCS.getThrustLimit"><code class="xref js js-meth docutils literal notranslate"><span class="pre">SpaceCenter.RCS.getThrustLimit()</span></code></a> scales. The thruster
+fires when it is above <a class="reference internal" href="#SpaceCenter.RCS.getMinThrustLevel" title="SpaceCenter.RCS.getMinThrustLevel"><code class="xref js js-meth docutils literal notranslate"><span class="pre">SpaceCenter.RCS.getMinThrustLevel()</span></code></a>.
+Throws an exception if the thruster is part of an engine, whose thrust is set by
+<a class="reference internal" href="#SpaceCenter.Engine.getThrottle" title="SpaceCenter.Engine.getThrottle"><code class="xref js js-meth docutils literal notranslate"><span class="pre">SpaceCenter.Engine.getThrottle()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Can be read or written</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">number</span></code></p>
+</dd>
+<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Flight</p>
+</dd>
+<dt class="field-even">Requires<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://github.com/KSPModdingLibs/HarmonyKSP">Harmony</a></p>
 </dd>
 </dl>
 </dd></dl>

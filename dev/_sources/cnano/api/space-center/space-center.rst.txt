@@ -776,6 +776,15 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
 
 
 
+.. function:: krpc_error_t krpc_SpaceCenter_HarmonyAvailable(krpc_connection_t connection, bool * returnValue)
+
+   Whether Harmony is installed, and kRPC has patched the game with it.
+
+   
+
+
+
+
 .. function:: krpc_error_t krpc_SpaceCenter_Kerbals(krpc_connection_t connection, krpc_list_object_t * returnValue)
 
    The Kerbals in the roster.
