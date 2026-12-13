@@ -101,6 +101,8 @@ jobs:
           - name: test-client-rust
             build: //client/rust/...
             test: //client/rust:test
+            artifact: client-rust
+            path: bazel-bin/client/rust/krpc-rust-*.crate
           - name: test-client-http
             test: //client/http:test
           - name: test-tools
