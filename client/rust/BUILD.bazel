@@ -6,7 +6,7 @@ load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_clippy_test", "rust_doc_
 load("//:config.bzl", "readable_version", "version_file", "versions")
 load("//tools/build:conformance.bzl", "conformance_test")
 load("//tools/build:python.bzl", "py_pyright_test", "py_ruff_test")
-load("//tools/build:rust.bzl", "rust_deprecation_signals")
+load("//tools/build:rust.bzl", "rust_crate_build_test", "rust_deprecation_signals")
 load("//tools/build/protobuf:rust.bzl", "protobuf_rust")
 load("//tools/krpctools:clientgen.bzl", "clientgen_dispatch", "clientgen_services", "clientgen_test_services")
 load(":services.bzl", "RUST_FEATURES", "RUST_FEATURES_TABLE", "rust_services", "rust_stubs_crate")
@@ -25,6 +25,7 @@ test_suite(
     tests = [
         ":conformance",
         ":conformance-async",
+        ":crate-build-test",
         ":crate-test",
         ":doc-test",
         ":lint",
@@ -186,8 +187,12 @@ pkg_files(
         "LICENSE",
         "README.md",
         ":crate-manifest",
-        ":version",
     ],
+)
+
+pkg_files(
+    name = "crate-version",
+    srcs = [":version"],
 )
 
 pkg_files(
@@ -196,16 +201,29 @@ pkg_files(
     strip_prefix = strip_prefix.from_pkg(),
 )
 
+_CRATE_CONTENTS = [
+    ":crate-files",
+    ":crate-src",
+]
+
 pkg_tar(
     name = "crate",
-    srcs = [
-        ":crate-files",
-        ":crate-src",
-    ],
+    srcs = _CRATE_CONTENTS + [":crate-version"],
     extension = "tar.gz",
     package_dir = "krpc-rust-%s" % crate_version,
     package_file_name = "krpc-rust-%s.crate" % crate_version,
     visibility = ["//visibility:public"],
+)
+
+# The crate without the commit VERSION.txt holds, so the test's result stays cached from one
+# commit to the next
+pkg_tar(
+    name = "crate-without-version",
+    testonly = True,
+    srcs = _CRATE_CONTENTS,
+    extension = "tar.gz",
+    package_dir = "krpc-rust-%s" % crate_version,
+    package_file_name = "crate-without-version.crate",
 )
 
 py_test(
@@ -215,6 +233,14 @@ py_test(
     args = ["$(rootpath :crate)"],
     data = [":crate"],
     main = "crate_test.py",
+)
+
+# Linux only, as the check gives cargo its linker through a shell script
+rust_crate_build_test(
+    name = "crate-build-test",
+    crate = ":crate-without-version",
+    crate_features = RUST_FEATURES,
+    target_compatible_with = ["@platforms//os:linux"],
 )
 
 # The native tests of the client's own API and internals. The conformance tests cover what

@@ -13,9 +13,9 @@ import json
 import os
 import shutil
 import subprocess
-import sys
-import tempfile
 from pathlib import Path
+
+import package_check
 
 
 def copy(files, directory):
@@ -83,16 +83,5 @@ def check(config, work):
     run("vet", "./...")
 
 
-def main():
-    config = json.loads(Path(sys.argv[1]).read_text())
-    with tempfile.TemporaryDirectory() as work:
-        try:
-            check(config, Path(work).resolve())
-        except (ValueError, subprocess.CalledProcessError) as exception:
-            print(f"error: {exception}", file=sys.stderr)
-            return 1
-    return 0
-
-
 if __name__ == "__main__":
-    sys.exit(main())
+    package_check.main(check)

@@ -254,6 +254,14 @@ crate.from_cargo(
 )
 use_repo(crate, "crates")
 
+# The same packages as cargo downloads them, for the test that builds the packaged crate
+cargo_packages = use_repo_rule("//tools/build/rust:packages.bzl", "cargo_packages")
+
+cargo_packages(
+    name = "cargo_packages",
+    lockfile = "//client/rust:Cargo.lock",
+)
+
 http_archive(
     name = "com_google_googletest",
     sha256 = "6e3191c1455468b3fc35a417fb565c1c5071aee1b7e7f85e30cf48a98d37d8b5",

@@ -1,6 +1,11 @@
 """Rules for the Rust client's build"""
 
+load("@bazel_skylib//rules:build_test.bzl", "build_test")
+load("@rules_cc//cc:action_names.bzl", "CPP_LINK_EXECUTABLE_ACTION_NAME")
+load("@rules_cc//cc:find_cc_toolchain.bzl", "find_cc_toolchain", "use_cc_toolchain")
+load("@rules_cc//cc/common:cc_common.bzl", "cc_common")
 load("@rules_rust//rust:rust_common.bzl", "CrateInfo", "DepInfo")
+load(":package_check.bzl", "package_check", "package_check_attrs")
 
 def _dirname(file):
     return file.dirname
@@ -52,3 +57,78 @@ rust_deprecation_signals = rule(
     },
     toolchains = ["@rules_rust//rust:toolchain_type"],
 )
+
+def _crate_check_impl(ctx):
+    toolchain = ctx.toolchains["@rules_rust//rust:toolchain_type"]
+    cc_toolchain = find_cc_toolchain(ctx)
+    features = cc_common.configure_features(
+        ctx = ctx,
+        cc_toolchain = cc_toolchain,
+        requested_features = ctx.features,
+        unsupported_features = ctx.disabled_features,
+    )
+    return package_check(
+        ctx,
+        config = {
+            "cargo": toolchain.cargo.path,
+            "rustc": toolchain.rustc.path,
+            "rustdoc": toolchain.rust_doc.path,
+            "target": toolchain.target_flag_value,
+            "linker": cc_common.get_tool_for_action(
+                feature_configuration = features,
+                action_name = CPP_LINK_EXECUTABLE_ACTION_NAME,
+            ),
+            "link_args": cc_common.get_memory_inefficient_command_line(
+                feature_configuration = features,
+                action_name = CPP_LINK_EXECUTABLE_ACTION_NAME,
+                variables = cc_common.create_link_variables(
+                    feature_configuration = features,
+                    cc_toolchain = cc_toolchain,
+                ),
+            ),
+            "crate": ctx.file.crate.path,
+            "packages": [x.path for x in ctx.files._packages],
+            "features": ctx.attr.crate_features,
+        },
+        inputs = depset(
+            [ctx.file.crate, toolchain.cargo] + ctx.files._packages,
+            transitive = [toolchain.all_files, cc_toolchain.all_files],
+        ),
+        mnemonic = "RustCrateCheck",
+        progress_message = "Building the Rust crate %s" % ctx.label,
+    )
+
+_rust_crate_check = rule(
+    implementation = _crate_check_impl,
+    attrs = {
+        "crate": attr.label(allow_single_file = [".crate"], mandatory = True),
+        "crate_features": attr.string_list(),
+        "_packages": attr.label(default = Label("@cargo_packages//:packages")),
+    } | package_check_attrs("//tools/build:check_rust_crate"),
+    fragments = ["cpp"],
+    toolchains = ["@rules_rust//rust:toolchain_type"] + use_cc_toolchain(),
+)
+
+def rust_crate_build_test(name, crate, crate_features, **kwargs):
+    """A test that a packaged crate builds with cargo, with no other file.
+
+    Args:
+        name: the target name.
+        crate: the .crate file.
+        crate_features: the features to build the crate with, each alone, in addition to its
+            default features and to none.
+        **kwargs: passed to the test.
+    """
+    check = name + ".check"
+    _rust_crate_check(
+        name = check,
+        crate = crate,
+        crate_features = crate_features,
+        tags = ["manual"],
+        testonly = True,
+    )
+    build_test(
+        name = name,
+        targets = [":" + check],
+        **kwargs
+    )

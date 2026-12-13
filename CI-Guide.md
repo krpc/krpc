@@ -96,13 +96,15 @@ Windows runs everything Linux runs, except these:
 - **clang-tidy.** It needs the libc++ headers that only the LLVM toolchain supplies.
 - **`//tools/build/python:requirements.test`.** The Python lock file is resolved on Linux, so the
   target is Linux-only and `//tools/build:test` skips it elsewhere.
+- **`//client/rust:crate-build-test`.** It builds the packaged Rust crate with cargo, which
+  takes its linker from a shell script. Windows builds the same sources with Bazel.
 - **The C++ CMake fetch scenario.** It builds protobuf and abseil from source, and on Windows
   that build is uncached and takes the job past 30 minutes. Windows builds the system scenario,
   which shows the client compiles there.
 
 macOS runs what Windows runs, less these:
 
-- **The serial transport tests and clang-tidy**, as on Windows.
+- **The serial transport tests, clang-tidy and the Rust crate test**, as on Windows.
 - **clang-format and cog.** The build pins a clang-format for Linux and Windows only, so the lint
   checks that use it are skipped.
 - **`KRPC.sln`.** The solution build checks project files that the Linux and Windows jobs already

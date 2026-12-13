@@ -1,4 +1,4 @@
-"""Checks the assembled crate: its manifest, and that each module it declares has a file."""
+"""Checks the manifest of the assembled crate, and that its files name no build paths."""
 
 import re
 import sys
@@ -8,7 +8,6 @@ import unittest
 import tomllib
 
 CRATE = sys.argv.pop(1)
-MOD = re.compile(r"^\s*(?:pub(?:\([^)]*\))?\s+)?mod (\w+);", re.MULTILINE)
 GATED = re.compile(r"^#\[cfg\(feature = \"([\w-]+)\"\)\]\npub mod (\w+);", re.MULTILINE)
 
 
@@ -27,22 +26,6 @@ class TestCrate(unittest.TestCase):
     def test_directory_is_the_package_and_version(self):
         package = self.manifest["package"]
         self.assertEqual(self.root, "%s-%s" % (package["name"], package["version"]))
-
-    def test_modules_have_files(self):
-        # A module declared in lib.rs is a file beside it, and one declared in another file
-        # is in the directory named as that file
-        for path, content in self.files.items():
-            if not path.endswith(".rs"):
-                continue
-            directory = path.removesuffix(".rs")
-            if path.endswith("/lib.rs"):
-                directory = path.rsplit("/", 1)[0]
-            for module in MOD.findall(content):
-                self.assertIn(
-                    "%s/%s.rs" % (directory, module),
-                    self.files,
-                    "%s in %s" % (module, path),
-                )
 
     def test_features_are_the_service_modules(self):
         # Each module behind a feature is named as it in kebab case, and the manifest's
