@@ -103,6 +103,12 @@ jobs:
         with:
           name: client-js
           path: artifacts/client-js/
+      - name: upload-client-go
+        if: steps.merge-group-run.outputs.run-id
+        uses: actions/upload-artifact@v7
+        with:
+          name: client-go
+          path: artifacts/client-go/
       - name: upload-krpc
         if: steps.merge-group-run.outputs.run-id
         uses: actions/upload-artifact@v7
