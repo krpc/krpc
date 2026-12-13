@@ -1,9 +1,11 @@
 load("@rules_go//go:def.bzl", "go_binary", "go_library", "go_test")
+load("//:config.bzl", "readable_version", "version_file", "versions")
 load("//tools/build:conformance.bzl", "conformance_test")
-load("//tools/build/go:defs.bzl", "go_deprecation_signals", "go_fmt_test")
+load("//tools/build:pkg.bzl", "pkg_zip")
+load("//tools/build/go:defs.bzl", "go_deprecation_signals", "go_fmt_test", "go_module_test")
 load("//tools/build/protobuf:go.bzl", "protobuf_go")
 load("//tools/krpctools:clientgen.bzl", "clientgen_dispatch", "clientgen_services")
-load(":services.bzl", "GO_MODULE", "GO_SERVICE_OUTS", "go_services")
+load(":services.bzl", "GO_MODULE", "GO_SERVICE_LIBRARIES", "GO_SERVICE_OUTS", "go_services")
 
 exports_files([
     "CHANGELOG.md",
@@ -17,6 +19,7 @@ test_suite(
     tests = [
         ":conformance",
         ":lint",
+        ":module-test",
         ":unit",
     ],
 )
@@ -50,7 +53,7 @@ go_library(
 )
 
 # The stubs of each service, one package per service
-clientgen_services(
+_SERVICES = clientgen_services(
     "go",
     outs = GO_SERVICE_OUTS,
 )
@@ -72,6 +75,52 @@ go_library(
         "@org_golang_google_protobuf//encoding/protowire",
         "@org_golang_google_protobuf//proto",
     ],
+)
+
+# The module as a user's go command takes it, with the generated code a user cannot build. The
+# release pushes it to the krpc-go repository (tools/release/66-release-go.py).
+version = versions["go"]
+
+_MODULE = "krpc-go-%s" % readable_version(version)
+
+_MODULE_SRCS = glob(
+    [
+        "*.go",
+        "internal/**/*.go",
+    ],
+    exclude = [
+        "*_test.go",
+        # Moves the connections of the documentation examples, for the in-game tests
+        "testredirect.go",
+    ],
+) + [
+    "CHANGELOG.md",
+    "LICENSE",
+    "README.md",
+    "go.mod",
+    "go.sum",
+    ":schema-src",
+] + _SERVICES
+
+pkg_zip(
+    name = "go",
+    out = "%s.zip" % _MODULE,
+    files = _MODULE_SRCS + [":version"],
+    path_map = {"client/go/": "%s/" % _MODULE},
+    visibility = ["//visibility:public"],
+)
+
+version_file(
+    name = "version",
+    version = version,
+)
+
+go_module_test(
+    name = "module-test",
+    size = "small",
+    srcs = _MODULE_SRCS,
+    importpath = GO_MODULE,
+    packages = [":krpc"] + GO_SERVICE_LIBRARIES,
 )
 
 # The stubs of the TestService, which the client does not ship, for the tests
