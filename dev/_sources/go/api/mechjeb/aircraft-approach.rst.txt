@@ -1,0 +1,112 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: mechjeb
+   :no-index:
+
+AircraftApproach
+================
+
+
+.. go:type:: AircraftApproach
+
+   The Aircraft Approach and Autoland window, which lands a plane on a runway.
+
+   .. go:method:: Runways(ctx context.Context) ([]string, error)
+
+      The names of the runways on the body the vessel is at.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]string``
+      :Game Scenes: Flight
+
+   .. go:method:: Runway(ctx context.Context) (string, error)
+                  SetRunway(ctx context.Context, value string) error
+
+      The name of the runway to land on. Throws an exception if there is no runway on the
+      body the vessel is at, or when set to the name of no such runway.
+
+      :Property: Can be read or written
+      :rtype: ``string``
+      :Game Scenes: Flight
+
+   .. go:method:: DistanceToRunway(ctx context.Context) (float64, error)
+
+      The distance to the start of the runway, in meters.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: Autoland(ctx context.Context) error
+
+      Land on the runway. Throws an exception if there is no runway on the body the vessel
+      is at.
+
+      :Game Scenes: Flight
+
+   .. go:method:: Abort(ctx context.Context) error
+
+      Stop the autoland.
+
+      :Game Scenes: Flight
+
+   .. go:method:: Enabled(ctx context.Context) (bool, error)
+
+      Whether the autoland is running.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: State(ctx context.Context) (string, error)
+
+      The stage of the approach, as MechJeb's window describes it.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``string``
+      :Game Scenes: Flight
+
+   .. go:method:: Glideslope(ctx context.Context) (float64, error)
+                  SetGlideslope(ctx context.Context, value float64) error
+
+      The glideslope of the approach, in degrees.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: ApproachSpeed(ctx context.Context) (float64, error)
+                  SetApproachSpeed(ctx context.Context, value float64) error
+
+      The speed of the approach, in :math:`\mathrm{m/s}`.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: TouchdownSpeed(ctx context.Context) (float64, error)
+                  SetTouchdownSpeed(ctx context.Context, value float64) error
+
+      The speed at touchdown, in :math:`\mathrm{m/s}`.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: EngageReverseIfAvailable(ctx context.Context) (bool, error)
+                  SetEngageReverseIfAvailable(ctx context.Context, value bool) error
+
+      Whether to reverse the thrust at touchdown, on engines that can.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: BrakeAsSoonAsLanded(ctx context.Context) (bool, error)
+                  SetBrakeAsSoonAsLanded(ctx context.Context, value bool) error
+
+      Whether to brake as soon as the vessel is landed.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight

@@ -1,0 +1,55 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: drawing
+   :no-index:
+
+Drawable
+========
+
+
+.. go:type:: Drawable
+
+   The base class of boxes, markers, paths, points, spheres and text.
+
+   | Derived classes: :go:type:`~drawing.Box`, :go:type:`~drawing.Marker`, :go:type:`~drawing.Path`, :go:type:`~drawing.SphereShape`, :go:type:`~drawing.Text`
+
+   .. go:method:: Visible(ctx context.Context) (bool, error)
+                  SetVisible(ctx context.Context, value bool) error
+
+      Whether the object is visible.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. go:method:: Color(ctx context.Context) (stdlib.ColorRGB, error)
+                  SetColor(ctx context.Context, value stdlib.ColorRGB) error
+
+      The color of the object.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~stdlib.ColorRGB`
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+
+      .. note::
+
+         For a path drawn with more than one color, this is the color at its start.
+
+   .. go:method:: Material(ctx context.Context) (string, error)
+                  SetMaterial(ctx context.Context, value string) error
+
+      The material used to render the object.
+      Creates the material from a shader with the given name.
+      Throws an exception if the object is a marker, which the game draws with its own
+      material.
+
+      :Property: Can be read or written
+      :rtype: ``string``
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. go:method:: Remove(ctx context.Context) error
+
+      Remove the object.
+
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph

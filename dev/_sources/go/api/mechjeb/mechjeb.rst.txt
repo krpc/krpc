@@ -1,0 +1,149 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: mechjeb
+   :no-index:
+
+Service
+=======
+
+
+.. go:package:: mechjeb
+
+.. go:type:: Service
+
+   This service provides functionality to interact with MechJeb 2.
+
+   Made with ``New(conn)`` in package ``mechjeb``.
+
+   .. note::
+
+      The objects act on the MechJeb of the active vessel, and stay valid after the active
+      vessel changes.
+
+   .. go:method:: Available(ctx context.Context) (bool, error)
+
+      Whether MechJeb is installed.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: Ready(ctx context.Context) (bool, error)
+
+      Whether the active vessel has MechJeb.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: AircraftApproach(ctx context.Context) (AircraftApproach, error)
+
+      The Aircraft Approach and Autoland window.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~mechjeb.AircraftApproach`
+      :Game Scenes: Flight
+
+   .. go:method:: AircraftAutopilot(ctx context.Context) (AircraftAutopilot, error)
+
+      The Aircraft Autopilot window.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~mechjeb.AircraftAutopilot`
+      :Game Scenes: Flight
+
+   .. go:method:: AscentGuidance(ctx context.Context) (AscentGuidance, error)
+
+      The Ascent Guidance window.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~mechjeb.AscentGuidance`
+      :Game Scenes: Flight
+
+   .. go:method:: AttitudeAdjustment(ctx context.Context) (AttitudeAdjustment, error)
+
+      The Attitude Adjustment window.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~mechjeb.AttitudeAdjustment`
+      :Game Scenes: Flight
+
+   .. go:method:: DockingAutopilot(ctx context.Context) (DockingAutopilot, error)
+
+      The Docking Autopilot window.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~mechjeb.DockingAutopilot`
+      :Game Scenes: Flight
+
+   .. go:method:: LandingGuidance(ctx context.Context) (LandingGuidance, error)
+
+      The Landing Guidance window.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~mechjeb.LandingGuidance`
+      :Game Scenes: Flight
+
+   .. go:method:: ManeuverPlanner(ctx context.Context) (ManeuverPlanner, error)
+
+      The Maneuver Planner window.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~mechjeb.ManeuverPlanner`
+      :Game Scenes: Flight
+
+   .. go:method:: RendezvousAutopilot(ctx context.Context) (RendezvousAutopilot, error)
+
+      The Rendezvous Autopilot window.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~mechjeb.RendezvousAutopilot`
+      :Game Scenes: Flight
+
+   .. go:method:: RoverAutopilot(ctx context.Context) (RoverAutopilot, error)
+
+      The Rover Autopilot window.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~mechjeb.RoverAutopilot`
+      :Game Scenes: Flight
+
+   .. go:method:: SmartASS(ctx context.Context) (SmartASS, error)
+
+      The Smart A.S.S. window.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~mechjeb.SmartASS`
+      :Game Scenes: Flight
+
+   .. go:method:: SmartRCS(ctx context.Context) (SmartRCS, error)
+
+      The Smart RCS window.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~mechjeb.SmartRCS`
+      :Game Scenes: Flight
+
+   .. go:method:: TargetController(ctx context.Context) (TargetController, error)
+
+      The target controller, which holds MechJeb's target.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~mechjeb.TargetController`
+      :Game Scenes: Flight
+
+   .. go:method:: Translatron(ctx context.Context) (Translatron, error)
+
+      The Translatron window.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~mechjeb.Translatron`
+      :Game Scenes: Flight
+
+   .. go:method:: Utilities(ctx context.Context) (Utilities, error)
+
+      The Utilities window.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~mechjeb.Utilities`
+      :Game Scenes: Flight

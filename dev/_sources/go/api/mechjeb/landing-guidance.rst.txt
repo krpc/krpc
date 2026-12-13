@@ -1,0 +1,146 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: mechjeb
+   :no-index:
+
+LandingGuidance
+===============
+
+
+.. go:type:: LandingGuidance
+
+   The Landing Guidance window, which lands at a target or wherever the vessel comes down.
+
+   | Base class: :go:type:`~mechjeb.ComputerModule`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~mechjeb.ComputerModule`: :go:meth:`Enabled <mechjeb.ComputerModule.Enabled>`, :go:meth:`SetEnabled <mechjeb.ComputerModule.SetEnabled>`
+
+   .. go:method:: Status(ctx context.Context) (string, error)
+
+      The status of the autopilot.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``string``
+      :Game Scenes: Flight
+
+   .. go:method:: DeployChutes(ctx context.Context) (bool, error)
+                  SetDeployChutes(ctx context.Context, value bool) error
+
+      Whether the autopilot deploys the parachutes.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: DeployGears(ctx context.Context) (bool, error)
+                  SetDeployGears(ctx context.Context, value bool) error
+
+      Whether the autopilot deploys the landing gear.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: LandAtTarget(ctx context.Context) error
+
+      Land at the target. See :go:meth:`~mechjeb.LandingGuidance.SetTarget`.
+      Throws an exception if there is no target, or the vessel is landed or splashed down.
+
+      :Game Scenes: Flight
+
+   .. go:method:: LandSomewhere(ctx context.Context) error
+
+      Land wherever the vessel comes down. Throws an exception if the vessel is landed or
+      splashed down.
+
+      :Game Scenes: Flight
+
+   .. go:method:: LimitChutesStage(ctx context.Context) (int32, error)
+                  SetLimitChutesStage(ctx context.Context, value int32) error
+
+      The last stage in which the autopilot deploys the parachutes.
+
+      :Property: Can be read or written
+      :rtype: ``int32``
+      :Game Scenes: Flight
+
+   .. go:method:: LimitGearsStage(ctx context.Context) (int32, error)
+                  SetLimitGearsStage(ctx context.Context, value int32) error
+
+      The last stage in which the autopilot deploys the landing gear.
+
+      :Property: Can be read or written
+      :rtype: ``int32``
+      :Game Scenes: Flight
+
+   .. go:method:: RCSAdjustment(ctx context.Context) (bool, error)
+                  SetRCSAdjustment(ctx context.Context, value bool) error
+
+      Whether the autopilot corrects its course with RCS.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: AbortAutoland(ctx context.Context) error
+
+      Stop the landing.
+
+      :Game Scenes: Flight
+
+   .. go:method:: TouchdownSpeed(ctx context.Context) (float64, error)
+                  SetTouchdownSpeed(ctx context.Context, value float64) error
+
+      The speed at touchdown, in :math:`\mathrm{m/s}`.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: GetTargetPosition(ctx context.Context) ([3]float64, error)
+
+      The world space position of the landing target. Throws an exception if there is no
+      landing target.
+
+      :rtype: ``[3]float64``
+      :Game Scenes: Flight
+
+   .. go:method:: GetTargetString(ctx context.Context) (string, error)
+
+      The landing target as text.
+
+      :rtype: ``string``
+      :Game Scenes: Flight
+
+   .. go:method:: PickTargetOnMap(ctx context.Context) error
+
+      Let the player pick the landing target on the map.
+
+      :Game Scenes: Flight
+
+   .. go:method:: SetTarget(ctx context.Context, body spacecenter.CelestialBody, latitude float64, longitude float64) error
+
+      Set the landing target to a position on the surface of a body.
+
+      :param body: The body.
+      :param latitude: The latitude, in degrees.
+      :param longitude: The longitude, in degrees.
+      :Game Scenes: Flight
+
+   .. go:method:: Autowarp(ctx context.Context) (bool, error)
+                  SetAutowarp(ctx context.Context, value bool) error
+
+      Whether to warp time during the landing.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The same setting as :go:meth:`~mechjeb.ManeuverPlanner.Autowarp`.

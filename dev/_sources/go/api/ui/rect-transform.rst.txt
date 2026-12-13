@@ -1,0 +1,110 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: ui
+   :no-index:
+
+Rect Transform
+==============
+
+
+.. go:type:: RectTransform
+
+   A Unity engine Rect Transform for a UI object.
+   See the `Unity manual <https://docs.unity3d.com/Manual/class-RectTransform.html>`_ for more details.
+
+   .. go:method:: Position(ctx context.Context) ([2]float64, error)
+                  SetPosition(ctx context.Context, value [2]float64) error
+
+      Position of the rectangles pivot point relative to the anchors.
+
+      :Property: Can be read or written
+      :rtype: ``[2]float64``
+   
+
+   .. go:method:: LocalPosition(ctx context.Context) ([3]float64, error)
+                  SetLocalPosition(ctx context.Context, value [3]float64) error
+
+      Position of the rectangles pivot point relative to the anchors.
+
+      :Property: Can be read or written
+      :rtype: ``[3]float64``
+   
+
+   .. go:method:: Size(ctx context.Context) ([2]float64, error)
+                  SetSize(ctx context.Context, value [2]float64) error
+
+      Width and height of the rectangle.
+
+      :Property: Can be read or written
+      :rtype: ``[2]float64``
+   
+
+   .. go:method:: UpperRight(ctx context.Context) ([2]float64, error)
+                  SetUpperRight(ctx context.Context, value [2]float64) error
+
+      Position of the rectangles upper right corner relative to the anchors.
+
+      :Property: Can be read or written
+      :rtype: ``[2]float64``
+   
+
+   .. go:method:: LowerLeft(ctx context.Context) ([2]float64, error)
+                  SetLowerLeft(ctx context.Context, value [2]float64) error
+
+      Position of the rectangles lower left corner relative to the anchors.
+
+      :Property: Can be read or written
+      :rtype: ``[2]float64``
+   
+
+   .. go:method:: SetAnchor(ctx context.Context, value [2]float64) error
+
+      Set the minimum and maximum anchor points as a fraction of the size of the parent rectangle.
+
+      :Property: Write-only, cannot be read
+      :rtype: ``[2]float64``
+   
+
+   .. go:method:: AnchorMax(ctx context.Context) ([2]float64, error)
+                  SetAnchorMax(ctx context.Context, value [2]float64) error
+
+      The anchor point for the lower left corner of the rectangle defined as a fraction of the size of the parent rectangle.
+
+      :Property: Can be read or written
+      :rtype: ``[2]float64``
+   
+
+   .. go:method:: AnchorMin(ctx context.Context) ([2]float64, error)
+                  SetAnchorMin(ctx context.Context, value [2]float64) error
+
+      The anchor point for the upper right corner of the rectangle defined as a fraction of the size of the parent rectangle.
+
+      :Property: Can be read or written
+      :rtype: ``[2]float64``
+   
+
+   .. go:method:: Pivot(ctx context.Context) ([2]float64, error)
+                  SetPivot(ctx context.Context, value [2]float64) error
+
+      Location of the pivot point around which the rectangle rotates, defined as a fraction of the size of the rectangle itself.
+
+      :Property: Can be read or written
+      :rtype: ``[2]float64``
+   
+
+   .. go:method:: Rotation(ctx context.Context) ([4]float64, error)
+                  SetRotation(ctx context.Context, value [4]float64) error
+
+      Rotation, as a quaternion, of the object around its pivot point.
+
+      :Property: Can be read or written
+      :rtype: ``[4]float64``
+   
+
+   .. go:method:: Scale(ctx context.Context) ([3]float64, error)
+                  SetScale(ctx context.Context, value [3]float64) error
+
+      Scale factor applied to the object in the x, y and z dimensions.
+
+      :Property: Can be read or written
+      :rtype: ``[3]float64``

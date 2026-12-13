@@ -1,0 +1,21 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: ui
+   :no-index:
+
+Canvas
+======
+
+
+.. go:type:: Canvas
+
+   A canvas for user interface elements. See :go:meth:`~ui.Service.StockCanvas` and :go:meth:`~ui.Service.AddCanvas`.
+
+   | Base class: :go:type:`~ui.Container`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~ui.Container`: :go:meth:`AddPanel <ui.Container.AddPanel>`, :go:meth:`AddText <ui.Container.AddText>`, :go:meth:`AddInputField <ui.Container.AddInputField>`, :go:meth:`AddButton <ui.Container.AddButton>`, :go:meth:`AddToggle <ui.Container.AddToggle>`, :go:meth:`AddToggleGroup <ui.Container.AddToggleGroup>`, :go:meth:`AddSlider <ui.Container.AddSlider>`, :go:meth:`AddDropdown <ui.Container.AddDropdown>`, :go:meth:`AddImage <ui.Container.AddImage>`, :go:meth:`AddScrollView <ui.Container.AddScrollView>`
+      * From :go:type:`~ui.Object`: :go:meth:`RectTransform <ui.Object.RectTransform>`, :go:meth:`LayoutElement <ui.Object.LayoutElement>`, :go:meth:`Visible <ui.Object.Visible>`, :go:meth:`SetVisible <ui.Object.SetVisible>`, :go:meth:`Remove <ui.Object.Remove>`

@@ -1,0 +1,84 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: remotetech
+   :no-index:
+
+Comms
+=====
+
+
+.. go:type:: Comms
+
+   Communications for a vessel.
+
+   .. go:method:: Vessel(ctx context.Context) (spacecenter.Vessel, error)
+
+      Get the vessel.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.Vessel`
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+   .. go:method:: HasLocalControl(ctx context.Context) (bool, error)
+
+      Whether the vessel can be controlled locally.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+   .. go:method:: HasFlightComputer(ctx context.Context) (bool, error)
+
+      Whether the vessel has a flight computer on board.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+   .. go:method:: HasConnection(ctx context.Context) (bool, error)
+
+      Whether the vessel has any connection.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+   .. go:method:: HasConnectionToGroundStation(ctx context.Context) (bool, error)
+
+      Whether the vessel has a connection to a ground station.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+   .. go:method:: SignalDelay(ctx context.Context) (float64, error)
+
+      The shortest signal delay to the vessel, in seconds.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+   .. go:method:: SignalDelayToGroundStation(ctx context.Context) (float64, error)
+
+      The signal delay between the vessel and the closest ground station, in seconds.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+   .. go:method:: SignalDelayToVessel(ctx context.Context, other spacecenter.Vessel) (float64, error)
+
+      The signal delay between the this vessel and another vessel, in seconds.
+
+      :param other:
+      :rtype: ``float64``
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+   .. go:method:: Antennas(ctx context.Context) ([]Antenna, error)
+
+      The antennas for this vessel.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Antenna``
+      :Game Scenes: Space Center, Flight, Tracking Station

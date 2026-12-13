@@ -1,0 +1,66 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: infernalrobotics
+   :no-index:
+
+Service
+=======
+
+
+.. go:package:: infernalrobotics
+
+.. go:type:: Service
+
+   Provides functionality to interact with Infernal Robotics Next.
+
+   Made with ``New(conn)`` in package ``infernalrobotics``.
+
+   .. go:method:: Available(ctx context.Context) (bool, error)
+
+      Whether Infernal Robotics is installed.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: ServoGroups(ctx context.Context, vessel spacecenter.Vessel) ([]ServoGroup, error)
+
+      A list of all the servo groups in the given *vessel*.
+
+      :param vessel:
+      :rtype: ``[]ServoGroup``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Works for any loaded vessel, not just the active one. Groups on a non-active vessel
+         support movement and per-servo control, but not preset, key, speed-factor or
+         expanded state, which are only tracked by Infernal Robotics for the active vessel.
+
+   .. go:method:: ServoGroupWithName(ctx context.Context, vessel spacecenter.Vessel, name string) (ServoGroup, error)
+
+      Returns the servo group in the given *vessel* with the given *name*,
+      or ``nil`` if none exists. If multiple servo groups have the same name, only one of them is returned.
+
+      :param vessel: Vessel to check.
+      :param name: Name of servo group to find.
+      :rtype: :go:type:`~infernalrobotics.ServoGroup`
+      :Game Scenes: Flight
+
+   .. go:method:: ServoWithName(ctx context.Context, vessel spacecenter.Vessel, name string) (Servo, error)
+
+      Returns the servo in the given *vessel* with the given *name* or
+      ``nil`` if none exists. If multiple servos have the same name, only one of them is returned.
+
+      :param vessel: Vessel to check.
+      :param name: Name of the servo to find.
+      :rtype: :go:type:`~infernalrobotics.Servo`
+      :Game Scenes: Flight
+
+   .. go:method:: Servo(ctx context.Context, part spacecenter.Part) (Servo, error)
+
+      The servo on the given *part*, or ``nil`` if it has none.
+
+      :param part: The part.
+      :rtype: :go:type:`~infernalrobotics.Servo`

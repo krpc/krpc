@@ -1,0 +1,53 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: ui
+   :no-index:
+
+Scroll View
+===========
+
+
+.. go:type:: ScrollView
+
+   A view onto a panel that is larger than the space available for it, with scroll bars
+   to move around it.
+   Added to a :go:type:`~ui.Canvas` or a :go:type:`~ui.Panel`.
+
+   .. note::
+
+      Add the elements to :go:meth:`~ui.ScrollView.Content`, not to the scroll view itself. Giving
+      the content a layout and setting its size fitter to the preferred size is the
+      simplest way to have it grow to hold what is put in it.
+
+   | Base class: :go:type:`~ui.Object`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~ui.Object`: :go:meth:`RectTransform <ui.Object.RectTransform>`, :go:meth:`LayoutElement <ui.Object.LayoutElement>`, :go:meth:`Visible <ui.Object.Visible>`, :go:meth:`SetVisible <ui.Object.SetVisible>`, :go:meth:`Remove <ui.Object.Remove>`
+
+   .. go:method:: Content(ctx context.Context) (Panel, error)
+
+      The panel that is scrolled, which the elements to show are added to.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ui.Panel`
+   
+
+   .. go:method:: Horizontal(ctx context.Context) (bool, error)
+                  SetHorizontal(ctx context.Context, value bool) error
+
+      Whether the view can be scrolled from side to side.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+   
+
+   .. go:method:: Vertical(ctx context.Context) (bool, error)
+                  SetVertical(ctx context.Context, value bool) error
+
+      Whether the view can be scrolled up and down.
+
+      :Property: Can be read or written
+      :rtype: ``bool``

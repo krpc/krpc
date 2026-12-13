@@ -1,0 +1,243 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: mechjeb
+   :no-index:
+
+Migration from KRPC.MechJeb 0.7.1
+=================================
+
+kRPC 0.8 adds the MechJeb service, which Genhis' KRPC.MechJeb 0.7.1 provided before. The
+service follows MechJeb's windows, so some 0.7.1 members moved or were renamed. 0.7.1 names
+are given as in C#.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 35 35 30
+
+   * - 0.7.1
+     - 0.8
+     - Note
+   * - ``MechJeb.AscentAutopilot``
+     - :go:meth:`~mechjeb.Service.AscentGuidance`
+     -
+   * - ``MechJeb.AirplaneAutopilot``
+     - :go:meth:`~mechjeb.Service.AircraftAutopilot`
+     -
+   * - ``MechJeb.LandingAutopilot``
+     - :go:meth:`~mechjeb.Service.LandingGuidance`
+     -
+   * - ``MechJeb.ThrustController``
+     - :go:meth:`~mechjeb.Utilities.Thrust`
+     -
+   * - ``MechJeb.StagingController``
+     - :go:meth:`~mechjeb.Utilities.Staging`
+     -
+   * - ``MechJeb.SolarPanelController``
+     - :go:meth:`~mechjeb.Utilities.SolarPanels`
+     -
+   * - ``MechJeb.AntennaController``
+     - :go:meth:`~mechjeb.Utilities.Antennas`
+     -
+   * - ``MechJeb.NodeExecutor``
+     - :go:meth:`~mechjeb.Service.ManeuverPlanner`
+     - Its members move to the maneuver planner, below
+   * - ``MechJeb.RCSController``
+     - :go:meth:`~mechjeb.Service.SmartRCS`
+     - Its members move to Smart RCS, below
+   * - ``MechJeb.APIReady``
+     - :go:meth:`~mechjeb.Service.Available` and :go:meth:`~mechjeb.Service.Ready`
+     -
+   * - ``AscentAutopilot.Enabled``
+     - :go:meth:`~mechjeb.ComputerModule.Enabled`
+     -
+   * - ``AscentAutopilot.Status``
+     - :go:meth:`~mechjeb.AscentGuidance.Status`
+     -
+   * - ``AscentAutopilot.DesiredOrbitAltitude``
+     - :go:meth:`~mechjeb.AscentGuidance.DesiredOrbitAltitude`
+     -
+   * - ``AscentAutopilot.DesiredInclination``
+     - :go:meth:`~mechjeb.AscentGuidance.DesiredInclination`
+     -
+   * - ``AscentAutopilot.LaunchPhaseAngle``
+     - :go:meth:`~mechjeb.AscentGuidance.LaunchPhaseAngle`
+     -
+   * - ``AscentAutopilot.LaunchLANDifference``
+     - :go:meth:`~mechjeb.AscentGuidance.LaunchLANDifference`
+     -
+   * - ``AscentAutopilot.WarpCountDown``
+     - :go:meth:`~mechjeb.AscentGuidance.WarpCountDown`
+     -
+   * - ``AscentAutopilot.LaunchMode``
+     - :go:meth:`~mechjeb.AscentGuidance.LaunchMode`
+     -
+   * - ``AscentAutopilot.AbortTimedLaunch``
+     - :go:meth:`~mechjeb.AscentGuidance.AbortTimedLaunch`
+     -
+   * - ``AscentAutopilot.LaunchToRendezvous``
+     - :go:meth:`~mechjeb.AscentGuidance.LaunchToRendezvous`
+     -
+   * - ``AscentAutopilot.LaunchToTargetPlane``
+     - :go:meth:`~mechjeb.AscentGuidance.LaunchToTargetPlane`
+     -
+   * - ``AscentAutopilot.AscentPathIndex``
+     - :go:meth:`~mechjeb.AscentGuidance.AscentType`
+     - 0 is :go:const:`~mechjeb.AscentTypeClassic` and 2 is :go:const:`~mechjeb.AscentTypePVG`
+   * - ``AscentAutopilot.AscentPathClassic``
+     - :go:meth:`~mechjeb.AscentGuidance.ClassicPath`
+     -
+   * - ``AscentAutopilot.AscentPathPVG``
+     - :go:meth:`~mechjeb.AscentGuidance.PVGSettings`
+     -
+   * - ``AscentAutopilot.CorrectiveSteering``
+     - :go:meth:`~mechjeb.AscentSettings.CorrectiveSteering`
+     - Through :go:meth:`~mechjeb.AscentGuidance.Settings`
+   * - ``AscentAutopilot.CorrectiveSteeringGain``
+     - :go:meth:`~mechjeb.AscentSettings.CorrectiveSteeringGain`
+     - Through :go:meth:`~mechjeb.AscentGuidance.Settings`
+   * - ``AscentAutopilot.ForceRoll``
+     - :go:meth:`~mechjeb.AscentSettings.ForceRoll`
+     - Through :go:meth:`~mechjeb.AscentGuidance.Settings`
+   * - ``AscentAutopilot.VerticalRoll``
+     - :go:meth:`~mechjeb.AscentSettings.VerticalRoll`
+     - Through :go:meth:`~mechjeb.AscentGuidance.Settings`
+   * - ``AscentAutopilot.TurnRoll``
+     - :go:meth:`~mechjeb.AscentSettings.TurnRoll`
+     - Through :go:meth:`~mechjeb.AscentGuidance.Settings`
+   * - ``AscentAutopilot.AutodeploySolarPanels``
+     - :go:meth:`~mechjeb.AscentSettings.AutodeploySolarPanels`
+     - Through :go:meth:`~mechjeb.AscentGuidance.Settings`
+   * - ``AscentAutopilot.AutoDeployAntennas``
+     - :go:meth:`~mechjeb.AscentSettings.AutoDeployAntennas`
+     - Through :go:meth:`~mechjeb.AscentGuidance.Settings`
+   * - ``AscentAutopilot.SkipCircularization``
+     - :go:meth:`~mechjeb.AscentSettings.SkipCircularization`
+     - Through :go:meth:`~mechjeb.AscentGuidance.Settings`
+   * - ``AscentAutopilot.Autostage``
+     - :go:meth:`~mechjeb.AscentSettings.Autostage`
+     - Through :go:meth:`~mechjeb.AscentGuidance.Settings`
+   * - ``AscentAutopilot.LimitAoA``
+     - :go:meth:`~mechjeb.AscentSettings.LimitAngleOfAttack`
+     - Through :go:meth:`~mechjeb.AscentGuidance.Settings`
+   * - ``AscentAutopilot.MaxAoA``
+     - :go:meth:`~mechjeb.AscentSettings.MaxAngleOfAttack`
+     - Through :go:meth:`~mechjeb.AscentGuidance.Settings`
+   * - ``AscentAutopilot.AoALimitFadeoutPressure``
+     - :go:meth:`~mechjeb.AscentSettings.AngleOfAttackLimitFadeoutPressure`
+     - Through :go:meth:`~mechjeb.AscentGuidance.Settings`
+   * - ``AscentAutopilot.ThrustController``
+     - :go:meth:`~mechjeb.AscentSettings.Thrust`
+     -
+   * - ``AscentAutopilot.StagingController``
+     - :go:meth:`~mechjeb.AscentSettings.Staging`
+     -
+   * - ``AscentAutopilot.AscentPathGT``
+     - Removed
+     - MechJeb 2.15 has no gravity turn path
+   * - ``AscentClassic``
+     - :go:type:`~mechjeb.ClassicPath`
+     - Members keep their names
+   * - ``AscentPVG.DesiredApoapsis``
+     - :go:meth:`~mechjeb.AscentGuidance.DesiredApoapsis`
+     -
+   * - ``AscentPVG.AttachAltFlag``
+     - :go:meth:`~mechjeb.AscentGuidance.AttachAltFlag`
+     -
+   * - ``AscentPVG.DesiredAttachAlt``
+     - :go:meth:`~mechjeb.AscentGuidance.DesiredAttachAlt`
+     -
+   * - ``AscentPVG``
+     - :go:type:`~mechjeb.PVGSettings`
+     - Its other members keep their names
+   * - ``AscentGT``
+     - Removed
+     - MechJeb 2.15 has no gravity turn path
+   * - ``ThrustController``
+     - :go:type:`~mechjeb.ThrustLimiter`
+     - Members keep their names
+   * - ``ThrustController.SmoothThrottle, ThrottleSmoothingTime``
+     - Removed
+     - MechJeb 2.15 removed them
+   * - ``StagingController``
+     - :go:type:`~mechjeb.Autostaging`
+     - Its other members keep their names
+   * - ``StagingController.AutostagingOnce``
+     - :go:meth:`~mechjeb.Autostaging.AutostageOnce`
+     - :go:meth:`~mechjeb.Autostaging.AutostagingOnce` is read-only
+   * - ``NodeExecutor.ExecuteOneNode``
+     - :go:meth:`~mechjeb.ManeuverPlanner.ExecuteNextNode`
+     -
+   * - ``NodeExecutor.ExecuteAllNodes``
+     - :go:meth:`~mechjeb.ManeuverPlanner.ExecuteAllNodes`
+     -
+   * - ``NodeExecutor.Abort``
+     - :go:meth:`~mechjeb.ManeuverPlanner.AbortNodeExecution`
+     -
+   * - ``NodeExecutor.Enabled``
+     - :go:meth:`~mechjeb.ManeuverPlanner.ExecutingNode`
+     -
+   * - ``NodeExecutor.Autowarp``
+     - :go:meth:`~mechjeb.ManeuverPlanner.Autowarp`
+     -
+   * - ``NodeExecutor.LeadTime``
+     - :go:meth:`~mechjeb.ManeuverPlanner.LeadTime`
+     -
+   * - ``NodeExecutor.Tolerance``
+     - Removed
+     - MechJeb 2.15 removed it
+   * - ``RCSController.RCSThrottle``
+     - :go:meth:`~mechjeb.SmartRCS.RCSThrottle`
+     -
+   * - ``RCSController.RCSForRotation``
+     - :go:meth:`~mechjeb.SmartRCS.RCSForRotation`
+     -
+   * - ``SmartRCS.RCSController``
+     - Removed
+     - Its members are on :go:type:`~mechjeb.SmartRCS`
+   * - ``LandingAutopilot``
+     - :go:type:`~mechjeb.LandingGuidance`
+     - Its other members keep their names
+   * - ``LandingAutopilot.RcsAdjustment``
+     - :go:meth:`~mechjeb.LandingGuidance.RCSAdjustment`
+     -
+   * - ``LandingAutopilot.LandAtPositionTarget``
+     - :go:meth:`~mechjeb.LandingGuidance.LandAtTarget`
+     -
+   * - ``LandingAutopilot.LandUntargeted``
+     - :go:meth:`~mechjeb.LandingGuidance.LandSomewhere`
+     -
+   * - ``LandingAutopilot.StopLanding``
+     - :go:meth:`~mechjeb.LandingGuidance.AbortAutoland`
+     -
+   * - ``TargetController.SetPositionTarget``
+     - :go:meth:`~mechjeb.LandingGuidance.SetTarget`
+     -
+   * - ``TargetController.PickPositionTargetOnMap``
+     - :go:meth:`~mechjeb.LandingGuidance.PickTargetOnMap`
+     -
+   * - ``TargetController.GetPositionTargetString``
+     - :go:meth:`~mechjeb.LandingGuidance.GetTargetString`
+     -
+   * - ``TargetController.GetPositionTargetPosition``
+     - :go:meth:`~mechjeb.LandingGuidance.GetTargetPosition`
+     -
+   * - ``AirplaneAutopilot``
+     - :go:type:`~mechjeb.AircraftAutopilot`
+     - Members keep their names
+   * - ``Operation.MakeNode``
+     - :go:meth:`~mechjeb.Operation.MakeNodes`
+     - It returns every node
+   * - ``OperationCourseCorrection.CourseCorrectFinalPeA``
+     - :go:meth:`~mechjeb.OperationCourseCorrection.FinalPeriapsisAltitude`
+     -
+   * - ``OperationTransfer.InterceptOnly``
+     - :go:meth:`~mechjeb.OperationTransfer.Capture`
+     - The inverse
+   * - ``OperationTransfer.SimpleTransfer``
+     - :go:meth:`~mechjeb.OperationTransfer.Coplanar`
+     -
+   * - ``OperationTransfer.PeriodOffset``
+     - :go:meth:`~mechjeb.OperationTransfer.LagTime`
+     - A time in seconds, rather than a fraction of the target's period
+
+Members not listed keep their names and classes.

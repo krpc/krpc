@@ -1,0 +1,466 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: mechjeb
+   :no-index:
+
+SmartASS
+========
+
+
+.. go:type:: SmartASS
+
+   The Smart A.S.S. window, which points the vessel in a chosen direction.
+
+   .. go:method:: InterfaceMode(ctx context.Context) (SmartASSInterfaceMode, error)
+                  SetInterfaceMode(ctx context.Context, value SmartASSInterfaceMode) error
+
+      The mode of the window, which selects its buttons and nothing else.
+      Throws an exception if set to :go:const:`~mechjeb.SmartASSInterfaceModeAutomatic`.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~mechjeb.SmartASSInterfaceMode`
+      :Game Scenes: Flight
+
+   .. go:method:: AutopilotMode(ctx context.Context) (SmartASSAutopilotMode, error)
+                  SetAutopilotMode(ctx context.Context, value SmartASSAutopilotMode) error
+
+      The autopilot mode. Throws an exception if set to
+      :go:const:`~mechjeb.SmartASSAutopilotModeAutomatic`.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~mechjeb.SmartASSAutopilotMode`
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Call :go:meth:`~mechjeb.SmartASS.Update` to apply a change.
+
+   .. go:method:: Update(ctx context.Context, resetPID bool) error
+
+      Apply the settings.
+
+      :param resetPID: Whether to reset the attitude controller. Use it only if the vessel does not follow the new settings.
+      :Game Scenes: Flight
+
+   .. go:method:: ForceYaw(ctx context.Context) (bool, error)
+                  SetForceYaw(ctx context.Context, value bool) error
+
+      Whether the autopilot controls the yaw in the :go:const:`~mechjeb.SmartASSAutopilotModeSurface`,
+      :go:const:`~mechjeb.SmartASSAutopilotModeSurfacePrograde` and
+      :go:const:`~mechjeb.SmartASSAutopilotModeSurfaceRetrograde` modes.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: ForcePitch(ctx context.Context) (bool, error)
+                  SetForcePitch(ctx context.Context, value bool) error
+
+      Whether the autopilot controls the pitch in the :go:const:`~mechjeb.SmartASSAutopilotModeSurface`,
+      :go:const:`~mechjeb.SmartASSAutopilotModeSurfacePrograde` and
+      :go:const:`~mechjeb.SmartASSAutopilotModeSurfaceRetrograde` modes.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: ForceRoll(ctx context.Context) (bool, error)
+                  SetForceRoll(ctx context.Context, value bool) error
+
+      Whether the autopilot controls the roll.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: Roll(ctx context.Context) (float64, error)
+                  SetRoll(ctx context.Context, value float64) error
+
+      The roll, in degrees. 0 is top side up.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :go:meth:`~mechjeb.SmartASS.ForceRoll`, and applies in every mode but
+         :go:const:`~mechjeb.SmartASSAutopilotModeKillRot` and the surface modes.
+
+   .. go:method:: SurfaceHeading(ctx context.Context) (float64, error)
+                  SetSurfaceHeading(ctx context.Context, value float64) error
+
+      The heading, in degrees.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :go:meth:`~mechjeb.SmartASS.ForceYaw`, and applies in the :go:const:`~mechjeb.SmartASSAutopilotModeSurface`
+         mode.
+
+   .. go:method:: SurfacePitch(ctx context.Context) (float64, error)
+                  SetSurfacePitch(ctx context.Context, value float64) error
+
+      The pitch above the horizon, in degrees. 90 is straight up.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :go:meth:`~mechjeb.SmartASS.ForcePitch`, and applies in the :go:const:`~mechjeb.SmartASSAutopilotModeSurface`
+         mode.
+
+   .. go:method:: SurfaceRoll(ctx context.Context) (float64, error)
+                  SetSurfaceRoll(ctx context.Context, value float64) error
+
+      The roll, in degrees. 0 is top side up.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :go:meth:`~mechjeb.SmartASS.ForceRoll`, and applies in the :go:const:`~mechjeb.SmartASSAutopilotModeSurface`
+         mode.
+
+   .. go:method:: SurfaceVelYaw(ctx context.Context) (float64, error)
+                  SetSurfaceVelYaw(ctx context.Context, value float64) error
+
+      The yaw from the surface velocity, in degrees.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :go:meth:`~mechjeb.SmartASS.ForceYaw`, and applies in the
+         :go:const:`~mechjeb.SmartASSAutopilotModeSurfacePrograde` and
+         :go:const:`~mechjeb.SmartASSAutopilotModeSurfaceRetrograde` modes.
+
+   .. go:method:: SurfaceVelPitch(ctx context.Context) (float64, error)
+                  SetSurfaceVelPitch(ctx context.Context, value float64) error
+
+      The pitch from the surface velocity, in degrees.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :go:meth:`~mechjeb.SmartASS.ForcePitch`, and applies in the
+         :go:const:`~mechjeb.SmartASSAutopilotModeSurfacePrograde` and
+         :go:const:`~mechjeb.SmartASSAutopilotModeSurfaceRetrograde` modes.
+
+   .. go:method:: SurfaceVelRoll(ctx context.Context) (float64, error)
+                  SetSurfaceVelRoll(ctx context.Context, value float64) error
+
+      The roll, in degrees. 0 is top side up.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :go:meth:`~mechjeb.SmartASS.ForceRoll`, and applies in the
+         :go:const:`~mechjeb.SmartASSAutopilotModeSurfacePrograde` and
+         :go:const:`~mechjeb.SmartASSAutopilotModeSurfaceRetrograde` modes.
+
+   .. go:method:: AdvancedReference(ctx context.Context) (AttitudeReference, error)
+                  SetAdvancedReference(ctx context.Context, value AttitudeReference) error
+
+      The reference frame of :go:meth:`~mechjeb.SmartASS.AdvancedDirection`. Throws an exception if
+      MechJeb uses a reference this enumeration lacks.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~mechjeb.AttitudeReference`
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Applies in the :go:const:`~mechjeb.SmartASSAutopilotModeAdvanced` mode.
+
+   .. go:method:: AdvancedDirection(ctx context.Context) (Direction, error)
+                  SetAdvancedDirection(ctx context.Context, value Direction) error
+
+      The direction in :go:meth:`~mechjeb.SmartASS.AdvancedReference`.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~mechjeb.Direction`
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Applies in the :go:const:`~mechjeb.SmartASSAutopilotModeAdvanced` mode.
+
+
+
+.. go:type:: SmartASSInterfaceMode int32
+
+   The mode of the Smart A.S.S. window. See :go:meth:`~mechjeb.SmartASS.InterfaceMode`.
+
+
+.. go:const:: SmartASSInterfaceModeOrbital
+
+   The orbital modes.
+
+
+.. go:const:: SmartASSInterfaceModeSurface
+
+   The surface modes.
+
+
+.. go:const:: SmartASSInterfaceModeTarget
+
+   The target modes.
+
+
+.. go:const:: SmartASSInterfaceModeAdvanced
+
+   The advanced mode.
+
+
+.. go:const:: SmartASSInterfaceModeAutomatic
+
+   Set by MechJeb's autopilots. Cannot be set.
+
+
+
+.. go:type:: SmartASSAutopilotMode int32
+
+   The autopilot mode of Smart A.S.S. See :go:meth:`~mechjeb.SmartASS.AutopilotMode`.
+
+
+.. go:const:: SmartASSAutopilotModeOff
+
+   Off.
+
+
+.. go:const:: SmartASSAutopilotModeKillRot
+
+   Stop the vessel's rotation.
+
+
+.. go:const:: SmartASSAutopilotModeNode
+
+   Point at the next maneuver node.
+
+
+.. go:const:: SmartASSAutopilotModeSurface
+
+   Point in the direction set by :go:meth:`~mechjeb.SmartASS.SurfaceHeading`,
+   :go:meth:`~mechjeb.SmartASS.SurfacePitch` and :go:meth:`~mechjeb.SmartASS.SurfaceRoll`.
+
+
+.. go:const:: SmartASSAutopilotModePrograde
+
+   Point orbital prograde.
+
+
+.. go:const:: SmartASSAutopilotModeRetrograde
+
+   Point orbital retrograde.
+
+
+.. go:const:: SmartASSAutopilotModeNormalPlus
+
+   Point orbit normal.
+
+
+.. go:const:: SmartASSAutopilotModeNormalMinus
+
+   Point orbit anti-normal.
+
+
+.. go:const:: SmartASSAutopilotModeRadialPlus
+
+   Point radially outward.
+
+
+.. go:const:: SmartASSAutopilotModeRadialMinus
+
+   Point radially inward.
+
+
+.. go:const:: SmartASSAutopilotModeRelativePlus
+
+   Point along the velocity relative to the target.
+
+
+.. go:const:: SmartASSAutopilotModeRelativeMinus
+
+   Point against the velocity relative to the target.
+
+
+.. go:const:: SmartASSAutopilotModeTargetPlus
+
+   Point at the target.
+
+
+.. go:const:: SmartASSAutopilotModeTargetMinus
+
+   Point away from the target.
+
+
+.. go:const:: SmartASSAutopilotModeParallelPlus
+
+   Point parallel to the target's orientation. For a docking port, along its axis
+   and away from it.
+
+
+.. go:const:: SmartASSAutopilotModeParallelMinus
+
+   Point antiparallel to the target's orientation. For a docking port, along its axis
+   and toward it.
+
+
+.. go:const:: SmartASSAutopilotModeAdvanced
+
+   Point in the direction set by :go:meth:`~mechjeb.SmartASS.AdvancedReference` and
+   :go:meth:`~mechjeb.SmartASS.AdvancedDirection`.
+
+
+.. go:const:: SmartASSAutopilotModeAutomatic
+
+   Set by MechJeb's autopilots. Cannot be set.
+
+
+.. go:const:: SmartASSAutopilotModeSurfacePrograde
+
+   Point along the surface velocity.
+
+
+.. go:const:: SmartASSAutopilotModeSurfaceRetrograde
+
+   Point against the surface velocity.
+
+
+.. go:const:: SmartASSAutopilotModeHorizontalPlus
+
+   Point along the horizontal surface velocity.
+
+
+.. go:const:: SmartASSAutopilotModeHorizontalMinus
+
+   Point against the horizontal surface velocity.
+
+
+.. go:const:: SmartASSAutopilotModeVerticalPlus
+
+   Point up, normal to the surface.
+
+
+
+.. go:type:: AttitudeReference int32
+
+   A reference frame of Smart A.S.S. See :go:meth:`~mechjeb.SmartASS.AdvancedReference`.
+
+
+.. go:const:: AttitudeReferenceInertial
+
+   The world coordinate system.
+
+
+.. go:const:: AttitudeReferenceOrbit
+
+   Forward is prograde, left is normal and up is radial out.
+
+
+.. go:const:: AttitudeReferenceOrbitHorizontal
+
+   Forward is the orbital velocity projected onto the surface, and up is the surface normal.
+
+
+.. go:const:: AttitudeReferenceSurfaceNorth
+
+   Forward is north, left is west and up is the surface normal.
+
+
+.. go:const:: AttitudeReferenceSurfaceVelocity
+
+   Forward is the surface velocity, and up is the surface normal perpendicular to it.
+
+
+.. go:const:: AttitudeReferenceTarget
+
+   Forward is toward the target, and up is the vessel's heading perpendicular to it.
+
+
+.. go:const:: AttitudeReferenceRelativeVelocity
+
+   Forward is the velocity relative to the target.
+
+
+.. go:const:: AttitudeReferenceTargetOrientation
+
+   Forward is the direction the target faces, and up is the target's up.
+
+
+.. go:const:: AttitudeReferenceManeuverNode
+
+   Forward is the burn direction of the next maneuver node.
+
+
+.. go:const:: AttitudeReferenceSun
+
+   Forward is the orbital velocity of the body that orbits the sun, and up is radial
+   out of that orbit.
+
+
+.. go:const:: AttitudeReferenceSurfaceHorizontal
+
+   Forward is the horizontal surface velocity, and up is the surface normal.
+
+
+
+.. go:type:: Direction int32
+
+   A direction of Smart A.S.S. See :go:meth:`~mechjeb.SmartASS.AdvancedDirection`.
+
+
+.. go:const:: DirectionForward
+
+   Forward.
+
+
+.. go:const:: DirectionBack
+
+   Back.
+
+
+.. go:const:: DirectionUp
+
+   Up.
+
+
+.. go:const:: DirectionDown
+
+   Down.
+
+
+.. go:const:: DirectionRight
+
+   Right.
+
+
+.. go:const:: DirectionLeft
+
+   Left.

@@ -1,0 +1,958 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: spacecenter
+   :no-index:
+
+Control
+=======
+
+
+.. go:type:: Control
+
+   Used to manipulate the controls of a vessel. This includes adjusting the
+   throttle, enabling/disabling systems such as SAS and RCS, or altering the
+   direction in which the vessel is pointing.
+   Obtained by calling :go:meth:`~spacecenter.Vessel.Control`.
+
+   .. note::
+
+      Control inputs (pitch, yaw, roll, translation, wheel throttle, wheel steering
+      and the custom axes) are zeroed when all clients that have set one or more of
+      these inputs are no longer connected. The throttle is an exception: it keeps
+      its value when clients disconnect.
+
+      A kerbal on EVA is a vessel, and is driven by these same controls. The
+      translation inputs move it: :go:meth:`~spacecenter.Control.Forward` and :go:meth:`~spacecenter.Control.Right` walk
+      it about, relative to the direction it is facing, and all three translate its
+      jetpack once that is deployed. Walking is not throttled by the size of the
+      input, only started by it. The rotation inputs turn it, at a rate proportional
+      to the input: :go:meth:`~spacecenter.Control.Yaw` steers it as it walks, and all three turn its
+      jetpack. Turning the jetpack releases the kerbal from the orientation it was
+      holding; it stops and holds its new orientation once the input returns to zero.
+      :go:meth:`~spacecenter.Control.RCS` deploys and stows the jetpack and :go:meth:`~spacecenter.Control.Lights`
+      switches the helmet lamp. The remaining controls do nothing for a kerbal.
+      A kerbal is also sent out and brought back in from here: with
+      :go:meth:`~spacecenter.CrewMember.EVA` and :go:meth:`~spacecenter.Control.Board`, and
+      :go:meth:`~spacecenter.Control.GrabLadder` and :go:meth:`~spacecenter.Control.ReleaseLadder` for the ladders it
+      passes on the way.
+
+   .. go:method:: Source(ctx context.Context) (ControlSource, error)
+
+      The source of the vessels control, for example by a kerbal or a probe core.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.ControlSource`
+      :Game Scenes: Flight
+
+   .. go:method:: State(ctx context.Context) (ControlState, error)
+
+      The control state of the vessel.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.ControlState`
+      :Game Scenes: Flight
+
+   .. go:method:: SAS(ctx context.Context) (bool, error)
+                  SetSAS(ctx context.Context, value bool) error
+
+      The state of SAS.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Equivalent to :go:meth:`~spacecenter.AutoPilot.SAS`.
+         Throws an exception if set to ``true`` while the auto-pilot is engaged, as the
+         auto-pilot holds SAS off for as long as it is flying the vessel.
+
+   .. go:method:: SASMode(ctx context.Context) (SASMode, error)
+                  SetSASMode(ctx context.Context, value SASMode) error
+
+      The current :go:meth:`~spacecenter.Control.SASMode`.
+      These modes are equivalent to the mode buttons to
+      the left of the navball that appear when SAS is enabled.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~spacecenter.SASMode`
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Equivalent to :go:meth:`~spacecenter.AutoPilot.SASMode`.
+         Throws an exception if set to a mode not in :go:meth:`~spacecenter.Control.AvailableSASModes`.
+
+   .. go:method:: AvailableSASModes(ctx context.Context) (map[SASMode]struct{}, error)
+
+      The SAS modes that :go:meth:`~spacecenter.Control.SASMode` can be set to.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``map[SASMode]struct{}``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Equivalent to :go:meth:`~spacecenter.AutoPilot.AvailableSASModes`. The modes depend on the SAS
+         level of the vessel's pilot or probe core, the navball speed mode, and whether
+         there is a target and a maneuver node.
+
+   .. go:method:: SpeedMode(ctx context.Context) (SpeedMode, error)
+                  SetSpeedMode(ctx context.Context, value SpeedMode) error
+
+      The current :go:meth:`~spacecenter.Control.SpeedMode` of the navball.
+      This is the mode displayed next to the speed at the top of the navball.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~spacecenter.SpeedMode`
+      :Game Scenes: Flight
+
+   .. go:method:: EngineGimbals(ctx context.Context) (bool, error)
+                  SetEngineGimbals(ctx context.Context, value bool) error
+
+      Returns whether all gimballed engines on the vessel have gimbal enabled,
+      and sets the gimbal enabled state of all gimballed engines.
+      See :go:meth:`~spacecenter.Engine.GimbalLocked`.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: ThrustReversers(ctx context.Context) (bool, error)
+                  SetThrustReversers(ctx context.Context, value bool) error
+
+      Returns whether all engines with a thrust reverser on the vessel have
+      their thrust reverser engaged, and sets the thrust reverser state of all
+      such engines.
+      See :go:meth:`~spacecenter.Engine.ThrustReversed`.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: AeroSurfaces(ctx context.Context) (bool, error)
+                  SetAeroSurfaces(ctx context.Context, value bool) error
+
+      Returns whether all control surfaces on the vessel have pitch, yaw and roll enabled,
+      and sets the pitch, yaw and roll enabled state of all control surfaces.
+      See :go:meth:`~spacecenter.ControlSurface.PitchEnabled`,
+      :go:meth:`~spacecenter.ControlSurface.YawEnabled` and
+      :go:meth:`~spacecenter.ControlSurface.RollEnabled`.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: RCS(ctx context.Context) (bool, error)
+                  SetRCS(ctx context.Context, value bool) error
+
+      The state of RCS.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         For a kerbal on EVA this is whether its jetpack is deployed. Deploying it
+         requires the kerbal to have one and to be the active vessel; otherwise
+         setting this does nothing.
+
+   .. go:method:: ReactionWheels(ctx context.Context) (bool, error)
+                  SetReactionWheels(ctx context.Context, value bool) error
+
+      Returns whether all reactive wheels on the vessel are active,
+      and sets the active state of all reaction wheels.
+      See :go:meth:`~spacecenter.ReactionWheel.Active`.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: Gear(ctx context.Context) (bool, error)
+                  SetGear(ctx context.Context, value bool) error
+
+      The state of the landing gear/legs.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: Legs(ctx context.Context) (bool, error)
+                  SetLegs(ctx context.Context, value bool) error
+
+      Returns whether all landing legs on the vessel are deployed,
+      and sets the deployment state of all landing legs.
+      Does not include wheels (for example landing gear).
+      See :go:meth:`~spacecenter.DeployablePart.Deployed`.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: Wheels(ctx context.Context) (bool, error)
+                  SetWheels(ctx context.Context, value bool) error
+
+      Returns whether all wheels on the vessel are deployed,
+      and sets the deployment state of all wheels.
+      Does not include landing legs.
+      See :go:meth:`~spacecenter.DeployablePart.Deployed`.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: Lights(ctx context.Context) (bool, error)
+                  SetLights(ctx context.Context, value bool) error
+
+      The state of the lights.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         For a kerbal on EVA this is its helmet lamp. Switching it requires the
+         kerbal to be the active vessel; otherwise setting this does nothing.
+
+   .. go:method:: Brakes(ctx context.Context) (bool, error)
+                  SetBrakes(ctx context.Context, value bool) error
+
+      The state of the wheel brakes.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: Antennas(ctx context.Context) (bool, error)
+                  SetAntennas(ctx context.Context, value bool) error
+
+      Returns whether all antennas on the vessel are deployed,
+      and sets the deployment state of all antennas.
+      See :go:meth:`~spacecenter.DeployablePart.Deployed`.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: CargoBays(ctx context.Context) (bool, error)
+                  SetCargoBays(ctx context.Context, value bool) error
+
+      Returns whether any of the cargo bays on the vessel are open,
+      and sets the open state of all cargo bays.
+      See :go:meth:`~spacecenter.CargoBay.Open`.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: Intakes(ctx context.Context) (bool, error)
+                  SetIntakes(ctx context.Context, value bool) error
+
+      Returns whether all of the air intakes on the vessel are open,
+      and sets the open state of all air intakes.
+      See :go:meth:`~spacecenter.Intake.Open`.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: Parachutes(ctx context.Context) (bool, error)
+                  SetParachutes(ctx context.Context, value bool) error
+
+      Returns whether all parachutes on the vessel are deployed,
+      and sets the deployment state of all parachutes.
+      Cannot be set to ``false``.
+      See :go:meth:`~spacecenter.Parachute.Deployed`.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: Radiators(ctx context.Context) (bool, error)
+                  SetRadiators(ctx context.Context, value bool) error
+
+      Returns whether all radiators on the vessel are deployed,
+      and sets the deployment state of all radiators.
+      See :go:meth:`~spacecenter.DeployablePart.Deployed`.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: ResourceHarvesters(ctx context.Context) (bool, error)
+                  SetResourceHarvesters(ctx context.Context, value bool) error
+
+      Returns whether all of the resource harvesters on the vessel are deployed,
+      and sets the deployment state of all resource harvesters.
+      See :go:meth:`~spacecenter.ResourceHarvester.Deployed`.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: ResourceHarvestersActive(ctx context.Context) (bool, error)
+                  SetResourceHarvestersActive(ctx context.Context, value bool) error
+
+      Returns whether any of the resource harvesters on the vessel are active,
+      and sets the active state of all resource harvesters.
+      See :go:meth:`~spacecenter.ResourceHarvester.Active`.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: SolarPanels(ctx context.Context) (bool, error)
+                  SetSolarPanels(ctx context.Context, value bool) error
+
+      Returns whether all solar panels on the vessel are deployed,
+      and sets the deployment state of all solar panels.
+      See :go:meth:`~spacecenter.DeployablePart.Deployed`.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: Abort(ctx context.Context) (bool, error)
+                  SetAbort(ctx context.Context, value bool) error
+
+      The state of the abort action group.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: Throttle(ctx context.Context) (float32, error)
+                  SetThrottle(ctx context.Context, value float32) error
+
+      The state of the throttle. A value between 0 and 1.
+      Unlike the other control inputs, the throttle is not zeroed when the
+      clients that set it disconnect.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The getter returns the input currently applied to the vessel, which
+         combines the input set by kRPC with any keyboard, SAS and trim input.
+         It refreshes one physics tick after a set, so a read immediately after
+         a set returns the previously applied value rather than the value just set.
+
+   .. go:method:: InputMode(ctx context.Context) (ControlInputMode, error)
+                  SetInputMode(ctx context.Context, value ControlInputMode) error
+
+      Sets the behavior of the pitch, yaw, roll and translation control inputs.
+      When set to additive, these inputs are added to the vessels current inputs.
+      This mode is the default.
+      When set to override, these inputs (if non-zero) override the vessels inputs.
+      This mode prevents keyboard control, or SAS, from interfering with the controls when
+      they are set.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~spacecenter.ControlInputMode`
+      :Game Scenes: Flight
+
+   .. go:method:: Pitch(ctx context.Context) (float32, error)
+                  SetPitch(ctx context.Context, value float32) error
+
+      The state of the pitch control.
+      A value between -1 and 1.
+      Equivalent to the w and s keys.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The getter returns the input currently applied to the vessel, which
+         combines the input set by kRPC with any keyboard, SAS and trim input.
+         It refreshes one physics tick after a set, so a read immediately after
+         a set returns the previously applied value rather than the value just set.
+
+   .. go:method:: Yaw(ctx context.Context) (float32, error)
+                  SetYaw(ctx context.Context, value float32) error
+
+      The state of the yaw control.
+      A value between -1 and 1.
+      Equivalent to the a and d keys.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The getter returns the input currently applied to the vessel, which
+         combines the input set by kRPC with any keyboard, SAS and trim input.
+         It refreshes one physics tick after a set, so a read immediately after
+         a set returns the previously applied value rather than the value just set.
+
+   .. go:method:: Roll(ctx context.Context) (float32, error)
+                  SetRoll(ctx context.Context, value float32) error
+
+      The state of the roll control.
+      A value between -1 and 1.
+      Equivalent to the q and e keys.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The getter returns the input currently applied to the vessel, which
+         combines the input set by kRPC with any keyboard, SAS and trim input.
+         It refreshes one physics tick after a set, so a read immediately after
+         a set returns the previously applied value rather than the value just set.
+
+   .. go:method:: PitchTrim(ctx context.Context) (float32, error)
+                  SetPitchTrim(ctx context.Context, value float32) error
+
+      The state of the pitch trim.
+      A value between -1 and 1.
+      Equivalent to the Alt+W and Alt+S keys.
+      This is a persistent trim that remains latched until changed or reset,
+      and can only be accessed for the active vessel.
+      Unlike the pitch, yaw and roll control inputs, the trim is not cleared
+      when clients disconnect.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+   .. go:method:: YawTrim(ctx context.Context) (float32, error)
+                  SetYawTrim(ctx context.Context, value float32) error
+
+      The state of the yaw trim.
+      A value between -1 and 1.
+      Equivalent to the Alt+A and Alt+D keys.
+      This is a persistent trim that remains latched until changed or reset,
+      and can only be accessed for the active vessel.
+      Unlike the pitch, yaw and roll control inputs, the trim is not cleared
+      when clients disconnect.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+   .. go:method:: RollTrim(ctx context.Context) (float32, error)
+                  SetRollTrim(ctx context.Context, value float32) error
+
+      The state of the roll trim.
+      A value between -1 and 1.
+      Equivalent to the Alt+Q and Alt+E keys.
+      This is a persistent trim that remains latched until changed or reset,
+      and can only be accessed for the active vessel.
+      Unlike the pitch, yaw and roll control inputs, the trim is not cleared
+      when clients disconnect.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+   .. go:method:: PrecisionMode(ctx context.Context) (bool, error)
+                  SetPrecisionMode(ctx context.Context, value bool) error
+
+      Whether precision control mode is enabled.
+      Equivalent to the Caps Lock key.
+      This is a game setting rather than a vessel setting,
+      and can only be accessed for the active vessel.
+      Unlike the pitch, yaw and roll control inputs, precision mode is not cleared
+      when clients disconnect.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Precision mode weakens the RCS thrust that the control inputs produce. A block
+         driven by :go:meth:`~spacecenter.RCS.InputOverride` is exempt.
+
+   .. go:method:: Forward(ctx context.Context) (float32, error)
+                  SetForward(ctx context.Context, value float32) error
+
+      The state of the forward translational control.
+      A value between -1 and 1.
+      Equivalent to the h and n keys.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The getter returns the input currently applied to the vessel, which
+         combines the input set by kRPC with any keyboard, SAS and trim input.
+         It refreshes one physics tick after a set, so a read immediately after
+         a set returns the previously applied value rather than the value just set.
+
+   .. go:method:: Up(ctx context.Context) (float32, error)
+                  SetUp(ctx context.Context, value float32) error
+
+      The state of the up translational control.
+      A value between -1 and 1.
+      Equivalent to the i and k keys.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The getter returns the input currently applied to the vessel, which
+         combines the input set by kRPC with any keyboard, SAS and trim input.
+         It refreshes one physics tick after a set, so a read immediately after
+         a set returns the previously applied value rather than the value just set.
+
+   .. go:method:: Right(ctx context.Context) (float32, error)
+                  SetRight(ctx context.Context, value float32) error
+
+      The state of the right translational control.
+      A value between -1 and 1.
+      Equivalent to the j and l keys.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The getter returns the input currently applied to the vessel, which
+         combines the input set by kRPC with any keyboard, SAS and trim input.
+         It refreshes one physics tick after a set, so a read immediately after
+         a set returns the previously applied value rather than the value just set.
+
+   .. go:method:: WheelThrottle(ctx context.Context) (float32, error)
+                  SetWheelThrottle(ctx context.Context, value float32) error
+
+      The state of the wheel throttle.
+      A value between -1 and 1.
+      A value of 1 rotates the wheels forwards, a value of -1 rotates
+      the wheels backwards.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The getter returns the input currently applied to the vessel, which
+         combines the input set by kRPC with any keyboard, SAS and trim input.
+         It refreshes one physics tick after a set, so a read immediately after
+         a set returns the previously applied value rather than the value just set.
+
+   .. go:method:: WheelSteering(ctx context.Context) (float32, error)
+                  SetWheelSteering(ctx context.Context, value float32) error
+
+      The state of the wheel steering.
+      A value between -1 and 1.
+      A value of 1 steers to the left, and a value of -1 steers to the right.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The getter returns the input currently applied to the vessel, which
+         combines the input set by kRPC with any keyboard, SAS and trim input.
+         It refreshes one physics tick after a set, so a read immediately after
+         a set returns the previously applied value rather than the value just set.
+
+   .. go:method:: CustomAxis01(ctx context.Context) (float32, error)
+                  SetCustomAxis01(ctx context.Context, value float32) error
+
+      The state of CustomAxis01.
+      A value between -1 and 1.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+   .. go:method:: CustomAxis02(ctx context.Context) (float32, error)
+                  SetCustomAxis02(ctx context.Context, value float32) error
+
+      The state of CustomAxis02.
+      A value between -1 and 1.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+   .. go:method:: CustomAxis03(ctx context.Context) (float32, error)
+                  SetCustomAxis03(ctx context.Context, value float32) error
+
+      The state of CustomAxis03.
+      A value between -1 and 1.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+   .. go:method:: CustomAxis04(ctx context.Context) (float32, error)
+                  SetCustomAxis04(ctx context.Context, value float32) error
+
+      The state of CustomAxis04.
+      A value between -1 and 1.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+   .. go:method:: CurrentStage(ctx context.Context) (int32, error)
+
+      The current stage of the vessel. Corresponds to the stage number in
+      the in-game UI.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``int32``
+      :Game Scenes: Flight
+
+   .. go:method:: ActivateNextStage(ctx context.Context) ([]Vessel, error)
+
+      Activates the next stage. Equivalent to pressing the space bar in-game.
+
+      :returns: A list of vessel objects that are jettisoned from the active vessel.
+      :rtype: ``[]Vessel``
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         When called, the active vessel may change. It is therefore possible that,
+         after calling this function, the object(s) returned by previous call(s) to
+         :go:meth:`~spacecenter.Service.ActiveVessel` no longer refer to the active vessel.
+         Throws an exception if staging is locked.
+
+   .. go:method:: StageLock(ctx context.Context) (bool, error)
+                  SetStageLock(ctx context.Context, value bool) error
+
+      Whether staging is locked on the vessel.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         This is equivalent to locking the staging using Alt+L
+
+   .. go:method:: GetActionGroup(ctx context.Context, group uint32) (bool, error)
+
+      Returns ``true`` if the given action group is enabled.
+
+      :param group: A number between 0 and 9 inclusive, or between 0 and 250 inclusive when Extended Action Groups is installed.
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: SetActionGroup(ctx context.Context, group uint32, state bool) error
+
+      Sets the state of the given action group.
+
+      :param group: A number between 0 and 9 inclusive, or between 0 and 250 inclusive when Extended Action Groups is installed.
+      :param state:
+      :Game Scenes: Flight
+
+   .. go:method:: ToggleActionGroup(ctx context.Context, group uint32) error
+
+      Toggles the state of the given action group.
+
+      :param group: A number between 0 and 9 inclusive, or between 0 and 250 inclusive when Extended Action Groups is installed.
+      :Game Scenes: Flight
+
+   .. go:method:: GetActionGroupActions(ctx context.Context, group uint32) ([]ActionGroupAction, error)
+
+      Returns a list of all the part actions that are assigned to the given action group.
+      Each entry identifies the part, the part module, and the action's name and identifier.
+      Returns an empty list if no actions are assigned to the group.
+
+      :param group: A number between 0 and 9 inclusive, or between 0 and 250 inclusive when Extended Action Groups is installed.
+      :rtype: ``[]ActionGroupAction``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         For stock action groups, the assignments are read from each part action directly.
+         When Extended Action Groups is installed, the assignments are queried from
+         the mod instead, so that actions assigned to its additional groups are included.
+
+   .. go:method:: AddNode(ctx context.Context, ut float64, opts ...ControlAddNodeOption) (Node, error)
+
+      Creates a maneuver node at the given universal time, and returns a
+      :go:type:`~spacecenter.Node` object that can be used to modify it.
+      Optionally sets the magnitude of the delta-v for the maneuver node
+      in the prograde, normal and radial directions.
+
+      :param ut: Universal time of the maneuver node.
+      :param prograde: Delta-v in the prograde direction. Pass it with ``WithPrograde``. Defaults to ``0.0``.
+      :param normal: Delta-v in the normal direction. Pass it with ``WithNormal``. Defaults to ``0.0``.
+      :param radial: Delta-v in the radial direction. Pass it with ``WithRadial``. Defaults to ``0.0``.
+      :rtype: :go:type:`~spacecenter.Node`
+      :Game Scenes: Flight
+
+   .. go:method:: Nodes(ctx context.Context) ([]Node, error)
+
+      Returns a list of all existing maneuver nodes, ordered by time from first to last.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Node``
+      :Game Scenes: Flight
+
+   .. go:method:: RemoveNodes(ctx context.Context) error
+
+      Remove all maneuver nodes.
+
+      :Game Scenes: Flight
+
+   .. go:method:: Airlock(ctx context.Context) (Part, error)
+
+      The part whose hatch the kerbal is standing at, and so the one
+      :go:meth:`~spacecenter.Control.Board` would put it in. ``nil`` if it is not at a hatch or the
+      vessel is not a kerbal on EVA.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.Part`
+      :Game Scenes: Flight
+
+   .. go:method:: Board(ctx context.Context) error
+
+      Climb into the part whose hatch the kerbal is standing at, ending the EVA. The
+      kerbal takes a seat in that part and its own vessel ceases to exist. If the
+      kerbal was the active vessel, the game switches to the vessel it boarded.
+
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         A kerbal can only board through a hatch it is already at, which
+         :go:meth:`~spacecenter.Control.Airlock` reports; it does not walk to one. Throws an exception if
+         the vessel is not a kerbal on EVA, if the kerbal is not at a hatch, if boarding
+         is disabled for the game, if the part has no free seat, or if the kerbal is
+         carrying science data that the part cannot store, as the game asks what to do
+         with it in that case.
+
+   .. go:method:: Ladder(ctx context.Context) (Part, error)
+
+      The ladder the kerbal is holding on to, or ``nil`` if it is not holding one
+      or the vessel is not a kerbal on EVA.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.Part`
+      :Game Scenes: Flight
+
+   .. go:method:: GrabLadder(ctx context.Context) error
+
+      Take hold of the ladder the kerbal is standing at, as pressing the grab key
+      in-game does. A kerbal can only take hold of a ladder it is already alongside;
+      it does not walk to one. :go:meth:`~spacecenter.Control.Ladder` reports the one it ends up
+      holding. Does nothing if the kerbal is already holding a ladder.
+
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Throws an exception if the vessel is not a kerbal on EVA, if there is no ladder
+         within reach, or if the kerbal is doing something it cannot grab a ladder from.
+
+   .. go:method:: ReleaseLadder(ctx context.Context) error
+
+      Let go of the ladder the kerbal is holding, as pressing the jump key in-game
+      does. Does nothing if it is not holding one.
+
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         Throws an exception if the vessel is not a kerbal on EVA.
+
+
+
+.. go:type:: ActionGroupAction struct
+
+   An action, belonging to a part module, that is assigned to an action group.
+   Obtained by calling :go:meth:`~spacecenter.Control.GetActionGroupActions`.
+
+
+   .. go:field:: Part Part
+
+      The part that the action acts on.
+
+   .. go:field:: Module Module
+
+      The part module that the action belongs to. Returns ``nil`` for a
+      part-level action that is not associated with a module. This only occurs when
+      Extended Action Groups is installed, as it can assign actions defined
+      directly on a part, rather than on one of its modules, to an action group.
+
+   .. go:field:: Name string
+
+      The human-readable name of the action, as shown in the action group editor.
+
+   .. go:field:: Id string
+
+      The non-localized identifier for the action.
+
+
+.. go:type:: ControlState int32
+
+   The control state of a vessel.
+   See :go:meth:`~spacecenter.Control.State`.
+
+
+.. go:const:: ControlStateFull
+
+   Full controllable.
+
+
+.. go:const:: ControlStatePartial
+
+   Partially controllable.
+
+
+.. go:const:: ControlStateNone
+
+   Not controllable.
+
+
+
+.. go:type:: ControlSource int32
+
+   The control source of a vessel.
+   See :go:meth:`~spacecenter.Control.Source`.
+
+
+.. go:const:: ControlSourceKerbal
+
+   Vessel is controlled by a Kerbal.
+
+
+.. go:const:: ControlSourceProbe
+
+   Vessel is controlled by a probe core.
+
+
+.. go:const:: ControlSourceNone
+
+   Vessel is not controlled.
+
+
+
+.. go:type:: SASMode int32
+
+   The behavior of the SAS auto-pilot. See :go:meth:`~spacecenter.AutoPilot.SASMode`.
+
+
+.. go:const:: SASModeStabilityAssist
+
+   Stability assist mode. Dampen out any rotation.
+
+
+.. go:const:: SASModeManeuver
+
+   Point in the burn direction of the next maneuver node.
+
+
+.. go:const:: SASModePrograde
+
+   Point in the prograde direction.
+
+
+.. go:const:: SASModeRetrograde
+
+   Point in the retrograde direction.
+
+
+.. go:const:: SASModeNormal
+
+   Point in the orbit normal direction.
+
+
+.. go:const:: SASModeAntiNormal
+
+   Point in the orbit anti-normal direction.
+
+
+.. go:const:: SASModeRadial
+
+   Point in the orbit radial direction.
+
+
+.. go:const:: SASModeAntiRadial
+
+   Point in the orbit anti-radial direction.
+
+
+.. go:const:: SASModeTarget
+
+   Point in the direction of the current target.
+
+
+.. go:const:: SASModeAntiTarget
+
+   Point away from the current target.
+
+
+
+.. go:type:: SpeedMode int32
+
+   The mode of the speed reported in the navball.
+   See :go:meth:`~spacecenter.Control.SpeedMode`.
+
+
+.. go:const:: SpeedModeOrbit
+
+   Speed is relative to the vessel's orbit.
+
+
+.. go:const:: SpeedModeSurface
+
+   Speed is relative to the surface of the body being orbited.
+
+
+.. go:const:: SpeedModeTarget
+
+   Speed is relative to the current target.
+
+
+
+.. go:type:: ControlInputMode int32
+
+   See :go:meth:`~spacecenter.Control.InputMode`.
+
+
+.. go:const:: ControlInputModeAdditive
+
+   Control inputs are added to the vessels current control inputs.
+
+
+.. go:const:: ControlInputModeOverride
+
+   Control inputs (when they are non-zero) override the vessels current control inputs.

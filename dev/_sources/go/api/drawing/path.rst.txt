@@ -1,0 +1,89 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: drawing
+   :no-index:
+
+Path
+====
+
+
+.. go:type:: Path
+
+   The base class of orbit paths and of the paths whose points are in a reference frame.
+
+   | Base class: :go:type:`~drawing.Drawable`
+   | Derived classes: :go:type:`~drawing.FramedPath`, :go:type:`~drawing.OrbitPath`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~drawing.Drawable`: :go:meth:`Visible <drawing.Drawable.Visible>`, :go:meth:`SetVisible <drawing.Drawable.SetVisible>`, :go:meth:`Color <drawing.Drawable.Color>`, :go:meth:`SetColor <drawing.Drawable.SetColor>`, :go:meth:`Material <drawing.Drawable.Material>`, :go:meth:`SetMaterial <drawing.Drawable.SetMaterial>`, :go:meth:`Remove <drawing.Drawable.Remove>`
+
+   .. go:method:: Colors(ctx context.Context) ([]stdlib.ColorRGB, error)
+                  SetColors(ctx context.Context, value []stdlib.ColorRGB) error
+
+      The colors of the path, blended evenly from its start to its end.
+
+      :Property: Can be read or written
+      :rtype: ``[]stdlib.ColorRGB``
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+
+      .. note::
+
+         Throws an exception if the list is empty or holds more than 8 colors.
+
+   .. go:method:: Thickness(ctx context.Context) (float32, error)
+                  SetThickness(ctx context.Context, value float32) error
+
+      The thickness of the path.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. go:method:: StartArrow(ctx context.Context) (bool, error)
+                  SetStartArrow(ctx context.Context, value bool) error
+
+      Whether an arrow head is drawn at the start.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. go:method:: EndArrow(ctx context.Context) (bool, error)
+                  SetEndArrow(ctx context.Context, value bool) error
+
+      Whether an arrow head is drawn at the end.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. go:method:: ArrowSize(ctx context.Context) (float32, error)
+                  SetArrowSize(ctx context.Context, value float32) error
+
+      The size of the arrow heads, relative to the thickness.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. go:method:: Dashed(ctx context.Context) (bool, error)
+                  SetDashed(ctx context.Context, value bool) error
+
+      Whether the path is drawn as a dashed line.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. go:method:: Label(ctx context.Context) (string, error)
+                  SetLabel(ctx context.Context, value string) error
+
+      The text drawn halfway along the path, facing the camera. Empty for no label.
+
+      :Property: Can be read or written
+      :rtype: ``string``
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph

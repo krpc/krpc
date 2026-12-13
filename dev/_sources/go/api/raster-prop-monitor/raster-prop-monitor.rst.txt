@@ -1,0 +1,128 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: rasterpropmonitor
+   :no-index:
+
+Service
+=======
+
+
+.. go:package:: rasterpropmonitor
+
+.. go:type:: Service
+
+   This service provides the IVA screens, variables and external cameras of
+   `Raster Prop Monitor <https://github.com/FirstPersonKSP/RasterPropMonitor>`_.
+
+   Made with ``New(conn)`` in package ``rasterpropmonitor``.
+
+   .. note::
+
+      A persistent variable is a number a script and the props share: a prop shows it, and a
+      switch or numeric input sets it. Raster Prop Monitor updates the variables that depend
+      on the vessel only for the active vessel.
+
+   .. go:method:: Available(ctx context.Context) (bool, error)
+
+      Whether Raster Prop Monitor is installed.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: Computer(ctx context.Context, part spacecenter.Part) (Computer, error)
+
+      The computer of a part.
+      Throws an exception if the part has no Raster Prop Monitor computer.
+
+      :param part: The part.
+      :rtype: :go:type:`~rasterpropmonitor.Computer`
+      :Game Scenes: Flight
+
+   .. go:method:: Computers(ctx context.Context, vessel spacecenter.Vessel) ([]Computer, error)
+
+      The computers of the parts of a vessel.
+
+      :param vessel: The vessel.
+      :rtype: ``[]Computer``
+      :Game Scenes: Flight
+
+   .. go:method:: GlobalPersistentVariable(ctx context.Context, vessel spacecenter.Vessel, name string) (*float64, error)
+
+      The value of a persistent variable of a vessel, or ``nil`` if it is not set.
+      Throws an exception if the vessel has no Raster Prop Monitor computer.
+
+      :param vessel: The vessel.
+      :param name: The name of the variable, without the ``PERSISTENT_`` prefix.
+      :rtype: ``*float64``
+      :Game Scenes: Flight
+
+   .. go:method:: SetGlobalPersistentVariable(ctx context.Context, vessel spacecenter.Vessel, name string, value float64) error
+
+      Set a persistent variable of a vessel. The props that show it update.
+      Throws an exception if the vessel has no Raster Prop Monitor computer.
+
+      :param vessel: The vessel.
+      :param name: The name of the variable, without the ``PERSISTENT_`` prefix.
+      :param value: The value.
+      :Game Scenes: Flight
+
+   .. go:method:: RemoveGlobalPersistentVariable(ctx context.Context, vessel spacecenter.Vessel, name string) error
+
+      Remove a persistent variable of a vessel. The props that show it update.
+      Throws an exception if the vessel has no Raster Prop Monitor computer.
+
+      :param vessel: The vessel.
+      :param name: The name of the variable, without the ``PERSISTENT_`` prefix.
+      :Game Scenes: Flight
+
+   .. go:method:: GlobalPersistentVariableChanged(ctx context.Context, vessel spacecenter.Vessel, name string) (*krpc.Event, error)
+
+      An event that fires when :go:meth:`~rasterpropmonitor.Service.GlobalPersistentVariable` changes.
+      The event lasts until it is removed.
+      Throws an exception if the vessel has no Raster Prop Monitor computer.
+
+      :param vessel: The vessel.
+      :param name: The name of the variable, without the ``PERSISTENT_`` prefix.
+      :rtype: :go:type:`~krpc.Event`
+      :Game Scenes: Flight
+
+   .. go:method:: Monitors(ctx context.Context, vessel spacecenter.Vessel) ([]Monitor, error)
+
+      The monitors in the IVAs of a vessel's parts.
+      Throws an exception if the vessel is not the active vessel.
+
+      :param vessel: The active vessel.
+      :rtype: ``[]Monitor``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         KSP builds IVAs only for the active vessel.
+
+   .. go:method:: Display(ctx context.Context, vessel spacecenter.Vessel, name string) (Display, error)
+
+      The display of a vessel with the given name, which every page whose
+      ``KRPCDisplay`` handler names it shows.
+
+      :param vessel: The vessel.
+      :param name: The name of the display.
+      :rtype: :go:type:`~rasterpropmonitor.Display`
+      :Game Scenes: Flight
+
+   .. go:method:: Cameras(ctx context.Context, vessel spacecenter.Vessel) ([]ExternalCamera, error)
+
+      The external cameras on a vessel's parts.
+
+      :param vessel: The vessel.
+      :rtype: ``[]ExternalCamera``
+      :Game Scenes: Flight
+
+.. go:func:: WithFormat(value stdlib.ImageFormat) FormatOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~rasterpropmonitor.ExternalCamera.Image`, :go:meth:`~rasterpropmonitor.Monitor.Image`.
+
+.. go:func:: WithQuality(value int32) QualityOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~rasterpropmonitor.ExternalCamera.Image`, :go:meth:`~rasterpropmonitor.Monitor.Image`.

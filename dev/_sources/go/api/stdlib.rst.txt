@@ -1,0 +1,638 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: stdlib
+   :no-index:
+
+Standard Library
+================
+
+
+.. go:package:: stdlib
+
+.. go:type:: Service
+
+   A standard library of mathematics and printing for server side functions, and of the
+   colors other services use.
+
+   Made with ``New(conn)`` in package ``stdlib``.
+
+   .. note::
+
+      Vectors are position and direction tuples, and rotations are unit quaternion tuples
+      in the order x, y, z, w the SpaceCenter service uses. Angles are in radians unless
+      stated otherwise.
+
+   .. go:method:: Pi(ctx context.Context) (float64, error)
+
+      The constant pi.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: E(ctx context.Context) (float64, error)
+
+      The constant e, the base of the natural logarithm.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: Abs(ctx context.Context, x float64) (float64, error)
+
+      The absolute value of a number.
+
+      :param x: The number.
+      :rtype: ``float64``
+   
+
+   .. go:method:: Sign(ctx context.Context, x float64) (int32, error)
+
+      The sign of a number: -1 if it is negative, 1 if it is positive,
+      and 0 if it is zero or not a number.
+
+      :param x: The number.
+      :rtype: ``int32``
+   
+
+   .. go:method:: CopySign(ctx context.Context, x float64, y float64) (float64, error)
+
+      The magnitude of the first number with the sign of the second.
+
+      :param x: The number giving the magnitude.
+      :param y: The number giving the sign.
+      :rtype: ``float64``
+   
+
+   .. go:method:: IsNan(ctx context.Context, x float64) (bool, error)
+
+      Whether a number is not a number.
+
+      :param x: The number.
+      :rtype: ``bool``
+   
+
+   .. go:method:: IsFinite(ctx context.Context, x float64) (bool, error)
+
+      Whether a number is neither infinite nor not a number.
+
+      :param x: The number.
+      :rtype: ``bool``
+   
+
+   .. go:method:: Floor(ctx context.Context, x float64) (float64, error)
+
+      The largest whole number less than or equal to the given number.
+
+      :param x: The number.
+      :rtype: ``float64``
+   
+
+   .. go:method:: Ceiling(ctx context.Context, x float64) (float64, error)
+
+      The smallest whole number greater than or equal to the given number.
+
+      :param x: The number.
+      :rtype: ``float64``
+   
+
+   .. go:method:: Round(ctx context.Context, x float64, opts ...RoundOption) (float64, error)
+
+      The given number rounded to the given number of decimal places,
+      with a halfway value rounded to the nearer even number.
+
+      :param x: The number.
+      :param digits: The number of decimal places to round to. Negative to round to tens, hundreds and beyond. Pass it with ``WithDigits``. Defaults to ``0``.
+      :rtype: ``float64``
+   
+
+      .. note::
+
+         Throws an exception if the rounded value is too large for a double.
+
+   .. go:method:: RoundHalfAwayFromZero(ctx context.Context, x float64, opts ...RoundHalfAwayFromZeroOption) (float64, error)
+
+      The given number rounded to the given number of decimal places,
+      with a halfway value rounded away from zero.
+
+      :param x: The number.
+      :param digits: The number of decimal places to round to. Negative to round to tens, hundreds and beyond. Pass it with ``WithDigits``. Defaults to ``0``.
+      :rtype: ``float64``
+   
+
+      .. note::
+
+         Throws an exception if the rounded value is too large for a double.
+
+   .. go:method:: RoundHalfUp(ctx context.Context, x float64, opts ...RoundHalfUpOption) (float64, error)
+
+      The given number rounded to the given number of decimal places,
+      with a halfway value rounded toward positive infinity.
+
+      :param x: The number.
+      :param digits: The number of decimal places to round to. Negative to round to tens, hundreds and beyond. Pass it with ``WithDigits``. Defaults to ``0``.
+      :rtype: ``float64``
+   
+
+      .. note::
+
+         Throws an exception if the rounded value is too large for a double.
+
+   .. go:method:: Sqrt(ctx context.Context, x float64) (float64, error)
+
+      The square root of a number.
+
+      :param x: The number.
+      :rtype: ``float64``
+   
+
+   .. go:method:: Hypot(ctx context.Context, x float64, y float64) (float64, error)
+
+      The length of the hypotenuse of a right triangle with the given sides.
+
+      :param x: The first side.
+      :param y: The second side.
+      :rtype: ``float64``
+   
+
+   .. go:method:: Sin(ctx context.Context, x float64) (float64, error)
+
+      The sine of an angle, in radians.
+
+      :param x: The angle.
+      :rtype: ``float64``
+   
+
+   .. go:method:: Cos(ctx context.Context, x float64) (float64, error)
+
+      The cosine of an angle, in radians.
+
+      :param x: The angle.
+      :rtype: ``float64``
+   
+
+   .. go:method:: Tan(ctx context.Context, x float64) (float64, error)
+
+      The tangent of an angle, in radians.
+
+      :param x: The angle.
+      :rtype: ``float64``
+   
+
+   .. go:method:: Asin(ctx context.Context, x float64) (float64, error)
+
+      The angle, in radians, whose sine is the given number.
+
+      :param x: The number.
+      :rtype: ``float64``
+   
+
+   .. go:method:: Acos(ctx context.Context, x float64) (float64, error)
+
+      The angle, in radians, whose cosine is the given number.
+
+      :param x: The number.
+      :rtype: ``float64``
+   
+
+   .. go:method:: Atan(ctx context.Context, x float64) (float64, error)
+
+      The angle, in radians, whose tangent is the given number.
+
+      :param x: The number.
+      :rtype: ``float64``
+   
+
+   .. go:method:: Atan2(ctx context.Context, y float64, x float64) (float64, error)
+
+      The angle, in radians, between the positive x axis and the point ``(x, y)``.
+
+      :param y: The y coordinate.
+      :param x: The x coordinate.
+      :rtype: ``float64``
+   
+
+   .. go:method:: Log(ctx context.Context, x float64, opts ...LogOption) (float64, error)
+
+      The logarithm of a number, natural unless another base is given.
+
+      :param x: The number.
+      :param newBase: The base of the logarithm. Pass it with ``WithNewBase``. Defaults to ``2.718281828459045``.
+      :rtype: ``float64``
+   
+
+   .. go:method:: Log10(ctx context.Context, x float64) (float64, error)
+
+      The base 10 logarithm of a number.
+
+      :param x: The number.
+      :rtype: ``float64``
+   
+
+   .. go:method:: Exp(ctx context.Context, x float64) (float64, error)
+
+      The number e raised to the given power.
+
+      :param x: The power.
+      :rtype: ``float64``
+   
+
+   .. go:method:: Min(ctx context.Context, x float64, y float64) (float64, error)
+
+      The smaller of two numbers.
+
+      :param x: The first number.
+      :param y: The second number.
+      :rtype: ``float64``
+   
+
+   .. go:method:: Max(ctx context.Context, x float64, y float64) (float64, error)
+
+      The larger of two numbers.
+
+      :param x: The first number.
+      :param y: The second number.
+      :rtype: ``float64``
+   
+
+   .. go:method:: Clamp(ctx context.Context, x float64, min float64, max float64) (float64, error)
+
+      The given number limited to the given range.
+
+      :param x: The number.
+      :param min: The minimum of the range.
+      :param max: The maximum of the range.
+      :rtype: ``float64``
+   
+
+      .. note::
+
+         Throws an exception if the minimum is greater than the maximum.
+
+   .. go:method:: Lerp(ctx context.Context, a float64, b_ float64, t float64) (float64, error)
+
+      Linear interpolation between two numbers.
+
+      :param a: The number when t is 0.
+      :param b_: The number when t is 1.
+      :param t: The interpolation parameter.
+      :rtype: ``float64``
+   
+
+      .. note::
+
+         The parameter is not limited to the range 0 to 1, and a value outside it
+         extrapolates.
+
+   .. go:method:: InverseLerp(ctx context.Context, a float64, b_ float64, x float64) (float64, error)
+
+      The interpolation parameter of a number between two others,
+      limited to the range 0 to 1.
+
+      :param a: The number at 0.
+      :param b_: The number at 1.
+      :param x: The number.
+      :rtype: ``float64``
+   
+
+      .. note::
+
+         Returns 0 if the two numbers are equal.
+
+   .. go:method:: DegreesToRadians(ctx context.Context, x float64) (float64, error)
+
+      The angle in radians of an angle in degrees.
+
+      :param x: The angle in degrees.
+      :rtype: ``float64``
+   
+
+   .. go:method:: RadiansToDegrees(ctx context.Context, x float64) (float64, error)
+
+      The angle in degrees of an angle in radians.
+
+      :param x: The angle in radians.
+      :rtype: ``float64``
+   
+
+   .. go:method:: VectorAdd(ctx context.Context, u [3]float64, v [3]float64) ([3]float64, error)
+
+      The sum of two vectors.
+
+      :param u: The first vector.
+      :param v: The second vector.
+      :rtype: ``[3]float64``
+   
+
+   .. go:method:: VectorSubtract(ctx context.Context, u [3]float64, v [3]float64) ([3]float64, error)
+
+      The difference of two vectors.
+
+      :param u: The first vector.
+      :param v: The second vector.
+      :rtype: ``[3]float64``
+   
+
+   .. go:method:: VectorScale(ctx context.Context, v [3]float64, scale float64) ([3]float64, error)
+
+      A vector scaled by a number.
+
+      :param v: The vector.
+      :param scale: The scaling factor.
+      :rtype: ``[3]float64``
+   
+
+   .. go:method:: VectorDot(ctx context.Context, u [3]float64, v [3]float64) (float64, error)
+
+      The dot product of two vectors.
+
+      :param u: The first vector.
+      :param v: The second vector.
+      :rtype: ``float64``
+   
+
+   .. go:method:: VectorCross(ctx context.Context, u [3]float64, v [3]float64) ([3]float64, error)
+
+      The cross product of two vectors.
+
+      :param u: The first vector.
+      :param v: The second vector.
+      :rtype: ``[3]float64``
+   
+
+   .. go:method:: VectorMagnitude(ctx context.Context, v [3]float64) (float64, error)
+
+      The magnitude (length) of a vector.
+
+      :param v: The vector.
+      :rtype: ``float64``
+   
+
+   .. go:method:: VectorNormalize(ctx context.Context, v [3]float64) ([3]float64, error)
+
+      A vector scaled to a magnitude of 1.
+
+      :param v: The vector.
+      :rtype: ``[3]float64``
+   
+
+      .. note::
+
+         Throws an exception if the vector is zero.
+
+   .. go:method:: VectorDistance(ctx context.Context, u [3]float64, v [3]float64) (float64, error)
+
+      The distance between two positions.
+
+      :param u: The first position.
+      :param v: The second position.
+      :rtype: ``float64``
+   
+
+   .. go:method:: VectorAngle(ctx context.Context, u [3]float64, v [3]float64) (float64, error)
+
+      The angle between two vectors, in radians, between 0 and :math:`\pi`.
+
+      :param u: The first vector.
+      :param v: The second vector.
+      :rtype: ``float64``
+   
+
+      .. note::
+
+         Throws an exception if either vector is zero.
+
+   .. go:method:: VectorLerp(ctx context.Context, u [3]float64, v [3]float64, t float64) ([3]float64, error)
+
+      Linear interpolation between two vectors.
+
+      :param u: The vector when t is 0.
+      :param v: The vector when t is 1.
+      :param t: The interpolation parameter.
+      :rtype: ``[3]float64``
+   
+
+      .. note::
+
+         The parameter is not limited to the range 0 to 1, and a value outside it
+         extrapolates.
+
+   .. go:method:: QuaternionMultiply(ctx context.Context, q [4]float64, r [4]float64) ([4]float64, error)
+
+      The composition of two rotations: the rotation r followed by the
+      rotation q.
+
+      :param q: The second rotation.
+      :param r: The first rotation.
+      :rtype: ``[4]float64``
+   
+
+      .. note::
+
+         Throws an exception if either quaternion is zero.
+
+   .. go:method:: QuaternionInverse(ctx context.Context, q [4]float64) ([4]float64, error)
+
+      The inverse of a rotation.
+
+      :param q: The rotation.
+      :rtype: ``[4]float64``
+   
+
+      .. note::
+
+         Throws an exception if the quaternion is zero.
+
+   .. go:method:: QuaternionRotateVector(ctx context.Context, q [4]float64, v [3]float64) ([3]float64, error)
+
+      A vector rotated by a rotation.
+
+      :param q: The rotation.
+      :param v: The vector.
+      :rtype: ``[3]float64``
+   
+
+      .. note::
+
+         Throws an exception if the quaternion is zero.
+
+   .. go:method:: QuaternionFromAxisAngle(ctx context.Context, axis [3]float64, angle float64) ([4]float64, error)
+
+      The rotation about an axis by an angle.
+
+      :param axis: The axis of rotation.
+      :param angle: The angle of rotation, in radians.
+      :rtype: ``[4]float64``
+   
+
+      .. note::
+
+         Throws an exception if the axis is zero.
+
+   .. go:method:: QuaternionToAxisAngle(ctx context.Context, q [4]float64) (AxisAngle, error)
+
+      The axis and angle of a rotation.
+
+      :param q: The rotation.
+      :rtype: :go:type:`~stdlib.AxisAngle`
+   
+
+      .. note::
+
+         Throws an exception if the quaternion is zero.
+
+   .. go:method:: QuaternionFromToRotation(ctx context.Context, u [3]float64, v [3]float64) ([4]float64, error)
+
+      The shortest rotation that takes one direction onto another.
+
+      :param u: The direction to rotate from.
+      :param v: The direction to rotate to.
+      :rtype: ``[4]float64``
+   
+
+      .. note::
+
+         Opposite directions give a half turn about an arbitrary perpendicular axis.
+         Throws an exception if either vector is zero.
+
+   .. go:method:: QuaternionLookRotation(ctx context.Context, forward [3]float64, up [3]float64) ([4]float64, error)
+
+      The rotation that takes the z axis onto a forward direction, and the y axis
+      toward an up direction.
+
+      :param forward: The direction of the z axis.
+      :param up: The direction the y axis points toward.
+      :rtype: ``[4]float64``
+   
+
+      .. note::
+
+         The up direction need not be perpendicular to the forward direction. Throws an
+         exception if either vector is zero, or if they are parallel.
+
+   .. go:method:: QuaternionAngle(ctx context.Context, q [4]float64, r [4]float64) (float64, error)
+
+      The angle of the rotation that takes one rotation to another,
+      in radians, between 0 and :math:`\pi`.
+
+      :param q: The first rotation.
+      :param r: The second rotation.
+      :rtype: ``float64``
+   
+
+      .. note::
+
+         Throws an exception if either quaternion is zero.
+
+   .. go:method:: QuaternionSlerp(ctx context.Context, q [4]float64, r [4]float64, t float64) ([4]float64, error)
+
+      Spherical linear interpolation between two rotations.
+
+      :param q: The rotation when t is 0.
+      :param r: The rotation when t is 1.
+      :param t: The interpolation parameter.
+      :rtype: ``[4]float64``
+   
+
+      .. note::
+
+         The parameter is not limited to the range 0 to 1, and a value outside it
+         extrapolates. Throws an exception if either quaternion is zero.
+
+   .. go:method:: Print(ctx context.Context, message string) error
+
+      Writes a message to the game's log, for debugging.
+
+      :param message: The message.
+   
+
+      .. note::
+
+         A function evaluated by a stream or an event prints on every update. The message is
+         written at the Info level, so a server log level of Warning or Error hides it.
+
+.. go:func:: WithDigits(value int32) DigitsOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~stdlib.Service.Round`, :go:meth:`~stdlib.Service.RoundHalfAwayFromZero`, :go:meth:`~stdlib.Service.RoundHalfUp`.
+
+.. go:func:: WithNewBase(value float64) NewBaseOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~stdlib.Service.Log`.
+
+
+
+.. go:type:: AxisAngle struct
+
+   A rotation as an axis and an angle.
+
+   .. note::
+
+      See :go:meth:`~stdlib.Service.QuaternionToAxisAngle`.
+
+
+   .. go:field:: Axis [3]float64
+
+      The axis of the rotation, as a unit vector, or zero for no rotation.
+
+   .. go:field:: Angle float64
+
+      The angle of the rotation, in radians between 0 and :math:`\pi`.
+
+
+.. go:type:: ColorRGB struct
+
+   A color, as red, green and blue components between 0 and 1.
+
+
+   .. go:field:: R float32
+
+      The red component.
+
+   .. go:field:: G float32
+
+      The green component.
+
+   .. go:field:: B float32
+
+      The blue component.
+
+
+.. go:type:: ColorRGBA struct
+
+   A color, as red, green, blue and alpha components between 0 and 1.
+
+   .. note::
+
+      An alpha of 0 is fully transparent and 1 is fully opaque.
+
+
+   .. go:field:: R float32
+
+      The red component.
+
+   .. go:field:: G float32
+
+      The green component.
+
+   .. go:field:: B float32
+
+      The blue component.
+
+   .. go:field:: A float32
+
+      The alpha component.
+
+
+.. go:type:: ImageFormat int32
+
+   The file format of an image.
+
+
+.. go:const:: ImageFormatPNG
+
+   PNG, which is lossless.
+
+
+.. go:const:: ImageFormatJPEG
+
+   JPEG, which is lossy, and smaller and faster to encode than PNG.

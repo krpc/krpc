@@ -53,6 +53,9 @@ Every client supports ``Run``. Support for the other features differs:
    * - JavaScript
      - ✓
      - ✓
+   * - Go
+     - ✗
+     - ✓
 
 .. _server-side-functions-compiled:
 
@@ -848,6 +851,12 @@ way through a load. To keep one running, catch the exception in the function:
       .. literalinclude:: /scripts/user-guide/server-side-functions/NotLoadedEvent.js
          :language: javascript
 
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/user-guide/server-side-functions/NotLoadedEvent.go
+         :language: go
+         :end-before: // The value of a call, exiting on an error
+
 The handler gives ``False``, so the event does not fire while the vessel loads.
 
 **Loops run to completion.** A ``while`` loop that does not wait runs to its end within a single
@@ -983,6 +992,14 @@ and a comparison:
       .. literalinclude:: /scripts/user-guide/server-side-functions/CustomEvent.js
          :language: javascript
 
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/go/CustomEvent.go
+         :language: go
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
 Two kinds of object appear here:
 
 * A **call** describes an RPC without invoking it. Each client builds one from a call written in
@@ -1039,6 +1056,12 @@ connection to send its RPC on:
 
       Reach the class through the connection, as ``conn.krpc.Expression``. Each factory method
       returns a ``Promise``, so await each node before passing it to the next.
+
+   .. group-tab:: Go
+
+      ``krpc.BindExpression(conn)`` returns an ``ExpressionBound`` for a connection. Its methods
+      pass the connection to each static function, so ``e.ConstantDouble(ctx, 1000)`` needs no
+      connection argument.
 
 Operators and Types
 ^^^^^^^^^^^^^^^^^^^
@@ -1099,6 +1122,14 @@ This truncates the altitude to a whole number of meters:
          :language: javascript
          :start-after: [docs]
          :end-before: [/docs]
+
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/user-guide/server-side-functions/TruncateAltitude.go
+         :language: go
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
 
 Expressions are statically typed, with the types of the server's procedures. Numbers of
 different types convert to a common type, so an integer multiplies a double directly.
@@ -1161,6 +1192,14 @@ streamed too, and runs for its effects, as in :ref:`server-side-functions-contro
       .. literalinclude:: /scripts/user-guide/server-side-functions/FunctionStream.js
          :language: javascript
 
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/go/FunctionStream.go
+         :language: go
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
 Some clients take the type of the stream's values as a type argument, and others read the
 function's return type from the server. A function stream behaves like any other stream, and its
 rate can be limited in the usual way.
@@ -1204,6 +1243,12 @@ the ``Engine`` class, with no engine:
 
       .. literalinclude:: /scripts/user-guide/server-side-functions/CollectionEvent.js
          :language: javascript
+
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/user-guide/server-side-functions/CollectionEvent.go
+         :language: go
+         :end-before: // The value of a call, exiting on an error
 
 A function passed to a collection operation is built from two pieces:
 
@@ -1308,6 +1353,14 @@ and build one. :meth:`Expression.get_field` reads a field by name:
          :start-after: [docs]
          :end-before: [/docs]
 
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/user-guide/server-side-functions/StructureField.go
+         :language: go
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
 :meth:`Expression.create_struct` builds a structure from its type and its field values, in the
 order the structure declares them. A field's name is the one the service declares, as shown in
 the API documentation. :meth:`Expression.get_field_by_index` reads a field by its position in
@@ -1353,6 +1406,12 @@ This builds and runs ``total = 0; for x in [1, 2, 3]: total += x``, which return
 
       .. literalinclude:: /scripts/user-guide/server-side-functions/FunctionStatements.js
          :language: javascript
+
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/user-guide/server-side-functions/FunctionStatements.go
+         :language: go
+         :end-before: // The value of a call, exiting on an error
 
 Statements are ordinary expression nodes. :meth:`Expression.block_with_variables` sequences
 statements and declares local variables, and its value is the value of its last statement.
@@ -1418,6 +1477,14 @@ climbs past 1000 m, then reads its altitude:
          :start-after: [docs]
          :end-before: [/docs]
 
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/user-guide/server-side-functions/WaitStatement.go
+         :language: go
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
 .. _server-side-functions-state-variables:
 
 A state variable keeps its value from one evaluation of a function to the next, as in
@@ -1479,6 +1546,14 @@ and an initial value. This stream counts the updates in which the engines are fi
          :start-after: [docs]
          :end-before: [/docs]
 
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/user-guide/server-side-functions/StateVariable.go
+         :language: go
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
 The server evaluates the initial value once, when it creates the variable, and the value gives the
 variable its type. Every function that holds the variable shares its value. C-nano and Lua have no
 streams, so their examples run the function in a loop and count the runs.
@@ -1520,6 +1595,12 @@ This loop adds 10 to a total for the values 1 and 2, and 1 for any other value. 
       .. literalinclude:: /scripts/user-guide/server-side-functions/SwitchStatement.js
          :language: javascript
 
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/user-guide/server-side-functions/SwitchStatement.go
+         :language: go
+         :end-before: // The value of a call, exiting on an error
+
 :meth:`Expression.match` takes the value, the test values of each case and the body of each
 case. It runs the body of the first case with a test value equal to the value, as
 :meth:`Expression.equal` compares them. The test values are evaluated in order, up to the first
@@ -1533,7 +1614,7 @@ body ends the switch.
 
 A ``switch`` in C, C++, C# or Java becomes a :meth:`Expression.switch` with its breaks kept. When
 each case ends in a break, as in the example, it can also become a :meth:`Expression.match` with
-the breaks dropped.
+the breaks dropped. A ``switch`` in Go runs one case, and becomes a :meth:`Expression.match`.
 
 Object Constants
 ^^^^^^^^^^^^^^^^
@@ -1598,10 +1679,19 @@ particular vessel:
          :start-after: [docs]
          :end-before: [/docs]
 
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/user-guide/server-side-functions/TargetEvent.go
+         :language: go
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
 :meth:`Expression.constant_object` takes the object's identifier in the communication protocol.
 Each client has a function that returns it: ``krpc.get_object_id`` in Python and Lua,
 ``RemoteObject.GetObjectId`` in C#, ``krpc::get_object_id`` in C++, ``RemoteObject.getObjectId``
-in Java and ``getObjectId`` in JavaScript. In C, an object's handle is its identifier. The
+in Java, ``getObjectId`` in JavaScript and ``Object.ID`` in Go. In C, an object's handle is its
+identifier. The
 compilers embed a captured remote object this way.
 
 Exceptions in the Expression API
@@ -1664,6 +1754,14 @@ fuel check from :ref:`Exceptions <server-side-functions-exceptions>`:
          :language: javascript
          :start-after: [docs]
          :end-before: [/docs]
+
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/user-guide/server-side-functions/ThrowException.go
+         :language: go
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
 
 :meth:`Expression.try_catch`, :meth:`Expression.try_catch_all` and :meth:`Expression.try_finally`
 handle exceptions.

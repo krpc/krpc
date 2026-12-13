@@ -1,0 +1,484 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: debug
+   :no-index:
+
+Service
+=======
+
+
+.. go:package:: debug
+
+.. go:type:: Service
+
+   Provides functionality to modify the state of the simulation directly, in ways
+   the game normally does not allow: teleporting a vessel, setting its attitude,
+   applying forces to its parts, refilling its tanks and enabling the game's cheat
+   options.
+
+   Made with ``New(conn)`` in package ``debug``.
+
+   .. note::
+
+      Everything in this service is cheating. It has the same effect on a save as the
+      game's own debug menu (Alt+F12), and the same consequences: contracts, records and
+      career progress made with it are not earned. It is intended for setting up a
+      scenario to fly or a script to test, without flying there first.
+
+   .. go:method:: SetCircularOrbit(ctx context.Context, body spacecenter.CelestialBody, altitude float64) error
+
+      Move the active vessel onto a circular orbit around a body.
+
+      :param body: Body to orbit.
+      :param altitude: Altitude of the orbit, in meters above sea level.
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         Throws an exception if the vessel is not ready to move, or does not come off rails,
+         within a minute.
+
+   .. go:method:: SetOrbit(ctx context.Context, body spacecenter.CelestialBody, semiMajorAxis float64, eccentricity float64, inclination float64, longitudeOfAscendingNode float64, argumentOfPeriapsis float64, meanAnomalyAtEpoch float64, epoch float64) error
+
+      Move the active vessel onto the orbit with the given orbital elements. The angles use
+      the same units and conventions as :go:type:`~spacecenter.Orbit`.
+
+      :param body: Body to orbit.
+      :param semiMajorAxis: Semi-major axis of the orbit, in meters.
+      :param eccentricity: Eccentricity of the orbit.
+      :param inclination: Inclination of the orbit, in radians.
+      :param longitudeOfAscendingNode: Longitude of the ascending node, in radians.
+      :param argumentOfPeriapsis: Argument of periapsis, in radians.
+      :param meanAnomalyAtEpoch: Mean anomaly at epoch, in radians.
+      :param epoch: Universal time of the epoch, in seconds.
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         Throws an exception if the vessel is not ready to move, or does not come off rails,
+         within a minute.
+
+   .. go:method:: SetLanded(ctx context.Context, body spacecenter.CelestialBody, latitude float64, longitude float64, opts ...SetLandedOption) error
+
+      Place the active vessel on the surface of a body at the given latitude and longitude,
+      and wait for it to come to rest.
+
+      :param body: Body to land on.
+      :param latitude: Latitude in degrees.
+      :param longitude: Longitude in degrees.
+      :param altitude: Height above the terrain to settle at, in meters. Defaults to 0, resting on the surface. Pass it with ``WithAltitude``. Defaults to ``0.0``.
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+   .. go:method:: SetFlight(ctx context.Context, body spacecenter.CelestialBody, latitude float64, longitude float64, altitude float64, speed float64, heading float64, opts ...SetFlightOption) error
+
+      Place the active vessel in atmospheric flight over the given point: at the given altitude
+      and airspeed, pointing along the given heading at the given pitch and roll, and
+      let physics resume so that it is flying. Use this to set up an in-air scenario
+      without flying the craft up from the runway.
+
+      :param body: Body to fly over.
+      :param latitude: Latitude in degrees.
+      :param longitude: Longitude in degrees.
+      :param altitude: Altitude in meters above sea level.
+      :param speed: Airspeed in :math:`\mathrm{m/s}`, relative to the surface.
+      :param heading: Compass heading to point along, in degrees (90 is east).
+      :param pitch: Pitch above the horizon, in degrees. Defaults to 0 (level). Pass it with ``WithPitch``. Defaults to ``0.0``.
+      :param roll: Roll, in degrees. Defaults to 0 (wings level). Pass it with ``WithRoll``. Defaults to ``0.0``.
+      :param angleOfAttack: Angle of attack in degrees: how far the airspeed vector sits below the nose, in the pitch plane. 0 (the default) puts the airspeed along the nose; a positive value gives a nose-up attitude relative to the flight path, so the flight-path angle is *pitch* minus this. Pass it with ``WithAngleOfAttack``. Defaults to ``0.0``.
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         The pitch, heading and roll match those reported by the vessel's
+         :go:type:`~spacecenter.Flight`.
+         Throws an exception if the vessel does not come off rails within a minute of the move.
+
+   .. go:method:: SetPosition(ctx context.Context, position [3]float64, opts ...SetPositionOption) error
+
+      Move the active vessel to the given position, leaving its velocity as it is. To put it
+      alongside another vessel, pass a position in that vessel's reference frame.
+
+      :param position: Position of the vessel's center of mass, in meters.
+      :param referenceFrame: Reference frame the position is in. Defaults to the reference frame of the body being orbited. Pass it with ``WithReferenceFrame``. Defaults to ``nil``.
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         This is the inverse of :go:meth:`~spacecenter.Vessel.Position` in the same
+         reference frame.
+         Throws an exception if the vessel does not come off rails within a minute of the move.
+
+   .. go:method:: SetVelocity(ctx context.Context, velocity [3]float64, opts ...SetVelocityOption) error
+
+      Set the velocity of the active vessel, leaving it where it is. The vessel is moved onto the
+      orbit that passes through its current position at the new velocity, so this works
+      in orbit and in the atmosphere alike.
+
+      :param velocity: Velocity in :math:`\mathrm{m/s}`.
+      :param referenceFrame: Reference frame the velocity is in. Defaults to the reference frame of the body being orbited, which rotates with it, so a zero velocity leaves the vessel at rest relative to the ground. Pass it with ``WithReferenceFrame``. Defaults to ``nil``.
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         This is the inverse of :go:meth:`~spacecenter.Vessel.Velocity` in the same
+         reference frame.
+         Throws an exception if the vessel does not come off rails within a minute of the move.
+
+   .. go:method:: SetPitchHeadingRoll(ctx context.Context, pitch float64, heading float64, roll float64, opts ...SetPitchHeadingRollOption) error
+
+      Set the attitude of a vessel to the given pitch, heading and roll in the given
+      reference frame, and stop it rotating. Lets a script start from a fixed, still
+      pose without first flying the autopilot there.
+
+      :param pitch: Target pitch, in degrees.
+      :param heading: Target heading, in degrees.
+      :param roll: Target roll, in degrees.
+      :param referenceFrame: Reference frame the angles are in. Defaults to the vessel's surface reference frame. Pass it with ``WithReferenceFrame``. Defaults to ``nil``.
+      :param vessel: Vessel to rotate. Defaults to the active vessel. Pass it with ``WithVessel``. Defaults to ``nil``.
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The angles match those reported by the vessel's
+         :go:type:`~spacecenter.Flight`.
+
+   .. go:method:: SetDirection(ctx context.Context, direction [3]float64, roll float64, opts ...SetDirectionOption) error
+
+      Point a vessel along the given direction in the given reference frame, and stop it
+      rotating. This is :go:meth:`~debug.Service.SetPitchHeadingRoll` with a pointing vector instead
+      of a pitch and heading, matching the attitude the autopilot holds for the same
+      target direction and roll.
+
+      :param direction: Direction to point the nose of the vessel in.
+      :param roll: Target roll, in degrees, or ``NaN`` to leave the roll uncontrolled.
+      :param referenceFrame: Reference frame the direction and roll are in. Defaults to the vessel's surface reference frame. Pass it with ``WithReferenceFrame``. Defaults to ``nil``.
+      :param vessel: Vessel to rotate. Defaults to the active vessel. Pass it with ``WithVessel``. Defaults to ``nil``.
+      :Game Scenes: Flight
+
+   .. go:method:: ApplyRotation(ctx context.Context, angle float64, axis [3]float64, opts ...ApplyRotationOption) error
+
+      Rotate a vessel about the given axis, in its own reference frame, by the given angle.
+
+      :param angle: Angle to rotate by, in degrees.
+      :param axis: Axis to rotate about.
+      :param vessel: Vessel to rotate. Defaults to the active vessel. Pass it with ``WithVessel``. Defaults to ``nil``.
+      :Game Scenes: Flight
+
+   .. go:method:: SetAngularVelocity(ctx context.Context, angularVelocity [3]float64, opts ...SetAngularVelocityOption) error
+
+      Set the angular velocity of a vessel, expressed in the given reference frame. Pass a
+      zero vector to stop the vessel rotating.
+
+      :param angularVelocity: Angular velocity, in :math:`\mathrm{rad/s}`. The direction is the axis of rotation and the magnitude is the rate.
+      :param referenceFrame: Reference frame the angular velocity is in. Defaults to the vessel's surface reference frame. Pass it with ``WithReferenceFrame``. Defaults to ``nil``.
+      :param vessel: Vessel to rotate. Defaults to the active vessel. Pass it with ``WithVessel``. Defaults to ``nil``.
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The whole vessel is put into a rigid rotation about its center of mass, so it spins in
+         place rather than shearing apart or translating.
+
+   .. go:method:: AddForce(ctx context.Context, part spacecenter.Part, force [3]float64, position [3]float64, referenceFrame spacecenter.ReferenceFrame) (spacecenter.Force, error)
+
+      Exert a constant force on a part, acting at the given position.
+
+      :param part: The part to apply the force to.
+      :param force: A vector pointing in the direction that the force acts, with its magnitude equal to the strength of the force in Newtons.
+      :param position: The position at which the force acts, as a vector.
+      :param referenceFrame: The reference frame that the force and position are in.
+      :returns: An object that can be used to remove or modify the force.
+      :rtype: :go:type:`~spacecenter.Force`
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The force is removed when the client that added it disconnects.
+
+   .. go:method:: InstantaneousForce(ctx context.Context, part spacecenter.Part, force [3]float64, position [3]float64, referenceFrame spacecenter.ReferenceFrame) error
+
+      Exert an instantaneous force on a part, acting at the given position.
+
+      :param part: The part to apply the force to.
+      :param force: A vector pointing in the direction that the force acts, with its magnitude equal to the strength of the force in Newtons.
+      :param position: The position at which the force acts, as a vector.
+      :param referenceFrame: The reference frame that the force and position are in.
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The force is applied instantaneously in a single physics update.
+
+   .. go:method:: FillAllResources(ctx context.Context, opts ...FillAllResourcesOption) error
+
+      Fill every resource tank on a vessel to its maximum capacity.
+
+      :param vessel: Vessel to fill. Defaults to the active vessel. Pass it with ``WithVessel``. Defaults to ``nil``.
+      :Game Scenes: Flight
+
+   .. go:method:: FillResources(ctx context.Context, resourceName string, opts ...FillResourcesOption) error
+
+      Fill the tanks of a single resource on a vessel to their maximum capacity.
+
+      :param resourceName: Name of the resource to fill, for example ``"LiquidFuel"``.
+      :param vessel: Vessel to fill. Defaults to the active vessel. Pass it with ``WithVessel``. Defaults to ``nil``.
+      :Game Scenes: Flight
+
+   .. go:method:: InfinitePropellant(ctx context.Context) (bool, error)
+                  SetInfinitePropellant(ctx context.Context, value bool) error
+
+      Whether engines and RCS thrusters draw no propellant.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+   
+
+   .. go:method:: InfiniteElectricity(ctx context.Context) (bool, error)
+                  SetInfiniteElectricity(ctx context.Context, value bool) error
+
+      Whether parts draw no electric charge.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+   
+
+   .. go:method:: NoCrashDamage(ctx context.Context) (bool, error)
+                  SetNoCrashDamage(ctx context.Context, value bool) error
+
+      Whether parts survive collisions that would otherwise destroy them.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+   
+
+   .. go:method:: UnbreakableJoints(ctx context.Context) (bool, error)
+                  SetUnbreakableJoints(ctx context.Context, value bool) error
+
+      Whether the joints between parts are rigid and cannot break.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+   
+
+   .. go:method:: IgnoreMaxTemperature(ctx context.Context) (bool, error)
+                  SetIgnoreMaxTemperature(ctx context.Context, value bool) error
+
+      Whether parts survive temperatures above their maximum, instead of exploding.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+   
+
+   .. go:method:: AllowPartClipping(ctx context.Context) (bool, error)
+                  SetAllowPartClipping(ctx context.Context, value bool) error
+
+      Whether parts may be placed so that they intersect one another in the editor.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+   
+
+   .. go:method:: NonStrictAttachmentOrientation(ctx context.Context) (bool, error)
+                  SetNonStrictAttachmentOrientation(ctx context.Context, value bool) error
+
+      Whether parts may be attached in any orientation, rather than only the ones their
+      attachment nodes allow.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+   
+
+   .. go:method:: IgnoreKerbalInventoryLimits(ctx context.Context) (bool, error)
+                  SetIgnoreKerbalInventoryLimits(ctx context.Context, value bool) error
+
+      Whether a kerbal's inventory may hold more than its slot and mass limits allow.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+   
+
+   .. go:method:: IgnoreEVAConstructionMassLimit(ctx context.Context) (bool, error)
+                  SetIgnoreEVAConstructionMassLimit(ctx context.Context, value bool) error
+
+      Whether EVA construction may move parts heavier than a kerbal can normally carry.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+   
+
+   .. go:method:: IgnoreAgencyMindsetOnContracts(ctx context.Context) (bool, error)
+                  SetIgnoreAgencyMindsetOnContracts(ctx context.Context, value bool) error
+
+      Whether contracts are offered regardless of the agency mindset that normally
+      restricts which ones appear.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+   
+
+   .. go:method:: PauseOnVesselUnpack(ctx context.Context) (bool, error)
+                  SetPauseOnVesselUnpack(ctx context.Context, value bool) error
+
+      Whether the game pauses whenever a vessel comes off rails.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+   
+
+   .. go:method:: BiomesVisible(ctx context.Context) (bool, error)
+                  SetBiomesVisible(ctx context.Context, value bool) error
+
+      Whether biome boundaries are drawn on the surface of bodies.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+   
+
+   .. go:method:: GravityMultiplier(ctx context.Context) (float64, error)
+                  SetGravityMultiplier(ctx context.Context, value float64) error
+
+      Multiplier applied to the force of gravity on every vessel. 1 is normal gravity,
+      0 is weightlessness.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+   
+
+   .. go:method:: Funds(ctx context.Context) (float64, error)
+                  SetFunds(ctx context.Context, value float64) error
+
+      The number of funds the player has. Only available in career mode.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+   
+
+   .. go:method:: Science(ctx context.Context) (float32, error)
+                  SetScience(ctx context.Context, value float32) error
+
+      The amount of science the player has. Only available in career and science mode.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+   
+
+   .. go:method:: Reputation(ctx context.Context) (float32, error)
+                  SetReputation(ctx context.Context, value float32) error
+
+      The player's reputation. Only available in career mode.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+   
+
+   .. go:method:: UnlockTechnologyTree(ctx context.Context) error
+
+      Research every node in the technology tree and purchase every part in it.
+      Only available in career and science mode.
+
+   
+
+   .. go:method:: UpgradeFacilities(ctx context.Context) error
+
+      Upgrade every building at the space center to its highest level.
+      Only available in career mode.
+
+   
+
+   .. go:method:: MaxKerbalExperience(ctx context.Context) error
+
+      Raise every kerbal in the roster to the highest experience level.
+
+   
+
+   .. go:method:: SpawnAsteroid(ctx context.Context, body spacecenter.CelestialBody, semiMajorAxis float64, eccentricity float64, inclination float64, longitudeOfAscendingNode float64, argumentOfPeriapsis float64, meanAnomalyAtEpoch float64, epoch float64, sizeClass spacecenter.SpaceObjectSizeClass) (spacecenter.Vessel, error)
+
+      Spawn an asteroid on the orbit with the given orbital elements.
+
+      :param body: Body to orbit.
+      :param semiMajorAxis: Semi-major axis of the orbit, in meters.
+      :param eccentricity: Eccentricity of the orbit.
+      :param inclination: Inclination of the orbit, in radians.
+      :param longitudeOfAscendingNode: Longitude of the ascending node, in radians.
+      :param argumentOfPeriapsis: Argument of periapsis, in radians.
+      :param meanAnomalyAtEpoch: Mean anomaly at epoch, in radians.
+      :param epoch: Universal time of the epoch, in seconds.
+      :param sizeClass: Size class of the asteroid.
+      :returns: The asteroid.
+      :rtype: :go:type:`~spacecenter.Vessel`
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         The angles use the same units and conventions as
+         :go:type:`~spacecenter.Orbit`. The asteroid is untracked, as one the
+         game spawns, and is lost once its signal fades.
+
+   .. go:method:: SpawnComet(ctx context.Context, body spacecenter.CelestialBody, semiMajorAxis float64, eccentricity float64, inclination float64, longitudeOfAscendingNode float64, argumentOfPeriapsis float64, meanAnomalyAtEpoch float64, epoch float64, sizeClass spacecenter.SpaceObjectSizeClass, cometType string) (spacecenter.Vessel, error)
+
+      Spawn a comet on the orbit with the given orbital elements.
+
+      :param body: Body to orbit.
+      :param semiMajorAxis: Semi-major axis of the orbit, in meters.
+      :param eccentricity: Eccentricity of the orbit.
+      :param inclination: Inclination of the orbit, in radians.
+      :param longitudeOfAscendingNode: Longitude of the ascending node, in radians.
+      :param argumentOfPeriapsis: Argument of periapsis, in radians.
+      :param meanAnomalyAtEpoch: Mean anomaly at epoch, in radians.
+      :param epoch: Universal time of the epoch, in seconds.
+      :param sizeClass: Size class of the comet.
+      :param cometType: The comet's orbit type, in stock ``"short"``, ``"intermediate"``, ``"long"`` or ``"interstellar"``.
+      :returns: The comet.
+      :rtype: :go:type:`~spacecenter.Vessel`
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         The angles use the same units and conventions as
+         :go:type:`~spacecenter.Orbit`. The comet is untracked, as one the game
+         spawns, and is lost once its signal fades.
+         Throws an exception if the game has no comet orbit type with the given name.
+
+.. go:func:: WithAltitude(value float64) AltitudeOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~debug.Service.SetLanded`.
+
+.. go:func:: WithAngleOfAttack(value float64) AngleOfAttackOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~debug.Service.SetFlight`.
+
+.. go:func:: WithPitch(value float64) PitchOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~debug.Service.SetFlight`.
+
+.. go:func:: WithReferenceFrame(value spacecenter.ReferenceFrame) ReferenceFrameOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~debug.Service.SetPosition`, :go:meth:`~debug.Service.SetVelocity`, :go:meth:`~debug.Service.SetPitchHeadingRoll`, :go:meth:`~debug.Service.SetDirection`, :go:meth:`~debug.Service.SetAngularVelocity`.
+
+.. go:func:: WithRoll(value float64) RollOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~debug.Service.SetFlight`.
+
+.. go:func:: WithVessel(value spacecenter.Vessel) VesselOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~debug.Service.SetPitchHeadingRoll`, :go:meth:`~debug.Service.SetDirection`, :go:meth:`~debug.Service.ApplyRotation`, :go:meth:`~debug.Service.SetAngularVelocity`, :go:meth:`~debug.Service.FillAllResources`, :go:meth:`~debug.Service.FillResources`.

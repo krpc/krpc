@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/lua.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=339f8dbc" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7abfd983" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -505,6 +505,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../client-design/java.html">Java Client Design</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../client-design/lua.html">Lua Client Design</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../client-design/js.html">JavaScript Client Design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../client-design/go.html">Go Client Design</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../client-spec.html">Client Specification</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -631,7 +632,8 @@ minimal Python client in <code class="docutils literal notranslate"><span class=
 the documentation. It needs network access and is in no suite. Run it by name, as the release
 checks do.</p>
 <p><code class="docutils literal notranslate"><span class="pre">//doc:lint</span></code> checks the formatting of the documentation examples at 76 columns, the width of a
-rendered code block. The C# and Java examples are wrapped to that width by hand.</p>
+rendered code block. The C#, Java and Go examples are wrapped to that width by hand, and
+<code class="docutils literal notranslate"><span class="pre">//doc:gofmt</span></code> checks the Go examples’ formatting.</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">clientgen</span></code> and <code class="docutils literal notranslate"><span class="pre">docgen</span></code> tests compare the generators’ output with golden files in
 <code class="docutils literal notranslate"><span class="pre">tools/krpctools/krpctools/test/</span></code>. After a change to <code class="docutils literal notranslate"><span class="pre">TestService</span></code>, the <code class="docutils literal notranslate"><span class="pre">KRPC</span></code> service or a
 generator template, rewrite them and review the diff:</p>
@@ -743,7 +745,8 @@ test is marked <code class="docutils literal notranslate"><span class="pre">exam
 only, and are skipped on Windows.</p>
 <p>The examples connect to the server’s default address. With <code class="docutils literal notranslate"><span class="pre">-n</span></code>, the tests load
 <code class="docutils literal notranslate"><span class="pre">doc/test/redirect_connect.c</span></code> into each example with <code class="docutils literal notranslate"><span class="pre">LD_PRELOAD</span></code>, which moves its connections
-to its game.</p>
+to its game. Go connects without the C library, so its examples are built with the
+<code class="docutils literal notranslate"><span class="pre">krpc_test_redirect</span></code> tag, which compiles the same move into the client.</p>
 <p>An example passes when it exits with code 0, or for an example that runs until stopped, when it
 is still running and printing after a few seconds. It must write nothing to its error output.
 Some examples also check the game afterward, such as a launch reaching orbit.</p>

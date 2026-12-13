@@ -1,0 +1,263 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: mechjeb
+   :no-index:
+
+AircraftAutopilot
+=================
+
+
+.. go:type:: AircraftAutopilot
+
+   The Aircraft Autopilot window, which holds a heading, altitude, vertical speed, roll and speed.
+
+   | Base class: :go:type:`~mechjeb.ComputerModule`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~mechjeb.ComputerModule`: :go:meth:`Enabled <mechjeb.ComputerModule.Enabled>`, :go:meth:`SetEnabled <mechjeb.ComputerModule.SetEnabled>`
+
+   .. go:method:: AltitudeHoldEnabled(ctx context.Context) (bool, error)
+                  SetAltitudeHoldEnabled(ctx context.Context, value bool) error
+
+      Whether the autopilot holds the altitude.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: AltitudeTarget(ctx context.Context) (float64, error)
+                  SetAltitudeTarget(ctx context.Context, value float64) error
+
+      The target altitude, in meters.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: BankAngle(ctx context.Context) (float64, error)
+                  SetBankAngle(ctx context.Context, value float64) error
+
+      The bank angle of a turn, in degrees.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: HeadingHoldEnabled(ctx context.Context) (bool, error)
+                  SetHeadingHoldEnabled(ctx context.Context, value bool) error
+
+      Whether the autopilot holds the heading.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: HeadingTarget(ctx context.Context) (float64, error)
+                  SetHeadingTarget(ctx context.Context, value float64) error
+
+      The target heading, in degrees.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: RollHoldEnabled(ctx context.Context) (bool, error)
+                  SetRollHoldEnabled(ctx context.Context, value bool) error
+
+      Whether the autopilot holds the roll.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: RollTarget(ctx context.Context) (float64, error)
+                  SetRollTarget(ctx context.Context, value float64) error
+
+      The target roll, in degrees.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: SpeedHoldEnabled(ctx context.Context) (bool, error)
+                  SetSpeedHoldEnabled(ctx context.Context, value bool) error
+
+      Whether the autopilot holds the speed.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: SpeedTarget(ctx context.Context) (float64, error)
+                  SetSpeedTarget(ctx context.Context, value float64) error
+
+      The target speed, in :math:`\mathrm{m/s}`.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: VertSpeedHoldEnabled(ctx context.Context) (bool, error)
+                  SetVertSpeedHoldEnabled(ctx context.Context, value bool) error
+
+      Whether the autopilot holds the vertical speed.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: VertSpeedTarget(ctx context.Context) (float64, error)
+                  SetVertSpeedTarget(ctx context.Context, value float64) error
+
+      The target vertical speed, in :math:`\mathrm{m/s}`.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: AccKd(ctx context.Context) (float64, error)
+                  SetAccKd(ctx context.Context, value float64) error
+
+      The derivative gain of the speed controller.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: AccKi(ctx context.Context) (float64, error)
+                  SetAccKi(ctx context.Context, value float64) error
+
+      The integral gain of the speed controller.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: AccKp(ctx context.Context) (float64, error)
+                  SetAccKp(ctx context.Context, value float64) error
+
+      The proportional gain of the speed controller.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: PitKd(ctx context.Context) (float64, error)
+                  SetPitKd(ctx context.Context, value float64) error
+
+      The derivative gain of the pitch controller.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: PitKi(ctx context.Context) (float64, error)
+                  SetPitKi(ctx context.Context, value float64) error
+
+      The integral gain of the pitch controller.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: PitKp(ctx context.Context) (float64, error)
+                  SetPitKp(ctx context.Context, value float64) error
+
+      The proportional gain of the pitch controller.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: RolKd(ctx context.Context) (float64, error)
+                  SetRolKd(ctx context.Context, value float64) error
+
+      The derivative gain of the roll controller.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: RolKi(ctx context.Context) (float64, error)
+                  SetRolKi(ctx context.Context, value float64) error
+
+      The integral gain of the roll controller.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: RolKp(ctx context.Context) (float64, error)
+                  SetRolKp(ctx context.Context, value float64) error
+
+      The proportional gain of the roll controller.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: YawKd(ctx context.Context) (float64, error)
+                  SetYawKd(ctx context.Context, value float64) error
+
+      The derivative gain of the yaw controller.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: YawKi(ctx context.Context) (float64, error)
+                  SetYawKi(ctx context.Context, value float64) error
+
+      The integral gain of the yaw controller.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: YawKp(ctx context.Context) (float64, error)
+                  SetYawKp(ctx context.Context, value float64) error
+
+      The proportional gain of the yaw controller.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: PitchDownLimit(ctx context.Context) (float64, error)
+                  SetPitchDownLimit(ctx context.Context, value float64) error
+
+      The largest pitch down, in degrees.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: PitchUpLimit(ctx context.Context) (float64, error)
+                  SetPitchUpLimit(ctx context.Context, value float64) error
+
+      The largest pitch up, in degrees.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: RollLimit(ctx context.Context) (float64, error)
+                  SetRollLimit(ctx context.Context, value float64) error
+
+      The largest roll, in degrees.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: YawLimit(ctx context.Context) (float64, error)
+                  SetYawLimit(ctx context.Context, value float64) error
+
+      The largest yaw, in degrees.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight

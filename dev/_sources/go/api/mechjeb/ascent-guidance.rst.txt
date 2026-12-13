@@ -1,0 +1,888 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: mechjeb
+   :no-index:
+
+AscentGuidance
+==============
+
+
+.. go:type:: AscentGuidance
+
+   The Ascent Guidance window, which flies the vessel to orbit.
+
+   .. note::
+
+      See the `MechJeb wiki <https://github.com/MuMech/MechJeb2/wiki/Ascent-Guidance>`_
+      for how to set up this autopilot.
+
+   | Base class: :go:type:`~mechjeb.ComputerModule`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~mechjeb.ComputerModule`: :go:meth:`Enabled <mechjeb.ComputerModule.Enabled>`, :go:meth:`SetEnabled <mechjeb.ComputerModule.SetEnabled>`
+
+   .. go:method:: Status(ctx context.Context) (string, error)
+
+      The autopilot status, which depends on the selected ascent path.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``string``
+      :Game Scenes: Flight
+
+   .. go:method:: AscentType(ctx context.Context) (AscentType, error)
+                  SetAscentType(ctx context.Context, value AscentType) error
+
+      The ascent path.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~mechjeb.AscentType`
+      :Game Scenes: Flight
+
+   .. go:method:: Settings(ctx context.Context) (AscentSettings, error)
+
+      The Ascent Settings window.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~mechjeb.AscentSettings`
+      :Game Scenes: Flight
+
+   .. go:method:: PVGSettings(ctx context.Context) (PVGSettings, error)
+
+      The PVG Settings window, with the settings of the :go:const:`~mechjeb.AscentTypePVG` path.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~mechjeb.PVGSettings`
+      :Game Scenes: Flight
+
+   .. go:method:: ClassicPath(ctx context.Context) (ClassicPath, error)
+
+      The Ascent Path Editor window, with the settings of the
+      :go:const:`~mechjeb.AscentTypeClassic` path.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~mechjeb.ClassicPath`
+      :Game Scenes: Flight
+
+   .. go:method:: DesiredOrbitAltitude(ctx context.Context) (float64, error)
+                  SetDesiredOrbitAltitude(ctx context.Context, value float64) error
+
+      The altitude of the final circular orbit, in meters.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: DesiredApoapsis(ctx context.Context) (float64, error)
+                  SetDesiredApoapsis(ctx context.Context, value float64) error
+
+      The target apoapsis, in meters.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Applies on the :go:const:`~mechjeb.AscentTypePVG` path.
+
+   .. go:method:: AttachAltFlag(ctx context.Context) (bool, error)
+                  SetAttachAltFlag(ctx context.Context, value bool) error
+
+      Whether the orbit is attached at :go:meth:`~mechjeb.AscentGuidance.DesiredAttachAlt`.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Applies on the :go:const:`~mechjeb.AscentTypePVG` path, with an early shutoff stage, set by
+         :go:meth:`~mechjeb.PVGSettings.OptimizeStageFlag` and :go:meth:`~mechjeb.PVGSettings.OptimizeStage`.
+         Without one, MechJeb always attaches the orbit.
+
+   .. go:method:: DesiredAttachAlt(ctx context.Context) (float64, error)
+                  SetDesiredAttachAlt(ctx context.Context, value float64) error
+
+      The altitude at which the orbit is attached, in meters.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Applies on the :go:const:`~mechjeb.AscentTypePVG` path. Requires :go:meth:`~mechjeb.AscentGuidance.AttachAltFlag`,
+         unless there is no early shutoff stage. See :go:meth:`~mechjeb.PVGSettings.OptimizeStage`.
+
+   .. go:method:: DesiredFPA(ctx context.Context) (float64, error)
+                  SetDesiredFPA(ctx context.Context, value float64) error
+
+      The flight path angle at orbit insertion, in degrees.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Applies on the :go:const:`~mechjeb.AscentTypePVG` path, when there is no early shutoff
+         stage. See :go:meth:`~mechjeb.PVGSettings.OptimizeStage`.
+
+   .. go:method:: DesiredInclination(ctx context.Context) (float64, error)
+                  SetDesiredInclination(ctx context.Context, value float64) error
+
+      The inclination of the final circular orbit, in degrees.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: LaunchMode(ctx context.Context) (AscentLaunchMode, error)
+
+      The launch mode, which gives whether the autopilot is waiting for a timed launch.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~mechjeb.AscentLaunchMode`
+      :Game Scenes: Flight
+
+   .. go:method:: LaunchToRendezvous(ctx context.Context) error
+
+      Launch to rendezvous with the target. Throws an exception if there is no target, or
+      the ascent path is PVG.
+
+      :Game Scenes: Flight
+
+   .. go:method:: LaunchPhaseAngle(ctx context.Context) (float64, error)
+                  SetLaunchPhaseAngle(ctx context.Context, value float64) error
+
+      The phase angle to the target of a launch to rendezvous, in degrees.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: LaunchToTargetPlane(ctx context.Context) error
+
+      Launch into the plane of the target. Throws an exception if there is no target.
+
+      :Game Scenes: Flight
+
+   .. go:method:: LaunchLANDifference(ctx context.Context) (float64, error)
+                  SetLaunchLANDifference(ctx context.Context, value float64) error
+
+      The difference from the target's longitude of the ascending node of a launch into the
+      target's plane, in degrees.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: LaunchToMatchLan(ctx context.Context) error
+
+      Launch into the plane of the target, at the time the target's longitude of the
+      ascending node, less :go:meth:`~mechjeb.AscentGuidance.LaunchLANDifference`, passes overhead. Keeps
+      :go:meth:`~mechjeb.AscentGuidance.DesiredInclination`. Throws an exception if there is no target, or the
+      ascent path is not :go:const:`~mechjeb.AscentTypePVG`.
+
+      :Game Scenes: Flight
+
+   .. go:method:: LaunchToLan(ctx context.Context) error
+
+      Launch into the plane with longitude of the ascending node :go:meth:`~mechjeb.AscentGuidance.DesiredLan`
+      and inclination :go:meth:`~mechjeb.AscentGuidance.DesiredInclination`. Throws an exception if the ascent
+      path is not :go:const:`~mechjeb.AscentTypePVG`.
+
+      :Game Scenes: Flight
+
+   .. go:method:: DesiredLan(ctx context.Context) (float64, error)
+                  SetDesiredLan(ctx context.Context, value float64) error
+
+      The longitude of the ascending node of a launch to a LAN, in degrees.
+      See :go:meth:`~mechjeb.AscentGuidance.LaunchToLan`.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: AbortTimedLaunch(ctx context.Context) error
+
+      Abort a timed launch that has not started yet. Throws an exception if the launch mode
+      is :go:const:`~mechjeb.AscentLaunchModeUnknown`.
+
+      :Game Scenes: Flight
+
+   .. go:method:: WarpCountDown(ctx context.Context) (int32, error)
+                  SetWarpCountDown(ctx context.Context, value int32) error
+
+      The time before a timed launch at which time warp stops, in seconds.
+
+      :Property: Can be read or written
+      :rtype: ``int32``
+      :Game Scenes: Flight
+
+   .. go:method:: OverrideWarpToPlane(ctx context.Context) (bool, error)
+                  SetOverrideWarpToPlane(ctx context.Context, value bool) error
+
+      Whether a timed launch launches at once, rather than at the time it computes.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+
+
+.. go:type:: AscentType int32
+
+   The ascent path. See :go:meth:`~mechjeb.AscentGuidance.AscentType`.
+
+
+.. go:const:: AscentTypeClassic
+
+   The classic ascent path. See :go:meth:`~mechjeb.AscentGuidance.ClassicPath`.
+
+
+.. go:const:: AscentTypePVG
+
+   Primer Vector Guidance, for RSS/RO. See :go:meth:`~mechjeb.AscentGuidance.PVGSettings`.
+
+
+
+.. go:type:: AscentLaunchMode int32
+
+   The launch mode of the ascent autopilot. See :go:meth:`~mechjeb.AscentGuidance.LaunchMode`.
+
+
+.. go:const:: AscentLaunchModeNormal
+
+   The autopilot is not performing a timed launch.
+
+
+.. go:const:: AscentLaunchModeRendezvous
+
+   A timed launch to rendezvous with the target vessel.
+
+
+.. go:const:: AscentLaunchModeTargetPlane
+
+   A timed launch into the plane of the target.
+
+
+.. go:const:: AscentLaunchModeMatchLan
+
+   A timed launch to the target's longitude of the ascending node. See
+   :go:meth:`~mechjeb.AscentGuidance.LaunchToMatchLan`.
+
+
+.. go:const:: AscentLaunchModeLan
+
+   A timed launch to a longitude of the ascending node. See
+   :go:meth:`~mechjeb.AscentGuidance.LaunchToLan`.
+
+
+.. go:const:: AscentLaunchModeUnknown
+
+   A timed launch of another kind, started from MechJeb's window.
+
+
+
+AscentSettings
+--------------
+
+
+.. go:type:: AscentSettings
+
+   The Ascent Settings window, which holds the settings shared by the ascent paths.
+
+   .. go:method:: ForceRoll(ctx context.Context) (bool, error)
+                  SetForceRoll(ctx context.Context, value bool) error
+
+      Whether the autopilot controls the roll.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: VerticalRoll(ctx context.Context) (float64, error)
+                  SetVerticalRoll(ctx context.Context, value float64) error
+
+      The roll during the vertical climb, in degrees.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :go:meth:`~mechjeb.AscentSettings.ForceRoll`.
+
+   .. go:method:: TurnRoll(ctx context.Context) (float64, error)
+                  SetTurnRoll(ctx context.Context, value float64) error
+
+      The roll during the turn, in degrees.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :go:meth:`~mechjeb.AscentSettings.ForceRoll`.
+
+   .. go:method:: RollAltitude(ctx context.Context) (float64, error)
+                  SetRollAltitude(ctx context.Context, value float64) error
+
+      The altitude above which the autopilot controls the roll, in meters.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :go:meth:`~mechjeb.AscentSettings.ForceRoll`.
+
+   .. go:method:: LimitAngleOfAttack(ctx context.Context) (bool, error)
+                  SetLimitAngleOfAttack(ctx context.Context, value bool) error
+
+      Whether to limit the angle of attack.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Applies on the :go:const:`~mechjeb.AscentTypeClassic` path.
+
+   .. go:method:: MaxAngleOfAttack(ctx context.Context) (float64, error)
+                  SetMaxAngleOfAttack(ctx context.Context, value float64) error
+
+      The largest angle of attack, in degrees.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :go:meth:`~mechjeb.AscentSettings.LimitAngleOfAttack`, and applies on the :go:const:`~mechjeb.AscentTypeClassic`
+         path.
+
+   .. go:method:: AngleOfAttackLimitFadeoutPressure(ctx context.Context) (float64, error)
+                  SetAngleOfAttackLimitFadeoutPressure(ctx context.Context, value float64) error
+
+      The dynamic pressure below which the angle of attack limit fades out, in pascals.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :go:meth:`~mechjeb.AscentSettings.LimitAngleOfAttack`, and applies on the :go:const:`~mechjeb.AscentTypeClassic`
+         path.
+
+   .. go:method:: LimitingAngleOfAttack(ctx context.Context) (bool, error)
+
+      Whether the angle of attack limit is limiting the steering.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: CurrentMaxAngleOfAttack(ctx context.Context) (float64, error)
+
+      The largest angle of attack the limit allows now, in degrees.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: CorrectiveSteering(ctx context.Context) (bool, error)
+                  SetCorrectiveSteering(ctx context.Context, value bool) error
+
+      Whether the autopilot steers by the velocity vector rather than the position vector.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         It is more accurate, though large craft may do better without it. Applies on the
+         :go:const:`~mechjeb.AscentTypeClassic` path.
+
+   .. go:method:: CorrectiveSteeringGain(ctx context.Context) (float64, error)
+                  SetCorrectiveSteeringGain(ctx context.Context, value float64) error
+
+      The gain of the corrective steering.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :go:meth:`~mechjeb.AscentSettings.CorrectiveSteering`, and applies on the :go:const:`~mechjeb.AscentTypeClassic` path.
+
+   .. go:method:: Autostage(ctx context.Context) (bool, error)
+                  SetAutostage(ctx context.Context, value bool) error
+
+      Whether the autopilot stages when the current stage runs out of fuel.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: Staging(ctx context.Context) (Autostaging, error)
+
+      The autostaging settings. The same object as :go:meth:`~mechjeb.Utilities.Staging`.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~mechjeb.Autostaging`
+      :Game Scenes: Flight
+
+   .. go:method:: Thrust(ctx context.Context) (ThrustLimiter, error)
+
+      The throttle limiters. The same object as :go:meth:`~mechjeb.Utilities.Thrust`.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~mechjeb.ThrustLimiter`
+      :Game Scenes: Flight
+
+   .. go:method:: AutodeploySolarPanels(ctx context.Context) (bool, error)
+                  SetAutodeploySolarPanels(ctx context.Context, value bool) error
+
+      Whether to deploy the solar panels when the ascent finishes.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: AutoDeployAntennas(ctx context.Context) (bool, error)
+                  SetAutoDeployAntennas(ctx context.Context, value bool) error
+
+      Whether to deploy the antennas when the ascent finishes.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: Autowarp(ctx context.Context) (bool, error)
+                  SetAutowarp(ctx context.Context, value bool) error
+
+      Whether to warp time during the ascent.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The same setting as :go:meth:`~mechjeb.ManeuverPlanner.Autowarp`.
+
+   .. go:method:: SkipCircularization(ctx context.Context) (bool, error)
+                  SetSkipCircularization(ctx context.Context, value bool) error
+
+      Whether to skip the circularization burn.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+
+
+PVGSettings
+-----------
+
+
+.. go:type:: PVGSettings
+
+   The PVG Settings window, which holds the settings of the Primer Vector Guidance ascent path.
+
+   .. go:method:: DynamicPressureTrigger(ctx context.Context) (float64, error)
+                  SetDynamicPressureTrigger(ctx context.Context, value float64) error
+
+      The dynamic pressure below which guidance starts, in pascals.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: FixedCoast(ctx context.Context) (bool, error)
+                  SetFixedCoast(ctx context.Context, value bool) error
+
+      Whether the coast has a fixed length.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :go:meth:`~mechjeb.PVGSettings.CoastStageFlag`.
+
+   .. go:method:: FixedCoastLength(ctx context.Context) (float64, error)
+                  SetFixedCoastLength(ctx context.Context, value float64) error
+
+      The length of the coast, in seconds.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :go:meth:`~mechjeb.PVGSettings.FixedCoast`.
+
+   .. go:method:: MinDeltaV(ctx context.Context) (float64, error)
+                  SetMinDeltaV(ctx context.Context, value float64) error
+
+      The smallest delta-v of a stage that guidance plans with, in :math:`\mathrm{m/s}`.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: LastStage(ctx context.Context) (int32, error)
+                  SetLastStage(ctx context.Context, value int32) error
+
+      The last stage that guidance plans with.
+
+      :Property: Can be read or written
+      :rtype: ``int32``
+      :Game Scenes: Flight
+
+   .. go:method:: OptimizeStageFlag(ctx context.Context) (bool, error)
+                  SetOptimizeStageFlag(ctx context.Context, value bool) error
+
+      Whether guidance may shut off :go:meth:`~mechjeb.PVGSettings.OptimizeStage` early.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: OptimizeStage(ctx context.Context) (int32, error)
+                  SetOptimizeStage(ctx context.Context, value int32) error
+
+      The stage that guidance may shut off early.
+
+      :Property: Can be read or written
+      :rtype: ``int32``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :go:meth:`~mechjeb.PVGSettings.OptimizeStageFlag`. -1 is no stage.
+
+   .. go:method:: UnguidedStagesFlag(ctx context.Context) (bool, error)
+                  SetUnguidedStagesFlag(ctx context.Context, value bool) error
+
+      Whether guidance leaves :go:meth:`~mechjeb.PVGSettings.UnguidedStages` unguided.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: UnguidedStages(ctx context.Context) ([]int32, error)
+                  SetUnguidedStages(ctx context.Context, value []int32) error
+
+      The stages that guidance leaves unguided.
+
+      :Property: Can be read or written
+      :rtype: ``[]int32``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :go:meth:`~mechjeb.PVGSettings.UnguidedStagesFlag`.
+
+   .. go:method:: CoastStageFlag(ctx context.Context) (bool, error)
+                  SetCoastStageFlag(ctx context.Context, value bool) error
+
+      Whether guidance coasts in :go:meth:`~mechjeb.PVGSettings.CoastStage`.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: CoastStage(ctx context.Context) (int32, error)
+                  SetCoastStage(ctx context.Context, value int32) error
+
+      The stage before or after which guidance coasts.
+
+      :Property: Can be read or written
+      :rtype: ``int32``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :go:meth:`~mechjeb.PVGSettings.CoastStageFlag`.
+
+   .. go:method:: CoastBeforeFlag(ctx context.Context) (bool, error)
+                  SetCoastBeforeFlag(ctx context.Context, value bool) error
+
+      Whether the coast comes before :go:meth:`~mechjeb.PVGSettings.CoastStage`, rather than after it.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :go:meth:`~mechjeb.PVGSettings.CoastStageFlag`.
+
+   .. go:method:: UllageLeadTime(ctx context.Context) (float64, error)
+                  SetUllageLeadTime(ctx context.Context, value float64) error
+
+      The time before an ignition at which RCS settles the propellant, in seconds.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: SpinupStageFlag(ctx context.Context) (bool, error)
+                  SetSpinupStageFlag(ctx context.Context, value bool) error
+
+      Whether to spin up the vessel before :go:meth:`~mechjeb.PVGSettings.SpinupStage`.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: SpinupStage(ctx context.Context) (int32, error)
+                  SetSpinupStage(ctx context.Context, value int32) error
+
+      The stage before which to spin up the vessel.
+
+      :Property: Can be read or written
+      :rtype: ``int32``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :go:meth:`~mechjeb.PVGSettings.SpinupStageFlag`.
+
+   .. go:method:: SpinupAngularVelocity(ctx context.Context) (float64, error)
+                  SetSpinupAngularVelocity(ctx context.Context, value float64) error
+
+      The angular velocity of the spin-up, in :math:`\mathrm{rad/s}`.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :go:meth:`~mechjeb.PVGSettings.SpinupStageFlag`. MechJeb's window shows it in revolutions per
+         minute.
+
+   .. go:method:: SpinupLeadTime(ctx context.Context) (float64, error)
+                  SetSpinupLeadTime(ctx context.Context, value float64) error
+
+      The time before staging at which the spin-up starts, in seconds.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :go:meth:`~mechjeb.PVGSettings.SpinupStageFlag`.
+
+   .. go:method:: LimitQa(ctx context.Context) (float64, error)
+                  SetLimitQa(ctx context.Context, value float64) error
+
+      The limit on dynamic pressure times angle of attack, in :math:`\mathrm{Pa \cdot rad}`.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         MechJeb clamps it to between 0 and 10000.
+
+   .. go:method:: PitchRate(ctx context.Context) (float64, error)
+                  SetPitchRate(ctx context.Context, value float64) error
+
+      The pitch rate of the booster, in :math:`\mathrm{deg/s}`.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: PitchStartVelocity(ctx context.Context) (float64, error)
+                  SetPitchStartVelocity(ctx context.Context, value float64) error
+
+      The speed at which the booster starts to pitch over, in :math:`\mathrm{m/s}`.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: StagingTrigger(ctx context.Context) (int32, error)
+                  SetStagingTrigger(ctx context.Context, value int32) error
+
+      The stage after which guidance starts.
+
+      :Property: Can be read or written
+      :rtype: ``int32``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :go:meth:`~mechjeb.PVGSettings.StagingTriggerFlag`.
+
+   .. go:method:: StagingTriggerFlag(ctx context.Context) (bool, error)
+                  SetStagingTriggerFlag(ctx context.Context, value bool) error
+
+      Whether guidance starts after :go:meth:`~mechjeb.PVGSettings.StagingTrigger`.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+
+
+ClassicPath
+-----------
+
+
+.. go:type:: ClassicPath
+
+   The Ascent Path Editor window, which holds the settings of the classic ascent path.
+
+   .. go:method:: AutoPath(ctx context.Context) (bool, error)
+                  SetAutoPath(ctx context.Context, value bool) error
+
+      Whether the autopilot chooses the turn altitudes and speed.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: AutoTurnPercent(ctx context.Context) (float32, error)
+                  SetAutoTurnPercent(ctx context.Context, value float32) error
+
+      The altitude at which an automatic turn starts, as a fraction of the height of the
+      atmosphere.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :go:meth:`~mechjeb.ClassicPath.AutoPath`.
+
+   .. go:method:: AutoTurnSpeedFactor(ctx context.Context) (float32, error)
+                  SetAutoTurnSpeedFactor(ctx context.Context, value float32) error
+
+      The factor that sets the speed at which an automatic turn starts.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :go:meth:`~mechjeb.ClassicPath.AutoPath`.
+
+   .. go:method:: AutoTurnStartAltitude(ctx context.Context) (float64, error)
+
+      The altitude at which an automatic turn starts, in meters.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: AutoTurnStartVelocity(ctx context.Context) (float64, error)
+
+      The speed at which an automatic turn starts, in :math:`\mathrm{m/s}`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: AutoTurnEndAltitude(ctx context.Context) (float64, error)
+
+      The altitude at which an automatic turn ends, in meters.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: TurnStartAltitude(ctx context.Context) (float64, error)
+                  SetTurnStartAltitude(ctx context.Context, value float64) error
+
+      The altitude at which the turn starts, in meters.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: TurnStartVelocity(ctx context.Context) (float64, error)
+                  SetTurnStartVelocity(ctx context.Context, value float64) error
+
+      The speed at which the turn starts, in :math:`\mathrm{m/s}`.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: TurnEndAltitude(ctx context.Context) (float64, error)
+                  SetTurnEndAltitude(ctx context.Context, value float64) error
+
+      The altitude at which the turn ends, in meters.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: TurnEndAngle(ctx context.Context) (float64, error)
+                  SetTurnEndAngle(ctx context.Context, value float64) error
+
+      The final flight path angle, in degrees.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: TurnShapeExponent(ctx context.Context) (float64, error)
+                  SetTurnShapeExponent(ctx context.Context, value float64) error
+
+      The steepness of the turn, between 0 and 1.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight

@@ -1,0 +1,194 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: spacecenter
+   :no-index:
+
+Communications
+==============
+
+
+.. go:type:: Comms
+
+   Used to interact with CommNet for a given vessel.
+   Obtained by calling :go:meth:`~spacecenter.Vessel.Comms`.
+
+   .. go:method:: CanCommunicate(ctx context.Context) (bool, error)
+
+      Whether the vessel can communicate with KSC.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: CanTransmitScience(ctx context.Context) (bool, error)
+
+      Whether the vessel can transmit science data to KSC.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: SignalStrength(ctx context.Context) (float64, error)
+
+      Signal strength to KSC.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: SignalDelay(ctx context.Context) (float64, error)
+
+      Signal delay to KSC in seconds.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: Power(ctx context.Context) (float64, error)
+
+      The combined power of all active antennae on the vessel.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Not used by RealAntennas, which replaces the stock range model.
+
+   .. go:method:: ControlPath(ctx context.Context) ([]CommLink, error)
+
+      The communication path used to control the vessel.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]CommLink``
+      :Game Scenes: Flight
+
+
+
+.. go:type:: CommLink
+
+   Represents a communication link between two nodes in the network.
+
+   .. go:method:: Type(ctx context.Context) (CommLinkType, error)
+
+      The type of link.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.CommLinkType`
+   
+
+   .. go:method:: SignalStrength(ctx context.Context) (float64, error)
+
+      Signal strength of the link.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: Start(ctx context.Context) (CommNode, error)
+
+      Start point of the link.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.CommNode`
+   
+
+   .. go:method:: End(ctx context.Context) (CommNode, error)
+
+      End point of the link.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.CommNode`
+   
+
+   .. go:method:: ForwardDataRate(ctx context.Context) (float64, error)
+
+      The data rate from :go:meth:`~spacecenter.CommLink.Start` to :go:meth:`~spacecenter.CommLink.End`, in bits per second.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+      :Requires: |mod RealAntennas|
+
+   .. go:method:: ReverseDataRate(ctx context.Context) (float64, error)
+
+      The data rate from :go:meth:`~spacecenter.CommLink.End` to :go:meth:`~spacecenter.CommLink.Start`, in bits per second.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+      :Requires: |mod RealAntennas|
+
+   .. go:method:: StartAntenna(ctx context.Context) (Antenna, error)
+
+      The antenna at :go:meth:`~spacecenter.CommLink.Start` that transmits over the link, or ``nil`` if
+      :go:meth:`~spacecenter.CommLink.Start` is a ground station or an unloaded vessel.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.Antenna`
+   
+      :Requires: |mod RealAntennas|
+
+   .. go:method:: EndAntenna(ctx context.Context) (Antenna, error)
+
+      The antenna at :go:meth:`~spacecenter.CommLink.End` that receives over the link, or ``nil`` if
+      :go:meth:`~spacecenter.CommLink.End` is a ground station or an unloaded vessel.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.Antenna`
+   
+      :Requires: |mod RealAntennas|
+
+
+
+.. go:type:: CommLinkType int32
+
+   The type of a communication link.
+   See :go:meth:`~spacecenter.CommLink.Type`.
+
+
+.. go:const:: CommLinkTypeHome
+
+   Link is to a base station on Kerbin.
+
+
+.. go:const:: CommLinkTypeControl
+
+   Link is to a control source, for example a manned spacecraft.
+
+
+.. go:const:: CommLinkTypeRelay
+
+   Link is to a relay satellite.
+
+
+
+.. go:type:: CommNode struct
+
+   Represents a communication node in the network. For example, a vessel or the KSC.
+
+
+   .. go:field:: Name string
+
+      Name of the communication node.
+
+   .. go:field:: IsHome bool
+
+      Whether the communication node is on Kerbin.
+
+   .. go:field:: IsControlPoint bool
+
+      Whether the communication node is a control point, for example a manned vessel.
+
+   .. go:field:: IsVessel bool
+
+      Whether the communication node is a vessel.
+
+   .. go:field:: Vessel Vessel
+
+      The vessel for this communication node, or null if the node is not a vessel.
+
+
+.. include:: /mods.inc

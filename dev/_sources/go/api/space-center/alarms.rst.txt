@@ -1,0 +1,436 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: spacecenter
+   :no-index:
+
+Alarms
+======
+
+
+.. go:type:: AlarmManager
+
+   Alarm manager.
+   Obtained by calling :go:meth:`~spacecenter.Service.AlarmManager`.
+
+   .. go:method:: Alarms(ctx context.Context) ([]Alarm, error)
+
+      A list of all alarms.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Alarm``
+   
+
+   .. go:method:: AlarmsWithType(ctx context.Context, type_ AlarmType) ([]Alarm, error)
+
+      A list of all alarms of the given type.
+
+      :param type_: The type of alarm to return.
+      :rtype: ``[]Alarm``
+   
+
+   .. go:method:: AlarmWithName(ctx context.Context, name string) (Alarm, error)
+
+      Returns the first alarm with the given title, or ``nil`` if no such
+      alarm exists. Alarm titles are not guaranteed to be unique; if more than
+      one alarm shares the given title, the first one found is returned.
+
+      :param name: The title of the alarm to return.
+      :rtype: :go:type:`~spacecenter.Alarm`
+   
+
+
+
+
+
+
+
+
+
+.. go:func:: AlarmManagerAddAlarm(ctx context.Context, conn *krpc.Connection, time float64, opts ...AlarmManagerAddAlarmOption) (Alarm, error)
+
+   Create an alarm.
+
+   :param time: Number of seconds from now that the alarm should trigger.
+   :param title: Title for the alarm. Pass it with ``WithTitle``. Defaults to ``"Alarm"``.
+   :param description: Description for the alarm. Pass it with ``WithDescription``. Defaults to ``""``.
+   :rtype: :go:type:`~spacecenter.Alarm`
+   
+
+
+
+
+
+.. go:func:: AlarmManagerAddVesselAlarm(ctx context.Context, conn *krpc.Connection, time float64, vessel Vessel, opts ...AlarmManagerAddVesselAlarmOption) (Alarm, error)
+
+   Create an alarm linked to a vessel.
+
+   :param time: Number of seconds from now that the alarm should trigger.
+   :param vessel: Vessel to link the alarm to.
+   :param title: Title for the alarm. Pass it with ``WithTitle``. Defaults to ``"Vessel Alarm"``.
+   :param description: Description for the alarm. Pass it with ``WithDescription``. Defaults to ``""``.
+   :rtype: :go:type:`~spacecenter.Alarm`
+   
+
+
+
+
+
+.. go:func:: AlarmManagerAddApoapsisAlarm(ctx context.Context, conn *krpc.Connection, vessel Vessel, opts ...AlarmManagerAddApoapsisAlarmOption) (Alarm, error)
+
+   Create an alarm for the given vessel's next apoapsis.
+
+   :param vessel: The vessel.
+   :param offset: Time in seconds to offset the alarm by. Pass it with ``WithOffset``. Defaults to ``60.0``.
+   :param title: Title for the alarm. Pass it with ``WithTitle``. Defaults to ``"Apoapsis Alarm"``.
+   :param description: Description for the alarm. Pass it with ``WithDescription``. Defaults to ``""``.
+   :rtype: :go:type:`~spacecenter.Alarm`
+   
+
+
+
+
+
+.. go:func:: AlarmManagerAddPeriapsisAlarm(ctx context.Context, conn *krpc.Connection, vessel Vessel, opts ...AlarmManagerAddPeriapsisAlarmOption) (Alarm, error)
+
+   Create an alarm for the given vessel's next periapsis.
+
+   :param vessel: The vessel.
+   :param offset: Time in seconds to offset the alarm by. Pass it with ``WithOffset``. Defaults to ``60.0``.
+   :param title: Title for the alarm. Pass it with ``WithTitle``. Defaults to ``"Periapsis Alarm"``.
+   :param description: Description for the alarm. Pass it with ``WithDescription``. Defaults to ``""``.
+   :rtype: :go:type:`~spacecenter.Alarm`
+   
+
+
+
+
+
+.. go:func:: AlarmManagerAddManeuverNodeAlarm(ctx context.Context, conn *krpc.Connection, vessel Vessel, node Node, opts ...AlarmManagerAddManeuverNodeAlarmOption) (Alarm, error)
+
+   Create an alarm for the given vessel and maneuver node.
+
+   :param vessel: The vessel.
+   :param node: The maneuver node.
+   :param offset: Time in seconds to offset the alarm by. Pass it with ``WithOffset``. Defaults to ``60.0``.
+   :param addBurnTime: Whether the node's burn time should be included in the alarm. Pass it with ``WithAddBurnTime``. Defaults to ``true``.
+   :param title: Title for the alarm. Pass it with ``WithTitle``. Defaults to ``"Maneuver Node Alarm"``.
+   :param description: Description for the alarm. Pass it with ``WithDescription``. Defaults to ``""``.
+   :rtype: :go:type:`~spacecenter.Alarm`
+   
+
+
+
+
+
+.. go:func:: AlarmManagerAddSOIAlarm(ctx context.Context, conn *krpc.Connection, vessel Vessel, opts ...AlarmManagerAddSOIAlarmOption) (Alarm, error)
+
+   Create an alarm for the given vessel's next sphere of influence change.
+
+   :param vessel: The vessel.
+   :param offset: Time in seconds to offset the alarm by. Pass it with ``WithOffset``. Defaults to ``60.0``.
+   :param title: Title for the alarm. Pass it with ``WithTitle``. Defaults to ``"SOI Change Alarm"``.
+   :param description: Description for the alarm. Pass it with ``WithDescription``. Defaults to ``""``.
+   :rtype: :go:type:`~spacecenter.Alarm`
+   
+
+
+
+
+
+.. go:func:: AlarmManagerAddTransferWindowAlarm(ctx context.Context, conn *krpc.Connection, vessel Vessel, target CelestialBody, opts ...AlarmManagerAddTransferWindowAlarmOption) (Alarm, error)
+
+   Create an alarm for the next planetary transfer window from the vessel's
+   current parent body to the target body.
+
+   :param vessel: The vessel.
+   :param target: The target body.
+   :param title: Title for the alarm. Pass it with ``WithTitle``. Defaults to ``"Transfer Window Alarm"``.
+   :param description: Description for the alarm. Pass it with ``WithDescription``. Defaults to ``""``.
+   :rtype: :go:type:`~spacecenter.Alarm`
+   
+
+   .. note::
+
+      This relies on KSP's stock transfer-window alarm logic. If KSP cannot
+      compute a transfer from the vessel's current parent body to the target,
+      the resulting alarm may not fire at a useful time; in that case the
+      properties on the returned alarm can still be used to inspect or adjust it.
+
+
+
+
+
+
+.. go:type:: Alarm
+
+   An alarm. Can be accessed using :go:meth:`~spacecenter.Service.AlarmManager`.
+
+   .. go:method:: ID_(ctx context.Context) (uint32, error)
+
+      Unique identifier of the alarm.
+      KSP destroys and recreates an alarm when it is edited.
+      This id will remain constant between the old and new alarms.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``uint32``
+   
+
+   .. go:method:: Type(ctx context.Context) (AlarmType, error)
+
+      Type of alarm.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.AlarmType`
+   
+
+   .. go:method:: Title(ctx context.Context) (string, error)
+                  SetTitle(ctx context.Context, value string) error
+
+      Title of the alarm.
+
+      :Property: Can be read or written
+      :rtype: ``string``
+   
+
+   .. go:method:: Description(ctx context.Context) (string, error)
+                  SetDescription(ctx context.Context, value string) error
+
+      Description of the alarm.
+
+      :Property: Can be read or written
+      :rtype: ``string``
+   
+
+   .. go:method:: Time(ctx context.Context) (float64, error)
+                  SetTime(ctx context.Context, value float64) error
+
+      Time the alarm will trigger, in seconds since epoch.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+   
+
+   .. go:method:: TimeUntil(ctx context.Context) (float64, error)
+
+      Time until the alarm triggers, in seconds.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: EventOffset(ctx context.Context) (float64, error)
+                  SetEventOffset(ctx context.Context, value float64) error
+
+      Seconds between the alarm going off and the event it references.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+   
+
+      .. note::
+
+         For a maneuver alarm that includes the burn time, setting this sets the margin
+         before the start of the burn, and the value read back includes half the burn time.
+
+   .. go:method:: Vessel(ctx context.Context) (Vessel, error)
+
+      Vessel the alarm references. ``nil`` if it does not reference a vessel.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.Vessel`
+   
+
+   .. go:method:: Node(ctx context.Context) (Node, error)
+                  SetNode(ctx context.Context, value Node) error
+
+      Maneuver node the alarm references. Only valid for alarms of type
+      :go:const:`~spacecenter.AlarmTypeManeuver`.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~spacecenter.Node`
+   
+
+      .. note::
+
+         Throws an exception if the alarm is not of
+         type :go:const:`~spacecenter.AlarmTypeManeuver`.
+
+   .. go:method:: OriginBody(ctx context.Context) (CelestialBody, error)
+                  SetOriginBody(ctx context.Context, value CelestialBody) error
+
+      Origin body for the transfer window. Only valid for alarms of type
+      :go:const:`~spacecenter.AlarmTypeTransferWindow`.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~spacecenter.CelestialBody`
+   
+
+      .. note::
+
+         Throws an exception if the alarm is not of
+         type :go:const:`~spacecenter.AlarmTypeTransferWindow`.
+
+   .. go:method:: DestinationBody(ctx context.Context) (CelestialBody, error)
+                  SetDestinationBody(ctx context.Context, value CelestialBody) error
+
+      Destination body for the transfer window. Only valid for alarms of type
+      :go:const:`~spacecenter.AlarmTypeTransferWindow`.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~spacecenter.CelestialBody`
+   
+
+      .. note::
+
+         Throws an exception if the alarm is not of
+         type :go:const:`~spacecenter.AlarmTypeTransferWindow`.
+
+   .. go:method:: WarpAction(ctx context.Context) (AlarmWarpAction, error)
+                  SetWarpAction(ctx context.Context, value AlarmWarpAction) error
+
+      The action taken on time warp when the alarm fires.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~spacecenter.AlarmWarpAction`
+   
+
+   .. go:method:: MessageAction(ctx context.Context) (AlarmMessageAction, error)
+                  SetMessageAction(ctx context.Context, value AlarmMessageAction) error
+
+      The on-screen message behavior when the alarm fires.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~spacecenter.AlarmMessageAction`
+   
+
+   .. go:method:: PlaySound(ctx context.Context) (bool, error)
+                  SetPlaySound(ctx context.Context, value bool) error
+
+      Whether the alarm plays a sound when it fires.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+   
+
+   .. go:method:: DeleteOnDismiss(ctx context.Context) (bool, error)
+                  SetDeleteOnDismiss(ctx context.Context, value bool) error
+
+      Whether the alarm is deleted automatically once the player has dismissed
+      the triggered message.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+   
+
+   .. go:method:: Triggered(ctx context.Context) (bool, error)
+
+      Whether the time of the alarm has passed and its actions have been triggered.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: Actioned(ctx context.Context) (bool, error)
+
+      Whether the alarm's actions were triggered and then completed or closed.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: Remove(ctx context.Context) error
+
+      Removes the alarm.
+
+   
+
+      .. note::
+
+         Any further use of this object throws an exception.
+
+
+
+.. go:type:: AlarmType int32
+
+   The type of an alarm. See :go:meth:`~spacecenter.Alarm.Type`.
+
+
+.. go:const:: AlarmTypeRaw
+
+   An alarm for a specific date/time or a specific period in the future.
+
+
+.. go:const:: AlarmTypeApoapsis
+
+   An alarm for the next apoapsis of a vessel.
+
+
+.. go:const:: AlarmTypePeriapsis
+
+   An alarm for the next periapsis of a vessel.
+
+
+.. go:const:: AlarmTypeManeuver
+
+   An alarm based on a maneuver node on the vessel's flight path.
+
+
+.. go:const:: AlarmTypeSOIChange
+
+   An alarm for the next sphere of influence change on the vessel's flight path.
+
+
+.. go:const:: AlarmTypeTransferWindow
+
+   An alarm for the next planetary transfer window from the vessel's current
+   orbit to a target body.
+
+
+.. go:const:: AlarmTypeUnknown
+
+   The alarm is of a type not recognized by kRPC. Typically this is a type
+   introduced by a mod.
+
+
+
+.. go:type:: AlarmWarpAction int32
+
+   The warp action taken when an alarm fires.
+   See :go:meth:`~spacecenter.Alarm.WarpAction`.
+
+
+.. go:const:: AlarmWarpActionNoChange
+
+   Do not change time warp when the alarm fires.
+
+
+.. go:const:: AlarmWarpActionStopWarp
+
+   Drop out of time warp when the alarm fires.
+
+
+.. go:const:: AlarmWarpActionPauseGame
+
+   Pause the game when the alarm fires.
+
+
+
+.. go:type:: AlarmMessageAction int32
+
+   The on-screen message action taken when an alarm fires.
+   See :go:meth:`~spacecenter.Alarm.MessageAction`.
+
+
+.. go:const:: AlarmMessageActionNoMessage
+
+   Do not display a message when the alarm fires.
+
+
+.. go:const:: AlarmMessageActionMessage
+
+   Display a message when the alarm fires.
+
+
+.. go:const:: AlarmMessageActionMessageIfNotActiveVessel
+
+   Display a message only if the alarm's vessel is not the currently active vessel.

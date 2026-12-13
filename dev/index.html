@@ -33,7 +33,7 @@
     <link rel="stylesheet" type="text/css" href="_static/lua.css" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="_static/tabs.css?v=a5c4661c" />
-    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=339f8dbc" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=7abfd983" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -492,13 +492,13 @@
 <h1>Remote Procedure Calls for Kerbal Space Program<a class="headerlink" href="#remote-procedure-calls-for-kerbal-space-program" title="Link to this heading">#</a></h1>
 <p>kRPC lets you control Kerbal Space Program from scripts running outside the game. A server
 inside the game exposes the game’s API, and client libraries call it from Python, C#, C++, C,
-Java, Lua and JavaScript. Other languages can call it over HTTP, given an HTTP library. It
-also supports Ferram Aerospace Research, Kerbal Alarm Clock, Infernal Robotics and other
+Java, Lua, JavaScript and Go. Other languages can call it over HTTP, given an HTTP library.
+It also supports Ferram Aerospace Research, Kerbal Alarm Clock, Infernal Robotics and other
 popular mods.</p>
 <p>This script launches the active vessel straight up, then cuts the engines once it reaches
 an altitude of 10 km:</p>
 <div class="sphinx-tabs docutils container">
-<div aria-label="Tabbed content" role="tablist"><button aria-controls="panel-0-UHl0aG9u" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-0-UHl0aG9u" name="UHl0aG9u" role="tab" tabindex="0">Python</button><button aria-controls="panel-0-QyM=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-QyM=" name="QyM=" role="tab" tabindex="-1">C#</button><button aria-controls="panel-0-Qysr" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-Qysr" name="Qysr" role="tab" tabindex="-1">C++</button><button aria-controls="panel-0-Qw==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-Qw==" name="Qw==" role="tab" tabindex="-1">C</button><button aria-controls="panel-0-SmF2YQ==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-SmF2YQ==" name="SmF2YQ==" role="tab" tabindex="-1">Java</button><button aria-controls="panel-0-THVh" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-THVh" name="THVh" role="tab" tabindex="-1">Lua</button><button aria-controls="panel-0-SmF2YVNjcmlwdA==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-SmF2YVNjcmlwdA==" name="SmF2YVNjcmlwdA==" role="tab" tabindex="-1">JavaScript</button><button aria-controls="panel-0-SFRUUA==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-SFRUUA==" name="SFRUUA==" role="tab" tabindex="-1">HTTP</button></div><div aria-labelledby="tab-0-UHl0aG9u" class="sphinx-tabs-panel group-tab" id="panel-0-UHl0aG9u" name="UHl0aG9u" role="tabpanel" tabindex="0"><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">krpc</span>
+<div aria-label="Tabbed content" role="tablist"><button aria-controls="panel-0-UHl0aG9u" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-0-UHl0aG9u" name="UHl0aG9u" role="tab" tabindex="0">Python</button><button aria-controls="panel-0-QyM=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-QyM=" name="QyM=" role="tab" tabindex="-1">C#</button><button aria-controls="panel-0-Qysr" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-Qysr" name="Qysr" role="tab" tabindex="-1">C++</button><button aria-controls="panel-0-Qw==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-Qw==" name="Qw==" role="tab" tabindex="-1">C</button><button aria-controls="panel-0-SmF2YQ==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-SmF2YQ==" name="SmF2YQ==" role="tab" tabindex="-1">Java</button><button aria-controls="panel-0-THVh" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-THVh" name="THVh" role="tab" tabindex="-1">Lua</button><button aria-controls="panel-0-SmF2YVNjcmlwdA==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-SmF2YVNjcmlwdA==" name="SmF2YVNjcmlwdA==" role="tab" tabindex="-1">JavaScript</button><button aria-controls="panel-0-R28=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-R28=" name="R28=" role="tab" tabindex="-1">Go</button><button aria-controls="panel-0-SFRUUA==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-SFRUUA==" name="SFRUUA==" role="tab" tabindex="-1">HTTP</button></div><div aria-labelledby="tab-0-UHl0aG9u" class="sphinx-tabs-panel group-tab" id="panel-0-UHl0aG9u" name="UHl0aG9u" role="tabpanel" tabindex="0"><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">krpc</span>
 
 <span class="n">conn</span> <span class="o">=</span> <span class="n">krpc</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Launch"</span><span class="p">)</span>
 <span class="n">vessel</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">space_center</span><span class="o">.</span><span class="n">active_vessel</span>
@@ -722,6 +722,47 @@ an altitude of 10 km:</p>
 <span class="k">await</span><span class="w"> </span><span class="nx">conn</span><span class="p">.</span><span class="nx">close</span><span class="p">();</span>
 </pre></div>
 </div>
+</div><div aria-labelledby="tab-0-R28=" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-R28=" name="R28=" role="tabpanel" tabindex="0"><div class="highlight-go notranslate"><div class="highlight"><pre><span></span><span class="kn">package</span><span class="w"> </span><span class="nx">main</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="p">(</span>
+<span class="w">	</span><span class="s">"context"</span>
+<span class="w">	</span><span class="s">"fmt"</span>
+<span class="w">	</span><span class="s">"log"</span>
+
+<span class="w">	</span><span class="s">"github.com/krpc/krpc-go"</span>
+<span class="w">	</span><span class="s">"github.com/krpc/krpc-go/ksp/spacecenter"</span>
+<span class="p">)</span>
+
+<span class="kd">func</span><span class="w"> </span><span class="nx">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">	</span><span class="nx">ctx</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">context</span><span class="p">.</span><span class="nx">Background</span><span class="p">()</span>
+<span class="w">	</span><span class="nx">conn</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">must</span><span class="p">(</span><span class="nx">krpc</span><span class="p">.</span><span class="nx">Connect</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">krpc</span><span class="p">.</span><span class="nx">Options</span><span class="p">{</span><span class="nx">Name</span><span class="p">:</span><span class="w"> </span><span class="s">"Launch"</span><span class="p">}))</span>
+<span class="w">	</span><span class="k">defer</span><span class="w"> </span><span class="nx">conn</span><span class="p">.</span><span class="nx">Close</span><span class="p">()</span>
+<span class="w">	</span><span class="nx">vessel</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">must</span><span class="p">(</span><span class="nx">spacecenter</span><span class="p">.</span><span class="nx">New</span><span class="p">(</span><span class="nx">conn</span><span class="p">).</span><span class="nx">ActiveVessel</span><span class="p">(</span><span class="nx">ctx</span><span class="p">))</span>
+<span class="w">	</span><span class="nx">flight</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">must</span><span class="p">(</span><span class="nx">vessel</span><span class="p">.</span><span class="nx">Flight</span><span class="p">(</span><span class="nx">ctx</span><span class="p">))</span>
+<span class="w">	</span><span class="nx">autoPilot</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">must</span><span class="p">(</span><span class="nx">vessel</span><span class="p">.</span><span class="nx">AutoPilot</span><span class="p">(</span><span class="nx">ctx</span><span class="p">))</span>
+<span class="w">	</span><span class="nx">control</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">must</span><span class="p">(</span><span class="nx">vessel</span><span class="p">.</span><span class="nx">Control</span><span class="p">(</span><span class="nx">ctx</span><span class="p">))</span>
+<span class="w">	</span><span class="nx">name</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">must</span><span class="p">(</span><span class="nx">vessel</span><span class="p">.</span><span class="nx">Name</span><span class="p">(</span><span class="nx">ctx</span><span class="p">))</span>
+
+<span class="w">	</span><span class="nx">check</span><span class="p">(</span><span class="nx">autoPilot</span><span class="p">.</span><span class="nx">TargetPitchAndHeading</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="mi">90</span><span class="p">,</span><span class="w"> </span><span class="mi">90</span><span class="p">))</span>
+<span class="w">	</span><span class="nx">check</span><span class="p">(</span><span class="nx">autoPilot</span><span class="p">.</span><span class="nx">SetEngaged</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">))</span>
+<span class="w">	</span><span class="nx">check</span><span class="p">(</span><span class="nx">control</span><span class="p">.</span><span class="nx">SetThrottle</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span>
+<span class="w">	</span><span class="nx">must</span><span class="p">(</span><span class="nx">control</span><span class="p">.</span><span class="nx">ActivateNextStage</span><span class="p">(</span><span class="nx">ctx</span><span class="p">))</span>
+<span class="w">	</span><span class="nx">fmt</span><span class="p">.</span><span class="nx">Println</span><span class="p">(</span><span class="nx">name</span><span class="p">,</span><span class="w"> </span><span class="s">"has launched"</span><span class="p">)</span>
+
+<span class="w">	</span><span class="nx">e</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">krpc</span><span class="p">.</span><span class="nx">BindExpression</span><span class="p">(</span><span class="nx">conn</span><span class="p">)</span>
+<span class="w">	</span><span class="nx">altitude</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">must</span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">Call</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span>
+<span class="w">		</span><span class="nx">flight</span><span class="p">.</span><span class="nx">MeanAltitudeCall</span><span class="p">()))</span>
+<span class="w">	</span><span class="nx">above</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">must</span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">GreaterThan</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span>
+<span class="w">		</span><span class="nx">altitude</span><span class="p">,</span><span class="w"> </span><span class="nx">must</span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">ConstantDouble</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="mi">10000</span><span class="p">))))</span>
+<span class="w">	</span><span class="nx">event</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">must</span><span class="p">(</span><span class="nx">krpc</span><span class="p">.</span><span class="nx">AddEvent</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">above</span><span class="p">))</span>
+<span class="w">	</span><span class="nx">check</span><span class="p">(</span><span class="nx">event</span><span class="p">.</span><span class="nx">Wait</span><span class="p">(</span><span class="nx">ctx</span><span class="p">))</span>
+
+<span class="w">	</span><span class="nx">check</span><span class="p">(</span><span class="nx">control</span><span class="p">.</span><span class="nx">SetThrottle</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">))</span>
+<span class="w">	</span><span class="nx">check</span><span class="p">(</span><span class="nx">autoPilot</span><span class="p">.</span><span class="nx">SetEngaged</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">))</span>
+<span class="w">	</span><span class="nx">fmt</span><span class="p">.</span><span class="nx">Println</span><span class="p">(</span><span class="nx">name</span><span class="p">,</span><span class="w"> </span><span class="s">"reached 10 km"</span><span class="p">)</span>
+<span class="p">}</span>
+</pre></div>
+</div>
 </div><div aria-labelledby="tab-0-SFRUUA==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-SFRUUA==" name="SFRUUA==" role="tabpanel" tabindex="0"><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">urllib.request</span>
@@ -894,6 +935,15 @@ Lua</div>
 JavaScript</div>
 </div>
 <a class="sd-stretched-link sd-hide-link-text reference internal" href="js.html"><span class="doc">JavaScript</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover sd-text-center client-card docutils">
+<img alt="" class="sd-card-img-top" src="_images/go.svg" />
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Go</div>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="go.html"><span class="doc">Go</span></a></div>
 </div>
 <div class="sd-col sd-d-flex-row docutils">
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover sd-text-center client-card docutils">

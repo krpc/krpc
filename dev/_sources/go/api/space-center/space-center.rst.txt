@@ -1,0 +1,1062 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: spacecenter
+   :no-index:
+
+Service
+=======
+
+
+.. go:package:: spacecenter
+
+.. go:type:: Service
+
+   Provides functionality to interact with Kerbal Space Program. This includes controlling
+   the active vessel, managing its resources, planning maneuver nodes and auto-piloting.
+
+   Made with ``New(conn)`` in package ``spacecenter``.
+
+   .. go:method:: Expansions(ctx context.Context) ([]string, error)
+
+      The names of the installed expansions, for example ``"Serenity"`` (Breaking Ground)
+      or ``"MakingHistory"`` (Making History).
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]string``
+   
+
+   .. go:method:: Science(ctx context.Context) (float32, error)
+
+      The current amount of science.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: Funds(ctx context.Context) (float64, error)
+
+      The current amount of funds.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: Reputation(ctx context.Context) (float32, error)
+
+      The current amount of reputation.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: ActiveVessel(ctx context.Context) (Vessel, error)
+                  SetActiveVessel(ctx context.Context, value Vessel) error
+
+      The currently active vessel.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~spacecenter.Vessel`
+   
+      :Multi-Tick: Setting it may take more than one game update to complete.
+
+   .. go:method:: Vessels(ctx context.Context) ([]Vessel, error)
+
+      A list of all the vessels in the game.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Vessel``
+   
+
+   .. go:method:: SpaceObjects(ctx context.Context) ([]Vessel, error)
+
+      The asteroids and comets in the game, tracked or not.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Vessel``
+   
+
+   .. go:method:: LaunchSites(ctx context.Context) ([]LaunchSite, error)
+
+      A list of available launch sites.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]LaunchSite``
+   
+
+   .. go:method:: Bodies(ctx context.Context) (map[string]CelestialBody, error)
+
+      A dictionary of all celestial bodies (planets, moons, etc.) in the game,
+      keyed by the name of the body.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``map[string]CelestialBody``
+   
+
+   .. go:method:: TargetBody(ctx context.Context) (CelestialBody, error)
+                  SetTargetBody(ctx context.Context, value CelestialBody) error
+
+      The currently targeted celestial body.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~spacecenter.CelestialBody`
+      :Game Scenes: Flight
+
+   .. go:method:: TargetVessel(ctx context.Context) (Vessel, error)
+                  SetTargetVessel(ctx context.Context, value Vessel) error
+
+      The currently targeted vessel.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~spacecenter.Vessel`
+      :Game Scenes: Flight
+
+   .. go:method:: TargetDockingPort(ctx context.Context) (DockingPort, error)
+                  SetTargetDockingPort(ctx context.Context, value DockingPort) error
+
+      The currently targeted docking port.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~spacecenter.DockingPort`
+      :Game Scenes: Flight
+
+   .. go:method:: ClearTarget(ctx context.Context) error
+
+      Clears the current target.
+
+      :Game Scenes: Flight
+
+   .. go:method:: LaunchableVessels(ctx context.Context, craftDirectory string) ([]string, error)
+
+      Returns a list of vessels from the given *craftDirectory*
+      that can be launched.
+
+      :param craftDirectory: Name of the directory in the current saves "Ships" directory. For example ``"VAB"`` or ``"SPH"``.
+      :rtype: ``[]string``
+   
+
+   .. go:method:: LaunchVessel(ctx context.Context, craftDirectory string, name string, launchSite string, opts ...LaunchVesselOption) error
+
+      Launch a vessel.
+
+      :param craftDirectory: Name of the directory in the current saves "Ships" directory, that contains the craft file. For example ``"VAB"`` or ``"SPH"``.
+      :param name: Name of the vessel to launch. This is the name of the ".craft" file in the save directory, without the ".craft" file extension.
+      :param launchSite: Name of the launch site. For example ``"LaunchPad"`` or ``"Runway"``.
+      :param crew: The Kerbals to place in the craft, by name. Controls how the craft is crewed, as described in the remarks. Pass it with ``WithCrew``. Defaults to ``nil``.
+      :param recover: If true and there is a vessel on the launch site, recover it before launching. Pass it with ``WithRecover``. Defaults to ``true``.
+      :param flagUrl: If not ``nil``, the asset URL of the mission flag to use for the launch. Pass it with ``WithFlagUrl``. Defaults to ``""``.
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         The *crew* parameter controls how the craft is crewed:
+
+         * If ``nil``, the craft's default crew assignments are used.
+         * If an empty list, the craft is launched with no crew.
+         * Otherwise, the named Kerbals are placed in the craft in the order
+           given: the first name takes the first seat, the second name the next seat, and so on,
+           scanning the craft's parts in order. No other Kerbals are hired to fill remaining seats.
+           Throws an exception, without launching, if a name does not match an available Kerbal
+           or the craft has too few seats for the requested crew.
+
+         Throws an exception if any of the games pre-flight checks fail.
+
+   .. go:method:: LaunchVesselFromVAB(ctx context.Context, name string, opts ...LaunchVesselFromVABOption) error
+
+      Launch a new vessel from the VAB onto the launchpad.
+
+      :param name: Name of the vessel to launch.
+      :param recover: If true and there is a vessel on the launch pad, recover it before launching. Pass it with ``WithRecover``. Defaults to ``true``.
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         This is equivalent to calling :go:meth:`~spacecenter.Service.LaunchVessel` with the craft directory
+         set to "VAB" and the launch site set to "LaunchPad".
+         Throws an exception if any of the games pre-flight checks fail.
+
+   .. go:method:: LaunchVesselFromSPH(ctx context.Context, name string, opts ...LaunchVesselFromSPHOption) error
+
+      Launch a new vessel from the SPH onto the runway.
+
+      :param name: Name of the vessel to launch.
+      :param recover: If true and there is a vessel on the runway, recover it before launching. Pass it with ``WithRecover``. Defaults to ``true``.
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         This is equivalent to calling :go:meth:`~spacecenter.Service.LaunchVessel` with the craft directory
+         set to "SPH" and the launch site set to "Runway".
+         Throws an exception if any of the games pre-flight checks fail.
+
+   .. go:method:: Editor(ctx context.Context) (Editor, error)
+
+      The editor, for inspecting the vessel that is being constructed.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.Editor`
+      :Game Scenes: Editor Vab, Editor Sph
+
+   .. go:method:: Save(ctx context.Context, name string) error
+
+      Save the game with a given name.
+      This will create a save file called ``name.sfs`` in the folder of the
+      current save game.
+
+      :param name: Name of the save.
+   
+
+   .. go:method:: Load(ctx context.Context, name string) error
+
+      Load the game with the given name.
+      This will create a load a save file called ``name.sfs`` from the folder of the
+      current save game.
+
+      :param name: Name of the save.
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+   .. go:method:: Quicksave(ctx context.Context) error
+
+      Save a quicksave.
+
+   
+
+      .. note::
+
+         This is the same as calling :go:meth:`~spacecenter.Service.Save` with the name "quicksave".
+
+   .. go:method:: Quickload(ctx context.Context) error
+
+      Load a quicksave.
+
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         This is the same as calling :go:meth:`~spacecenter.Service.Load` with the name "quicksave".
+
+   .. go:method:: CanSave(ctx context.Context) (bool, error)
+
+      Whether the game can be saved.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+      .. note::
+
+         The game cannot be saved in some flight states, e.g. while under acceleration
+         or moving over the surface. Setting
+         :go:meth:`~krpc.Service.GameScene` to leave flight saves the
+         game only when this is true.
+
+   .. go:method:: CanRevertToLaunch(ctx context.Context) (bool, error)
+
+      Whether the current flight can be reverted to launch.
+
+      :rtype: ``bool``
+   
+
+   .. go:method:: RevertToLaunch(ctx context.Context) error
+
+      Revert the current flight to launch.
+
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+   .. go:method:: TransferCrew(ctx context.Context, crewMember CrewMember, targetPart Part) error
+
+      Transfers a crew member to a different part.
+
+      :param crewMember: The crew member to transfer.
+      :param targetPart: The part to move them to.
+      :Game Scenes: Flight
+
+   .. go:method:: UIVisible(ctx context.Context) (bool, error)
+                  SetUIVisible(ctx context.Context, value bool) error
+
+      Whether the UI is visible.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: Navball(ctx context.Context) (bool, error)
+                  SetNavball(ctx context.Context, value bool) error
+
+      Whether the navball is visible.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: AltimeterMode(ctx context.Context) (AltimeterMode, error)
+                  SetAltimeterMode(ctx context.Context, value AltimeterMode) error
+
+      The current mode of the altimeter.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~spacecenter.AltimeterMode`
+      :Game Scenes: Flight
+
+   .. go:method:: UT(ctx context.Context) (float64, error)
+
+      The current universal time in seconds.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: G(ctx context.Context) (float64, error)
+
+      The value of the `gravitational constant <https://en.wikipedia.org/wiki/Gravitational_constant>`_ G in :math:`\mathrm{N(m/kg)^{2}}`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: BuoyancyScalar(ctx context.Context) (float64, error)
+
+      The multiplier the game applies to every buoyant force.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+      .. note::
+
+         Stock KSP sets it to 1.2. A buoyant force is a fifth larger than
+         `Archimedes' principle <https://en.wikipedia.org/wiki/Archimedes%27_principle>`_ alone gives.
+
+   .. go:method:: WarpRate(ctx context.Context) (float32, error)
+
+      The current warp rate. This is the rate at which time is passing for
+      either on-rails or physical time warp. For example, a value of 10 means
+      time is passing 10x faster than normal. Returns 1 if time warp is not
+      active.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+   .. go:method:: WarpFactor(ctx context.Context) (float32, error)
+
+      The current warp factor. This is the index of the rate at which time
+      is passing for either regular "on-rails" or physical time warp. Returns 0
+      if time warp is not active. When in on-rails time warp, this is equal to
+      :go:meth:`~spacecenter.Service.RailsWarpFactor`, and in physics time warp, this is equal to
+      :go:meth:`~spacecenter.Service.PhysicsWarpFactor`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+   .. go:method:: RailsWarpFactor(ctx context.Context) (int32, error)
+                  SetRailsWarpFactor(ctx context.Context, value int32) error
+
+      The time warp rate, using regular "on-rails" time warp. A value between
+      0 and 7 inclusive. 0 means no time warp. Returns 0 if physical time warp
+      is active.
+
+      If requested time warp factor cannot be set, it will be set to the next
+      lowest possible value. For example, if the vessel is too close to a
+      planet. See `the KSP wiki <https://wiki.kerbalspaceprogram.com/wiki/Time_warp>`_ for details.
+
+      :Property: Can be read or written
+      :rtype: ``int32``
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+
+      .. note::
+
+         Outside the flight scene, every factor can be set.
+
+   .. go:method:: PhysicsWarpFactor(ctx context.Context) (int32, error)
+                  SetPhysicsWarpFactor(ctx context.Context, value int32) error
+
+      The physical time warp rate. A value between 0 and 3 inclusive. 0 means
+      no time warp. Returns 0 if regular "on-rails" time warp is active.
+
+      :Property: Can be read or written
+      :rtype: ``int32``
+      :Game Scenes: Flight
+
+   .. go:method:: CanRailsWarpAt(ctx context.Context, opts ...CanRailsWarpAtOption) (bool, error)
+
+      Returns ``true`` if regular "on-rails" time warp can be used, at the specified warp
+      *factor*. The maximum time warp rate is limited by various things,
+      including how close the active vessel is to a planet. See
+      `the KSP wiki <https://wiki.kerbalspaceprogram.com/wiki/Time_warp>`_
+      for details.
+
+      :param factor: The warp factor to check. Pass it with ``WithFactor``. Defaults to ``1``.
+      :rtype: ``bool``
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+
+      .. note::
+
+         Outside the flight scene, every valid factor can be used.
+
+   .. go:method:: MaximumRailsWarpFactor(ctx context.Context) (int32, error)
+
+      The current maximum regular "on-rails" warp factor that can be set.
+      A value between 0 and 7 inclusive. See
+      `the KSP wiki <https://wiki.kerbalspaceprogram.com/wiki/Time_warp>`_
+      for details.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``int32``
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+
+      .. note::
+
+         Outside the flight scene, this is the highest factor.
+
+   .. go:method:: WarpTo(ctx context.Context, ut float64, opts ...WarpToOption) error
+
+      Uses time acceleration to warp forward to a time in the future, specified
+      by universal time *ut*. This call blocks until the desired
+      time is reached. Uses regular "on-rails" or physical time warp as appropriate.
+      For example, physical time warp is used when the active vessel is traveling
+      through an atmosphere. When using regular "on-rails" time warp, the warp
+      rate is limited by *maxRailsRate*, and when using physical
+      time warp, the warp rate is limited by *maxPhysicsRate*.
+
+      :param ut: The universal time to warp to, in seconds.
+      :param maxRailsRate: The maximum warp rate in regular "on-rails" time warp. Pass it with ``WithMaxRailsRate``. Defaults to ``100000.0``.
+      :param maxPhysicsRate: The maximum warp rate in physical time warp. Pass it with ``WithMaxPhysicsRate``. Defaults to ``2.0``.
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         Outside the flight scene, only regular "on-rails" time warp is used.
+         Throws an exception if the game scene changes during the time warp.
+
+   .. go:method:: TransformPosition(ctx context.Context, position [3]float64, from ReferenceFrame, to ReferenceFrame) ([3]float64, error)
+
+      Converts a position from one reference frame to another.
+
+      :param position: Position, as a vector, in reference frame *from*.
+      :param from: The reference frame that the position is in.
+      :param to: The reference frame to covert the position to.
+      :returns: The corresponding position, as a vector, in reference frame *to*.
+      :rtype: ``[3]float64``
+   
+
+   .. go:method:: TransformDirection(ctx context.Context, direction [3]float64, from ReferenceFrame, to ReferenceFrame) ([3]float64, error)
+
+      Converts a direction from one reference frame to another.
+
+      :param direction: Direction, as a vector, in reference frame *from*.
+      :param from: The reference frame that the direction is in.
+      :param to: The reference frame to covert the direction to.
+      :returns: The corresponding direction, as a vector, in reference frame *to*.
+      :rtype: ``[3]float64``
+   
+
+   .. go:method:: TransformRotation(ctx context.Context, rotation [4]float64, from ReferenceFrame, to ReferenceFrame) ([4]float64, error)
+
+      Converts a rotation from one reference frame to another.
+
+      :param rotation: Rotation, as a quaternion of the form ``(x, y, z, w)``, in reference frame *from*.
+      :param from: The reference frame that the rotation is in.
+      :param to: The reference frame to covert the rotation to.
+      :returns: The corresponding rotation, as a quaternion of the form ``(x, y, z, w)``, in reference frame *to*.
+      :rtype: ``[4]float64``
+   
+
+   .. go:method:: TransformVelocity(ctx context.Context, position [3]float64, velocity [3]float64, from ReferenceFrame, to ReferenceFrame) ([3]float64, error)
+
+      Converts a velocity (acting at the specified position) from one reference frame
+      to another. The position is required to take the relative angular velocity of the
+      reference frames into account.
+
+      :param position: Position, as a vector, in reference frame *from*.
+      :param velocity: Velocity, as a vector that points in the direction of travel and whose magnitude is the speed in :math:`\mathrm{m/s}`, in reference frame *from*.
+      :param from: The reference frame that the position and velocity are in.
+      :param to: The reference frame to covert the velocity to.
+      :returns: The corresponding velocity, as a vector, in reference frame *to*.
+      :rtype: ``[3]float64``
+   
+
+   .. go:method:: RaycastDistance(ctx context.Context, position [3]float64, direction [3]float64, referenceFrame ReferenceFrame) (float64, error)
+
+      Cast a ray from a given position in a given direction, and return the distance to the hit point.
+      If no hit occurs, returns infinity.
+
+      :param position: Position, as a vector, of the origin of the ray.
+      :param direction: Direction of the ray, as a unit vector.
+      :param referenceFrame: The reference frame that the position and direction are in.
+      :returns: The distance to the hit, in meters, or infinity if there was no hit.
+      :rtype: ``float64``
+   
+
+   .. go:method:: RaycastPart(ctx context.Context, position [3]float64, direction [3]float64, referenceFrame ReferenceFrame) (Part, error)
+
+      Cast a ray from a given position in a given direction, and return the part that it hits.
+      If no hit occurs, returns ``nil``.
+
+      :param position: Position, as a vector, of the origin of the ray.
+      :param direction: Direction of the ray, as a unit vector.
+      :param referenceFrame: The reference frame that the position and direction are in.
+      :returns: The part that was hit or ``nil`` if there was no hit.
+      :rtype: :go:type:`~spacecenter.Part`
+      :Game Scenes: Flight
+
+   .. go:method:: FARAvailable(ctx context.Context) (bool, error)
+
+      Whether Ferram Aerospace Research is installed.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: AGExtAvailable(ctx context.Context) (bool, error)
+
+      Whether Action Groups Extended is installed.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: RealFuelsAvailable(ctx context.Context) (bool, error)
+
+      Whether RealFuels is installed.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: RealChuteAvailable(ctx context.Context) (bool, error)
+
+      Whether RealChute is installed.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: ProceduralFairingsAvailable(ctx context.Context) (bool, error)
+
+      Whether Procedural Fairings is installed.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: NearFutureSolarAvailable(ctx context.Context) (bool, error)
+
+      Whether Near Future Solar is installed.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: DMagicAvailable(ctx context.Context) (bool, error)
+
+      Whether DMagic's DMModuleScienceAnimateGeneric is installed.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: FirespitterAvailable(ctx context.Context) (bool, error)
+
+      Whether Firespitter is installed.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: KerbalActuatorsAvailable(ctx context.Context) (bool, error)
+
+      Whether KerbalActuators is installed.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: KSPCommunityPartModulesAvailable(ctx context.Context) (bool, error)
+
+      Whether KSPCommunityPartModules is installed.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: KOSAvailable(ctx context.Context) (bool, error)
+
+      Whether kOS is installed.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: B9PartSwitchAvailable(ctx context.Context) (bool, error)
+
+      Whether B9PartSwitch is installed.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: TweakScaleRescaledAvailable(ctx context.Context) (bool, error)
+
+      Whether TweakScale Rescaled is installed.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: RealAntennasAvailable(ctx context.Context) (bool, error)
+
+      Whether RealAntennas is installed.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: Kerbals(ctx context.Context) ([]CrewMember, error)
+
+      The Kerbals in the roster.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]CrewMember``
+   
+
+   .. go:method:: CreateKerbal(ctx context.Context, name string, job string, male bool) error
+
+      Creates a Kerbal.
+
+      :param name:
+      :param job:
+      :param male:
+   
+
+   .. go:method:: GetKerbal(ctx context.Context, name string) (CrewMember, error)
+
+      Find a Kerbal by name.
+
+      :param name:
+      :rtype: :go:type:`~spacecenter.CrewMember`
+   
+
+   .. go:method:: MapFilter(ctx context.Context) (MapFilterType, error)
+                  SetMapFilter(ctx context.Context, value MapFilterType) error
+
+      The visible objects in map mode.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~spacecenter.MapFilterType`
+   
+
+   .. go:method:: Screenshot(ctx context.Context, filePath string, opts ...ScreenshotOption) error
+
+      Saves a screenshot.
+
+      :param filePath: The path of the file to save.
+      :param scale: Resolution scaling factor Pass it with ``WithScale``. Defaults to ``1``.
+      :Game Scenes: Flight
+
+   .. go:method:: GameMode(ctx context.Context) (GameMode, error)
+
+      The current mode the game is in.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.GameMode`
+   
+
+   .. go:method:: WarpMode(ctx context.Context) (WarpMode, error)
+
+      The current time warp mode. Returns :go:const:`~spacecenter.WarpModeNone` if time
+      warp is not active, :go:const:`~spacecenter.WarpModeRails` if regular "on-rails" time warp
+      is active, or :go:const:`~spacecenter.WarpModePhysics` if physical time warp is active.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.WarpMode`
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+   .. go:method:: Camera(ctx context.Context) (Camera, error)
+
+      An object that can be used to control the camera.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.Camera`
+      :Game Scenes: Flight
+
+   .. go:method:: WaypointManager(ctx context.Context) (WaypointManager, error)
+
+      The waypoint manager.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.WaypointManager`
+      :Game Scenes: Flight
+
+   .. go:method:: ContractManager(ctx context.Context) (ContractManager, error)
+
+      The contract manager.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.ContractManager`
+      :Game Scenes: Space Center, Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. go:method:: AlarmManager(ctx context.Context) (AlarmManager, error)
+
+      The alarm manager.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.AlarmManager`
+   
+
+.. go:func:: WithAddBurnTime(value bool) AddBurnTimeOption
+
+   Passes an optional argument, in place of its default, to :go:func:`~spacecenter.AlarmManagerAddManeuverNodeAlarm`.
+
+.. go:func:: WithAltitude(value float64) AltitudeOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~spacecenter.CelestialBody.SurfaceReferenceFrame`.
+
+.. go:func:: WithCrew(value *[]string) CrewOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~spacecenter.Service.LaunchVessel`, :go:meth:`~spacecenter.Editor.LaunchVessel`.
+
+.. go:func:: WithCumulative(value bool) CumulativeOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~spacecenter.Stage.Resources`.
+
+.. go:func:: WithDescription(value string) DescriptionOption
+
+   Passes an optional argument, in place of its default, to :go:func:`~spacecenter.AlarmManagerAddAlarm`, :go:func:`~spacecenter.AlarmManagerAddVesselAlarm`, :go:func:`~spacecenter.AlarmManagerAddApoapsisAlarm`, :go:func:`~spacecenter.AlarmManagerAddPeriapsisAlarm`, :go:func:`~spacecenter.AlarmManagerAddManeuverNodeAlarm`, :go:func:`~spacecenter.AlarmManagerAddSOIAlarm`, :go:func:`~spacecenter.AlarmManagerAddTransferWindowAlarm`.
+
+.. go:func:: WithFactor(value int32) FactorOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~spacecenter.Service.CanRailsWarpAt`.
+
+.. go:func:: WithFlagUrl(value string) FlagUrlOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~spacecenter.Service.LaunchVessel`, :go:meth:`~spacecenter.Editor.LaunchVessel`.
+
+.. go:func:: WithMaxPhysicsRate(value float32) MaxPhysicsRateOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~spacecenter.Service.WarpTo`.
+
+.. go:func:: WithMaxRailsRate(value float32) MaxRailsRateOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~spacecenter.Service.WarpTo`.
+
+.. go:func:: WithNormal(value float32) NormalOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~spacecenter.Control.AddNode`.
+
+.. go:func:: WithOffset(value float64) OffsetOption
+
+   Passes an optional argument, in place of its default, to :go:func:`~spacecenter.AlarmManagerAddApoapsisAlarm`, :go:func:`~spacecenter.AlarmManagerAddPeriapsisAlarm`, :go:func:`~spacecenter.AlarmManagerAddManeuverNodeAlarm`, :go:func:`~spacecenter.AlarmManagerAddSOIAlarm`.
+
+.. go:func:: WithPosition(value [3]float64) PositionOption
+
+   Passes an optional argument, in place of its default, to :go:func:`~spacecenter.ReferenceFrameCreateRelative`.
+
+.. go:func:: WithPrograde(value float32) ProgradeOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~spacecenter.Control.AddNode`.
+
+.. go:func:: WithRadial(value float32) RadialOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~spacecenter.Control.AddNode`.
+
+.. go:func:: WithRecover(value bool) RecoverOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~spacecenter.Service.LaunchVessel`, :go:meth:`~spacecenter.Service.LaunchVesselFromVAB`, :go:meth:`~spacecenter.Service.LaunchVesselFromSPH`, :go:meth:`~spacecenter.Editor.LaunchVessel`.
+
+.. go:func:: WithReferenceFrame(value ReferenceFrame) ReferenceFrameOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~spacecenter.ClosestApproach.Position`, :go:meth:`~spacecenter.ClosestApproach.TargetPosition`, :go:meth:`~spacecenter.ClosestApproach.Velocity`, :go:meth:`~spacecenter.ClosestApproach.TargetVelocity`, :go:meth:`~spacecenter.ClosestApproach.RelativePosition`, :go:meth:`~spacecenter.ClosestApproach.RelativeVelocity`, :go:meth:`~spacecenter.EditorVessel.Flight`, :go:meth:`~spacecenter.Node.BurnVector`, :go:meth:`~spacecenter.Node.RemainingBurnVector`, :go:func:`~spacecenter.OrbitCreateFromPositionAndVelocity`, :go:meth:`~spacecenter.Orbit.Position`, :go:meth:`~spacecenter.Orbit.PositionAt`, :go:meth:`~spacecenter.Orbit.PositionAtTrueAnomaly`, :go:meth:`~spacecenter.Orbit.Velocity`, :go:meth:`~spacecenter.Orbit.VelocityAt`, :go:meth:`~spacecenter.Orbit.VelocityAtTrueAnomaly`, :go:meth:`~spacecenter.Vessel.Flight`.
+
+.. go:func:: WithReferenceFrameCreateHybridAngularVelocity(value ReferenceFrame) ReferenceFrameCreateHybridAngularVelocityOption
+
+   Passes an optional argument, in place of its default, to :go:func:`~spacecenter.ReferenceFrameCreateHybrid`.
+
+.. go:func:: WithReferenceFrameCreateHybridRotation(value ReferenceFrame) ReferenceFrameCreateHybridRotationOption
+
+   Passes an optional argument, in place of its default, to :go:func:`~spacecenter.ReferenceFrameCreateHybrid`.
+
+.. go:func:: WithReferenceFrameCreateHybridVelocity(value ReferenceFrame) ReferenceFrameCreateHybridVelocityOption
+
+   Passes an optional argument, in place of its default, to :go:func:`~spacecenter.ReferenceFrameCreateHybrid`.
+
+.. go:func:: WithReferenceFrameCreateRelativeAngularVelocity(value [3]float64) ReferenceFrameCreateRelativeAngularVelocityOption
+
+   Passes an optional argument, in place of its default, to :go:func:`~spacecenter.ReferenceFrameCreateRelative`.
+
+.. go:func:: WithReferenceFrameCreateRelativeRotation(value [4]float64) ReferenceFrameCreateRelativeRotationOption
+
+   Passes an optional argument, in place of its default, to :go:func:`~spacecenter.ReferenceFrameCreateRelative`.
+
+.. go:func:: WithReferenceFrameCreateRelativeVelocity(value [3]float64) ReferenceFrameCreateRelativeVelocityOption
+
+   Passes an optional argument, in place of its default, to :go:func:`~spacecenter.ReferenceFrameCreateRelative`.
+
+.. go:func:: WithRoll(value float32) RollOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~spacecenter.AutoPilot.SetDirectionAndUp`.
+
+.. go:func:: WithScale(value int32) ScaleOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~spacecenter.Service.Screenshot`.
+
+.. go:func:: WithTimeout(value float64) TimeoutOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~spacecenter.AutoPilot.Wait`.
+
+.. go:func:: WithTitle(value string) TitleOption
+
+   Passes an optional argument, in place of its default, to :go:func:`~spacecenter.AlarmManagerAddAlarm`, :go:func:`~spacecenter.AlarmManagerAddVesselAlarm`, :go:func:`~spacecenter.AlarmManagerAddApoapsisAlarm`, :go:func:`~spacecenter.AlarmManagerAddPeriapsisAlarm`, :go:func:`~spacecenter.AlarmManagerAddManeuverNodeAlarm`, :go:func:`~spacecenter.AlarmManagerAddSOIAlarm`, :go:func:`~spacecenter.AlarmManagerAddTransferWindowAlarm`.
+
+
+
+.. go:type:: GameMode int32
+
+   The game mode.
+   Returned by :go:type:`~spacecenter.GameMode`
+
+
+.. go:const:: GameModeSandbox
+
+   Sandbox mode.
+
+
+.. go:const:: GameModeCareer
+
+   Career mode.
+
+
+.. go:const:: GameModeScience
+
+   Science career mode.
+
+
+.. go:const:: GameModeScienceSandbox
+
+   Science sandbox mode.
+
+
+.. go:const:: GameModeMission
+
+   Mission mode.
+
+
+.. go:const:: GameModeMissionBuilder
+
+   Mission builder mode.
+
+
+.. go:const:: GameModeScenario
+
+   Scenario mode.
+
+
+.. go:const:: GameModeScenarioNonResumable
+
+   Scenario mode that cannot be resumed.
+
+
+
+.. go:type:: AltimeterMode int32
+
+   The mode of the altitude reported on the altimeter.
+   See :go:meth:`~spacecenter.Service.AltimeterMode`.
+
+
+.. go:const:: AltimeterModeDEFAULT
+
+   The altimeter is in the default mode.
+
+
+.. go:const:: AltimeterModeASL
+
+   The altimeter is in the "Above Sea Level" mode.
+
+
+.. go:const:: AltimeterModeAGL
+
+   The altimeter is in the "Above Ground Level" mode.
+
+
+
+.. go:type:: WarpMode int32
+
+   The time warp mode.
+   Returned by :go:type:`~spacecenter.WarpMode`
+
+
+.. go:const:: WarpModeRails
+
+   Time warp is active, and in regular "on-rails" mode.
+
+
+.. go:const:: WarpModePhysics
+
+   Time warp is active, and in physical time warp mode.
+
+
+.. go:const:: WarpModeNone
+
+   Time warp is not active.
+
+
+
+.. go:type:: MapFilterType int32
+
+   The set of things that are visible in map mode.
+
+   .. note::
+
+      The values may be combined.   A flags enumeration, whose values combine with ``|``.
+
+
+.. go:const:: MapFilterTypeAll
+
+   Everything.
+
+
+.. go:const:: MapFilterTypeNone
+
+   Nothing.
+
+
+.. go:const:: MapFilterTypeDebris
+
+   Debris.
+
+
+.. go:const:: MapFilterTypeUnknown
+
+   Unknown.
+
+
+.. go:const:: MapFilterTypeSpaceObjects
+
+   SpaceObjects.
+
+
+.. go:const:: MapFilterTypeProbes
+
+   Probes.
+
+
+.. go:const:: MapFilterTypeRovers
+
+   Rovers.
+
+
+.. go:const:: MapFilterTypeLanders
+
+   Landers.
+
+
+.. go:const:: MapFilterTypeShips
+
+   Ships.
+
+
+.. go:const:: MapFilterTypeStations
+
+   Stations.
+
+
+.. go:const:: MapFilterTypeBases
+
+   Bases.
+
+
+.. go:const:: MapFilterTypeEVAs
+
+   EVAs.
+
+
+.. go:const:: MapFilterTypeFlags
+
+   Flags.
+
+
+.. go:const:: MapFilterTypePlane
+
+   Planes.
+
+
+.. go:const:: MapFilterTypeRelay
+
+   Relays.
+
+
+.. go:const:: MapFilterTypeSite
+
+   Launch Sites.
+
+
+.. go:const:: MapFilterTypeDeployedScienceController
+
+   Deployed Science Controllers.
+
+
+
+.. go:type:: LaunchSite struct
+
+   A place where craft can be launched from.
+   More of these can be added with mods like Kerbal Konstructs.
+
+
+   .. go:field:: Name string
+
+      The name of the launch site.
+
+   .. go:field:: Body CelestialBody
+
+      The celestial body the launch site is on.
+
+   .. go:field:: EditorFacility EditorFacility
+
+      Which editor is normally used for this launch site.
+
+   .. go:field:: Latitude float64
+
+      The latitude of the point vessels launch from, in degrees, or ``NaN`` if the
+      site has no spawn point.
+
+   .. go:field:: Longitude float64
+
+      The longitude of the point vessels launch from, in degrees, or ``NaN`` if the
+      site has no spawn point.
+
+   .. go:field:: Altitude float64
+
+      The altitude above sea level of the point vessels launch from, in meters, or
+      ``NaN`` if the site has no spawn point.
+
+
+.. go:type:: EditorFacility int32
+
+   Editor facility.
+   See :go:field:`~spacecenter.LaunchSite.EditorFacility`.
+
+
+.. go:const:: EditorFacilityVAB
+
+   Vehicle Assembly Building.
+
+
+.. go:const:: EditorFacilitySPH
+
+   Space Plane Hanger.
+
+
+.. go:const:: EditorFacilityNone
+
+   None.

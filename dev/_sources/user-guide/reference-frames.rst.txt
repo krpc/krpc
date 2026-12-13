@@ -103,6 +103,12 @@ reference frame:
       .. literalinclude:: /scripts/user-guide/reference-frames/VesselPosition.js
          :language: javascript
 
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/user-guide/reference-frames/VesselPosition.go
+         :language: go
+         :end-before: // The value of a call, exiting on an error
+
 For a vessel sat on the launchpad, the magnitude of this position vector will be
 roughly 600,000 meters (equal to the radius of Kerbin). The position vector will
 also not change over time, because the vessel is sat on the surface of Kerbin
@@ -327,6 +333,27 @@ kRPC provides the following reference frames:
       * :js:meth:`SpaceCenter.DockingPort.getReferenceFrame`
       * :js:meth:`SpaceCenter.Thruster.getThrustReferenceFrame`
 
+   .. group-tab:: Go
+
+      * :go:meth:`spacecenter.Vessel.ReferenceFrame`
+      * :go:meth:`spacecenter.Vessel.OrbitalReferenceFrame`
+      * :go:meth:`spacecenter.Vessel.SurfaceReferenceFrame`
+      * :go:meth:`spacecenter.Vessel.SurfaceVelocityReferenceFrame`
+      * :go:meth:`spacecenter.Vessel.OrbitSpeedReferenceFrame`
+      * :go:meth:`spacecenter.Vessel.SurfaceSpeedReferenceFrame`
+      * :go:meth:`spacecenter.Vessel.TargetSpeedReferenceFrame`
+      * :go:meth:`spacecenter.CelestialBody.ReferenceFrame`
+      * :go:meth:`spacecenter.CelestialBody.NonRotatingReferenceFrame`
+      * :go:meth:`spacecenter.CelestialBody.OrbitalReferenceFrame`
+      * :go:meth:`spacecenter.Orbit.ReferenceFrame`
+      * :go:meth:`spacecenter.Orbit.OrbitalReferenceFrame`
+      * :go:meth:`spacecenter.Node.ReferenceFrame`
+      * :go:meth:`spacecenter.Node.OrbitalReferenceFrame`
+      * :go:meth:`spacecenter.Part.ReferenceFrame`
+      * :go:meth:`spacecenter.Part.CenterOfMassReferenceFrame`
+      * :go:meth:`spacecenter.DockingPort.ReferenceFrame`
+      * :go:meth:`spacecenter.Thruster.ThrustReferenceFrame`
+
 Relative and hybrid reference frames can also be constructed from the above.
 
 Custom Reference Frames
@@ -424,6 +451,13 @@ velocities between the different reference frames:
       * :js:func:`SpaceCenter.transformRotation`
       * :js:func:`SpaceCenter.transformVelocity`
 
+   .. group-tab:: Go
+
+      * :go:meth:`spacecenter.Service.TransformPosition`
+      * :go:meth:`spacecenter.Service.TransformDirection`
+      * :go:meth:`spacecenter.Service.TransformRotation`
+      * :go:meth:`spacecenter.Service.TransformVelocity`
+
 Visual Debugging
 ----------------
 
@@ -473,6 +507,12 @@ labeled arrow in the direction of the vessel's velocity relative to the surface:
 
       .. literalinclude:: /scripts/user-guide/reference-frames/VisualDebugging.js
          :language: javascript
+
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/user-guide/reference-frames/VisualDebugging.go
+         :language: go
+         :end-before: // The value of a call, exiting on an error
 
 .. note:: This example uses :attr:`Vessel.surface_velocity_reference_frame`, which is
    singular when the vessel's surface speed is zero (hovering, landed). Run it while the
@@ -528,6 +568,12 @@ the navball:
 
       .. literalinclude:: /scripts/user-guide/reference-frames/NavballDirections.js
          :language: javascript
+
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/user-guide/reference-frames/NavballDirections.go
+         :language: go
+         :end-before: // The value of a call, exiting on an error
 
 The code uses the vessel's surface reference frame
 (:attr:`Vessel.surface_reference_frame`), pictured below:
@@ -591,6 +637,12 @@ directions, as seen on the navball when it is in 'orbit' mode. It uses
       .. literalinclude:: /scripts/user-guide/reference-frames/OrbitalDirections.js
          :language: javascript
 
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/user-guide/reference-frames/OrbitalDirections.go
+         :language: go
+         :end-before: // The value of a call, exiting on an error
+
 This code uses the vessel's orbital reference frame, pictured below:
 
 .. image:: /images/reference-frames/vessel-orbital.png
@@ -639,6 +691,12 @@ velocity relative to the surface:
 
       .. literalinclude:: /scripts/user-guide/reference-frames/SurfacePrograde.js
          :language: javascript
+
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/user-guide/reference-frames/SurfacePrograde.go
+         :language: go
+         :end-before: // The value of a call, exiting on an error
 
 .. note:: :attr:`Vessel.surface_velocity_reference_frame` is singular when the
    vessel's surface speed is zero (hovering, landed). Calling this when the
@@ -709,6 +767,12 @@ rotates with the body.
       .. literalinclude:: /scripts/user-guide/reference-frames/VesselSpeed.js
          :language: javascript
 
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/user-guide/reference-frames/VesselSpeed.go
+         :language: go
+         :end-before: // The value of a call, exiting on an error
+
 .. seealso:: :attr:`Vessel.orbit_speed_reference_frame` and
    :attr:`Vessel.surface_speed_reference_frame` give the same two speeds
    directly, in frames centered on the vessel and oriented like the navball is in
@@ -768,6 +832,12 @@ the body.
 
       .. literalinclude:: /scripts/user-guide/reference-frames/VesselVelocity.js
          :language: javascript
+
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/user-guide/reference-frames/VesselVelocity.go
+         :language: go
+         :end-before: // The value of a call, exiting on an error
 
 .. seealso:: :attr:`Vessel.surface_speed_reference_frame` gives the same velocity
    without constructing a frame, although in its own prograde/normal/radial axes
@@ -842,6 +912,12 @@ This example prints the speeds the navball shows in orbit and surface modes:
       .. literalinclude:: /scripts/user-guide/reference-frames/NavballSpeed.js
          :language: javascript
 
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/user-guide/reference-frames/NavballSpeed.go
+         :language: go
+         :end-before: // The value of a call, exiting on an error
+
 .. note:: :attr:`Vessel.target_speed_reference_frame` requires a target to be
    set, and raises an error otherwise.
 
@@ -887,6 +963,12 @@ and the direction that the vessel is moving in (relative to the surface):
 
       .. literalinclude:: /scripts/user-guide/reference-frames/AngleOfAttack.js
          :language: javascript
+
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/user-guide/reference-frames/AngleOfAttack.go
+         :language: go
+         :end-before: // The value of a call, exiting on an error
 
 Note that the orientation of the reference frame used to get the direction and
 velocity vectors does not matter, as the angle between two vectors is the same
@@ -945,3 +1027,9 @@ at a given altitude, which could be used as the target for a landing auto pilot.
 
       .. literalinclude:: /scripts/user-guide/reference-frames/LandingSite.js
          :language: javascript
+
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/user-guide/reference-frames/LandingSite.go
+         :language: go
+         :end-before: // The value of a call, exiting on an error

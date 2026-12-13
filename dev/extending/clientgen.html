@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/lua.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=339f8dbc" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7abfd983" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -505,6 +505,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../client-design/java.html">Java Client Design</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../client-design/lua.html">Lua Client Design</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../client-design/js.html">JavaScript Client Design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../client-design/go.html">Go Client Design</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../client-spec.html">Client Specification</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -602,7 +603,8 @@ code. Such client libraries include those for Python and Lua.
 A generated Python module gives a service type hints and importable types, as described in
 <a class="reference internal" href="../python.html#python-other-mods"><span class="std std-ref">Services of Other Mods</span></a>.</p>
 <p>Other client libraries required code to be generated and compiled into them statically. They do not
-automatically pick up changes to service code. Such client libraries include those for C++ and C#.</p>
+automatically pick up changes to service code. Such client libraries include those for C++, C# and
+Go.</p>
 <p>Code for these ‘static’ libraries is generated using the krpc-clientgen tool. This is provided as
 part of the <a class="reference internal" href="../krpctools.html"><span class="doc">krpctools</span></a> Python package. It can be
 installed using pip:</p>
@@ -619,8 +621,9 @@ installed using pip:</p>
 <span class="go">Generate client source code for kRPC services.</span>
 
 <span class="go">positional arguments:</span>
-<span class="go">  language              Language to generate (cnano, cpp, csharp, java,</span>
-<span class="go">                        java-class-index, js, python) or path to generator</span>
+<span class="go">  language              Language to generate (cnano, cpp, csharp, go,</span>
+<span class="go">                        java, java-class-index, js, python) or path to</span>
+<span class="go">                        generator</span>
 <span class="go">  service               Name of service to generate. For java-class-index,</span>
 <span class="go">                        the services a jar holds, separated by commas</span>
 <span class="go">  input                 Path to service definition JSON file(s) or</span>
@@ -641,9 +644,9 @@ installed using pip:</p>
 <span class="go">                        Include the generated code of another service,</span>
 <span class="go">                        whose types the service uses, from the given path.</span>
 <span class="go">                        Required by the C++ and C nano generators for each</span>
-<span class="go">                        such service. For Python and JavaScript, the path</span>
-<span class="go">                        is the module of the service, which defaults to</span>
-<span class="go">                        the module it ships in.</span>
+<span class="go">                        such service. For Python, JavaScript and Go, the</span>
+<span class="go">                        path is the module or package of the service,</span>
+<span class="go">                        which defaults to the one it ships in.</span>
 <span class="go">  --client-module CLIENT_MODULE</span>
 <span class="go">                        For JavaScript, the module the generated code</span>
 <span class="go">                        imports the client's functions from. Defaults to</span>
@@ -682,7 +685,7 @@ the same way:</p>
 <a class="reference internal" href="../http.html#http-values"><span class="std std-ref">Values</span></a>.</p>
 <section id="example">
 <h2>Example<a class="headerlink" href="#example" title="Link to this heading">#</a></h2>
-<p>The following demonstrates how to generate code for the C++, Python, C#, Java and JavaScript
+<p>The following demonstrates how to generate code for the C++, Python, C#, Java, JavaScript and Go
 clients to interact with the LaunchControl service, given in an example previously.</p>
 <p>krpc-clientgen expects to be passed the directory of the game’s managed assemblies, the name of
 the language to generate, the name of the service (from the <a class="reference internal" href="attributes.html#attribute-KRPCService" title="attribute: KRPCService"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCService</span></code></a> attribute), a
@@ -715,6 +718,14 @@ jar, from the definitions <code class="docutils literal notranslate"><span class
 merge the files of each jar into it, e.g. with the shade plugin’s
 <code class="docutils literal notranslate"><span class="pre">ServicesResourceTransformer</span></code> or Gradle Shadow’s <code class="docutils literal notranslate"><span class="pre">mergeServiceFiles()</span></code>.</p>
 </div>
+<p>For Go, run the following:</p>
+<p><code class="docutils literal notranslate"><span class="pre">krpc-clientgen</span> <span class="pre">--reference-dir=/path/to/ksp/KSP_Data/Managed</span> <span class="pre">-o</span> <span class="pre">launchcontrol/launchcontrol.go</span> <span class="pre">go</span> <span class="pre">LaunchControl</span> <span class="pre">LaunchControl.dll</span></code></p>
+<p>The output is the package <code class="docutils literal notranslate"><span class="pre">launchcontrol</span></code>, in a directory of that name in your module. It
+imports the client and the services it ships from <code class="docutils literal notranslate"><span class="pre">github.com/krpc/krpc-go</span></code>. A service from
+another mod needs a package of its own, named as the service in lower case, and <code class="docutils literal notranslate"><span class="pre">--include</span></code> with
+its import path, e.g. <code class="docutils literal notranslate"><span class="pre">--include=Other=example.com/mymod/other</span></code>. Use the package as the packages
+of the shipped services, with <code class="docutils literal notranslate"><span class="pre">launchcontrol.New(conn)</span></code>. The Bazel rule formats the output, so
+run <code class="docutils literal notranslate"><span class="pre">gofmt</span> <span class="pre">-w</span></code> on the file the command writes.</p>
 <p>For JavaScript, run the following:</p>
 <p><code class="docutils literal notranslate"><span class="pre">krpc-clientgen</span> <span class="pre">--reference-dir=/path/to/ksp/KSP_Data/Managed</span> <span class="pre">-o</span> <span class="pre">LaunchControl.ts</span> <span class="pre">js</span> <span class="pre">LaunchControl</span> <span class="pre">LaunchControl.dll</span></code></p>
 <p>The JavaScript client builds the service when it connects. <cite>LaunchControl.ts</cite> declares its

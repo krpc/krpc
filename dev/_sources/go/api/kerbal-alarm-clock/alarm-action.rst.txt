@@ -1,0 +1,56 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: kerbalalarmclock
+   :no-index:
+
+AlarmAction
+===========
+
+
+.. go:type:: AlarmAction int32
+
+   The action performed by an alarm when it fires.
+
+
+.. go:const:: AlarmActionDoNothing
+
+   Don't do anything at all...
+
+
+.. go:const:: AlarmActionDoNothingDeleteWhenPassed
+
+   Don't do anything, and delete the alarm.
+
+
+.. go:const:: AlarmActionKillWarp
+
+   Drop out of time warp and display a message.
+
+
+.. go:const:: AlarmActionKillWarpOnly
+
+   Drop out of time warp, without displaying a message.
+
+
+.. go:const:: AlarmActionMessageOnly
+
+   Display a message, without affecting time warp.
+
+
+.. go:const:: AlarmActionPauseGame
+
+   Pause the game and display a message.
+
+
+.. go:const:: AlarmActionCustom
+
+   A combination of actions configured in the Kerbal Alarm Clock user
+   interface that does not correspond to any of the other values.
+   Setting an alarm's action to this value has no effect.
+
+
+.. go:const:: AlarmActionConverted
+
+   The alarm was converted from an older version of Kerbal Alarm Clock
+   and its action has not been set since.
+   Setting an alarm's action to this value has no effect.

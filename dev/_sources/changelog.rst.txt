@@ -388,6 +388,18 @@ C++ client
 * Fix a wait on a stream skipping a value when values arrive quickly (:issue:`1503`)
 
 
+Go client
+^^^^^^^^^
+
+* Add a Go client, which connects over TCP/IP or a local socket, with a package of stubs for each service (:issue:`1504`)
+* Pass the arguments that have defaults as options, such as ``WithReferenceFrame`` (:issue:`1504`)
+* Embed the base class of each class, which carries the members the class inherits (:issue:`1504`)
+* Convert an object returned as a base class to its own class with ``krpc.As`` (:issue:`1504`)
+* Return each exception a service lists as a type of its package, such as ``krpc.InvalidOperationError`` (:issue:`1504`)
+* Add streams, with ``krpc.AddStream`` and the ``Call`` form of each member, and events, each with a channel of its updates (:issue:`1504`)
+* Add server side functions, built with the ``KRPC.Expression`` API and run, streamed or turned into an event with ``krpc.Run``, ``krpc.AddFunctionStream`` and ``krpc.AddEvent`` (:issue:`1504`)
+
+
 Java client
 ^^^^^^^^^^^
 
@@ -527,6 +539,8 @@ krpctools
   * Mark each deprecated property accessor with its own reason, in place of the getter's (:issue:`1496`)
 
 * :breaking:`Breaking` Remove the ``--ksp`` option of ``krpc-clientgen``. Use ``--reference-dir`` (:issue:`1502`)
+* Generate Go stubs with ``krpc-clientgen go`` (:issue:`1504`)
+* Generate API documentation for the Go client with ``krpc-docgen go`` (:issue:`1504`)
 
 
 v0.8.0

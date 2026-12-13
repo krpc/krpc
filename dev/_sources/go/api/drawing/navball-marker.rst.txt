@@ -1,0 +1,62 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: drawing
+   :no-index:
+
+NavballMarker
+=============
+
+
+.. go:type:: NavballMarker
+
+   A marker drawn on the navball. Created using :go:meth:`~drawing.Service.AddNavballMarker`.
+
+   .. note::
+
+      A visible marker is still hidden while it is on the far side of the navball.
+
+   | Base class: :go:type:`~drawing.Marker`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~drawing.Marker`: :go:meth:`ReferenceFrame <drawing.Marker.ReferenceFrame>`, :go:meth:`SetReferenceFrame <drawing.Marker.SetReferenceFrame>`, :go:meth:`Image <drawing.Marker.Image>`, :go:meth:`SetImage <drawing.Marker.SetImage>`
+      * From :go:type:`~drawing.Drawable`: :go:meth:`Visible <drawing.Drawable.Visible>`, :go:meth:`SetVisible <drawing.Drawable.SetVisible>`, :go:meth:`Color <drawing.Drawable.Color>`, :go:meth:`SetColor <drawing.Drawable.SetColor>`, :go:meth:`Material <drawing.Drawable.Material>`, :go:meth:`SetMaterial <drawing.Drawable.SetMaterial>`, :go:meth:`Remove <drawing.Drawable.Remove>`
+
+   .. go:method:: Direction(ctx context.Context) ([3]float64, error)
+                  SetDirection(ctx context.Context, value [3]float64) error
+
+      Direction that the marker is drawn at.
+
+      :Property: Can be read or written
+      :rtype: ``[3]float64``
+      :Game Scenes: Flight
+
+   .. go:method:: Icon(ctx context.Context) (string, error)
+                  SetIcon(ctx context.Context, value string) error
+
+      The icon that the marker is drawn with.
+      See :go:func:`~drawing.NavballMarkerAvailableIcons` for the icons that can be used.
+
+      :Property: Can be read or written
+      :rtype: ``string``
+      :Game Scenes: Flight
+
+
+   .. go:method:: Size(ctx context.Context) (float32, error)
+                  SetSize(ctx context.Context, value float32) error
+
+      Size of the marker, relative to the size of the navball's own markers.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+
+.. go:func:: NavballMarkerAvailableIcons(ctx context.Context, conn *krpc.Connection) ([]string, error)
+
+   A list of all available icons, taken from "GameData/Squad/Contracts/Icons/".
+
+   :rtype: ``[]string``
+   :Game Scenes: Flight

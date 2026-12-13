@@ -1,0 +1,606 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: spacecenter
+   :no-index:
+
+.. _go-api-editor:
+
+Editor
+======
+
+
+.. go:type:: Editor
+
+   Provides access to the vehicle assembly building and space plane hangar.
+   Obtained by calling :go:meth:`~spacecenter.Service.Editor`.
+
+   .. go:method:: Facility(ctx context.Context) (EditorFacility, error)
+
+      The editor that is currently open.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.EditorFacility`
+      :Game Scenes: Editor Vab, Editor Sph
+
+   .. go:method:: Vessel(ctx context.Context) (EditorVessel, error)
+
+      The vessel that is being constructed.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.EditorVessel`
+      :Game Scenes: Editor Vab, Editor Sph
+
+
+      .. note::
+
+         An editor that has not had a vessel loaded into it holds an empty vessel, with
+         no parts, rather than nothing at all.
+
+   .. go:method:: LoadVessel(ctx context.Context, craftDirectory string, name string) error
+
+      Load a vessel from a craft file into the editor, replacing the vessel that
+      is currently being constructed.
+
+      :param craftDirectory: Name of the directory in the current saves "Ships" directory, that contains the craft file. For example ``"VAB"`` or ``"SPH"``.
+      :param name: Name of the vessel to load. This is the name of the ".craft" file in the save directory, without the ".craft" file extension.
+      :Game Scenes: Editor Vab, Editor Sph
+
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         The vessel is loaded into whichever editor is open, regardless of which
+         directory it came from. Its delta-v figures are recalculated in the
+         background afterwards; see :go:meth:`~spacecenter.EditorVessel.DeltaVReady`.
+
+   .. go:method:: LaunchVessel(ctx context.Context, launchSite string, opts ...EditorLaunchVesselOption) error
+
+      Launch the vessel that is being constructed, from the given launch site.
+
+      :param launchSite: Name of the launch site. For example ``"LaunchPad"`` or ``"Runway"``.
+      :param crew: The Kerbals to place in the vessel, by name. Controls how the vessel is crewed, as described in the remarks. Pass it with ``WithCrew``. Defaults to ``nil``.
+      :param recover: If true and there is a vessel on the launch site, recover it before launching. Pass it with ``WithRecover``. Defaults to ``true``.
+      :param flagUrl: If not ``nil``, the asset URL of the mission flag to use for the launch. Pass it with ``WithFlagUrl``. Defaults to ``""``.
+      :Game Scenes: Editor Vab, Editor Sph
+
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         The vessel being constructed is not a craft file, so it is written to the editor's
+         auto-saved craft file and that is launched, as the game's own launch button does.
+         The vessel's own craft file, if it was loaded from one, is left alone.
+         The *crew* parameter works as it does for
+         :go:meth:`~spacecenter.Service.LaunchVessel`, and takes precedence over the crew assigned
+         in the editor.
+         Throws an exception if any of the games pre-flight checks fail.
+
+   .. go:method:: DeltaVBody(ctx context.Context) (CelestialBody, error)
+                  SetDeltaVBody(ctx context.Context, value CelestialBody) error
+
+      The body whose gravity and atmosphere the vessel's delta-v, thrust, TWR and
+      specific impulse figures assume.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~spacecenter.CelestialBody`
+      :Game Scenes: Editor Vab, Editor Sph
+
+
+      .. note::
+
+         This and :go:meth:`~spacecenter.Editor.DeltaVAltitude` are what :go:meth:`~spacecenter.EditorVessel.DeltaV`,
+         :go:meth:`~spacecenter.Stage.DeltaV` and the other current-situation figures are
+         computed for. The body sets the gravity the thrust-to-weight ratios are
+         against, and, with the altitude, the atmospheric pressure and density the
+         specific impulses and thrusts are against.
+         This is global game state rather than editor state: the same setting backs
+         the game's delta-v readout in flight, and it persists across scene changes.
+         Setting it asks the game to re-run the simulation and returns straight away;
+         the figures are out of date until :go:meth:`~spacecenter.EditorVessel.DeltaVReady` is
+         true again.
+
+   .. go:method:: DeltaVAltitude(ctx context.Context) (float64, error)
+                  SetDeltaVAltitude(ctx context.Context, value float64) error
+
+      The altitude above :go:meth:`~spacecenter.Editor.DeltaVBody`, in meters, that the vessel's
+      delta-v, thrust, TWR and specific impulse figures assume. The atmospheric
+      pressure and density at this altitude are what the figures are computed for,
+      so raising it from zero to above the body's atmosphere moves them from the
+      vessel's sea-level figures to its vacuum ones.
+      Setting it asks the game to re-run the simulation and returns straight away;
+      the figures are out of date until :go:meth:`~spacecenter.EditorVessel.DeltaVReady` is
+      true again.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Editor Vab, Editor Sph
+
+   .. go:method:: DeltaVSituation(ctx context.Context) (DeltaVSituation, error)
+                  SetDeltaVSituation(ctx context.Context, value DeltaVSituation) error
+
+      Which situation the game's own delta-v readout shows figures for.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~spacecenter.DeltaVSituation`
+      :Game Scenes: Editor Vab, Editor Sph
+
+
+      .. note::
+
+         This selects which column the game's own delta-v app displays, and nothing
+         else. It does not affect anything kRPC reports: the current-situation
+         figures follow :go:meth:`~spacecenter.Editor.DeltaVBody` and :go:meth:`~spacecenter.Editor.DeltaVAltitude`
+         whatever this is set to, and the sea-level and vacuum figures are reported
+         directly as :go:meth:`~spacecenter.EditorVessel.SeaLevelDeltaV` and
+         :go:meth:`~spacecenter.EditorVessel.VacuumDeltaV`. It is here for completeness with the
+         app.
+
+
+
+.. go:type:: DeltaVSituation int32
+
+   The situation the game's own delta-v readout shows figures for.
+   See :go:meth:`~spacecenter.Editor.DeltaVSituation`.
+
+
+.. go:const:: DeltaVSituationSeaLevel
+
+   At sea level on the selected body.
+
+
+.. go:const:: DeltaVSituationAltitude
+
+   At the selected altitude on the selected body.
+
+
+.. go:const:: DeltaVSituationVacuum
+
+   In vacuum.
+
+
+
+.. go:type:: EditorVessel
+
+   The vessel that is being constructed in the editor.
+   Obtained by calling :go:meth:`~spacecenter.Editor.Vessel`.
+
+   .. go:method:: Name(ctx context.Context) (string, error)
+                  SetName(ctx context.Context, value string) error
+
+      The name of the vessel.
+
+      :Property: Can be read or written
+      :rtype: ``string``
+      :Game Scenes: Editor Vab, Editor Sph
+
+   .. go:method:: Description(ctx context.Context) (string, error)
+                  SetDescription(ctx context.Context, value string) error
+
+      The description of the vessel.
+
+      :Property: Can be read or written
+      :rtype: ``string``
+      :Game Scenes: Editor Vab, Editor Sph
+
+   .. go:method:: Facility(ctx context.Context) (EditorFacility, error)
+
+      The editor the vessel is in.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.EditorFacility`
+      :Game Scenes: Editor Vab, Editor Sph
+
+
+      .. note::
+
+         This is the editor the vessel is currently loaded into, not the one it was
+         designed in. A vessel moved from the vehicle assembly building to the space
+         plane hangar reports the space plane hangar.
+
+   .. go:method:: Mass(ctx context.Context) (float32, error)
+
+      The total mass of the vessel, including resources and crew, in :math:`\mathrm{kg}`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+      :Game Scenes: Editor Vab, Editor Sph
+
+   .. go:method:: DryMass(ctx context.Context) (float32, error)
+
+      The total mass of the vessel, excluding resources, in :math:`\mathrm{kg}`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+      :Game Scenes: Editor Vab, Editor Sph
+
+   .. go:method:: MomentOfInertia(ctx context.Context) ([3]float64, error)
+
+      The moment of inertia of the vessel around its center of mass in :math:`\mathrm{kg \cdot m^{2}}`.
+      The inertia values in the returned 3-tuple are around the
+      pitch, roll and yaw directions respectively.
+      This corresponds to the vessels reference frame (:go:meth:`~spacecenter.EditorVessel.ReferenceFrame`).
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[3]float64``
+      :Game Scenes: Editor Vab, Editor Sph
+
+   .. go:method:: InertiaTensor(ctx context.Context) ([]float64, error)
+
+      The inertia tensor of the vessel around its center of mass,
+      in the vessels reference frame (:go:meth:`~spacecenter.EditorVessel.ReferenceFrame`).
+      Returns the 3x3 matrix as a list of elements, in row-major order.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]float64``
+      :Game Scenes: Editor Vab, Editor Sph
+
+   .. go:method:: ReferenceFrame(ctx context.Context) (ReferenceFrame, error)
+
+      The reference frame that is fixed relative to the vessel,
+      and orientated with the vessel.
+
+      * The origin is at the center of mass of the vessel.
+      * The axes rotate with the vessel.
+      * The x-axis points out to the right of the vessel.
+      * The y-axis points in the forward direction of the vessel.
+      * The z-axis points out of the bottom off the vessel.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.ReferenceFrame`
+      :Game Scenes: Editor Vab, Editor Sph
+
+
+      .. note::
+
+         The axes are those of the root part. This is the frame
+         :go:meth:`~spacecenter.Vessel.ReferenceFrame` gives at launch, with the root part as the
+         control point.
+
+   .. go:method:: SurfaceReferenceFrame(ctx context.Context) (ReferenceFrame, error)
+
+      The reference frame that is fixed relative to the vessel,
+      and orientated with the vertical of the editor.
+
+      * The origin is at the center of mass of the vessel.
+      * The axes are fixed in the editor.
+      * The x-axis points upwards.
+      * The y-axis and z-axis are horizontal.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.ReferenceFrame`
+      :Game Scenes: Editor Vab, Editor Sph
+
+
+      .. note::
+
+         This is the vessel as it stands in the editor, and as it stands at launch. The
+         editor has no north or east, so the horizontal axes are fixed in the editor.
+
+   .. go:method:: Flight(ctx context.Context, opts ...EditorVesselFlightOption) (SimulatedFlight, error)
+
+      Returns a :go:type:`~spacecenter.SimulatedFlight` object that can be used to simulate the
+      vessel in flight, in the specified reference frame.
+
+      :param referenceFrame: Reference frame. Defaults to the simulated surface reference frame (:go:meth:`~spacecenter.SimulatedFlight.SurfaceReferenceFrame`), and follows it when it is set. Pass it with ``WithReferenceFrame``. Defaults to ``nil``.
+      :rtype: :go:type:`~spacecenter.SimulatedFlight`
+      :Game Scenes: Editor Vab, Editor Sph
+
+
+      .. note::
+
+         Each call returns a new object, which is kept until the game leaves the editor.
+
+   .. go:method:: Position(ctx context.Context, referenceFrame ReferenceFrame) ([3]float64, error)
+
+      The position of the center of mass of the vessel, in the given reference frame.
+
+      :param referenceFrame: The reference frame that the returned position vector is in.
+      :returns: The position as a vector.
+      :rtype: ``[3]float64``
+      :Game Scenes: Editor Vab, Editor Sph
+
+   .. go:method:: BoundingBox(ctx context.Context, referenceFrame ReferenceFrame) (BoundingBox, error)
+
+      The axis-aligned bounding box of the vessel in the given reference frame.
+
+      :param referenceFrame: The reference frame that the returned position vectors are in.
+      :returns: The positions of the minimum and maximum vertices of the box.
+      :rtype: :go:type:`~spacecenter.BoundingBox`
+      :Game Scenes: Editor Vab, Editor Sph
+
+   .. go:method:: Rotation(ctx context.Context, referenceFrame ReferenceFrame) ([4]float64, error)
+
+      The rotation of the vessel, in the given reference frame.
+
+      :param referenceFrame: The reference frame that the returned rotation is in.
+      :returns: The rotation as a quaternion of the form ``(x, y, z, w)``.
+      :rtype: ``[4]float64``
+      :Game Scenes: Editor Vab, Editor Sph
+
+   .. go:method:: Direction(ctx context.Context, referenceFrame ReferenceFrame) ([3]float64, error)
+
+      The direction in which the vessel is pointing, in the given reference frame.
+
+      :param referenceFrame: The reference frame that the returned direction is in.
+      :returns: The direction as a unit vector.
+      :rtype: ``[3]float64``
+      :Game Scenes: Editor Vab, Editor Sph
+
+   .. go:method:: Cost(ctx context.Context) (float32, error)
+
+      The total cost of the vessel, including resources, in funds.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+      :Game Scenes: Editor Vab, Editor Sph
+
+   .. go:method:: CrewCapacity(ctx context.Context) (int32, error)
+
+      The total number of crew that the vessel can hold.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``int32``
+      :Game Scenes: Editor Vab, Editor Sph
+
+   .. go:method:: Parts(ctx context.Context) (Parts, error)
+
+      A :go:type:`~spacecenter.Parts` object, that can be used to interact with the parts
+      that make up the vessel.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.Parts`
+      :Game Scenes: Editor Vab, Editor Sph
+
+
+      .. note:: Only the parts of :go:type:`~spacecenter.Part` that describe the design are
+                available in the editor. Those that need a vessel in flight or running physics,
+                such as the thermal members, are restricted to the flight scene.
+                :go:meth:`~spacecenter.Part.Position`, :go:meth:`~spacecenter.Part.CenterOfMass`,
+                :go:meth:`~spacecenter.Part.Direction`, :go:meth:`~spacecenter.Part.Rotation`,
+                :go:meth:`~spacecenter.Part.BoundingBox`, the part's reference frames,
+                :go:meth:`~spacecenter.Part.MomentOfInertia` and
+                :go:meth:`~spacecenter.Part.InertiaTensor` are available.
+
+   .. go:method:: Resources(ctx context.Context) (Resources, error)
+
+      A :go:meth:`~spacecenter.EditorVessel.Resources` object for the resources the vessel can hold.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.Resources`
+      :Game Scenes: Editor Vab, Editor Sph
+
+
+      .. note:: This is a view of what the vessel can hold as designed. The flow-state
+                members work, as they are part of the design, but nothing here reports how
+                a resource would be drawn on in flight.
+
+   .. go:method:: Stages(ctx context.Context) ([]Stage, error)
+
+      Activation (burn) stages for the vessel, in ascending stage order. This does
+      not include the -1 stage (parts with no staging icon), as it carries no
+      delta-v; use :go:meth:`~spacecenter.EditorVessel.StageAt` with -1 to get those parts.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Stage``
+      :Game Scenes: Editor Vab, Editor Sph
+
+   .. go:method:: StageAt(ctx context.Context, stage int32) (Stage, error)
+
+      The activation stage with the given number. Pass -1 to get the parts that are
+      never activated (those with no staging icon).
+
+      :param stage: Get activation stage at this index.
+      :rtype: :go:type:`~spacecenter.Stage`
+      :Game Scenes: Editor Vab, Editor Sph
+
+   .. go:method:: DecoupleStages(ctx context.Context) ([]Stage, error)
+
+      Decouple stages for the vessel, in ascending stage order. The -1 stage,
+      containing the parts that are never decoupled and remain on the vessel, is
+      included first when any such parts exist.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Stage``
+      :Game Scenes: Editor Vab, Editor Sph
+
+   .. go:method:: DecoupleStageAt(ctx context.Context, stage int32) (Stage, error)
+
+      The decouple stage with the given number. Pass -1 to get the parts that are
+      never decoupled and remain on the vessel after all stages have fired.
+
+      :param stage: Get decouple stage at this index.
+      :rtype: :go:type:`~spacecenter.Stage`
+      :Game Scenes: Editor Vab, Editor Sph
+
+   .. go:method:: DeltaVReady(ctx context.Context) (bool, error)
+
+      Whether the stock delta-v figures for the vessel have been calculated.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+      :Game Scenes: Editor Vab, Editor Sph
+
+
+      .. note::
+
+         The game recalculates them in the background whenever the vessel changes, and
+         whenever :go:meth:`~spacecenter.Editor.DeltaVBody` or :go:meth:`~spacecenter.Editor.DeltaVAltitude`
+         is set, and they are out of date until it has finished. Reading
+         :go:meth:`~spacecenter.EditorVessel.DeltaV`, or any delta-v member of a :go:type:`~spacecenter.Stage`, before
+         then raises an error rather than returning a stale figure. Poll this after
+         changing anything the figures depend on.
+
+   .. go:method:: DeltaV(ctx context.Context) (float32, error)
+
+      Total delta-v for the vessel in the situation the game's delta-v readout
+      assumes, in :math:`\mathrm{m/s}`. See :go:meth:`~spacecenter.Editor.DeltaVBody`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+      :Game Scenes: Editor Vab, Editor Sph
+
+   .. go:method:: VacuumDeltaV(ctx context.Context) (float32, error)
+
+      Total vacuum delta-v for the vessel, in :math:`\mathrm{m/s}`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+      :Game Scenes: Editor Vab, Editor Sph
+
+   .. go:method:: SeaLevelDeltaV(ctx context.Context) (float32, error)
+
+      Total sea-level delta-v for the vessel, in :math:`\mathrm{m/s}`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+      :Game Scenes: Editor Vab, Editor Sph
+
+   .. go:method:: BurnTime(ctx context.Context) (float32, error)
+
+      Total burn time for the vessel, in seconds.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+      :Game Scenes: Editor Vab, Editor Sph
+
+
+
+.. go:type:: SimulatedFlight
+
+   Used to simulate the vessel in the editor in flight. The counterpart of
+   :go:type:`~spacecenter.Flight`. All of the information returned by this class is given in
+   the reference frame passed to :go:meth:`~spacecenter.EditorVessel.Flight`, or in
+   :go:meth:`~spacecenter.SimulatedFlight.SurfaceReferenceFrame` if none was passed.
+   Obtained by calling :go:meth:`~spacecenter.EditorVessel.Flight`.
+
+   .. note::
+
+      The simulated attitude is set by :go:meth:`~spacecenter.SimulatedFlight.SurfaceReferenceFrame`, and belongs to
+      this object. The vessel is read from the editor on each call, so the object follows
+      every edit.
+
+   .. go:method:: SurfaceReferenceFrame(ctx context.Context) (ReferenceFrame, error)
+                  SetSurfaceReferenceFrame(ctx context.Context, value ReferenceFrame) error
+
+      The reference frame of the surface the vessel is simulated over. Its x-axis
+      points upwards, and gravity acts along the negative x-axis. Defaults to
+      :go:meth:`~spacecenter.EditorVessel.SurfaceReferenceFrame`.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~spacecenter.ReferenceFrame`
+      :Game Scenes: Editor Vab, Editor Sph
+
+
+      .. note::
+
+         Only the rotation of the frame is used. A frame created relative to
+         :go:meth:`~spacecenter.EditorVessel.ReferenceFrame` follows the vessel as it is edited.
+
+   .. go:method:: CenterOfMass(ctx context.Context) ([3]float64, error)
+
+      The position of the center of mass of the vessel,
+      in the reference frame :go:type:`~spacecenter.ReferenceFrame`
+
+      :Property: Read-only, cannot be set
+      :returns: The position as a vector.
+      :rtype: ``[3]float64``
+      :Game Scenes: Editor Vab, Editor Sph
+
+   .. go:method:: Rotation(ctx context.Context) ([4]float64, error)
+
+      The rotation of the vessel, in the reference frame :go:type:`~spacecenter.ReferenceFrame`
+
+      :Property: Read-only, cannot be set
+      :returns: The rotation as a quaternion of the form ``(x, y, z, w)``.
+      :rtype: ``[4]float64``
+      :Game Scenes: Editor Vab, Editor Sph
+
+   .. go:method:: Direction(ctx context.Context) ([3]float64, error)
+
+      The direction that the vessel is pointing in,
+      in the reference frame :go:type:`~spacecenter.ReferenceFrame`.
+
+      :Property: Read-only, cannot be set
+      :returns: The direction as a unit vector.
+      :rtype: ``[3]float64``
+      :Game Scenes: Editor Vab, Editor Sph
+
+   .. go:method:: Pitch(ctx context.Context) (float32, error)
+
+      The pitch of the vessel relative to the horizon, in degrees.
+      A value between -90° and +90°.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+      :Game Scenes: Editor Vab, Editor Sph
+
+
+      .. note::
+
+         An absolute Euler angle, ill-conditioned when the vessel points near vertical (a pitch
+         near -90° or +90°). For an always-defined attitude use :go:meth:`~spacecenter.SimulatedFlight.Rotation` or
+         :go:meth:`~spacecenter.SimulatedFlight.Direction`.
+
+   .. go:method:: Roll(ctx context.Context) (float32, error)
+
+      The roll of the vessel relative to the horizon, in degrees.
+      A value between -180° and +180°.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+      :Game Scenes: Editor Vab, Editor Sph
+
+
+      .. note::
+
+         An absolute Euler angle, ill-conditioned when the vessel points near vertical (a pitch
+         near -90° or +90°). For an always-defined attitude use :go:meth:`~spacecenter.SimulatedFlight.Rotation`.
+
+   .. go:method:: Displacement(ctx context.Context) (float64, error)
+
+      The volume of water the vessel displaces when fully submerged, in
+      :math:`\mathrm{m^{3}}`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+      :Game Scenes: Editor Vab, Editor Sph
+
+   .. go:method:: FullySubmergedCenterOfBuoyancy(ctx context.Context) (*[3]float64, error)
+
+      The point the buoyant force acts through with the vessel fully submerged, in
+      reference frame :go:type:`~spacecenter.ReferenceFrame`. Returns ``nil`` if no part of
+      the vessel displaces any water.
+
+      :Property: Read-only, cannot be set
+      :returns: The position as a vector.
+      :rtype: ``*[3]float64``
+      :Game Scenes: Editor Vab, Editor Sph
+
+
+      .. note::
+
+         A hull at rest carries this on the same vertical line as
+         :go:meth:`~spacecenter.SimulatedFlight.CenterOfMass`.
+
+   .. go:method:: BuoyantForceAt(ctx context.Context, density float64, gravity float64) (float64, error)
+
+      The buoyant force on the vessel when fully submerged in a fluid of the given
+      density, in Newtons.
+
+      :param density: The density of the fluid, in :math:`\mathrm{kg/m^{3}}`.
+      :param gravity: The acceleration due to gravity, in :math:`\mathrm{m/s^{2}}`.
+      :rtype: ``float64``
+      :Game Scenes: Editor Vab, Editor Sph
+
+   .. go:method:: BuoyantTorqueAt(ctx context.Context, density float64, gravity float64) ([3]float64, error)
+
+      The torque the buoyant force exerts about the vessel's center of mass when fully
+      submerged in a fluid of the given density, in reference frame
+      :go:type:`~spacecenter.ReferenceFrame`. Gravity acts along the negative x-axis of
+      :go:meth:`~spacecenter.SimulatedFlight.SurfaceReferenceFrame`.
+
+      :param density: The density of the fluid, in :math:`\mathrm{kg/m^{3}}`.
+      :param gravity: The acceleration due to gravity, in :math:`\mathrm{m/s^{2}}`.
+      :returns: A vector pointing along the axis of the torque, with its magnitude equal to the strength of the torque in :math:`\mathrm{N \cdot m}`.
+      :rtype: ``[3]float64``
+      :Game Scenes: Editor Vab, Editor Sph

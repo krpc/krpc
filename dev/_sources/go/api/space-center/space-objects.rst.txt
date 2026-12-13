@@ -1,0 +1,170 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: spacecenter
+   :no-index:
+
+Space Objects
+=============
+
+The following example tracks every asteroid and comet that the tracking station is not yet
+tracking:
+
+.. literalinclude:: /scripts/api/space-center/SpaceObjectsExample.go
+
+
+.. go:type:: SpaceObject
+
+   An asteroid or comet, and its tracking by the tracking station.
+   Obtained by calling :go:meth:`~spacecenter.Vessel.SpaceObject`.
+
+   .. go:method:: Vessel(ctx context.Context) (Vessel, error)
+
+      The vessel.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.Vessel`
+   
+
+   .. go:method:: Kind(ctx context.Context) (SpaceObjectKind, error)
+
+      Whether the space object is an asteroid or a comet.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.SpaceObjectKind`
+   
+
+   .. go:method:: SizeClass(ctx context.Context) (SpaceObjectSizeClass, error)
+
+      The size class.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.SpaceObjectSizeClass`
+   
+
+   .. go:method:: CometType(ctx context.Context) (*string, error)
+
+      The comet's orbit type, e.g. ``"short"``, or ``nil`` for an asteroid.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``*string``
+   
+
+   .. go:method:: Tracked(ctx context.Context) (bool, error)
+
+      Whether the tracking station is tracking the space object.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+      .. note::
+
+         The members of :go:type:`~spacecenter.Vessel`, such as its orbit, give the space object's
+         state while it is untracked too.
+
+   .. go:method:: StartTracking(ctx context.Context) error
+
+      Starts tracking the space object.
+
+   
+
+      .. note::
+
+         Throws an exception if the tracking station cannot yet track space objects.
+
+   .. go:method:: StopTracking(ctx context.Context) error
+
+      Stops tracking the space object.
+
+   
+
+      .. note::
+
+         The space object is lost after :go:meth:`~spacecenter.SpaceObject.TimeToSignalLoss`. Does nothing if
+         the space object is not tracked.
+
+   .. go:method:: SignalStrength(ctx context.Context) (float64, error)
+
+      The tracking station's signal strength, between 0 and 1.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: TimeToSignalLoss(ctx context.Context) (float64, error)
+
+      The time until an untracked space object is lost, in seconds, or ``NaN`` while it
+      is tracked.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+
+
+.. go:type:: SpaceObjectKind int32
+
+   The kind of a space object.
+   See :go:meth:`~spacecenter.SpaceObject.Kind`.
+
+
+.. go:const:: SpaceObjectKindAsteroid
+
+   An asteroid.
+
+
+.. go:const:: SpaceObjectKindComet
+
+   A comet.
+
+
+
+.. go:type:: SpaceObjectSizeClass int32
+
+   The size class of an asteroid or comet, from A for the smallest to I for the largest.
+   See :go:meth:`~spacecenter.SpaceObject.SizeClass`.
+
+
+.. go:const:: SpaceObjectSizeClassA
+
+   Class A, the smallest.
+
+
+.. go:const:: SpaceObjectSizeClassB
+
+   Class B.
+
+
+.. go:const:: SpaceObjectSizeClassC
+
+   Class C.
+
+
+.. go:const:: SpaceObjectSizeClassD
+
+   Class D.
+
+
+.. go:const:: SpaceObjectSizeClassE
+
+   Class E.
+
+
+.. go:const:: SpaceObjectSizeClassF
+
+   Class F.
+
+
+.. go:const:: SpaceObjectSizeClassG
+
+   Class G.
+
+
+.. go:const:: SpaceObjectSizeClassH
+
+   Class H.
+
+
+.. go:const:: SpaceObjectSizeClassI
+
+   Class I, the largest.

@@ -1,0 +1,104 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: trajectories
+   :no-index:
+
+Patch
+=====
+
+
+.. go:type:: Patch
+
+   A patch of the trajectory, at its position in :go:meth:`~trajectories.Service.Patches`.
+
+   .. note::
+
+      Trajectories computes the trajectory again as the vessel flies, and the patch reads
+      the latest one. Throws an exception if the trajectory has fewer patches.
+
+   .. go:method:: Position(ctx context.Context, referenceFrame spacecenter.ReferenceFrame) (*[3]float64, error)
+
+      The position of the impact, or ``nil`` without one.
+
+      :param referenceFrame: The reference frame for the position.
+      :rtype: ``*[3]float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         In a reference frame that rotates with :go:meth:`~trajectories.Patch.Body`, the position includes
+         the rotation of the body until the impact.
+
+   .. go:method:: Velocity(ctx context.Context, referenceFrame spacecenter.ReferenceFrame) (*[3]float64, error)
+
+      The velocity at the impact, or ``nil`` without one.
+
+      :param referenceFrame: The reference frame for the velocity.
+      :rtype: ``*[3]float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         In a reference frame that rotates with :go:meth:`~trajectories.Patch.Body`, the velocity includes
+         the rotation of the body until the impact.
+
+   .. go:method:: Body(ctx context.Context) (spacecenter.CelestialBody, error)
+
+      The celestial body that the patch is relative to.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.CelestialBody`
+      :Game Scenes: Flight
+
+   .. go:method:: StartUT(ctx context.Context) (float64, error)
+
+      The universal time at the start of the patch, in seconds.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: EndUT(ctx context.Context) (float64, error)
+
+      The universal time at the end of the patch, in seconds.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         For a patch that ends in an impact, this is the time of the impact.
+
+   .. go:method:: Atmospheric(ctx context.Context) (bool, error)
+
+      Whether the patch is inside an atmosphere.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: AtmosphericTrajectory(ctx context.Context, referenceFrame spacecenter.ReferenceFrame) (*[][4]float64, error)
+
+      The points of an atmospheric patch, or ``nil`` for a patch in space.
+
+      :param referenceFrame: The reference frame for the positions.
+      :rtype: ``*[][4]float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Each point is a tuple ``(ut, x, y, z)``. In a reference frame that rotates with
+         :go:meth:`~trajectories.Patch.Body`, the positions include the rotation of the body until each point.
+
+   .. go:method:: OrbitalTrajectory(ctx context.Context) (spacecenter.Orbit, error)
+
+      The orbit of a patch in space, or ``nil`` for an atmospheric patch.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.Orbit`
+      :Game Scenes: Flight

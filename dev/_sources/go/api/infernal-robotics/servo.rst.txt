@@ -1,0 +1,404 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: infernalrobotics
+   :no-index:
+
+Servo
+=====
+
+
+.. go:type:: Servo
+
+   Represents a servo. Obtained using
+   :go:meth:`~infernalrobotics.ServoGroup.Servos`,
+   :go:meth:`~infernalrobotics.ServoGroup.ServoWithName`,
+   :go:meth:`~infernalrobotics.Service.ServoWithName`
+   or :go:meth:`~infernalrobotics.Service.Servo`.
+
+   .. go:method:: Name(ctx context.Context) (string, error)
+                  SetName(ctx context.Context, value string) error
+
+      The name of the servo.
+
+      :Property: Can be read or written
+      :rtype: ``string``
+   
+
+   .. go:method:: UID(ctx context.Context) (uint32, error)
+
+      The unique identifier of the servo.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``uint32``
+   
+
+   .. go:method:: Part(ctx context.Context) (spacecenter.Part, error)
+
+      The part containing the servo.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.Part`
+   
+
+   .. go:method:: Mode(ctx context.Context) (ServoMode, error)
+
+      Whether the part acts as a servo or a rotor.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~infernalrobotics.ServoMode`
+   
+
+   .. go:method:: SetHighlight(ctx context.Context, value bool) error
+
+      Whether the servo should be highlighted in-game.
+
+      :Property: Write-only, cannot be read
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: Position(ctx context.Context) (float32, error)
+
+      The position of the servo.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+   .. go:method:: MinConfigPosition(ctx context.Context) (float32, error)
+
+      The minimum position of the servo, specified by the part configuration.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: MaxConfigPosition(ctx context.Context) (float32, error)
+
+      The maximum position of the servo, specified by the part configuration.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: MinPosition(ctx context.Context) (float32, error)
+                  SetMinPosition(ctx context.Context, value float32) error
+
+      The minimum position of the servo, specified by the in-game tweak menu.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+   
+
+   .. go:method:: MaxPosition(ctx context.Context) (float32, error)
+                  SetMaxPosition(ctx context.Context, value float32) error
+
+      The maximum position of the servo, specified by the in-game tweak menu.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+   
+
+   .. go:method:: ConfigSpeed(ctx context.Context) (float32, error)
+
+      The speed multiplier of the servo, specified by the part configuration.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: Speed(ctx context.Context) (float32, error)
+                  SetSpeed(ctx context.Context, value float32) error
+
+      The speed multiplier of the servo, specified by the in-game tweak menu.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+   
+
+   .. go:method:: CurrentSpeed(ctx context.Context) (float32, error)
+
+      The current speed at which the servo is moving.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+   .. go:method:: Acceleration(ctx context.Context) (float32, error)
+                  SetAcceleration(ctx context.Context, value float32) error
+
+      The current speed multiplier set in the UI.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+   
+
+   .. go:method:: IsMoving(ctx context.Context) (bool, error)
+
+      Whether the servo is moving.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: IsFreeMoving(ctx context.Context) (bool, error)
+
+      Whether the servo is freely moving.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: IsLocked(ctx context.Context) (bool, error)
+                  SetIsLocked(ctx context.Context, value bool) error
+
+      Whether the servo is locked.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+   
+
+   .. go:method:: IsAxisInverted(ctx context.Context) (bool, error)
+                  SetIsAxisInverted(ctx context.Context, value bool) error
+
+      Whether the servos axis is inverted.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+   
+
+   .. go:method:: TargetPosition(ctx context.Context) (float32, error)
+
+      The target position the servo is moving towards.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+   .. go:method:: TargetSpeed(ctx context.Context) (float32, error)
+
+      The target speed the servo is moving at.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+   .. go:method:: CommandedPosition(ctx context.Context) (float32, error)
+
+      The position the servo is currently being commanded to move to.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: DefaultPosition(ctx context.Context) (float32, error)
+
+      The default (built) position of the servo.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: ForceLimit(ctx context.Context) (float32, error)
+                  SetForceLimit(ctx context.Context, value float32) error
+
+      The force limit of the servo, as a percentage of the maximum force.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+   
+
+   .. go:method:: MaxForce(ctx context.Context) (float32, error)
+
+      The maximum force the servo can generate.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: MaxAcceleration(ctx context.Context) (float32, error)
+
+      The maximum acceleration the servo can achieve.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: MaxSpeed(ctx context.Context) (float32, error)
+
+      The maximum speed the servo can achieve.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: ElectricChargeRequired(ctx context.Context) (float32, error)
+
+      The rate at which the servo consumes electric charge, in :math:`\mathrm{units/s}`,
+      when moving.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: SpringPower(ctx context.Context) (float32, error)
+                  SetSpringPower(ctx context.Context, value float32) error
+
+      The strength of the servo's spring, when it has one.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+   
+
+   .. go:method:: DampingPower(ctx context.Context) (float32, error)
+                  SetDampingPower(ctx context.Context, value float32) error
+
+      The strength of the servo's damping.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+   
+
+   .. go:method:: RotorAcceleration(ctx context.Context) (float32, error)
+                  SetRotorAcceleration(ctx context.Context, value float32) error
+
+      The acceleration of the servo when operating as a rotor.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+   
+
+   .. go:method:: IsLimited(ctx context.Context) (bool, error)
+                  SetIsLimited(ctx context.Context, value bool) error
+
+      Whether the servo's range of movement is limited to the configured minimum and
+      maximum positions.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+   
+
+   .. go:method:: IsRotational(ctx context.Context) (bool, error)
+
+      Whether the servo moves rotationally (as opposed to linearly).
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: IsServo(ctx context.Context) (bool, error)
+
+      Whether the part is operating as a servo (rather than a rotor).
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: CanHaveLimits(ctx context.Context) (bool, error)
+
+      Whether the servo can have its range of movement limited.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: HasSpring(ctx context.Context) (bool, error)
+
+      Whether the servo has a spring.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: IsRunning(ctx context.Context) (bool, error)
+
+      Whether the servo is running, when operating as a rotor.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: PresetPositions(ctx context.Context) ([]float32, error)
+
+      The list of preset positions configured for the servo.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]float32``
+   
+
+   .. go:method:: MoveRight(ctx context.Context) error
+
+      Moves the servo to the right.
+
+      :Game Scenes: Flight
+
+   .. go:method:: MoveLeft(ctx context.Context) error
+
+      Moves the servo to the left.
+
+      :Game Scenes: Flight
+
+   .. go:method:: MoveCenter(ctx context.Context) error
+
+      Moves the servo to the center.
+
+   
+
+      .. note::
+
+         In the editor, the servo and its symmetry counterparts move at once.
+
+   .. go:method:: MoveTo(ctx context.Context, position float32, speed float32) error
+
+      Moves the servo to *position* and sets the
+      speed multiplier to *speed*.
+
+      :param position: The position to move the servo to.
+      :param speed: Speed multiplier for the movement.
+   
+
+      .. note::
+
+         In the editor, the servo and its symmetry counterparts move at once, and
+         *speed* is ignored.
+
+   .. go:method:: Stop(ctx context.Context) error
+
+      Stops the servo.
+
+      :Game Scenes: Flight
+
+   .. go:method:: AddPreset(ctx context.Context, position float32) error
+
+      Adds a preset position to the servo.
+
+      :param position: The position of the preset.
+   
+
+   .. go:method:: RemovePresetAt(ctx context.Context, index int32) error
+
+      Removes the preset position at the given index.
+
+      :param index: The index of the preset to remove.
+   
+
+   .. go:method:: SortPresets(ctx context.Context) error
+
+      Sorts the preset positions of the servo into ascending order.
+
+   
+
+
+
+.. go:type:: ServoMode int32
+
+   The mode a servo is operating in. See :go:meth:`~infernalrobotics.Servo.Mode`.
+
+
+.. go:const:: ServoModeServo
+
+   The part acts as a servo, driving towards a target position.
+
+
+.. go:const:: ServoModeRotor
+
+   The part acts as a rotor, spinning continuously.

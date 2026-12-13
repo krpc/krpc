@@ -1,0 +1,250 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: drawing
+   :no-index:
+
+Service
+=======
+
+
+.. go:package:: drawing
+
+.. go:type:: Service
+
+   Provides functionality for drawing objects in the flight scene, the map view, the editor
+   and the tracking station.
+
+   Made with ``New(conn)`` in package ``drawing``.
+
+   .. note::
+
+      For drawing and interacting with the user interface, see the UI service.
+      Objects drawn by a client are removed when that client disconnects.
+
+   .. go:method:: AddLine(ctx context.Context, start [3]float64, end [3]float64, referenceFrame spacecenter.ReferenceFrame, opts ...AddLineOption) (Line, error)
+
+      Draw a line in the scene.
+
+      :param start: Position of the start of the line.
+      :param end: Position of the end of the line.
+      :param referenceFrame: Reference frame that the positions are in.
+      :param visible: Whether the line is visible. Pass it with ``WithVisible``. Defaults to ``true``.
+      :rtype: :go:type:`~drawing.Line`
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. go:method:: AddDirection(ctx context.Context, direction [3]float64, referenceFrame spacecenter.ReferenceFrame, opts ...AddDirectionOption) (Line, error)
+
+      Draw a direction vector in the scene, starting from the origin of the given reference frame.
+
+      :param direction: Direction to draw the line in.
+      :param referenceFrame: Reference frame that the direction is in and defines the start position.
+      :param length: The length of the line. Pass it with ``WithLength``. Defaults to ``10.0``.
+      :param visible: Whether the line is visible. Pass it with ``WithVisible``. Defaults to ``true``.
+      :rtype: :go:type:`~drawing.Line`
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. go:method:: AddDirectionFromCom(ctx context.Context, direction [3]float64, referenceFrame spacecenter.ReferenceFrame, opts ...AddDirectionFromComOption) (Line, error)
+
+      Draw a direction vector in the scene, from the center of mass of the active vessel.
+
+      :param direction: Direction to draw the line in.
+      :param referenceFrame: Reference frame that the direction is in.
+      :param length: The length of the line. Pass it with ``WithLength``. Defaults to ``10.0``.
+      :param visible: Whether the line is visible. Pass it with ``WithVisible``. Defaults to ``true``.
+      :rtype: :go:type:`~drawing.Line`
+      :Game Scenes: Flight
+
+   .. go:method:: AddAxes(ctx context.Context, referenceFrame spacecenter.ReferenceFrame, opts ...AddAxesOption) ([]Line, error)
+
+      Draw the axes of a reference frame in the scene, as arrows from its origin.
+
+      :param referenceFrame: The reference frame.
+      :param length: The length of each axis. Pass it with ``WithLength``. Defaults to ``10.0``.
+      :param visible: Whether the axes are visible. Pass it with ``WithVisible``. Defaults to ``true``.
+      :returns: The lines for the x, y and z axes, colored red, green and blue.
+      :rtype: ``[]Line``
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. go:method:: AddPolygon(ctx context.Context, vertices [][3]float64, referenceFrame spacecenter.ReferenceFrame, opts ...AddPolygonOption) (Polygon, error)
+
+      Draw a polygon in the scene, defined by a list of vertices.
+
+      :param vertices: Vertices of the polygon.
+      :param referenceFrame: Reference frame that the vertices are in.
+      :param visible: Whether the polygon is visible. Pass it with ``WithVisible``. Defaults to ``true``.
+      :rtype: :go:type:`~drawing.Polygon`
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. go:method:: AddPolyline(ctx context.Context, vertices [][3]float64, referenceFrame spacecenter.ReferenceFrame, opts ...AddPolylineOption) (Polyline, error)
+
+      Draw an open line through a list of vertices in the scene.
+
+      :param vertices: Vertices of the line.
+      :param referenceFrame: Reference frame that the vertices are in.
+      :param visible: Whether the line is visible. Pass it with ``WithVisible``. Defaults to ``true``.
+      :rtype: :go:type:`~drawing.Polyline`
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. go:method:: AddCircle(ctx context.Context, center [3]float64, normal [3]float64, radius float64, referenceFrame spacecenter.ReferenceFrame, opts ...AddCircleOption) (Circle, error)
+
+      Draw a circle in the scene.
+
+      :param center: Position of the center of the circle.
+      :param normal: Normal of the plane of the circle.
+      :param radius: Radius of the circle, in meters.
+      :param referenceFrame: Reference frame that the position and normal are in.
+      :param visible: Whether the circle is visible. Pass it with ``WithVisible``. Defaults to ``true``.
+      :rtype: :go:type:`~drawing.Circle`
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+
+      .. note::
+
+         Throws an exception if the normal is zero.
+
+   .. go:method:: AddArc(ctx context.Context, center [3]float64, normal [3]float64, startDirection [3]float64, angle float64, radius float64, referenceFrame spacecenter.ReferenceFrame, opts ...AddArcOption) (Arc, error)
+
+      Draw an arc of a circle in the scene.
+
+      :param center: Position of the center of the arc.
+      :param normal: Normal of the plane of the arc.
+      :param startDirection: Direction from the center to the start of the arc.
+      :param angle: Angle of the arc, in radians.
+      :param radius: Radius of the arc, in meters.
+      :param referenceFrame: Reference frame that the position and directions are in.
+      :param visible: Whether the arc is visible. Pass it with ``WithVisible``. Defaults to ``true``.
+      :rtype: :go:type:`~drawing.Arc`
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+
+      .. note::
+
+         The arc turns counterclockwise about the normal, seen from the side it points to.
+         Throws an exception if the normal is zero, or the start direction is parallel to it.
+
+   .. go:method:: AddOrbit(ctx context.Context, orbit spacecenter.Orbit, opts ...AddOrbitOption) (OrbitPath, error)
+
+      Draw the path of an orbit in the scene.
+
+      :param orbit: The orbit.
+      :param visible: Whether the path is visible. Pass it with ``WithVisible``. Defaults to ``true``.
+      :rtype: :go:type:`~drawing.OrbitPath`
+      :Game Scenes: Flight, Tracking Station
+
+
+      .. note::
+
+         The path follows the orbit as it changes, and ends where the orbit leaves the
+         sphere of influence of its body.
+
+   .. go:method:: AddPoint(ctx context.Context, position [3]float64, referenceFrame spacecenter.ReferenceFrame, opts ...AddPointOption) (Point, error)
+
+      Draw a point in the scene, as a dot that keeps its size on screen.
+
+      :param position: Position of the point.
+      :param referenceFrame: Reference frame that the position is in.
+      :param visible: Whether the point is visible. Pass it with ``WithVisible``. Defaults to ``true``.
+      :rtype: :go:type:`~drawing.Point`
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. go:method:: AddBox(ctx context.Context, center [3]float64, size [3]float64, referenceFrame spacecenter.ReferenceFrame, opts ...AddBoxOption) (Box, error)
+
+      Draw the edges of a box in the scene.
+
+      :param center: Position of the center of the box.
+      :param size: Lengths of the sides of the box along its x, y and z axes, in meters.
+      :param referenceFrame: Reference frame that the position and rotation are in.
+      :param rotation: Rotation of the box, as a quaternion. Pass it with ``WithRotation``. Defaults to ``[4]float64{0.0, 0.0, 0.0, 1.0}``.
+      :param visible: Whether the box is visible. Pass it with ``WithVisible``. Defaults to ``true``.
+      :rtype: :go:type:`~drawing.Box`
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. go:method:: AddSphere(ctx context.Context, center [3]float64, radius float64, referenceFrame spacecenter.ReferenceFrame, opts ...AddSphereOption) (Sphere, error)
+
+      Draw a solid sphere in the scene.
+
+      :param center: Position of the center of the sphere.
+      :param radius: Radius of the sphere, in meters.
+      :param referenceFrame: Reference frame that the position is in.
+      :param visible: Whether the sphere is visible. Pass it with ``WithVisible``. Defaults to ``true``.
+      :rtype: :go:type:`~drawing.Sphere`
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. go:method:: AddText(ctx context.Context, text string, referenceFrame spacecenter.ReferenceFrame, position [3]float64, rotation [4]float64, opts ...AddTextOption) (Text, error)
+
+      Draw text in the scene.
+
+      :param text: The string to draw.
+      :param referenceFrame: Reference frame that the text position is in.
+      :param position: Position of the text.
+      :param rotation: Rotation of the text, as a quaternion.
+      :param visible: Whether the text is visible. Pass it with ``WithVisible``. Defaults to ``true``.
+      :rtype: :go:type:`~drawing.Text`
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. go:method:: AddNavballMarker(ctx context.Context, direction [3]float64, referenceFrame spacecenter.ReferenceFrame, opts ...AddNavballMarkerOption) (NavballMarker, error)
+
+      Draw a marker on the navball, pointing in the given direction.
+
+      :param direction: Direction that the marker points in.
+      :param referenceFrame: Reference frame that the direction is in.
+      :param visible: Whether the marker is visible. Pass it with ``WithVisible``. Defaults to ``true``.
+      :rtype: :go:type:`~drawing.NavballMarker`
+      :Game Scenes: Flight
+
+   .. go:method:: AddMapMarker(ctx context.Context, position [3]float64, referenceFrame spacecenter.ReferenceFrame, opts ...AddMapMarkerOption) (MapMarker, error)
+
+      Draw a marker in the map view, with one of the game's own map icons.
+
+      :param position: Position of the marker.
+      :param referenceFrame: Reference frame that the position is in.
+      :param icon: The icon that the marker is drawn with. Pass it with ``WithIcon``. Defaults to ``MapMarkerIconGeneric``.
+      :param caption: The caption shown when the mouse is over the marker. Pass it with ``WithCaption``. Defaults to ``""``.
+      :param visible: Whether the marker is visible. Pass it with ``WithVisible``. Defaults to ``true``.
+      :rtype: :go:type:`~drawing.MapMarker`
+      :Game Scenes: Flight, Tracking Station
+
+   .. go:method:: AddImage(ctx context.Context, data []byte) (Image, error)
+
+      Load an image that markers can be drawn with, from the contents of a PNG or JPEG
+      file. The transparency of a PNG image is kept.
+
+      :param data: The contents of the image file.
+      :rtype: :go:type:`~drawing.Image`
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+
+      .. note::
+
+         Throws an exception if the data is not a PNG or JPEG image.
+
+   .. go:method:: Clear(ctx context.Context, opts ...ClearOption) error
+
+      Remove all objects being drawn.
+
+      :param clientOnly: If true, only remove objects created by the calling client. Pass it with ``WithClientOnly``. Defaults to ``false``.
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+.. go:func:: WithCaption(value string) CaptionOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~drawing.Service.AddMapMarker`.
+
+.. go:func:: WithClientOnly(value bool) ClientOnlyOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~drawing.Service.Clear`.
+
+.. go:func:: WithIcon(value MapMarkerIcon) IconOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~drawing.Service.AddMapMarker`.
+
+.. go:func:: WithLength(value float32) LengthOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~drawing.Service.AddDirection`, :go:meth:`~drawing.Service.AddDirectionFromCom`, :go:meth:`~drawing.Service.AddAxes`.
+
+.. go:func:: WithRotation(value [4]float64) RotationOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~drawing.Service.AddBox`.
+
+.. go:func:: WithVisible(value bool) VisibleOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~drawing.Service.AddLine`, :go:meth:`~drawing.Service.AddDirection`, :go:meth:`~drawing.Service.AddDirectionFromCom`, :go:meth:`~drawing.Service.AddAxes`, :go:meth:`~drawing.Service.AddPolygon`, :go:meth:`~drawing.Service.AddPolyline`, :go:meth:`~drawing.Service.AddCircle`, :go:meth:`~drawing.Service.AddArc`, :go:meth:`~drawing.Service.AddOrbit`, :go:meth:`~drawing.Service.AddPoint`, :go:meth:`~drawing.Service.AddBox`, :go:meth:`~drawing.Service.AddSphere`, :go:meth:`~drawing.Service.AddText`, :go:meth:`~drawing.Service.AddNavballMarker`, :go:meth:`~drawing.Service.AddMapMarker`.

@@ -1,0 +1,130 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: ui
+   :no-index:
+
+Layout
+======
+
+
+.. go:type:: Layout
+
+   Arranges the elements of a panel automatically, so that they do not have to be
+   positioned one by one. See :go:meth:`~ui.Panel.AddHorizontalLayout`,
+   :go:meth:`~ui.Panel.AddVerticalLayout` and :go:meth:`~ui.Panel.AddGridLayout`.
+
+   .. go:method:: Spacing(ctx context.Context) (float32, error)
+                  SetSpacing(ctx context.Context, value float32) error
+
+      The gap left between the elements, in pixels. A grid layout uses it in both
+      directions.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+   
+
+   .. go:method:: Padding(ctx context.Context) (Padding, error)
+                  SetPadding(ctx context.Context, value Padding) error
+
+      The gap left inside the edges of the panel.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~ui.Padding`
+   
+
+   .. go:method:: ChildAlignment(ctx context.Context) (TextAnchor, error)
+                  SetChildAlignment(ctx context.Context, value TextAnchor) error
+
+      Where the elements are placed within the space the layout has to fill.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~ui.TextAnchor`
+   
+
+   .. go:method:: CellSize(ctx context.Context) ([2]float64, error)
+                  SetCellSize(ctx context.Context, value [2]float64) error
+
+      The size of each cell of a grid layout, in pixels.
+
+      :Property: Can be read or written
+      :rtype: ``[2]float64``
+   
+
+      .. note::
+
+         Only applies to a grid layout. Throws an exception for the other layouts, whose
+         elements are sized individually using their layout elements.
+
+   .. go:method:: Constraint(ctx context.Context) (GridConstraint, error)
+                  SetConstraint(ctx context.Context, value GridConstraint) error
+
+      What fixes the shape of a grid layout.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~ui.GridConstraint`
+   
+
+      .. note::
+
+         Only applies to a grid layout. Throws an exception for the other layouts.
+
+   .. go:method:: ConstraintCount(ctx context.Context) (int32, error)
+                  SetConstraintCount(ctx context.Context, value int32) error
+
+      The number of columns or rows that :go:meth:`~ui.Layout.Constraint` fixes, ignored when
+      the constraint is :go:const:`~ui.GridConstraintFlexible`.
+
+      :Property: Can be read or written
+      :rtype: ``int32``
+   
+
+      .. note::
+
+         Only applies to a grid layout. Throws an exception for the other layouts.
+
+
+
+.. go:type:: Padding struct
+
+   The gap left inside each edge of a layout, in whole pixels.
+
+   .. note::
+
+      See :go:meth:`~ui.Layout.Padding`.
+
+
+   .. go:field:: Left int32
+
+      The gap inside the left edge.
+
+   .. go:field:: Right int32
+
+      The gap inside the right edge.
+
+   .. go:field:: Top int32
+
+      The gap inside the top edge.
+
+   .. go:field:: Bottom int32
+
+      The gap inside the bottom edge.
+
+
+.. go:type:: GridConstraint int32
+
+   What fixes the shape of a grid layout.
+
+
+.. go:const:: GridConstraintFlexible
+
+   Fit as many columns and rows as the size of the panel allows.
+
+
+.. go:const:: GridConstraintFixedColumnCount
+
+   Use a fixed number of columns, and as many rows as are needed.
+
+
+.. go:const:: GridConstraintFixedRowCount
+
+   Use a fixed number of rows, and as many columns as are needed.

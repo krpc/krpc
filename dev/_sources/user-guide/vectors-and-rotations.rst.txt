@@ -50,6 +50,12 @@ vessel:
       .. literalinclude:: /scripts/user-guide/vectors-and-rotations/Vector3.js
          :language: javascript
 
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/user-guide/vectors-and-rotations/Vector3.go
+         :language: go
+         :end-before: // The value of a call, exiting on an error
+
 A position is in meters and a velocity in meters per second. A direction is a unit vector.
 
 .. _user-guide-handedness:
@@ -111,6 +117,12 @@ A rotation is a unit quaternion, a 4-tuple ``(x, y, z, w)``. The rotation that d
 
       .. literalinclude:: /scripts/user-guide/vectors-and-rotations/Quaternion.js
          :language: javascript
+
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/user-guide/vectors-and-rotations/Quaternion.go
+         :language: go
+         :end-before: // The value of a call, exiting on an error
 
 The rotation of an object takes the axes of the reference frame onto the axes of the object. The y
 axis of a vessel points out of its nose. So rotating ``(0, 1, 0)`` by ``Vessel.Rotation`` gives
@@ -185,6 +197,14 @@ and its prograde direction:
 
       .. literalinclude:: /scripts/user-guide/vectors-and-rotations/AngleToPrograde.js
          :language: javascript
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/user-guide/vectors-and-rotations/AngleToPrograde.go
+         :language: go
          :start-after: [docs]
          :end-before: [/docs]
          :dedent:

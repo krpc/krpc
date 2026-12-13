@@ -1,0 +1,56 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: ui
+   :no-index:
+
+Layout Element
+==============
+
+
+.. go:type:: LayoutElement
+
+   How much space a user interface element asks a :go:type:`~ui.Layout` for.
+
+   .. note::
+
+      A layout gives every element its minimum size first. Any space left over is shared
+      out to bring elements up to their preferred size, and anything still left over is
+      shared between the elements with a flexible size, in proportion to it.
+
+   .. go:method:: MinSize(ctx context.Context) ([2]float64, error)
+                  SetMinSize(ctx context.Context, value [2]float64) error
+
+      The smallest size the element can be given, in pixels. A negative value in either
+      direction leaves that direction unconstrained.
+
+      :Property: Can be read or written
+      :rtype: ``[2]float64``
+   
+
+   .. go:method:: PreferredSize(ctx context.Context) ([2]float64, error)
+                  SetPreferredSize(ctx context.Context, value [2]float64) error
+
+      The size the element asks for, in pixels. A negative value in either direction
+      leaves that direction unconstrained.
+
+      :Property: Can be read or written
+      :rtype: ``[2]float64``
+   
+
+   .. go:method:: FlexibleSize(ctx context.Context) ([2]float64, error)
+                  SetFlexibleSize(ctx context.Context, value [2]float64) error
+
+      The share the element takes of the space left over once every element has its
+      preferred size. A negative value in either direction takes no share.
+
+      :Property: Can be read or written
+      :rtype: ``[2]float64``
+   
+
+   .. go:method:: IgnoreLayout(ctx context.Context) (bool, error)
+                  SetIgnoreLayout(ctx context.Context, value bool) error
+
+      Whether the layout leaves the element out and lets it be positioned by hand.
+
+      :Property: Can be read or written
+      :rtype: ``bool``

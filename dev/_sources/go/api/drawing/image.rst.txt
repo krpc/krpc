@@ -1,0 +1,39 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: drawing
+   :no-index:
+
+Image
+=====
+
+
+.. go:type:: Image
+
+   An image that markers can be drawn with. Created using :go:meth:`~drawing.Service.AddImage`.
+
+   .. note::
+
+      An image is kept across scene changes, until it is removed or the client that
+      created it disconnects.
+
+   .. go:method:: Width(ctx context.Context) (int32, error)
+
+      The width of the image, in pixels.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``int32``
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. go:method:: Height(ctx context.Context) (int32, error)
+
+      The height of the image, in pixels.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``int32``
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. go:method:: Remove(ctx context.Context) error
+
+      Remove the image. A marker drawn with it goes back to its own icon.
+
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph

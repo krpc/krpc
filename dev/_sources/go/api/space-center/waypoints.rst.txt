@@ -1,0 +1,219 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: spacecenter
+   :no-index:
+
+Waypoints
+=========
+
+
+.. go:type:: WaypointManager
+
+   Waypoints are the location markers you can see on the map view showing you where contracts are targeted for.
+   With this structure, you can obtain coordinate data for the locations of these waypoints.
+   Obtained by calling :go:meth:`~spacecenter.Service.WaypointManager`.
+
+   .. go:method:: Waypoints(ctx context.Context) ([]Waypoint, error)
+
+      A list of all existing waypoints.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Waypoint``
+   
+
+   .. go:method:: AddWaypoint(ctx context.Context, latitude float64, longitude float64, body CelestialBody, name string) (Waypoint, error)
+
+      Creates a waypoint at the given position at ground level, and returns a
+      :go:type:`~spacecenter.Waypoint` object that can be used to modify it.
+
+      :param latitude: Latitude of the waypoint.
+      :param longitude: Longitude of the waypoint.
+      :param body: Celestial body the waypoint is attached to.
+      :param name: Name of the waypoint.
+      :rtype: :go:type:`~spacecenter.Waypoint`
+   
+
+   .. go:method:: AddWaypointAtAltitude(ctx context.Context, latitude float64, longitude float64, altitude float64, body CelestialBody, name string) (Waypoint, error)
+
+      Creates a waypoint at the given position and altitude, and returns a
+      :go:type:`~spacecenter.Waypoint` object that can be used to modify it.
+
+      :param latitude: Latitude of the waypoint.
+      :param longitude: Longitude of the waypoint.
+      :param altitude: Altitude (above sea level) of the waypoint.
+      :param body: Celestial body the waypoint is attached to.
+      :param name: Name of the waypoint.
+      :rtype: :go:type:`~spacecenter.Waypoint`
+   
+
+   .. go:method:: Colors(ctx context.Context) (map[string]int32, error)
+
+      An example map of known color - seed pairs.
+      Any other integers may be used as seed.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``map[string]int32``
+   
+
+   .. go:method:: Icons(ctx context.Context) ([]string, error)
+
+      Returns all available icons (from "GameData/Squad/Contracts/Icons/").
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]string``
+   
+
+
+
+.. go:type:: Waypoint
+
+   Represents a waypoint. Can be created using :go:meth:`~spacecenter.WaypointManager.AddWaypoint`.
+
+   .. go:method:: Body(ctx context.Context) (CelestialBody, error)
+                  SetBody(ctx context.Context, value CelestialBody) error
+
+      The celestial body the waypoint is attached to.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~spacecenter.CelestialBody`
+      :Game Scenes: Flight
+
+   .. go:method:: Name(ctx context.Context) (string, error)
+                  SetName(ctx context.Context, value string) error
+
+      The name of the waypoint as it appears on the map and the contract.
+
+      :Property: Can be read or written
+      :rtype: ``string``
+      :Game Scenes: Flight
+
+   .. go:method:: Color(ctx context.Context) (int32, error)
+                  SetColor(ctx context.Context, value int32) error
+
+      The seed of the icon color. See :go:meth:`~spacecenter.WaypointManager.Colors` for example colors.
+
+      :Property: Can be read or written
+      :rtype: ``int32``
+      :Game Scenes: Flight
+
+   .. go:method:: Icon(ctx context.Context) (string, error)
+                  SetIcon(ctx context.Context, value string) error
+
+      The icon of the waypoint.
+
+      :Property: Can be read or written
+      :rtype: ``string``
+      :Game Scenes: Flight
+
+   .. go:method:: Latitude(ctx context.Context) (float64, error)
+                  SetLatitude(ctx context.Context, value float64) error
+
+      The latitude of the waypoint.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: Longitude(ctx context.Context) (float64, error)
+                  SetLongitude(ctx context.Context, value float64) error
+
+      The longitude of the waypoint.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: MeanAltitude(ctx context.Context) (float64, error)
+                  SetMeanAltitude(ctx context.Context, value float64) error
+
+      The altitude of the waypoint above sea level, in meters.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: SurfaceAltitude(ctx context.Context) (float64, error)
+                  SetSurfaceAltitude(ctx context.Context, value float64) error
+
+      The altitude of the waypoint above the surface of the body or sea level,
+      whichever is closer, in meters.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: BedrockAltitude(ctx context.Context) (float64, error)
+                  SetBedrockAltitude(ctx context.Context, value float64) error
+
+      The altitude of the waypoint above the surface of the body, in meters.
+      When over water, this is the altitude above the sea floor.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: NearSurface(ctx context.Context) (bool, error)
+
+      ``true`` if the waypoint is near to the surface of a body.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: Grounded(ctx context.Context) (bool, error)
+
+      ``true`` if the waypoint is attached to the ground.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: Index(ctx context.Context) (int32, error)
+
+      The integer index of this waypoint within its cluster of sibling waypoints.
+      In other words, when you have a cluster of waypoints called "Somewhere Alpha",
+      "Somewhere Beta" and "Somewhere Gamma", the alpha site has index 0, the beta
+      site has index 1 and the gamma site has index 2.
+      When :go:meth:`~spacecenter.Waypoint.Clustered` is ``false``, this is zero.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``int32``
+      :Game Scenes: Flight
+
+   .. go:method:: Clustered(ctx context.Context) (bool, error)
+
+      ``true`` if this waypoint is part of a set of clustered waypoints with greek letter
+      names appended (Alpha, Beta, Gamma, etc).
+      If ``true``, there is a one-to-one correspondence with the greek letter name and
+      the :go:meth:`~spacecenter.Waypoint.Index`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: HasContract(ctx context.Context) (bool, error)
+
+      Whether the waypoint belongs to a contract.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: Contract(ctx context.Context) (Contract, error)
+
+      The associated contract.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.Contract`
+      :Game Scenes: Flight
+
+   .. go:method:: Remove(ctx context.Context) error
+
+      Removes the waypoint.
+
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Any further use of this object throws an exception.

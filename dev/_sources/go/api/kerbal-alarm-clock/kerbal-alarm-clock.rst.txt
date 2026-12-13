@@ -1,0 +1,60 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: kerbalalarmclock
+   :no-index:
+
+Service
+=======
+
+
+.. go:package:: kerbalalarmclock
+
+.. go:type:: Service
+
+   Provides functionality to interact with Kerbal Alarm Clock.
+
+   Made with ``New(conn)`` in package ``kerbalalarmclock``.
+
+   .. go:method:: Available(ctx context.Context) (bool, error)
+
+      Whether Kerbal Alarm Clock is available.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: Alarms(ctx context.Context) ([]Alarm, error)
+
+      A list of all the alarms.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Alarm``
+      :Game Scenes: Space Center, Flight, Tracking Station, Editor Vab, Editor Sph, Astronaut Complex, Mission Control, Research And Development, Administration
+
+   .. go:method:: AlarmWithName(ctx context.Context, name string) (Alarm, error)
+
+      Get the alarm with the given *name*, or ``nil``
+      if no alarms have that name. If more than one alarm has the name,
+      only returns one of them.
+
+      :param name: Name of the alarm to search for.
+      :rtype: :go:type:`~kerbalalarmclock.Alarm`
+      :Game Scenes: Space Center, Flight, Tracking Station, Editor Vab, Editor Sph, Astronaut Complex, Mission Control, Research And Development, Administration
+
+   .. go:method:: AlarmsWithType(ctx context.Context, type_ AlarmType) ([]Alarm, error)
+
+      Get a list of alarms of the specified *type_*.
+
+      :param type_: Type of alarm to return.
+      :rtype: ``[]Alarm``
+      :Game Scenes: Space Center, Flight, Tracking Station, Editor Vab, Editor Sph, Astronaut Complex, Mission Control, Research And Development, Administration
+
+   .. go:method:: CreateAlarm(ctx context.Context, type_ AlarmType, name string, ut float64) (Alarm, error)
+
+      Create a new alarm and return it.
+
+      :param type_: Type of the new alarm.
+      :param name: Name of the new alarm.
+      :param ut: Time at which the new alarm should trigger.
+      :rtype: :go:type:`~kerbalalarmclock.Alarm`
+      :Game Scenes: Space Center, Flight, Tracking Station, Editor Vab, Editor Sph, Astronaut Complex, Mission Control, Research And Development, Administration

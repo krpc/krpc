@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/lua.css" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=339f8dbc" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=7abfd983" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -505,6 +505,7 @@
 <li class="toctree-l2"><a class="reference internal" href="client-design/java.html">Java Client Design</a></li>
 <li class="toctree-l2"><a class="reference internal" href="client-design/lua.html">Lua Client Design</a></li>
 <li class="toctree-l2"><a class="reference internal" href="client-design/js.html">JavaScript Client Design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="client-design/go.html">Go Client Design</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="client-spec.html">Client Specification</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -645,6 +646,11 @@ lists where it departs from this page.</p>
 <td><p>Single, with calls in flight at once</p></td>
 <td><p>Yes</p></td>
 <td><p>Dynamic, with generated declarations</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="client-design/go.html"><span class="doc">Go</span></a></p></td>
+<td><p>Goroutines, with calls in flight at once</p></td>
+<td><p>Yes</p></td>
+<td><p>Pre-generated</p></td>
 </tr>
 </tbody>
 </table>
@@ -821,6 +827,7 @@ macros, such as <code class="docutils literal notranslate"><span class="pre">Err
 <th class="head"><p>Python</p></th>
 <th class="head"><p>Lua</p></th>
 <th class="head"><p>JavaScript</p></th>
+<th class="head"><p>Go</p></th>
 </tr>
 </thead>
 <tbody>
@@ -832,8 +839,10 @@ macros, such as <code class="docutils literal notranslate"><span class="pre">Err
 <td><p>snake attribute, lower module</p></td>
 <td><p>snake</p></td>
 <td><p>lowerCamel</p></td>
+<td><p>UpperCamel <code class="docutils literal notranslate"><span class="pre">Service</span></code> type, lower package</p></td>
 </tr>
 <tr class="row-odd"><td><p>Type</p></td>
+<td><p>UpperCamel</p></td>
 <td><p>UpperCamel</p></td>
 <td><p>UpperCamel</p></td>
 <td><p>UpperCamel</p></td>
@@ -850,6 +859,7 @@ macros, such as <code class="docutils literal notranslate"><span class="pre">Err
 <td><p>snake</p></td>
 <td><p>snake</p></td>
 <td><p>lowerCamel</p></td>
+<td><p>UpperCamel</p></td>
 </tr>
 <tr class="row-odd"><td><p>Property</p></td>
 <td><p>UpperCamel</p></td>
@@ -859,6 +869,7 @@ macros, such as <code class="docutils literal notranslate"><span class="pre">Err
 <td><p>snake</p></td>
 <td><p>snake</p></td>
 <td><p>Accessors</p></td>
+<td><p>UpperCamel, and <code class="docutils literal notranslate"><span class="pre">Set</span></code> and UpperCamel</p></td>
 </tr>
 <tr class="row-even"><td><p>Enumeration value</p></td>
 <td><p>UpperCamel</p></td>
@@ -868,6 +879,7 @@ macros, such as <code class="docutils literal notranslate"><span class="pre">Err
 <td><p>snake</p></td>
 <td><p>snake</p></td>
 <td><p>lowerCamel</p></td>
+<td><p>UpperCamel, after the enumeration’s name</p></td>
 </tr>
 <tr class="row-odd"><td><p>Structure field</p></td>
 <td><p>UpperCamel, and lowerCamel constructor parameter</p></td>
@@ -877,6 +889,7 @@ macros, such as <code class="docutils literal notranslate"><span class="pre">Err
 <td><p>snake</p></td>
 <td><p>snake</p></td>
 <td><p>lowerCamel</p></td>
+<td><p>UpperCamel</p></td>
 </tr>
 <tr class="row-even"><td><p>Parameter</p></td>
 <td><p>As written</p></td>
@@ -886,11 +899,13 @@ macros, such as <code class="docutils literal notranslate"><span class="pre">Err
 <td><p>snake</p></td>
 <td><p>snake</p></td>
 <td><p>lowerCamel</p></td>
+<td><p>lowerCamel</p></td>
 </tr>
 <tr class="row-odd"><td><p>Exception</p></td>
 <td><p>UpperCamel</p></td>
 <td><p>UpperCamel</p></td>
 <td><p>UPPER, in a macro</p></td>
+<td><p>UpperCamel</p></td>
 <td><p>UpperCamel</p></td>
 <td><p>UpperCamel</p></td>
 <td><p>UpperCamel</p></td>
@@ -910,9 +925,10 @@ it gets a call as a value, such as to use in an expression. The clients do this 
 <code class="docutils literal notranslate"><span class="pre">get_call</span></code> or their equivalents. It takes any property or method, and works out the procedure
 at run time. Lua has only <code class="docutils literal notranslate"><span class="pre">get_call</span></code>, as it has no streams. Python’s, C#’s and JavaScript’s take
 a lambda of the call.</p></li>
-<li><p>C++ and C-nano cannot look up a method at run time. Their generated stubs instead have an extra
-function for each procedure, ending in <code class="docutils literal notranslate"><span class="pre">_call</span></code>. In C++ it returns a typed <code class="docutils literal notranslate"><span class="pre">Call&lt;T&gt;</span></code>, whose
-<code class="docutils literal notranslate"><span class="pre">stream()</span></code> adds the stream. C-nano has no streams, so its <code class="docutils literal notranslate"><span class="pre">_call</span></code> builds the message alone.</p></li>
+<li><p>C++, C-nano and Go cannot look up a method at run time. Their generated stubs instead have an
+extra function for each procedure. C++ adds one ending in <code class="docutils literal notranslate"><span class="pre">_call</span></code>, which returns a typed
+<code class="docutils literal notranslate"><span class="pre">Call&lt;T&gt;</span></code> whose <code class="docutils literal notranslate"><span class="pre">stream()</span></code> adds the stream. C-nano has no streams, so its <code class="docutils literal notranslate"><span class="pre">_call</span></code> builds
+the message alone. Go adds one ending in <code class="docutils literal notranslate"><span class="pre">Call</span></code>, which <code class="docutils literal notranslate"><span class="pre">krpc.AddStream</span></code> takes.</p></li>
 </ul>
 <p>For the <code class="docutils literal notranslate"><span class="pre">MeanAltitude</span></code> property of a <code class="docutils literal notranslate"><span class="pre">Flight</span></code> object:</p>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -951,6 +967,10 @@ function for each procedure, ending in <code class="docutils literal notranslate
 <td><p><code class="docutils literal notranslate"><span class="pre">conn.addStream(()</span> <span class="pre">=&gt;</span> <span class="pre">flight.getMeanAltitude())</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">conn.getCall(()</span> <span class="pre">=&gt;</span> <span class="pre">flight.getMeanAltitude())</span></code></p></td>
 </tr>
+<tr class="row-odd"><td><p>Go</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">krpc.AddStream(ctx,</span> <span class="pre">flight.MeanAltitudeCall())</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">flight.MeanAltitudeCall()</span></code></p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -959,7 +979,8 @@ assign. C# names the property and the value with <code class="docutils literal n
 <span class="pre">0.1f)</span></code>, and streams it with <code class="docutils literal notranslate"><span class="pre">connection.AddSetStream</span> <span class="pre">(()</span> <span class="pre">=&gt;</span> <span class="pre">control.Pitch,</span> <span class="pre">0.1f)</span></code>.</p>
 <p>In Python, C#, Java and JavaScript, the stream runs on the connection the method is called on,
 whichever connection the object came from. In C++, it runs on the object’s client, or for a
-static method the client passed to it.</p>
+static method the client passed to it. Go’s runs on the call’s connection, which works the same
+way.</p>
 </section>
 <section id="call-templates">
 <h2>Call Templates<a class="headerlink" href="#call-templates" title="Link to this heading">#</a></h2>
@@ -1000,6 +1021,9 @@ without a lookup at run time generates a function per member, as for the procedu
 <tr class="row-even"><td><p>JavaScript</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">conn.getCallTemplate(Engine.prototype.getHasFuel)</span></code></p></td>
 </tr>
+<tr class="row-odd"><td><p>Go</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">spacecenter.EngineHasFuelCallTemplate()</span></code></p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -1020,12 +1044,15 @@ Java method reference and a C++ member pointer carry no name.</p>
 method runs on the connection of the service the class is reached through.</p></li>
 <li><p>In C#, Java and C++ a class is a type. The connection is the static method’s first argument. In
 C-nano, every function takes the connection first.</p></li>
+<li><p>In Go a static method is a function of the service’s package, named after its class, such as
+<code class="docutils literal notranslate"><span class="pre">OrbitReferencePlaneDirection</span></code>. It takes the connection after the context.</p></li>
 </ul>
 <p>A stream or call of a static method never takes the connection a second time. In C# and Java, a
 stream runs on the connection its <code class="docutils literal notranslate"><span class="pre">AddStream</span></code> is called on, and the connection named in the call
 is not used. A <code class="docutils literal notranslate"><span class="pre">Call</span></code> in C# and Java holds no connection.</p>
-<p>C#, Java and C++ also generate <code class="docutils literal notranslate"><span class="pre">Bind</span></code> on each class with static methods. It returns a <code class="docutils literal notranslate"><span class="pre">Bound</span></code>
-object holding the connection, with each static method minus that parameter. It is the counterpart
+<p>C#, Java, C++ and Go also generate <code class="docutils literal notranslate"><span class="pre">Bind</span></code> on each class with static methods, <code class="docutils literal notranslate"><span class="pre">Bind&lt;Class&gt;</span></code> in
+Go. It returns a <code class="docutils literal notranslate"><span class="pre">Bound</span></code> object, a <code class="docutils literal notranslate"><span class="pre">&lt;Class&gt;Bound</span></code> in Go, holding the connection, with each
+static method minus that parameter. It is the counterpart
 of <code class="docutils literal notranslate"><span class="pre">conn.krpc.Expression</span></code> in Python, and shortens an expression tree that passes the connection
 at every node. The <code class="docutils literal notranslate"><span class="pre">Bound</span></code> methods carry the RPC attribute of the static method, so a C# lambda
 or a Java <code class="docutils literal notranslate"><span class="pre">addStream</span></code> takes them as it takes a service’s methods. A C++ <code class="docutils literal notranslate"><span class="pre">Bound</span></code> is a shorthand
@@ -1039,9 +1066,10 @@ another service. Each class also has a procedure for every instance member it in
 <code class="docutils literal notranslate"><span class="pre">Circle_get_Name</span></code> for the <code class="docutils literal notranslate"><span class="pre">Name</span></code> property <code class="docutils literal notranslate"><span class="pre">Circle</span></code> inherits from <code class="docutils literal notranslate"><span class="pre">Shape</span></code>. An extension
 member of a base, added from outside the base’s service, has a procedure of the base alone.</p>
 <ul class="simple">
-<li><p>Python, C#, C++, Java, Lua and JavaScript derive each class from its base. A class leaves out
-the members its bases declare, so an inherited member calls the procedure of the class that
-declares it. A member matches by name, as a service cannot override or hide a member of a base.</p></li>
+<li><p>Python, C#, C++, Java, Lua and JavaScript derive each class from its base, and in Go a class
+embeds its base. A class leaves out the members its bases declare, so an inherited member calls
+the procedure of the class that declares it. A member matches by name, as a service cannot
+override or hide a member of a base.</p></li>
 <li><p>C-nano has no classes, so it keeps a function for every procedure. A function of a base class
 takes an object of a derived class, as an object is its id. The HTTP gateway does the same with
 its paths. Their API pages list every function or path, and mark each one a class has for an
@@ -1052,13 +1080,14 @@ wrong class.</p></li>
 <li><p>A static method belongs to the class that declares it, and calls that class’s procedure. Its
 name differs from those of the static methods of the bases, which the scanner checks.</p></li>
 <li><p>A member a deprecated class inherits warns as a member of that class. Python, Lua and
-JavaScript wrap it in the derived class. In C#, C++ and Java the member is the base’s, so only
-a use of the class’s name warns. C-nano warns from the function the class has for it.</p></li>
+JavaScript wrap it in the derived class. In C#, C++, Java and Go the member is the base’s, so
+only a use of the class’s name warns. C-nano warns from the function the class has for it.</p></li>
 <li><p>An object returned as its base class equals the object returned as its own class.</p></li>
 <li><p>An object returned as its base class is an object of its own class, as
 <a class="reference internal" href="communication-protocols/messages.html#communication-protocol-proxy-objects"><span class="std std-ref">Proxy Objects</span></a> describes. A client finds the class by its ids: Python,
 Lua and JavaScript in the service definitions, C# in the attributes of its generated classes,
-Java through a <code class="docutils literal notranslate"><span class="pre">ServiceLoader</span></code> index, and C++ in a registry its generated headers fill.
+Java through a <code class="docutils literal notranslate"><span class="pre">ServiceLoader</span></code> index, C++ in a registry its generated headers fill, and Go in
+a registry its generated packages fill.
 C-nano has no classes, and reads the ids without using them. A class that does not derive from
 the declared class is an error, as it shows a fault in the server or the client.</p></li>
 <li><p>A client skips a field of the <code class="docutils literal notranslate"><span class="pre">Object</span></code> message it does not know, so a later server can add
@@ -1066,8 +1095,9 @@ one.</p></li>
 <li><p>A server side function in Python, C# or JavaScript casts a captured object to the class the
 client holds it as. The server types a <code class="docutils literal notranslate"><span class="pre">ConstantObject</span></code> by the object’s own class, which can
 differ. A test of an unrelated class is then false, as it is on the client.</p></li>
-<li><p>A C++ object is a value of its declared class, and keeps the ids of its own class.
-<code class="docutils literal notranslate"><span class="pre">krpc::is_a</span></code> tests them, and <code class="docutils literal notranslate"><span class="pre">krpc::cast</span></code> converts the object to a derived class.</p></li>
+<li><p>A C++ or Go object is a value of its declared class, and keeps its own class.
+<code class="docutils literal notranslate"><span class="pre">krpc::is_a</span></code> tests it, and <code class="docutils literal notranslate"><span class="pre">krpc::cast</span></code> converts the object to a derived class, as Go’s
+<code class="docutils literal notranslate"><span class="pre">krpc.As</span></code> does.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">Bound</span></code> holds the static methods of its class. In C# and C++ it hides the base’s <code class="docutils literal notranslate"><span class="pre">Bound</span></code>, as
 a static method belongs to the class that declares it. In Java it extends the <code class="docutils literal notranslate"><span class="pre">Bound</span></code> of the
 nearest base that has one, as the <a class="reference internal" href="client-design/java.html"><span class="doc">Java page</span></a> describes.</p></li>
@@ -1109,7 +1139,8 @@ raise each. The clients name them alike:</p>
 </div>
 <p>C++ uses these names in <code class="docutils literal notranslate"><span class="pre">krpc::</span></code>. C# and Java end each with <code class="docutils literal notranslate"><span class="pre">Exception</span></code> in place of <code class="docutils literal notranslate"><span class="pre">Error</span></code>,
 as their conventions do. Lua has no <code class="docutils literal notranslate"><span class="pre">StreamError</span></code>, as it has no streams. C-nano returns a code
-per kind.</p>
+per kind. In Go, <code class="docutils literal notranslate"><span class="pre">RemoteError</span></code> is an interface the other errors implement, and a program matches
+each with <code class="docutils literal notranslate"><span class="pre">errors.As</span></code>.</p>
 <ul class="simple">
 <li><p><strong>The base follows the generated bases.</strong> <code class="docutils literal notranslate"><span class="pre">RemoteError</span></code> is named as <code class="docutils literal notranslate"><span class="pre">RemoteObject</span></code> and
 <code class="docutils literal notranslate"><span class="pre">RemoteService</span></code> are. A program catches every error of the client’s own with it.</p></li>
@@ -1171,13 +1202,18 @@ inherits</p></td>
 and <code class="docutils literal notranslate"><span class="pre">&#64;deprecated</span></code> for editors</p></td>
 <td></td>
 </tr>
+<tr class="row-odd"><td><p>Go</p></td>
+<td><p>A <code class="docutils literal notranslate"><span class="pre">Deprecated:</span></code> paragraph in the doc comment, which <code class="docutils literal notranslate"><span class="pre">gopls</span></code> and <code class="docutils literal notranslate"><span class="pre">staticcheck</span></code> report</p></td>
+<td><p>A member a deprecated class inherits, which only the class’s name signals</p></td>
+</tr>
 </tbody>
 </table>
 </div>
 <p>A stream, and the call a server side function makes, use a procedure too. Python, Lua and
 JavaScript warn when the client builds the call or its call template. In C++ and C-nano, the
-<code class="docutils literal notranslate"><span class="pre">_call</span></code> and <code class="docutils literal notranslate"><span class="pre">_call_template</span></code> functions carry the attribute. In C#, the lambda that
-names the procedure warns.</p>
+<code class="docutils literal notranslate"><span class="pre">_call</span></code> and <code class="docutils literal notranslate"><span class="pre">_call_template</span></code> functions carry the attribute, and in Go the <code class="docutils literal notranslate"><span class="pre">Call</span></code> and
+<code class="docutils literal notranslate"><span class="pre">CallTemplate</span></code> functions carry the <code class="docutils literal notranslate"><span class="pre">Deprecated:</span></code> paragraph. In C#, the lambda that names the
+procedure warns.</p>
 <p>A member of a deprecated service, class, enumeration or structure is deprecated. A member with no
 reason of its own takes the reason of its nearest deprecated container. A member a deprecated class
 inherits warns as <a class="reference internal" href="#client-design-class-hierarchies"><span class="std std-ref">Class Hierarchies</span></a> describes. <code class="docutils literal notranslate"><span class="pre">clientgen</span></code> and the Python,
@@ -1187,8 +1223,8 @@ notice per page.</p>
 function per accessor marks each function. C# marks the property where both accessors share the
 deprecation, and each deprecated <code class="docutils literal notranslate"><span class="pre">get</span></code> or <code class="docutils literal notranslate"><span class="pre">set</span></code> otherwise. The JavaScript modules split the
 property into <code class="docutils literal notranslate"><span class="pre">get</span></code> and <code class="docutils literal notranslate"><span class="pre">set</span></code> declarations where the accessors differ.</p>
-<p>A deprecated service is marked too: the C# extension method and service class, and the C++, Java
-and Python service class. The Python and Lua clients keep it out of the client’s attributes, so
+<p>A deprecated service is marked too: the C# extension method and service class, the C++, Java and
+Python service class, and the Go <code class="docutils literal notranslate"><span class="pre">Service</span></code> type and <code class="docutils literal notranslate"><span class="pre">New</span></code> function. The Python and Lua clients keep it out of the client’s attributes, so
 that reading it reaches the attribute-miss hook, which warns. In JavaScript it is a getter on the
 connection, which warns.</p>
 <p>Generated C++ and C-nano code uses the deprecated declarations it makes, so each header suppresses
@@ -1217,6 +1253,8 @@ server repeats, so an update can arrive at any time, including between calls.</p
 <p>A program can also add <strong>callbacks</strong>, which are functions that run on each new value of a stream.
 Each connection therefore runs two background threads, the <strong>reader thread</strong> and the <strong>dispatcher
 thread</strong>.</p>
+<p>Go has the reader as a goroutine, which matches responses to calls by id while several goroutines
+wait. It has no callbacks, so it has no dispatcher. The <a class="reference internal" href="client-design/go.html"><span class="doc">Go page</span></a> covers it.</p>
 <section id="layers">
 <h3>Layers<a class="headerlink" href="#layers" title="Link to this heading">#</a></h3>
 <p>These clients divide their work into the same parts, with a class for each:</p>

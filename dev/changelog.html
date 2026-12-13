@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/lua.css" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=339f8dbc" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=7abfd983" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -928,6 +928,18 @@
 <li><p>Fix a wait on a stream skipping a value when values arrive quickly (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1503">#1503</a>)</p></li>
 </ul>
 </section>
+<section id="go-client">
+<h3>Go client<a class="headerlink" href="#go-client" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Add a Go client, which connects over TCP/IP or a local socket, with a package of stubs for each service (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1504">#1504</a>)</p></li>
+<li><p>Pass the arguments that have defaults as options, such as <code class="docutils literal notranslate"><span class="pre">WithReferenceFrame</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1504">#1504</a>)</p></li>
+<li><p>Embed the base class of each class, which carries the members the class inherits (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1504">#1504</a>)</p></li>
+<li><p>Convert an object returned as a base class to its own class with <code class="docutils literal notranslate"><span class="pre">krpc.As</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1504">#1504</a>)</p></li>
+<li><p>Return each exception a service lists as a type of its package, such as <code class="docutils literal notranslate"><span class="pre">krpc.InvalidOperationError</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1504">#1504</a>)</p></li>
+<li><p>Add streams, with <code class="docutils literal notranslate"><span class="pre">krpc.AddStream</span></code> and the <code class="docutils literal notranslate"><span class="pre">Call</span></code> form of each member, and events, each with a channel of its updates (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1504">#1504</a>)</p></li>
+<li><p>Add server side functions, built with the <code class="docutils literal notranslate"><span class="pre">KRPC.Expression</span></code> API and run, streamed or turned into an event with <code class="docutils literal notranslate"><span class="pre">krpc.Run</span></code>, <code class="docutils literal notranslate"><span class="pre">krpc.AddFunctionStream</span></code> and <code class="docutils literal notranslate"><span class="pre">krpc.AddEvent</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1504">#1504</a>)</p></li>
+</ul>
+</section>
 <section id="java-client">
 <h3>Java client<a class="headerlink" href="#java-client" title="Link to this heading">#</a></h3>
 <ul class="simple">
@@ -1078,6 +1090,8 @@
 </ul>
 </li>
 <li><p><span class="changelog-marker breaking">Breaking</span> Remove the <code class="docutils literal notranslate"><span class="pre">--ksp</span></code> option of <code class="docutils literal notranslate"><span class="pre">krpc-clientgen</span></code>. Use <code class="docutils literal notranslate"><span class="pre">--reference-dir</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1502">#1502</a>)</p></li>
+<li><p>Generate Go stubs with <code class="docutils literal notranslate"><span class="pre">krpc-clientgen</span> <span class="pre">go</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1504">#1504</a>)</p></li>
+<li><p>Generate API documentation for the Go client with <code class="docutils literal notranslate"><span class="pre">krpc-docgen</span> <span class="pre">go</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1504">#1504</a>)</p></li>
 </ul>
 </section>
 </section>
@@ -4765,6 +4779,7 @@
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-nano-client">C-nano client</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-client">C# client</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">C++ client</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#go-client">Go client</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#java-client">Java client</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#javascript-client">JavaScript client</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lua-client">Lua client</a></li>

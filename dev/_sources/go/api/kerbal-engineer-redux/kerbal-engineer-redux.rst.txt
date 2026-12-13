@@ -1,0 +1,118 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: kerbalengineerredux
+   :no-index:
+
+Service
+=======
+
+
+.. go:package:: kerbalengineerredux
+
+.. go:type:: Service
+
+   This service provides the flight readouts of
+   `Kerbal Engineer Redux <https://forum.kerbalspaceprogram.com/topic/17833-kerbal-engineer-redux/>`_.
+
+   Made with ``New(conn)`` in package ``kerbalengineerredux``.
+
+   .. note::
+
+      The flight readouts are for the active vessel only. A procedure that needs the vessel
+      simulation waits for a result that started after the vessel last changed: a switch, a
+      stage or a change in its parts. Other changes, such as shutting down an engine, show in
+      the next result.
+
+   .. go:method:: Available(ctx context.Context) (bool, error)
+
+      Whether Kerbal Engineer Redux is available.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: Impact(ctx context.Context, vessel spacecenter.Vessel) (*Impact, error)
+
+      The impact of the vessel with the terrain, or ``nil`` if its orbit does not meet
+      the terrain. Throws an exception if the vessel is not the active vessel.
+
+      :param vessel: The active vessel.
+      :rtype: pointer to :go:type:`~kerbalengineerredux.Impact`, nil for null
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+   .. go:method:: SuicideBurn(ctx context.Context, vessel spacecenter.Vessel) (*SuicideBurn, error)
+
+      The suicide burn that stops the vessel at the terrain, or ``nil`` if its orbit
+      does not meet the terrain or its thrust cannot overcome gravity. Throws an exception
+      if the vessel is not the active vessel.
+
+      :param vessel: The active vessel.
+      :rtype: pointer to :go:type:`~kerbalengineerredux.SuicideBurn`, nil for null
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+   .. go:method:: Stages(ctx context.Context, vessel spacecenter.Vessel) ([]Stage, error)
+
+      The stages of the vessel, lowest stage number first. Throws an exception if the
+      vessel is not the active vessel.
+
+      :param vessel: The active vessel.
+      :rtype: ``[]Stage``
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         The last is the current stage. The thrust and thrust-to-weight ratios are for the
+         pressure and gravity at the vessel's altitude.
+
+   .. go:method:: EditorStages(ctx context.Context, body spacecenter.CelestialBody, opts ...EditorStagesOption) ([]Stage, error)
+
+      The stages of the vessel in the editor, lowest stage number first.
+
+      :param body: The body to launch from.
+      :param altitude: The altitude for the atmospheric pressure, in meters. Pass it with ``WithAltitude``. Defaults to ``0.0``.
+      :param mach: The Mach number, for engines whose thrust depends on it. Pass it with ``WithMach``. Defaults to ``0.0``.
+      :rtype: ``[]Stage``
+      :Game Scenes: Editor Vab, Editor Sph
+
+
+      .. note::
+
+         The last is the first stage to activate, and the list is empty when the editor has no
+         vessel. The thrust-to-weight ratios are for the gravity at the body's surface. The
+         masses leave out the crew.
+
+   .. go:method:: BurnTime(ctx context.Context, vessel spacecenter.Vessel, deltaV float64) (*BurnTime, error)
+
+      The time to burn a delta-v, or ``nil`` if the vessel has too little delta-v.
+      Throws an exception if the vessel is not the active vessel.
+
+      :param vessel: The active vessel.
+      :param deltaV: The delta-v, in :math:`\mathrm{m/s}`.
+      :rtype: pointer to :go:type:`~kerbalengineerredux.BurnTime`, nil for null
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+   .. go:method:: Rendezvous(ctx context.Context, vessel spacecenter.Vessel) (*Rendezvous, error)
+
+      The transfer to the vessel's target, or ``nil`` if it has no target, or the
+      target is the body it orbits. Throws an exception if the vessel is not the active
+      vessel.
+
+      :param vessel: The active vessel.
+      :rtype: pointer to :go:type:`~kerbalengineerredux.Rendezvous`, nil for null
+      :Game Scenes: Flight
+
+.. go:func:: WithAltitude(value float64) AltitudeOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~kerbalengineerredux.Service.EditorStages`.
+
+.. go:func:: WithMach(value float64) MachOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~kerbalengineerredux.Service.EditorStages`.

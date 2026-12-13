@@ -1,0 +1,23 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: mechjeb
+   :no-index:
+
+ComputerModule
+==============
+
+
+.. go:type:: ComputerModule
+
+   The base class of the MechJeb modules that a client can enable and disable.
+
+   | Derived classes: :go:type:`~mechjeb.AircraftAutopilot`, :go:type:`~mechjeb.AscentGuidance`, :go:type:`~mechjeb.Autostaging`, :go:type:`~mechjeb.DockingAutopilot`, :go:type:`~mechjeb.LandingGuidance`, :go:type:`~mechjeb.RendezvousAutopilot`
+
+   .. go:method:: Enabled(ctx context.Context) (bool, error)
+                  SetEnabled(ctx context.Context, value bool) error
+
+      Whether the module is enabled.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight

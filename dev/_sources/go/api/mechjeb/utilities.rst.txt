@@ -1,0 +1,536 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: mechjeb
+   :no-index:
+
+Utilities
+=========
+
+
+.. go:type:: Utilities
+
+   The Utilities window, which holds the autostaging and throttle settings, and deploys
+   the solar panels and antennas.
+
+   .. go:method:: Antennas(ctx context.Context) (DeployableController, error)
+
+      The deployable antennas.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~mechjeb.DeployableController`
+      :Game Scenes: Flight
+
+   .. go:method:: SolarPanels(ctx context.Context) (DeployableController, error)
+
+      The solar panels.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~mechjeb.DeployableController`
+      :Game Scenes: Flight
+
+   .. go:method:: Staging(ctx context.Context) (Autostaging, error)
+
+      The autostaging settings. The same object as :go:meth:`~mechjeb.AscentSettings.Staging`.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~mechjeb.Autostaging`
+      :Game Scenes: Flight
+
+   .. go:method:: Thrust(ctx context.Context) (ThrustLimiter, error)
+
+      The throttle limiters. The same object as :go:meth:`~mechjeb.AscentSettings.Thrust`.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~mechjeb.ThrustLimiter`
+      :Game Scenes: Flight
+
+
+
+Autostaging
+-----------
+
+
+.. go:type:: Autostaging
+
+   The autostaging settings, which the Utilities and Ascent Settings windows show.
+
+   | Base class: :go:type:`~mechjeb.ComputerModule`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~mechjeb.ComputerModule`: :go:meth:`Enabled <mechjeb.ComputerModule.Enabled>`, :go:meth:`SetEnabled <mechjeb.ComputerModule.SetEnabled>`
+
+   .. go:method:: AutostagingOnce(ctx context.Context) (bool, error)
+
+      Whether the controller disables itself after the next staging.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         See :go:meth:`~mechjeb.Autostaging.AutostageOnce`.
+
+   .. go:method:: AutostageOnce(ctx context.Context) error
+
+      Enable the controller until the next staging. Throws an exception if the controller is
+      enabled.
+
+      :Game Scenes: Flight
+
+   .. go:method:: AutostageLimit(ctx context.Context) (int32, error)
+                  SetAutostageLimit(ctx context.Context, value int32) error
+
+      The last stage the controller activates.
+
+      :Property: Can be read or written
+      :rtype: ``int32``
+      :Game Scenes: Flight
+
+   .. go:method:: AutostagePostDelay(ctx context.Context) (float64, error)
+                  SetAutostagePostDelay(ctx context.Context, value float64) error
+
+      The delay after each staging, in seconds.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: AutostagePreDelay(ctx context.Context) (float64, error)
+                  SetAutostagePreDelay(ctx context.Context, value float64) error
+
+      The delay before each staging, in seconds.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: ClampAutoStageThrustPct(ctx context.Context) (float64, error)
+                  SetClampAutoStageThrustPct(ctx context.Context, value float64) error
+
+      The fraction of full thrust at which the controller releases the launch clamps.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: FairingMaxAerothermalFlux(ctx context.Context) (float64, error)
+                  SetFairingMaxAerothermalFlux(ctx context.Context, value float64) error
+
+      The largest aerothermal flux at which the controller jettisons a fairing, in
+      :math:`\mathrm{W/m^{2}}`.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: FairingMaxDynamicPressure(ctx context.Context) (float64, error)
+                  SetFairingMaxDynamicPressure(ctx context.Context, value float64) error
+
+      The largest dynamic pressure at which the controller jettisons a fairing, in pascals.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: FairingMinAltitude(ctx context.Context) (float64, error)
+                  SetFairingMinAltitude(ctx context.Context, value float64) error
+
+      The lowest altitude at which the controller jettisons a fairing, in meters.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: HotStaging(ctx context.Context) (bool, error)
+                  SetHotStaging(ctx context.Context, value bool) error
+
+      Whether the controller ignites the next stage before the current one burns out.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: HotStagingLeadTime(ctx context.Context) (float64, error)
+                  SetHotStagingLeadTime(ctx context.Context, value float64) error
+
+      The time before burnout at which a hot staging happens, in seconds.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :go:meth:`~mechjeb.Autostaging.HotStaging`.
+
+
+
+ThrustLimiter
+-------------
+
+
+.. go:type:: ThrustLimiter
+
+   The throttle limiters, which the Utilities and Ascent Settings windows show.
+
+   .. go:method:: DifferentialThrottle(ctx context.Context) (bool, error)
+                  SetDifferentialThrottle(ctx context.Context, value bool) error
+
+      Whether the controller throttles the engines differentially to steer.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: DifferentialThrottleStatus(ctx context.Context) (DifferentialThrottleStatus, error)
+
+      The result of the differential throttle.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~mechjeb.DifferentialThrottleStatus`
+      :Game Scenes: Flight
+
+   .. go:method:: ElectricThrottle(ctx context.Context) (bool, error)
+                  SetElectricThrottle(ctx context.Context, value bool) error
+
+      Whether to limit the throttle of electric engines to the available power.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: ElectricThrottleHi(ctx context.Context) (float64, error)
+                  SetElectricThrottleHi(ctx context.Context, value float64) error
+
+      The charge level at which electric engines run at full throttle, between 0 and 1.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :go:meth:`~mechjeb.ThrustLimiter.ElectricThrottle`.
+
+   .. go:method:: ElectricThrottleLo(ctx context.Context) (float64, error)
+                  SetElectricThrottleLo(ctx context.Context, value float64) error
+
+      The charge level at which electric engines stop, between 0 and 1.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :go:meth:`~mechjeb.ThrustLimiter.ElectricThrottle`.
+
+   .. go:method:: FlameoutSafetyPct(ctx context.Context) (float64, error)
+                  SetFlameoutSafetyPct(ctx context.Context, value float64) error
+
+      The safety margin of the jet engines' air intake, as a percentage.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :go:meth:`~mechjeb.ThrustLimiter.LimitToPreventFlameout`.
+
+   .. go:method:: LimitAcceleration(ctx context.Context) (bool, error)
+                  SetLimitAcceleration(ctx context.Context, value bool) error
+
+      Whether to limit the acceleration.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: LimitDynamicPressure(ctx context.Context) (bool, error)
+                  SetLimitDynamicPressure(ctx context.Context, value bool) error
+
+      Whether to limit the dynamic pressure.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: LimitThrottle(ctx context.Context) (bool, error)
+                  SetLimitThrottle(ctx context.Context, value bool) error
+
+      Whether to limit the throttle.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: LimitToPreventFlameout(ctx context.Context) (bool, error)
+                  SetLimitToPreventFlameout(ctx context.Context, value bool) error
+
+      Whether to limit the throttle to keep jet engines from flaming out.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: LimitToPreventOverheats(ctx context.Context) (bool, error)
+                  SetLimitToPreventOverheats(ctx context.Context, value bool) error
+
+      Whether to limit the throttle to keep parts from overheating.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: LimiterMinThrottle(ctx context.Context) (bool, error)
+                  SetLimiterMinThrottle(ctx context.Context, value bool) error
+
+      Whether to keep the throttle above :go:meth:`~mechjeb.ThrustLimiter.MinThrottle`.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: ManageIntakes(ctx context.Context) (bool, error)
+                  SetManageIntakes(ctx context.Context, value bool) error
+
+      Whether the controller opens and closes the air intakes.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :go:meth:`~mechjeb.ThrustLimiter.LimitToPreventFlameout`.
+
+   .. go:method:: MaxAcceleration(ctx context.Context) (float64, error)
+                  SetMaxAcceleration(ctx context.Context, value float64) error
+
+      The largest acceleration, in :math:`\mathrm{m/s^{2}}`.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :go:meth:`~mechjeb.ThrustLimiter.LimitAcceleration`.
+
+   .. go:method:: MaxDynamicPressure(ctx context.Context) (float64, error)
+                  SetMaxDynamicPressure(ctx context.Context, value float64) error
+
+      The largest dynamic pressure, in pascals.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :go:meth:`~mechjeb.ThrustLimiter.LimitDynamicPressure`.
+
+   .. go:method:: MaxThrottle(ctx context.Context) (float64, error)
+                  SetMaxThrottle(ctx context.Context, value float64) error
+
+      The largest throttle, between 0 and 1.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :go:meth:`~mechjeb.ThrustLimiter.LimitThrottle`.
+
+   .. go:method:: MinThrottle(ctx context.Context) (float64, error)
+                  SetMinThrottle(ctx context.Context, value float64) error
+
+      The smallest throttle, between 0 and 1.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :go:meth:`~mechjeb.ThrustLimiter.LimiterMinThrottle`.
+
+   .. go:method:: LimitToPreventUnstableIgnition(ctx context.Context) (bool, error)
+                  SetLimitToPreventUnstableIgnition(ctx context.Context, value bool) error
+
+      Whether to hold the throttle at zero while the engines' fuel is unstable.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         MechJeb shows this setting only with Real Fuels, as stock engines have
+         stable fuel.
+
+   .. go:method:: AutoRCSUllaging(ctx context.Context) (bool, error)
+                  SetAutoRCSUllaging(ctx context.Context, value bool) error
+
+      Whether to fire the RCS forward to settle the fuel before the engines ignite.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         MechJeb shows this setting only with Real Fuels, as stock engines have
+         stable fuel.
+
+   .. go:method:: Limiter(ctx context.Context) (LimitMode, error)
+
+      The limiter that limits the throttle now.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~mechjeb.LimitMode`
+      :Game Scenes: Flight
+
+
+
+.. go:type:: LimitMode int32
+
+   A throttle limiter. See :go:meth:`~mechjeb.ThrustLimiter.Limiter`.
+
+
+.. go:const:: LimitModeNone
+
+   No limiter limits the throttle.
+
+
+.. go:const:: LimitModeTerminalVelocity
+
+   The terminal velocity limit.
+
+
+.. go:const:: LimitModeTemperature
+
+   :go:meth:`~mechjeb.ThrustLimiter.LimitToPreventOverheats`.
+
+
+.. go:const:: LimitModeFlameout
+
+   :go:meth:`~mechjeb.ThrustLimiter.LimitToPreventFlameout`.
+
+
+.. go:const:: LimitModeAcceleration
+
+   :go:meth:`~mechjeb.ThrustLimiter.LimitAcceleration`.
+
+
+.. go:const:: LimitModeThrottle
+
+   :go:meth:`~mechjeb.ThrustLimiter.LimitThrottle`.
+
+
+.. go:const:: LimitModeDynamicPressure
+
+   :go:meth:`~mechjeb.ThrustLimiter.LimitDynamicPressure`.
+
+
+.. go:const:: LimitModeMinThrottle
+
+   :go:meth:`~mechjeb.ThrustLimiter.LimiterMinThrottle`.
+
+
+.. go:const:: LimitModeElectric
+
+   :go:meth:`~mechjeb.ThrustLimiter.ElectricThrottle`.
+
+
+.. go:const:: LimitModeUnstableIgnition
+
+   :go:meth:`~mechjeb.ThrustLimiter.LimitToPreventUnstableIgnition`.
+
+
+.. go:const:: LimitModeAutoRCSUllage
+
+   :go:meth:`~mechjeb.ThrustLimiter.AutoRCSUllaging`.
+
+
+
+.. go:type:: DifferentialThrottleStatus int32
+
+   The result of the differential throttle. See
+   :go:meth:`~mechjeb.ThrustLimiter.DifferentialThrottleStatus`.
+
+
+.. go:const:: DifferentialThrottleStatusSuccess
+
+   The throttles balance the thrust.
+
+
+.. go:const:: DifferentialThrottleStatusAllEnginesOff
+
+   All the engines are off.
+
+
+.. go:const:: DifferentialThrottleStatusMoreEnginesRequired
+
+   The vessel needs more engines.
+
+
+.. go:const:: DifferentialThrottleStatusSolverFailed
+
+   The solver found no solution.
+
+
+
+DeployableController
+--------------------
+
+
+.. go:type:: DeployableController
+
+   The controller of one kind of deployable part, such as antennas or solar panels.
+
+   .. go:method:: AllRetracted(ctx context.Context) (bool, error)
+
+      Whether all the parts are retracted.
+
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: AutoDeploy(ctx context.Context) (bool, error)
+                  SetAutoDeploy(ctx context.Context, value bool) error
+
+      Whether a MechJeb autopilot deploys the parts.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: ExtendAll(ctx context.Context) error
+
+      Extend all the parts.
+
+      :Game Scenes: Flight
+
+   .. go:method:: RetractAll(ctx context.Context) error
+
+      Retract all the parts.
+
+      :Game Scenes: Flight

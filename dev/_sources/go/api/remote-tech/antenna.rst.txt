@@ -1,0 +1,99 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: remotetech
+   :no-index:
+
+Antenna
+=======
+
+
+.. go:type:: Antenna
+
+   A RemoteTech antenna. Obtained by calling :go:meth:`~remotetech.Comms.Antennas` or :go:meth:`~remotetech.Service.Antenna`.
+
+   | Base class: :go:type:`~spacecenter.Module`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~spacecenter.Module`: :go:meth:`Name <spacecenter.Module.Name>`, :go:meth:`Part <spacecenter.Module.Part>`, :go:meth:`Config <spacecenter.Module.Config>`, :go:meth:`FieldList <spacecenter.Module.FieldList>`, :go:meth:`EventList <spacecenter.Module.EventList>`, :go:meth:`ActionList <spacecenter.Module.ActionList>`
+
+   .. go:method:: HasConnection(ctx context.Context) (bool, error)
+
+      Whether the antenna has a connection.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: Target(ctx context.Context) (Target, error)
+                  SetTarget(ctx context.Context, value Target) error
+
+      The object that the antenna is targetting.
+      This property can be used to set the target to :go:const:`~remotetech.TargetNone` or :go:const:`~remotetech.TargetActiveVessel`.
+      To set the target to a celestial body, ground station or vessel see :go:meth:`~remotetech.Antenna.TargetBody`,
+      :go:meth:`~remotetech.Antenna.TargetGroundStation` and :go:meth:`~remotetech.Antenna.TargetVessel`.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~remotetech.Target`
+   
+
+   .. go:method:: TargetBody(ctx context.Context) (spacecenter.CelestialBody, error)
+                  SetTargetBody(ctx context.Context, value spacecenter.CelestialBody) error
+
+      The celestial body the antenna is targetting.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~spacecenter.CelestialBody`
+   
+
+   .. go:method:: TargetGroundStation(ctx context.Context) (string, error)
+                  SetTargetGroundStation(ctx context.Context, value string) error
+
+      The ground station the antenna is targetting.
+
+      :Property: Can be read or written
+      :rtype: ``string``
+   
+
+   .. go:method:: TargetVessel(ctx context.Context) (spacecenter.Vessel, error)
+                  SetTargetVessel(ctx context.Context, value spacecenter.Vessel) error
+
+      The vessel the antenna is targetting.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~spacecenter.Vessel`
+      :Game Scenes: Flight
+
+
+
+.. go:type:: Target int32
+
+   The type of object an antenna is targetting.
+   See :go:meth:`~remotetech.Antenna.Target`.
+
+
+.. go:const:: TargetActiveVessel
+
+   The active vessel.
+
+
+.. go:const:: TargetCelestialBody
+
+   A celestial body.
+
+
+.. go:const:: TargetGroundStation
+
+   A ground station.
+
+
+.. go:const:: TargetVessel
+
+   A specific vessel.
+
+
+.. go:const:: TargetNone
+
+   No target.

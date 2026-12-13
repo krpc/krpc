@@ -1,0 +1,180 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: infernalrobotics
+   :no-index:
+
+ServoGroup
+==========
+
+
+.. go:type:: ServoGroup
+
+   A group of servos, obtained by calling :go:meth:`~infernalrobotics.Service.ServoGroups`
+   or :go:meth:`~infernalrobotics.Service.ServoGroupWithName`. Represents the "Servo Groups"
+   in the InfernalRobotics UI.
+
+   .. go:method:: Name(ctx context.Context) (string, error)
+                  SetName(ctx context.Context, value string) error
+
+      The name of the group.
+
+      :Property: Can be read or written
+      :rtype: ``string``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Renaming a group renames it for every servo in it. This object identifies the
+         group by its name, so a rename destroys every object for the group, including the
+         one the rename was made through. Obtain the group again under the new name.
+
+   .. go:method:: ForwardKey(ctx context.Context) (string, error)
+                  SetForwardKey(ctx context.Context, value string) error
+
+      The key assigned to be the "forward" key for the group.
+
+      :Property: Can be read or written
+      :rtype: ``string``
+      :Game Scenes: Flight
+
+   .. go:method:: ReverseKey(ctx context.Context) (string, error)
+                  SetReverseKey(ctx context.Context, value string) error
+
+      The key assigned to be the "reverse" key for the group.
+
+      :Property: Can be read or written
+      :rtype: ``string``
+      :Game Scenes: Flight
+
+   .. go:method:: Speed(ctx context.Context) (float32, error)
+                  SetSpeed(ctx context.Context, value float32) error
+
+      The speed multiplier for the group.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+   .. go:method:: Expanded(ctx context.Context) (bool, error)
+                  SetExpanded(ctx context.Context, value bool) error
+
+      Whether the group is expanded in the InfernalRobotics UI.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: Vessel(ctx context.Context) (spacecenter.Vessel, error)
+
+      The vessel the group belongs to.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.Vessel`
+      :Game Scenes: Flight
+
+   .. go:method:: MovingDirection(ctx context.Context) (int32, error)
+
+      The direction the group is currently moving in: -1 for reverse, 0 for stopped
+      and 1 for forward.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``int32``
+      :Game Scenes: Flight
+
+   .. go:method:: AdvancedMode(ctx context.Context) (bool, error)
+                  SetAdvancedMode(ctx context.Context, value bool) error
+
+      Whether the group is in advanced mode.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: ElectricChargeRequired(ctx context.Context) (float32, error)
+
+      The total rate at which the servos in the group consume electric charge, in units
+      per second, when moving.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+   .. go:method:: BuildAid(ctx context.Context) (bool, error)
+                  SetBuildAid(ctx context.Context, value bool) error
+
+      Whether the build aid is enabled for the group.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: IKActive(ctx context.Context) (bool, error)
+                  SetIKActive(ctx context.Context, value bool) error
+
+      Whether inverse kinematics is active for the group.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: Servos(ctx context.Context) ([]Servo, error)
+
+      The servos that are in the group.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Servo``
+      :Game Scenes: Flight
+
+   .. go:method:: ServoWithName(ctx context.Context, name string) (Servo, error)
+
+      Returns the servo with the given *name* from this group,
+      or ``nil`` if none exists.
+
+      :param name: Name of servo to find.
+      :rtype: :go:type:`~infernalrobotics.Servo`
+      :Game Scenes: Flight
+
+   .. go:method:: Parts(ctx context.Context) ([]spacecenter.Part, error)
+
+      The parts containing the servos in the group.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]spacecenter.Part``
+      :Game Scenes: Flight
+
+   .. go:method:: MoveRight(ctx context.Context) error
+
+      Moves all of the servos in the group to the right.
+
+      :Game Scenes: Flight
+
+   .. go:method:: MoveLeft(ctx context.Context) error
+
+      Moves all of the servos in the group to the left.
+
+      :Game Scenes: Flight
+
+   .. go:method:: MoveCenter(ctx context.Context) error
+
+      Moves all of the servos in the group to the center.
+
+      :Game Scenes: Flight
+
+   .. go:method:: MoveNextPreset(ctx context.Context) error
+
+      Moves all of the servos in the group to the next preset.
+
+      :Game Scenes: Flight
+
+   .. go:method:: MovePrevPreset(ctx context.Context) error
+
+      Moves all of the servos in the group to the previous preset.
+
+      :Game Scenes: Flight
+
+   .. go:method:: Stop(ctx context.Context) error
+
+      Stops the servos in the group.
+
+      :Game Scenes: Flight

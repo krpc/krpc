@@ -10,7 +10,8 @@ A generated Python module gives a service type hints and importable types, as de
 :ref:`python-other-mods`.
 
 Other client libraries required code to be generated and compiled into them statically. They do not
-automatically pick up changes to service code. Such client libraries include those for C++ and C#.
+automatically pick up changes to service code. Such client libraries include those for C++, C# and
+Go.
 
 Code for these 'static' libraries is generated using the krpc-clientgen tool. This is provided as
 part of the :doc:`krpctools </krpctools>` Python package. It can be
@@ -33,8 +34,9 @@ You can then run the script from the command line:
    Generate client source code for kRPC services.
 
    positional arguments:
-     language              Language to generate (cnano, cpp, csharp, java,
-                           java-class-index, js, python) or path to generator
+     language              Language to generate (cnano, cpp, csharp, go,
+                           java, java-class-index, js, python) or path to
+                           generator
      service               Name of service to generate. For java-class-index,
                            the services a jar holds, separated by commas
      input                 Path to service definition JSON file(s) or
@@ -55,9 +57,9 @@ You can then run the script from the command line:
                            Include the generated code of another service,
                            whose types the service uses, from the given path.
                            Required by the C++ and C nano generators for each
-                           such service. For Python and JavaScript, the path
-                           is the module of the service, which defaults to
-                           the module it ships in.
+                           such service. For Python, JavaScript and Go, the
+                           path is the module or package of the service,
+                           which defaults to the one it ships in.
      --client-module CLIENT_MODULE
                            For JavaScript, the module the generated code
                            imports the client's functions from. Defaults to
@@ -102,7 +104,7 @@ The file holds the value of ``KRPC.Services`` for the service, as JSON in the fo
 Example
 -------
 
-The following demonstrates how to generate code for the C++, Python, C#, Java and JavaScript
+The following demonstrates how to generate code for the C++, Python, C#, Java, JavaScript and Go
 clients to interact with the LaunchControl service, given in an example previously.
 
 krpc-clientgen expects to be passed the directory of the game's managed assemblies, the name of
@@ -149,6 +151,17 @@ jar, from the definitions ``--output-defs`` wrote:
    A single jar of a program and its dependencies has one ``krpc.client.ClassIndex`` file, so
    merge the files of each jar into it, e.g. with the shade plugin's
    ``ServicesResourceTransformer`` or Gradle Shadow's ``mergeServiceFiles()``.
+
+For Go, run the following:
+
+``krpc-clientgen --reference-dir=/path/to/ksp/KSP_Data/Managed -o launchcontrol/launchcontrol.go go LaunchControl LaunchControl.dll``
+
+The output is the package ``launchcontrol``, in a directory of that name in your module. It
+imports the client and the services it ships from ``github.com/krpc/krpc-go``. A service from
+another mod needs a package of its own, named as the service in lower case, and ``--include`` with
+its import path, e.g. ``--include=Other=example.com/mymod/other``. Use the package as the packages
+of the shipped services, with ``launchcontrol.New(conn)``. The Bazel rule formats the output, so
+run ``gofmt -w`` on the file the command writes.
 
 For JavaScript, run the following:
 

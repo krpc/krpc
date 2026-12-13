@@ -72,6 +72,14 @@ before the vessel reaches apoapsis:
          :end-before: [/docs]
          :dedent:
 
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/user-guide/time-warp/WarpTo.go
+         :language: go
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
 The call returns once the time is reached. It uses rails warp when the game allows it, and physics
 warp otherwise, such as in an atmosphere. It slows the warp as the time approaches, and arrives close
 to it rather than exactly on it. Warp to a few seconds before an event you need to act on, such as
@@ -147,6 +155,14 @@ example prints the highest rails warp factor the game allows now, then sets rail
 
       .. literalinclude:: /scripts/user-guide/time-warp/WarpFactor.js
          :language: javascript
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/user-guide/time-warp/WarpFactor.go
+         :language: go
          :start-after: [docs]
          :end-before: [/docs]
          :dedent:

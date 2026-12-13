@@ -1,0 +1,50 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: ui
+   :no-index:
+
+Dropdown
+========
+
+
+.. go:type:: Dropdown
+
+   A control for choosing one of a list of options, which are shown when it is clicked.
+   Added to a :go:type:`~ui.Canvas` or a :go:type:`~ui.Panel`.
+
+   | Base class: :go:type:`~ui.InputControl`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~ui.InputControl`: :go:meth:`Changed <ui.InputControl.Changed>`, :go:meth:`SetChanged <ui.InputControl.SetChanged>`
+      * From :go:type:`~ui.Control`: :go:meth:`Interactable <ui.Control.Interactable>`, :go:meth:`SetInteractable <ui.Control.SetInteractable>`, :go:meth:`Color <ui.Control.Color>`, :go:meth:`SetColor <ui.Control.SetColor>`, :go:meth:`Tooltip <ui.Control.Tooltip>`, :go:meth:`SetTooltip <ui.Control.SetTooltip>`
+      * From :go:type:`~ui.Object`: :go:meth:`RectTransform <ui.Object.RectTransform>`, :go:meth:`LayoutElement <ui.Object.LayoutElement>`, :go:meth:`Visible <ui.Object.Visible>`, :go:meth:`SetVisible <ui.Object.SetVisible>`, :go:meth:`Remove <ui.Object.Remove>`
+
+   .. go:method:: Options(ctx context.Context) ([]string, error)
+                  SetOptions(ctx context.Context, value []string) error
+
+      The options that the dropdown offers.
+
+      :Property: Can be read or written
+      :rtype: ``[]string``
+   
+
+      .. note::
+
+         Setting the options resets the selection to the first of them, or to nothing
+         when the list is empty.
+
+   .. go:method:: SelectedIndex(ctx context.Context) (int32, error)
+                  SetSelectedIndex(ctx context.Context, value int32) error
+
+      The position in :go:meth:`~ui.Dropdown.Options` of the option that is chosen.
+
+      :Property: Can be read or written
+      :rtype: ``int32``
+   
+
+      .. note::
+
+         Zero while the dropdown has no options, as there is nothing to choose.

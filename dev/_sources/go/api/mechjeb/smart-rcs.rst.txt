@@ -1,0 +1,70 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: mechjeb
+   :no-index:
+
+SmartRCS
+========
+
+
+.. go:type:: SmartRCS
+
+   The Smart RCS window, which holds a velocity with RCS.
+
+   .. go:method:: AutoDisableSmartRCS(ctx context.Context) (bool, error)
+                  SetAutoDisableSmartRCS(ctx context.Context, value bool) error
+
+      Whether Smart RCS turns off when an autopilot takes control.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: Mode(ctx context.Context) (SmartRCSMode, error)
+                  SetMode(ctx context.Context, value SmartRCSMode) error
+
+      The mode. Throws an exception if set to :go:const:`~mechjeb.SmartRCSModeZeroVelocity`,
+      which MechJeb 2.15 removed.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~mechjeb.SmartRCSMode`
+      :Game Scenes: Flight
+
+   .. go:method:: RCSForRotation(ctx context.Context) (bool, error)
+                  SetRCSForRotation(ctx context.Context, value bool) error
+
+      Whether to use the RCS for rotation.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: RCSThrottle(ctx context.Context) (bool, error)
+                  SetRCSThrottle(ctx context.Context, value bool) error
+
+      Whether to throttle the RCS when the engines are off.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+
+
+.. go:type:: SmartRCSMode int32
+
+   The mode of Smart RCS. See :go:meth:`~mechjeb.SmartRCS.Mode`.
+
+
+.. go:const:: SmartRCSModeOff
+
+   Off.
+
+
+.. go:const:: SmartRCSModeZeroRelativeVelocity
+
+   Hold zero velocity relative to the target.
+
+
+.. go:const:: SmartRCSModeZeroVelocity
+
+   Hold zero velocity. MechJeb 2.15 removed this mode.

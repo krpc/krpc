@@ -1,0 +1,46 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: trajectories
+   :no-index:
+
+DescentProfileNode
+==================
+
+
+.. go:type:: DescentProfileNode
+
+   A node of the descent profile.
+
+   .. go:method:: Angle(ctx context.Context) (float64, error)
+                  SetAngle(ctx context.Context, value float64) error
+
+      The angle in degrees, from -180 to 180.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: Mode(ctx context.Context) (DescentProfileMode, error)
+                  SetMode(ctx context.Context, value DescentProfileMode) error
+
+      Whether :go:meth:`~trajectories.DescentProfileNode.Angle` is the angle of attack or the angle from the horizon.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~trajectories.DescentProfileMode`
+      :Game Scenes: Flight
+
+
+
+.. go:type:: DescentProfileMode int32
+
+   The reference for the angle of a descent profile node.
+
+
+.. go:const:: DescentProfileModeAngleOfAttack
+
+   The angle of attack, from prograde.
+
+
+.. go:const:: DescentProfileModeHorizon
+
+   The angle from the horizon.

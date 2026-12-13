@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/lua.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=339f8dbc" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7abfd983" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -505,6 +505,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../client-design/java.html">Java Client Design</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../client-design/lua.html">Lua Client Design</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../client-design/js.html">JavaScript Client Design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../client-design/go.html">Go Client Design</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="../client-spec.html">Client Specification</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
@@ -651,7 +652,8 @@ threads or async tasks. A testee without it runs every command in order on one t
 <li><p>A command the client offers no way to carry out gets an <code class="docutils literal notranslate"><span class="pre">Error</span></code> of kind <code class="docutils literal notranslate"><span class="pre">UNSUPPORTED</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">DeprecationSignals</span></code> asks what a program gets for a use of a member. A testee for a language with
 run-time warnings uses the member and reports them. A testee for a compiled language reports the
-attribute by reflection, or the compiler’s warnings, which it records when it is built.</p></li>
+attribute by reflection, or the warnings of its compiler or of a static analysis tool, which it
+records when it is built.</p></li>
 </ul>
 <p>The testee exits when its standard input closes.</p>
 </section>
