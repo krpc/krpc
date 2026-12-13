@@ -1,0 +1,55 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::drawing
+
+NavballMarker
+=============
+
+
+.. rust:struct:: NavballMarker
+
+   A marker drawn on the navball. Created using :rust:fn:`~krpc::drawing::Drawing::add_navball_marker`.
+
+   .. note::
+
+      A visible marker is still hidden while it is on the far side of the navball.
+
+   | Base class: :rust:struct:`~krpc::drawing::Marker`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::drawing::Marker`: :rust:fn:`reference_frame <krpc::drawing::Marker::reference_frame>`, :rust:fn:`set_reference_frame <krpc::drawing::Marker::set_reference_frame>`, :rust:fn:`image <krpc::drawing::Marker::image>`, :rust:fn:`set_image <krpc::drawing::Marker::set_image>`
+      * From :rust:struct:`~krpc::drawing::Drawable`: :rust:fn:`visible <krpc::drawing::Drawable::visible>`, :rust:fn:`set_visible <krpc::drawing::Drawable::set_visible>`, :rust:fn:`color <krpc::drawing::Drawable::color>`, :rust:fn:`set_color <krpc::drawing::Drawable::set_color>`, :rust:fn:`material <krpc::drawing::Drawable::material>`, :rust:fn:`set_material <krpc::drawing::Drawable::set_material>`, :rust:fn:`remove <krpc::drawing::Drawable::remove>`
+
+   .. rust:fn:: direction(&self) -> krpc::Result<[f64; 3]>
+              set_direction(&self, value: [f64; 3]) -> krpc::Result<()>
+
+      Direction that the marker is drawn at.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: icon(&self) -> krpc::Result<String>
+              set_icon(&self, value: &str) -> krpc::Result<()>
+
+      The icon that the marker is drawn with.
+      See :rust:fn:`~krpc::drawing::NavballMarker::available_icons` for the icons that can be used.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: available_icons(connection: &krpc::Connection) -> krpc::Result<Vec<String>>
+
+      A list of all available icons, taken from "GameData/Squad/Contracts/Icons/".
+
+      :Game Scenes: Flight
+
+   .. rust:fn:: size(&self) -> krpc::Result<f32>
+              set_size(&self, value: f32) -> krpc::Result<()>
+
+      Size of the marker, relative to the size of the navball's own markers.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight

@@ -494,6 +494,19 @@ Python client
 * Fix a wait on a stream skipping a value when values arrive quickly (:issue:`1503`)
 
 
+Rust client
+^^^^^^^^^^^
+
+* Add a Rust client, which connects over TCP/IP or a local socket (:issue:`1505`)
+* Make each call with a member of a service, which blocks until its result arrives and takes an ``Option`` for each argument with a default, such as ``vessel.flight(None)`` (:issue:`1505`)
+* Add streams, which a call adds with ``stream()``, such as ``mean_altitude_call().stream()``, and events (:issue:`1505`)
+* Give each exception a service lists a type in the service's module, matched with ``Error::is`` and ``Error::downcast`` (:issue:`1505`)
+* Add server side functions: an ``Expression`` runs, streams and adds an event at a Rust type that is checked against its value, and each member has a call template (:issue:`1505`)
+* Add an async API on tokio: ``Connection::connect_async``, the ``_call`` form of each member, awaited for its value, and an ``_async`` form of each method of the client that blocks (:issue:`1505`)
+* Reach the members of a base class through ``Deref``, and convert an object to its own class with ``krpc::cast`` (:issue:`1505`)
+* Ship the stubs of every service, each service of the game behind a cargo feature that is on by default (:issue:`1505`)
+
+
 krpctools
 ^^^^^^^^^
 
@@ -502,6 +515,7 @@ krpctools
   * Fix the TypeScript generated for a procedure with a parameter named ``options`` and an optional parameter, which did not type-check (:issue:`1399`)
   * Fix the generated C++ code for a member named as the ``_stream``, ``_call`` or ``_call_template`` function of another member, which becomes ``foo__stream`` (:issue:`1414`)
   * Write a whole-number ``float`` default as ``10.0`` in place of ``1e+01`` (:issue:`1426`)
+  * Generate the Rust client's stubs with ``krpc-clientgen rust`` (:issue:`1505`)
 
 * Fix generated client code for a service that declares a name the code uses, such as a class named ``Object`` or ``String``, or a parameter named ``self`` (:issue:`1413`)
 * Suffix a member or parameter named as a base class method or a name the generated code declares, such as ``hashCode`` in Java or ``Bind`` in C#, with an underscore (:issue:`1413`)
@@ -541,6 +555,10 @@ krpctools
 * :breaking:`Breaking` Remove the ``--ksp`` option of ``krpc-clientgen``. Use ``--reference-dir`` (:issue:`1502`)
 * Generate Go stubs with ``krpc-clientgen go`` (:issue:`1504`)
 * Generate API documentation for the Go client with ``krpc-docgen go`` (:issue:`1504`)
+* Documentation generation
+
+  * Add the ``rust`` language to ``krpc-docgen`` (:issue:`1505`)
+
 
 
 v0.8.0

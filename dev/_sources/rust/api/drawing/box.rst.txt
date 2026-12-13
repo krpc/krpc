@@ -1,0 +1,59 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::drawing
+
+Box
+===
+
+
+.. rust:struct:: Box
+
+   The edges of a box. Created using :rust:fn:`~krpc::drawing::Drawing::add_box`.
+
+   | Base class: :rust:struct:`~krpc::drawing::Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::drawing::Drawable`: :rust:fn:`visible <krpc::drawing::Drawable::visible>`, :rust:fn:`set_visible <krpc::drawing::Drawable::set_visible>`, :rust:fn:`color <krpc::drawing::Drawable::color>`, :rust:fn:`set_color <krpc::drawing::Drawable::set_color>`, :rust:fn:`material <krpc::drawing::Drawable::material>`, :rust:fn:`set_material <krpc::drawing::Drawable::set_material>`, :rust:fn:`remove <krpc::drawing::Drawable::remove>`
+
+   .. rust:fn:: center(&self) -> krpc::Result<[f64; 3]>
+              set_center(&self, value: [f64; 3]) -> krpc::Result<()>
+
+      Position of the center of the box.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. rust:fn:: size(&self) -> krpc::Result<[f64; 3]>
+              set_size(&self, value: [f64; 3]) -> krpc::Result<()>
+
+      Lengths of the sides of the box along its x, y and z axes, in meters.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. rust:fn:: rotation(&self) -> krpc::Result<[f64; 4]>
+              set_rotation(&self, value: [f64; 4]) -> krpc::Result<()>
+
+      Rotation of the box, as a quaternion.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. rust:fn:: reference_frame(&self) -> krpc::Result<krpc::space_center::ReferenceFrame>
+              set_reference_frame(&self, value: &krpc::space_center::ReferenceFrame) -> krpc::Result<()>
+
+      Reference frame for the position and rotation of the box.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. rust:fn:: thickness(&self) -> krpc::Result<f32>
+              set_thickness(&self, value: f32) -> krpc::Result<()>
+
+      The thickness of the edges.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph

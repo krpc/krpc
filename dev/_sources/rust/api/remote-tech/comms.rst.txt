@@ -1,0 +1,74 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::remote_tech
+
+Comms
+=====
+
+
+.. rust:struct:: Comms
+
+   Communications for a vessel.
+
+   .. rust:fn:: vessel(&self) -> krpc::Result<krpc::space_center::Vessel>
+
+      Get the vessel.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+   .. rust:fn:: has_local_control(&self) -> krpc::Result<bool>
+
+      Whether the vessel can be controlled locally.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+   .. rust:fn:: has_flight_computer(&self) -> krpc::Result<bool>
+
+      Whether the vessel has a flight computer on board.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+   .. rust:fn:: has_connection(&self) -> krpc::Result<bool>
+
+      Whether the vessel has any connection.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+   .. rust:fn:: has_connection_to_ground_station(&self) -> krpc::Result<bool>
+
+      Whether the vessel has a connection to a ground station.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+   .. rust:fn:: signal_delay(&self) -> krpc::Result<f64>
+
+      The shortest signal delay to the vessel, in seconds.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+   .. rust:fn:: signal_delay_to_ground_station(&self) -> krpc::Result<f64>
+
+      The signal delay between the vessel and the closest ground station, in seconds.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+   .. rust:fn:: signal_delay_to_vessel(&self, other: &krpc::space_center::Vessel) -> krpc::Result<f64>
+
+      The signal delay between the this vessel and another vessel, in seconds.
+
+      :param other:
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+   .. rust:fn:: antennas(&self) -> krpc::Result<Vec<Antenna>>
+
+      The antennas for this vessel.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Space Center, Flight, Tracking Station

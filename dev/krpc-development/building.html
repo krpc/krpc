@@ -506,6 +506,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../client-design/lua.html">Lua Client Design</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../client-design/js.html">JavaScript Client Design</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../client-design/go.html">Go Client Design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../client-design/rust.html">Rust Client Design</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../client-spec.html">Client Specification</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -598,9 +599,9 @@
   <section id="building-from-source">
 <h1>Building from Source<a class="headerlink" href="#building-from-source" title="Link to this heading">#</a></h1>
 <p>kRPC builds with <a class="reference external" href="https://bazel.build">Bazel</a>. The build is hermetic. It downloads the
-toolchains for C#, Python, Java, C, C++, Lua, JavaScript and Go, and a set of stub KSP
+toolchains for C#, Python, Java, C, C++, Lua, JavaScript, Go and Rust, and a set of stub KSP
 assemblies from the <a class="reference external" href="https://github.com/krpc/ksp-lib">ksp-lib</a> repository. You do not need
-Mono, the .NET SDK, a JDK, Node.js, Go or a copy of the game to build it.</p>
+Mono, the .NET SDK, a JDK, Node.js, Go, Cargo or a copy of the game to build it.</p>
 <section id="requirements">
 <h2>Requirements<a class="headerlink" href="#requirements" title="Link to this heading">#</a></h2>
 <p>Install Bazel through <a class="reference external" href="https://github.com/bazelbuild/bazelisk">bazelisk</a>, which fetches the
@@ -687,8 +688,8 @@ its own target:</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">//service/&lt;name&gt;</span></code>, such as <code class="docutils literal notranslate"><span class="pre">//service/SpaceCenter</span></code> - a service. <code class="docutils literal notranslate"><span class="pre">service/registry.bzl</span></code>
 lists them.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">//client/python</span></code>, <code class="docutils literal notranslate"><span class="pre">//client/csharp</span></code>, <code class="docutils literal notranslate"><span class="pre">//client/cpp</span></code>, <code class="docutils literal notranslate"><span class="pre">//client/cnano</span></code>,
-<code class="docutils literal notranslate"><span class="pre">//client/java</span></code>, <code class="docutils literal notranslate"><span class="pre">//client/js</span></code>, <code class="docutils literal notranslate"><span class="pre">//client/lua</span></code>, <code class="docutils literal notranslate"><span class="pre">//client/go</span></code> - the client
-libraries.</p></li>
+<code class="docutils literal notranslate"><span class="pre">//client/java</span></code>, <code class="docutils literal notranslate"><span class="pre">//client/js</span></code>, <code class="docutils literal notranslate"><span class="pre">//client/lua</span></code>, <code class="docutils literal notranslate"><span class="pre">//client/go</span></code>, <code class="docutils literal notranslate"><span class="pre">//client/rust</span></code> - the
+client libraries. <code class="docutils literal notranslate"><span class="pre">//client/rust:crate</span></code> is the Rust crate as <code class="docutils literal notranslate"><span class="pre">crates.io</span></code> takes it.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">//protobuf:csharp</span></code>, <code class="docutils literal notranslate"><span class="pre">//protobuf:java</span></code>, <code class="docutils literal notranslate"><span class="pre">//protobuf:lua</span></code>, <code class="docutils literal notranslate"><span class="pre">//protobuf:python</span></code> - the
 protobuf code for each language.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">//doc:html</span></code> - the documentation.</p></li>
@@ -740,6 +741,8 @@ in-game tests, so it stays a hand edit.</p>
 generated packages are not in the directory, and <code class="docutils literal notranslate"><span class="pre">-e</span></code> passes over them.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">tools/build/go/go.mod</span></code>, the Go tools the build runs:
 <code class="docutils literal notranslate"><span class="pre">bazel</span> <span class="pre">run</span> <span class="pre">&#64;rules_go//go</span> <span class="pre">--</span> <span class="pre">-C</span> <span class="pre">$PWD/tools/build/go</span> <span class="pre">mod</span> <span class="pre">tidy</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">client/rust/Cargo.toml</span></code>, <code class="docutils literal notranslate"><span class="pre">client/rust/conformance/Cargo.toml</span></code> or
+<code class="docutils literal notranslate"><span class="pre">tools/build/rust/Cargo.toml</span></code>: <code class="docutils literal notranslate"><span class="pre">CARGO_BAZEL_REPIN=1</span> <span class="pre">bazel</span> <span class="pre">fetch</span> <span class="pre">&#64;crates//...</span></code></p></li>
 </ul>
 <p>Bazel reads the Go modules from <code class="docutils literal notranslate"><span class="pre">go.work</span></code> at the repository root, which names both.</p>
 <p>A C# target depends on a NuGet package through its lowercase name, such as

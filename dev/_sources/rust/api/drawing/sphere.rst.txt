@@ -1,0 +1,41 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::drawing
+
+Sphere
+======
+
+
+.. rust:struct:: Sphere
+
+   A solid sphere. Created using :rust:fn:`~krpc::drawing::Drawing::add_sphere`.
+
+   .. note::
+
+      The sphere is drawn with an additive material, so a darker color draws it more
+      transparent.
+
+   | Base class: :rust:struct:`~krpc::drawing::SphereShape`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::drawing::SphereShape`: :rust:fn:`reference_frame <krpc::drawing::SphereShape::reference_frame>`, :rust:fn:`set_reference_frame <krpc::drawing::SphereShape::set_reference_frame>`
+      * From :rust:struct:`~krpc::drawing::Drawable`: :rust:fn:`visible <krpc::drawing::Drawable::visible>`, :rust:fn:`set_visible <krpc::drawing::Drawable::set_visible>`, :rust:fn:`color <krpc::drawing::Drawable::color>`, :rust:fn:`set_color <krpc::drawing::Drawable::set_color>`, :rust:fn:`material <krpc::drawing::Drawable::material>`, :rust:fn:`set_material <krpc::drawing::Drawable::set_material>`, :rust:fn:`remove <krpc::drawing::Drawable::remove>`
+
+   .. rust:fn:: center(&self) -> krpc::Result<[f64; 3]>
+              set_center(&self, value: [f64; 3]) -> krpc::Result<()>
+
+      Position of the center of the sphere.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. rust:fn:: radius(&self) -> krpc::Result<f64>
+              set_radius(&self, value: f64) -> krpc::Result<()>
+
+      Radius of the sphere, in meters.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph

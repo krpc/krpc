@@ -1,0 +1,112 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::kerbal_alarm_clock
+
+AlarmType
+=========
+
+
+.. rust:enum:: AlarmType
+
+   The type of an alarm.
+
+
+   .. rust:variant:: Raw
+
+      An alarm for a specific date/time or a specific period in the future.
+
+
+   .. rust:variant:: Maneuver
+
+      An alarm based on the next maneuver node on the current ships flight path.
+      This node will be stored and can be restored when you come back to the ship.
+
+
+   .. rust:variant:: ManeuverAuto
+
+      See :rust:variant:`~krpc::kerbal_alarm_clock::AlarmType::Maneuver`.
+
+
+   .. rust:variant:: Apoapsis
+
+      An alarm for furthest part of the orbit from the planet.
+
+
+   .. rust:variant:: Periapsis
+
+      An alarm for nearest part of the orbit from the planet.
+
+
+   .. rust:variant:: AscendingNode
+
+      Ascending node for the targeted object, or equatorial ascending node.
+
+
+   .. rust:variant:: DescendingNode
+
+      Descending node for the targeted object, or equatorial descending node.
+
+
+   .. rust:variant:: Closest
+
+      An alarm based on the closest approach of this vessel to the targeted
+      vessel, some number of orbits into the future.
+
+
+   .. rust:variant:: Contract
+
+      An alarm based on the expiry or deadline of contracts in career modes.
+
+
+   .. rust:variant:: ContractAuto
+
+      See :rust:variant:`~krpc::kerbal_alarm_clock::AlarmType::Contract`.
+
+
+   .. rust:variant:: Crew
+
+      An alarm that is attached to a crew member.
+
+
+   .. rust:variant:: Distance
+
+      An alarm that is triggered when a selected target comes within a chosen distance.
+
+
+   .. rust:variant:: EarthTime
+
+      An alarm based on the time in the "Earth" alternative Universe (aka the Real World).
+
+
+   .. rust:variant:: LaunchRendevous
+
+      An alarm that fires as your landed craft passes under the orbit of your target.
+
+
+   .. rust:variant:: SoiChange
+
+      An alarm manually based on when the next SOI point is on the flight path
+      or set to continually monitor the active flight path and add alarms as it
+      detects SOI changes.
+
+
+   .. rust:variant:: SoiChangeAuto
+
+      See :rust:variant:`~krpc::kerbal_alarm_clock::AlarmType::SoiChange`.
+
+
+   .. rust:variant:: Transfer
+
+      An alarm based on Interplanetary Transfer Phase Angles, i.e. when should
+      I launch to planet X? Based on Kosmo Not's post and used in Olex's
+      Calculator.
+
+
+   .. rust:variant:: TransferModelled
+
+      See :rust:variant:`~krpc::kerbal_alarm_clock::AlarmType::Transfer`.
+
+
+   .. rust:variant:: ScienceLab
+
+      An alarm for when a science lab has finished processing data.

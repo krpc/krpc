@@ -49,6 +49,11 @@ The script updates the label on the arrow with the vessel's orbital speed.
          :language: go
          :end-before: // The value of a call, exiting on an error
 
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/tutorials/drawing/DrawingExample.rs
+         :language: rust
+
 The arrow is drawn in the flight scene. Switch to the map view to see the target
 orbit and the flag. Drawn objects remain until the script disconnects, which is
 why the script ends in a loop.

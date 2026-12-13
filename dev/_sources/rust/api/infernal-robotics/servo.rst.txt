@@ -1,0 +1,366 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::infernal_robotics
+
+Servo
+=====
+
+
+.. rust:struct:: Servo
+
+   Represents a servo. Obtained using
+   :rust:fn:`~krpc::infernal_robotics::ServoGroup::servos`,
+   :rust:fn:`~krpc::infernal_robotics::ServoGroup::servo_with_name`,
+   :rust:fn:`~krpc::infernal_robotics::InfernalRobotics::servo_with_name`
+   or :rust:fn:`~krpc::infernal_robotics::InfernalRobotics::servo`.
+
+   .. rust:fn:: name(&self) -> krpc::Result<String>
+              set_name(&self, value: &str) -> krpc::Result<()>
+
+      The name of the servo.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: uid(&self) -> krpc::Result<u32>
+
+      The unique identifier of the servo.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: part(&self) -> krpc::Result<krpc::space_center::Part>
+
+      The part containing the servo.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: mode(&self) -> krpc::Result<ServoMode>
+
+      Whether the part acts as a servo or a rotor.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: set_highlight(&self, value: bool) -> krpc::Result<()>
+
+      Whether the servo should be highlighted in-game.
+
+      :Property: Write-only, cannot be read
+      :Game Scenes: Flight
+
+   .. rust:fn:: position(&self) -> krpc::Result<f32>
+
+      The position of the servo.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: min_config_position(&self) -> krpc::Result<f32>
+
+      The minimum position of the servo, specified by the part configuration.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: max_config_position(&self) -> krpc::Result<f32>
+
+      The maximum position of the servo, specified by the part configuration.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: min_position(&self) -> krpc::Result<f32>
+              set_min_position(&self, value: f32) -> krpc::Result<()>
+
+      The minimum position of the servo, specified by the in-game tweak menu.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: max_position(&self) -> krpc::Result<f32>
+              set_max_position(&self, value: f32) -> krpc::Result<()>
+
+      The maximum position of the servo, specified by the in-game tweak menu.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: config_speed(&self) -> krpc::Result<f32>
+
+      The speed multiplier of the servo, specified by the part configuration.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: speed(&self) -> krpc::Result<f32>
+              set_speed(&self, value: f32) -> krpc::Result<()>
+
+      The speed multiplier of the servo, specified by the in-game tweak menu.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: current_speed(&self) -> krpc::Result<f32>
+
+      The current speed at which the servo is moving.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: acceleration(&self) -> krpc::Result<f32>
+              set_acceleration(&self, value: f32) -> krpc::Result<()>
+
+      The current speed multiplier set in the UI.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: is_moving(&self) -> krpc::Result<bool>
+
+      Whether the servo is moving.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: is_free_moving(&self) -> krpc::Result<bool>
+
+      Whether the servo is freely moving.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: is_locked(&self) -> krpc::Result<bool>
+              set_is_locked(&self, value: bool) -> krpc::Result<()>
+
+      Whether the servo is locked.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: is_axis_inverted(&self) -> krpc::Result<bool>
+              set_is_axis_inverted(&self, value: bool) -> krpc::Result<()>
+
+      Whether the servos axis is inverted.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: target_position(&self) -> krpc::Result<f32>
+
+      The target position the servo is moving towards.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: target_speed(&self) -> krpc::Result<f32>
+
+      The target speed the servo is moving at.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: commanded_position(&self) -> krpc::Result<f32>
+
+      The position the servo is currently being commanded to move to.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: default_position(&self) -> krpc::Result<f32>
+
+      The default (built) position of the servo.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: force_limit(&self) -> krpc::Result<f32>
+              set_force_limit(&self, value: f32) -> krpc::Result<()>
+
+      The force limit of the servo, as a percentage of the maximum force.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: max_force(&self) -> krpc::Result<f32>
+
+      The maximum force the servo can generate.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: max_acceleration(&self) -> krpc::Result<f32>
+
+      The maximum acceleration the servo can achieve.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: max_speed(&self) -> krpc::Result<f32>
+
+      The maximum speed the servo can achieve.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: electric_charge_required(&self) -> krpc::Result<f32>
+
+      The rate at which the servo consumes electric charge, in :math:`\mathrm{units/s}`,
+      when moving.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: spring_power(&self) -> krpc::Result<f32>
+              set_spring_power(&self, value: f32) -> krpc::Result<()>
+
+      The strength of the servo's spring, when it has one.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: damping_power(&self) -> krpc::Result<f32>
+              set_damping_power(&self, value: f32) -> krpc::Result<()>
+
+      The strength of the servo's damping.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: rotor_acceleration(&self) -> krpc::Result<f32>
+              set_rotor_acceleration(&self, value: f32) -> krpc::Result<()>
+
+      The acceleration of the servo when operating as a rotor.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: is_limited(&self) -> krpc::Result<bool>
+              set_is_limited(&self, value: bool) -> krpc::Result<()>
+
+      Whether the servo's range of movement is limited to the configured minimum and
+      maximum positions.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: is_rotational(&self) -> krpc::Result<bool>
+
+      Whether the servo moves rotationally (as opposed to linearly).
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: is_servo(&self) -> krpc::Result<bool>
+
+      Whether the part is operating as a servo (rather than a rotor).
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: can_have_limits(&self) -> krpc::Result<bool>
+
+      Whether the servo can have its range of movement limited.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: has_spring(&self) -> krpc::Result<bool>
+
+      Whether the servo has a spring.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: is_running(&self) -> krpc::Result<bool>
+
+      Whether the servo is running, when operating as a rotor.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: preset_positions(&self) -> krpc::Result<Vec<f32>>
+
+      The list of preset positions configured for the servo.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: move_right(&self) -> krpc::Result<()>
+
+      Moves the servo to the right.
+
+      :Game Scenes: Flight
+
+   .. rust:fn:: move_left(&self) -> krpc::Result<()>
+
+      Moves the servo to the left.
+
+      :Game Scenes: Flight
+
+   .. rust:fn:: move_center(&self) -> krpc::Result<()>
+
+      Moves the servo to the center.
+
+   
+
+      .. note::
+
+         In the editor, the servo and its symmetry counterparts move at once.
+
+   .. rust:fn:: move_to(&self, position: f32, speed: f32) -> krpc::Result<()>
+
+      Moves the servo to *position* and sets the
+      speed multiplier to *speed*.
+
+      :param position: The position to move the servo to.
+      :param speed: Speed multiplier for the movement.
+   
+
+      .. note::
+
+         In the editor, the servo and its symmetry counterparts move at once, and
+         *speed* is ignored.
+
+   .. rust:fn:: stop(&self) -> krpc::Result<()>
+
+      Stops the servo.
+
+      :Game Scenes: Flight
+
+   .. rust:fn:: add_preset(&self, position: f32) -> krpc::Result<()>
+
+      Adds a preset position to the servo.
+
+      :param position: The position of the preset.
+   
+
+   .. rust:fn:: remove_preset_at(&self, index: i32) -> krpc::Result<()>
+
+      Removes the preset position at the given index.
+
+      :param index: The index of the preset to remove.
+   
+
+   .. rust:fn:: sort_presets(&self) -> krpc::Result<()>
+
+      Sorts the preset positions of the servo into ascending order.
+
+   
+
+
+
+.. rust:enum:: ServoMode
+
+   The mode a servo is operating in. See :rust:fn:`~krpc::infernal_robotics::Servo::mode`.
+
+
+   .. rust:variant:: Servo
+
+      The part acts as a servo, driving towards a target position.
+
+
+   .. rust:variant:: Rotor
+
+      The part acts as a rotor, spinning continuously.

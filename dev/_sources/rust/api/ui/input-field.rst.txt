@@ -1,0 +1,121 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::ui
+
+InputField
+==========
+
+
+.. rust:struct:: InputField
+
+   An input field.
+   Added to a :rust:struct:`~krpc::ui::Canvas` or a :rust:struct:`~krpc::ui::Panel`.
+
+   | Base class: :rust:struct:`~krpc::ui::InputControl`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::ui::InputControl`: :rust:fn:`changed <krpc::ui::InputControl::changed>`, :rust:fn:`set_changed <krpc::ui::InputControl::set_changed>`
+      * From :rust:struct:`~krpc::ui::Control`: :rust:fn:`interactable <krpc::ui::Control::interactable>`, :rust:fn:`set_interactable <krpc::ui::Control::set_interactable>`, :rust:fn:`color <krpc::ui::Control::color>`, :rust:fn:`set_color <krpc::ui::Control::set_color>`, :rust:fn:`tooltip <krpc::ui::Control::tooltip>`, :rust:fn:`set_tooltip <krpc::ui::Control::set_tooltip>`
+      * From :rust:struct:`~krpc::ui::Object`: :rust:fn:`rect_transform <krpc::ui::Object::rect_transform>`, :rust:fn:`layout_element <krpc::ui::Object::layout_element>`, :rust:fn:`visible <krpc::ui::Object::visible>`, :rust:fn:`set_visible <krpc::ui::Object::set_visible>`, :rust:fn:`remove <krpc::ui::Object::remove>`
+
+   .. rust:fn:: value(&self) -> krpc::Result<String>
+              set_value(&self, value: &str) -> krpc::Result<()>
+
+      The value of the input field.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: text(&self) -> krpc::Result<Text>
+
+      The text component of the input field.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         Use :rust:fn:`~krpc::ui::InputField::value` to get and set the value in the field.
+         This object can be used to alter the style of the input field's text.
+
+   .. rust:fn:: placeholder(&self) -> krpc::Result<Text>
+
+      The placeholder text component of the input field.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         Set its :rust:fn:`~krpc::ui::Text::content` to the hint to show while the field is empty.
+         The hint is hidden as soon as the field has a value.
+
+   .. rust:fn:: content_type(&self) -> krpc::Result<InputContentType>
+              set_content_type(&self, value: InputContentType) -> krpc::Result<()>
+
+      The content the field accepts from the user. Keystrokes that do not fit are
+      ignored as they are typed, so a numeric field only ever shows a number.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         The filter applies to typing alone. A value set by a client is shown as it is
+         given.
+
+   .. rust:fn:: character_limit(&self) -> krpc::Result<i32>
+              set_character_limit(&self, value: i32) -> krpc::Result<()>
+
+      The most characters the user can type into the field, or 0 for no limit.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: read_only(&self) -> krpc::Result<bool>
+              set_read_only(&self, value: bool) -> krpc::Result<()>
+
+      Whether the user is stopped from editing the field. The value can still be
+      selected and copied, and a client can still set it.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         A read-only field is drawn as normal. Make the field not interactable instead
+         to gray it out and stop the user selecting it.
+
+
+
+.. rust:enum:: InputContentType
+
+   What an input field lets the user type into it.
+
+
+   .. rust:variant:: Standard
+
+      Any text.
+
+
+   .. rust:variant:: Integer
+
+      A whole number: digits, with a leading minus sign.
+
+
+   .. rust:variant:: Decimal
+
+      A number: digits, with a decimal separator and a leading minus sign.
+
+
+   .. rust:variant:: Alphanumeric
+
+      Letters and digits.
+
+
+   .. rust:variant:: Password
+
+      Any text, drawn as asterisks so that it cannot be read off the screen.

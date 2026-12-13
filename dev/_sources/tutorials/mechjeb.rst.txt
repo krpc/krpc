@@ -19,7 +19,8 @@ whole program in your chosen language:
 :download:`Java</scripts/tutorials/mechjeb/LaunchToMinmus.java>`,
 :download:`Lua</scripts/tutorials/mechjeb/LaunchToMinmus.lua>`,
 :download:`JavaScript</scripts/tutorials/mechjeb/LaunchToMinmus.js>`,
-:download:`Go</scripts/tutorials/mechjeb/LaunchToMinmus.go>`
+:download:`Go</scripts/tutorials/mechjeb/LaunchToMinmus.go>`,
+:download:`Rust</scripts/tutorials/mechjeb/LaunchToMinmus.rs>`
 
 The script starts with its helpers. ``wait_for`` waits until a condition is true, with an event.
 ``print_steps`` prints each step of an autopilot, from a stream of its status. ``print_orbit``
@@ -77,6 +78,12 @@ poll. Each waits for an autopilot in a loop that prints its steps, and the C pro
 
       .. literalinclude:: /scripts/tutorials/mechjeb/LaunchToMinmus.go
          :language: go
+         :end-before: // The target orbit, set as in
+
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/tutorials/mechjeb/LaunchToMinmus.rs
+         :language: rust
          :end-before: // The target orbit, set as in
 
 Ascent to Orbit
@@ -142,6 +149,14 @@ Guidance, and prints each step of the autopilot as it climbs:
          :language: go
          :start-at: // The target orbit, set as in
          :end-at: printOrbit(ctx, vessel)
+         :dedent:
+
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/tutorials/mechjeb/LaunchToMinmus.rs
+         :language: rust
+         :start-at: // The target orbit, set as in
+         :end-at: print_orbit(&vessel)?;
          :dedent:
 
 The script sets the target orbit on :class:`AscentGuidance`, and the settings of MechJeb's
@@ -219,6 +234,14 @@ each maneuver with the Maneuver Planner, and has MechJeb execute it:
          :end-at: printOrbit(ctx, vessel)
          :dedent:
 
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/tutorials/mechjeb/LaunchToMinmus.rs
+         :language: rust
+         :start-at: let planner = mj.maneuver_planner()?;
+         :end-at: print_orbit(&vessel)?;
+         :dedent:
+
 Each operation of :class:`ManeuverPlanner` is an object with the settings of the planner's
 window. Each one derives from :class:`Operation`, whose :meth:`Operation.make_nodes` adds the
 maneuver nodes, which the planner then executes:
@@ -280,6 +303,13 @@ maneuver nodes, which the planner then executes:
          :language: go
          :start-at: // Execute the vessel's maneuver nodes
          :end-before: func printOrbit(
+
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/tutorials/mechjeb/LaunchToMinmus.rs
+         :language: rust
+         :start-at: // Execute the vessel's maneuver nodes
+         :end-before: fn print_orbit(
 
 :attr:`ManeuverPlanner.autowarp` has MechJeb warp time to each burn. While a node executes,
 :attr:`ManeuverPlanner.executing_node` is true.
@@ -347,6 +377,14 @@ the vessel once a stage burns out:
          :end-at: check(staging.SetEnabled(ctx, true))
          :dedent:
 
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/tutorials/mechjeb/LaunchToMinmus.rs
+         :language: rust
+         :start-at: // Stage once a stage burns out
+         :end-at: staging.set_enabled(true)?;
+         :dedent:
+
 MechJeb plans the transfer to its own target, which the game's target sets. MechJeb reads the
 target on its next update, so the script waits for :attr:`TargetController.normal_target_exists`:
 
@@ -409,6 +447,14 @@ target on its next update, so the script waits for :attr:`TargetController.norma
          :end-before: // Match planes with Minmus
          :dedent:
 
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/tutorials/mechjeb/LaunchToMinmus.rs
+         :language: rust
+         :start-at: // Target Minmus, and wait
+         :end-before: // Match planes with Minmus
+         :dedent:
+
 Minmus orbits Kerbin at an inclination of 6 degrees, and the vessel's orbit is equatorial. The
 plane change comes first, at the node where the two orbits cross:
 
@@ -467,6 +513,14 @@ plane change comes first, at the node where the two orbits cross:
 
       .. literalinclude:: /scripts/tutorials/mechjeb/LaunchToMinmus.go
          :language: go
+         :start-at: // Match planes with Minmus
+         :end-before: // The Hohmann transfer
+         :dedent:
+
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/tutorials/mechjeb/LaunchToMinmus.rs
+         :language: rust
          :start-at: // Match planes with Minmus
          :end-before: // The Hohmann transfer
          :dedent:
@@ -537,6 +591,14 @@ the transfer stops at the encounter, with :attr:`OperationTransfer.capture` off:
          :end-before: // Fine tune the encounter
          :dedent:
 
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/tutorials/mechjeb/LaunchToMinmus.rs
+         :language: rust
+         :start-at: // The Hohmann transfer
+         :end-before: // Fine tune the encounter
+         :dedent:
+
 :attr:`TimeReference.computed` has MechJeb compute the time of the burn, at the phase angle
 that reaches Minmus.
 
@@ -598,6 +660,14 @@ Minmus to 20 km:
 
       .. literalinclude:: /scripts/tutorials/mechjeb/LaunchToMinmus.go
          :language: go
+         :start-at: // Fine tune the encounter
+         :end-before: // Warp into Minmus
+         :dedent:
+
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/tutorials/mechjeb/LaunchToMinmus.rs
+         :language: rust
          :start-at: // Fine tune the encounter
          :end-before: // Warp into Minmus
          :dedent:
@@ -664,6 +734,14 @@ periapsis:
          :end-before: check(sc.ClearTarget(ctx))
          :dedent:
 
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/tutorials/mechjeb/LaunchToMinmus.rs
+         :language: rust
+         :start-at: // Warp into Minmus
+         :end-before: space_center.clear_target()?;
+         :dedent:
+
 .. note::
 
    To launch straight into Minmus' plane, and skip the plane change, target Minmus, enable the
@@ -728,6 +806,14 @@ autopilot's steps as it descends:
          :end-at: must(flight.Latitude(ctx)), must(flight.Longitude(ctx)))
          :dedent:
 
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/tutorials/mechjeb/LaunchToMinmus.rs
+         :language: rust
+         :start-at: // Stage until the next stage
+         :end-before: Ok(())
+         :dedent:
+
 The landing legs are on the lander, above the transfer stage. The legs'
 :attr:`SpaceCenter.Part.decouple_stage` is the stage that drops the lander. The script stages
 until that stage is next, which drops the transfer stage and activates the lander's engine.
@@ -788,6 +874,14 @@ It first turns off MechJeb's autostaging, so the script alone stages the lander:
 
       .. literalinclude:: /scripts/tutorials/mechjeb/LaunchToMinmus.go
          :language: go
+         :start-at: // Stage until the next stage
+         :end-before: // Land on Minmus' Great Flats
+         :dedent:
+
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/tutorials/mechjeb/LaunchToMinmus.rs
+         :language: rust
          :start-at: // Stage until the next stage
          :end-before: // Land on Minmus' Great Flats
          :dedent:

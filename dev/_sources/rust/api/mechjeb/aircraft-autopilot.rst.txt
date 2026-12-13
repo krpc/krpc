@@ -1,0 +1,235 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::mech_jeb
+
+AircraftAutopilot
+=================
+
+
+.. rust:struct:: AircraftAutopilot
+
+   The Aircraft Autopilot window, which holds a heading, altitude, vertical speed, roll and speed.
+
+   | Base class: :rust:struct:`~krpc::mech_jeb::ComputerModule`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::mech_jeb::ComputerModule`: :rust:fn:`enabled <krpc::mech_jeb::ComputerModule::enabled>`, :rust:fn:`set_enabled <krpc::mech_jeb::ComputerModule::set_enabled>`
+
+   .. rust:fn:: altitude_hold_enabled(&self) -> krpc::Result<bool>
+              set_altitude_hold_enabled(&self, value: bool) -> krpc::Result<()>
+
+      Whether the autopilot holds the altitude.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: altitude_target(&self) -> krpc::Result<f64>
+              set_altitude_target(&self, value: f64) -> krpc::Result<()>
+
+      The target altitude, in meters.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: bank_angle(&self) -> krpc::Result<f64>
+              set_bank_angle(&self, value: f64) -> krpc::Result<()>
+
+      The bank angle of a turn, in degrees.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: heading_hold_enabled(&self) -> krpc::Result<bool>
+              set_heading_hold_enabled(&self, value: bool) -> krpc::Result<()>
+
+      Whether the autopilot holds the heading.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: heading_target(&self) -> krpc::Result<f64>
+              set_heading_target(&self, value: f64) -> krpc::Result<()>
+
+      The target heading, in degrees.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: roll_hold_enabled(&self) -> krpc::Result<bool>
+              set_roll_hold_enabled(&self, value: bool) -> krpc::Result<()>
+
+      Whether the autopilot holds the roll.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: roll_target(&self) -> krpc::Result<f64>
+              set_roll_target(&self, value: f64) -> krpc::Result<()>
+
+      The target roll, in degrees.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: speed_hold_enabled(&self) -> krpc::Result<bool>
+              set_speed_hold_enabled(&self, value: bool) -> krpc::Result<()>
+
+      Whether the autopilot holds the speed.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: speed_target(&self) -> krpc::Result<f64>
+              set_speed_target(&self, value: f64) -> krpc::Result<()>
+
+      The target speed, in :math:`\mathrm{m/s}`.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: vert_speed_hold_enabled(&self) -> krpc::Result<bool>
+              set_vert_speed_hold_enabled(&self, value: bool) -> krpc::Result<()>
+
+      Whether the autopilot holds the vertical speed.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: vert_speed_target(&self) -> krpc::Result<f64>
+              set_vert_speed_target(&self, value: f64) -> krpc::Result<()>
+
+      The target vertical speed, in :math:`\mathrm{m/s}`.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: acc_kd(&self) -> krpc::Result<f64>
+              set_acc_kd(&self, value: f64) -> krpc::Result<()>
+
+      The derivative gain of the speed controller.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: acc_ki(&self) -> krpc::Result<f64>
+              set_acc_ki(&self, value: f64) -> krpc::Result<()>
+
+      The integral gain of the speed controller.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: acc_kp(&self) -> krpc::Result<f64>
+              set_acc_kp(&self, value: f64) -> krpc::Result<()>
+
+      The proportional gain of the speed controller.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: pit_kd(&self) -> krpc::Result<f64>
+              set_pit_kd(&self, value: f64) -> krpc::Result<()>
+
+      The derivative gain of the pitch controller.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: pit_ki(&self) -> krpc::Result<f64>
+              set_pit_ki(&self, value: f64) -> krpc::Result<()>
+
+      The integral gain of the pitch controller.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: pit_kp(&self) -> krpc::Result<f64>
+              set_pit_kp(&self, value: f64) -> krpc::Result<()>
+
+      The proportional gain of the pitch controller.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: rol_kd(&self) -> krpc::Result<f64>
+              set_rol_kd(&self, value: f64) -> krpc::Result<()>
+
+      The derivative gain of the roll controller.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: rol_ki(&self) -> krpc::Result<f64>
+              set_rol_ki(&self, value: f64) -> krpc::Result<()>
+
+      The integral gain of the roll controller.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: rol_kp(&self) -> krpc::Result<f64>
+              set_rol_kp(&self, value: f64) -> krpc::Result<()>
+
+      The proportional gain of the roll controller.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: yaw_kd(&self) -> krpc::Result<f64>
+              set_yaw_kd(&self, value: f64) -> krpc::Result<()>
+
+      The derivative gain of the yaw controller.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: yaw_ki(&self) -> krpc::Result<f64>
+              set_yaw_ki(&self, value: f64) -> krpc::Result<()>
+
+      The integral gain of the yaw controller.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: yaw_kp(&self) -> krpc::Result<f64>
+              set_yaw_kp(&self, value: f64) -> krpc::Result<()>
+
+      The proportional gain of the yaw controller.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: pitch_down_limit(&self) -> krpc::Result<f64>
+              set_pitch_down_limit(&self, value: f64) -> krpc::Result<()>
+
+      The largest pitch down, in degrees.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: pitch_up_limit(&self) -> krpc::Result<f64>
+              set_pitch_up_limit(&self, value: f64) -> krpc::Result<()>
+
+      The largest pitch up, in degrees.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: roll_limit(&self) -> krpc::Result<f64>
+              set_roll_limit(&self, value: f64) -> krpc::Result<()>
+
+      The largest roll, in degrees.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: yaw_limit(&self) -> krpc::Result<f64>
+              set_yaw_limit(&self, value: f64) -> krpc::Result<()>
+
+      The largest yaw, in degrees.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight

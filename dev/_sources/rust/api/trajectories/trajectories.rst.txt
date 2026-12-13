@@ -1,0 +1,141 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::trajectories
+
+Service
+=======
+
+
+.. rust:struct:: Trajectories
+
+   Provides functionality to interact with Trajectories.
+
+   Made with ``Trajectories::new(&conn)``. A member also has a ``_call`` form, for
+   :ref:`async code <rust-client-async>` and :ref:`streams <rust-client-streams>`, and a
+   ``_call_template`` form for :ref:`server side functions <rust-client-functions>`.
+
+   .. note::
+
+      Trajectories predicts the trajectory of the active vessel only.
+
+   .. rust:fn:: available(&self) -> krpc::Result<bool>
+
+      Whether Trajectories is available.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: impact_patch(&self) -> krpc::Result<Option<Patch>>
+
+      The patch of the trajectory that ends in an impact.
+
+      :returns: The patch, or ``None`` without an impact.
+      :Game Scenes: Flight
+
+   .. rust:fn:: impact_position(&self, reference_frame: &krpc::space_center::ReferenceFrame) -> krpc::Result<Option<[f64; 3]>>
+
+      The position of the impact, or ``None`` without one.
+
+      :param reference_frame: The reference frame for the position.
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         In a reference frame that rotates with the body, the position includes the
+         rotation of the body until the impact.
+
+   .. rust:fn:: impact_velocity(&self, reference_frame: &krpc::space_center::ReferenceFrame) -> krpc::Result<Option<[f64; 3]>>
+
+      The velocity at the impact, or ``None`` without one.
+
+      :param reference_frame: The reference frame for the velocity.
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         In a reference frame that rotates with the body, the velocity includes the
+         rotation of the body until the impact.
+
+   .. rust:fn:: patches(&self) -> krpc::Result<Vec<Patch>>
+
+      The patches of the trajectory.
+
+      :Game Scenes: Flight
+
+   .. rust:fn:: planned_direction(&self, reference_frame: &krpc::space_center::ReferenceFrame) -> krpc::Result<Option<[f64; 3]>>
+
+      The direction that the descent profile sets for the vessel.
+
+      :param reference_frame: The reference frame for the direction.
+      :returns: The direction, or ``None`` without a target.
+      :Game Scenes: Flight
+
+   .. rust:fn:: corrected_direction(&self, reference_frame: &krpc::space_center::ReferenceFrame) -> krpc::Result<Option<[f64; 3]>>
+
+      The :rust:fn:`~krpc::trajectories::Trajectories::planned_direction`, corrected to steer towards the target.
+
+      :param reference_frame: The reference frame for the direction.
+      :returns: The direction, or ``None`` without a target.
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Suitable as the target direction of the auto-pilot.
+
+   .. rust:fn:: set_target(&self, reference_frame: &krpc::space_center::ReferenceFrame, position: [f64; 3], body: Option<Option<&krpc::space_center::CelestialBody>>) -> krpc::Result<()>
+
+      Sets the target.
+
+      :param reference_frame: The reference frame for the position.
+      :param position: The position of the target.
+      :param body: The body of the target, by default the body the active vessel orbits. Defaults to null, which ``None`` passes.
+      :Game Scenes: Flight
+
+   .. rust:fn:: target_body(&self) -> krpc::Result<Option<krpc::space_center::CelestialBody>>
+
+      The body of the target, or ``None`` without a target.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: target_position(&self, reference_frame: &krpc::space_center::ReferenceFrame) -> krpc::Result<Option<[f64; 3]>>
+
+      The position of the target, or ``None`` without a target.
+
+      :param reference_frame: The reference frame for the position.
+      :Game Scenes: Flight
+
+   .. rust:fn:: clear_target(&self) -> krpc::Result<()>
+
+      Clears the target.
+
+      :Game Scenes: Flight
+
+   .. rust:fn:: descent_profile(&self) -> krpc::Result<DescentProfile>
+
+      The descent profile.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: always_update(&self) -> krpc::Result<bool>
+              set_always_update(&self, value: bool) -> krpc::Result<()>
+
+      Whether Trajectories updates the trajectory continuously.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         When ``false``, :rust:fn:`~krpc::trajectories::Trajectories::update_trajectory` updates the trajectory.
+
+   .. rust:fn:: update_trajectory(&self) -> krpc::Result<()>
+
+      Updates the trajectory.
+
+      :Game Scenes: Flight

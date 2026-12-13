@@ -1,0 +1,165 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::space_center
+
+Node
+====
+
+
+.. rust:struct:: Node
+
+   Represents a maneuver node. Can be created using :rust:fn:`~krpc::space_center::Control::add_node`.
+
+   .. rust:fn:: prograde(&self) -> krpc::Result<f64>
+              set_prograde(&self, value: f64) -> krpc::Result<()>
+
+      The magnitude of the maneuver nodes delta-v in the prograde direction,
+      in :math:`\mathrm{m/s}`.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: normal(&self) -> krpc::Result<f64>
+              set_normal(&self, value: f64) -> krpc::Result<()>
+
+      The magnitude of the maneuver nodes delta-v in the normal direction,
+      in :math:`\mathrm{m/s}`.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: radial(&self) -> krpc::Result<f64>
+              set_radial(&self, value: f64) -> krpc::Result<()>
+
+      The magnitude of the maneuver nodes delta-v in the radial direction,
+      in :math:`\mathrm{m/s}`.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: delta_v(&self) -> krpc::Result<f64>
+              set_delta_v(&self, value: f64) -> krpc::Result<()>
+
+      The delta-v of the maneuver node, in :math:`\mathrm{m/s}`.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Does not change when executing the maneuver node. See :rust:fn:`~krpc::space_center::Node::remaining_delta_v`.
+
+   .. rust:fn:: remaining_delta_v(&self) -> krpc::Result<f64>
+
+      Gets the remaining delta-v of the maneuver node, in :math:`\mathrm{m/s}`. Changes as the
+      node is executed. This is equivalent to the delta-v reported in-game.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: burn_vector(&self, reference_frame: Option<Option<&ReferenceFrame>>) -> krpc::Result<[f64; 3]>
+
+      Returns the burn vector for the maneuver node.
+
+      :param reference_frame: The reference frame that the returned vector is in. Defaults to :rust:fn:`~krpc::space_center::Vessel::orbital_reference_frame`. Defaults to null, which ``None`` passes.
+      :returns: A vector whose direction is the direction of the maneuver node burn, and magnitude is the delta-v of the burn in :math:`\mathrm{m/s}`.
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Does not change when executing the maneuver node. See :rust:fn:`~krpc::space_center::Node::remaining_burn_vector`.
+
+   .. rust:fn:: remaining_burn_vector(&self, reference_frame: Option<Option<&ReferenceFrame>>) -> krpc::Result<[f64; 3]>
+
+      Returns the remaining burn vector for the maneuver node.
+
+      :param reference_frame: The reference frame that the returned vector is in. Defaults to :rust:fn:`~krpc::space_center::Vessel::orbital_reference_frame`. Defaults to null, which ``None`` passes.
+      :returns: A vector whose direction is the direction of the maneuver node burn, and magnitude is the delta-v of the burn in :math:`\mathrm{m/s}`.
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Changes as the maneuver node is executed. See :rust:fn:`~krpc::space_center::Node::burn_vector`.
+
+   .. rust:fn:: ut(&self) -> krpc::Result<f64>
+              set_ut(&self, value: f64) -> krpc::Result<()>
+
+      The universal time at which the maneuver will occur, in seconds.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: time_to(&self) -> krpc::Result<f64>
+
+      The time until the maneuver node will be encountered, in seconds.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: orbit(&self) -> krpc::Result<Orbit>
+
+      The orbit that results from executing the maneuver node.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: remove(&self) -> krpc::Result<()>
+
+      Removes the maneuver node.
+
+      :Game Scenes: Flight
+
+   .. rust:fn:: reference_frame(&self) -> krpc::Result<ReferenceFrame>
+
+      The reference frame that is fixed relative to the maneuver node's burn.
+
+      * The origin is at the position of the maneuver node.
+      * The y-axis points in the direction of the burn.
+      * The x-axis and z-axis point in arbitrary but fixed directions.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: orbital_reference_frame(&self) -> krpc::Result<ReferenceFrame>
+
+      The reference frame that is fixed relative to the maneuver node, and
+      orientated with the orbital prograde/normal/radial directions of the
+      original orbit at the maneuver node's position.
+
+      * The origin is at the position of the maneuver node.
+      * The x-axis points in the orbital anti-radial direction of the original
+        orbit, at the position of the maneuver node.
+      * The y-axis points in the orbital prograde direction of the original
+        orbit, at the position of the maneuver node.
+      * The z-axis points in the orbital normal direction of the original orbit,
+        at the position of the maneuver node.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: position(&self, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      The position vector of the maneuver node in the given reference frame.
+
+      :param reference_frame: The reference frame that the returned position vector is in.
+      :returns: The position as a vector.
+      :Game Scenes: Flight
+
+   .. rust:fn:: rotation(&self, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 4]>
+
+      The rotation of the maneuver nodes burn.
+
+      :param reference_frame: The reference frame that the returned rotation is in.
+      :returns: The rotation as a quaternion of the form ``(x, y, z, w)``.
+      :Game Scenes: Flight
+
+   .. rust:fn:: direction(&self, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      The direction of the maneuver nodes burn.
+
+      :param reference_frame: The reference frame that the returned direction is in.
+      :returns: The direction as a unit vector.
+      :Game Scenes: Flight

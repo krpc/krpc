@@ -1,0 +1,209 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::drawing
+
+Service
+=======
+
+
+.. rust:struct:: Drawing
+
+   Provides functionality for drawing objects in the flight scene, the map view, the editor
+   and the tracking station.
+
+   Made with ``Drawing::new(&conn)``. A member also has a ``_call`` form, for
+   :ref:`async code <rust-client-async>` and :ref:`streams <rust-client-streams>`, and a
+   ``_call_template`` form for :ref:`server side functions <rust-client-functions>`.
+
+   .. note::
+
+      For drawing and interacting with the user interface, see the UI service.
+      Objects drawn by a client are removed when that client disconnects.
+
+   .. rust:fn:: add_line(&self, start: [f64; 3], end: [f64; 3], reference_frame: &krpc::space_center::ReferenceFrame, visible: Option<bool>) -> krpc::Result<Line>
+
+      Draw a line in the scene.
+
+      :param start: Position of the start of the line.
+      :param end: Position of the end of the line.
+      :param reference_frame: Reference frame that the positions are in.
+      :param visible: Whether the line is visible. Defaults to ``true``, which ``None`` passes.
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. rust:fn:: add_direction(&self, direction: [f64; 3], reference_frame: &krpc::space_center::ReferenceFrame, length: Option<f32>, visible: Option<bool>) -> krpc::Result<Line>
+
+      Draw a direction vector in the scene, starting from the origin of the given reference frame.
+
+      :param direction: Direction to draw the line in.
+      :param reference_frame: Reference frame that the direction is in and defines the start position.
+      :param length: The length of the line. Defaults to ``10.0``, which ``None`` passes.
+      :param visible: Whether the line is visible. Defaults to ``true``, which ``None`` passes.
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. rust:fn:: add_direction_from_com(&self, direction: [f64; 3], reference_frame: &krpc::space_center::ReferenceFrame, length: Option<f32>, visible: Option<bool>) -> krpc::Result<Line>
+
+      Draw a direction vector in the scene, from the center of mass of the active vessel.
+
+      :param direction: Direction to draw the line in.
+      :param reference_frame: Reference frame that the direction is in.
+      :param length: The length of the line. Defaults to ``10.0``, which ``None`` passes.
+      :param visible: Whether the line is visible. Defaults to ``true``, which ``None`` passes.
+      :Game Scenes: Flight
+
+   .. rust:fn:: add_axes(&self, reference_frame: &krpc::space_center::ReferenceFrame, length: Option<f32>, visible: Option<bool>) -> krpc::Result<Vec<Line>>
+
+      Draw the axes of a reference frame in the scene, as arrows from its origin.
+
+      :param reference_frame: The reference frame.
+      :param length: The length of each axis. Defaults to ``10.0``, which ``None`` passes.
+      :param visible: Whether the axes are visible. Defaults to ``true``, which ``None`` passes.
+      :returns: The lines for the x, y and z axes, colored red, green and blue.
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. rust:fn:: add_polygon(&self, vertices: &[[f64; 3]], reference_frame: &krpc::space_center::ReferenceFrame, visible: Option<bool>) -> krpc::Result<Polygon>
+
+      Draw a polygon in the scene, defined by a list of vertices.
+
+      :param vertices: Vertices of the polygon.
+      :param reference_frame: Reference frame that the vertices are in.
+      :param visible: Whether the polygon is visible. Defaults to ``true``, which ``None`` passes.
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. rust:fn:: add_polyline(&self, vertices: &[[f64; 3]], reference_frame: &krpc::space_center::ReferenceFrame, visible: Option<bool>) -> krpc::Result<Polyline>
+
+      Draw an open line through a list of vertices in the scene.
+
+      :param vertices: Vertices of the line.
+      :param reference_frame: Reference frame that the vertices are in.
+      :param visible: Whether the line is visible. Defaults to ``true``, which ``None`` passes.
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. rust:fn:: add_circle(&self, center: [f64; 3], normal: [f64; 3], radius: f64, reference_frame: &krpc::space_center::ReferenceFrame, visible: Option<bool>) -> krpc::Result<Circle>
+
+      Draw a circle in the scene.
+
+      :param center: Position of the center of the circle.
+      :param normal: Normal of the plane of the circle.
+      :param radius: Radius of the circle, in meters.
+      :param reference_frame: Reference frame that the position and normal are in.
+      :param visible: Whether the circle is visible. Defaults to ``true``, which ``None`` passes.
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+
+      .. note::
+
+         Throws an exception if the normal is zero.
+
+   .. rust:fn:: add_arc(&self, center: [f64; 3], normal: [f64; 3], start_direction: [f64; 3], angle: f64, radius: f64, reference_frame: &krpc::space_center::ReferenceFrame, visible: Option<bool>) -> krpc::Result<Arc>
+
+      Draw an arc of a circle in the scene.
+
+      :param center: Position of the center of the arc.
+      :param normal: Normal of the plane of the arc.
+      :param start_direction: Direction from the center to the start of the arc.
+      :param angle: Angle of the arc, in radians.
+      :param radius: Radius of the arc, in meters.
+      :param reference_frame: Reference frame that the position and directions are in.
+      :param visible: Whether the arc is visible. Defaults to ``true``, which ``None`` passes.
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+
+      .. note::
+
+         The arc turns counterclockwise about the normal, seen from the side it points to.
+         Throws an exception if the normal is zero, or the start direction is parallel to it.
+
+   .. rust:fn:: add_orbit(&self, orbit: &krpc::space_center::Orbit, visible: Option<bool>) -> krpc::Result<OrbitPath>
+
+      Draw the path of an orbit in the scene.
+
+      :param orbit: The orbit.
+      :param visible: Whether the path is visible. Defaults to ``true``, which ``None`` passes.
+      :Game Scenes: Flight, Tracking Station
+
+
+      .. note::
+
+         The path follows the orbit as it changes, and ends where the orbit leaves the
+         sphere of influence of its body.
+
+   .. rust:fn:: add_point(&self, position: [f64; 3], reference_frame: &krpc::space_center::ReferenceFrame, visible: Option<bool>) -> krpc::Result<Point>
+
+      Draw a point in the scene, as a dot that keeps its size on screen.
+
+      :param position: Position of the point.
+      :param reference_frame: Reference frame that the position is in.
+      :param visible: Whether the point is visible. Defaults to ``true``, which ``None`` passes.
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. rust:fn:: add_box(&self, center: [f64; 3], size: [f64; 3], reference_frame: &krpc::space_center::ReferenceFrame, rotation: Option<[f64; 4]>, visible: Option<bool>) -> krpc::Result<Box>
+
+      Draw the edges of a box in the scene.
+
+      :param center: Position of the center of the box.
+      :param size: Lengths of the sides of the box along its x, y and z axes, in meters.
+      :param reference_frame: Reference frame that the position and rotation are in.
+      :param rotation: Rotation of the box, as a quaternion. Defaults to ``[0.0, 0.0, 0.0, 1.0]``, which ``None`` passes.
+      :param visible: Whether the box is visible. Defaults to ``true``, which ``None`` passes.
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. rust:fn:: add_sphere(&self, center: [f64; 3], radius: f64, reference_frame: &krpc::space_center::ReferenceFrame, visible: Option<bool>) -> krpc::Result<Sphere>
+
+      Draw a solid sphere in the scene.
+
+      :param center: Position of the center of the sphere.
+      :param radius: Radius of the sphere, in meters.
+      :param reference_frame: Reference frame that the position is in.
+      :param visible: Whether the sphere is visible. Defaults to ``true``, which ``None`` passes.
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. rust:fn:: add_text(&self, text: &str, reference_frame: &krpc::space_center::ReferenceFrame, position: [f64; 3], rotation: [f64; 4], visible: Option<bool>) -> krpc::Result<Text>
+
+      Draw text in the scene.
+
+      :param text: The string to draw.
+      :param reference_frame: Reference frame that the text position is in.
+      :param position: Position of the text.
+      :param rotation: Rotation of the text, as a quaternion.
+      :param visible: Whether the text is visible. Defaults to ``true``, which ``None`` passes.
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. rust:fn:: add_navball_marker(&self, direction: [f64; 3], reference_frame: &krpc::space_center::ReferenceFrame, visible: Option<bool>) -> krpc::Result<NavballMarker>
+
+      Draw a marker on the navball, pointing in the given direction.
+
+      :param direction: Direction that the marker points in.
+      :param reference_frame: Reference frame that the direction is in.
+      :param visible: Whether the marker is visible. Defaults to ``true``, which ``None`` passes.
+      :Game Scenes: Flight
+
+   .. rust:fn:: add_map_marker(&self, position: [f64; 3], reference_frame: &krpc::space_center::ReferenceFrame, icon: Option<MapMarkerIcon>, caption: Option<&str>, visible: Option<bool>) -> krpc::Result<MapMarker>
+
+      Draw a marker in the map view, with one of the game's own map icons.
+
+      :param position: Position of the marker.
+      :param reference_frame: Reference frame that the position is in.
+      :param icon: The icon that the marker is drawn with. Defaults to ``MapMarkerIcon::Generic``, which ``None`` passes.
+      :param caption: The caption shown when the mouse is over the marker. Defaults to ``""``, which ``None`` passes.
+      :param visible: Whether the marker is visible. Defaults to ``true``, which ``None`` passes.
+      :Game Scenes: Flight, Tracking Station
+
+   .. rust:fn:: add_image(&self, data: &[u8]) -> krpc::Result<Image>
+
+      Load an image that markers can be drawn with, from the contents of a PNG or JPEG
+      file. The transparency of a PNG image is kept.
+
+      :param data: The contents of the image file.
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+
+      .. note::
+
+         Throws an exception if the data is not a PNG or JPEG image.
+
+   .. rust:fn:: clear(&self, client_only: Option<bool>) -> krpc::Result<()>
+
+      Remove all objects being drawn.
+
+      :param client_only: If true, only remove objects created by the calling client. Defaults to ``false``, which ``None`` passes.
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph

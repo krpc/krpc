@@ -1,0 +1,982 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::krpc
+
+Service
+=======
+
+
+.. rust:struct:: Krpc
+
+   Main kRPC service, used by clients to interact with basic server functionality.
+
+   Made with ``Krpc::new(&conn)``. A member also has a ``_call`` form, for
+   :ref:`async code <rust-client-async>` and :ref:`streams <rust-client-streams>`, and a
+   ``_call_template`` form for :ref:`server side functions <rust-client-functions>`.
+
+   .. rust:fn:: get_client_id(&self) -> krpc::Result<Vec<u8>>
+
+      Returns the identifier for the current client.
+
+   
+
+   .. rust:fn:: get_client_name(&self) -> krpc::Result<String>
+
+      Returns the name of the current client.
+      This is an empty string if the client has no name.
+
+   
+
+   .. rust:fn:: clients(&self) -> krpc::Result<Vec<ClientInfo>>
+
+      The clients that are currently connected to the server.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: services(&self) -> krpc::Result<Vec<ServiceInfo>>
+
+      The services the server provides, with their procedures, properties, classes,
+      enumerations, structures and exceptions, sorted by name.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: get_status(&self) -> krpc::Result<ServerStatus>
+
+      Returns the status of the server, with its version, settings and performance statistics.
+
+   
+
+   .. rust:fn:: hold_tick(&self) -> krpc::Result<()>
+
+      Hold the game on its current physics tick until :rust:fn:`~krpc::krpc::Krpc::release_tick` is called
+      or the hold times out. Every call made in between is executed before the game
+      advances, so a read, compute and write all happen in the state of one tick.
+
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         The game renders no frame, takes no input and runs no physics while the tick is
+         held. Keep a hold as short as possible, and release it even when the code between
+         the two calls fails.
+
+         A tick is held once, so this waits for the next tick when the current one has
+         already been released. One client holds the tick at a time, and only a client
+         making a call can hold it: a stream or an event cannot.
+
+         A hold ends by itself when it times out, when the client disconnects, and when the
+         client calls a procedure that takes more than one tick to finish, such as staging
+         or warping. Stream updates are sent once the tick is released, so waiting for a
+         stream or an event inside a hold waits out the timeout.
+
+   .. rust:fn:: release_tick(&self) -> krpc::Result<()>
+
+      Let the game move on from the tick that :rust:fn:`~krpc::krpc::Krpc::hold_tick` held it on. Does
+      nothing when no tick is held, which is the case once a hold has timed out.
+
+   
+
+   .. rust:fn:: next_tick(&self) -> krpc::Result<()>
+
+      Let the game move on from the tick being held and hold the one after it, so that a
+      program acts on consecutive physics ticks. Holds the soonest tick it can if no tick
+      is currently being held.
+
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         A release and a hold made as two separate calls let the game advance between them.
+         This takes the next tick without that gap. Call it at the top of a loop that has to
+         act on every tick, work, and come back to it.
+
+         The game advances one tick per call, so it runs at the rate of the loop for as long
+         as the loop runs. End the loop with :rust:fn:`~krpc::krpc::Krpc::release_tick`.
+
+         Every limit of :rust:fn:`~krpc::krpc::Krpc::hold_tick` applies, the timeout included. A hold lost to
+         the timeout is not reported, and the next call takes whatever tick it lands on.
+
+   .. rust:fn:: game_scene(&self) -> krpc::Result<GameScene>
+              set_game_scene(&self, value: GameScene) -> krpc::Result<()>
+
+      The current game scene. Setting this switches the game to the given
+      scene, or opens/closes the corresponding facility for the pseudo-scenes.
+      Scene changes happen asynchronously: setting this property returns
+      immediately, and clients should poll it until it reports the requested
+      scene. Setting it to :rust:variant:`~krpc::krpc::GameScene::Flight` resumes the save's
+      active vessel, and fails if there is none. Moving between
+      :rust:variant:`~krpc::krpc::GameScene::EditorVab` and :rust:variant:`~krpc::krpc::GameScene::EditorSph`
+      keeps the vessel that is being constructed, as the game's own switch
+      editor button does. Leaving flight saves the game first, unless the game
+      cannot be saved, e.g. while under acceleration.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: paused(&self) -> krpc::Result<bool>
+              set_paused(&self, value: bool) -> krpc::Result<()>
+
+      Whether the game is paused.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: game_state_loads(&self) -> krpc::Result<u32>
+
+      The number of game states that have finished loading.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         Increases once a game load, quickload, revert or scene change has finished.
+
+
+
+.. rust:enum:: GameScene
+
+   The game scene. See :rust:fn:`~krpc::krpc::Krpc::game_scene`.
+
+
+   .. rust:variant:: SpaceCenter
+
+      The game scene showing the Kerbal Space Center buildings.
+
+
+   .. rust:variant:: Flight
+
+      The game scene showing a vessel in flight (or on the launchpad/runway).
+
+
+   .. rust:variant:: TrackingStation
+
+      The tracking station.
+
+
+   .. rust:variant:: EditorVab
+
+      The Vehicle Assembly Building.
+
+
+   .. rust:variant:: EditorSph
+
+      The Space Plane Hangar.
+
+
+   .. rust:variant:: MissionBuilder
+
+      The mission builder.
+
+
+   .. rust:variant:: AstronautComplex
+
+      The astronaut complex. This is a pseudo-scene, shown when the
+      astronaut complex facility is open within the space center scene.
+
+
+   .. rust:variant:: MissionControl
+
+      Mission control. This is a pseudo-scene, shown when the
+      mission control facility is open within the space center scene.
+
+
+   .. rust:variant:: ResearchAndDevelopment
+
+      Research and development. This is a pseudo-scene, shown when the
+      research and development facility is open within the space center scene.
+
+
+   .. rust:variant:: Administration
+
+      The administration facility. This is a pseudo-scene, shown when the
+      administration facility is open within the space center scene.
+
+
+
+.. rust:struct:: ClientInfo
+
+   A client connected to the server.
+
+   .. note::
+
+      See :rust:fn:`~krpc::krpc::Krpc::clients`.
+
+
+   .. rust:field:: id: Vec<u8>
+
+      The identifier of the client.
+
+   .. rust:field:: name: String
+
+      The name of the client, or an empty string if it has no name.
+
+   .. rust:field:: address: String
+
+      The address of the client.
+
+
+.. rust:struct:: ServerStatus
+
+   The status of the server.
+
+   .. note::
+
+      See :rust:fn:`~krpc::krpc::Krpc::get_status`.
+
+
+   .. rust:field:: version: String
+
+      The version of the server, or ``unknown``.
+
+   .. rust:field:: protocol_version: u32
+
+      The protocol version of the connection.
+
+   .. rust:field:: settings: ServerSettings
+
+      The settings of the server.
+
+   .. rust:field:: statistics: ServerStatistics
+
+      The performance statistics of the server.
+
+
+.. rust:struct:: ServerSettings
+
+   The settings that control how the server executes calls.
+
+   .. note::
+
+      See :rust:field:`~krpc::krpc::ServerStatus::settings`.
+
+
+   .. rust:field:: adaptive_rate_control: bool
+
+      Whether the server adapts its time per frame to hold the frame rate at
+      :rust:field:`~krpc::krpc::ServerSettings::target_frame_rate`.
+
+   .. rust:field:: target_frame_rate: u32
+
+      The lowest frame rate the server's work pushes the game to, in frames per second.
+
+   .. rust:field:: max_time_per_frame: u32
+
+      The server's budget per frame, or its ceiling with adaptive rate control, in microseconds.
+
+   .. rust:field:: max_call_wait: u32
+
+      The longest the server waits for a client's next call, in microseconds.
+
+   .. rust:field:: tick_hold_timeout: u32
+
+      The longest time a client may hold the game on one physics tick, in microseconds.
+
+
+.. rust:struct:: ServerStatistics
+
+   The performance statistics of the server.
+
+   .. note::
+
+      See :rust:field:`~krpc::krpc::ServerStatus::statistics`.
+
+
+   .. rust:field:: bytes_read: u64
+
+      The number of bytes received from clients.
+
+   .. rust:field:: bytes_written: u64
+
+      The number of bytes sent to clients.
+
+   .. rust:field:: bytes_read_rate: f32
+
+      The rate bytes are received from clients, in bytes per second.
+
+   .. rust:field:: bytes_written_rate: f32
+
+      The rate bytes are sent to clients, in bytes per second.
+
+   .. rust:field:: rpcs_executed: u64
+
+      The number of calls executed.
+
+   .. rust:field:: rpc_rate: f32
+
+      The number of calls executed per second.
+
+   .. rust:field:: frame_rate: f32
+
+      The game's frame rate, in frames per second.
+
+   .. rust:field:: time_per_frame: f32
+
+      The server's time per frame, in seconds: executing calls, waiting for them and
+      updating streams.
+
+   .. rust:field:: exec_time_per_frame: f32
+
+      The time spent executing calls per frame, in seconds.
+
+   .. rust:field:: wait_time_per_frame: f32
+
+      The time spent waiting for calls per frame, in seconds.
+
+   .. rust:field:: stream_time_per_frame: f32
+
+      The time spent updating streams per frame, in seconds.
+
+   .. rust:field:: budget_per_frame: f32
+
+      The time the server may spend per frame, in seconds.
+
+   .. rust:field:: median_turnaround: f32
+
+      The median time between a response and the client's next call, over the
+      clients' recent calls, in seconds.
+
+   .. rust:field:: deferred_calls: u32
+
+      The number of calls left for the next update, because the update ran out of time
+      or the call takes several ticks.
+
+   .. rust:field:: streams: u32
+
+      The number of open streams, events included.
+
+   .. rust:field:: stream_evaluations: u64
+
+      The number of stream evaluations, one per stream per update.
+
+   .. rust:field:: stream_evaluation_rate: f32
+
+      The number of stream evaluations per second.
+
+   .. rust:field:: stream_updates_sent: u64
+
+      The number of stream updates sent to clients.
+
+
+.. rust:struct:: ServiceInfo
+
+   A service, with its procedures, properties, classes, enumerations, structures and
+   exceptions.
+
+   .. note::
+
+      See :rust:fn:`~krpc::krpc::Krpc::services`.
+
+
+   .. rust:field:: name: String
+
+      The name of the service.
+
+   .. rust:field:: id: u32
+
+      The id of the service.
+
+   .. rust:field:: procedures: Vec<ProcedureInfo>
+
+      The procedures of the service, internal ones included.
+
+   .. rust:field:: properties: Vec<PropertyInfo>
+
+      The properties of the service.
+
+   .. rust:field:: classes: Vec<ClassInfo>
+
+      The classes.
+
+   .. rust:field:: enumerations: Vec<EnumerationInfo>
+
+      The enumerations.
+
+   .. rust:field:: structs: Vec<StructInfo>
+
+      The structures.
+
+   .. rust:field:: exceptions: Vec<ExceptionInfo>
+
+      The exceptions.
+
+   .. rust:field:: documentation: String
+
+      The documentation, as XML.
+
+   .. rust:field:: deprecated: bool
+
+      Whether the service is deprecated.
+
+   .. rust:field:: deprecated_reason: String
+
+      The reason the service is deprecated, or an empty string.
+
+
+.. rust:struct:: ProcedureInfo
+
+   A procedure of a service, or a method or static method of a class.
+
+   .. note::
+
+      See :rust:fn:`~krpc::krpc::Krpc::services`.
+
+
+   .. rust:field:: name: String
+
+      The name of the member.
+
+   .. rust:field:: procedure: String
+
+      The name of the procedure, which a call gives, such as ``Vessel_GetPosition``.
+
+   .. rust:field:: id: u32
+
+      The id of the procedure in its service.
+
+   .. rust:field:: parameters: Vec<ParameterInfo>
+
+      The parameters, without the instance of a method.
+
+   .. rust:field:: return_type: Option<TypeInfo>
+
+      The type of the return value, or ``None`` for none.
+
+   .. rust:field:: game_scenes: Vec<GameScene>
+
+      The game scenes the procedure is available in, or an empty list for every scene.
+
+   .. rust:field:: documentation: String
+
+      The documentation, as XML.
+
+   .. rust:field:: deprecated: bool
+
+      Whether the procedure is deprecated.
+
+   .. rust:field:: deprecated_reason: String
+
+      The reason the procedure is deprecated, or an empty string.
+
+   .. rust:field:: internal: bool
+
+      Whether the procedure is for client libraries only.
+
+   .. rust:field:: multi_tick: bool
+
+      Whether a call of the procedure can run over several game ticks.
+
+   .. rust:field:: required_mods: Vec<ModRequirementInfo>
+
+      The mods the procedure requires.
+
+   .. rust:field:: not_streamable: bool
+
+      Whether a stream cannot call the procedure.
+
+
+.. rust:struct:: PropertyInfo
+
+   A property of a service or a class.
+
+   .. note::
+
+      See :rust:fn:`~krpc::krpc::Krpc::services`.
+
+
+   .. rust:field:: name: String
+
+      The name of the property.
+
+   .. rust:field:: type_: TypeInfo
+
+      The type of the property.
+
+   .. rust:field:: documentation: String
+
+      The documentation, as XML.
+
+   .. rust:field:: getter: Option<AccessorInfo>
+
+      The getter, or ``None`` for a property that cannot be read.
+
+   .. rust:field:: setter: Option<AccessorInfo>
+
+      The setter, or ``None`` for a property that cannot be set.
+
+
+.. rust:struct:: AccessorInfo
+
+   The getter or setter of a property.
+
+   .. note::
+
+      See :rust:fn:`~krpc::krpc::Krpc::services`.
+
+
+   .. rust:field:: procedure: String
+
+      The name of the procedure, which a call gives, such as ``Vessel_get_Name``.
+
+   .. rust:field:: id: u32
+
+      The id of the procedure in its service.
+
+   .. rust:field:: game_scenes: Vec<GameScene>
+
+      The game scenes the accessor is available in, or an empty list for every scene.
+
+   .. rust:field:: deprecated: bool
+
+      Whether the accessor is deprecated.
+
+   .. rust:field:: deprecated_reason: String
+
+      The reason the accessor is deprecated, or an empty string.
+
+   .. rust:field:: multi_tick: bool
+
+      Whether a call of the accessor can run over several game ticks.
+
+   .. rust:field:: required_mods: Vec<ModRequirementInfo>
+
+      The mods the accessor requires.
+
+   .. rust:field:: not_streamable: bool
+
+      Whether a stream cannot call the accessor.
+
+
+.. rust:struct:: ParameterInfo
+
+   A parameter of a procedure.
+
+   .. note::
+
+      See :rust:fn:`~krpc::krpc::Krpc::services`.
+
+
+   .. rust:field:: name: String
+
+      The name of the parameter.
+
+   .. rust:field:: type_: TypeInfo
+
+      The type of the parameter.
+
+   .. rust:field:: has_default_value: bool
+
+      Whether the parameter has a default value.
+
+   .. rust:field:: default_value: Vec<u8>
+
+      The default value, encoded as an argument of the parameter's type.
+
+   .. rust:field:: default_value_is_null: bool
+
+      Whether the default value is null.
+
+
+.. rust:struct:: ClassInfo
+
+   A class of a service.
+
+   .. note::
+
+      See :rust:fn:`~krpc::krpc::Krpc::services`.
+
+
+   .. rust:field:: name: String
+
+      The name of the class.
+
+   .. rust:field:: id: u32
+
+      The id of the class in its service.
+
+   .. rust:field:: base: Option<TypeInfo>
+
+      The base class, or ``None`` for a class with no base.
+
+   .. rust:field:: methods: Vec<ProcedureInfo>
+
+      The methods, inherited ones included.
+
+   .. rust:field:: static_methods: Vec<ProcedureInfo>
+
+      The static methods.
+
+   .. rust:field:: properties: Vec<PropertyInfo>
+
+      The properties, inherited ones included.
+
+   .. rust:field:: documentation: String
+
+      The documentation, as XML.
+
+   .. rust:field:: deprecated: bool
+
+      Whether the class is deprecated.
+
+   .. rust:field:: deprecated_reason: String
+
+      The reason the class is deprecated, or an empty string.
+
+
+.. rust:struct:: EnumerationInfo
+
+   An enumeration of a service.
+
+   .. note::
+
+      See :rust:fn:`~krpc::krpc::Krpc::services`.
+
+
+   .. rust:field:: name: String
+
+      The name of the enumeration.
+
+   .. rust:field:: id: u32
+
+      The id of the enumeration in its service.
+
+   .. rust:field:: values: Vec<EnumerationValueInfo>
+
+      The values, in the order they are declared.
+
+   .. rust:field:: flags: bool
+
+      Whether the values are flags, which combine.
+
+   .. rust:field:: documentation: String
+
+      The documentation, as XML.
+
+   .. rust:field:: deprecated: bool
+
+      Whether the enumeration is deprecated.
+
+   .. rust:field:: deprecated_reason: String
+
+      The reason the enumeration is deprecated, or an empty string.
+
+
+.. rust:struct:: EnumerationValueInfo
+
+   A value of an enumeration.
+
+   .. note::
+
+      See :rust:fn:`~krpc::krpc::Krpc::services`.
+
+
+   .. rust:field:: name: String
+
+      The name of the value.
+
+   .. rust:field:: value: i32
+
+      The number of the value.
+
+   .. rust:field:: documentation: String
+
+      The documentation, as XML.
+
+   .. rust:field:: deprecated: bool
+
+      Whether the value is deprecated.
+
+   .. rust:field:: deprecated_reason: String
+
+      The reason the value is deprecated, or an empty string.
+
+
+.. rust:struct:: StructInfo
+
+   A structure of a service.
+
+   .. note::
+
+      See :rust:fn:`~krpc::krpc::Krpc::services`.
+
+
+   .. rust:field:: name: String
+
+      The name of the structure.
+
+   .. rust:field:: id: u32
+
+      The id of the structure in its service.
+
+   .. rust:field:: fields: Vec<StructFieldInfo>
+
+      The fields, in the order they are declared and sent in.
+
+   .. rust:field:: documentation: String
+
+      The documentation, as XML.
+
+   .. rust:field:: deprecated: bool
+
+      Whether the structure is deprecated.
+
+   .. rust:field:: deprecated_reason: String
+
+      The reason the structure is deprecated, or an empty string.
+
+
+.. rust:struct:: StructFieldInfo
+
+   A field of a structure.
+
+   .. note::
+
+      See :rust:fn:`~krpc::krpc::Krpc::services`.
+
+
+   .. rust:field:: name: String
+
+      The name of the field.
+
+   .. rust:field:: type_: TypeInfo
+
+      The type of the field.
+
+   .. rust:field:: documentation: String
+
+      The documentation, as XML.
+
+   .. rust:field:: deprecated: bool
+
+      Whether the field is deprecated.
+
+   .. rust:field:: deprecated_reason: String
+
+      The reason the field is deprecated, or an empty string.
+
+
+.. rust:struct:: ExceptionInfo
+
+   An exception of a service.
+
+   .. note::
+
+      See :rust:fn:`~krpc::krpc::Krpc::services`.
+
+
+   .. rust:field:: name: String
+
+      The name of the exception.
+
+   .. rust:field:: id: u32
+
+      The id of the exception in its service.
+
+   .. rust:field:: mapped_type: String
+
+      The name of the .NET exception the server sends as this one, or an empty string.
+
+   .. rust:field:: documentation: String
+
+      The documentation, as XML.
+
+   .. rust:field:: deprecated: bool
+
+      Whether the exception is deprecated.
+
+   .. rust:field:: deprecated_reason: String
+
+      The reason the exception is deprecated, or an empty string.
+
+
+.. rust:struct:: TypeInfo
+
+   A type in a service definition.
+
+   .. note::
+
+      See :rust:fn:`~krpc::krpc::Krpc::services`.
+
+
+   .. rust:field:: kind: TypeCode
+
+      The kind of the type.
+
+   .. rust:field:: service: String
+
+      The service of a class, enumeration or structure, or an empty string.
+
+   .. rust:field:: name: String
+
+      The name of a class, enumeration or structure, or an empty string.
+
+   .. rust:field:: service_id: u32
+
+      The id of the service of a class, enumeration or structure, or 0.
+
+   .. rust:field:: id: u32
+
+      The id of a class, enumeration or structure in its service, or 0.
+
+   .. rust:field:: nullable: bool
+
+      Whether a value of the type may be null.
+
+   .. rust:field:: types: Vec<TypeInfo>
+
+      The value types of a tuple, list, set or dictionary.
+
+
+.. rust:struct:: ModRequirementInfo
+
+   A requirement of a procedure, for one of the named mods to be installed.
+
+   .. note::
+
+      See :rust:fn:`~krpc::krpc::Krpc::services`.
+
+
+   .. rust:field:: mods: Vec<String>
+
+      The names of the mods, one of which must be installed.
+
+
+.. rust:struct:: InvalidOperationError
+
+   A method call was made to a method that is invalid
+   given the current state of the object.
+
+   Returned in a ``krpc::Error``, which ``error.is::<InvalidOperationError>()`` matches and ``error.downcast::<InvalidOperationError>()`` converts.
+
+
+
+.. rust:struct:: ArgumentError
+
+   A method was invoked where at least one of the passed arguments does not
+   meet the parameter specification of the method.
+
+   Returned in a ``krpc::Error``, which ``error.is::<ArgumentError>()`` matches and ``error.downcast::<ArgumentError>()`` converts.
+
+
+
+.. rust:struct:: ArgumentNullError
+
+   A null reference was passed to a method that does not accept it as a valid argument.
+
+   Returned in a ``krpc::Error``, which ``error.is::<ArgumentNullError>()`` matches and ``error.downcast::<ArgumentNullError>()`` converts.
+
+
+
+.. rust:struct:: ArgumentOutOfRangeError
+
+   The value of an argument is outside the allowable range of values as defined by the invoked method.
+
+   Returned in a ``krpc::Error``, which ``error.is::<ArgumentOutOfRangeError>()`` matches and ``error.downcast::<ArgumentOutOfRangeError>()`` converts.
+
+
+
+.. rust:struct:: NullReferenceError
+
+   A value was null where its type does not allow one.
+
+   Returned in a ``krpc::Error``, which ``error.is::<NullReferenceError>()`` matches and ``error.downcast::<NullReferenceError>()`` converts.
+
+
+
+.. rust:struct:: KeyNotFoundError
+
+   A key was not found in a dictionary.
+
+   Returned in a ``krpc::Error``, which ``error.is::<KeyNotFoundError>()`` matches and ``error.downcast::<KeyNotFoundError>()`` converts.
+
+
+
+.. rust:struct:: IndexOutOfRangeError
+
+   An index was outside the bounds of a collection, string or array.
+
+   Returned in a ``krpc::Error``, which ``error.is::<IndexOutOfRangeError>()`` matches and ``error.downcast::<IndexOutOfRangeError>()`` converts.
+
+
+
+.. rust:struct:: DivideByZeroError
+
+   An integer was divided by zero.
+
+   Returned in a ``krpc::Error``, which ``error.is::<DivideByZeroError>()`` matches and ``error.downcast::<DivideByZeroError>()`` converts.
+
+
+
+.. rust:struct:: NotSupportedError
+
+   A method was invoked that is not supported.
+
+   Returned in a ``krpc::Error``, which ``error.is::<NotSupportedError>()`` matches and ``error.downcast::<NotSupportedError>()`` converts.
+
+
+
+.. rust:struct:: TimeoutError
+
+   An operation did not complete in the time allotted to it.
+
+   Returned in a ``krpc::Error``, which ``error.is::<TimeoutError>()`` matches and ``error.downcast::<TimeoutError>()`` converts.
+
+
+
+.. rust:struct:: OverflowError
+
+   An arithmetic or conversion operation overflowed.
+
+   Returned in a ``krpc::Error``, which ``error.is::<OverflowError>()`` matches and ``error.downcast::<OverflowError>()`` converts.
+
+
+
+.. rust:struct:: ObjectDestroyedError
+
+   The game object that a service object refers to no longer exists,
+   so the object cannot be used. For example, the part it represents
+   was destroyed, or the vessel it belongs to was recovered.
+
+   Returned in a ``krpc::Error``, which ``error.is::<ObjectDestroyedError>()`` matches and ``error.downcast::<ObjectDestroyedError>()`` converts.
+
+   .. note::
+
+      See :rust:struct:`~krpc::krpc::ObjectNotLoadedError` for a game object that exists but is not
+      loaded.
+
+.. rust:struct:: ObjectNotLoadedError
+
+   The game object that a service object refers to exists, but is not loaded.
+   For example, the game is loading, or the vessel carrying the part is unloaded.
+
+   Returned in a ``krpc::Error``, which ``error.is::<ObjectNotLoadedError>()`` matches and ``error.downcast::<ObjectNotLoadedError>()`` converts.
+
+   .. note::
+
+      See :rust:struct:`~krpc::krpc::ObjectDestroyedError` for a game object that no longer exists.
+
+.. rust:struct:: UnsupportedSceneError
+
+   The procedure is not available in the current game scene.
+
+   Returned in a ``krpc::Error``, which ``error.is::<UnsupportedSceneError>()`` matches and ``error.downcast::<UnsupportedSceneError>()`` converts.
+
+
+
+.. describe:: StreamRemovedException
+
+   A stream was removed by the server, e.g. an event that has finished.
+
+   The client returns ``Error::Stream`` for this exception, and has no type for it.
+
+
+
+.. rust:struct:: Error
+
+   A general error, described by its message.
+
+   Returned in a ``krpc::Error``, which ``error.is::<Error>()`` matches and ``error.downcast::<Error>()`` converts.

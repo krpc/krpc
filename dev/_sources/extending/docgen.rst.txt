@@ -52,10 +52,10 @@ service's assembly (see :ref:`service-api-clientgen`). Then it writes a page for
        --page launch-control.tmpl python/launch-control.rst
 
 Run ``krpc-docgen`` once for each language: ``cnano``, ``cpp``, ``csharp``, ``go``, ``http``,
-``java``, ``js``, ``lua`` or ``python``. ``http`` documents the path of each procedure on the
-:doc:`HTTP server </http>`. Pass the definitions of every service the documentation links to or
-takes a base class from, as well as the service's own. ``--documented`` writes the full name of
-each member the pages document, to check that none is left out.
+``java``, ``js``, ``lua``, ``python`` or ``rust``. ``http`` documents the path of each procedure
+on the :doc:`HTTP server </http>`. Pass the definitions of every service the documentation links
+to or takes a base class from, as well as the service's own. ``--documented`` writes the full name
+of each member the pages document, to check that none is left out.
 
 The text of the pages is the service's :doc:`documentation </extending/documentation>`.
 ``krpc-servicedefs`` reads it from the XML documentation file beside the assembly. Build the
@@ -64,10 +64,11 @@ assembly with ``<GenerateDocumentationFile>true</GenerateDocumentationFile>`` to
 Sphinx Setup
 ------------
 
-The Python, C++, C and JavaScript pages use the domains built into Sphinx. The C#, Java, Go, Lua
-and HTTP pages need the `sphinx-csharp <https://pypi.org/project/sphinx-csharp>`_,
+The Python, C++, C and JavaScript pages use the domains built into Sphinx. The C#, Java, Go, Lua,
+Rust and HTTP pages need the `sphinx-csharp <https://pypi.org/project/sphinx-csharp>`_,
 `sphinx-java <https://pypi.org/project/sphinx-java>`_,
 `sphinx-go <https://pypi.org/project/sphinx-go>`_,
-`sphinx-lua-ls <https://pypi.org/project/sphinx-lua-ls>`_ and
+`sphinx-lua-ls <https://pypi.org/project/sphinx-lua-ls>`_,
+`sphinx-rs <https://pypi.org/project/sphinx-rs>`_ and
 `sphinxcontrib-httpdomain <https://pypi.org/project/sphinxcontrib-httpdomain>`_ extensions. A
 service whose documentation has units or formulas also needs ``sphinx.ext.mathjax``.

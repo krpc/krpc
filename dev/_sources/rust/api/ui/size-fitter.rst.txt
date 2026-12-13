@@ -1,0 +1,49 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::ui
+
+Size Fitter
+===========
+
+
+.. rust:struct:: SizeFitter
+
+   Sizes a panel to fit what it contains, rather than the other way round.
+   See :rust:fn:`~krpc::ui::Panel::size_fitter`.
+
+   .. rust:fn:: horizontal_fit(&self) -> krpc::Result<ContentSizeFit>
+              set_horizontal_fit(&self, value: ContentSizeFit) -> krpc::Result<()>
+
+      How the width of the panel is chosen.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: vertical_fit(&self) -> krpc::Result<ContentSizeFit>
+              set_vertical_fit(&self, value: ContentSizeFit) -> krpc::Result<()>
+
+      How the height of the panel is chosen.
+
+      :Property: Can be read or written
+   
+
+
+
+.. rust:enum:: ContentSizeFit
+
+   How a size fitter sizes a panel along one direction.
+
+
+   .. rust:variant:: Unconstrained
+
+      Leave the size alone.
+
+
+   .. rust:variant:: MinSize
+
+      Use the smallest size the contents will fit in.
+
+
+   .. rust:variant:: PreferredSize
+
+      Use the size the contents ask for.

@@ -1,0 +1,132 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::mech_jeb
+
+Service
+=======
+
+
+.. rust:struct:: MechJeb
+
+   This service provides functionality to interact with MechJeb 2.
+
+   Made with ``MechJeb::new(&conn)``. A member also has a ``_call`` form, for
+   :ref:`async code <rust-client-async>` and :ref:`streams <rust-client-streams>`, and a
+   ``_call_template`` form for :ref:`server side functions <rust-client-functions>`.
+
+   .. note::
+
+      The objects act on the MechJeb of the active vessel, and stay valid after the active
+      vessel changes.
+
+   .. rust:fn:: available(&self) -> krpc::Result<bool>
+
+      Whether MechJeb is installed.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: ready(&self) -> krpc::Result<bool>
+
+      Whether the active vessel has MechJeb.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: aircraft_approach(&self) -> krpc::Result<AircraftApproach>
+
+      The Aircraft Approach and Autoland window.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: aircraft_autopilot(&self) -> krpc::Result<AircraftAutopilot>
+
+      The Aircraft Autopilot window.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: ascent_guidance(&self) -> krpc::Result<AscentGuidance>
+
+      The Ascent Guidance window.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: attitude_adjustment(&self) -> krpc::Result<AttitudeAdjustment>
+
+      The Attitude Adjustment window.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: docking_autopilot(&self) -> krpc::Result<DockingAutopilot>
+
+      The Docking Autopilot window.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: landing_guidance(&self) -> krpc::Result<LandingGuidance>
+
+      The Landing Guidance window.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: maneuver_planner(&self) -> krpc::Result<ManeuverPlanner>
+
+      The Maneuver Planner window.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: rendezvous_autopilot(&self) -> krpc::Result<RendezvousAutopilot>
+
+      The Rendezvous Autopilot window.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: rover_autopilot(&self) -> krpc::Result<RoverAutopilot>
+
+      The Rover Autopilot window.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: smart_ass(&self) -> krpc::Result<SmartAss>
+
+      The Smart A.S.S. window.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: smart_rcs(&self) -> krpc::Result<SmartRcs>
+
+      The Smart RCS window.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: target_controller(&self) -> krpc::Result<TargetController>
+
+      The target controller, which holds MechJeb's target.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: translatron(&self) -> krpc::Result<Translatron>
+
+      The Translatron window.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: utilities(&self) -> krpc::Result<Utilities>
+
+      The Utilities window.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight

@@ -1,0 +1,49 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::ui
+
+Scroll View
+===========
+
+
+.. rust:struct:: ScrollView
+
+   A view onto a panel that is larger than the space available for it, with scroll bars
+   to move around it.
+   Added to a :rust:struct:`~krpc::ui::Canvas` or a :rust:struct:`~krpc::ui::Panel`.
+
+   .. note::
+
+      Add the elements to :rust:fn:`~krpc::ui::ScrollView::content`, not to the scroll view itself. Giving
+      the content a layout and setting its size fitter to the preferred size is the
+      simplest way to have it grow to hold what is put in it.
+
+   | Base class: :rust:struct:`~krpc::ui::Object`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::ui::Object`: :rust:fn:`rect_transform <krpc::ui::Object::rect_transform>`, :rust:fn:`layout_element <krpc::ui::Object::layout_element>`, :rust:fn:`visible <krpc::ui::Object::visible>`, :rust:fn:`set_visible <krpc::ui::Object::set_visible>`, :rust:fn:`remove <krpc::ui::Object::remove>`
+
+   .. rust:fn:: content(&self) -> krpc::Result<Panel>
+
+      The panel that is scrolled, which the elements to show are added to.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: horizontal(&self) -> krpc::Result<bool>
+              set_horizontal(&self, value: bool) -> krpc::Result<()>
+
+      Whether the view can be scrolled from side to side.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: vertical(&self) -> krpc::Result<bool>
+              set_vertical(&self, value: bool) -> krpc::Result<()>
+
+      Whether the view can be scrolled up and down.
+
+      :Property: Can be read or written

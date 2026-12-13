@@ -1,0 +1,900 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::space_center
+
+Service
+=======
+
+
+.. rust:struct:: SpaceCenter
+
+   Provides functionality to interact with Kerbal Space Program. This includes controlling
+   the active vessel, managing its resources, planning maneuver nodes and auto-piloting.
+
+   Made with ``SpaceCenter::new(&conn)``. A member also has a ``_call`` form, for
+   :ref:`async code <rust-client-async>` and :ref:`streams <rust-client-streams>`, and a
+   ``_call_template`` form for :ref:`server side functions <rust-client-functions>`.
+
+   .. rust:fn:: expansions(&self) -> krpc::Result<Vec<String>>
+
+      The names of the installed expansions, for example ``"Serenity"`` (Breaking Ground)
+      or ``"MakingHistory"`` (Making History).
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: science(&self) -> krpc::Result<f32>
+
+      The current amount of science.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: funds(&self) -> krpc::Result<f64>
+
+      The current amount of funds.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: reputation(&self) -> krpc::Result<f32>
+
+      The current amount of reputation.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: active_vessel(&self) -> krpc::Result<Option<Vessel>>
+              set_active_vessel(&self, value: Option<&Vessel>) -> krpc::Result<()>
+
+      The currently active vessel.
+
+      :Property: Can be read or written
+   
+      :Multi-Tick: Setting it may take more than one game update to complete.
+
+   .. rust:fn:: vessels(&self) -> krpc::Result<Vec<Vessel>>
+
+      A list of all the vessels in the game.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: space_objects(&self) -> krpc::Result<Vec<Vessel>>
+
+      The asteroids and comets in the game, tracked or not.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: launch_sites(&self) -> krpc::Result<Vec<LaunchSite>>
+
+      A list of available launch sites.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: bodies(&self) -> krpc::Result<HashMap<String, CelestialBody>>
+
+      A dictionary of all celestial bodies (planets, moons, etc.) in the game,
+      keyed by the name of the body.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: target_body(&self) -> krpc::Result<Option<CelestialBody>>
+              set_target_body(&self, value: Option<&CelestialBody>) -> krpc::Result<()>
+
+      The currently targeted celestial body.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: target_vessel(&self) -> krpc::Result<Option<Vessel>>
+              set_target_vessel(&self, value: Option<&Vessel>) -> krpc::Result<()>
+
+      The currently targeted vessel.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: target_docking_port(&self) -> krpc::Result<Option<DockingPort>>
+              set_target_docking_port(&self, value: Option<&DockingPort>) -> krpc::Result<()>
+
+      The currently targeted docking port.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: clear_target(&self) -> krpc::Result<()>
+
+      Clears the current target.
+
+      :Game Scenes: Flight
+
+   .. rust:fn:: launchable_vessels(&self, craft_directory: &str) -> krpc::Result<Vec<String>>
+
+      Returns a list of vessels from the given *craft_directory*
+      that can be launched.
+
+      :param craft_directory: Name of the directory in the current saves "Ships" directory. For example ``"VAB"`` or ``"SPH"``.
+   
+
+   .. rust:fn:: launch_vessel(&self, craft_directory: &str, name: &str, launch_site: &str, crew: Option<Option<&[String]>>, recover: Option<bool>, flag_url: Option<&str>) -> krpc::Result<()>
+
+      Launch a vessel.
+
+      :param craft_directory: Name of the directory in the current saves "Ships" directory, that contains the craft file. For example ``"VAB"`` or ``"SPH"``.
+      :param name: Name of the vessel to launch. This is the name of the ".craft" file in the save directory, without the ".craft" file extension.
+      :param launch_site: Name of the launch site. For example ``"LaunchPad"`` or ``"Runway"``.
+      :param crew: The Kerbals to place in the craft, by name. Controls how the craft is crewed, as described in the remarks. Defaults to null, which ``None`` passes.
+      :param recover: If true and there is a vessel on the launch site, recover it before launching. Defaults to ``true``, which ``None`` passes.
+      :param flag_url: If not ``None``, the asset URL of the mission flag to use for the launch. Defaults to ``""``, which ``None`` passes.
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         The *crew* parameter controls how the craft is crewed:
+
+         * If ``None``, the craft's default crew assignments are used.
+         * If an empty list, the craft is launched with no crew.
+         * Otherwise, the named Kerbals are placed in the craft in the order
+           given: the first name takes the first seat, the second name the next seat, and so on,
+           scanning the craft's parts in order. No other Kerbals are hired to fill remaining seats.
+           Throws an exception, without launching, if a name does not match an available Kerbal
+           or the craft has too few seats for the requested crew.
+
+         Throws an exception if any of the games pre-flight checks fail.
+
+   .. rust:fn:: launch_vessel_from_vab(&self, name: &str, recover: Option<bool>) -> krpc::Result<()>
+
+      Launch a new vessel from the VAB onto the launchpad.
+
+      :param name: Name of the vessel to launch.
+      :param recover: If true and there is a vessel on the launch pad, recover it before launching. Defaults to ``true``, which ``None`` passes.
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         This is equivalent to calling :rust:fn:`~krpc::space_center::SpaceCenter::launch_vessel` with the craft directory
+         set to "VAB" and the launch site set to "LaunchPad".
+         Throws an exception if any of the games pre-flight checks fail.
+
+   .. rust:fn:: launch_vessel_from_sph(&self, name: &str, recover: Option<bool>) -> krpc::Result<()>
+
+      Launch a new vessel from the SPH onto the runway.
+
+      :param name: Name of the vessel to launch.
+      :param recover: If true and there is a vessel on the runway, recover it before launching. Defaults to ``true``, which ``None`` passes.
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         This is equivalent to calling :rust:fn:`~krpc::space_center::SpaceCenter::launch_vessel` with the craft directory
+         set to "SPH" and the launch site set to "Runway".
+         Throws an exception if any of the games pre-flight checks fail.
+
+   .. rust:fn:: editor(&self) -> krpc::Result<Editor>
+
+      The editor, for inspecting the vessel that is being constructed.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Editor Vab, Editor Sph
+
+   .. rust:fn:: save(&self, name: &str) -> krpc::Result<()>
+
+      Save the game with a given name.
+      This will create a save file called ``name.sfs`` in the folder of the
+      current save game.
+
+      :param name: Name of the save.
+   
+
+   .. rust:fn:: load(&self, name: &str) -> krpc::Result<()>
+
+      Load the game with the given name.
+      This will create a load a save file called ``name.sfs`` from the folder of the
+      current save game.
+
+      :param name: Name of the save.
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+   .. rust:fn:: quicksave(&self) -> krpc::Result<()>
+
+      Save a quicksave.
+
+   
+
+      .. note::
+
+         This is the same as calling :rust:fn:`~krpc::space_center::SpaceCenter::save` with the name "quicksave".
+
+   .. rust:fn:: quickload(&self) -> krpc::Result<()>
+
+      Load a quicksave.
+
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         This is the same as calling :rust:fn:`~krpc::space_center::SpaceCenter::load` with the name "quicksave".
+
+   .. rust:fn:: can_save(&self) -> krpc::Result<bool>
+
+      Whether the game can be saved.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         The game cannot be saved in some flight states, e.g. while under acceleration
+         or moving over the surface. Setting
+         :rust:fn:`~krpc::krpc::Krpc::game_scene` to leave flight saves the
+         game only when this is true.
+
+   .. rust:fn:: can_revert_to_launch(&self) -> krpc::Result<bool>
+
+      Whether the current flight can be reverted to launch.
+
+   
+
+   .. rust:fn:: revert_to_launch(&self) -> krpc::Result<()>
+
+      Revert the current flight to launch.
+
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+   .. rust:fn:: transfer_crew(&self, crew_member: &CrewMember, target_part: &Part) -> krpc::Result<()>
+
+      Transfers a crew member to a different part.
+
+      :param crew_member: The crew member to transfer.
+      :param target_part: The part to move them to.
+      :Game Scenes: Flight
+
+   .. rust:fn:: ui_visible(&self) -> krpc::Result<bool>
+              set_ui_visible(&self, value: bool) -> krpc::Result<()>
+
+      Whether the UI is visible.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: navball(&self) -> krpc::Result<bool>
+              set_navball(&self, value: bool) -> krpc::Result<()>
+
+      Whether the navball is visible.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: altimeter_mode(&self) -> krpc::Result<AltimeterMode>
+              set_altimeter_mode(&self, value: AltimeterMode) -> krpc::Result<()>
+
+      The current mode of the altimeter.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: ut(&self) -> krpc::Result<f64>
+
+      The current universal time in seconds.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: g(&self) -> krpc::Result<f64>
+
+      The value of the `gravitational constant <https://en.wikipedia.org/wiki/Gravitational_constant>`_ G in :math:`\mathrm{N(m/kg)^{2}}`.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: buoyancy_scalar(&self) -> krpc::Result<f64>
+
+      The multiplier the game applies to every buoyant force.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         Stock KSP sets it to 1.2. A buoyant force is a fifth larger than
+         `Archimedes' principle <https://en.wikipedia.org/wiki/Archimedes%27_principle>`_ alone gives.
+
+   .. rust:fn:: warp_rate(&self) -> krpc::Result<f32>
+
+      The current warp rate. This is the rate at which time is passing for
+      either on-rails or physical time warp. For example, a value of 10 means
+      time is passing 10x faster than normal. Returns 1 if time warp is not
+      active.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+   .. rust:fn:: warp_factor(&self) -> krpc::Result<f32>
+
+      The current warp factor. This is the index of the rate at which time
+      is passing for either regular "on-rails" or physical time warp. Returns 0
+      if time warp is not active. When in on-rails time warp, this is equal to
+      :rust:fn:`~krpc::space_center::SpaceCenter::rails_warp_factor`, and in physics time warp, this is equal to
+      :rust:fn:`~krpc::space_center::SpaceCenter::physics_warp_factor`.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+   .. rust:fn:: rails_warp_factor(&self) -> krpc::Result<i32>
+              set_rails_warp_factor(&self, value: i32) -> krpc::Result<()>
+
+      The time warp rate, using regular "on-rails" time warp. A value between
+      0 and 7 inclusive. 0 means no time warp. Returns 0 if physical time warp
+      is active.
+
+      If requested time warp factor cannot be set, it will be set to the next
+      lowest possible value. For example, if the vessel is too close to a
+      planet. See `the KSP wiki <https://wiki.kerbalspaceprogram.com/wiki/Time_warp>`_ for details.
+
+      :Property: Can be read or written
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+
+      .. note::
+
+         Outside the flight scene, every factor can be set.
+
+   .. rust:fn:: physics_warp_factor(&self) -> krpc::Result<i32>
+              set_physics_warp_factor(&self, value: i32) -> krpc::Result<()>
+
+      The physical time warp rate. A value between 0 and 3 inclusive. 0 means
+      no time warp. Returns 0 if regular "on-rails" time warp is active.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: can_rails_warp_at(&self, factor: Option<i32>) -> krpc::Result<bool>
+
+      Returns ``true`` if regular "on-rails" time warp can be used, at the specified warp
+      *factor*. The maximum time warp rate is limited by various things,
+      including how close the active vessel is to a planet. See
+      `the KSP wiki <https://wiki.kerbalspaceprogram.com/wiki/Time_warp>`_
+      for details.
+
+      :param factor: The warp factor to check. Defaults to ``1``, which ``None`` passes.
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+
+      .. note::
+
+         Outside the flight scene, every valid factor can be used.
+
+   .. rust:fn:: maximum_rails_warp_factor(&self) -> krpc::Result<i32>
+
+      The current maximum regular "on-rails" warp factor that can be set.
+      A value between 0 and 7 inclusive. See
+      `the KSP wiki <https://wiki.kerbalspaceprogram.com/wiki/Time_warp>`_
+      for details.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+
+      .. note::
+
+         Outside the flight scene, this is the highest factor.
+
+   .. rust:fn:: warp_to(&self, ut: f64, max_rails_rate: Option<f32>, max_physics_rate: Option<f32>) -> krpc::Result<()>
+
+      Uses time acceleration to warp forward to a time in the future, specified
+      by universal time *ut*. This call blocks until the desired
+      time is reached. Uses regular "on-rails" or physical time warp as appropriate.
+      For example, physical time warp is used when the active vessel is traveling
+      through an atmosphere. When using regular "on-rails" time warp, the warp
+      rate is limited by *max_rails_rate*, and when using physical
+      time warp, the warp rate is limited by *max_physics_rate*.
+
+      :param ut: The universal time to warp to, in seconds.
+      :param max_rails_rate: The maximum warp rate in regular "on-rails" time warp. Defaults to ``100000.0``, which ``None`` passes.
+      :param max_physics_rate: The maximum warp rate in physical time warp. Defaults to ``2.0``, which ``None`` passes.
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         Outside the flight scene, only regular "on-rails" time warp is used.
+         Throws an exception if the game scene changes during the time warp.
+
+   .. rust:fn:: transform_position(&self, position: [f64; 3], from: &ReferenceFrame, to: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      Converts a position from one reference frame to another.
+
+      :param position: Position, as a vector, in reference frame *from*.
+      :param from: The reference frame that the position is in.
+      :param to: The reference frame to covert the position to.
+      :returns: The corresponding position, as a vector, in reference frame *to*.
+   
+
+   .. rust:fn:: transform_direction(&self, direction: [f64; 3], from: &ReferenceFrame, to: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      Converts a direction from one reference frame to another.
+
+      :param direction: Direction, as a vector, in reference frame *from*.
+      :param from: The reference frame that the direction is in.
+      :param to: The reference frame to covert the direction to.
+      :returns: The corresponding direction, as a vector, in reference frame *to*.
+   
+
+   .. rust:fn:: transform_rotation(&self, rotation: [f64; 4], from: &ReferenceFrame, to: &ReferenceFrame) -> krpc::Result<[f64; 4]>
+
+      Converts a rotation from one reference frame to another.
+
+      :param rotation: Rotation, as a quaternion of the form ``(x, y, z, w)``, in reference frame *from*.
+      :param from: The reference frame that the rotation is in.
+      :param to: The reference frame to covert the rotation to.
+      :returns: The corresponding rotation, as a quaternion of the form ``(x, y, z, w)``, in reference frame *to*.
+   
+
+   .. rust:fn:: transform_velocity(&self, position: [f64; 3], velocity: [f64; 3], from: &ReferenceFrame, to: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      Converts a velocity (acting at the specified position) from one reference frame
+      to another. The position is required to take the relative angular velocity of the
+      reference frames into account.
+
+      :param position: Position, as a vector, in reference frame *from*.
+      :param velocity: Velocity, as a vector that points in the direction of travel and whose magnitude is the speed in :math:`\mathrm{m/s}`, in reference frame *from*.
+      :param from: The reference frame that the position and velocity are in.
+      :param to: The reference frame to covert the velocity to.
+      :returns: The corresponding velocity, as a vector, in reference frame *to*.
+   
+
+   .. rust:fn:: raycast_distance(&self, position: [f64; 3], direction: [f64; 3], reference_frame: &ReferenceFrame) -> krpc::Result<f64>
+
+      Cast a ray from a given position in a given direction, and return the distance to the hit point.
+      If no hit occurs, returns infinity.
+
+      :param position: Position, as a vector, of the origin of the ray.
+      :param direction: Direction of the ray, as a unit vector.
+      :param reference_frame: The reference frame that the position and direction are in.
+      :returns: The distance to the hit, in meters, or infinity if there was no hit.
+   
+
+   .. rust:fn:: raycast_part(&self, position: [f64; 3], direction: [f64; 3], reference_frame: &ReferenceFrame) -> krpc::Result<Option<Part>>
+
+      Cast a ray from a given position in a given direction, and return the part that it hits.
+      If no hit occurs, returns ``None``.
+
+      :param position: Position, as a vector, of the origin of the ray.
+      :param direction: Direction of the ray, as a unit vector.
+      :param reference_frame: The reference frame that the position and direction are in.
+      :returns: The part that was hit or ``None`` if there was no hit.
+      :Game Scenes: Flight
+
+   .. rust:fn:: far_available(&self) -> krpc::Result<bool>
+
+      Whether Ferram Aerospace Research is installed.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: ag_ext_available(&self) -> krpc::Result<bool>
+
+      Whether Action Groups Extended is installed.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: real_fuels_available(&self) -> krpc::Result<bool>
+
+      Whether RealFuels is installed.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: real_chute_available(&self) -> krpc::Result<bool>
+
+      Whether RealChute is installed.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: procedural_fairings_available(&self) -> krpc::Result<bool>
+
+      Whether Procedural Fairings is installed.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: near_future_solar_available(&self) -> krpc::Result<bool>
+
+      Whether Near Future Solar is installed.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: d_magic_available(&self) -> krpc::Result<bool>
+
+      Whether DMagic's DMModuleScienceAnimateGeneric is installed.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: firespitter_available(&self) -> krpc::Result<bool>
+
+      Whether Firespitter is installed.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: kerbal_actuators_available(&self) -> krpc::Result<bool>
+
+      Whether KerbalActuators is installed.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: ksp_community_part_modules_available(&self) -> krpc::Result<bool>
+
+      Whether KSPCommunityPartModules is installed.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: kos_available(&self) -> krpc::Result<bool>
+
+      Whether kOS is installed.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: b9_part_switch_available(&self) -> krpc::Result<bool>
+
+      Whether B9PartSwitch is installed.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: tweak_scale_rescaled_available(&self) -> krpc::Result<bool>
+
+      Whether TweakScale Rescaled is installed.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: real_antennas_available(&self) -> krpc::Result<bool>
+
+      Whether RealAntennas is installed.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: kerbals(&self) -> krpc::Result<Vec<CrewMember>>
+
+      The Kerbals in the roster.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: create_kerbal(&self, name: &str, job: &str, male: bool) -> krpc::Result<()>
+
+      Creates a Kerbal.
+
+      :param name:
+      :param job:
+      :param male:
+   
+
+   .. rust:fn:: get_kerbal(&self, name: &str) -> krpc::Result<Option<CrewMember>>
+
+      Find a Kerbal by name.
+
+      :param name:
+   
+
+   .. rust:fn:: map_filter(&self) -> krpc::Result<MapFilterType>
+              set_map_filter(&self, value: MapFilterType) -> krpc::Result<()>
+
+      The visible objects in map mode.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: screenshot(&self, file_path: &str, scale: Option<i32>) -> krpc::Result<()>
+
+      Saves a screenshot.
+
+      :param file_path: The path of the file to save.
+      :param scale: Resolution scaling factor Defaults to ``1``, which ``None`` passes.
+      :Game Scenes: Flight
+
+   .. rust:fn:: game_mode(&self) -> krpc::Result<GameMode>
+
+      The current mode the game is in.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: warp_mode(&self) -> krpc::Result<WarpMode>
+
+      The current time warp mode. Returns :rust:variant:`~krpc::space_center::WarpMode::None` if time
+      warp is not active, :rust:variant:`~krpc::space_center::WarpMode::Rails` if regular "on-rails" time warp
+      is active, or :rust:variant:`~krpc::space_center::WarpMode::Physics` if physical time warp is active.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+   .. rust:fn:: camera(&self) -> krpc::Result<Camera>
+
+      An object that can be used to control the camera.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: waypoint_manager(&self) -> krpc::Result<WaypointManager>
+
+      The waypoint manager.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: contract_manager(&self) -> krpc::Result<ContractManager>
+
+      The contract manager.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Space Center, Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. rust:fn:: alarm_manager(&self) -> krpc::Result<AlarmManager>
+
+      The alarm manager.
+
+      :Property: Read-only, cannot be set
+   
+
+
+
+.. rust:enum:: GameMode
+
+   The game mode.
+   Returned by :rust:enum:`~krpc::space_center::GameMode`
+
+
+   .. rust:variant:: Sandbox
+
+      Sandbox mode.
+
+
+   .. rust:variant:: Career
+
+      Career mode.
+
+
+   .. rust:variant:: Science
+
+      Science career mode.
+
+
+   .. rust:variant:: ScienceSandbox
+
+      Science sandbox mode.
+
+
+   .. rust:variant:: Mission
+
+      Mission mode.
+
+
+   .. rust:variant:: MissionBuilder
+
+      Mission builder mode.
+
+
+   .. rust:variant:: Scenario
+
+      Scenario mode.
+
+
+   .. rust:variant:: ScenarioNonResumable
+
+      Scenario mode that cannot be resumed.
+
+
+
+.. rust:enum:: AltimeterMode
+
+   The mode of the altitude reported on the altimeter.
+   See :rust:fn:`~krpc::space_center::SpaceCenter::altimeter_mode`.
+
+
+   .. rust:variant:: Default
+
+      The altimeter is in the default mode.
+
+
+   .. rust:variant:: Asl
+
+      The altimeter is in the "Above Sea Level" mode.
+
+
+   .. rust:variant:: Agl
+
+      The altimeter is in the "Above Ground Level" mode.
+
+
+
+.. rust:enum:: WarpMode
+
+   The time warp mode.
+   Returned by :rust:enum:`~krpc::space_center::WarpMode`
+
+
+   .. rust:variant:: Rails
+
+      Time warp is active, and in regular "on-rails" mode.
+
+
+   .. rust:variant:: Physics
+
+      Time warp is active, and in physical time warp mode.
+
+
+   .. rust:variant:: None
+
+      Time warp is not active.
+
+
+
+.. rust:struct:: MapFilterType
+
+   The set of things that are visible in map mode.
+
+   .. note::
+
+      The values may be combined.   A set of :ref:`flags <rust-client-flags>`, whose constants combine with ``|``.
+
+
+   .. rust:const:: ALL: MapFilterType
+
+      Everything.
+
+
+   .. rust:const:: NONE: MapFilterType
+
+      Nothing.
+
+
+   .. rust:const:: DEBRIS: MapFilterType
+
+      Debris.
+
+
+   .. rust:const:: UNKNOWN: MapFilterType
+
+      Unknown.
+
+
+   .. rust:const:: SPACE_OBJECTS: MapFilterType
+
+      SpaceObjects.
+
+
+   .. rust:const:: PROBES: MapFilterType
+
+      Probes.
+
+
+   .. rust:const:: ROVERS: MapFilterType
+
+      Rovers.
+
+
+   .. rust:const:: LANDERS: MapFilterType
+
+      Landers.
+
+
+   .. rust:const:: SHIPS: MapFilterType
+
+      Ships.
+
+
+   .. rust:const:: STATIONS: MapFilterType
+
+      Stations.
+
+
+   .. rust:const:: BASES: MapFilterType
+
+      Bases.
+
+
+   .. rust:const:: EVAS: MapFilterType
+
+      EVAs.
+
+
+   .. rust:const:: FLAGS: MapFilterType
+
+      Flags.
+
+
+   .. rust:const:: PLANE: MapFilterType
+
+      Planes.
+
+
+   .. rust:const:: RELAY: MapFilterType
+
+      Relays.
+
+
+   .. rust:const:: SITE: MapFilterType
+
+      Launch Sites.
+
+
+   .. rust:const:: DEPLOYED_SCIENCE_CONTROLLER: MapFilterType
+
+      Deployed Science Controllers.
+
+
+
+.. rust:struct:: LaunchSite
+
+   A place where craft can be launched from.
+   More of these can be added with mods like Kerbal Konstructs.
+
+
+   .. rust:field:: name: String
+
+      The name of the launch site.
+
+   .. rust:field:: body: CelestialBody
+
+      The celestial body the launch site is on.
+
+   .. rust:field:: editor_facility: EditorFacility
+
+      Which editor is normally used for this launch site.
+
+   .. rust:field:: latitude: f64
+
+      The latitude of the point vessels launch from, in degrees, or ``NaN`` if the
+      site has no spawn point.
+
+   .. rust:field:: longitude: f64
+
+      The longitude of the point vessels launch from, in degrees, or ``NaN`` if the
+      site has no spawn point.
+
+   .. rust:field:: altitude: f64
+
+      The altitude above sea level of the point vessels launch from, in meters, or
+      ``NaN`` if the site has no spawn point.
+
+
+.. rust:enum:: EditorFacility
+
+   Editor facility.
+   See :rust:field:`~krpc::space_center::LaunchSite::editor_facility`.
+
+
+   .. rust:variant:: Vab
+
+      Vehicle Assembly Building.
+
+
+   .. rust:variant:: Sph
+
+      Space Plane Hanger.
+
+
+   .. rust:variant:: None
+
+      None.

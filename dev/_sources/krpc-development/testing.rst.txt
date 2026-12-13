@@ -31,10 +31,14 @@ Each client's ``:test`` suite groups its tests by what they depend on:
 
 * ``:unit`` - encoding and decoding values, without a server or a transport.
 * ``:conformance`` - the conformance tests, described below.
+* ``:conformance-async`` - for the Rust client, the conformance tests through its async API.
 * ``:client-tcpip`` - the client's own API against a ``TestServer``.
 * ``:compiler-test`` - for the JavaScript client, the function compiler against a ``TestServer``.
 * ``:communication-*`` - for the C-nano client, each transport against a server the test listens
   on.
+* ``:stream-test`` and ``:doc-test`` - for the Rust client, its stream API against a server the
+  test runs, and the examples in its documentation comments, which are compiled.
+* ``:crate-test`` - for the Rust client, the manifest and modules of the assembled crate.
 * ``:lint`` - the language's linters, where it has them.
 
 ``//client/http:test`` tests the :doc:`HTTP server </http>` against a ``TestServer``, through a
@@ -46,7 +50,8 @@ checks do.
 
 ``//doc:lint`` checks the formatting of the documentation examples at 76 columns, the width of a
 rendered code block. The C#, Java and Go examples are wrapped to that width by hand, and
-``//doc:gofmt`` checks the Go examples' formatting.
+``//doc:gofmt`` checks the Go examples' formatting. The Rust examples are formatted with
+``rustfmt``, with the ``rustfmt.toml`` in ``doc/src/scripts/``.
 
 The ``clientgen`` and ``docgen`` tests compare the generators' output with golden files in
 ``tools/krpctools/krpctools/test/``. After a change to ``TestService``, the ``KRPC`` service or a

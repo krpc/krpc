@@ -1,0 +1,440 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::debug
+
+Service
+=======
+
+
+.. rust:struct:: Debug
+
+   Provides functionality to modify the state of the simulation directly, in ways
+   the game normally does not allow: teleporting a vessel, setting its attitude,
+   applying forces to its parts, refilling its tanks and enabling the game's cheat
+   options.
+
+   Made with ``Debug::new(&conn)``. A member also has a ``_call`` form, for
+   :ref:`async code <rust-client-async>` and :ref:`streams <rust-client-streams>`, and a
+   ``_call_template`` form for :ref:`server side functions <rust-client-functions>`.
+
+   .. note::
+
+      Everything in this service is cheating. It has the same effect on a save as the
+      game's own debug menu (Alt+F12), and the same consequences: contracts, records and
+      career progress made with it are not earned. It is intended for setting up a
+      scenario to fly or a script to test, without flying there first.
+
+   .. rust:fn:: set_circular_orbit(&self, body: &krpc::space_center::CelestialBody, altitude: f64) -> krpc::Result<()>
+
+      Move the active vessel onto a circular orbit around a body.
+
+      :param body: Body to orbit.
+      :param altitude: Altitude of the orbit, in meters above sea level.
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         Throws an exception if the vessel is not ready to move, or does not come off rails,
+         within a minute.
+
+   .. rust:fn:: set_orbit(&self, body: &krpc::space_center::CelestialBody, semi_major_axis: f64, eccentricity: f64, inclination: f64, longitude_of_ascending_node: f64, argument_of_periapsis: f64, mean_anomaly_at_epoch: f64, epoch: f64) -> krpc::Result<()>
+
+      Move the active vessel onto the orbit with the given orbital elements. The angles use
+      the same units and conventions as :rust:struct:`~krpc::space_center::Orbit`.
+
+      :param body: Body to orbit.
+      :param semi_major_axis: Semi-major axis of the orbit, in meters.
+      :param eccentricity: Eccentricity of the orbit.
+      :param inclination: Inclination of the orbit, in radians.
+      :param longitude_of_ascending_node: Longitude of the ascending node, in radians.
+      :param argument_of_periapsis: Argument of periapsis, in radians.
+      :param mean_anomaly_at_epoch: Mean anomaly at epoch, in radians.
+      :param epoch: Universal time of the epoch, in seconds.
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         Throws an exception if the vessel is not ready to move, or does not come off rails,
+         within a minute.
+
+   .. rust:fn:: set_landed(&self, body: &krpc::space_center::CelestialBody, latitude: f64, longitude: f64, altitude: Option<f64>) -> krpc::Result<()>
+
+      Place the active vessel on the surface of a body at the given latitude and longitude,
+      and wait for it to come to rest.
+
+      :param body: Body to land on.
+      :param latitude: Latitude in degrees.
+      :param longitude: Longitude in degrees.
+      :param altitude: Height above the terrain to settle at, in meters. Defaults to 0, resting on the surface. Defaults to ``0.0``, which ``None`` passes.
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+   .. rust:fn:: set_flight(&self, body: &krpc::space_center::CelestialBody, latitude: f64, longitude: f64, altitude: f64, speed: f64, heading: f64, pitch: Option<f64>, roll: Option<f64>, angle_of_attack: Option<f64>) -> krpc::Result<()>
+
+      Place the active vessel in atmospheric flight over the given point: at the given altitude
+      and airspeed, pointing along the given heading at the given pitch and roll, and
+      let physics resume so that it is flying. Use this to set up an in-air scenario
+      without flying the craft up from the runway.
+
+      :param body: Body to fly over.
+      :param latitude: Latitude in degrees.
+      :param longitude: Longitude in degrees.
+      :param altitude: Altitude in meters above sea level.
+      :param speed: Airspeed in :math:`\mathrm{m/s}`, relative to the surface.
+      :param heading: Compass heading to point along, in degrees (90 is east).
+      :param pitch: Pitch above the horizon, in degrees. Defaults to 0 (level). Defaults to ``0.0``, which ``None`` passes.
+      :param roll: Roll, in degrees. Defaults to 0 (wings level). Defaults to ``0.0``, which ``None`` passes.
+      :param angle_of_attack: Angle of attack in degrees: how far the airspeed vector sits below the nose, in the pitch plane. 0 (the default) puts the airspeed along the nose; a positive value gives a nose-up attitude relative to the flight path, so the flight-path angle is *pitch* minus this. Defaults to ``0.0``, which ``None`` passes.
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         The pitch, heading and roll match those reported by the vessel's
+         :rust:struct:`~krpc::space_center::Flight`.
+         Throws an exception if the vessel does not come off rails within a minute of the move.
+
+   .. rust:fn:: set_position(&self, position: [f64; 3], reference_frame: Option<Option<&krpc::space_center::ReferenceFrame>>) -> krpc::Result<()>
+
+      Move the active vessel to the given position, leaving its velocity as it is. To put it
+      alongside another vessel, pass a position in that vessel's reference frame.
+
+      :param position: Position of the vessel's center of mass, in meters.
+      :param reference_frame: Reference frame the position is in. Defaults to the reference frame of the body being orbited. Defaults to null, which ``None`` passes.
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         This is the inverse of :rust:fn:`~krpc::space_center::Vessel::position` in the same
+         reference frame.
+         Throws an exception if the vessel does not come off rails within a minute of the move.
+
+   .. rust:fn:: set_velocity(&self, velocity: [f64; 3], reference_frame: Option<Option<&krpc::space_center::ReferenceFrame>>) -> krpc::Result<()>
+
+      Set the velocity of the active vessel, leaving it where it is. The vessel is moved onto the
+      orbit that passes through its current position at the new velocity, so this works
+      in orbit and in the atmosphere alike.
+
+      :param velocity: Velocity in :math:`\mathrm{m/s}`.
+      :param reference_frame: Reference frame the velocity is in. Defaults to the reference frame of the body being orbited, which rotates with it, so a zero velocity leaves the vessel at rest relative to the ground. Defaults to null, which ``None`` passes.
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         This is the inverse of :rust:fn:`~krpc::space_center::Vessel::velocity` in the same
+         reference frame.
+         Throws an exception if the vessel does not come off rails within a minute of the move.
+
+   .. rust:fn:: set_pitch_heading_roll(&self, pitch: f64, heading: f64, roll: f64, reference_frame: Option<Option<&krpc::space_center::ReferenceFrame>>, vessel: Option<Option<&krpc::space_center::Vessel>>) -> krpc::Result<()>
+
+      Set the attitude of a vessel to the given pitch, heading and roll in the given
+      reference frame, and stop it rotating. Lets a script start from a fixed, still
+      pose without first flying the autopilot there.
+
+      :param pitch: Target pitch, in degrees.
+      :param heading: Target heading, in degrees.
+      :param roll: Target roll, in degrees.
+      :param reference_frame: Reference frame the angles are in. Defaults to the vessel's surface reference frame. Defaults to null, which ``None`` passes.
+      :param vessel: Vessel to rotate. Defaults to the active vessel. Defaults to null, which ``None`` passes.
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The angles match those reported by the vessel's
+         :rust:struct:`~krpc::space_center::Flight`.
+
+   .. rust:fn:: set_direction(&self, direction: [f64; 3], roll: f64, reference_frame: Option<Option<&krpc::space_center::ReferenceFrame>>, vessel: Option<Option<&krpc::space_center::Vessel>>) -> krpc::Result<()>
+
+      Point a vessel along the given direction in the given reference frame, and stop it
+      rotating. This is :rust:fn:`~krpc::debug::Debug::set_pitch_heading_roll` with a pointing vector instead
+      of a pitch and heading, matching the attitude the autopilot holds for the same
+      target direction and roll.
+
+      :param direction: Direction to point the nose of the vessel in.
+      :param roll: Target roll, in degrees, or ``NaN`` to leave the roll uncontrolled.
+      :param reference_frame: Reference frame the direction and roll are in. Defaults to the vessel's surface reference frame. Defaults to null, which ``None`` passes.
+      :param vessel: Vessel to rotate. Defaults to the active vessel. Defaults to null, which ``None`` passes.
+      :Game Scenes: Flight
+
+   .. rust:fn:: apply_rotation(&self, angle: f64, axis: [f64; 3], vessel: Option<Option<&krpc::space_center::Vessel>>) -> krpc::Result<()>
+
+      Rotate a vessel about the given axis, in its own reference frame, by the given angle.
+
+      :param angle: Angle to rotate by, in degrees.
+      :param axis: Axis to rotate about.
+      :param vessel: Vessel to rotate. Defaults to the active vessel. Defaults to null, which ``None`` passes.
+      :Game Scenes: Flight
+
+   .. rust:fn:: set_angular_velocity(&self, angular_velocity: [f64; 3], reference_frame: Option<Option<&krpc::space_center::ReferenceFrame>>, vessel: Option<Option<&krpc::space_center::Vessel>>) -> krpc::Result<()>
+
+      Set the angular velocity of a vessel, expressed in the given reference frame. Pass a
+      zero vector to stop the vessel rotating.
+
+      :param angular_velocity: Angular velocity, in :math:`\mathrm{rad/s}`. The direction is the axis of rotation and the magnitude is the rate.
+      :param reference_frame: Reference frame the angular velocity is in. Defaults to the vessel's surface reference frame. Defaults to null, which ``None`` passes.
+      :param vessel: Vessel to rotate. Defaults to the active vessel. Defaults to null, which ``None`` passes.
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The whole vessel is put into a rigid rotation about its center of mass, so it spins in
+         place rather than shearing apart or translating.
+
+   .. rust:fn:: add_force(&self, part: &krpc::space_center::Part, force: [f64; 3], position: [f64; 3], reference_frame: &krpc::space_center::ReferenceFrame) -> krpc::Result<krpc::space_center::Force>
+
+      Exert a constant force on a part, acting at the given position.
+
+      :param part: The part to apply the force to.
+      :param force: A vector pointing in the direction that the force acts, with its magnitude equal to the strength of the force in Newtons.
+      :param position: The position at which the force acts, as a vector.
+      :param reference_frame: The reference frame that the force and position are in.
+      :returns: An object that can be used to remove or modify the force.
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The force is removed when the client that added it disconnects.
+
+   .. rust:fn:: instantaneous_force(&self, part: &krpc::space_center::Part, force: [f64; 3], position: [f64; 3], reference_frame: &krpc::space_center::ReferenceFrame) -> krpc::Result<()>
+
+      Exert an instantaneous force on a part, acting at the given position.
+
+      :param part: The part to apply the force to.
+      :param force: A vector pointing in the direction that the force acts, with its magnitude equal to the strength of the force in Newtons.
+      :param position: The position at which the force acts, as a vector.
+      :param reference_frame: The reference frame that the force and position are in.
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The force is applied instantaneously in a single physics update.
+
+   .. rust:fn:: fill_all_resources(&self, vessel: Option<Option<&krpc::space_center::Vessel>>) -> krpc::Result<()>
+
+      Fill every resource tank on a vessel to its maximum capacity.
+
+      :param vessel: Vessel to fill. Defaults to the active vessel. Defaults to null, which ``None`` passes.
+      :Game Scenes: Flight
+
+   .. rust:fn:: fill_resources(&self, resource_name: &str, vessel: Option<Option<&krpc::space_center::Vessel>>) -> krpc::Result<()>
+
+      Fill the tanks of a single resource on a vessel to their maximum capacity.
+
+      :param resource_name: Name of the resource to fill, for example ``"LiquidFuel"``.
+      :param vessel: Vessel to fill. Defaults to the active vessel. Defaults to null, which ``None`` passes.
+      :Game Scenes: Flight
+
+   .. rust:fn:: infinite_propellant(&self) -> krpc::Result<bool>
+              set_infinite_propellant(&self, value: bool) -> krpc::Result<()>
+
+      Whether engines and RCS thrusters draw no propellant.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: infinite_electricity(&self) -> krpc::Result<bool>
+              set_infinite_electricity(&self, value: bool) -> krpc::Result<()>
+
+      Whether parts draw no electric charge.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: no_crash_damage(&self) -> krpc::Result<bool>
+              set_no_crash_damage(&self, value: bool) -> krpc::Result<()>
+
+      Whether parts survive collisions that would otherwise destroy them.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: unbreakable_joints(&self) -> krpc::Result<bool>
+              set_unbreakable_joints(&self, value: bool) -> krpc::Result<()>
+
+      Whether the joints between parts are rigid and cannot break.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: ignore_max_temperature(&self) -> krpc::Result<bool>
+              set_ignore_max_temperature(&self, value: bool) -> krpc::Result<()>
+
+      Whether parts survive temperatures above their maximum, instead of exploding.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: allow_part_clipping(&self) -> krpc::Result<bool>
+              set_allow_part_clipping(&self, value: bool) -> krpc::Result<()>
+
+      Whether parts may be placed so that they intersect one another in the editor.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: non_strict_attachment_orientation(&self) -> krpc::Result<bool>
+              set_non_strict_attachment_orientation(&self, value: bool) -> krpc::Result<()>
+
+      Whether parts may be attached in any orientation, rather than only the ones their
+      attachment nodes allow.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: ignore_kerbal_inventory_limits(&self) -> krpc::Result<bool>
+              set_ignore_kerbal_inventory_limits(&self, value: bool) -> krpc::Result<()>
+
+      Whether a kerbal's inventory may hold more than its slot and mass limits allow.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: ignore_eva_construction_mass_limit(&self) -> krpc::Result<bool>
+              set_ignore_eva_construction_mass_limit(&self, value: bool) -> krpc::Result<()>
+
+      Whether EVA construction may move parts heavier than a kerbal can normally carry.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: ignore_agency_mindset_on_contracts(&self) -> krpc::Result<bool>
+              set_ignore_agency_mindset_on_contracts(&self, value: bool) -> krpc::Result<()>
+
+      Whether contracts are offered regardless of the agency mindset that normally
+      restricts which ones appear.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: pause_on_vessel_unpack(&self) -> krpc::Result<bool>
+              set_pause_on_vessel_unpack(&self, value: bool) -> krpc::Result<()>
+
+      Whether the game pauses whenever a vessel comes off rails.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: biomes_visible(&self) -> krpc::Result<bool>
+              set_biomes_visible(&self, value: bool) -> krpc::Result<()>
+
+      Whether biome boundaries are drawn on the surface of bodies.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: gravity_multiplier(&self) -> krpc::Result<f64>
+              set_gravity_multiplier(&self, value: f64) -> krpc::Result<()>
+
+      Multiplier applied to the force of gravity on every vessel. 1 is normal gravity,
+      0 is weightlessness.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: funds(&self) -> krpc::Result<f64>
+              set_funds(&self, value: f64) -> krpc::Result<()>
+
+      The number of funds the player has. Only available in career mode.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: science(&self) -> krpc::Result<f32>
+              set_science(&self, value: f32) -> krpc::Result<()>
+
+      The amount of science the player has. Only available in career and science mode.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: reputation(&self) -> krpc::Result<f32>
+              set_reputation(&self, value: f32) -> krpc::Result<()>
+
+      The player's reputation. Only available in career mode.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: unlock_technology_tree(&self) -> krpc::Result<()>
+
+      Research every node in the technology tree and purchase every part in it.
+      Only available in career and science mode.
+
+   
+
+   .. rust:fn:: upgrade_facilities(&self) -> krpc::Result<()>
+
+      Upgrade every building at the space center to its highest level.
+      Only available in career mode.
+
+   
+
+   .. rust:fn:: max_kerbal_experience(&self) -> krpc::Result<()>
+
+      Raise every kerbal in the roster to the highest experience level.
+
+   
+
+   .. rust:fn:: spawn_asteroid(&self, body: &krpc::space_center::CelestialBody, semi_major_axis: f64, eccentricity: f64, inclination: f64, longitude_of_ascending_node: f64, argument_of_periapsis: f64, mean_anomaly_at_epoch: f64, epoch: f64, size_class: krpc::space_center::SpaceObjectSizeClass) -> krpc::Result<krpc::space_center::Vessel>
+
+      Spawn an asteroid on the orbit with the given orbital elements.
+
+      :param body: Body to orbit.
+      :param semi_major_axis: Semi-major axis of the orbit, in meters.
+      :param eccentricity: Eccentricity of the orbit.
+      :param inclination: Inclination of the orbit, in radians.
+      :param longitude_of_ascending_node: Longitude of the ascending node, in radians.
+      :param argument_of_periapsis: Argument of periapsis, in radians.
+      :param mean_anomaly_at_epoch: Mean anomaly at epoch, in radians.
+      :param epoch: Universal time of the epoch, in seconds.
+      :param size_class: Size class of the asteroid.
+      :returns: The asteroid.
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         The angles use the same units and conventions as
+         :rust:struct:`~krpc::space_center::Orbit`. The asteroid is untracked, as one the
+         game spawns, and is lost once its signal fades.
+
+   .. rust:fn:: spawn_comet(&self, body: &krpc::space_center::CelestialBody, semi_major_axis: f64, eccentricity: f64, inclination: f64, longitude_of_ascending_node: f64, argument_of_periapsis: f64, mean_anomaly_at_epoch: f64, epoch: f64, size_class: krpc::space_center::SpaceObjectSizeClass, comet_type: &str) -> krpc::Result<krpc::space_center::Vessel>
+
+      Spawn a comet on the orbit with the given orbital elements.
+
+      :param body: Body to orbit.
+      :param semi_major_axis: Semi-major axis of the orbit, in meters.
+      :param eccentricity: Eccentricity of the orbit.
+      :param inclination: Inclination of the orbit, in radians.
+      :param longitude_of_ascending_node: Longitude of the ascending node, in radians.
+      :param argument_of_periapsis: Argument of periapsis, in radians.
+      :param mean_anomaly_at_epoch: Mean anomaly at epoch, in radians.
+      :param epoch: Universal time of the epoch, in seconds.
+      :param size_class: Size class of the comet.
+      :param comet_type: The comet's orbit type, in stock ``"short"``, ``"intermediate"``, ``"long"`` or ``"interstellar"``.
+      :returns: The comet.
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         The angles use the same units and conventions as
+         :rust:struct:`~krpc::space_center::Orbit`. The comet is untracked, as one the game
+         spawns, and is lost once its signal fades.
+         Throws an exception if the game has no comet orbit type with the given name.

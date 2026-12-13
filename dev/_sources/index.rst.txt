@@ -3,9 +3,9 @@ Remote Procedure Calls for Kerbal Space Program
 
 kRPC lets you control Kerbal Space Program from scripts running outside the game. A server
 inside the game exposes the game's API, and client libraries call it from Python, C#, C++, C,
-Java, Lua, JavaScript and Go. Other languages can call it over HTTP, given an HTTP library.
-It also supports Ferram Aerospace Research, Kerbal Alarm Clock, Infernal Robotics and other
-popular mods.
+Java, Lua, JavaScript, Go and Rust. Other languages can call it over HTTP, given an HTTP
+library. It also supports Ferram Aerospace Research, Kerbal Alarm Clock, Infernal Robotics and
+other popular mods.
 
 This script launches the active vessel straight up, then cuts the engines once it reaches
 an altitude of 10 km:
@@ -52,6 +52,11 @@ an altitude of 10 km:
       .. literalinclude:: /scripts/index/Launch.go
          :language: go
          :end-before: // The value of a call, exiting on an error
+
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/index/Launch.rs
+         :language: rust
 
    .. group-tab:: HTTP
 

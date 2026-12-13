@@ -109,6 +109,11 @@ reference frame:
          :language: go
          :end-before: // The value of a call, exiting on an error
 
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/user-guide/reference-frames/VesselPosition.rs
+         :language: rust
+
 For a vessel sat on the launchpad, the magnitude of this position vector will be
 roughly 600,000 meters (equal to the radius of Kerbin). The position vector will
 also not change over time, because the vessel is sat on the surface of Kerbin
@@ -354,6 +359,27 @@ kRPC provides the following reference frames:
       * :go:meth:`spacecenter.DockingPort.ReferenceFrame`
       * :go:meth:`spacecenter.Thruster.ThrustReferenceFrame`
 
+   .. group-tab:: Rust
+
+      * :rust:fn:`krpc::space_center::Vessel::reference_frame`
+      * :rust:fn:`krpc::space_center::Vessel::orbital_reference_frame`
+      * :rust:fn:`krpc::space_center::Vessel::surface_reference_frame`
+      * :rust:fn:`krpc::space_center::Vessel::surface_velocity_reference_frame`
+      * :rust:fn:`krpc::space_center::Vessel::orbit_speed_reference_frame`
+      * :rust:fn:`krpc::space_center::Vessel::surface_speed_reference_frame`
+      * :rust:fn:`krpc::space_center::Vessel::target_speed_reference_frame`
+      * :rust:fn:`krpc::space_center::CelestialBody::reference_frame`
+      * :rust:fn:`krpc::space_center::CelestialBody::non_rotating_reference_frame`
+      * :rust:fn:`krpc::space_center::CelestialBody::orbital_reference_frame`
+      * :rust:fn:`krpc::space_center::Orbit::reference_frame`
+      * :rust:fn:`krpc::space_center::Orbit::orbital_reference_frame`
+      * :rust:fn:`krpc::space_center::Node::reference_frame`
+      * :rust:fn:`krpc::space_center::Node::orbital_reference_frame`
+      * :rust:fn:`krpc::space_center::Part::reference_frame`
+      * :rust:fn:`krpc::space_center::Part::center_of_mass_reference_frame`
+      * :rust:fn:`krpc::space_center::DockingPort::reference_frame`
+      * :rust:fn:`krpc::space_center::Thruster::thrust_reference_frame`
+
 Relative and hybrid reference frames can also be constructed from the above.
 
 Custom Reference Frames
@@ -458,6 +484,13 @@ velocities between the different reference frames:
       * :go:meth:`spacecenter.Service.TransformRotation`
       * :go:meth:`spacecenter.Service.TransformVelocity`
 
+   .. group-tab:: Rust
+
+      * :rust:fn:`krpc::space_center::SpaceCenter::transform_position`
+      * :rust:fn:`krpc::space_center::SpaceCenter::transform_direction`
+      * :rust:fn:`krpc::space_center::SpaceCenter::transform_rotation`
+      * :rust:fn:`krpc::space_center::SpaceCenter::transform_velocity`
+
 Visual Debugging
 ----------------
 
@@ -513,6 +546,11 @@ labeled arrow in the direction of the vessel's velocity relative to the surface:
       .. literalinclude:: /scripts/user-guide/reference-frames/VisualDebugging.go
          :language: go
          :end-before: // The value of a call, exiting on an error
+
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/user-guide/reference-frames/VisualDebugging.rs
+         :language: rust
 
 .. note:: This example uses :attr:`Vessel.surface_velocity_reference_frame`, which is
    singular when the vessel's surface speed is zero (hovering, landed). Run it while the
@@ -574,6 +612,11 @@ the navball:
       .. literalinclude:: /scripts/user-guide/reference-frames/NavballDirections.go
          :language: go
          :end-before: // The value of a call, exiting on an error
+
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/user-guide/reference-frames/NavballDirections.rs
+         :language: rust
 
 The code uses the vessel's surface reference frame
 (:attr:`Vessel.surface_reference_frame`), pictured below:
@@ -643,6 +686,11 @@ directions, as seen on the navball when it is in 'orbit' mode. It uses
          :language: go
          :end-before: // The value of a call, exiting on an error
 
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/user-guide/reference-frames/OrbitalDirections.rs
+         :language: rust
+
 This code uses the vessel's orbital reference frame, pictured below:
 
 .. image:: /images/reference-frames/vessel-orbital.png
@@ -697,6 +745,11 @@ velocity relative to the surface:
       .. literalinclude:: /scripts/user-guide/reference-frames/SurfacePrograde.go
          :language: go
          :end-before: // The value of a call, exiting on an error
+
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/user-guide/reference-frames/SurfacePrograde.rs
+         :language: rust
 
 .. note:: :attr:`Vessel.surface_velocity_reference_frame` is singular when the
    vessel's surface speed is zero (hovering, landed). Calling this when the
@@ -773,6 +826,11 @@ rotates with the body.
          :language: go
          :end-before: // The value of a call, exiting on an error
 
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/user-guide/reference-frames/VesselSpeed.rs
+         :language: rust
+
 .. seealso:: :attr:`Vessel.orbit_speed_reference_frame` and
    :attr:`Vessel.surface_speed_reference_frame` give the same two speeds
    directly, in frames centered on the vessel and oriented like the navball is in
@@ -838,6 +896,11 @@ the body.
       .. literalinclude:: /scripts/user-guide/reference-frames/VesselVelocity.go
          :language: go
          :end-before: // The value of a call, exiting on an error
+
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/user-guide/reference-frames/VesselVelocity.rs
+         :language: rust
 
 .. seealso:: :attr:`Vessel.surface_speed_reference_frame` gives the same velocity
    without constructing a frame, although in its own prograde/normal/radial axes
@@ -918,6 +981,11 @@ This example prints the speeds the navball shows in orbit and surface modes:
          :language: go
          :end-before: // The value of a call, exiting on an error
 
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/user-guide/reference-frames/NavballSpeed.rs
+         :language: rust
+
 .. note:: :attr:`Vessel.target_speed_reference_frame` requires a target to be
    set, and raises an error otherwise.
 
@@ -969,6 +1037,11 @@ and the direction that the vessel is moving in (relative to the surface):
       .. literalinclude:: /scripts/user-guide/reference-frames/AngleOfAttack.go
          :language: go
          :end-before: // The value of a call, exiting on an error
+
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/user-guide/reference-frames/AngleOfAttack.rs
+         :language: rust
 
 Note that the orientation of the reference frame used to get the direction and
 velocity vectors does not matter, as the angle between two vectors is the same
@@ -1033,3 +1106,8 @@ at a given altitude, which could be used as the target for a landing auto pilot.
       .. literalinclude:: /scripts/user-guide/reference-frames/LandingSite.go
          :language: go
          :end-before: // The value of a call, exiting on an error
+
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/user-guide/reference-frames/LandingSite.rs
+         :language: rust

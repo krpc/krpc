@@ -506,6 +506,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../client-design/lua.html">Lua Client Design</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../client-design/js.html">JavaScript Client Design</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../client-design/go.html">Go Client Design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../client-design/rust.html">Rust Client Design</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="../client-spec.html">Client Specification</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
@@ -686,7 +687,8 @@ the test name marks a test the client fails only now and then, which may pass:</
 test_calls.py::test_abandoned_id  # A thread cannot be interrupted
 </pre></div>
 </div>
-<p>A listed test is skipped when the testee replies with an <code class="docutils literal notranslate"><span class="pre">UNSUPPORTED</span></code> error. An <code class="docutils literal notranslate"><span class="pre">UNSUPPORTED</span></code>
+<p>Both options can be given more than once, so that two testees of one client share a list and
+add their own. A listed test is skipped when the testee replies with an <code class="docutils literal notranslate"><span class="pre">UNSUPPORTED</span></code> error. An <code class="docutils literal notranslate"><span class="pre">UNSUPPORTED</span></code>
 reply in a test that is not listed fails the test, as does a listed test that runs. A limitation
 of the testee belongs in the expected failures file.</p>
 </section>

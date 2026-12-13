@@ -1,0 +1,65 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::mech_jeb
+
+SmartRCS
+========
+
+
+.. rust:struct:: SmartRcs
+
+   The Smart RCS window, which holds a velocity with RCS.
+
+   .. rust:fn:: auto_disable_smart_rcs(&self) -> krpc::Result<bool>
+              set_auto_disable_smart_rcs(&self, value: bool) -> krpc::Result<()>
+
+      Whether Smart RCS turns off when an autopilot takes control.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: mode(&self) -> krpc::Result<SmartRcsMode>
+              set_mode(&self, value: SmartRcsMode) -> krpc::Result<()>
+
+      The mode. Throws an exception if set to :rust:variant:`~krpc::mech_jeb::SmartRcsMode::ZeroVelocity`,
+      which MechJeb 2.15 removed.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: rcs_for_rotation(&self) -> krpc::Result<bool>
+              set_rcs_for_rotation(&self, value: bool) -> krpc::Result<()>
+
+      Whether to use the RCS for rotation.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: rcs_throttle(&self) -> krpc::Result<bool>
+              set_rcs_throttle(&self, value: bool) -> krpc::Result<()>
+
+      Whether to throttle the RCS when the engines are off.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+
+.. rust:enum:: SmartRcsMode
+
+   The mode of Smart RCS. See :rust:fn:`~krpc::mech_jeb::SmartRcs::mode`.
+
+
+   .. rust:variant:: Off
+
+      Off.
+
+
+   .. rust:variant:: ZeroRelativeVelocity
+
+      Hold zero velocity relative to the target.
+
+
+   .. rust:variant:: ZeroVelocity
+
+      Hold zero velocity. MechJeb 2.15 removed this mode.

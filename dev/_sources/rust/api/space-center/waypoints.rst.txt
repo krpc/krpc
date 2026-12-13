@@ -1,0 +1,198 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::space_center
+
+Waypoints
+=========
+
+
+.. rust:struct:: WaypointManager
+
+   Waypoints are the location markers you can see on the map view showing you where contracts are targeted for.
+   With this structure, you can obtain coordinate data for the locations of these waypoints.
+   Obtained by calling :rust:fn:`~krpc::space_center::SpaceCenter::waypoint_manager`.
+
+   .. rust:fn:: waypoints(&self) -> krpc::Result<Vec<Waypoint>>
+
+      A list of all existing waypoints.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: add_waypoint(&self, latitude: f64, longitude: f64, body: &CelestialBody, name: &str) -> krpc::Result<Waypoint>
+
+      Creates a waypoint at the given position at ground level, and returns a
+      :rust:struct:`~krpc::space_center::Waypoint` object that can be used to modify it.
+
+      :param latitude: Latitude of the waypoint.
+      :param longitude: Longitude of the waypoint.
+      :param body: Celestial body the waypoint is attached to.
+      :param name: Name of the waypoint.
+   
+
+   .. rust:fn:: add_waypoint_at_altitude(&self, latitude: f64, longitude: f64, altitude: f64, body: &CelestialBody, name: &str) -> krpc::Result<Waypoint>
+
+      Creates a waypoint at the given position and altitude, and returns a
+      :rust:struct:`~krpc::space_center::Waypoint` object that can be used to modify it.
+
+      :param latitude: Latitude of the waypoint.
+      :param longitude: Longitude of the waypoint.
+      :param altitude: Altitude (above sea level) of the waypoint.
+      :param body: Celestial body the waypoint is attached to.
+      :param name: Name of the waypoint.
+   
+
+   .. rust:fn:: colors(&self) -> krpc::Result<HashMap<String, i32>>
+
+      An example map of known color - seed pairs.
+      Any other integers may be used as seed.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: icons(&self) -> krpc::Result<Vec<String>>
+
+      Returns all available icons (from "GameData/Squad/Contracts/Icons/").
+
+      :Property: Read-only, cannot be set
+   
+
+
+
+.. rust:struct:: Waypoint
+
+   Represents a waypoint. Can be created using :rust:fn:`~krpc::space_center::WaypointManager::add_waypoint`.
+
+   .. rust:fn:: body(&self) -> krpc::Result<CelestialBody>
+              set_body(&self, value: &CelestialBody) -> krpc::Result<()>
+
+      The celestial body the waypoint is attached to.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: name(&self) -> krpc::Result<String>
+              set_name(&self, value: &str) -> krpc::Result<()>
+
+      The name of the waypoint as it appears on the map and the contract.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: color(&self) -> krpc::Result<i32>
+              set_color(&self, value: i32) -> krpc::Result<()>
+
+      The seed of the icon color. See :rust:fn:`~krpc::space_center::WaypointManager::colors` for example colors.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: icon(&self) -> krpc::Result<String>
+              set_icon(&self, value: &str) -> krpc::Result<()>
+
+      The icon of the waypoint.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: latitude(&self) -> krpc::Result<f64>
+              set_latitude(&self, value: f64) -> krpc::Result<()>
+
+      The latitude of the waypoint.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: longitude(&self) -> krpc::Result<f64>
+              set_longitude(&self, value: f64) -> krpc::Result<()>
+
+      The longitude of the waypoint.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: mean_altitude(&self) -> krpc::Result<f64>
+              set_mean_altitude(&self, value: f64) -> krpc::Result<()>
+
+      The altitude of the waypoint above sea level, in meters.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: surface_altitude(&self) -> krpc::Result<f64>
+              set_surface_altitude(&self, value: f64) -> krpc::Result<()>
+
+      The altitude of the waypoint above the surface of the body or sea level,
+      whichever is closer, in meters.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: bedrock_altitude(&self) -> krpc::Result<f64>
+              set_bedrock_altitude(&self, value: f64) -> krpc::Result<()>
+
+      The altitude of the waypoint above the surface of the body, in meters.
+      When over water, this is the altitude above the sea floor.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: near_surface(&self) -> krpc::Result<bool>
+
+      ``true`` if the waypoint is near to the surface of a body.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: grounded(&self) -> krpc::Result<bool>
+
+      ``true`` if the waypoint is attached to the ground.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: index(&self) -> krpc::Result<i32>
+
+      The integer index of this waypoint within its cluster of sibling waypoints.
+      In other words, when you have a cluster of waypoints called "Somewhere Alpha",
+      "Somewhere Beta" and "Somewhere Gamma", the alpha site has index 0, the beta
+      site has index 1 and the gamma site has index 2.
+      When :rust:fn:`~krpc::space_center::Waypoint::clustered` is ``false``, this is zero.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: clustered(&self) -> krpc::Result<bool>
+
+      ``true`` if this waypoint is part of a set of clustered waypoints with greek letter
+      names appended (Alpha, Beta, Gamma, etc).
+      If ``true``, there is a one-to-one correspondence with the greek letter name and
+      the :rust:fn:`~krpc::space_center::Waypoint::index`.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: has_contract(&self) -> krpc::Result<bool>
+
+      Whether the waypoint belongs to a contract.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: contract(&self) -> krpc::Result<Contract>
+
+      The associated contract.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: remove(&self) -> krpc::Result<()>
+
+      Removes the waypoint.
+
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Any further use of this object throws an exception.

@@ -1,0 +1,102 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::kerbal_engineer_redux
+
+Service
+=======
+
+
+.. rust:struct:: KerbalEngineerRedux
+
+   This service provides the flight readouts of
+   `Kerbal Engineer Redux <https://forum.kerbalspaceprogram.com/topic/17833-kerbal-engineer-redux/>`_.
+
+   Made with ``KerbalEngineerRedux::new(&conn)``. A member also has a ``_call`` form, for
+   :ref:`async code <rust-client-async>` and :ref:`streams <rust-client-streams>`, and a
+   ``_call_template`` form for :ref:`server side functions <rust-client-functions>`.
+
+   .. note::
+
+      The flight readouts are for the active vessel only. A procedure that needs the vessel
+      simulation waits for a result that started after the vessel last changed: a switch, a
+      stage or a change in its parts. Other changes, such as shutting down an engine, show in
+      the next result.
+
+   .. rust:fn:: available(&self) -> krpc::Result<bool>
+
+      Whether Kerbal Engineer Redux is available.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: impact(&self, vessel: &krpc::space_center::Vessel) -> krpc::Result<Option<Impact>>
+
+      The impact of the vessel with the terrain, or ``None`` if its orbit does not meet
+      the terrain. Throws an exception if the vessel is not the active vessel.
+
+      :param vessel: The active vessel.
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+   .. rust:fn:: suicide_burn(&self, vessel: &krpc::space_center::Vessel) -> krpc::Result<Option<SuicideBurn>>
+
+      The suicide burn that stops the vessel at the terrain, or ``None`` if its orbit
+      does not meet the terrain or its thrust cannot overcome gravity. Throws an exception
+      if the vessel is not the active vessel.
+
+      :param vessel: The active vessel.
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+   .. rust:fn:: stages(&self, vessel: &krpc::space_center::Vessel) -> krpc::Result<Vec<Stage>>
+
+      The stages of the vessel, lowest stage number first. Throws an exception if the
+      vessel is not the active vessel.
+
+      :param vessel: The active vessel.
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         The last is the current stage. The thrust and thrust-to-weight ratios are for the
+         pressure and gravity at the vessel's altitude.
+
+   .. rust:fn:: editor_stages(&self, body: &krpc::space_center::CelestialBody, altitude: Option<f64>, mach: Option<f64>) -> krpc::Result<Vec<Stage>>
+
+      The stages of the vessel in the editor, lowest stage number first.
+
+      :param body: The body to launch from.
+      :param altitude: The altitude for the atmospheric pressure, in meters. Defaults to ``0.0``, which ``None`` passes.
+      :param mach: The Mach number, for engines whose thrust depends on it. Defaults to ``0.0``, which ``None`` passes.
+      :Game Scenes: Editor Vab, Editor Sph
+
+
+      .. note::
+
+         The last is the first stage to activate, and the list is empty when the editor has no
+         vessel. The thrust-to-weight ratios are for the gravity at the body's surface. The
+         masses leave out the crew.
+
+   .. rust:fn:: burn_time(&self, vessel: &krpc::space_center::Vessel, delta_v: f64) -> krpc::Result<Option<BurnTime>>
+
+      The time to burn a delta-v, or ``None`` if the vessel has too little delta-v.
+      Throws an exception if the vessel is not the active vessel.
+
+      :param vessel: The active vessel.
+      :param delta_v: The delta-v, in :math:`\mathrm{m/s}`.
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+   .. rust:fn:: rendezvous(&self, vessel: &krpc::space_center::Vessel) -> krpc::Result<Option<Rendezvous>>
+
+      The transfer to the vessel's target, or ``None`` if it has no target, or the
+      target is the body it orbits. Throws an exception if the vessel is not the active
+      vessel.
+
+      :param vessel: The active vessel.
+      :Game Scenes: Flight

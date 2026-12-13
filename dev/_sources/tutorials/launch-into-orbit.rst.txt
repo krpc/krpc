@@ -16,7 +16,8 @@ The program is available in a variety of languages:
 :download:`Java</scripts/tutorials/launch-into-orbit/LaunchIntoOrbit.java>`,
 :download:`Lua</scripts/tutorials/launch-into-orbit/LaunchIntoOrbit.lua>`,
 :download:`JavaScript</scripts/tutorials/launch-into-orbit/LaunchIntoOrbit.js>`,
-:download:`Go</scripts/tutorials/launch-into-orbit/LaunchIntoOrbit.go>`
+:download:`Go</scripts/tutorials/launch-into-orbit/LaunchIntoOrbit.go>`,
+:download:`Rust</scripts/tutorials/launch-into-orbit/LaunchIntoOrbit.rs>`
 
 Preparing for Launch
 --------------------
@@ -76,6 +77,12 @@ telemetry with a call each time.
          :language: go
          :end-at: check(control.SetThrottle(ctx, 1))
 
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/tutorials/launch-into-orbit/LaunchIntoOrbit.rs
+         :language: rust
+         :end-at: control.set_throttle(1.0)?;
+
 Ascent
 ------
 
@@ -84,7 +91,7 @@ It then adds an event for each of the two lower stages, which fires when the
 stage runs out of fuel, and a callback that the event calls. The callback activates two stages:
 one drops the empty stage, and the next lights the engine above it. It also
 removes its event, as the stage it watched is gone. The Go program waits for each
-event in a goroutine, which does the same.
+event in a goroutine, and the Rust program in a thread, which do the same.
 
 The callbacks run alongside the main loop. On every pass between 250 m and
 45 km, the loop sets the auto-pilot's target pitch, which gradually turns the
@@ -154,6 +161,13 @@ the current stage, and activate the stages the same way.
          :start-at: // Activate the first stage
          :end-before: // Fine tune the apoapsis at 25% thrust
 
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/tutorials/launch-into-orbit/LaunchIntoOrbit.rs
+         :language: rust
+         :start-at: // Activate the first stage
+         :end-before: // Fine tune the apoapsis at 25% thrust
+
 Leaving the Atmosphere
 ----------------------
 
@@ -162,7 +176,7 @@ left Kerbin's atmosphere. Each wait is an event, which the server checks every p
 :ref:`server-side-functions` for how events work.
 
 The Python, C# and JavaScript clients compile the event's condition from a lambda, and the C++,
-Java and Go clients build it with the :ref:`expression API <server-side-functions-api>`. The C and Lua
+Java, Go and Rust clients build it with the :ref:`expression API <server-side-functions-api>`. The C and Lua
 programs poll in a loop with a short pause, as those clients have no events.
 
 .. tabs::
@@ -220,6 +234,13 @@ programs poll in a loop with a short pause, as those clients have no events.
 
       .. literalinclude:: /scripts/tutorials/launch-into-orbit/LaunchIntoOrbit.go
          :language: go
+         :start-at: // Fine tune the apoapsis at 25% thrust
+         :end-before: // Plan circularization burn (using vis-viva equation)
+
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/tutorials/launch-into-orbit/LaunchIntoOrbit.rs
+         :language: rust
          :start-at: // Fine tune the apoapsis at 25% thrust
          :end-before: // Plan circularization burn (using vis-viva equation)
 
@@ -302,6 +323,13 @@ time needed to achieve this delta-v, using the `Tsiolkovsky rocket equation
          :start-at: // Plan circularization burn (using vis-viva equation)
          :end-at: burnTime := (m0 - m1) / flowRate
 
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/tutorials/launch-into-orbit/LaunchIntoOrbit.rs
+         :language: rust
+         :start-at: // Plan circularization burn (using vis-viva equation)
+         :end-at: let burn_time = (m0 - m1) / flow_rate;
+
 Waiting for the Burn
 --------------------
 
@@ -367,6 +395,13 @@ non-rotating reference frame, then time warp to 5 seconds before the burn.
          :start-at: // Orientate ship
          :end-at: check(sc.WarpTo(ctx, burnUT-leadTime))
 
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/tutorials/launch-into-orbit/LaunchIntoOrbit.rs
+         :language: rust
+         :start-at: // Orientate ship
+         :end-at: space_center.warp_to(burn_ut - lead_time, None, None)?;
+
 Executing the Burn
 ------------------
 
@@ -427,5 +462,12 @@ grow, which means the burn has overshot:
          :language: go
          :start-at: // Execute burn
          :end-at: fmt.Println("Launch complete")
+
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/tutorials/launch-into-orbit/LaunchIntoOrbit.rs
+         :language: rust
+         :start-at: // Execute burn
+         :end-at: println!("Launch complete");
 
 The rocket should now be in a circular 150km orbit above Kerbin.

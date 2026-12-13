@@ -1,0 +1,137 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::ui
+
+Panel
+=====
+
+
+.. rust:struct:: Panel
+
+   A container for user interface elements.
+   Added to a :rust:struct:`~krpc::ui::Canvas` or another panel.
+
+   | Base class: :rust:struct:`~krpc::ui::Container`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::ui::Container`: :rust:fn:`add_panel <krpc::ui::Container::add_panel>`, :rust:fn:`add_text <krpc::ui::Container::add_text>`, :rust:fn:`add_input_field <krpc::ui::Container::add_input_field>`, :rust:fn:`add_button <krpc::ui::Container::add_button>`, :rust:fn:`add_toggle <krpc::ui::Container::add_toggle>`, :rust:fn:`add_toggle_group <krpc::ui::Container::add_toggle_group>`, :rust:fn:`add_slider <krpc::ui::Container::add_slider>`, :rust:fn:`add_dropdown <krpc::ui::Container::add_dropdown>`, :rust:fn:`add_image <krpc::ui::Container::add_image>`, :rust:fn:`add_scroll_view <krpc::ui::Container::add_scroll_view>`
+      * From :rust:struct:`~krpc::ui::Object`: :rust:fn:`rect_transform <krpc::ui::Object::rect_transform>`, :rust:fn:`layout_element <krpc::ui::Object::layout_element>`, :rust:fn:`visible <krpc::ui::Object::visible>`, :rust:fn:`set_visible <krpc::ui::Object::set_visible>`, :rust:fn:`remove <krpc::ui::Object::remove>`
+
+   .. rust:fn:: style(&self) -> krpc::Result<PanelStyle>
+              set_style(&self, value: PanelStyle) -> krpc::Result<()>
+
+      How the background of the panel is drawn. A box is the frame to group related
+      controls in, and is how a group box is made.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: color(&self) -> krpc::Result<krpc::std_lib::ColorRgba>
+              set_color(&self, value: &krpc::std_lib::ColorRgba) -> krpc::Result<()>
+
+      The color the background of the panel is tinted with.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         Has no effect while the style of the panel is :rust:variant:`~krpc::ui::PanelStyle::None`,
+         as the panel is then not drawn at all.
+
+   .. rust:fn:: draggable(&self) -> krpc::Result<bool>
+              set_draggable(&self, value: bool) -> krpc::Result<()>
+
+      Whether the user can move the panel by dragging it.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         Dragging anywhere on the panel moves it, including over the elements it
+         contains, unless one of them takes the pointer for itself. Give a panel a title
+         bar of its own if only part of it should move it.
+         A panel whose style is :rust:variant:`~krpc::ui::PanelStyle::None` is not drawn, so it takes
+         no pointer events of its own and can only be dragged by the elements it
+         contains.
+
+   .. rust:fn:: layout(&self) -> krpc::Result<Option<Layout>>
+
+      The layout that arranges the elements of the panel, or ``None`` if they are
+      positioned by hand.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: add_horizontal_layout(&self) -> krpc::Result<Layout>
+
+      Arrange the elements of the panel in a row.
+
+   
+
+   .. rust:fn:: add_vertical_layout(&self) -> krpc::Result<Layout>
+
+      Arrange the elements of the panel in a column.
+
+   
+
+   .. rust:fn:: add_grid_layout(&self) -> krpc::Result<Layout>
+
+      Arrange the elements of the panel in a grid of equally sized cells.
+
+   
+
+      .. note::
+
+         The number of columns follows from the size of the panel and the size of a cell.
+         Use :rust:fn:`~krpc::ui::Layout::constraint` to fix it instead.
+
+   .. rust:fn:: size_fitter(&self) -> krpc::Result<SizeFitter>
+
+      Sizes the panel to fit what it contains.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         Both directions start out unconstrained, which leaves the size of the panel
+         alone.
+
+   .. rust:fn:: bring_to_front(&self) -> krpc::Result<()>
+
+      Draw the panel in front of the other elements beside it. Elements are drawn
+      in the order they were added, so of two overlapping panels the newer hides
+      part of the older until the older is brought to the front.
+
+   
+
+      .. note::
+
+         A draggable panel also brings itself to the front when the user starts
+         dragging it, the way a window comes to the front when it is clicked.
+
+
+
+.. rust:enum:: PanelStyle
+
+   How the background of a panel is drawn.
+
+
+   .. rust:variant:: Window
+
+      As a window, the heavier of the two frames the game uses.
+
+
+   .. rust:variant:: Box
+
+      As a box, the lighter frame the game groups related controls in.
+
+
+   .. rust:variant:: None
+
+      Not drawn at all, leaving whatever is behind the panel showing through.

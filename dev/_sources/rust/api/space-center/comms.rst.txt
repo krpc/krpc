@@ -1,0 +1,179 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::space_center
+
+Communications
+==============
+
+
+.. rust:struct:: Comms
+
+   Used to interact with CommNet for a given vessel.
+   Obtained by calling :rust:fn:`~krpc::space_center::Vessel::comms`.
+
+   .. rust:fn:: can_communicate(&self) -> krpc::Result<bool>
+
+      Whether the vessel can communicate with KSC.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: can_transmit_science(&self) -> krpc::Result<bool>
+
+      Whether the vessel can transmit science data to KSC.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: signal_strength(&self) -> krpc::Result<f64>
+
+      Signal strength to KSC.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: signal_delay(&self) -> krpc::Result<f64>
+
+      Signal delay to KSC in seconds.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: power(&self) -> krpc::Result<f64>
+
+      The combined power of all active antennae on the vessel.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Not used by RealAntennas, which replaces the stock range model.
+
+   .. rust:fn:: control_path(&self) -> krpc::Result<Vec<CommLink>>
+
+      The communication path used to control the vessel.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+
+
+.. rust:struct:: CommLink
+
+   Represents a communication link between two nodes in the network.
+
+   .. rust:fn:: type_(&self) -> krpc::Result<CommLinkType>
+
+      The type of link.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: signal_strength(&self) -> krpc::Result<f64>
+
+      Signal strength of the link.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: start(&self) -> krpc::Result<CommNode>
+
+      Start point of the link.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: end(&self) -> krpc::Result<CommNode>
+
+      End point of the link.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: forward_data_rate(&self) -> krpc::Result<f64>
+
+      The data rate from :rust:fn:`~krpc::space_center::CommLink::start` to :rust:fn:`~krpc::space_center::CommLink::end`, in bits per second.
+
+      :Property: Read-only, cannot be set
+   
+      :Requires: |mod RealAntennas|
+
+   .. rust:fn:: reverse_data_rate(&self) -> krpc::Result<f64>
+
+      The data rate from :rust:fn:`~krpc::space_center::CommLink::end` to :rust:fn:`~krpc::space_center::CommLink::start`, in bits per second.
+
+      :Property: Read-only, cannot be set
+   
+      :Requires: |mod RealAntennas|
+
+   .. rust:fn:: start_antenna(&self) -> krpc::Result<Option<Antenna>>
+
+      The antenna at :rust:fn:`~krpc::space_center::CommLink::start` that transmits over the link, or ``None`` if
+      :rust:fn:`~krpc::space_center::CommLink::start` is a ground station or an unloaded vessel.
+
+      :Property: Read-only, cannot be set
+   
+      :Requires: |mod RealAntennas|
+
+   .. rust:fn:: end_antenna(&self) -> krpc::Result<Option<Antenna>>
+
+      The antenna at :rust:fn:`~krpc::space_center::CommLink::end` that receives over the link, or ``None`` if
+      :rust:fn:`~krpc::space_center::CommLink::end` is a ground station or an unloaded vessel.
+
+      :Property: Read-only, cannot be set
+   
+      :Requires: |mod RealAntennas|
+
+
+
+.. rust:enum:: CommLinkType
+
+   The type of a communication link.
+   See :rust:fn:`~krpc::space_center::CommLink::type_`.
+
+
+   .. rust:variant:: Home
+
+      Link is to a base station on Kerbin.
+
+
+   .. rust:variant:: Control
+
+      Link is to a control source, for example a manned spacecraft.
+
+
+   .. rust:variant:: Relay
+
+      Link is to a relay satellite.
+
+
+
+.. rust:struct:: CommNode
+
+   Represents a communication node in the network. For example, a vessel or the KSC.
+
+
+   .. rust:field:: name: String
+
+      Name of the communication node.
+
+   .. rust:field:: is_home: bool
+
+      Whether the communication node is on Kerbin.
+
+   .. rust:field:: is_control_point: bool
+
+      Whether the communication node is a control point, for example a manned vessel.
+
+   .. rust:field:: is_vessel: bool
+
+      Whether the communication node is a vessel.
+
+   .. rust:field:: vessel: Option<Vessel>
+
+      The vessel for this communication node, or null if the node is not a vessel.
+
+
+.. include:: /mods.inc

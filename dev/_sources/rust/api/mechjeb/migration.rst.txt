@@ -1,0 +1,242 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::mech_jeb
+
+Migration from KRPC.MechJeb 0.7.1
+=================================
+
+kRPC 0.8 adds the MechJeb service, which Genhis' KRPC.MechJeb 0.7.1 provided before. The
+service follows MechJeb's windows, so some 0.7.1 members moved or were renamed. 0.7.1 names
+are given as in C#.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 35 35 30
+
+   * - 0.7.1
+     - 0.8
+     - Note
+   * - ``MechJeb.AscentAutopilot``
+     - :rust:fn:`~krpc::mech_jeb::MechJeb::ascent_guidance`
+     -
+   * - ``MechJeb.AirplaneAutopilot``
+     - :rust:fn:`~krpc::mech_jeb::MechJeb::aircraft_autopilot`
+     -
+   * - ``MechJeb.LandingAutopilot``
+     - :rust:fn:`~krpc::mech_jeb::MechJeb::landing_guidance`
+     -
+   * - ``MechJeb.ThrustController``
+     - :rust:fn:`~krpc::mech_jeb::Utilities::thrust`
+     -
+   * - ``MechJeb.StagingController``
+     - :rust:fn:`~krpc::mech_jeb::Utilities::staging`
+     -
+   * - ``MechJeb.SolarPanelController``
+     - :rust:fn:`~krpc::mech_jeb::Utilities::solar_panels`
+     -
+   * - ``MechJeb.AntennaController``
+     - :rust:fn:`~krpc::mech_jeb::Utilities::antennas`
+     -
+   * - ``MechJeb.NodeExecutor``
+     - :rust:fn:`~krpc::mech_jeb::MechJeb::maneuver_planner`
+     - Its members move to the maneuver planner, below
+   * - ``MechJeb.RCSController``
+     - :rust:fn:`~krpc::mech_jeb::MechJeb::smart_rcs`
+     - Its members move to Smart RCS, below
+   * - ``MechJeb.APIReady``
+     - :rust:fn:`~krpc::mech_jeb::MechJeb::available` and :rust:fn:`~krpc::mech_jeb::MechJeb::ready`
+     -
+   * - ``AscentAutopilot.Enabled``
+     - :rust:fn:`~krpc::mech_jeb::ComputerModule::enabled`
+     -
+   * - ``AscentAutopilot.Status``
+     - :rust:fn:`~krpc::mech_jeb::AscentGuidance::status`
+     -
+   * - ``AscentAutopilot.DesiredOrbitAltitude``
+     - :rust:fn:`~krpc::mech_jeb::AscentGuidance::desired_orbit_altitude`
+     -
+   * - ``AscentAutopilot.DesiredInclination``
+     - :rust:fn:`~krpc::mech_jeb::AscentGuidance::desired_inclination`
+     -
+   * - ``AscentAutopilot.LaunchPhaseAngle``
+     - :rust:fn:`~krpc::mech_jeb::AscentGuidance::launch_phase_angle`
+     -
+   * - ``AscentAutopilot.LaunchLANDifference``
+     - :rust:fn:`~krpc::mech_jeb::AscentGuidance::launch_lan_difference`
+     -
+   * - ``AscentAutopilot.WarpCountDown``
+     - :rust:fn:`~krpc::mech_jeb::AscentGuidance::warp_count_down`
+     -
+   * - ``AscentAutopilot.LaunchMode``
+     - :rust:fn:`~krpc::mech_jeb::AscentGuidance::launch_mode`
+     -
+   * - ``AscentAutopilot.AbortTimedLaunch``
+     - :rust:fn:`~krpc::mech_jeb::AscentGuidance::abort_timed_launch`
+     -
+   * - ``AscentAutopilot.LaunchToRendezvous``
+     - :rust:fn:`~krpc::mech_jeb::AscentGuidance::launch_to_rendezvous`
+     -
+   * - ``AscentAutopilot.LaunchToTargetPlane``
+     - :rust:fn:`~krpc::mech_jeb::AscentGuidance::launch_to_target_plane`
+     -
+   * - ``AscentAutopilot.AscentPathIndex``
+     - :rust:fn:`~krpc::mech_jeb::AscentGuidance::ascent_type`
+     - 0 is :rust:variant:`~krpc::mech_jeb::AscentType::Classic` and 2 is :rust:variant:`~krpc::mech_jeb::AscentType::Pvg`
+   * - ``AscentAutopilot.AscentPathClassic``
+     - :rust:fn:`~krpc::mech_jeb::AscentGuidance::classic_path`
+     -
+   * - ``AscentAutopilot.AscentPathPVG``
+     - :rust:fn:`~krpc::mech_jeb::AscentGuidance::pvg_settings`
+     -
+   * - ``AscentAutopilot.CorrectiveSteering``
+     - :rust:fn:`~krpc::mech_jeb::AscentSettings::corrective_steering`
+     - Through :rust:fn:`~krpc::mech_jeb::AscentGuidance::settings`
+   * - ``AscentAutopilot.CorrectiveSteeringGain``
+     - :rust:fn:`~krpc::mech_jeb::AscentSettings::corrective_steering_gain`
+     - Through :rust:fn:`~krpc::mech_jeb::AscentGuidance::settings`
+   * - ``AscentAutopilot.ForceRoll``
+     - :rust:fn:`~krpc::mech_jeb::AscentSettings::force_roll`
+     - Through :rust:fn:`~krpc::mech_jeb::AscentGuidance::settings`
+   * - ``AscentAutopilot.VerticalRoll``
+     - :rust:fn:`~krpc::mech_jeb::AscentSettings::vertical_roll`
+     - Through :rust:fn:`~krpc::mech_jeb::AscentGuidance::settings`
+   * - ``AscentAutopilot.TurnRoll``
+     - :rust:fn:`~krpc::mech_jeb::AscentSettings::turn_roll`
+     - Through :rust:fn:`~krpc::mech_jeb::AscentGuidance::settings`
+   * - ``AscentAutopilot.AutodeploySolarPanels``
+     - :rust:fn:`~krpc::mech_jeb::AscentSettings::autodeploy_solar_panels`
+     - Through :rust:fn:`~krpc::mech_jeb::AscentGuidance::settings`
+   * - ``AscentAutopilot.AutoDeployAntennas``
+     - :rust:fn:`~krpc::mech_jeb::AscentSettings::auto_deploy_antennas`
+     - Through :rust:fn:`~krpc::mech_jeb::AscentGuidance::settings`
+   * - ``AscentAutopilot.SkipCircularization``
+     - :rust:fn:`~krpc::mech_jeb::AscentSettings::skip_circularization`
+     - Through :rust:fn:`~krpc::mech_jeb::AscentGuidance::settings`
+   * - ``AscentAutopilot.Autostage``
+     - :rust:fn:`~krpc::mech_jeb::AscentSettings::autostage`
+     - Through :rust:fn:`~krpc::mech_jeb::AscentGuidance::settings`
+   * - ``AscentAutopilot.LimitAoA``
+     - :rust:fn:`~krpc::mech_jeb::AscentSettings::limit_angle_of_attack`
+     - Through :rust:fn:`~krpc::mech_jeb::AscentGuidance::settings`
+   * - ``AscentAutopilot.MaxAoA``
+     - :rust:fn:`~krpc::mech_jeb::AscentSettings::max_angle_of_attack`
+     - Through :rust:fn:`~krpc::mech_jeb::AscentGuidance::settings`
+   * - ``AscentAutopilot.AoALimitFadeoutPressure``
+     - :rust:fn:`~krpc::mech_jeb::AscentSettings::angle_of_attack_limit_fadeout_pressure`
+     - Through :rust:fn:`~krpc::mech_jeb::AscentGuidance::settings`
+   * - ``AscentAutopilot.ThrustController``
+     - :rust:fn:`~krpc::mech_jeb::AscentSettings::thrust`
+     -
+   * - ``AscentAutopilot.StagingController``
+     - :rust:fn:`~krpc::mech_jeb::AscentSettings::staging`
+     -
+   * - ``AscentAutopilot.AscentPathGT``
+     - Removed
+     - MechJeb 2.15 has no gravity turn path
+   * - ``AscentClassic``
+     - :rust:struct:`~krpc::mech_jeb::ClassicPath`
+     - Members keep their names
+   * - ``AscentPVG.DesiredApoapsis``
+     - :rust:fn:`~krpc::mech_jeb::AscentGuidance::desired_apoapsis`
+     -
+   * - ``AscentPVG.AttachAltFlag``
+     - :rust:fn:`~krpc::mech_jeb::AscentGuidance::attach_alt_flag`
+     -
+   * - ``AscentPVG.DesiredAttachAlt``
+     - :rust:fn:`~krpc::mech_jeb::AscentGuidance::desired_attach_alt`
+     -
+   * - ``AscentPVG``
+     - :rust:struct:`~krpc::mech_jeb::PvgSettings`
+     - Its other members keep their names
+   * - ``AscentGT``
+     - Removed
+     - MechJeb 2.15 has no gravity turn path
+   * - ``ThrustController``
+     - :rust:struct:`~krpc::mech_jeb::ThrustLimiter`
+     - Members keep their names
+   * - ``ThrustController.SmoothThrottle, ThrottleSmoothingTime``
+     - Removed
+     - MechJeb 2.15 removed them
+   * - ``StagingController``
+     - :rust:struct:`~krpc::mech_jeb::Autostaging`
+     - Its other members keep their names
+   * - ``StagingController.AutostagingOnce``
+     - :rust:fn:`~krpc::mech_jeb::Autostaging::autostage_once`
+     - :rust:fn:`~krpc::mech_jeb::Autostaging::autostaging_once` is read-only
+   * - ``NodeExecutor.ExecuteOneNode``
+     - :rust:fn:`~krpc::mech_jeb::ManeuverPlanner::execute_next_node`
+     -
+   * - ``NodeExecutor.ExecuteAllNodes``
+     - :rust:fn:`~krpc::mech_jeb::ManeuverPlanner::execute_all_nodes`
+     -
+   * - ``NodeExecutor.Abort``
+     - :rust:fn:`~krpc::mech_jeb::ManeuverPlanner::abort_node_execution`
+     -
+   * - ``NodeExecutor.Enabled``
+     - :rust:fn:`~krpc::mech_jeb::ManeuverPlanner::executing_node`
+     -
+   * - ``NodeExecutor.Autowarp``
+     - :rust:fn:`~krpc::mech_jeb::ManeuverPlanner::autowarp`
+     -
+   * - ``NodeExecutor.LeadTime``
+     - :rust:fn:`~krpc::mech_jeb::ManeuverPlanner::lead_time`
+     -
+   * - ``NodeExecutor.Tolerance``
+     - Removed
+     - MechJeb 2.15 removed it
+   * - ``RCSController.RCSThrottle``
+     - :rust:fn:`~krpc::mech_jeb::SmartRcs::rcs_throttle`
+     -
+   * - ``RCSController.RCSForRotation``
+     - :rust:fn:`~krpc::mech_jeb::SmartRcs::rcs_for_rotation`
+     -
+   * - ``SmartRCS.RCSController``
+     - Removed
+     - Its members are on :rust:struct:`~krpc::mech_jeb::SmartRcs`
+   * - ``LandingAutopilot``
+     - :rust:struct:`~krpc::mech_jeb::LandingGuidance`
+     - Its other members keep their names
+   * - ``LandingAutopilot.RcsAdjustment``
+     - :rust:fn:`~krpc::mech_jeb::LandingGuidance::rcs_adjustment`
+     -
+   * - ``LandingAutopilot.LandAtPositionTarget``
+     - :rust:fn:`~krpc::mech_jeb::LandingGuidance::land_at_target`
+     -
+   * - ``LandingAutopilot.LandUntargeted``
+     - :rust:fn:`~krpc::mech_jeb::LandingGuidance::land_somewhere`
+     -
+   * - ``LandingAutopilot.StopLanding``
+     - :rust:fn:`~krpc::mech_jeb::LandingGuidance::abort_autoland`
+     -
+   * - ``TargetController.SetPositionTarget``
+     - :rust:fn:`~krpc::mech_jeb::LandingGuidance::set_target`
+     -
+   * - ``TargetController.PickPositionTargetOnMap``
+     - :rust:fn:`~krpc::mech_jeb::LandingGuidance::pick_target_on_map`
+     -
+   * - ``TargetController.GetPositionTargetString``
+     - :rust:fn:`~krpc::mech_jeb::LandingGuidance::get_target_string`
+     -
+   * - ``TargetController.GetPositionTargetPosition``
+     - :rust:fn:`~krpc::mech_jeb::LandingGuidance::get_target_position`
+     -
+   * - ``AirplaneAutopilot``
+     - :rust:struct:`~krpc::mech_jeb::AircraftAutopilot`
+     - Members keep their names
+   * - ``Operation.MakeNode``
+     - :rust:fn:`~krpc::mech_jeb::Operation::make_nodes`
+     - It returns every node
+   * - ``OperationCourseCorrection.CourseCorrectFinalPeA``
+     - :rust:fn:`~krpc::mech_jeb::OperationCourseCorrection::final_periapsis_altitude`
+     -
+   * - ``OperationTransfer.InterceptOnly``
+     - :rust:fn:`~krpc::mech_jeb::OperationTransfer::capture`
+     - The inverse
+   * - ``OperationTransfer.SimpleTransfer``
+     - :rust:fn:`~krpc::mech_jeb::OperationTransfer::coplanar`
+     -
+   * - ``OperationTransfer.PeriodOffset``
+     - :rust:fn:`~krpc::mech_jeb::OperationTransfer::lag_time`
+     - A time in seconds, rather than a fraction of the target's period
+
+Members not listed keep their names and classes.

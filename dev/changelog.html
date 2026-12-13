@@ -1040,6 +1040,19 @@
 <li><p>Fix a wait on a stream skipping a value when values arrive quickly (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1503">#1503</a>)</p></li>
 </ul>
 </section>
+<section id="rust-client">
+<h3>Rust client<a class="headerlink" href="#rust-client" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Add a Rust client, which connects over TCP/IP or a local socket (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1505">#1505</a>)</p></li>
+<li><p>Make each call with a member of a service, which blocks until its result arrives and takes an <code class="docutils literal notranslate"><span class="pre">Option</span></code> for each argument with a default, such as <code class="docutils literal notranslate"><span class="pre">vessel.flight(None)</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1505">#1505</a>)</p></li>
+<li><p>Add streams, which a call adds with <code class="docutils literal notranslate"><span class="pre">stream()</span></code>, such as <code class="docutils literal notranslate"><span class="pre">mean_altitude_call().stream()</span></code>, and events (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1505">#1505</a>)</p></li>
+<li><p>Give each exception a service lists a type in the service’s module, matched with <code class="docutils literal notranslate"><span class="pre">Error::is</span></code> and <code class="docutils literal notranslate"><span class="pre">Error::downcast</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1505">#1505</a>)</p></li>
+<li><p>Add server side functions: an <code class="docutils literal notranslate"><span class="pre">Expression</span></code> runs, streams and adds an event at a Rust type that is checked against its value, and each member has a call template (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1505">#1505</a>)</p></li>
+<li><p>Add an async API on tokio: <code class="docutils literal notranslate"><span class="pre">Connection::connect_async</span></code>, the <code class="docutils literal notranslate"><span class="pre">_call</span></code> form of each member, awaited for its value, and an <code class="docutils literal notranslate"><span class="pre">_async</span></code> form of each method of the client that blocks (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1505">#1505</a>)</p></li>
+<li><p>Reach the members of a base class through <code class="docutils literal notranslate"><span class="pre">Deref</span></code>, and convert an object to its own class with <code class="docutils literal notranslate"><span class="pre">krpc::cast</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1505">#1505</a>)</p></li>
+<li><p>Ship the stubs of every service, each service of the game behind a cargo feature that is on by default (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1505">#1505</a>)</p></li>
+</ul>
+</section>
 <section id="krpctools">
 <h3>krpctools<a class="headerlink" href="#krpctools" title="Link to this heading">#</a></h3>
 <ul class="simple">
@@ -1048,6 +1061,7 @@
 <li><p>Fix the TypeScript generated for a procedure with a parameter named <code class="docutils literal notranslate"><span class="pre">options</span></code> and an optional parameter, which did not type-check (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1399">#1399</a>)</p></li>
 <li><p>Fix the generated C++ code for a member named as the <code class="docutils literal notranslate"><span class="pre">_stream</span></code>, <code class="docutils literal notranslate"><span class="pre">_call</span></code> or <code class="docutils literal notranslate"><span class="pre">_call_template</span></code> function of another member, which becomes <code class="docutils literal notranslate"><span class="pre">foo__stream</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1414">#1414</a>)</p></li>
 <li><p>Write a whole-number <code class="docutils literal notranslate"><span class="pre">float</span></code> default as <code class="docutils literal notranslate"><span class="pre">10.0</span></code> in place of <code class="docutils literal notranslate"><span class="pre">1e+01</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1426">#1426</a>)</p></li>
+<li><p>Generate the Rust client’s stubs with <code class="docutils literal notranslate"><span class="pre">krpc-clientgen</span> <span class="pre">rust</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1505">#1505</a>)</p></li>
 </ul>
 </li>
 <li><p>Fix generated client code for a service that declares a name the code uses, such as a class named <code class="docutils literal notranslate"><span class="pre">Object</span></code> or <code class="docutils literal notranslate"><span class="pre">String</span></code>, or a parameter named <code class="docutils literal notranslate"><span class="pre">self</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1413">#1413</a>)</p></li>
@@ -1092,6 +1106,11 @@
 <li><p><span class="changelog-marker breaking">Breaking</span> Remove the <code class="docutils literal notranslate"><span class="pre">--ksp</span></code> option of <code class="docutils literal notranslate"><span class="pre">krpc-clientgen</span></code>. Use <code class="docutils literal notranslate"><span class="pre">--reference-dir</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1502">#1502</a>)</p></li>
 <li><p>Generate Go stubs with <code class="docutils literal notranslate"><span class="pre">krpc-clientgen</span> <span class="pre">go</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1504">#1504</a>)</p></li>
 <li><p>Generate API documentation for the Go client with <code class="docutils literal notranslate"><span class="pre">krpc-docgen</span> <span class="pre">go</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1504">#1504</a>)</p></li>
+<li><p>Documentation generation</p>
+<ul>
+<li><p>Add the <code class="docutils literal notranslate"><span class="pre">rust</span></code> language to <code class="docutils literal notranslate"><span class="pre">krpc-docgen</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1505">#1505</a>)</p></li>
+</ul>
+</li>
 </ul>
 </section>
 </section>
@@ -4784,6 +4803,7 @@
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#javascript-client">JavaScript client</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lua-client">Lua client</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-client">Python client</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rust-client">Rust client</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#krpctools">krpctools</a></li>
 </ul>
 </li>

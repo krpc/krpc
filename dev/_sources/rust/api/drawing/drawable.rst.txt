@@ -1,0 +1,51 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::drawing
+
+Drawable
+========
+
+
+.. rust:struct:: Drawable
+
+   The base class of boxes, markers, paths, points, spheres and text.
+
+   | Derived classes: :rust:struct:`~krpc::drawing::Box`, :rust:struct:`~krpc::drawing::Marker`, :rust:struct:`~krpc::drawing::Path`, :rust:struct:`~krpc::drawing::SphereShape`, :rust:struct:`~krpc::drawing::Text`
+
+   .. rust:fn:: visible(&self) -> krpc::Result<bool>
+              set_visible(&self, value: bool) -> krpc::Result<()>
+
+      Whether the object is visible.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. rust:fn:: color(&self) -> krpc::Result<krpc::std_lib::ColorRgb>
+              set_color(&self, value: &krpc::std_lib::ColorRgb) -> krpc::Result<()>
+
+      The color of the object.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+
+      .. note::
+
+         For a path drawn with more than one color, this is the color at its start.
+
+   .. rust:fn:: material(&self) -> krpc::Result<String>
+              set_material(&self, value: &str) -> krpc::Result<()>
+
+      The material used to render the object.
+      Creates the material from a shader with the given name.
+      Throws an exception if the object is a marker, which the game draws with its own
+      material.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. rust:fn:: remove(&self) -> krpc::Result<()>
+
+      Remove the object.
+
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph

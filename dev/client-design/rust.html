@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Rust Client Design &#8212; kRPC vdev documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/lua.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7abfd983" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=3ce10a4d"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'client-design/rust';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://krpc.github.io/krpc/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/external-links.js?v=e8892020"></script>
+    <script src="../_static/build-info.js?v=19ceb065"></script>
+    <link rel="canonical" href="https://krpc.github.io/krpc/dev/client-design/rust.html" />
+    <link rel="icon" href="../_static/logo-mark.svg"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Client Specification" href="../client-spec.html" />
+    <link rel="prev" title="Go Client Design" href="go.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="dev" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-on-light.svg" class="logo__image only-light" alt="kRPC"/>
+    <img src="../_static/logo-on-dark.svg" class="logo__image only-dark pst-js-only" alt="kRPC"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started.html">
+    Getting Started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user-guide.html">
+    User Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../clients.html">
+    Clients
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../developer-guide.html">
+    Developer Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../changelog.html">
+    Changelog
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/krpc/krpc" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://discord.gg/bXuaTrj" title="Discord" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-discord fa-lg" aria-hidden="true"></i><span class="visually-hidden">Discord</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://forum.kerbalspaceprogram.com/topic/130742-1125-krpc-control-the-game-using-c-c-java-lua-python-ruby-haskell-c-arduino-v060/" title="Forum" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-comments fa-lg" aria-hidden="true"></i><span class="visually-hidden">Forum</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started.html">
+    Getting Started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user-guide.html">
+    User Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../clients.html">
+    Clients
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../developer-guide.html">
+    Developer Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../changelog.html">
+    Changelog
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/krpc/krpc" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://discord.gg/bXuaTrj" title="Discord" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-discord fa-lg" aria-hidden="true"></i><span class="visually-hidden">Discord</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://forum.kerbalspaceprogram.com/topic/130742-1125-krpc-control-the-game-using-c-c-java-lua-python-ruby-haskell-c-arduino-v060/" title="Forum" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-comments fa-lg" aria-hidden="true"></i><span class="visually-hidden">Forum</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../extending.html">Extending kRPC</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../extending/attributes.html">Attributes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/types.html">Types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/events.html">Events</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/multi-tick.html">Multi-Tick RPCs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/game-scenes.html">Game Scenes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/deprecation.html">Deprecating Service Members</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/extending-other-services.html">Extending Other Services</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/other-mods.html">Wrapping Another Mod</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/documentation.html">Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/errors.html">Errors and Warnings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/clientgen.html">Generating Service Code for Static Clients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/docgen.html">API Reference Pages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/testing.html">In-Game Tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/transports.html">Transports</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../communication-protocols.html">Communication Protocols</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../communication-protocols/tcpip.html">TCP/IP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../communication-protocols/localsocket.html">Local Socket</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../communication-protocols/websockets.html">WebSockets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../communication-protocols/serialio.html">Serial IO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../communication-protocols/messages.html">Messaging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../communication-protocols/http.html">HTTP</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../client-design.html">Client Design</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="python.html">Python Client Design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="csharp.html">C# Client Design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cpp.html">C++ Client Design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cnano.html">C-nano Client Design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="java.html">Java Client Design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lua.html">Lua Client Design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="js.html">JavaScript Client Design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="go.html">Go Client Design</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Rust Client Design</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../client-spec.html">Client Specification</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../client-spec/conformance.html">Conformance Tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../client-spec/testserver.html">Test Server</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../client-spec/connection.html">Connection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../client-spec/calls.html">Calls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../client-spec/values.html">Values</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../client-spec/codec.html">Codec</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../client-spec/errors.html">Errors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../client-spec/objects.html">Objects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../client-spec/streams.html">Streams</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../client-spec/events.html">Events</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../client-spec/concurrency.html">Concurrency</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../client-spec/functions.html">Server Side Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../client-spec/coverage.html">Client Coverage</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../krpctools.html">krpctools</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../krpc-development.html">kRPC Development</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../krpc-development/code-structure.html">Code Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../krpc-development/building.html">Building from Source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../krpc-development/testing.html">Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../krpc-development/benchmarks.html">Benchmarks</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../developer-guide.html" class="nav-link">Developer Guide</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../client-design.html" class="nav-link">Client Design</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Rust Client Design</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="rust-client-design">
+<h1>Rust Client Design<a class="headerlink" href="#rust-client-design" title="Link to this heading">#</a></h1>
+<p>The internal design of the Rust client. This page builds on the <a class="reference internal" href="../client-design.html"><span class="doc">shared client design</span></a> and the <a class="reference internal" href="../client-spec.html"><span class="doc">client specification</span></a>. Usage is in
+the <a class="reference internal" href="../rust.html"><span class="doc">Rust guide</span></a>. Paths are relative to <code class="docutils literal notranslate"><span class="pre">client/rust/</span></code>.</p>
+<p>Each call blocks, as in the other typed clients, as most kRPC programs are scripts. The core is
+async, on tokio, the runtime most Rust network code uses, so one connection carries many calls at
+once. An <a class="reference internal" href="#rust-design-blocking"><span class="std std-ref">async API</span></a> exposes the core, on the same types.</p>
+<section id="crate-and-stubs">
+<h2>Crate and Stubs<a class="headerlink" href="#crate-and-stubs" title="Link to this heading">#</a></h2>
+<p>One crate, <code class="docutils literal notranslate"><span class="pre">krpc-rust</span></code>, holds the runtime and the stubs of every service a release ships. The
+library is <code class="docutils literal notranslate"><span class="pre">krpc</span></code>, and the runtime is its root. The package takes its name from <code class="docutils literal notranslate"><span class="pre">crates.io</span></code>,
+where <code class="docutils literal notranslate"><span class="pre">krpc</span></code> was taken, and <code class="docutils literal notranslate"><span class="pre">[lib]</span> <span class="pre">name</span></code> gives the code the short name.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">clientgen</span></code> and <code class="docutils literal notranslate"><span class="pre">rust.tmpl</span></code> in <code class="docutils literal notranslate"><span class="pre">krpctools</span></code> generate a module per service, re-exported at
+the root as <code class="docutils literal notranslate"><span class="pre">krpc::space_center</span></code>. <code class="docutils literal notranslate"><span class="pre">KRPC</span></code> is a module too, with no feature.</p></li>
+<li><p>Each game service sits behind a cargo feature named as its module in kebab case, on by
+default, so a program compiles only the services it uses. The features list the services whose types each uses.</p></li>
+<li><p>The stubs name the client’s crate as <code class="docutils literal notranslate"><span class="pre">krpc</span></code> by default, so a mod’s stubs build in the
+program’s crate. The shipped stubs pass <code class="docutils literal notranslate"><span class="pre">--client-module</span> <span class="pre">crate</span></code>.</p></li>
+<li><p>The stubs name every std type by its full path, such as <code class="docutils literal notranslate"><span class="pre">::std::string::String</span></code>. A service can
+declare a class named <code class="docutils literal notranslate"><span class="pre">String</span></code> or <code class="docutils literal notranslate"><span class="pre">Object</span></code>.</p></li>
+<li><p>A name that is a keyword takes a trailing <code class="docutils literal notranslate"><span class="pre">_</span></code>, as in <code class="docutils literal notranslate"><span class="pre">type_</span></code>, and so does a static method
+parameter named <code class="docutils literal notranslate"><span class="pre">connection</span></code>. A call template drops the <code class="docutils literal notranslate"><span class="pre">_</span></code>, as in <code class="docutils literal notranslate"><span class="pre">type_call_template</span></code>.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">_call</span></code> and <code class="docutils literal notranslate"><span class="pre">_call_template</span></code> forms of a member <code class="docutils literal notranslate"><span class="pre">foo</span></code> take <code class="docutils literal notranslate"><span class="pre">__</span></code> in place of <code class="docutils literal notranslate"><span class="pre">_</span></code>
+where the scope has a member of that name, as in <code class="docutils literal notranslate"><span class="pre">foo__call</span></code>. The C++ client names
+its helpers the same way, for the reasons on its <a class="reference internal" href="cpp.html"><span class="doc">design page</span></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">krpc</span></code> commits no generated code. Bazel builds the stubs, the <code class="docutils literal notranslate"><span class="pre">prost</span></code> code of <code class="docutils literal notranslate"><span class="pre">krpc.proto</span></code>
+and the features, and <code class="docutils literal notranslate"><span class="pre">:crate</span></code> assembles the crate as <code class="docutils literal notranslate"><span class="pre">crates.io</span></code> takes it. A program’s build
+then needs neither <code class="docutils literal notranslate"><span class="pre">protoc</span></code> nor <code class="docutils literal notranslate"><span class="pre">clientgen</span></code>.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">prost</span></code> code of <code class="docutils literal notranslate"><span class="pre">krpc.proto</span></code> is the private module <code class="docutils literal notranslate"><span class="pre">schema</span></code>, which the testee reaches
+through <code class="docutils literal notranslate"><span class="pre">__private</span></code>. No API a program uses names a message or a <code class="docutils literal notranslate"><span class="pre">prost</span></code> type, so a <code class="docutils literal notranslate"><span class="pre">prost</span></code>
+release changes no API of the crate.</p></li>
+</ul>
+</section>
+<section id="calls">
+<h2>Calls<a class="headerlink" href="#calls" title="Link to this heading">#</a></h2>
+<p>Each member makes its call and blocks. Beside it, the stubs generate two more forms:</p>
+<div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="kd">let</span><span class="w"> </span><span class="n">altitude</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">flight</span><span class="p">.</span><span class="n">mean_altitude</span><span class="p">()</span><span class="o">?</span><span class="p">;</span><span class="w">                </span><span class="c1">// f64</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">call</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">flight</span><span class="p">.</span><span class="n">mean_altitude_call</span><span class="p">();</span><span class="w">                </span><span class="c1">// Call&lt;f64&gt;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">stream</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">call</span><span class="p">.</span><span class="n">stream</span><span class="p">()</span><span class="o">?</span><span class="p">;</span><span class="w">                           </span><span class="c1">// Stream&lt;f64&gt;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">template</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Flight</span><span class="p">::</span><span class="n">mean_altitude_call_template</span><span class="p">();</span><span class="w">  </span><span class="c1">// CallTemplate&lt;f64&gt;</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>The</strong> <code class="docutils literal notranslate"><span class="pre">_call</span></code> <strong>form returns the call, built without sending it.</strong> <code class="docutils literal notranslate"><span class="pre">Call&lt;T&gt;</span></code> implements
+<code class="docutils literal notranslate"><span class="pre">IntoFuture</span></code>, so async code awaits it as a <code class="docutils literal notranslate"><span class="pre">CallFuture</span></code>. <code class="docutils literal notranslate"><span class="pre">wait()</span></code> makes the call and
+blocks, and <code class="docutils literal notranslate"><span class="pre">stream()</span></code> adds a stream of it. The member is <code class="docutils literal notranslate"><span class="pre">self.&lt;member&gt;_call(...).wait()</span></code>.</p></li>
+<li><p><strong>A stream is a method of the call</strong>, as in C++, in place of a <code class="docutils literal notranslate"><span class="pre">_stream</span></code> form per member. Such
+a form would double the methods on docs.rs.</p></li>
+<li><p><strong>A member that takes a call takes</strong> <code class="docutils literal notranslate"><span class="pre">&amp;impl</span> <span class="pre">Procedure</span></code>, a sealed trait of <code class="docutils literal notranslate"><span class="pre">Call&lt;T&gt;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">EventCall</span></code> and <code class="docutils literal notranslate"><span class="pre">CallTemplate&lt;T&gt;</span></code>. A program passes any form of a call, and the protobuf
+message of a call stays out of the API.</p></li>
+<li><p><strong>A member is a function that blocks, not a builder.</strong> A builder value cannot be passed to <code class="docutils literal notranslate"><span class="pre">?</span></code>
+in stable Rust, so a call that returned one would need a final verb at every use, such as
+<code class="docutils literal notranslate"><span class="pre">.wait()?</span></code>.</p></li>
+<li><p><strong>An argument with a default is an</strong> <code class="docutils literal notranslate"><span class="pre">Option</span></code>. <code class="docutils literal notranslate"><span class="pre">None</span></code> leaves it out of the request, and the
+server fills in the default, so the stubs copy no default values. A nullable argument defaults to
+null, so <code class="docutils literal notranslate"><span class="pre">None</span></code> stands for both. Adding a defaulted parameter changes the signature, as in C#,
+Java and C++.</p></li>
+<li><p>A <code class="docutils literal notranslate"><span class="pre">_call</span></code> form is <code class="docutils literal notranslate"><span class="pre">#[must_use]</span></code>, so a call left without <code class="docutils literal notranslate"><span class="pre">.await</span></code> or <code class="docutils literal notranslate"><span class="pre">wait()</span></code> warns.</p></li>
+<li><p><strong>A member that returns an event returns an</strong> <code class="docutils literal notranslate"><span class="pre">Event</span></code>. Its <code class="docutils literal notranslate"><span class="pre">_call</span></code> form returns an
+<code class="docutils literal notranslate"><span class="pre">EventCall</span></code>, whose <code class="docutils literal notranslate"><span class="pre">event()</span></code> makes the call and registers the event’s stream. It has no call
+template.</p></li>
+<li><p>A property is a getter <code class="docutils literal notranslate"><span class="pre">name()</span></code> and a setter <code class="docutils literal notranslate"><span class="pre">set_name(value)</span></code>, as Rust names accessors. A
+static method is an associated function that takes the connection first, and <code class="docutils literal notranslate"><span class="pre">Class::bind</span></code> returns
+a <code class="docutils literal notranslate"><span class="pre">&lt;Class&gt;Bound</span></code> that binds it, as C#’s <code class="docutils literal notranslate"><span class="pre">Bind</span></code> does.</p></li>
+<li><p>A call template is an associated <code class="docutils literal notranslate"><span class="pre">&lt;member&gt;_call_template()</span></code>, built with no connection.</p></li>
+</ul>
+</section>
+<section id="connection">
+<h2>Connection<a class="headerlink" href="#connection" title="Link to this heading">#</a></h2>
+<p>A <code class="docutils literal notranslate"><span class="pre">Connection</span></code> is an <code class="docutils literal notranslate"><span class="pre">Arc</span></code> of the connection’s state, so it is <code class="docutils literal notranslate"><span class="pre">Clone</span></code>, <code class="docutils literal notranslate"><span class="pre">Send</span></code> and
+<code class="docutils literal notranslate"><span class="pre">Sync</span></code>. Every service, object, stream and event holds a <code class="docutils literal notranslate"><span class="pre">Connection</span></code>. Two tasks on the
+connection’s runtime carry the socket:</p>
+<ul class="simple">
+<li><p><strong>The writer task</strong> takes framed messages from an unbounded channel, and writes each in full,
+as a partial message breaks the framing. A write error fails the connection.</p></li>
+<li><p><strong>The reader task</strong> reads each message and handles it. It holds the state through a <code class="docutils literal notranslate"><span class="pre">Weak</span></code>, so
+it keeps no connection alive.</p></li>
+</ul>
+<p>A call takes a request id, adds a pending slot with a <code class="docutils literal notranslate"><span class="pre">oneshot</span></code> sender and queues its request,
+all before it returns a <code class="docutils literal notranslate"><span class="pre">Request</span></code> holding the receiver. The reader sends each response to its
+slot. Requests reach the server in the order they were made.</p>
+<ul class="simple">
+<li><p><strong>A dropped call abandons its slot.</strong> Dropping the <code class="docutils literal notranslate"><span class="pre">Request</span></code> moves the id and the slot’s hook
+from the pending slots to the abandoned ones, and the reader drops the response when it arrives.
+<code class="docutils literal notranslate"><span class="pre">tokio::time::timeout</span></code> then gives a per-call timeout with no timeout parameters. A response with
+an id in neither set is a protocol error.</p></li>
+<li><p><strong>A slot can carry a hook</strong> that the reader runs with the result, before it reads the next
+message. A call that adds a stream registers the stream there, so the stream’s first update always
+finds it. The hook of an abandoned add queues a <code class="docutils literal notranslate"><span class="pre">RemoveStream</span></code> in its place, and an add dropped
+after its hook ran removes the stream it registered.</p></li>
+<li><p><strong>The stall timeout</strong> bounds a message once its first byte arrives. A stalled message fails the
+connection with a <code class="docutils literal notranslate"><span class="pre">disconnect</span></code> giving <code class="docutils literal notranslate"><span class="pre">TIMEOUT</span></code>.</p></li>
+</ul>
+<section id="lifetime">
+<h3>Lifetime<a class="headerlink" href="#lifetime" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>The connection closes on <code class="docutils literal notranslate"><span class="pre">close()</span></code>, on a connection failure, or when its last handle is
+dropped. Dropping the state drops the writer’s channel, and the writer shuts the socket down.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">close()</span></code> fails the waiting calls at once, as the server can answer them before it reads the
+<code class="docutils literal notranslate"><span class="pre">disconnect</span></code>. It then queues the <code class="docutils literal notranslate"><span class="pre">disconnect</span></code> and a shutdown of the socket, and waits up to a
+second for the server to close it. A write blocked on a full send buffer leaves the wait to time
+out. A second <code class="docutils literal notranslate"><span class="pre">close()</span></code> does nothing.</p></li>
+<li><p>After a close or a failure, the state holds the error. Each waiting call and each later call
+returns it, and each stream ends with it.</p></li>
+<li><p>The tasks run on the connection’s own thread for <code class="docutils literal notranslate"><span class="pre">connect</span></code>, and on the caller’s runtime for
+<code class="docutils literal notranslate"><span class="pre">connect_async</span></code>. When that runtime shuts down, the connection ends with it.</p></li>
+</ul>
+</section>
+</section>
+<section id="streams-and-events">
+<h2>Streams and Events<a class="headerlink" href="#streams-and-events" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">stream.rs</span></code> holds the streams. A <code class="docutils literal notranslate"><span class="pre">StreamState</span></code> is the state the handles of one stream share,
+held in the connection’s state by id. <code class="docutils literal notranslate"><span class="pre">Stream&lt;T&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">Event</span></code> are the handles, and a clone is
+the same stream.</p>
+<ul class="simple">
+<li><p><strong>The state counts values.</strong> It holds the latest result, the number of values the stream has had,
+and the number read or waited for. <code class="docutils literal notranslate"><span class="pre">changed()</span></code> returns once the count passes the one seen when
+it began, so a value that arrives between two waits is not missed.</p></li>
+<li><p><strong>A</strong> <code class="docutils literal notranslate"><span class="pre">watch</span></code> <strong>channel wakes the waits.</strong> Each change sends on it, and a wait checks the state
+again on each wake. Every task waiting on a stream wakes on its change.</p></li>
+<li><p><strong>An event counts its firings</strong> the same way, as the true values of its stream.</p></li>
+<li><p><strong>A value decodes when it is read.</strong> The first typed handle also sets a check of the value’s type.
+An update that fails the check is dropped, so the stream keeps its last value.</p></li>
+<li><p><strong>A borrow shares one decoded value.</strong> <code class="docutils literal notranslate"><span class="pre">borrow()</span></code> returns a <code class="docutils literal notranslate"><span class="pre">StreamRef&lt;T&gt;</span></code>, an <code class="docutils literal notranslate"><span class="pre">Arc</span></code> of the
+value decoded from one update, shared by the borrows of that update. It holds no lock, so two
+borrows on one thread cannot deadlock, and the stream updates while one is held. A value type is
+then <code class="docutils literal notranslate"><span class="pre">Send</span> <span class="pre">+</span> <span class="pre">Sync</span></code>, as every type a service returns is.</p></li>
+<li><p><strong>Dropping the last handle removes the stream.</strong> A count of handles reaches zero in <code class="docutils literal notranslate"><span class="pre">Drop</span></code>,
+which ends the stream and queues a <code class="docutils literal notranslate"><span class="pre">RemoveStream</span></code> request at once. <code class="docutils literal notranslate"><span class="pre">Drop</span></code> cannot await, so the
+request has no response. It reaches the server before any later call.</p></li>
+<li><p><strong>There are no callbacks.</strong> A program awaits <code class="docutils literal notranslate"><span class="pre">changed()</span></code> in a task, beside its other futures in
+<code class="docutils literal notranslate"><span class="pre">tokio::select!</span></code>, or iterates the stream, as async Rust code does. The <code class="docutils literal notranslate"><span class="pre">callbacks</span></code> profile is
+optional.</p></li>
+<li><p><strong>A stream is a</strong> <code class="docutils literal notranslate"><span class="pre">futures_core::Stream</span></code>, so the <code class="docutils literal notranslate"><span class="pre">StreamExt</span></code> methods of <code class="docutils literal notranslate"><span class="pre">futures</span></code> and
+<code class="docutils literal notranslate"><span class="pre">tokio-stream</span></code> work on it. Each item is the latest value, as in a <code class="docutils literal notranslate"><span class="pre">watch</span></code> channel.</p></li>
+<li><p><strong>An</strong> <code class="docutils literal notranslate"><span class="pre">Event</span></code> <strong>is a future too</strong>, which waits for one firing, for the common case of waiting
+once.</p></li>
+</ul>
+<p>The client has no <code class="docutils literal notranslate"><span class="pre">conditions</span></code> profile, as JavaScript has none. A condition holds a
+value still while a thread reads it and waits. A task reads a value and waits with no lock.</p>
+</section>
+<section id="server-side-functions">
+<h2>Server Side Functions<a class="headerlink" href="#server-side-functions" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">function.rs</span></code> runs, streams and adds an event over an <code class="docutils literal notranslate"><span class="pre">Expression</span></code>, at a Rust type:</p>
+<div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="kd">let</span><span class="w"> </span><span class="p">(</span><span class="n">altitude</span><span class="p">,</span><span class="w"> </span><span class="n">speed</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">function</span><span class="p">.</span><span class="n">run</span><span class="p">::</span><span class="o">&lt;</span><span class="p">(</span><span class="kt">f64</span><span class="p">,</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="o">&gt;</span><span class="p">(())</span><span class="o">?</span><span class="p">;</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>The</strong> <code class="docutils literal notranslate"><span class="pre">Value</span></code> <strong>trait maps a Rust type to the server’s</strong>: the scalars, <code class="docutils literal notranslate"><span class="pre">Option</span></code>, <code class="docutils literal notranslate"><span class="pre">Vec</span></code>,
+<code class="docutils literal notranslate"><span class="pre">HashSet</span></code>, <code class="docutils literal notranslate"><span class="pre">HashMap</span></code>, arrays, tuples of up to six, and each generated class, enumeration and
+structure, by service and name. <code class="docutils literal notranslate"><span class="pre">()</span></code> is a function with no value.</p></li>
+<li><p><strong>A class matches its relatives.</strong> The server passes an object of a derived class to a parameter
+of its base, and the client decodes an object as its own class. So a class type matches its own
+class, its bases and the classes derived from it.</p></li>
+<li><p><strong>The client checks the type against the function</strong>, as C++ does. It reads the function’s value
+and parameter types once, and caches them by the function’s id, as reading them makes a call per
+property of each type. A mismatch is an <code class="docutils literal notranslate"><span class="pre">Error::Argument</span></code> before the run.</p></li>
+<li><p>A top-level <code class="docutils literal notranslate"><span class="pre">Option</span></code> accepts any nullability, and one in a collection must match it.</p></li>
+<li><p>The arguments are a tuple, or a <code class="docutils literal notranslate"><span class="pre">Vec&lt;Box&lt;dyn</span> <span class="pre">Argument&gt;&gt;</span></code> for a count known at run time.</p></li>
+</ul>
+</section>
+<section id="blocking-and-async">
+<span id="rust-design-blocking"></span><h2>Blocking and Async<a class="headerlink" href="#blocking-and-async" title="Link to this heading">#</a></h2>
+<p>Most kRPC programs are scripts. For a script, <code class="docutils literal notranslate"><span class="pre">#[tokio::main]</span></code>, <code class="docutils literal notranslate"><span class="pre">async</span> <span class="pre">fn</span></code> and the <code class="docutils literal notranslate"><span class="pre">Send</span></code>
+errors of async code cost effort and gain nothing, so the members block. Async code uses the
+<code class="docutils literal notranslate"><span class="pre">_call</span></code> forms and the <code class="docutils literal notranslate"><span class="pre">_async</span></code> methods of the connection, on the same types:</p>
+<div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="c1">// Blocking</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">altitude</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">vessel</span><span class="p">.</span><span class="n">flight</span><span class="p">(</span><span class="nb">None</span><span class="p">)</span><span class="o">?</span><span class="p">.</span><span class="n">mean_altitude</span><span class="p">()</span><span class="o">?</span><span class="p">;</span>
+<span class="c1">// Async</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">flight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">vessel</span><span class="p">.</span><span class="n">flight_call</span><span class="p">(</span><span class="nb">None</span><span class="p">).</span><span class="k">await</span><span class="o">?</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">altitude</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">flight</span><span class="p">.</span><span class="n">mean_altitude_call</span><span class="p">().</span><span class="k">await</span><span class="o">?</span><span class="p">;</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>A blocking call queues its request from the calling thread.</strong> <code class="docutils literal notranslate"><span class="pre">wait()</span></code> then blocks on the
+<code class="docutils literal notranslate"><span class="pre">Request</span></code> with <code class="docutils literal notranslate"><span class="pre">blocking_recv</span></code>, and decodes the result there. A blocking read of a stream or
+an event checks its state under the lock first, and returns from the calling thread when it
+holds a value. Each other method of the connection that blocks spawns its <code class="docutils literal notranslate"><span class="pre">_async</span></code> form on the
+connection’s runtime, and blocks on its result the same way.</p></li>
+<li><p><strong>A blocking connection runs a runtime on a thread of its own.</strong> <code class="docutils literal notranslate"><span class="pre">connect</span></code> starts it, on a
+thread named <code class="docutils literal notranslate"><span class="pre">krpc</span></code>. The reader task runs there, so streams update while the program blocks.
+The connection holds the thread, and dropping its last <code class="docutils literal notranslate"><span class="pre">Connection</span></code> stops the runtime.</p></li>
+<li><p><strong>An async connection runs on the caller’s runtime.</strong> A connection from <code class="docutils literal notranslate"><span class="pre">connect_async</span></code> serves the
+blocking members too, from any thread outside that runtime.</p></li>
+<li><p><strong>A blocking call inside a runtime panics</strong>, as <code class="docutils literal notranslate"><span class="pre">blocking_recv</span></code> does, and as tokio and
+<code class="docutils literal notranslate"><span class="pre">reqwest</span></code> do. Blocking there would stall the runtime’s other tasks.</p></li>
+<li><p><strong>The timed waits</strong> <code class="docutils literal notranslate"><span class="pre">changed_timeout</span></code> and <code class="docutils literal notranslate"><span class="pre">wait_timeout</span></code> return whether the wait ended before
+the timeout, as <code class="docutils literal notranslate"><span class="pre">Condvar::wait_timeout</span></code> does. A blocking program has no
+<code class="docutils literal notranslate"><span class="pre">tokio::time::timeout</span></code>.</p></li>
+</ul>
+<p>Alternatives ruled out:</p>
+<ul class="simple">
+<li><p><strong>An async-first API</strong>, with every member returning a call that is awaited, or blocked on with
+<code class="docutils literal notranslate"><span class="pre">.wait()</span></code>. Every call in a script then needs a verb, and a call left without one does nothing.</p></li>
+<li><p><strong>A cargo feature that swaps the blocking API for an async one</strong>, as the <code class="docutils literal notranslate"><span class="pre">krpc-client</span></code> crate’s
+<code class="docutils literal notranslate"><span class="pre">tokio</span></code> feature does. Cargo unifies features across a build, so one crate that turns it on
+changes the API for every other crate in the build.</p></li>
+<li><p><strong>A blocking stub module</strong>, as in <code class="docutils literal notranslate"><span class="pre">reqwest::blocking</span></code>. It doubles the generated code, and
+duplicates every class type with conversions between the two.</p></li>
+<li><p><strong>An async extension trait per class</strong>, imported to give <code class="docutils literal notranslate"><span class="pre">vessel.name().await</span></code>. A method is
+then missing until its trait is imported, and importing both styles makes every call ambiguous.</p></li>
+<li><p><strong>A</strong> <code class="docutils literal notranslate"><span class="pre">block_on</span></code> <strong>per call</strong> over a current-thread runtime the client owns. The reader
+would run only inside a call, so streams would stop updating between calls.</p></li>
+<li><p><strong>A second transport on</strong> <code class="docutils literal notranslate"><span class="pre">std::net</span></code>, with a reader thread. A blocking program would not depend
+on tokio, but every transport would have two implementations and two conformance runs.</p></li>
+</ul>
+<p>The <code class="docutils literal notranslate"><span class="pre">conformance</span></code> target runs the testee, which calls each member and blocking method. The
+<code class="docutils literal notranslate"><span class="pre">conformance-async</span></code> target runs the testee built with its <code class="docutils literal notranslate"><span class="pre">async</span></code> feature, which awaits each
+<code class="docutils literal notranslate"><span class="pre">_call</span></code> and <code class="docutils literal notranslate"><span class="pre">_async</span></code> form. A macro picks the form, so the two builds share one source. In the
+blocking build, each task is a thread, which polls its commands’ futures without a runtime. A
+blocking call cannot be interrupted, so the interrupt tests are unsupported there.</p>
+</section>
+<section id="errors">
+<h2>Errors<a class="headerlink" href="#errors" title="Link to this heading">#</a></h2>
+<p>Every error is a <code class="docutils literal notranslate"><span class="pre">krpc::Error</span></code>, the one error type a <code class="docutils literal notranslate"><span class="pre">Result</span></code> carries. Its variants are
+<code class="docutils literal notranslate"><span class="pre">Connection</span></code>, <code class="docutils literal notranslate"><span class="pre">Server</span></code>, <code class="docutils literal notranslate"><span class="pre">Stream</span></code>, <code class="docutils literal notranslate"><span class="pre">Encoding</span></code> and <code class="docutils literal notranslate"><span class="pre">Argument</span></code>, each a struct of its own.</p>
+<ul class="simple">
+<li><p><strong>A service exception is a newtype over</strong> <code class="docutils literal notranslate"><span class="pre">ServerError</span></code>, implementing the <code class="docutils literal notranslate"><span class="pre">Exception</span></code> trait
+with its service and name as constants. A call still returns <code class="docutils literal notranslate"><span class="pre">Error::Server</span></code>. <code class="docutils literal notranslate"><span class="pre">Error::is</span></code> and
+<code class="docutils literal notranslate"><span class="pre">Error::downcast</span></code> compare the service and name, so no registry builds the error.</p></li>
+<li><p><strong>No variant is the remote error</strong>, as the enum is every error. <code class="docutils literal notranslate"><span class="pre">Error::is_remote</span></code> stands for
+it, true for every variant but <code class="docutils literal notranslate"><span class="pre">Argument</span></code>.</p></li>
+<li><p><strong>The enum is</strong> <code class="docutils literal notranslate"><span class="pre">#[non_exhaustive]</span></code>, so adding a kind of error breaks no program.</p></li>
+<li><p>The message of an exception with no type starts with <code class="docutils literal notranslate"><span class="pre">Service.Name:</span></code>. Each exception type
+submits its service and name to an <code class="docutils literal notranslate"><span class="pre">inventory</span></code> registry, as a class does. Stubs built outside
+the crate register their own the same way.</p></li>
+</ul>
+</section>
+<section id="transports">
+<h2>Transports<a class="headerlink" href="#transports" title="Link to this heading">#</a></h2>
+<p>TCP/IP and local sockets use tokio’s <code class="docutils literal notranslate"><span class="pre">TcpStream</span></code> and <code class="docutils literal notranslate"><span class="pre">UnixStream</span></code>, each split into a read half
+and a write half. tokio has no <code class="docutils literal notranslate"><span class="pre">UnixStream</span></code> on Windows, so a local socket there is opened and
+connected with <code class="docutils literal notranslate"><span class="pre">socket2</span></code>, then handed to tokio as a <code class="docutils literal notranslate"><span class="pre">TcpStream</span></code>, which polls it as it polls a
+TCP socket.</p>
+<p><code class="docutils literal notranslate"><span class="pre">default_socket_path</span></code> follows the shared rule. On Unix it reads the user name from the account
+database, as <code class="docutils literal notranslate"><span class="pre">USER</span></code> is unset in a process started without a login shell.</p>
+<p>Values encode with <code class="docutils literal notranslate"><span class="pre">prost::encoding</span></code>, so the client has no varint code of its own.</p>
+</section>
+<section id="api-reference">
+<h2>API Reference<a class="headerlink" href="#api-reference" title="Link to this heading">#</a></h2>
+<p>The reference is on this site, like the other clients’ references: the client’s own types in the
+guide, and the services’ from <code class="docutils literal notranslate"><span class="pre">docgen</span></code>. docs.rs has the crate’s doc comments as well.</p>
+<ul class="simple">
+<li><p><strong>The pages use the Rust domain of</strong> <a class="reference external" href="https://pypi.org/project/sphinx-rs">sphinx-rs</a>. It has
+only the directives and roles <code class="docutils literal notranslate"><span class="pre">docgen</span></code> and the guide write: <code class="docutils literal notranslate"><span class="pre">module</span></code>, <code class="docutils literal notranslate"><span class="pre">struct</span></code>, <code class="docutils literal notranslate"><span class="pre">enum</span></code>,
+<code class="docutils literal notranslate"><span class="pre">trait</span></code>, <code class="docutils literal notranslate"><span class="pre">type</span></code>, <code class="docutils literal notranslate"><span class="pre">fn</span></code>, <code class="docutils literal notranslate"><span class="pre">field</span></code>, <code class="docutils literal notranslate"><span class="pre">variant</span></code> and <code class="docutils literal notranslate"><span class="pre">const</span></code>.</p></li>
+<li><p><strong>A member’s signature is its blocking form.</strong> The service’s page names the <code class="docutils literal notranslate"><span class="pre">_call</span></code> and
+<code class="docutils literal notranslate"><span class="pre">_call_template</span></code> forms once.</p></li>
+<li><p><strong>Each path in a signature links to the type it names.</strong> A path to no documented item, such as
+<code class="docutils literal notranslate"><span class="pre">krpc::Result</span></code>, stays plain text.</p></li>
+</ul>
+<p>Alternatives ruled out:</p>
+<ul class="simple">
+<li><p><strong>sphinxcontrib-rust.</strong> Its directives are the output of its own generator from the crate’s
+source, with options it calls an unstable internal interface. Installing it builds a binary with
+<code class="docutils literal notranslate"><span class="pre">cargo</span></code>, which the hermetic docs build cannot run.</p></li>
+<li><p><strong>docs.rs alone.</strong> The reference would leave this site, without the pages’ examples and their
+links to the guides.</p></li>
+</ul>
+</section>
+<section id="mapping-the-spec-to-rust">
+<h2>Mapping the Spec to Rust<a class="headerlink" href="#mapping-the-spec-to-rust" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Spec</p></th>
+<th class="head"><p>Rust</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Calls</p></td>
+<td><p>A function per member, which blocks. Its <code class="docutils literal notranslate"><span class="pre">_call</span></code> form returns a <code class="docutils literal notranslate"><span class="pre">Call&lt;T&gt;</span></code>, which async
+code awaits</p></td>
+</tr>
+<tr class="row-odd"><td><p>Streams, events</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Stream&lt;T&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">Event</span></code>, from <code class="docutils literal notranslate"><span class="pre">stream()</span></code> on a call and from an event. Their reads and
+waits block, and have <code class="docutils literal notranslate"><span class="pre">_async</span></code> forms</p></td>
+</tr>
+<tr class="row-even"><td><p>Callbacks</p></td>
+<td><p>None. See <a class="reference internal" href="#streams-and-events">Streams and Events</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Conditions</p></td>
+<td><p>None. See <a class="reference internal" href="#streams-and-events">Streams and Events</a></p></td>
+</tr>
+<tr class="row-even"><td><p>Scoping construct</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Drop</span></code>. Dropping the last handle to a stream removes it</p></td>
+</tr>
+<tr class="row-odd"><td><p>Closing a connection</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Connection::close()</span></code>, or dropping the last handle</p></td>
+</tr>
+<tr class="row-even"><td><p>Remote error</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Error::is_remote</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Connection, stream, encoding error</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Error::Connection</span></code>, <code class="docutils literal notranslate"><span class="pre">Error::Stream</span></code> and <code class="docutils literal notranslate"><span class="pre">Error::Encoding</span></code>.
+<code class="docutils literal notranslate"><span class="pre">KRPC.StreamRemovedException</span></code> is <code class="docutils literal notranslate"><span class="pre">Error::Stream</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Server error, with or without a type</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Error::Server</span></code>, matched with <code class="docutils literal notranslate"><span class="pre">Error::is</span></code> against a generated exception type</p></td>
+</tr>
+<tr class="row-odd"><td><p>Argument error</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Error::Argument</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Null object, nullable value</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Option</span></code>. A type that is not an <code class="docutils literal notranslate"><span class="pre">Option</span></code> cannot hold null, so those tests are unsupported</p></td>
+</tr>
+<tr class="row-odd"><td><p>Skipped argument</p></td>
+<td><p>Unsupported for an argument with no default, as Rust has no way to leave one out</p></td>
+</tr>
+<tr class="row-even"><td><p>List, tuple, set, dictionary</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Vec</span></code>, an array for a tuple whose values share one type and a tuple for another,
+<code class="docutils literal notranslate"><span class="pre">HashSet</span></code>, <code class="docutils literal notranslate"><span class="pre">HashMap</span></code>. An argument is borrowed, as a slice or a reference</p></td>
+</tr>
+<tr class="row-odd"><td><p>Timeouts</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Option&lt;Duration&gt;</span></code>, with <code class="docutils literal notranslate"><span class="pre">None</span></code> for no timeout. A <code class="docutils literal notranslate"><span class="pre">Duration</span></code> cannot be negative or NaN,
+so those tests are unsupported</p></td>
+</tr>
+<tr class="row-even"><td><p>Interrupting a call or a wait</p></td>
+<td><p>Dropping the future of its async form. A blocking call cannot be interrupted</p></td>
+</tr>
+<tr class="row-odd"><td><p>Object equality, hashes, ordering</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Eq</span></code>, <code class="docutils literal notranslate"><span class="pre">Hash</span></code> and <code class="docutils literal notranslate"><span class="pre">Ord</span></code> by id, whichever connection returned the object. A structure
+is <code class="docutils literal notranslate"><span class="pre">PartialOrd</span></code> when each of its fields is, and also <code class="docutils literal notranslate"><span class="pre">Ord</span></code> when it is <code class="docutils literal notranslate"><span class="pre">Eq</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Static method</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Class::method(&amp;conn,</span> <span class="pre">...)</span></code>, or <code class="docutils literal notranslate"><span class="pre">Class::bind(&amp;conn).method(...)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Getting a call as a value</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;member&gt;_call()</span></code>, or <code class="docutils literal notranslate"><span class="pre">&lt;member&gt;_call_template()</span></code> for a call template</p></td>
+</tr>
+<tr class="row-even"><td><p>Value type of a server side function</p></td>
+<td><p>A Rust type implementing <code class="docutils literal notranslate"><span class="pre">Value</span></code>, checked against the function’s</p></td>
+</tr>
+<tr class="row-odd"><td><p>Flags enumeration</p></td>
+<td><p>A struct of constants, combined with <code class="docutils literal notranslate"><span class="pre">|</span></code>, <code class="docutils literal notranslate"><span class="pre">&amp;</span></code>, <code class="docutils literal notranslate"><span class="pre">^</span></code> and <code class="docutils literal notranslate"><span class="pre">!</span></code>, as in the <code class="docutils literal notranslate"><span class="pre">bitflags</span></code>
+crate</p></td>
+</tr>
+<tr class="row-even"><td><p>Deprecation</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">#[deprecated]</span></code>, reported by the compiler at each use</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="go.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Go Client Design</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../client-spec.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Client Specification</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#crate-and-stubs">Crate and Stubs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#calls">Calls</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#connection">Connection</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lifetime">Lifetime</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#streams-and-events">Streams and Events</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#server-side-functions">Server Side Functions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#blocking-and-async">Blocking and Async</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#errors">Errors</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#transports">Transports</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#api-reference">API Reference</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mapping-the-spec-to-rust">Mapping the Spec to Rust</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/client-design/rust.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2015-2026, kRPC Org.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+    <div class="footer-items__center">
+      
+        <div class="footer-item">
+<p class="build-info" data-build-info-url="../build-info.json"></p></div>
+      
+    </div>
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,123 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::ui
+
+Layout
+======
+
+
+.. rust:struct:: Layout
+
+   Arranges the elements of a panel automatically, so that they do not have to be
+   positioned one by one. See :rust:fn:`~krpc::ui::Panel::add_horizontal_layout`,
+   :rust:fn:`~krpc::ui::Panel::add_vertical_layout` and :rust:fn:`~krpc::ui::Panel::add_grid_layout`.
+
+   .. rust:fn:: spacing(&self) -> krpc::Result<f32>
+              set_spacing(&self, value: f32) -> krpc::Result<()>
+
+      The gap left between the elements, in pixels. A grid layout uses it in both
+      directions.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: padding(&self) -> krpc::Result<Padding>
+              set_padding(&self, value: &Padding) -> krpc::Result<()>
+
+      The gap left inside the edges of the panel.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: child_alignment(&self) -> krpc::Result<TextAnchor>
+              set_child_alignment(&self, value: TextAnchor) -> krpc::Result<()>
+
+      Where the elements are placed within the space the layout has to fill.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: cell_size(&self) -> krpc::Result<[f64; 2]>
+              set_cell_size(&self, value: [f64; 2]) -> krpc::Result<()>
+
+      The size of each cell of a grid layout, in pixels.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         Only applies to a grid layout. Throws an exception for the other layouts, whose
+         elements are sized individually using their layout elements.
+
+   .. rust:fn:: constraint(&self) -> krpc::Result<GridConstraint>
+              set_constraint(&self, value: GridConstraint) -> krpc::Result<()>
+
+      What fixes the shape of a grid layout.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         Only applies to a grid layout. Throws an exception for the other layouts.
+
+   .. rust:fn:: constraint_count(&self) -> krpc::Result<i32>
+              set_constraint_count(&self, value: i32) -> krpc::Result<()>
+
+      The number of columns or rows that :rust:fn:`~krpc::ui::Layout::constraint` fixes, ignored when
+      the constraint is :rust:variant:`~krpc::ui::GridConstraint::Flexible`.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         Only applies to a grid layout. Throws an exception for the other layouts.
+
+
+
+.. rust:struct:: Padding
+
+   The gap left inside each edge of a layout, in whole pixels.
+
+   .. note::
+
+      See :rust:fn:`~krpc::ui::Layout::padding`.
+
+
+   .. rust:field:: left: i32
+
+      The gap inside the left edge.
+
+   .. rust:field:: right: i32
+
+      The gap inside the right edge.
+
+   .. rust:field:: top: i32
+
+      The gap inside the top edge.
+
+   .. rust:field:: bottom: i32
+
+      The gap inside the bottom edge.
+
+
+.. rust:enum:: GridConstraint
+
+   What fixes the shape of a grid layout.
+
+
+   .. rust:variant:: Flexible
+
+      Fit as many columns and rows as the size of the panel allows.
+
+
+   .. rust:variant:: FixedColumnCount
+
+      Use a fixed number of columns, and as many rows as are needed.
+
+
+   .. rust:variant:: FixedRowCount
+
+      Use a fixed number of rows, and as many columns as are needed.

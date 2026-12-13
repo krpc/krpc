@@ -506,6 +506,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../client-design/lua.html">Lua Client Design</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../client-design/js.html">JavaScript Client Design</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../client-design/go.html">Go Client Design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../client-design/rust.html">Rust Client Design</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../client-spec.html">Client Specification</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -620,10 +621,14 @@ pseudo-terminals they communicate over.</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">:unit</span></code> - encoding and decoding values, without a server or a transport.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">:conformance</span></code> - the conformance tests, described below.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">:conformance-async</span></code> - for the Rust client, the conformance tests through its async API.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">:client-tcpip</span></code> - the client’s own API against a <code class="docutils literal notranslate"><span class="pre">TestServer</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">:compiler-test</span></code> - for the JavaScript client, the function compiler against a <code class="docutils literal notranslate"><span class="pre">TestServer</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">:communication-*</span></code> - for the C-nano client, each transport against a server the test listens
 on.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">:stream-test</span></code> and <code class="docutils literal notranslate"><span class="pre">:doc-test</span></code> - for the Rust client, its stream API against a server the
+test runs, and the examples in its documentation comments, which are compiled.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">:crate-test</span></code> - for the Rust client, the manifest and modules of the assembled crate.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">:lint</span></code> - the language’s linters, where it has them.</p></li>
 </ul>
 <p><code class="docutils literal notranslate"><span class="pre">//client/http:test</span></code> tests the <a class="reference internal" href="../http.html"><span class="doc">HTTP server</span></a> against a <code class="docutils literal notranslate"><span class="pre">TestServer</span></code>, through a
@@ -633,7 +638,8 @@ the documentation. It needs network access and is in no suite. Run it by name, a
 checks do.</p>
 <p><code class="docutils literal notranslate"><span class="pre">//doc:lint</span></code> checks the formatting of the documentation examples at 76 columns, the width of a
 rendered code block. The C#, Java and Go examples are wrapped to that width by hand, and
-<code class="docutils literal notranslate"><span class="pre">//doc:gofmt</span></code> checks the Go examples’ formatting.</p>
+<code class="docutils literal notranslate"><span class="pre">//doc:gofmt</span></code> checks the Go examples’ formatting. The Rust examples are formatted with
+<code class="docutils literal notranslate"><span class="pre">rustfmt</span></code>, with the <code class="docutils literal notranslate"><span class="pre">rustfmt.toml</span></code> in <code class="docutils literal notranslate"><span class="pre">doc/src/scripts/</span></code>.</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">clientgen</span></code> and <code class="docutils literal notranslate"><span class="pre">docgen</span></code> tests compare the generators’ output with golden files in
 <code class="docutils literal notranslate"><span class="pre">tools/krpctools/krpctools/test/</span></code>. After a change to <code class="docutils literal notranslate"><span class="pre">TestService</span></code>, the <code class="docutils literal notranslate"><span class="pre">KRPC</span></code> service or a
 generator template, rewrite them and review the diff:</p>

@@ -1,0 +1,43 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::remote_tech
+
+Service
+=======
+
+
+.. rust:struct:: RemoteTech
+
+   Provides functionality to interact with RemoteTech.
+
+   Made with ``RemoteTech::new(&conn)``. A member also has a ``_call`` form, for
+   :ref:`async code <rust-client-async>` and :ref:`streams <rust-client-streams>`, and a
+   ``_call_template`` form for :ref:`server side functions <rust-client-functions>`.
+
+   .. rust:fn:: available(&self) -> krpc::Result<bool>
+
+      Whether RemoteTech is installed.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: ground_stations(&self) -> krpc::Result<Vec<String>>
+
+      The names of the ground stations.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: antenna(&self, part: &krpc::space_center::Part) -> krpc::Result<Antenna>
+
+      Get the antenna object for a particular part.
+
+      :param part:
+   
+
+   .. rust:fn:: comms(&self, vessel: &krpc::space_center::Vessel) -> krpc::Result<Comms>
+
+      Get a communications object, representing the communication capability of a particular vessel.
+
+      :param vessel:
+      :Game Scenes: Space Center, Flight, Tracking Station

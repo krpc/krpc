@@ -1,0 +1,93 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::remote_tech
+
+Antenna
+=======
+
+
+.. rust:struct:: Antenna
+
+   A RemoteTech antenna. Obtained by calling :rust:fn:`~krpc::remote_tech::Comms::antennas` or :rust:fn:`~krpc::remote_tech::RemoteTech::antenna`.
+
+   | Base class: :rust:struct:`~krpc::space_center::Module`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::space_center::Module`: :rust:fn:`name <krpc::space_center::Module::name>`, :rust:fn:`part <krpc::space_center::Module::part>`, :rust:fn:`config <krpc::space_center::Module::config>`, :rust:fn:`field_list <krpc::space_center::Module::field_list>`, :rust:fn:`event_list <krpc::space_center::Module::event_list>`, :rust:fn:`action_list <krpc::space_center::Module::action_list>`
+
+   .. rust:fn:: has_connection(&self) -> krpc::Result<bool>
+
+      Whether the antenna has a connection.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: target(&self) -> krpc::Result<Target>
+              set_target(&self, value: Target) -> krpc::Result<()>
+
+      The object that the antenna is targetting.
+      This property can be used to set the target to :rust:variant:`~krpc::remote_tech::Target::None` or :rust:variant:`~krpc::remote_tech::Target::ActiveVessel`.
+      To set the target to a celestial body, ground station or vessel see :rust:fn:`~krpc::remote_tech::Antenna::target_body`,
+      :rust:fn:`~krpc::remote_tech::Antenna::target_ground_station` and :rust:fn:`~krpc::remote_tech::Antenna::target_vessel`.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: target_body(&self) -> krpc::Result<krpc::space_center::CelestialBody>
+              set_target_body(&self, value: &krpc::space_center::CelestialBody) -> krpc::Result<()>
+
+      The celestial body the antenna is targetting.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: target_ground_station(&self) -> krpc::Result<String>
+              set_target_ground_station(&self, value: &str) -> krpc::Result<()>
+
+      The ground station the antenna is targetting.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: target_vessel(&self) -> krpc::Result<krpc::space_center::Vessel>
+              set_target_vessel(&self, value: &krpc::space_center::Vessel) -> krpc::Result<()>
+
+      The vessel the antenna is targetting.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+
+.. rust:enum:: Target
+
+   The type of object an antenna is targetting.
+   See :rust:fn:`~krpc::remote_tech::Antenna::target`.
+
+
+   .. rust:variant:: ActiveVessel
+
+      The active vessel.
+
+
+   .. rust:variant:: CelestialBody
+
+      A celestial body.
+
+
+   .. rust:variant:: GroundStation
+
+      A ground station.
+
+
+   .. rust:variant:: Vessel
+
+      A specific vessel.
+
+
+   .. rust:variant:: None
+
+      No target.

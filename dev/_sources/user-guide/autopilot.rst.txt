@@ -88,6 +88,14 @@ A minimal use case looks like this:
          :end-before: [/docs]
          :dedent:
 
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/user-guide/autopilot/TargetPitchAndHeading.rs
+         :language: rust
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
 **wait** returns once the vessel has *settled* on the target: both the pointing error
 and the vessel's angular velocity relative to the target must fall below a threshold, so it
 does not return while the nose is still swinging through the target. A vessel turning with a
@@ -214,6 +222,14 @@ horizontal ``up`` (say north) keeps it defined the whole way:
 
       .. literalinclude:: /scripts/user-guide/autopilot/DirectionAndUp.go
          :language: go
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/user-guide/autopilot/DirectionAndUp.rs
+         :language: rust
          :start-after: [docs]
          :end-before: [/docs]
          :dedent:
@@ -346,6 +362,14 @@ whole read, compute and write inside one tick. Manual mode then fixes the order:
 
       .. literalinclude:: /scripts/user-guide/autopilot/ManualUpdate.go
          :language: go
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/user-guide/autopilot/ManualUpdate.rs
+         :language: rust
          :start-after: [docs]
          :end-before: [/docs]
          :dedent:
@@ -520,6 +544,14 @@ For example, to pitch the nose over by 10° across 20 seconds:
          :end-before: [/docs]
          :dedent:
 
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/user-guide/autopilot/TargetSmoothing.rs
+         :language: rust
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
 Properties related to the commanded and effective targets are accessible via the API:
 
 * The target properties (**target pitch**, **target heading**, **target roll**,
@@ -669,6 +701,14 @@ in-band lag but less tolerance to the mode frequency drifting.
 
       .. literalinclude:: /scripts/user-guide/autopilot/RateFilter.go
          :language: go
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/user-guide/autopilot/RateFilter.rs
+         :language: rust
          :start-after: [docs]
          :end-before: [/docs]
          :dedent:
@@ -883,6 +923,14 @@ limit the angular velocity by the **maximum angular velocity** alone:
          :end-before: [/docs]
          :dedent:
 
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/user-guide/autopilot/LimitAngularVelocity.rs
+         :language: rust
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
 The :ref:`info window <info-window>` shows each of these per axis, in its AERODYNAMICS
 section. The mechanism is described under :ref:`Control surfaces <control-surfaces>`.
 
@@ -1083,6 +1131,14 @@ state. It is enabled per vessel, and hidden again when the game restarts:
 
       .. literalinclude:: /scripts/user-guide/autopilot/InfoUi.go
          :language: go
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/user-guide/autopilot/InfoUi.rs
+         :language: rust
          :start-after: [docs]
          :end-before: [/docs]
          :dedent:
