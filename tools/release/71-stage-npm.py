@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Stages the JavaScript client on npm.
 
-Builds and tests the client, then stages it with NPM_TOKEN. 71-approve-npm.py
+Builds and tests the client, then stages it with NPM_TOKEN. 72-approve-npm.py
 publishes it, once npm's automated review of the staged package finishes.
 Requires npm 11.15.0 or later, for `npm stage`.
 """
@@ -32,7 +32,7 @@ def main():
 
     lib.banner("Done")
     print("npm reviews the staged package, which takes a few minutes.")
-    print("Next: tools/release/71-approve-npm.py, once the review finishes")
+    print("Next: tools/release/72-approve-npm.py, once the review finishes")
 
 
 if __name__ == "__main__":
