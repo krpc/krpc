@@ -215,6 +215,19 @@ class TestPartsRCS(RCSTestBase, TestCase):
         self.assertAlmostEqual((0, 0, 0), rcs.rotation_override)
         self.assertAlmostEqual((0, 0, 0), rcs.translation_override)
 
+    def test_thrusters_override_requires_harmony(self):
+        self.assertFalse(self.connect().space_center.harmony_available)
+        rcs = self.get_rcs("RCSBlock.v2")
+        thruster = rcs.thrusters[0]
+        for obj, name, value in (
+            (rcs, "thrusters_override", True),
+            (thruster, "thrust_level", 1),
+        ):
+            with self.assertRaisesRegex(RuntimeError, "Harmony is not available"):
+                getattr(obj, name)
+            with self.assertRaisesRegex(RuntimeError, "Harmony is not available"):
+                setattr(obj, name, value)
+
     def test_input_override_released_on_disconnect(self):
         rcs = self.get_rcs("RCSBlock.v2")
         self.assertFalse(rcs.input_override)
@@ -663,6 +676,232 @@ class TestPartsRCSVacuum(RCSTest, TestCase):
         rcs.translation_override = (0, 0, 0)
         rcs.input_override = False
         self.set_pitch_heading_roll(0, 90, 0)  # leave the vessel at rest
+
+
+class TestPartsRCSThrusters(RCSTestBase, TestCase):
+    """The override of each thruster of a block, which kRPC patches the game for."""
+
+    mods = ["Harmony"]
+
+    @classmethod
+    def setUpClass(cls):
+        cls.vessel = cls.launch("PartsRCS")
+        cls.set_circular_orbit("Kerbin", 250000)
+        cls.control = cls.vessel.control
+        cls.parts = cls.vessel.parts
+
+    def setUp(self):
+        self.control.sas = False
+        self.control.rcs = True
+        self.rcs = self.get_rcs("RCSBlock.v2")
+        self.thrusters = self.rcs.thrusters
+        self.max_thrust = self.rcs.available_thrust
+        self.wait()
+
+    def tearDown(self):
+        self.rcs.thrusters_override = False
+        self.rcs.input_override = False
+        self.rcs.thrust_limit = 1
+        self.control.precision_mode = False
+        self.control.forward = 0
+        self.set_pitch_heading_roll(0, 90, 0)  # leave the vessel at rest
+
+    def fire(self, *levels):
+        self.rcs.thrusters_override = True
+        for thruster, level in zip(self.thrusters, levels, strict=True):
+            thruster.thrust_level = level
+        self.wait(0.5)
+
+    def assert_thrusts(self, *levels):
+        """Check each thruster's thrust, as a fraction of the maximum."""
+        for level, thruster in zip(levels, self.thrusters, strict=True):
+            self.assertAlmostEqual(level * self.max_thrust, thruster.thrust, delta=2)
+
+    def test_available(self):
+        self.assertTrue(self.connect().space_center.harmony_available)
+
+    def test_properties(self):
+        thruster = self.thrusters[0]
+        self.assertFalse(self.rcs.thrusters_override)
+        # Without the override a level is zero, and setting it has no effect
+        thruster.thrust_level = 1
+        self.assertEqual(0, thruster.thrust_level)
+        self.rcs.thrusters_override = True
+        self.assertTrue(self.rcs.thrusters_override)
+        self.assertEqual(0, thruster.thrust_level)
+        for value, expected in ((0.5, 0.5), (2, 1), (-1, 0)):
+            thruster.thrust_level = value
+            self.assertAlmostEqual(expected, thruster.thrust_level)
+        self.assertEqual(0, self.thrusters[1].thrust_level)
+        # Enabling it again keeps the levels, and a new override starts at zero
+        thruster.thrust_level = 1
+        self.rcs.thrusters_override = True
+        self.assertEqual(1, thruster.thrust_level)
+        self.rcs.thrusters_override = False
+        self.assertEqual(0, thruster.thrust_level)
+        self.rcs.thrusters_override = True
+        self.assertEqual(0, thruster.thrust_level)
+
+    def test_each_thruster_fires_alone(self):
+        for i in range(4):
+            levels = [1 if i == j else 0 for j in range(4)]
+            self.fire(*levels)
+            self.assert_thrusts(*levels)
+
+    def test_levels(self):
+        self.fire(1, 0.75, 0.5, 0.25)
+        self.assert_thrusts(1, 0.75, 0.5, 0.25)
+        self.rcs.thrust_limit = 0.5
+        self.wait(0.5)
+        self.assert_thrusts(0.5, 0.375, 0.25, 0.125)
+        self.fire(0, 0, 0, 0)
+        self.assert_thrusts(0, 0, 0, 0)
+
+    def test_min_thrust_level(self):
+        level = self.rcs.min_thrust_level
+        self.assertAlmostEqual(0.05, level)
+        self.fire(level - 0.01, level + 0.01, 0, 0)
+        self.assert_thrusts(0, level + 0.01, 0, 0)
+
+    def test_other_blocks_are_left_alone(self):
+        other = self.get_rcs("linearRcs")
+        demand = next(
+            d
+            for d in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1))
+            if norm(other.override_wrench((0, 0, 0), d).force) > 0
+        )
+        self.fire(1, 0, 0, 0)
+        self.assertEqual(0, other.thrusters[0].thrust)
+        self.control.right, self.control.up, self.control.forward = demand
+        try:
+            self.wait(0.5)
+            self.assertGreater(other.thrusters[0].thrust, 0)
+            self.assert_thrusts(1, 0, 0, 0)
+        finally:
+            self.control.right, self.control.up, self.control.forward = (0, 0, 0)
+
+    def test_bypasses_the_controls(self):
+        self.fire(1, 0, 0, 0)
+        self.control.forward = 1
+        self.rcs.input_override = True
+        self.rcs.translation_override = (0, 0, 1)
+        self.control.precision_mode = True
+        self.rcs.pitch_enabled = False
+        try:
+            self.wait(0.5)
+            self.assert_thrusts(1, 0, 0, 0)
+        finally:
+            self.rcs.pitch_enabled = True
+
+    def test_available_force_and_torque(self):
+        """Precision mode and the axis toggles leave an overridden block's alone."""
+        force = self.rcs.available_force
+        torque = self.rcs.available_torque
+        self.control.precision_mode = True
+        self.rcs.pitch_enabled = False
+        try:
+            self.assertLess(self.rcs.available_torque[0][0], torque[0][0] / 2)
+            self.rcs.thrusters_override = True
+            for expected, actual in zip(force, self.rcs.available_force, strict=True):
+                self.assertAlmostEqual(expected, actual, delta=2)
+            for expected, actual in zip(torque, self.rcs.available_torque, strict=True):
+                self.assertAlmostEqual(expected, actual, delta=2)
+        finally:
+            self.rcs.pitch_enabled = True
+
+    def test_block_that_needs_no_fuel(self):
+        module = next(
+            m for m in self.rcs.part.modules if m.name.startswith("ModuleRCS")
+        )
+        field = next(f for f in module.field_list if f.name == "requiresFuel")
+        field.bool_value = False
+        try:
+            self.fire(1, 0, 0, 0)
+            thrusts = [thruster.thrust for thruster in self.thrusters]
+            self.assertGreater(thrusts[0], 0)
+            self.assertEqual([0, 0, 0], thrusts[1:])
+        finally:
+            field.bool_value = True
+
+    def test_rcs_off(self):
+        self.fire(1, 1, 1, 1)
+        self.control.rcs = False
+        self.wait(0.5)
+        self.assert_thrusts(0, 0, 0, 0)
+
+    def test_release_returns_to_the_controls(self):
+        self.control.forward = 1
+        self.wait(0.5)
+        thrusts = [thruster.thrust for thruster in self.thrusters]
+        self.assertGreater(max(thrusts), 0)
+        self.fire(0, 0, 0, 0)
+        self.assert_thrusts(0, 0, 0, 0)
+        self.rcs.thrusters_override = False
+        self.wait(0.5)
+        for expected, thruster in zip(thrusts, self.thrusters, strict=True):
+            self.assertAlmostEqual(expected, thruster.thrust, delta=2)
+
+    def test_released_on_disconnect(self):
+        conn = self.connect(use_cached=False)
+        parts = conn.space_center.active_vessel.parts
+        other = parts.with_name("RCSBlock.v2")[0].rcs
+        other.thrusters_override = True
+        other.thrusters[0].thrust_level = 1
+        self.wait(0.5)
+        self.assertTrue(self.rcs.thrusters_override)
+        self.assert_thrusts(1, 0, 0, 0)
+        conn.close()
+        self.wait(0.5)
+        self.assertFalse(self.rcs.thrusters_override)
+        self.assert_thrusts(0, 0, 0, 0)
+
+    def test_level_acts_in_the_tick_it_is_set(self):
+        krpc = self.connect().krpc
+        self.fire(0, 0, 0, 0)
+        thruster = self.thrusters[0]
+        krpc.hold_tick()
+        try:
+            thruster.thrust_level = 1
+            krpc.next_tick()
+            # The thrust read here is of the tick the level was set in
+            self.assertAlmostEqual(self.max_thrust, thruster.thrust, delta=2)
+            self.rcs.thrusters_override = False
+            krpc.next_tick()
+            self.assertEqual(0, thruster.thrust)
+        finally:
+            krpc.release_tick()
+
+    def test_moves_the_vessel(self):
+        """A thruster turns the vessel, and uses propellant only while it fires."""
+        frame = self.vessel.orbit.body.non_rotating_reference_frame
+        self.set_pitch_heading_roll(0, 90, 0)  # start still
+        resources = self.vessel.resources
+        self.fire(0, 0, 0, 0)
+        before = resources.amount("MonoPropellant")
+        for _ in range(20):
+            for thruster in self.thrusters:
+                _ = thruster.thrust_level
+                _ = thruster.thrust
+        self.assertEqual(before, resources.amount("MonoPropellant"))
+        self.thrusters[0].thrust_level = 1
+        self.wait_until(
+            lambda: norm(self.vessel.angular_velocity(frame)) > 0.05,
+            timeout=20,
+            message="the thruster to rotate the vessel",
+        )
+        self.assertLess(resources.amount("MonoPropellant"), before)
+
+
+class TestEngineThrusterLevel(TestCase):
+    mods = ["Harmony"]
+
+    def test_engine_thruster_has_no_level(self):
+        vessel = self.launch("PartsEngine")
+        thruster = vessel.parts.engines[0].thrusters[0]
+        with self.assertRaisesRegex(RuntimeError, "part of an engine"):
+            _ = thruster.thrust_level
+        with self.assertRaisesRegex(RuntimeError, "part of an engine"):
+            thruster.thrust_level = 1
 
 
 class TestPartsRCSEditor(EditorCraft, RCSTestBase, TestCase):

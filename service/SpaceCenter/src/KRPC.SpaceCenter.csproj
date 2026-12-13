@@ -96,6 +96,7 @@
     <Compile Include="NameTagWarningAddon.cs" />
     <Compile Include="ExternalAPI\AGExt.cs" />
     <Compile Include="ExternalAPI\FAR.cs" />
+    <Compile Include="ExternalAPI\Harmony.cs" />
     <Compile Include="ExternalAPI\NameTagMods.cs" />
     <Compile Include="ExternalAPI\ProceduralFairings.cs" />
     <Compile Include="ExternalAPI\RealAntennas.cs" />
@@ -109,6 +110,7 @@
     <Compile Include="AutoPilotInfoAddon.cs" />
     <Compile Include="AutoPilotInfoWindow.cs" />
     <Compile Include="PilotAddon.cs" />
+    <Compile Include="RCSThrusterPatch.cs" />
     <Compile Include="ResourceHarvesterAddon.cs" />
     <Compile Include="ResourceTransferAddon.cs" />
     <Compile Include="VesselPhysicsRangeAddon.cs" />

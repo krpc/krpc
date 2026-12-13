@@ -118,5 +118,13 @@ namespace KRPC.SpaceCenter.Services
         public static bool RealAntennasAvailable {
             get { return ModAPI.Get<ExternalAPI.RealAntennas> ().IsAvailable; }
         }
+
+        /// <summary>
+        /// Whether Harmony is installed, and kRPC has patched the game with it.
+        /// </summary>
+        [KRPCProperty]
+        public static bool HarmonyAvailable {
+            get { return ModAPI.Get<ExternalAPI.Harmony> ().IsAvailable; }
+        }
     }
 }

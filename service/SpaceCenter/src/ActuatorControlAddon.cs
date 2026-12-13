@@ -108,6 +108,15 @@ namespace KRPC.SpaceCenter
         }
 
         /// <summary>
+        /// An override of the nozzles of an RCS block, which <see cref="RCSThrusterPatch"/>
+        /// applies. The levels are indexed as the module's thruster transforms.
+        /// </summary>
+        sealed class ThrusterEntry : ClientOwnedEntry
+        {
+            public float[] Levels;
+        }
+
+        /// <summary>
         /// A control surface override. Control surfaces have no deflection adjuster
         /// (the KSP adjuster only overrides actuation speed), so the override is driven
         /// through the persistent <c>deploy</c>/<c>deployAngle</c> fields with cooked
@@ -128,11 +137,13 @@ namespace KRPC.SpaceCenter
             new ClientOwnedOverrides<ModuleGimbal, GimbalEntry> (InstallGimbal, ReleaseGimbal, Destroyed);
         static readonly ClientOwnedOverrides<ModuleRCS, RCSEntry> rcs =
             new ClientOwnedOverrides<ModuleRCS, RCSEntry> (InstallRCS, ReleaseRCS, Destroyed);
+        static readonly ClientOwnedOverrides<ModuleRCS, ThrusterEntry> thrusters =
+            new ClientOwnedOverrides<ModuleRCS, ThrusterEntry> (InstallThrusters, ReleaseThrusters, Destroyed);
         static readonly ClientOwnedOverrides<ModuleControlSurface, ControlSurfaceEntry> controlSurfaces =
             new ClientOwnedOverrides<ModuleControlSurface, ControlSurfaceEntry> (
                 InstallControlSurface, RestoreControlSurface, Destroyed);
 
-        static readonly IClientOwnedCollection[] collections = { gimbals, rcs, controlSurfaces };
+        static readonly IClientOwnedCollection[] collections = { gimbals, rcs, thrusters, controlSurfaces };
 
         /// <summary>
         /// The actuator override registries.
@@ -326,6 +337,48 @@ namespace KRPC.SpaceCenter
             var entry = rcs.Own (module);
             if (entry != null)
                 entry.Adjuster.Linear = translation.Clamp (-1f, 1f);
+        }
+
+        static ThrusterEntry InstallThrusters (ModuleRCS module)
+        {
+            return new ThrusterEntry { Levels = new float [module.thrusterTransforms.Count] };
+        }
+
+        static void ReleaseThrusters (ModuleRCS module, ThrusterEntry entry)
+        {
+            // The patch looks the entry up on every update, so there is no state to restore
+        }
+
+        internal static bool GetRCSThrustersOverride (ModuleRCS module)
+        {
+            return thrusters.IsSet (module);
+        }
+
+        internal static void SetRCSThrustersOverride (ModuleRCS module, bool enabled)
+        {
+            thrusters.Set (module, enabled);
+        }
+
+        /// <summary>
+        /// The level of each nozzle of the module, or null if its thrusters are not overridden.
+        /// </summary>
+        internal static float[] GetRCSThrusterLevels (ModuleRCS module)
+        {
+            var entry = thrusters.Get (module);
+            return entry != null ? entry.Levels : null;
+        }
+
+        internal static float GetRCSThrusterLevel (ModuleRCS module, int index)
+        {
+            var levels = GetRCSThrusterLevels (module);
+            return levels != null ? levels [index] : 0f;
+        }
+
+        internal static void SetRCSThrusterLevel (ModuleRCS module, int index, float level)
+        {
+            var entry = thrusters.Own (module);
+            if (entry != null)
+                entry.Levels [index] = level.Clamp (0f, 1f);
         }
 
         static ControlSurfaceEntry InstallControlSurface (ModuleControlSurface module)

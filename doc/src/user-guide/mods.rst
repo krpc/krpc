@@ -30,6 +30,8 @@ The SpaceCenter service supports these mods:
 * `TweakScale Rescaled`_ parts report their scaled masses, resources, thrust, torque and cost.
 * `RealAntennas`_ adds the link budget and targeting to ``Antenna``, and data rates to
   ``CommLink``.
+* `Harmony`_ patches the game at run time. With it, ``RCS.ThrustersOverride`` sets the thrust
+  of each thruster of an RCS block.
 * The :doc:`RemoteTech service </python/api/remote-tech>` covers RemoteTech antennas.
 
 kRPC is tested with these versions:

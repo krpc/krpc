@@ -487,6 +487,7 @@ SpaceCenter.KOSAvailable
 SpaceCenter.B9PartSwitchAvailable
 SpaceCenter.TweakScaleRescaledAvailable
 SpaceCenter.RealAntennasAvailable
+SpaceCenter.HarmonyAvailable
 SpaceCenter.Kerbals
 SpaceCenter.CreateKerbal
 SpaceCenter.GetKerbal
@@ -1597,6 +1598,8 @@ SpaceCenter.RCS.RightEnabled
 SpaceCenter.RCS.InputOverride
 SpaceCenter.RCS.RotationOverride
 SpaceCenter.RCS.TranslationOverride
+SpaceCenter.RCS.ThrustersOverride
+SpaceCenter.RCS.MinThrustLevel
 SpaceCenter.RCS.AvailableTorque
 SpaceCenter.RCS.AvailableForce
 SpaceCenter.RCS.Force
@@ -1742,6 +1745,7 @@ SpaceCenter.SolarPanel.SunExposure
 SpaceCenter.Thruster
 SpaceCenter.Thruster.Part
 SpaceCenter.Thruster.Thrust
+SpaceCenter.Thruster.ThrustLevel
 SpaceCenter.Thruster.ThrustPosition
 SpaceCenter.Thruster.ThrustDirection
 SpaceCenter.Thruster.ThrustReferenceFrame

@@ -125,6 +125,28 @@ namespace KRPC.SpaceCenter.Services.Parts
         }
 
         /// <summary>
+        /// The thrust level applied when <see cref="RCS.ThrustersOverride"/> is enabled. A value
+        /// between 0 and 1, which the block's <see cref="RCS.ThrustLimit"/> scales. The thruster
+        /// fires when it is above <see cref="RCS.MinThrustLevel"/>.
+        /// Throws an exception if the thruster is part of an engine, whose thrust is set by
+        /// <see cref="Engine.Throttle"/>.
+        /// </summary>
+        [KRPCProperty (GameScene = GameScene.Flight)]
+        [KRPCRequiresMod (typeof (ExternalAPI.Harmony))]
+        public float ThrustLevel {
+            get { return ActuatorControlAddon.GetRCSThrusterLevel (OverridableRCS, transformIndex); }
+            set { ActuatorControlAddon.SetRCSThrusterLevel (OverridableRCS, transformIndex, value); }
+        }
+
+        ModuleRCS OverridableRCS {
+            get {
+                if (rcsRef == ModuleRef.None)
+                    throw new InvalidOperationException ("The thruster is part of an engine, not an RCS block");
+                return (ModuleRCS)rcsRef.Get (part.InternalPart);
+            }
+        }
+
+        /// <summary>
         /// The position at which the thruster generates thrust, in the given reference frame.
         /// For gimballed engines, this takes into account the current rotation of the gimbal.
         /// </summary>
