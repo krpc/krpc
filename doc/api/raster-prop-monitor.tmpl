@@ -33,6 +33,9 @@ whether SAS is on. The screen's ENTER button toggles SAS, and its NAV button sho
 {% endif %}
 
 .. literalinclude:: /scripts/api/raster-prop-monitor/RasterPropMonitorExample.{{ domain.codeext }}
+{% if domain.name == 'go' %}
+   :end-before: // The value of a call, exiting on an error
+{% endif %}
 
 The page text names Raster Prop Monitor's ``SAS`` variable, and the format gives ``ON`` for 1 and
 ``OFF`` for 0. Raster Prop Monitor updates the page as SAS changes, however it is switched. On the

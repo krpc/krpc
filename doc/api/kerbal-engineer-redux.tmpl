@@ -26,6 +26,9 @@ The following example prints the delta-v and thrust-to-weight ratio of each stag
 vessel, from the current stage onward, then the time to burn 500 m/s:
 
 .. literalinclude:: /scripts/api/kerbal-engineer-redux/KerbalEngineerReduxExample.{{ domain.codeext }}
+{% if domain.name == 'go' %}
+   :end-before: // The value of a call, exiting on an error
+{% endif %}
 {% endif %}
 
 .. include:: /mods.inc

@@ -57,6 +57,14 @@
       :img-alt:
       :class-card: client-card
 
+   .. grid-item-card:: Go
+      :link: go
+      :link-type: doc
+      :text-align: center
+      :img-top: _static/clients/go.svg
+      :img-alt:
+      :class-card: client-card
+
    .. grid-item-card:: HTTP
       :link: http
       :link-type: doc

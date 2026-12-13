@@ -5,6 +5,12 @@ load("@bazel_skylib//rules:write_file.bzl", "write_file")
 load("@rules_java//java:defs.bzl", "java_library")
 load(":services.bzl", "CONFORMANCE_SERVICES", "SERVICES")
 
+# The formatter of each language whose generated code has one
+_FORMATTERS = {
+    # gofmt aligns fields and comments, which a template cannot
+    "go": Label("//tools/build/go:gofmt"),
+}
+
 ClientgenInfo = provider(
     doc = "The generated code of a service, the path it is included by, and the " +
           "definitions it was generated from",
@@ -27,14 +33,25 @@ def _impl(ctx):
     if ctx.attr.client_module:
         includes.append("--client-module=%s" % ctx.attr.client_module)
 
+    generated = output
+    if ctx.attr.formatter:
+        generated = ctx.actions.declare_file(output.basename + ".unformatted", sibling = output)
     ctx.actions.run(
         inputs = defs,
-        outputs = [output],
+        outputs = [generated],
         progress_message = "Generating %s code for %s service" % (language, service),
         executable = ctx.executable._clientgen,
         arguments = [language, service] + [f.path for f in defs.to_list()] +
-                    ["--output=%s" % output.path] + includes,
+                    ["--output=%s" % generated.path] + includes,
     )
+    if generated != output:
+        ctx.actions.run(
+            inputs = [generated],
+            outputs = [output],
+            progress_message = "Formatting %s code for %s service" % (language, service),
+            executable = ctx.executable.formatter,
+            arguments = [generated.path, output.path],
+        )
 
     # The include path is relative to the include directory the output is in: include/, or
     # test/ or conformance/ for a test service
@@ -62,6 +79,12 @@ clientgen = rule(
         "client_module": attr.string(),
         "_clientgen": attr.label(
             default = Label("//tools/krpctools:clientgen"),
+            executable = True,
+            cfg = "exec",
+        ),
+        # A tool that formats the generated code, as a template cannot, run as
+        # <formatter> <input> <output>
+        "formatter": attr.label(
             executable = True,
             cfg = "exec",
         ),
@@ -268,6 +291,21 @@ def clientgen_js(name, service, defs, out = None, deps = [], client_module = "..
         client_module = client_module,
     )
 
+# buildifier: disable=function-docstring
+def clientgen_go(name, service, defs, out = None, deps = []):
+    if out == None:
+        # The KRPC service is in the runtime's package, at the module's root
+        out = "service_krpc.go" if service == "KRPC" else "%s/%s.go" % (service.lower(), service.lower())
+    clientgen(
+        name = name,
+        service = service,
+        defs = defs,
+        deps = deps,
+        out = out,
+        language = "go",
+        formatter = _FORMATTERS["go"],
+    )
+
 def _lower_camel_case(name):
     """Converts a name to lower camel case, as the JavaScript client names a service."""
     capitals = 0
@@ -311,6 +349,7 @@ _CLIENTGEN = {
     "cnano": clientgen_cnano,
     "cpp": clientgen_cpp,
     "csharp": clientgen_csharp,
+    "go": clientgen_go,
     "java": clientgen_java,
     "js": clientgen_js,
     "python": clientgen_python,
@@ -343,7 +382,7 @@ def clientgen_services(language, outs = {}):
 _DISPATCH_SERVICES = ["KRPC", "TestService", "ConformanceService"]
 
 # buildifier: disable=unnamed-macro
-def clientgen_dispatch(language, out, services_out = None):
+def clientgen_dispatch(language, out, services_out = None, services = True):
     """Declares a conformance-dispatch-<name> target per service a conformance testee calls.
 
     Each generates the service's dispatch. The services-<name> targets of SERVICES must be
@@ -354,9 +393,10 @@ def clientgen_dispatch(language, out, services_out = None):
         out: the output path of a service's dispatch, formatted with the service's name.
         services_out: the output path of a conformance service's code, formatted the same way,
             where it is not the language's default.
+        services: whether the targets include the code of the conformance services.
 
     Returns:
-        The targets, including the code of the conformance services.
+        The targets.
     """
     targets = []
     for service in CONFORMANCE_SERVICES:
@@ -370,7 +410,8 @@ def clientgen_dispatch(language, out, services_out = None):
             ) if services_out else None,
             deps = [_target(dep) for dep in service.deps],
         )
-        targets.append(_target(service.name))
+        if services:
+            targets.append(_target(service.name))
     for service in SERVICES + CONFORMANCE_SERVICES:
         if service.name not in _DISPATCH_SERVICES:
             continue
@@ -382,6 +423,7 @@ def clientgen_dispatch(language, out, services_out = None):
             out = out.format(service = service.name, snake_service = snake_case(service.name)),
             deps = [_target(dep) for dep in service.deps],
             language = language + "-dispatch",
+            formatter = _FORMATTERS.get(language),
             testonly = True,
         )
         targets.append(":" + target)

@@ -36,8 +36,8 @@ Outputs in `bazel-bin`, test logs in `bazel-testlogs`.
 ### Tests and lint
 
  * `bazel test //:test` — full non-game suite, including each package's linters: Python, C++, C,
-   Java, Lua (luacheck, `.luacheckrc`), Bazel (buildifier) and the docs. `bazel test //...` does
-   not work.
+   Java, Lua (luacheck, `.luacheckrc`), Go (gofmt; `go vet` runs as each package compiles),
+   Bazel (buildifier) and the docs. `bazel test //...` does not work.
  * **`tools/gates.py` runs the gates before proposing a change**: `bazel build //...`, whose log
    must hold progress messages only, then `//:test`. Its last line is the verdict, `gates: PASS`
    or `gates: FAIL`, with the commit. `--clean` starts from an empty output tree, as a cached
@@ -93,7 +93,7 @@ the tests: a test's docstring is the requirement's text, its markers the level a
  * An `expected-failures.txt` line counts as a filed defect. It needs no issue, and the client's
    pages still document the wanted behavior.
  * A client's profiles are listed in its `conformance_test` target.
- * Run every client in one command: `bazel test //client/{cnano,cpp,csharp,java,js,lua,python}:conformance
+ * Run every client in one command: `bazel test //client/{cnano,cpp,csharp,go,java,js,lua,python}:conformance
    //client/conformance:test`.
 
 ### C# sources
@@ -341,10 +341,10 @@ way writing here goes wrong.
  * **Code in the docs is at most 76 columns wide**, the width of a rendered code block. This
    covers the examples and every `.. code-block::`, except a transcript that must match real
    output. `//doc:lint` checks the formatting of the C, C++, Python and JavaScript examples at
-   that width, and the line length of the Lua ones. It applies no fixes: run clang-format,
-   `ruff format` or `biome check --write` with the config in `doc/src/scripts/`. The C# and Java
-   examples are wrapped by hand. A wrapped line can break a `:start-at:`/`:end-at:` anchor that
-   quotes it.
+   that width, and the line length of the Lua and Go ones, a Go tab counting 4 columns. It
+   applies no fixes: run clang-format, `ruff format` or `biome check --write` with the config in
+   `doc/src/scripts/`. The C#, Java and Go examples are wrapped by hand. A wrapped line can break
+   a `:start-at:`/`:end-at:` anchor that quotes it.
  * **Address the reader**: "you" in the client guides, "we" when walking through a script. Do not
    write about an abstract "a client" or "a program".
  * Reuse the stock forms already in the docs.
@@ -453,7 +453,7 @@ other labels that apply. Use only the labels in the table. The `service:*` label
 | Kind | `bug`, `feature`, `enhancement`, `question` | Exactly one. `feature` is a new capability. `enhancement` improves what exists, and covers dependency updates, refactoring, cleanup and maintenance |
 | Component | `server`, `protocol`, `service`, `client`, `tools`, `build`, `docs` | `server` covers `core` and each mod's server plugin. `client` covers any client change |
 | Game | `ksp`, `ksa` | The game a change is specific to. `core`, client and tool changes take neither |
-| Language | `python`, `cpp`, `cnano`, `csharp`, `java`, `js`, `lua` | The client a change is specific to, with `client` |
+| Language | `python`, `cpp`, `cnano`, `csharp`, `go`, `java`, `js`, `lua` | The client a change is specific to, with `client` |
 | Mods | `mods` | Added to the kind for a change that concerns another mod |
 | Dependencies | `dependencies` | Added to the kind for a dependency update. Dependabot sets it |
 | Triage | `needs-triage` | Set by the issue templates, removed once triaged |

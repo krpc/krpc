@@ -40,4 +40,7 @@ direction it points. The server removes a client's drawings when the client disc
 example waits 10 seconds before it exits:
 
 .. literalinclude:: /scripts/api/drawing/DrawingExample.{{ domain.codeext }}
+{% if domain.name == 'go' %}
+   :end-before: // The value of a call, exiting on an error
+{% endif %}
 {% endif %}

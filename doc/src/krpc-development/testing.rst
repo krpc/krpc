@@ -45,7 +45,8 @@ the documentation. It needs network access and is in no suite. Run it by name, a
 checks do.
 
 ``//doc:lint`` checks the formatting of the documentation examples at 76 columns, the width of a
-rendered code block. The C# and Java examples are wrapped to that width by hand.
+rendered code block. The C#, Java and Go examples are wrapped to that width by hand, and
+``//doc:gofmt`` checks the Go examples' formatting.
 
 The ``clientgen`` and ``docgen`` tests compare the generators' output with golden files in
 ``tools/krpctools/krpctools/test/``. After a change to ``TestService``, the ``KRPC`` service or a
@@ -185,7 +186,8 @@ only, and are skipped on Windows.
 
 The examples connect to the server's default address. With ``-n``, the tests load
 ``doc/test/redirect_connect.c`` into each example with ``LD_PRELOAD``, which moves its connections
-to its game.
+to its game. Go connects without the C library, so its examples are built with the
+``krpc_test_redirect`` tag, which compiles the same move into the client.
 
 An example passes when it exits with code 0, or for an example that runs until stopped, when it
 is still running and printing after a few seconds. It must write nothing to its error output.

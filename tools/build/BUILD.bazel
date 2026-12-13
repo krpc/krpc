@@ -60,6 +60,11 @@ py_binary(
 )
 
 py_binary(
+    name = "check_go_module",
+    srcs = ["check_go_module.py"],
+)
+
+py_binary(
     name = "copy_tree",
     srcs = ["copy_tree.py"],
 )
@@ -76,6 +81,7 @@ test_suite(
         ":ruff",
         "//tools/build/dotnet:pyright",
         "//tools/build/dotnet:ruff",
+        "//tools/build/go:lint",
         "//tools/build/protobuf:pyright",
         "//tools/build/protobuf:ruff",
         "//tools/build/python:pyright",

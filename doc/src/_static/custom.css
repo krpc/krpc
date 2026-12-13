@@ -138,3 +138,9 @@ html[data-theme="light"] .coverage-partial {
 .inherited-members {
   margin-bottom: 1.5rem;
 }
+
+/* A tab in a code block, as gofmt indents the Go examples, renders 4 columns wide, the
+   width //doc:gofmt checks the examples' lines at. */
+pre {
+  tab-size: 4;
+}

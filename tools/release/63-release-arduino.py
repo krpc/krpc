@@ -17,6 +17,7 @@ import zipfile
 from pathlib import Path
 
 import lib
+import mirror
 
 # nanopb runtime files the Arduino library vendors. The C-nano archive takes
 # nanopb as an external dependency rather than bundling it, so it is copied in
@@ -124,29 +125,8 @@ def set_version(arduino, archive_path):
     (arduino / "VERSION.txt").write_bytes(version)
 
 
-def tag_release(arduino):
-    """Tag the working copy's HEAD as the release, and push the tag.
-
-    A tag left at HEAD by an earlier run is pushed again, so the step can be
-    re-run after a failed push.
-    """
-    git = ("git", "-C", arduino)
-    if lib.succeeds(*git, "rev-parse", "-q", "--verify", f"refs/tags/{lib.TAG}"):
-        tagged = lib.capture(*git, "rev-parse", f"{lib.TAG}^{{commit}}")
-        if tagged != lib.capture(*git, "rev-parse", "HEAD"):
-            raise lib.ReleaseError(
-                f"{lib.TAG} in {arduino} points at {tagged}, not HEAD; "
-                f"delete the tag to make it again"
-            )
-        print(f"{lib.TAG} already points at HEAD")
-    else:
-        lib.run(*git, "tag", "-a", lib.TAG, "-m", lib.TAG)
-    lib.run(*git, "push", "origin", f"refs/tags/{lib.TAG}")
-
-
 def main():
     lib.require("bazel", "git")
-    commit = lib.capture("git", "rev-parse", "HEAD")
 
     lib.banner("Building the C-nano library and nanopb runtime")
     lib.run("bazel", "build", "//client/cnano", "@c_nanopb//:srcs")
@@ -160,9 +140,7 @@ def main():
     # The working copy is kept beside the C-nano build outputs, under a name
     # that does not collide with the 'arduino' test binary Bazel builds there.
     arduino = cnano / "arduino-library"
-    if not arduino.is_dir():
-        lib.banner("Cloning the krpc-arduino repository")
-        lib.run("git", "clone", "git@github.com:krpc/krpc-arduino", arduino)
+    mirror.checkout("krpc-arduino", arduino)
 
     lib.banner("Rebuilding the Arduino library source")
     rebuild_source(arduino, archive_path, nanopb)
@@ -170,22 +148,7 @@ def main():
     set_version(arduino, archive_path)
     print(f"Arduino library source in {arduino}")
 
-    lib.banner("Updating the Arduino library repository")
-    lib.confirm("Push updated library source to krpc/krpc-arduino?")
-    lib.run("git", "add", ".", cwd=arduino)
-    if lib.capture("git", "status", "--porcelain", cwd=arduino):
-        lib.run(
-            "git",
-            "commit",
-            "-m",
-            f"Updated from https://github.com/krpc/krpc commit {commit}",
-            cwd=arduino,
-        )
-    lib.run("git", "push", "origin", "main", cwd=arduino)
-
-    lib.banner("Tagging the Arduino library release")
-    lib.confirm(f"Tag and push krpc-arduino {lib.TAG}?")
-    tag_release(arduino)
+    mirror.release("krpc-arduino", arduino)
 
 
 if __name__ == "__main__":

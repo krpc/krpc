@@ -30,7 +30,8 @@ whole program in your chosen language:
 :download:`C</scripts/tutorials/suborbital-flight/SubOrbitalFlight.c>`,
 :download:`Java</scripts/tutorials/suborbital-flight/SubOrbitalFlight.java>`,
 :download:`Lua</scripts/tutorials/suborbital-flight/SubOrbitalFlight.lua>`,
-:download:`JavaScript</scripts/tutorials/suborbital-flight/SubOrbitalFlight.js>`
+:download:`JavaScript</scripts/tutorials/suborbital-flight/SubOrbitalFlight.js>`,
+:download:`Go</scripts/tutorials/suborbital-flight/SubOrbitalFlight.go>`
 
 Preparing for Launch
 --------------------
@@ -88,6 +89,13 @@ with:
          :start-at: const conn = await connect({ name: "Sub-orbital flight" });
          :end-at: const conn = await connect({ name: "Sub-orbital flight" });
 
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/tutorials/suborbital-flight/SubOrbitalFlight.go
+         :language: go
+         :start-at: conn := must(krpc.Connect(
+         :end-at: defer conn.Close()
+
 Next we get an object representing the active vessel. We send instructions to the rocket through
 this object:
 
@@ -141,6 +149,13 @@ this object:
          :language: javascript
          :start-at: const vessel = await conn.spaceCenter.getActiveVessel();
          :end-at: const control = await vessel.getControl();
+
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/tutorials/suborbital-flight/SubOrbitalFlight.go
+         :language: go
+         :start-at: vessel := must(spacecenter.New(conn).ActiveVessel(ctx))
+         :end-at: control := must(vessel.Control(ctx))
 
 Then we prepare the rocket for launch. This sets the throttle to half, and has the autopilot hold
 a pitch and heading of 90°, pointing straight up. It then waits a second for the settings to take
@@ -196,6 +211,13 @@ effect:
          :language: javascript
          :start-at: await autoPilot.targetPitchAndHeading(90, 90);
          :end-at: await new Promise((resolve) => setTimeout(resolve, 1000));
+
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/tutorials/suborbital-flight/SubOrbitalFlight.go
+         :language: go
+         :start-at: check(autoPilot.TargetPitchAndHeading(ctx, 90, 90))
+         :end-at: time.Sleep(time.Second)
 
 Lift-off!
 ---------
@@ -254,6 +276,13 @@ the engine and releases the launch clamps:
          :start-at: console.log("Launch!");
          :end-at: await control.activateNextStage();
 
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/tutorials/suborbital-flight/SubOrbitalFlight.go
+         :language: go
+         :start-at: fmt.Println("Launch!")
+         :end-at: must(control.ActivateNextStage(ctx))
+
 Pitching Over
 -------------
 
@@ -311,13 +340,20 @@ an altitude of 500 m:
          :start-at: const flight = await vessel.flight();
          :end-before: console.log("Pitching over");
 
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/tutorials/suborbital-flight/SubOrbitalFlight.go
+         :language: go
+         :start-at: e := krpc.BindExpression(conn)
+         :end-before: fmt.Println("Pitching over")
+
 ``vessel.flight()`` returns a :class:`Flight` object, which gives information about the rocket in
 flight, such as its altitude, direction and velocity.
 
 The event is a :ref:`server side function <server-side-functions>` that compares the altitude
 with 500. The server checks it every physics tick, and the script sleeps until it fires.
 
-The Python, C# and JavaScript clients compile the lambda into the function. The C++ and Java
+The Python, C# and JavaScript clients compile the lambda into the function. The C++, Java and Go
 clients build it from expression objects: an embedded call to ``mean_altitude``, a constant and a
 comparison. The C and Lua clients do not support events, so their scripts poll in a loop, with a
 short pause on each pass.
@@ -376,6 +412,13 @@ A target smoothing time of 10 seconds turns the rocket over gradually, rather th
          :start-at: console.log("Pitching over");
          :end-at: await autoPilot.targetPitchAndHeading(70, 90);
 
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/tutorials/suborbital-flight/SubOrbitalFlight.go
+         :language: go
+         :start-at: fmt.Println("Pitching over")
+         :end-at: check(autoPilot.TargetPitchAndHeading(ctx, 70, 90))
+
 The engine burns until the fuel tank is empty. We wait for an event that fires when less than 0.1
 units of liquid fuel are left:
 
@@ -429,6 +472,13 @@ units of liquid fuel are left:
          :language: javascript
          :start-at: const fuelEvent = await conn.addEvent(
          :end-before: console.log("Flame out");
+
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/tutorials/suborbital-flight/SubOrbitalFlight.go
+         :language: go
+         :start-after: check(autoPilot.TargetPitchAndHeading(ctx, 70, 90))
+         :end-before: fmt.Println("Flame out")
 
 ``vessel.resources`` returns a :class:`Resources` object, which gives the amounts of the
 resources in the rocket.
@@ -486,6 +536,13 @@ points the rocket prograde, so it follows its arc:
          :language: javascript
          :start-at: console.log("Flame out");
          :end-at: await autoPilot.setTargetDirection([0, 1, 0]);
+
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/tutorials/suborbital-flight/SubOrbitalFlight.go
+         :language: go
+         :start-at: fmt.Println("Flame out")
+         :end-at: check(autoPilot.SetTargetDirection(ctx, [3]float64{0, 1, 0}))
 
 ``vessel.surface_velocity_reference_frame`` has its y-axis along the rocket's velocity relative to
 the surface. So the direction ``(0, 1, 0)`` in this frame points prograde. The frame turns with the
@@ -548,6 +605,13 @@ fires when the vertical speed falls below zero:
          :start-at: const orbit = await vessel.getOrbit();
          :end-before: console.log("Apoapsis reached, separating");
 
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/tutorials/suborbital-flight/SubOrbitalFlight.go
+         :language: go
+         :start-at: orbit := must(vessel.Orbit(ctx))
+         :end-before: fmt.Println("Apoapsis reached, separating")
+
 This calls ``vessel.flight()`` again, now with a :class:`ReferenceFrame`. We want the vertical
 speed relative to the surface of Kerbin, so the flight object has to give values in a frame fixed
 to Kerbin. ``vessel.orbit.body.reference_frame`` has its origin at the center of Kerbin, and
@@ -608,6 +672,13 @@ retrograde as it falls:
          :start-at: console.log("Apoapsis reached, separating");
          :end-at: await autoPilot.setEngaged(false);
 
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/tutorials/suborbital-flight/SubOrbitalFlight.go
+         :language: go
+         :start-at: fmt.Println("Apoapsis reached, separating")
+         :end-at: check(autoPilot.SetEngaged(ctx, false))
+
 The Kerbals are now on a collision course with the surface. We wait until they fall to 2 km above
 the surface, then deploy the parachute. You can use time warp to skip ahead to just before this
 happens, and the script carries on working:
@@ -663,6 +734,13 @@ happens, and the script carries on working:
          :start-at: const surfaceEvent = await conn.addEvent(
          :end-at: await control.activateNextStage();
 
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/tutorials/suborbital-flight/SubOrbitalFlight.go
+         :language: go
+         :start-after: check(autoPilot.SetEngaged(ctx, false))
+         :end-at: must(control.ActivateNextStage(ctx))
+
 The parachute semi-deploys as soon as it is safe, which slows the capsule a little. It opens fully
 at its deploy altitude, 1000 m by default. We lower it to 550 m, so the capsule spends less time
 hanging under its parachute.
@@ -717,5 +795,12 @@ Finally, this prints the altitude of the capsule once a second, until it lands o
          :language: javascript
          :start-at: const { landed, splashed } = conn.spaceCenter.VesselSituation;
          :end-before: await conn.close();
+
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/tutorials/suborbital-flight/SubOrbitalFlight.go
+         :language: go
+         :start-at: for {
+         :end-at: fmt.Println("Landed!")
 
 Your Kerbals should now be safely back on Kerbin.

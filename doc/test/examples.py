@@ -597,7 +597,9 @@ CLIENT = [
         "client/StreamRate",
         "client/StreamScope",
         "client/Threads",
+        "client/Timeout",
     ),
+    *_loops("orbit", "client/Updates"),
     # The C-nano client prints each error, including the one the example shows
     Example(
         "client/Errors",
@@ -708,7 +710,10 @@ API = [
         "raster-prop-monitor",
         run=Loop(prints=False),
         # These clients have no events, so their examples set up the page and stop
-        per_language={"cnano": {"run": Exit()}, "lua": {"run": Exit()}},
+        per_language={
+            "cnano": {"run": Exit()},
+            "lua": {"run": Exit()},
+        },
     ),
     Example("api/remote-tech/RemoteTechExample", "remote-tech"),
     Example("api/scansat/ScanSatExample", "scansat"),

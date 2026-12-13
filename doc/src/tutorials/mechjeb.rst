@@ -18,7 +18,8 @@ whole program in your chosen language:
 :download:`C</scripts/tutorials/mechjeb/LaunchToMinmus.c>`,
 :download:`Java</scripts/tutorials/mechjeb/LaunchToMinmus.java>`,
 :download:`Lua</scripts/tutorials/mechjeb/LaunchToMinmus.lua>`,
-:download:`JavaScript</scripts/tutorials/mechjeb/LaunchToMinmus.js>`
+:download:`JavaScript</scripts/tutorials/mechjeb/LaunchToMinmus.js>`,
+:download:`Go</scripts/tutorials/mechjeb/LaunchToMinmus.go>`
 
 The script starts with its helpers. ``wait_for`` waits until a condition is true, with an event.
 ``print_steps`` prints each step of an autopilot, from a stream of its status. ``print_orbit``
@@ -70,6 +71,12 @@ poll. Each waits for an autopilot in a loop that prints its steps, and the C pro
 
       .. literalinclude:: /scripts/tutorials/mechjeb/LaunchToMinmus.js
          :language: javascript
+         :end-before: // The target orbit, set as in
+
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/tutorials/mechjeb/LaunchToMinmus.go
+         :language: go
          :end-before: // The target orbit, set as in
 
 Ascent to Orbit
@@ -128,6 +135,14 @@ Guidance, and prints each step of the autopilot as it climbs:
          :language: javascript
          :start-at: // The target orbit, set as in
          :end-at: await printOrbit();
+
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/tutorials/mechjeb/LaunchToMinmus.go
+         :language: go
+         :start-at: // The target orbit, set as in
+         :end-at: printOrbit(ctx, vessel)
+         :dedent:
 
 The script sets the target orbit on :class:`AscentGuidance`, and the settings of MechJeb's
 Ascent Settings window on :attr:`AscentGuidance.settings`. With :attr:`AscentSettings.autostage`
@@ -196,6 +211,14 @@ each maneuver with the Maneuver Planner, and has MechJeb execute it:
          :start-at: const planner = await mj.getManeuverPlanner();
          :end-at: await printOrbit();
 
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/tutorials/mechjeb/LaunchToMinmus.go
+         :language: go
+         :start-at: planner := must(mj.ManeuverPlanner(ctx))
+         :end-at: printOrbit(ctx, vessel)
+         :dedent:
+
 Each operation of :class:`ManeuverPlanner` is an object with the settings of the planner's
 window. Each one derives from :class:`Operation`, whose :meth:`Operation.make_nodes` adds the
 maneuver nodes, which the planner then executes:
@@ -250,6 +273,13 @@ maneuver nodes, which the planner then executes:
          :language: javascript
          :start-at: /** Execute the vessel's maneuver nodes
          :end-before: // Target Minmus
+
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/tutorials/mechjeb/LaunchToMinmus.go
+         :language: go
+         :start-at: // Execute the vessel's maneuver nodes
+         :end-before: func printOrbit(
 
 :attr:`ManeuverPlanner.autowarp` has MechJeb warp time to each burn. While a node executes,
 :attr:`ManeuverPlanner.executing_node` is true.
@@ -309,6 +339,14 @@ the vessel once a stage burns out:
          :start-at: // Stage once a stage burns out
          :end-at: await staging.setEnabled(true);
 
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/tutorials/mechjeb/LaunchToMinmus.go
+         :language: go
+         :start-at: // Stage once a stage burns out
+         :end-at: check(staging.SetEnabled(ctx, true))
+         :dedent:
+
 MechJeb plans the transfer to its own target, which the game's target sets. MechJeb reads the
 target on its next update, so the script waits for :attr:`TargetController.normal_target_exists`:
 
@@ -363,6 +401,14 @@ target on its next update, so the script waits for :attr:`TargetController.norma
          :start-at: // Target Minmus, and wait
          :end-before: // Match planes with Minmus
 
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/tutorials/mechjeb/LaunchToMinmus.go
+         :language: go
+         :start-at: // Target Minmus, and wait
+         :end-before: // Match planes with Minmus
+         :dedent:
+
 Minmus orbits Kerbin at an inclination of 6 degrees, and the vessel's orbit is equatorial. The
 plane change comes first, at the node where the two orbits cross:
 
@@ -416,6 +462,14 @@ plane change comes first, at the node where the two orbits cross:
          :language: javascript
          :start-at: // Match planes with Minmus
          :end-before: // The Hohmann transfer
+
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/tutorials/mechjeb/LaunchToMinmus.go
+         :language: go
+         :start-at: // Match planes with Minmus
+         :end-before: // The Hohmann transfer
+         :dedent:
 
 Each operation picks the time of its maneuver with its :class:`TimeSelector`.
 :attr:`TimeReference.rel_nearest_ad` is the nearer of the relative ascending and descending
@@ -475,6 +529,14 @@ the transfer stops at the encounter, with :attr:`OperationTransfer.capture` off:
          :start-at: // The Hohmann transfer
          :end-before: // Fine tune the encounter
 
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/tutorials/mechjeb/LaunchToMinmus.go
+         :language: go
+         :start-at: // The Hohmann transfer
+         :end-before: // Fine tune the encounter
+         :dedent:
+
 :attr:`TimeReference.computed` has MechJeb compute the time of the burn, at the phase angle
 that reaches Minmus.
 
@@ -532,6 +594,14 @@ Minmus to 20 km:
          :start-at: // Fine tune the encounter
          :end-before: // Warp into Minmus
 
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/tutorials/mechjeb/LaunchToMinmus.go
+         :language: go
+         :start-at: // Fine tune the encounter
+         :end-before: // Warp into Minmus
+         :dedent:
+
 Last, the script warps into Minmus' sphere of influence, and circularizes the orbit at its
 periapsis:
 
@@ -585,6 +655,14 @@ periapsis:
          :language: javascript
          :start-at: // Warp into Minmus
          :end-before: await sc.clearTarget();
+
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/tutorials/mechjeb/LaunchToMinmus.go
+         :language: go
+         :start-at: // Warp into Minmus
+         :end-before: check(sc.ClearTarget(ctx))
+         :dedent:
 
 .. note::
 
@@ -642,6 +720,14 @@ autopilot's steps as it descends:
          :language: javascript
          :start-at: // Stage until the next stage
 
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/tutorials/mechjeb/LaunchToMinmus.go
+         :language: go
+         :start-at: // Stage until the next stage
+         :end-at: must(flight.Latitude(ctx)), must(flight.Longitude(ctx)))
+         :dedent:
+
 The landing legs are on the lander, above the transfer stage. The legs'
 :attr:`SpaceCenter.Part.decouple_stage` is the stage that drops the lander. The script stages
 until that stage is next, which drops the transfer stage and activates the lander's engine.
@@ -697,6 +783,14 @@ It first turns off MechJeb's autostaging, so the script alone stages the lander:
          :language: javascript
          :start-at: // Stage until the next stage
          :end-before: // Land on Minmus' Great Flats
+
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/tutorials/mechjeb/LaunchToMinmus.go
+         :language: go
+         :start-at: // Stage until the next stage
+         :end-before: // Land on Minmus' Great Flats
+         :dedent:
 
 MechJeb keeps the throttle at 5% or more. At full thrust, the lander's engine is too strong for
 Minmus' weak gravity, and the lander climbs even at 5% throttle. A thrust limit of 30% lets the

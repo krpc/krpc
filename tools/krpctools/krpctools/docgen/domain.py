@@ -18,6 +18,8 @@ class Domain(Generic[LanguageT]):
         self.macros = os.path.basename(macros)
         self.macros_dir = os.path.abspath(os.path.dirname(macros))
         self.module = None
+        # The services the documentation is generated from, by name
+        self.services = {}
 
     def currentmodule(self, name):
         self.module = name

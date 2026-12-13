@@ -25,7 +25,8 @@ whole program in your chosen language:
 :download:`C</scripts/tutorials/docking/Docking.c>`,
 :download:`Java</scripts/tutorials/docking/Docking.java>`,
 :download:`Lua</scripts/tutorials/docking/Docking.lua>`,
-:download:`JavaScript</scripts/tutorials/docking/Docking.js>`
+:download:`JavaScript</scripts/tutorials/docking/Docking.js>`,
+:download:`Go</scripts/tutorials/docking/Docking.go>`
 
 Finding the Ports
 -----------------
@@ -81,6 +82,13 @@ controlled from, and the target port is the one you set as the target. The C pro
       .. literalinclude:: /scripts/tutorials/docking/Docking.js
          :language: javascript
          :start-at: const conn = await connect({ name: "Docking" });
+         :end-before: // Turn to face the target port
+
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/tutorials/docking/Docking.go
+         :language: go
+         :start-at: conn := must(krpc.Connect(ctx, krpc.Options{Name: "Docking"}))
          :end-before: // Turn to face the target port
 
 The script measures everything in the target port's reference frame. Its origin is at the target
@@ -145,6 +153,13 @@ The vessel is controlled from our port, so the autopilot points the port:
          :start-at: // Turn to face the target port
          :end-before: // Draw the docking axis, and a line from our port to the target
 
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/tutorials/docking/Docking.go
+         :language: go
+         :start-at: // Turn to face the target port
+         :end-before: // Draw the docking axis, and a line from our port to the target
+
 This also switches off SAS, as the autopilot does the steering, and switches on RCS for the
 approach.
 
@@ -206,6 +221,13 @@ the script moves its start as our port moves:
          :start-at: // Draw the docking axis, and a line from our port to the target
          :end-before: // Approach the target port along its axis
 
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/tutorials/docking/Docking.go
+         :language: go
+         :start-at: // Draw the docking axis, and a line from our port to the target
+         :end-before: // Approach the target port along its axis
+
 Approaching the Target
 ----------------------
 
@@ -261,6 +283,13 @@ catch each other, and our port's state changes to docking:
 
       .. literalinclude:: /scripts/tutorials/docking/Docking.js
          :language: javascript
+         :start-at: // Approach the target port along its axis
+         :end-before: // Stop the thrusters, and remove the drawing
+
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/tutorials/docking/Docking.go
+         :language: go
          :start-at: // Approach the target port along its axis
          :end-before: // Stop the thrusters, and remove the drawing
 
@@ -328,5 +357,12 @@ drawing:
       .. literalinclude:: /scripts/tutorials/docking/Docking.js
          :language: javascript
          :start-at: // Stop the thrusters, and remove the drawing
+
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/tutorials/docking/Docking.go
+         :language: go
+         :start-at: // Stop the thrusters, and remove the drawing
+         :end-before: // The value of a call, exiting on an error
 
 The two vessels are now docked together.

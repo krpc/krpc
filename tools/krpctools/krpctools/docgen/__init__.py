@@ -18,6 +18,7 @@ from .cpp import CppDomain
 from .csharp import CsharpDomain
 from .docgen import DocumentationGenerator
 from .extensions import AppendExtension
+from .go import GoDomain
 from .http import HttpDomain
 from .java import JavaDomain
 from .js import JsDomain
@@ -104,6 +105,7 @@ DOMAINS = {
     "cnano": CnanoDomain,
     "cpp": CppDomain,
     "csharp": CsharpDomain,
+    "go": GoDomain,
     "http": HttpDomain,
     "java": JavaDomain,
     "js": JsDomain,
@@ -175,6 +177,8 @@ def write_file(path, content):
 
 
 def process_file(domain, services, path):
+    # The services, for a domain that names a member by what the rest of its service holds
+    domain.services = services
     loader = jinja2.FileSystemLoader(
         searchpath=[domain.macros_dir, os.path.abspath(os.path.dirname(path))]
     )

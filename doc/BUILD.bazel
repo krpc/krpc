@@ -6,6 +6,7 @@ load("@npm//client/js:@biomejs/biome/package_json.bzl", biome = "bin")
 load("@rules_python//python:defs.bzl", "py_binary", "py_library", "py_test")
 load("@rules_python//python/entry_points:py_console_script_binary.bzl", "py_console_script_binary")
 load("//:config.bzl", "dev", "versions")
+load("//client/go:services.bzl", "GO_SERVICE_LIBRARIES")
 load("//doc:changelog.bzl", "changeloggen")
 load("//doc:check_documented.bzl", "check_documented_test")
 load("//doc:macros.bzl", "api_toctree")
@@ -17,7 +18,8 @@ load("//tools/build:lua.bzl", "lua_luacheck_test")
 load("//tools/build:pkg.bzl", "stage_files")
 load("//tools/build:python.bzl", "py_pyright_test", "py_ruff_test")
 load("//tools/build:sphinx.bzl", "sphinx_build", "sphinx_linkcheck_test", "sphinx_spelling_test")
-load("//tools/doc_examples:defs.bzl", "cc_binary_multiple", "csharp_binary_multiple", "csharp_library_multiple", "java_binary_multiple", "lua_binary_multiple")
+load("//tools/build/go:defs.bzl", "go_fmt_test")
+load("//tools/doc_examples:defs.bzl", "cc_binary_multiple", "csharp_binary_multiple", "csharp_library_multiple", "go_binary_multiple", "java_binary_multiple", "lua_binary_multiple")
 load("//tools/krpctools:docgen.bzl", "docgen")
 load("//tools/ServiceDefinitions:build.bzl", "service_definitions")
 
@@ -42,6 +44,7 @@ stage_files(
         "src/scripts/**/*.ino",
         "src/scripts/**/*.cs",
         "src/scripts/**/*.cpp",
+        "src/scripts/**/*.go",
         "src/scripts/**/*.html",
         "src/scripts/**/*.java",
         "src/scripts/**/*.lua",
@@ -55,6 +58,7 @@ stage_files(
         "src/_static/clients/c.svg",
         "src/_static/clients/cpp.svg",
         "src/_static/clients/csharp.svg",
+        "src/_static/clients/go.svg",
         "src/_static/clients/http.svg",
         "src/_static/clients/java.svg",
         "src/_static/clients/javascript.svg",
@@ -73,6 +77,8 @@ stage_files(
         ":cpp-api-toctree",
         ":csharp-api",
         ":csharp-api-toctree",
+        ":go-api",
+        ":go-api-toctree",
         ":http-api",
         ":http-api-toctree",
         ":images",
@@ -164,6 +170,7 @@ changeloggen(
         "//client/cnano:CHANGELOG.md",
         "//client/csharp:CHANGELOG.md",
         "//client/cpp:CHANGELOG.md",
+        "//client/go:CHANGELOG.md",
         "//client/java:CHANGELOG.md",
         "//client/js:CHANGELOG.md",
         "//client/lua:CHANGELOG.md",
@@ -185,6 +192,7 @@ py_console_script_binary(
         "@krpc_pypi//requests",
         "@krpc_pypi//sphinx_csharp",
         "@krpc_pypi//sphinx_design",
+        "@krpc_pypi//sphinx_go",
         "@krpc_pypi//sphinx_java",
         "@krpc_pypi//sphinx_lua_ls",
         "@krpc_pypi//sphinx_tabs",
@@ -248,6 +256,7 @@ py_library(
         "@krpc_pypi//sphinx_autobuild",
         "@krpc_pypi//sphinx_csharp",
         "@krpc_pypi//sphinx_design",
+        "@krpc_pypi//sphinx_go",
         "@krpc_pypi//sphinx_java",
         "@krpc_pypi//sphinx_lua_ls",
         "@krpc_pypi//sphinx_tabs",
@@ -311,6 +320,11 @@ api_toctree(
 )
 
 api_toctree(
+    name = "go-api-toctree",
+    language = "go",
+)
+
+api_toctree(
     name = "http-api-toctree",
     language = "http",
 )
@@ -357,6 +371,14 @@ docgen(
     defs = defs,
     language = "cpp",
     outdir = "src/cpp",
+)
+
+docgen(
+    name = "go-api",
+    srcs = glob(["api/**/*.tmpl"]),
+    defs = defs,
+    language = "go",
+    outdir = "src/go",
 )
 
 # Server side functions have no paths over HTTP, so the KRPC page marks the expression
@@ -427,7 +449,7 @@ js_library(
 filegroup(
     name = "scripts",
     srcs = glob(
-        ["src/scripts/**/*.%s" % ext for ext in ("c", "cpp", "cs", "java", "js", "lua", "py")],
+        ["src/scripts/**/*.%s" % ext for ext in ("c", "cpp", "cs", "go", "java", "js", "lua", "py")],
         exclude = ["src/scripts/**/*.lib.cs"],
     ),
     visibility = ["//doc/test:__pkg__"],
@@ -510,6 +532,7 @@ test_suite(
         ":check-documented-cnano",
         ":check-documented-cpp",
         ":check-documented-csharp",
+        ":check-documented-go",
         ":check-documented-http",
         ":check-documented-java",
         ":check-documented-js",
@@ -568,6 +591,13 @@ check_documented_test(
 )
 
 check_documented_test(
+    name = "check-documented-go",
+    size = "small",
+    srcs = [":go-api"],
+    members = "order.txt",
+)
+
+check_documented_test(
     name = "check-documented-python",
     size = "small",
     srcs = [":python-api"],
@@ -582,6 +612,7 @@ filegroup(
         ":compile-scripts-cpp",
         ":compile-scripts-csharp",
         ":compile-scripts-docgen",
+        ":compile-scripts-go",
         ":compile-scripts-java",
     ],
 )
@@ -681,6 +712,16 @@ CPP_SHARDS = 4
     for i in range(CPP_SHARDS)
 ]
 
+# The Go example programs, which the in-game tests in //doc/test run. Go connects without
+# libc, so the tag compiles in the move of the client's connections to the game a test runs
+# against, which acts only under the tests' environment variables.
+go_binary_multiple(
+    name = "compile-scripts-go",
+    srcs = glob(["src/scripts/**/*.go"]),
+    gotags = ["krpc_test_redirect"],
+    deps = ["//client/go:krpc"] + GO_SERVICE_LIBRARIES,
+)
+
 java_binary_multiple(
     name = "compile-scripts-java",
     srcs = glob(["src/scripts/**/*.java"]),
@@ -701,6 +742,7 @@ test_suite(
         ":biome",
         ":clangformat",
         ":clangtidy",
+        ":gofmt",
         ":luacheck",
         ":pyright",
         ":ruff",
@@ -731,6 +773,14 @@ biome.biome_test(
 filegroup(
     name = "biome-srcs",
     srcs = glob(["src/scripts/**/*.js"]),
+)
+
+go_fmt_test(
+    name = "gofmt",
+    size = "small",
+    srcs = glob(["src/scripts/**/*.go"]),
+    # The 76 columns of a rendered code block
+    max_width = 76,
 )
 
 clang_format_test(

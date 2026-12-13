@@ -11,6 +11,7 @@ from pathlib import Path
 import changelog
 import lib
 import maven
+import mirror
 import spacedock
 
 # Reported as a failure if missing, as it creates the release
@@ -211,6 +212,18 @@ def check_aws(report, credentials):
         )
 
 
+def check_mirrors(report):
+    lib.banner("Client repositories")
+    for repository in mirror.REPOSITORIES:
+        try:
+            if mirror.has_tag(repository):
+                report.fail(f"krpc/{repository} already has the tag {lib.TAG}")
+            else:
+                report.ok(f"krpc/{repository} is reachable, and has no tag {lib.TAG}")
+        except lib.ReleaseError as exception:
+            report.fail(f"krpc/{repository}: {exception}")
+
+
 def check_credentials(report):
     lib.banner("Credentials")
     credentials = lib.read_credentials_file()
@@ -318,6 +331,7 @@ def main():
     check_repository(report)
     check_changelogs(report)
     check_tools(report)
+    check_mirrors(report)
     check_credentials(report)
 
     lib.banner("Result")

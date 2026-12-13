@@ -39,4 +39,7 @@ Example
 The following example shows a message at the top of the screen for 10 seconds:
 
 .. literalinclude:: /scripts/api/ui/UIExample.{{ domain.codeext }}
+{% if domain.name == 'go' %}
+   :end-before: // The value of a call, exiting on an error
+{% endif %}
 {% endif %}

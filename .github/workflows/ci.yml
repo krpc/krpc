@@ -55,7 +55,8 @@ jobs:
           - name: build-docs-examples
             build: >-
               //doc:compile-scripts-cnano //doc:compile-scripts-csharp
-              //doc:compile-scripts-docgen //doc:compile-scripts-java
+              //doc:compile-scripts-docgen //doc:compile-scripts-go
+              //doc:compile-scripts-java
             cpp-cache: restore
           - name: test-docs-clangtidy-cnano
             test: //doc:clangtidy-cnano
@@ -91,6 +92,11 @@ jobs:
             test: //client/js:test
             artifact: client-js
             path: bazel-bin/client/js/krpc-js-*.tgz
+          - name: test-client-go
+            build: //client/go/...
+            test: //client/go:test
+            artifact: client-go
+            path: bazel-bin/client/go/krpc-go-*.zip
           - name: test-client-http
             test: //client/http:test
           - name: test-tools
@@ -207,6 +213,9 @@ jobs:
           - name: test-client-js
             build: //client/js:js
             test: //client/js:test
+          - name: test-client-go
+            build: //client/go/...
+            test: //client/go:test
           - name: test-client-http
             test: //client/http:test
           - name: test-tools
@@ -324,6 +333,9 @@ jobs:
           - name: test-client-js
             build: //client/js:js
             test: //client/js:test
+          - name: test-client-go
+            build: //client/go/...
+            test: //client/go:test
           - name: test-client-http
             test: //client/http:test
           - name: test-tools

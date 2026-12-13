@@ -17,9 +17,11 @@ from .dispatch import (
     CnanoDispatchGenerator,
     CppDispatchGenerator,
     CsharpDispatchGenerator,
+    GoDispatchGenerator,
     JavaDispatchGenerator,
 )
 from .docparser import DocumentationMarkupWarning
+from .go import GoGenerator
 from .java import JAVA_CLASS_INDEX, JavaGenerator, java_class_index
 from .js import JsGenerator
 from .python import PythonGenerator
@@ -40,12 +42,14 @@ GENERATORS = {
     "java": JavaGenerator,
     "js": JsGenerator,
     "cnano": CnanoGenerator,
+    "go": GoGenerator,
     "python": PythonGenerator,
     # The dispatch of a conformance testee
     "csharp-dispatch": CsharpDispatchGenerator,
     "cpp-dispatch": CppDispatchGenerator,
     "java-dispatch": JavaDispatchGenerator,
     "cnano-dispatch": CnanoDispatchGenerator,
+    "go-dispatch": GoDispatchGenerator,
 }
 
 
@@ -114,8 +118,8 @@ def main():
         metavar="SERVICE=PATH",
         help="Include the generated code of another service, whose types the service "
         + "uses, from the given path. Required by the C++ and C nano generators for "
-        + "each such service. For Python and JavaScript, the path is the module of the "
-        + "service, which defaults to the module it ships in.",
+        + "each such service. For Python, JavaScript and Go, the path is the module or "
+        + "package of the service, which defaults to the one it ships in.",
     )
     parser.add_argument(
         "--client-module",

@@ -1,0 +1,257 @@
+load("@rules_go//go:def.bzl", "go_binary", "go_library", "go_test")
+load("//:config.bzl", "readable_version", "version_file", "versions")
+load("//tools/build:conformance.bzl", "conformance_test")
+load("//tools/build:pkg.bzl", "pkg_zip")
+load("//tools/build/go:defs.bzl", "go_deprecation_signals", "go_fmt_test", "go_module_test")
+load("//tools/build/protobuf:go.bzl", "protobuf_go")
+load("//tools/krpctools:clientgen.bzl", "clientgen_dispatch", "clientgen_services")
+load(":services.bzl", "GO_MODULE", "GO_SERVICE_LIBRARIES", "GO_SERVICE_OUTS", "go_services")
+
+exports_files([
+    "CHANGELOG.md",
+    "conformance/expected-failures.txt",
+    "conformance/unsupported.txt",
+    "go.mod",
+])
+
+test_suite(
+    name = "test",
+    tests = [
+        ":conformance",
+        ":lint",
+        ":module-test",
+        ":unit",
+    ],
+)
+
+protobuf_go(
+    name = "schema-src",
+    src = "//protobuf:krpc.proto",
+    out = "internal/schema/krpc.pb.go",
+    importpath = GO_MODULE + "/internal/schema",
+)
+
+go_library(
+    name = "schema",
+    srcs = [
+        "internal/schema/doc.go",
+        ":schema-src",
+    ],
+    importpath = GO_MODULE + "/internal/schema",
+    visibility = ["//client/go:__subpackages__"],
+    deps = [
+        "@org_golang_google_protobuf//reflect/protoreflect",
+        "@org_golang_google_protobuf//runtime/protoimpl",
+    ],
+)
+
+go_library(
+    name = "faults",
+    srcs = ["internal/faults/faults.go"],
+    importpath = GO_MODULE + "/internal/faults",
+    visibility = ["//client/go:__subpackages__"],
+)
+
+# The stubs of each service, one package per service
+_SERVICES = clientgen_services(
+    "go",
+    outs = GO_SERVICE_OUTS,
+)
+
+go_services()
+
+# The runtime, with the stubs of the KRPC service
+go_library(
+    name = "krpc",
+    srcs = glob(
+        ["*.go"],
+        exclude = ["*_test.go"],
+    ) + [":services-krpc"],
+    importpath = GO_MODULE,
+    visibility = ["//visibility:public"],
+    deps = [
+        ":faults",
+        ":schema",
+        "@org_golang_google_protobuf//encoding/protowire",
+        "@org_golang_google_protobuf//proto",
+    ],
+)
+
+# The module as a user's go command takes it, with the generated code a user cannot build. The
+# release pushes it to the krpc-go repository (tools/release/66-release-go.py).
+version = versions["go"]
+
+_MODULE = "krpc-go-%s" % readable_version(version)
+
+_MODULE_SRCS = glob(
+    [
+        "*.go",
+        "internal/**/*.go",
+    ],
+    exclude = [
+        "*_test.go",
+        # Moves the connections of the documentation examples, for the in-game tests
+        "testredirect.go",
+    ],
+) + [
+    "CHANGELOG.md",
+    "LICENSE",
+    "README.md",
+    "go.mod",
+    "go.sum",
+    ":schema-src",
+] + _SERVICES
+
+pkg_zip(
+    name = "go",
+    out = "%s.zip" % _MODULE,
+    files = _MODULE_SRCS + [":version"],
+    path_map = {"client/go/": "%s/" % _MODULE},
+    visibility = ["//visibility:public"],
+)
+
+version_file(
+    name = "version",
+    version = version,
+)
+
+go_module_test(
+    name = "module-test",
+    size = "small",
+    srcs = _MODULE_SRCS,
+    importpath = GO_MODULE,
+    packages = [":krpc"] + GO_SERVICE_LIBRARIES,
+)
+
+# The stubs of the TestService, which the client does not ship, for the tests
+go_library(
+    name = "testservice",
+    testonly = True,
+    srcs = [":services-testservice"],
+    importpath = GO_MODULE + "/testservice",
+    deps = [":krpc"],
+)
+
+# The stubs of the DeprecatedService, for the deprecation conformance tests
+go_library(
+    name = "deprecatedservice",
+    testonly = True,
+    srcs = [":services-deprecatedservice"],
+    importpath = GO_MODULE + "/deprecatedservice",
+    deps = [":krpc"],
+)
+
+# The deprecation reports for a use of each member the deprecation conformance tests name
+go_deprecation_signals(
+    name = "conformance-deprecation-signals",
+    testonly = True,
+    src = "conformance/deprecations/uses.go",
+    out = "conformance/deprecation_signals.go",
+    deps = [
+        ":conformanceservice",
+        ":deprecatedservice",
+        ":krpc",
+        ":testservice",
+    ],
+)
+
+# The conformance tests, driving the client through its testee
+protobuf_go(
+    name = "testee-schema-src",
+    src = "//client/conformance:testee.proto",
+    out = "conformance/testee/testee.pb.go",
+    importpath = GO_MODULE + "/conformance/testee",
+)
+
+go_library(
+    name = "testee-schema",
+    testonly = True,
+    srcs = [":testee-schema-src"],
+    importpath = GO_MODULE + "/conformance/testee",
+    deps = [
+        "@org_golang_google_protobuf//reflect/protoreflect",
+        "@org_golang_google_protobuf//runtime/protoimpl",
+    ],
+)
+
+go_library(
+    name = "conformanceservice",
+    testonly = True,
+    srcs = [":services-conformanceservice"],
+    importpath = GO_MODULE + "/conformanceservice",
+    deps = [
+        ":krpc",
+        ":testservice",
+    ],
+)
+
+go_binary(
+    name = "conformance-testee",
+    testonly = True,
+    # The dispatch of each service, without the stubs of the conformance services, which
+    # are packages of their own
+    srcs = glob(["conformance/*.go"]) + [":conformance-deprecation-signals"] + clientgen_dispatch(
+        out = "conformance/{snake_service}_dispatch.go",
+        language = "go",
+        services = False,
+    ),
+    deps = [
+        ":conformanceservice",
+        ":faults",
+        ":krpc",
+        ":schema",
+        ":testee-schema",
+        ":testservice",
+        "@org_golang_google_protobuf//encoding/protojson",
+        "@org_golang_google_protobuf//proto",
+    ],
+)
+
+conformance_test(
+    name = "conformance",
+    size = "medium",
+    conventions = "conformance/conventions.json",
+    expected_failures = "conformance/expected-failures.txt",
+    profiles = [
+        "core",
+        "error-types",
+        "defaults",
+        "skipped-arguments",
+        "streams",
+        "events",
+        "functions",
+        "function-types",
+        "connections",
+        "inheritance",
+        "concurrency",
+        "bound-classes",
+        "ordering",
+    ],
+    protocols = [
+        "tcpip",
+        "localsocket",
+    ],
+    tags = ["requires-network"],
+    testee = ":conformance-testee",
+    unsupported = "conformance/unsupported.txt",
+)
+
+# The native tests of the runtime. The conformance tests cover what
+# every client shares
+go_test(
+    name = "unit",
+    size = "small",
+    srcs = glob(["*_test.go"]),
+    embed = [":krpc"],
+    # The race detector needs cgo, which rules_go has no MSVC toolchain for
+    race = select({
+        "@platforms//os:windows": "off",
+        "//conditions:default": "on",
+    }),
+)
+
+go_fmt_test(
+    name = "lint",
+    size = "small",
+    srcs = glob(["**/*.go"]),
+)

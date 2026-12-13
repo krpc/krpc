@@ -24,6 +24,9 @@ The following example prints the predicted impact position of the active vessel,
 reference frame of the body it orbits:
 
 .. literalinclude:: /scripts/api/trajectories/TrajectoriesExample.{{ domain.codeext }}
+{% if domain.name == 'go' %}
+   :end-before: // The value of a call, exiting on an error
+{% endif %}
 {% endif %}
 
 .. include:: /mods.inc
