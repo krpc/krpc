@@ -20,6 +20,7 @@ LANGUAGES = {
     ".lua": "lua",
     ".js": "js",
     ".go": "go",
+    ".rs": "rust",
 }
 
 # The client guide folders, whose examples share the "client/" keys

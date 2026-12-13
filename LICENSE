@@ -1,6 +1,7 @@
 This license (LGPL v3) applies to all parts of kRPC except for the following:
 
-  - client/cpp/*, client/cnano/* and client/go/* are under the MIT license.
+  - client/cpp/*, client/cnano/*, client/go/* and client/rust/* are under the MIT
+    license.
 
   - protobuf/* is under the MIT license.
 
@@ -27,9 +28,9 @@ Why the parts are licensed this way:
     stay open. Scripts talk to the server over a connection, so the server's license
     does not extend to them.
 
-  - The C++, C-nano and Go clients are under the MIT license. They are compiled into the
-    program that uses them, often statically or into microcontroller firmware, where
-    the LGPL's relinking requirement is a burden.
+  - The C++, C-nano, Go and Rust clients are under the MIT license. They are compiled
+    into the program that uses them, often statically or into microcontroller firmware,
+    where the LGPL's relinking requirement is a burden.
 
   - The protocol schema is under the MIT license, so that anyone can implement a client
     for it under any license.

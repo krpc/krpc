@@ -2,6 +2,7 @@
 
 load("@bazel_skylib//rules:build_test.bzl", "build_test")
 load("@rules_go//go:def.bzl", "GoArchive", "GoPath", "go_path")
+load("//tools/build:package_check.bzl", "package_check", "package_check_attrs")
 
 def _gofmt_impl(ctx):
     stamp = ctx.actions.declare_file(ctx.label.name + ".stamp")
@@ -125,31 +126,25 @@ def _go_module_check_impl(ctx):
         module[src.short_path[len(root):]] = src.path
     gopath = ctx.attr.gopath[GoPath]
     prefix = ctx.attr.importpath + "/"
-    config = ctx.actions.declare_file(ctx.label.name + ".json")
-    ctx.actions.write(config, json.encode({
-        "go": sdk.go.path,
-        "module": module,
-        "packages": [
-            x.importpath
-            for x in gopath.packages
-            if (x.importpath + "/").startswith(prefix)
-        ],
-        "gopath": gopath.gopath_file.path,
-    }))
-    stamp = ctx.actions.declare_file(ctx.label.name + ".stamp")
-    ctx.actions.run(
-        executable = ctx.executable._runner,
-        arguments = [stamp.path, ctx.executable._check.path, config.path],
+    return package_check(
+        ctx,
+        config = {
+            "go": sdk.go.path,
+            "module": module,
+            "packages": [
+                x.importpath
+                for x in gopath.packages
+                if (x.importpath + "/").startswith(prefix)
+            ],
+            "gopath": gopath.gopath_file.path,
+        },
         inputs = depset(
-            [config, sdk.go, gopath.gopath_file] + ctx.files.srcs,
+            [sdk.go, gopath.gopath_file] + ctx.files.srcs,
             transitive = [sdk.srcs, sdk.tools, sdk.headers, sdk.libs],
         ),
-        tools = [ctx.attr._check[DefaultInfo].files_to_run],
-        outputs = [stamp],
         mnemonic = "GoModuleCheck",
         progress_message = "Building the Go module %s" % ctx.attr.importpath,
     )
-    return [DefaultInfo(files = depset([stamp]))]
 
 _go_module_check = rule(
     implementation = _go_module_check_impl,
@@ -157,17 +152,7 @@ _go_module_check = rule(
         "srcs": attr.label_list(allow_files = True),
         "importpath": attr.string(mandatory = True),
         "gopath": attr.label(providers = [GoPath], mandatory = True),
-        "_runner": attr.label(
-            default = Label("//tools/build:run_and_stamp"),
-            executable = True,
-            cfg = "exec",
-        ),
-        "_check": attr.label(
-            default = Label("//tools/build:check_go_module"),
-            executable = True,
-            cfg = "exec",
-        ),
-    },
+    } | package_check_attrs("//tools/build:check_go_module"),
     toolchains = ["@rules_go//go:toolchain"],
 )
 

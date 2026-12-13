@@ -25,6 +25,7 @@ from .js import JsDomain
 from .lua import LuaDomain
 from .nodes import Service, link_class_bases, without_id
 from .python import PythonDomain
+from .rust import RustDomain
 from .utils import lookup_cref
 
 
@@ -111,6 +112,7 @@ DOMAINS = {
     "js": JsDomain,
     "lua": LuaDomain,
     "python": PythonDomain,
+    "rust": RustDomain,
 }
 
 

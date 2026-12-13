@@ -18,9 +18,6 @@ import lib
 
 SITE = "https://spacedock.info"
 
-# SpaceDock asks API clients to identify themselves
-USER_AGENT = "krpc-release-tools (https://github.com/krpc/krpc)"
-
 
 def _multipart(fields, files):
     """The body and content type of a multipart/form-data request."""
@@ -61,7 +58,7 @@ class Session:
         expects. SpaceDock reports a failure as an error status with a JSON
         body naming the reason.
         """
-        headers = {"User-Agent": USER_AGENT, "Accept": "application/json"}
+        headers = {"User-Agent": lib.USER_AGENT, "Accept": "application/json"}
         body = None
         if method == "POST":
             body, headers["Content-Type"] = _multipart(fields or {}, files or {})

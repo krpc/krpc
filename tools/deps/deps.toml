@@ -7,7 +7,7 @@
 # Each [[dep]] starts with name then version, which update rewrites in place.
 #
 #   version  The pinned version. Every location renders from it.
-#   source   Where releases are listed, as kind:id. Kinds: bcr, pypi, npm, nuget, maven,
+#   source   Where releases are listed, as kind:id. Kinds: bcr, pypi, npm, crates, nuget, maven,
 #            github-release, github-tag, node, dotnet-sdk, lua, docker, and regex:URL,
 #            which takes every match of tag in the page at URL. {dep:NAME} in a source
 #            is the version of another entry.
@@ -18,7 +18,7 @@
 #            { source, version }, the version a template.
 #   hold     Why update --all skips the entry. Naming it on the command line updates it.
 #   note     Printed on update, for a step the tool does not do.
-#   regen    The lock files to regenerate after an update: pip, nuget, maven, pnpm.
+#   regen    The lock files to regenerate after an update: pip, nuget, maven, pnpm, cargo.
 #   at       The locations, each "file: text", or a table with file and text and optionally
 #            sha256 = true (the text is a URL, whose download hash replaces the sha256 of
 #            the Bazel rule or CMake FetchContent_Declare holding it), strict = false
@@ -125,6 +125,13 @@ name = "rules_nodejs"
 version = "6.7.7"
 source = "bcr:rules_nodejs"
 at = ['MODULE.bazel: bazel_dep(name = "rules_nodejs", version = "{version}")']
+
+[[dep]]
+name = "rules_rust"
+version = "0.75.0"
+source = "bcr:rules_rust"
+note = "rebase tools/build/rust/patches/rules_rust-rustdoc-test-junction.patch if it no longer applies"
+at = ['MODULE.bazel: bazel_dep(name = "rules_rust", version = "{version}")']
 
 [[dep]]
 name = "aspect_rules_js"
@@ -263,6 +270,106 @@ at = [
   "client/go/go.mod: google.golang.org/protobuf v{version}",
   { file = "client/go/go.sum", text = "google.golang.org/protobuf v{version} h1:", generated = true, strict = false },
 ]
+
+[[dep]]
+name = "rust"
+version = "1.99.1"
+source = "github-release:rust-lang/rust"
+tag = '^(\d+\.\d+\.\d+)$'
+verify = [{ source = "regex:https://raw.githubusercontent.com/bazelbuild/rules_rust/{dep:rules_rust}/rust/private/known_shas.bzl", version = "{version}", tag = '"rustc-(\d+\.\d+\.\d+)-x86_64-unknown-linux-gnu.tar.xz"' }]
+at = ['MODULE.bazel: versions = ["{version}"]']
+
+# The oldest Rust the Rust client supports, the first with the let chains of edition 2024
+[[dep]]
+name = "rust-floor"
+version = "1.88"
+hold = "the oldest supported Rust"
+at = [
+  'client/rust/Cargo.toml: rust-version = "{version}"',
+  "doc/src/rust.rst: requires Rust {version} or later",
+]
+
+[[dep]]
+name = "tokio"
+version = "1.54.1"
+source = "crates:tokio"
+below = "2"
+regen = ["cargo"]
+at = [
+  'client/rust/Cargo.toml: tokio = { version = "{version}"',
+  'client/rust/conformance/Cargo.toml: tokio = { version = "{version}"',
+]
+
+[[dep]]
+name = "prost"
+version = "0.14.6"
+source = "crates:prost"
+below = "0.15"
+verify = [{ source = "crates:prost-build", version = "{version}" }, { source = "crates:prost-types", version = "{version}" }]
+regen = ["cargo"]
+at = [
+  'client/rust/Cargo.toml: prost = "{version}"',
+  'client/rust/conformance/Cargo.toml: prost = "{version}"',
+  'tools/build/rust/Cargo.toml: prost = "{version}"',
+  'tools/build/rust/Cargo.toml: prost-build = { version = "{version}"',
+  'tools/build/rust/Cargo.toml: prost-types = "{version}"',
+]
+
+# prost-reflect, the proto3 JSON mapping of the Rust conformance testee
+[[dep]]
+name = "prost-reflect"
+version = "0.16.5"
+source = "crates:prost-reflect"
+below = "0.17"
+regen = ["cargo"]
+at = ['client/rust/conformance/Cargo.toml: prost-reflect = { version = "{version}"']
+
+[[dep]]
+name = "bitflags"
+version = "2.13.2"
+source = "crates:bitflags"
+below = "3"
+regen = ["cargo"]
+at = ['client/rust/Cargo.toml: bitflags = "{version}"']
+
+[[dep]]
+name = "futures-core"
+version = "0.3.34"
+source = "crates:futures-core"
+below = "0.4"
+regen = ["cargo"]
+at = ['client/rust/Cargo.toml: futures-core = "{version}"']
+
+[[dep]]
+name = "inventory"
+version = "0.3.25"
+source = "crates:inventory"
+below = "0.4"
+regen = ["cargo"]
+at = ['client/rust/Cargo.toml: inventory = "{version}"']
+
+[[dep]]
+name = "libc"
+version = "0.2.191"
+source = "crates:libc"
+below = "0.3"
+regen = ["cargo"]
+at = ['client/rust/Cargo.toml: libc = "{version}"']
+
+[[dep]]
+name = "socket2"
+version = "0.6.5"
+source = "crates:socket2"
+below = "0.7"
+regen = ["cargo"]
+at = ['client/rust/Cargo.toml: socket2 = "{version}"']
+
+[[dep]]
+name = "serde_json"
+version = "1.0.154"
+source = "crates:serde_json"
+regen = ["cargo"]
+at = ['client/rust/conformance/Cargo.toml: serde_json = { version = "{version}"']
 
 # The minor version, here and in the hermetic toolchain. A new major is a new buildenv
 # image, as its apt packages carry the major.
@@ -927,6 +1034,13 @@ version = "3.12.1"
 source = "pypi:sphinx-lua-ls"
 regen = ["pip"]
 at = ["tools/build/python/requirements.in: sphinx-lua-ls=={version}"]
+
+[[dep]]
+name = "sphinx-rs"
+version = "0.1.0"
+source = "pypi:sphinx-rs"
+regen = ["pip"]
+at = ["tools/build/python/requirements.in: sphinx-rs=={version}"]
 
 [[dep]]
 name = "sphinx-tabs"

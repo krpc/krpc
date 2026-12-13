@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Publishes the JavaScript client on npm, by approving the version staged by
-70-stage-npm.py.
+71-stage-npm.py.
 
 npm asks for the maintainer's 2FA in the terminal. npm refuses the approval
 with a 409 error until its automated review of the staged package finishes, a
@@ -21,7 +21,7 @@ def main():
         if not stage_id:
             raise lib.ReleaseError(
                 f"{lib.NPM_PACKAGE} {lib.VERSION} is not staged "
-                f"(run 70-stage-npm.py first)"
+                f"(run 71-stage-npm.py first)"
             )
 
         lib.banner("Publishing to npm")

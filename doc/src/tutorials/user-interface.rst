@@ -51,6 +51,11 @@ is shown while the mouse rests on the button.
          :language: go
          :end-before: // The value of a call, exiting on an error
 
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/tutorials/user-interface/UserInterface.rs
+         :language: rust
+
 .. seealso::
 
    :class:`UI` for the other elements you can add, including text input fields,

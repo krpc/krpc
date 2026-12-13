@@ -1,0 +1,190 @@
+{% macro service(x) %}{{ mark_documented(x) }}
+.. rust:struct:: {{ domain.type_name(x.name) }}
+
+{% if x.deprecated %}{{ deprecated(x) | indent }}
+
+{% endif %}
+{{ gendoc(x.documentation) | indent }}
+
+   Made with ``{{ domain.type_name(x.name) }}::new(&conn)``. A member also has a ``_call`` form, for
+   :ref:`async code <rust-client-async>` and :ref:`streams <rust-client-streams>`, and a
+   ``_call_template`` form for :ref:`server side functions <rust-client-functions>`.
+
+{% if hasdoc(x.documentation, './remarks') %}{{ remarks(x.documentation) | indent }}
+
+{% endif %}
+{% for member in x.members.values() %}
+{% if not domain.generated(member) %}{{ mark_documented(member) }}
+{% elif member.member_type == 'procedure' %}
+{{ function(member) | indent }}
+{% elif member.member_type == 'property' %}
+{{ property(member) | indent }}
+{% endif %}
+
+{% endfor %}
+{% endmacro %}
+
+{% macro class(x) %}{{ mark_documented(x) }}
+.. rust:struct:: {{ domain.type_name(x.name) }}
+
+{% if x.deprecated %}{{ deprecated(x) | indent }}
+
+{% endif %}
+{{ gendoc(x.documentation) | indent }}
+
+{% if hasdoc(x.documentation, './remarks') %}{{ remarks(x.documentation) | indent }}
+
+{% endif %}
+{% include "class-hierarchy.tmpl" %}
+{% for member in x.own_members.values() %}
+{% if not domain.generated(member) %}{{ mark_documented(member) }}
+{% elif member.member_type in ('class_method', 'class_static_method') %}
+{{ function(member) | indent }}
+{% elif member.member_type == 'class_property' %}
+{{ property(member) | indent }}
+{% endif %}
+
+{% endfor %}
+{% endmacro %}
+
+{% macro function(x) %}{{ mark_documented(x) }}
+.. rust:fn:: {{ domain.signature(x) }}
+
+{% if x.deprecated %}{{ deprecated(x) | indent }}
+
+{% endif %}
+{{ gendoc(x.documentation) | indent }}
+
+{% for p in domain.parameters(x) %}
+   :param {{ domain.parameter_name(p.name) }}:{% if hasdoc(p.documentation, './param[@name=\''+p.name+'\']') %} {{ gendoc(p.documentation, './param[@name=\''+p.name+'\']') | singleline }}{% endif %}{{ domain.default_text(p) }}
+{% endfor %}
+{% if hasdoc(x.documentation, './returns') %}{{ returns(x.documentation) | indent }}
+{% endif %}
+   {{ game_scenes(x.game_scenes) }}
+{% if x.required_mods != None %}
+   :Requires: {{ x.required_mods }}
+{% endif %}
+{% if x.multi_tick != None %}
+   :Multi-Tick: {{ x.multi_tick }}
+{% endif %}
+
+{% if hasdoc(x.documentation, './remarks') %}{{ remarks(x.documentation) | indent }}
+
+{% endif %}
+{% if x.appended != '' %}{{ x.appended | indent }}
+{% endif %}
+{% endmacro %}
+
+{% macro property(x) %}{{ mark_documented(x) }}
+.. rust:fn:: {{ domain.property_signatures(x) | join('\n' + ' ' * 11) }}
+
+{% if x.deprecated %}{{ deprecated(x) | indent }}
+
+{% endif %}
+{{ gendoc(x.documentation) | indent }}
+
+   :Property: {% if x.getter != None and x.setter != None %}Can be read or written{% elif x.getter != None %}Read-only, cannot be set{% else %}Write-only, cannot be read{% endif +%}
+{% if hasdoc(x.documentation, './returns') %}{{ returns(x.documentation) | indent }}
+{% endif %}
+   {{ game_scenes(x.game_scenes) }}
+{% if x.required_mods != None %}
+   :Requires: {{ x.required_mods }}
+{% endif %}
+{% if x.multi_tick != None %}
+   :Multi-Tick: {{ x.multi_tick }}
+{% endif %}
+
+{% if hasdoc(x.documentation, './remarks') %}{{ remarks(x.documentation) | indent }}
+
+{% endif %}
+{% if x.appended != '' %}{{ x.appended | indent }}
+{% endif %}
+{% endmacro %}
+
+{% macro enumeration(x) %}{{ mark_documented(x) }}
+{% if x.flags %}
+.. rust:struct:: {{ domain.type_name(x.name) }}
+{% else %}
+.. rust:enum:: {{ domain.type_name(x.name) }}
+{% endif %}
+
+{% if x.deprecated %}{{ deprecated(x) | indent }}
+
+{% endif %}
+{{ gendoc(x.documentation) | indent }}
+
+{% if hasdoc(x.documentation, './remarks') %}{{ remarks(x.documentation) | indent }}{% endif %}
+{% if x.flags %}   A set of :ref:`flags <rust-client-flags>`, whose constants combine with ``|``.
+
+{% endif %}
+{% for value in x.values.values() %}{{ mark_documented(value) }}
+{% if x.flags %}
+   .. rust:const:: {{ domain.enumeration_value_name(value.name, True) }}: {{ domain.type_name(x.name) }}
+{% else %}
+   .. rust:variant:: {{ domain.enumeration_value_name(value.name, False) }}
+{% endif %}
+
+{% if value.deprecated %}{{ deprecated(value) | indent(width=6) }}
+
+{% endif %}
+{{ gendoc(value.documentation) | indent(width=6) }}
+
+{% if hasdoc(value.documentation, './remarks') %}{{ remarks(value.documentation) | indent(width=6) }}{% endif %}
+{% endfor %}
+{% endmacro %}
+
+{% macro struct(x) %}{{ mark_documented(x) }}
+.. rust:struct:: {{ domain.type_name(x.name) }}
+
+{% if x.deprecated %}{{ deprecated(x) | indent }}
+
+{% endif %}
+{{ gendoc(x.documentation) | indent }}
+
+{% if hasdoc(x.documentation, './remarks') %}{{ remarks(x.documentation) | indent }}
+
+{% endif %}
+{% for field in x.fields.values() %}{{ mark_documented(field) }}
+   .. rust:field:: {{ domain.field_name(field.name) }}: {{ domain.type(field.type) }}
+
+{% if field.deprecated %}{{ deprecated(field) | indent(width=6) }}
+
+{% endif %}
+{{ gendoc(field.documentation) | indent(width=6) }}
+{% endfor %}
+{% endmacro %}
+
+{% macro exception(x) %}{{ mark_documented(x) }}
+{% if domain.has_type(x) %}
+.. rust:struct:: {{ domain.exception_type_name(x.name) }}
+{% else %}
+.. describe:: {{ x.name }}
+{% endif %}
+
+{% if x.deprecated %}{{ deprecated(x) | indent }}
+
+{% endif %}
+{{ gendoc(x.documentation) | indent }}
+
+   {{ domain.raised_as(x) }}
+
+{% if hasdoc(x.documentation, './remarks') %}{{ remarks(x.documentation) | indent }}{% endif %}
+{% endmacro %}
+
+{% macro returns(x) %}
+:returns: {{ gendoc(x, './returns') | singleline }}
+{% endmacro %}
+
+{% macro remarks(x) %}
+.. note::
+
+{{ gendoc(x, './remarks') | indent }}
+{% endmacro %}
+
+{% from "deprecated.tmpl" import deprecated with context %}
+
+{% macro game_scenes(x) %}
+{% if x != None and x != 'All' %}
+:Game Scenes: {{ x }}
+{% endif %}
+{% endmacro %}

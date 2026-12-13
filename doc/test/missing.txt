@@ -18,3 +18,5 @@ cnano user-guide/streams-and-events/*  # C-nano has no streams or events
 lua user-guide/streams-and-events/*  # Lua has no streams or events
 go user-guide/server-side-functions/FunctionStream  # The tab includes the Go guide's FunctionStream.go
 go user-guide/server-side-functions/compiled/*  # As cnano user-guide/server-side-functions/compiled/*
+rust user-guide/server-side-functions/FunctionStream  # The tab includes the Rust guide's FunctionStream.rs
+rust user-guide/server-side-functions/compiled/*  # As cnano user-guide/server-side-functions/compiled/*

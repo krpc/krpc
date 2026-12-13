@@ -21,7 +21,7 @@ class Domain(Generic[LanguageT]):
         # The services the documentation is generated from, by name
         self.services = {}
 
-    def currentmodule(self, name):
+    def currentmodule(self, name) -> str:
         self.module = name
         self.language.module = name
         return ""

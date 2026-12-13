@@ -57,6 +57,7 @@ jobs:
               //doc:compile-scripts-cnano //doc:compile-scripts-csharp
               //doc:compile-scripts-docgen //doc:compile-scripts-go
               //doc:compile-scripts-java
+              //doc:compile-scripts-rust //doc:compile-scripts-clientgen-rust
             cpp-cache: restore
           - name: test-docs-clangtidy-cnano
             test: //doc:clangtidy-cnano
@@ -97,6 +98,11 @@ jobs:
             test: //client/go:test
             artifact: client-go
             path: bazel-bin/client/go/krpc-go-*.zip
+          - name: test-client-rust
+            build: //client/rust/...
+            test: //client/rust:test
+            artifact: client-rust
+            path: bazel-bin/client/rust/krpc-rust-*.crate
           - name: test-client-http
             test: //client/http:test
           - name: test-tools
@@ -216,6 +222,9 @@ jobs:
           - name: test-client-go
             build: //client/go/...
             test: //client/go:test
+          - name: test-client-rust
+            build: //client/rust/...
+            test: //client/rust:test
           - name: test-client-http
             test: //client/http:test
           - name: test-tools
@@ -336,6 +345,9 @@ jobs:
           - name: test-client-go
             build: //client/go/...
             test: //client/go:test
+          - name: test-client-rust
+            build: //client/rust/...
+            test: //client/rust:test
           - name: test-client-http
             test: //client/http:test
           - name: test-tools

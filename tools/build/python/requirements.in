@@ -46,6 +46,7 @@ sphinx-design==0.8.0
 sphinx-go==0.1.0
 sphinx-java==1.0.0
 sphinx-lua-ls==3.12.1
+sphinx-rs==0.1.0
 sphinx-tabs==3.5.0
 sphinxcontrib-httpdomain==2.2.1
 sphinxcontrib-spelling==8.0.2

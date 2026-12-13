@@ -1,0 +1,361 @@
+load("@bazel_skylib//rules:expand_template.bzl", "expand_template")
+load("@rules_pkg//pkg:mappings.bzl", "pkg_files", "strip_prefix")
+load("@rules_pkg//pkg:tar.bzl", "pkg_tar")
+load("@rules_python//python:defs.bzl", "py_test")
+load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_clippy_test", "rust_doc_test", "rust_library", "rust_test", "rustfmt_test")
+load("//:config.bzl", "readable_version", "version_file", "versions")
+load("//tools/build:conformance.bzl", "conformance_test")
+load("//tools/build:python.bzl", "py_pyright_test", "py_ruff_test")
+load("//tools/build:rust.bzl", "rust_crate_build_test", "rust_deprecation_signals")
+load("//tools/build/protobuf:rust.bzl", "protobuf_rust")
+load("//tools/krpctools:clientgen.bzl", "clientgen_dispatch", "clientgen_services", "clientgen_test_services")
+load(":services.bzl", "RUST_FEATURES", "RUST_FEATURES_TABLE", "rust_services", "rust_stubs_crate")
+
+exports_files([
+    "CHANGELOG.md",
+    "Cargo.lock",
+    "Cargo.toml",
+    "conformance/Cargo.toml",
+    "conformance/expected-failures.txt",
+    "conformance/unsupported.txt",
+])
+
+test_suite(
+    name = "test",
+    tests = [
+        ":conformance",
+        ":conformance-async",
+        ":crate-build-test",
+        ":crate-test",
+        ":doc-test",
+        ":lint",
+        ":stream-test",
+        ":unit",
+    ],
+)
+
+protobuf_rust(
+    name = "schema-src",
+    src = "//protobuf:krpc.proto",
+    out = "src/schema.rs",
+)
+
+# The stubs of each service, as a module of the crate, and the module that declares them
+_SERVICES = clientgen_services(
+    "rust",
+    extensions = True,
+)
+
+rust_services(
+    name = "services-module",
+    out = "src/services.rs",
+)
+
+_CRATE_SRCS = glob(["src/**/*.rs"]) + _SERVICES + [
+    ":schema-src",
+    ":services-module",
+]
+
+# The crate, and the crate with the hooks the testee arms, which the published crate leaves off.
+# The tests use no service of the game, so the second leaves them out.
+[
+    rust_library(
+        name = name,
+        testonly = testonly,
+        srcs = _CRATE_SRCS,
+        crate_features = ["test-hooks"] if testonly else RUST_FEATURES,
+        crate_name = "krpc",
+        visibility = visibility,
+        deps = [
+            "@crates//:bitflags",
+            "@crates//:futures-core",
+            "@crates//:inventory",
+            "@crates//:libc",
+            "@crates//:prost",
+            "@crates//:tokio",
+        ] + select({
+            "@platforms//os:windows": ["@crates//:socket2"],
+            "//conditions:default": [],
+        }),
+    )
+    for name, testonly, visibility in [
+        (
+            "krpc",
+            False,
+            ["//visibility:public"],
+        ),
+        (
+            "krpc-test-hooks",
+            True,
+            ["//visibility:private"],
+        ),
+    ]
+]
+
+protobuf_rust(
+    name = "testee-src",
+    testonly = True,
+    src = "//client/conformance:testee.proto",
+    out = "conformance/src/testee.rs",
+    descriptors = True,
+)
+
+# The stubs of the services of the tests, which the client does not ship, and the dispatch of
+# the conformance testee, which calls them
+_DISPATCH = clientgen_dispatch(
+    out = "conformance/src/{snake_service}_dispatch.rs",
+    extensions = True,
+    language = "rust",
+    services = False,
+)
+
+rust_stubs_crate(
+    name = "test-services",
+    testonly = True,
+    dir = "test_services",
+    doc = "The stubs of the services of the tests",
+    modules = clientgen_test_services(),
+    deps = [":krpc-test-hooks"],
+)
+
+rust_deprecation_signals(
+    name = "conformance-deprecation-signals",
+    testonly = True,
+    src = "conformance/deprecation_uses.rs",
+    out = "conformance/src/deprecation_signals.rs",
+    deps = [
+        ":krpc-test-hooks",
+        ":test-services",
+    ],
+)
+
+# The testee, and the testee built to make every call through the async API
+[
+    rust_binary(
+        name = name,
+        testonly = True,
+        srcs = glob(["conformance/src/**/*.rs"]) + _DISPATCH + [
+            ":conformance-deprecation-signals",
+            ":testee-src",
+        ],
+        crate_features = features,
+        deps = [
+            ":krpc-test-hooks",
+            ":test-services",
+            "@crates//:prost",
+            "@crates//:prost-reflect",
+            "@crates//:serde_json",
+            "@crates//:tokio",
+        ],
+    )
+    for name, features in [
+        ("conformance-testee", []),
+        (
+            "conformance-testee-async",
+            ["async"],
+        ),
+    ]
+]
+
+# The crate as crates.io takes it. It holds the generated code of the protobuf messages and the
+# services, so a user's build needs neither protoc nor clientgen.
+version = versions["rust"]
+
+crate_version = readable_version(version)
+
+version_file(
+    name = "version",
+    version = version,
+)
+
+# The manifest takes the train's version in place of 0.0.0. The features of the game's services
+# take the place of a marker line.
+expand_template(
+    name = "crate-manifest",
+    out = "crate/Cargo.toml",
+    substitutions = {
+        'version = "0.0.0"': 'version = "%s"' % crate_version,
+        "# The features of the game's services": RUST_FEATURES_TABLE,
+    },
+    template = "Cargo.toml",
+)
+
+pkg_files(
+    name = "crate-files",
+    srcs = [
+        "CHANGELOG.md",
+        "LICENSE",
+        "README.md",
+        ":crate-manifest",
+    ],
+)
+
+pkg_files(
+    name = "crate-version",
+    srcs = [":version"],
+)
+
+pkg_files(
+    name = "crate-src",
+    srcs = _CRATE_SRCS,
+    strip_prefix = strip_prefix.from_pkg(),
+)
+
+_CRATE_CONTENTS = [
+    ":crate-files",
+    ":crate-src",
+]
+
+pkg_tar(
+    name = "crate",
+    srcs = _CRATE_CONTENTS + [":crate-version"],
+    extension = "tar.gz",
+    package_dir = "krpc-rust-%s" % crate_version,
+    package_file_name = "krpc-rust-%s.crate" % crate_version,
+    visibility = ["//visibility:public"],
+)
+
+# The crate without the commit VERSION.txt holds, so the test's result stays cached from one
+# commit to the next
+pkg_tar(
+    name = "crate-without-version",
+    testonly = True,
+    srcs = _CRATE_CONTENTS,
+    extension = "tar.gz",
+    package_dir = "krpc-rust-%s" % crate_version,
+    package_file_name = "crate-without-version.crate",
+)
+
+py_test(
+    name = "crate-test",
+    size = "small",
+    srcs = ["crate_test.py"],
+    args = ["$(rootpath :crate)"],
+    data = [":crate"],
+    main = "crate_test.py",
+)
+
+# Linux only, as the check gives cargo its linker through a shell script
+rust_crate_build_test(
+    name = "crate-build-test",
+    crate = ":crate-without-version",
+    crate_features = RUST_FEATURES,
+    target_compatible_with = ["@platforms//os:linux"],
+)
+
+# The native tests of the client's own API and internals. The conformance tests cover what
+# every client shares
+rust_test(
+    name = "unit",
+    size = "small",
+    crate = ":krpc",
+)
+
+# The examples in the documentation comments, which are compiled and not run
+rust_doc_test(
+    name = "doc-test",
+    size = "small",
+    crate = ":krpc",
+    crate_features = RUST_FEATURES,
+)
+
+rust_test(
+    name = "stream-test",
+    size = "small",
+    srcs = ["test/stream_test.rs"],
+    deps = [
+        ":krpc",
+        "@crates//:futures-core",
+        "@crates//:prost",
+        "@crates//:tokio",
+    ],
+)
+
+# The conformance tests through the blocking API, and through the async API. The coverage
+# table shows the shared lists.
+[
+    conformance_test(
+        name = name,
+        size = "medium",
+        conventions = "conformance/conventions.json",
+        expected_failures = "conformance/expected-failures.txt",
+        profiles = [
+            "core",
+            "error-types",
+            "defaults",
+            "skipped-arguments",
+            "streams",
+            "events",
+            "connections",
+            "inheritance",
+            "concurrency",
+            "bound-classes",
+            "functions",
+            "function-types",
+            "ordering",
+        ],
+        protocols = [
+            "tcpip",
+            "localsocket",
+        ],
+        tags = ["requires-network"],
+        testee = testee,
+        unsupported = ["conformance/unsupported.txt"] + unsupported,
+    )
+    for name, testee, unsupported in [
+        (
+            "conformance",
+            ":conformance-testee",
+            ["conformance/blocking-unsupported.txt"],
+        ),
+        ("conformance-async", ":conformance-testee-async", []),
+    ]
+]
+
+rustfmt_test(
+    name = "rustfmt",
+    size = "small",
+    # The two testees share their sources
+    targets = [
+        ":krpc",
+        ":conformance-testee",
+        ":stream-test",
+    ],
+)
+
+rust_clippy_test(
+    name = "clippy",
+    size = "small",
+    testonly = True,
+    targets = [
+        ":krpc",
+        ":krpc-test-hooks",
+        ":stream-test",
+        ":test-services",
+        ":unit",
+        ":conformance-testee",
+        ":conformance-testee-async",
+    ],
+)
+
+test_suite(
+    name = "lint",
+    tests = [
+        ":clippy",
+        ":pyright",
+        ":ruff",
+        ":rustfmt",
+    ],
+)
+
+py_ruff_test(
+    name = "ruff",
+    size = "small",
+    srcs = ["crate_test.py"],
+)
+
+py_pyright_test(
+    name = "pyright",
+    size = "small",
+    srcs = ["crate_test.py"],
+)

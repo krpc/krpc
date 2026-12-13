@@ -107,6 +107,14 @@ until it is there:
          :end-before: [/docs]
          :dedent:
 
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/user-guide/game-scenes-and-saves/ChangeScene.rs
+         :language: rust
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
 Setting the scene to ``Flight`` resumes the save's active vessel. Leaving flight saves the game
 first, unless the game cannot be saved. ``SpaceCenter.CanSave`` gives whether it can, and is false
 while the vessel accelerates or moves over the surface.
@@ -200,6 +208,14 @@ and settled:
 
       .. literalinclude:: /scripts/user-guide/game-scenes-and-saves/LaunchVessel.go
          :language: go
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/user-guide/game-scenes-and-saves/LaunchVessel.rs
+         :language: rust
          :start-after: [docs]
          :end-before: [/docs]
          :dedent:

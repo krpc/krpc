@@ -57,7 +57,7 @@ def main():
     lib.banner("Done")
     print(f"Draft created: {url}")
     print("Review it on GitHub and publish it from there.")
-    print("Next: the 6x and 7x scripts, in any order, with 71 after 70")
+    print("Next: the 6x and 7x scripts, in any order, with 72 after 71")
 
 
 if __name__ == "__main__":

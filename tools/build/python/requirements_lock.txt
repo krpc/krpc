@@ -1493,6 +1493,7 @@ sphinx==9.1.1 \
     #   sphinx-go
     #   sphinx-java
     #   sphinx-lua-ls
+    #   sphinx-rs
     #   sphinx-tabs
     #   sphinxcontrib-httpdomain
     #   sphinxcontrib-spelling
@@ -1519,6 +1520,10 @@ sphinx-java==1.0.0 \
 sphinx-lua-ls==3.12.1 \
     --hash=sha256:3f75ed8bad829d99d6a77e4045e3b53caca4d661e9b1c3aa8d19cb447c3c74b0 \
     --hash=sha256:be7dca12d3e686f1c9bab3f9caae4d11e192aa025b4c1e1fe9fdda6c8cef196e
+    # via -r tools/build/python/requirements.in
+sphinx-rs==0.1.0 \
+    --hash=sha256:d9c2a50ae5e641cbb065115f71ecacf2cca615d62fa43f4c393ebd5ed58bc1f9 \
+    --hash=sha256:fb5a5567bee5f49a9d3db0dd46c22fd27fb0f3f53f04608c3308f98eabb3c4a2
     # via -r tools/build/python/requirements.in
 sphinx-tabs==3.5.0 \
     --hash=sha256:154be49de4d5c8249ea08c5d9bf88ca8f9c31e00a178305a93cbc33e000339e5 \

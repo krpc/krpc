@@ -18,6 +18,7 @@ TARGETS = (
     "//client/js",
     "//client/lua",
     "//client/python",
+    "//client/rust:crate",
     "//tools/krpctools",
 )
 
@@ -35,6 +36,7 @@ def assets():
             "bazel-bin/client/js/krpc-js-{version}.tgz",
             "bazel-bin/client/lua/krpc-lua-{version}.zip",
             "bazel-bin/client/python/krpc-{version}-py3-none-any.whl",
+            "bazel-bin/client/rust/krpc-rust-{version}.crate",
             "bazel-bin/tools/krpctools/krpctools-{version}-py3-none-any.whl",
         )
     ]

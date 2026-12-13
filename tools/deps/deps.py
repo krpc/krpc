@@ -49,6 +49,15 @@ REGENERATORS: dict[str, tuple[list[str], list[str]]] = {
         [*PNPM, "install", "--lockfile-only"],
         [*PNPM, "update", "--lockfile-only"],
     ),
+    "cargo": (
+        ["bazel", "fetch", "@crates//..."],
+        ["bazel", "fetch", "@crates//..."],
+    ),
+}
+# The environment of a regenerator, plain and upgrade forms
+REGENERATOR_ENV: dict[str, tuple[dict[str, str], dict[str, str]]] = {
+    "maven": ({"RULES_JVM_EXTERNAL_REPIN": "1"}, {"RULES_JVM_EXTERNAL_REPIN": "1"}),
+    "cargo": ({"CARGO_BAZEL_REPIN": "1"}, {"CARGO_BAZEL_REPIN": "full"}),
 }
 
 VERSION_RE = re.compile(r"^\d+(\.\d+)*$")
@@ -363,6 +372,10 @@ PIN_FORMS: list[tuple[tuple[str, ...], re.Pattern[str]]] = [
         ("**/go.mod",),
         re.compile(r"(?m)^go \S+|^\s*(?:require\s+)?[\w.-]+\.[\w./-]+ v\d\S*"),
     ),
+    (
+        ("**/Cargo.toml",),
+        re.compile(r'(?m)^(?!version\b|edition\b)[\w-]+ = (?:\{ version = )?"\d[^"]*"'),
+    ),
     ((".bazelversion",), re.compile(r"\S+")),
     ((".bazelrc",), re.compile(r"_version=\S+")),
 ]
@@ -371,6 +384,8 @@ PIN_FORMS: list[tuple[tuple[str, ...], re.Pattern[str]]] = [
 NOT_PINS: list[tuple[str, re.Pattern[str]]] = [
     ("config.bzl", re.compile(r'(?m)^core_version = "')),  # the version of KRPC.Core
     ("tools/krpctools/pyproject.toml", re.compile(r'"krpc >= ')),  # set by the build
+    # The Rust crate's placeholder version, which the build replaces with the train's
+    ("client/rust/BUILD.bazel", re.compile(r"(?<=')version = \"0\.0\.0\"")),
     # The kRPC client release kRPC for KSA works with, and the KSA build, which is closed
     # source and has no release to check. update-ksa.py moves the KSA build.
     ("experimental/ksa/config.bzl", re.compile(r'(?m)^(client|ksa)_version = "')),
@@ -610,6 +625,10 @@ class Sources:
                 and not all(f["yanked"] for f in files)
                 and (python is None or supports_python(files, python))
             ]
+        if kind == "crates":
+            data = self.json(f"https://crates.io/api/v1/crates/{ident}/versions")
+            assert isinstance(data, dict)
+            return [v["num"] for v in data["versions"] if not v["yanked"]]
         if kind == "npm":
             data = self.json(f"https://registry.npmjs.org/{ident}")
             assert isinstance(data, dict)
@@ -835,9 +854,8 @@ def regenerate(root: Path, regens: set[str], upgrade: bool) -> None:
             command = [
                 arg.format(root=root) for arg in (upgraded if upgrade else plain)
             ]
-            env = dict(os.environ)
-            if name == "maven":
-                env["RULES_JVM_EXTERNAL_REPIN"] = "1"
+            plain_env, upgraded_env = REGENERATOR_ENV.get(name, ({}, {}))
+            env = {**os.environ, **(upgraded_env if upgrade else plain_env)}
             print(f"regenerating {name}: {' '.join(command)}")
             subprocess.run(command, cwd=root, env=env, check=True)
 

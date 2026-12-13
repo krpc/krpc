@@ -54,6 +54,10 @@ Clients
      - Goroutines, with calls in flight at once
      - Yes
      - Pre-generated
+   * - :doc:`Rust <client-design/rust>`
+     - Threaded, with an async API
+     - Yes
+     - Pre-generated
 
 Names
 -----
@@ -215,6 +219,7 @@ The case of each name in each client:
      - Lua
      - JavaScript
      - Go
+     - Rust
    * - Service
      - UpperCamel
      - UpperCamel, snake header
@@ -224,6 +229,7 @@ The case of each name in each client:
      - snake
      - lowerCamel
      - UpperCamel ``Service`` type, lower package
+     - UpperCamel, snake module
    * - Type
      - UpperCamel
      - UpperCamel
@@ -233,6 +239,7 @@ The case of each name in each client:
      - UpperCamel
      - UpperCamel
      - UpperCamel
+     - UpperCamel, an acronym as a word (``Krpc``)
    * - Procedure or method
      - UpperCamel
      - snake
@@ -242,6 +249,7 @@ The case of each name in each client:
      - snake
      - lowerCamel
      - UpperCamel
+     - snake
    * - Property
      - UpperCamel
      - snake, and ``set_`` and snake
@@ -251,6 +259,7 @@ The case of each name in each client:
      - snake
      - Accessors
      - UpperCamel, and ``Set`` and UpperCamel
+     - snake, and ``set_`` and snake
    * - Enumeration value
      - UpperCamel
      - snake
@@ -260,6 +269,7 @@ The case of each name in each client:
      - snake
      - lowerCamel
      - UpperCamel, after the enumeration's name
+     - UpperCamel, and UPPER_SNAKE for flags
    * - Structure field
      - UpperCamel, and lowerCamel constructor parameter
      - snake
@@ -269,6 +279,7 @@ The case of each name in each client:
      - snake
      - lowerCamel
      - UpperCamel
+     - snake
    * - Parameter
      - As written
      - snake
@@ -278,6 +289,7 @@ The case of each name in each client:
      - snake
      - lowerCamel
      - lowerCamel
+     - snake
    * - Exception
      - UpperCamel
      - UpperCamel
@@ -287,6 +299,7 @@ The case of each name in each client:
      - UpperCamel
      - UpperCamel
      - UpperCamel
+     - UpperCamel, ``Exception`` as ``Error``
 
 Stream and Call Forms
 ---------------------
@@ -302,6 +315,9 @@ it gets a call as a value, such as to use in an expression. The clients do this 
   extra function for each procedure. C++ adds one ending in ``_call``, which returns a typed
   ``Call<T>`` whose ``stream()`` adds the stream. C-nano has no streams, so its ``_call`` builds
   the message alone. Go adds one ending in ``Call``, which ``krpc.AddStream`` takes.
+* Rust cannot look up a method either. Its stubs add a ``_call`` form of each member, as Go does.
+  It returns the call, which async code awaits, whose ``stream()`` adds a stream, and which a
+  server side function takes.
 
 For the ``MeanAltitude`` property of a ``Flight`` object:
 
@@ -335,15 +351,18 @@ For the ``MeanAltitude`` property of a ``Flight`` object:
    * - Go
      - ``krpc.AddStream(ctx, flight.MeanAltitudeCall())``
      - ``flight.MeanAltitudeCall()``
+   * - Rust
+     - ``flight.mean_altitude_call().stream()``
+     - ``flight.mean_altitude_call()``
 
 A setter is called through its property in each client, except C#, whose expression trees cannot
 assign. C# names the property and the value with ``Connection.GetSetCall (() => control.Pitch,
 0.1f)``, and streams it with ``connection.AddSetStream (() => control.Pitch, 0.1f)``.
 
 In Python, C#, Java and JavaScript, the stream runs on the connection the method is called on,
-whichever connection the object came from. In C++, it runs on the object's client, or for a
-static method the client passed to it. Go's runs on the call's connection, which works the same
-way.
+whichever connection the object came from. In C++ and Rust, it runs on the object's client, or
+for a static method the client passed to it. Go's runs on the call's connection, which works the
+same way.
 
 Call Templates
 --------------
@@ -380,6 +399,8 @@ without a lookup at run time generates a function per member, as for the procedu
      - ``conn.getCallTemplate(Engine.prototype.getHasFuel)``
    * - Go
      - ``spacecenter.EngineHasFuelCallTemplate()``
+   * - Rust
+     - ``Engine::has_fuel_call_template()``
 
 A setter takes the same form in each client, except C#, whose design page gives the reason. A
 template is a separate function from the procedure call. A static method has no object to leave
@@ -398,8 +419,8 @@ A static method takes its connection from one place, the one its language gives 
 
 * In Python, Lua and JavaScript a class is a value. Each connection builds its own, and a static
   method runs on the connection of the service the class is reached through.
-* In C#, Java and C++ a class is a type. The connection is the static method's first argument. In
-  C-nano, every function takes the connection first.
+* In C#, Java, C++ and Rust a class is a type. The connection is the static method's first
+  argument. In C-nano, every function takes the connection first.
 * In Go a static method is a function of the service's package, named after its class, such as
   ``OrbitReferencePlaneDirection``. It takes the connection after the context.
 
@@ -414,7 +435,8 @@ of ``conn.krpc.Expression`` in Python, and shortens an expression tree that pass
 at every node. The ``Bound`` methods carry the RPC attribute of the static method, so a C# lambda
 or a Java ``addStream`` takes them as it takes a service's methods. A C++ ``Bound`` is a shorthand
 for the calls that build large expression trees. It has no ``_call`` or ``_call_template`` forms,
-which stay on the static method.
+which stay on the static method. Rust's ``bind`` returns a ``<Class>Bound`` type, with the
+``_call`` forms.
 
 .. _client-design-class-hierarchies:
 
@@ -426,9 +448,10 @@ another service. Each class also has a procedure for every instance member it in
 ``Circle_get_Name`` for the ``Name`` property ``Circle`` inherits from ``Shape``. An extension
 member of a base, added from outside the base's service, has a procedure of the base alone.
 
-* Python, C#, C++, Java, Lua and JavaScript derive each class from its base, and in Go a class
-  embeds its base. A class leaves out the members its bases declare, so an inherited member calls
-  the procedure of the class that declares it. A member matches by name, as a service cannot
+* Python, C#, C++, Java, Lua and JavaScript derive each class from its base. In Go a class
+  embeds its base, and in Rust a class wraps its base with a ``Deref`` to it. A class leaves out
+  the members its bases declare, so an inherited member calls the procedure of the class that
+  declares it. A member matches by name, as a service cannot
   override or hide a member of a base.
 * C-nano has no classes, so it keeps a function for every procedure. A function of a base class
   takes an object of a derived class, as an object is its id. The HTTP gateway does the same with
@@ -440,14 +463,14 @@ member of a base, added from outside the base's service, has a procedure of the 
 * A static method belongs to the class that declares it, and calls that class's procedure. Its
   name differs from those of the static methods of the bases, which the scanner checks.
 * A member a deprecated class inherits warns as a member of that class. Python, Lua and
-  JavaScript wrap it in the derived class. In C#, C++, Java and Go the member is the base's, so
+  JavaScript wrap it in the derived class. In C#, C++, Java, Go and Rust the member is the base's, so
   only a use of the class's name warns. C-nano warns from the function the class has for it.
 * An object returned as its base class equals the object returned as its own class.
 * An object returned as its base class is an object of its own class, as
   :ref:`communication-protocol-proxy-objects` describes. A client finds the class by its ids: Python,
   Lua and JavaScript in the service definitions, C# in the attributes of its generated classes,
-  Java through a ``ServiceLoader`` index, C++ in a registry its generated headers fill, and Go in
-  a registry its generated packages fill.
+  Java through a ``ServiceLoader`` index, C++ in a registry its generated headers fill, Go in a
+  registry its generated packages fill, and Rust in an ``inventory`` registry its stubs fill.
   C-nano has no classes, and reads the ids without using them. A class that does not derive from
   the declared class is an error, as it shows a fault in the server or the client.
 * A client skips a field of the ``Object`` message it does not know, so a later server can add
@@ -492,7 +515,8 @@ raise each. The clients name them alike:
 C++ uses these names in ``krpc::``. C# and Java end each with ``Exception`` in place of ``Error``,
 as their conventions do. Lua has no ``StreamError``, as it has no streams. C-nano returns a code
 per kind. In Go, ``RemoteError`` is an interface the other errors implement, and a program matches
-each with ``errors.As``.
+each with ``errors.As``. Rust returns one ``Error`` enum, with a variant per kind, such as
+``Error::Stream``, and ``Error::is_remote`` in place of the base.
 
 * **The base follows the generated bases.** ``RemoteError`` is named as ``RemoteObject`` and
   ``RemoteService`` are. A program catches every error of the client's own with it.
@@ -549,11 +573,14 @@ Each client signals the use of a deprecated member with the language's own mecha
    * - Go
      - A ``Deprecated:`` paragraph in the doc comment, which ``gopls`` and ``staticcheck`` report
      - A member a deprecated class inherits, which only the class's name signals
+   * - Rust
+     - ``#[deprecated]``
+     -
 
 A stream, and the call a server side function makes, use a procedure too. Python, Lua and
-JavaScript warn when the client builds the call or its call template. In C++ and C-nano, the
-``_call`` and ``_call_template`` functions carry the attribute, and in Go the ``Call`` and
-``CallTemplate`` functions carry the ``Deprecated:`` paragraph. In C#, the lambda that names the
+JavaScript warn when the client builds the call or its call template. In C++, C-nano and Rust, the
+extra functions of a member, such as ``_call``, carry the attribute, and in Go the ``Call``
+and ``CallTemplate`` functions carry the ``Deprecated:`` paragraph. In C#, the lambda that names the
 procedure warns.
 
 A member of a deprecated service, class, enumeration or structure is deprecated. A member with no
@@ -567,8 +594,8 @@ function per accessor marks each function. C# marks the property where both acce
 deprecation, and each deprecated ``get`` or ``set`` otherwise. The JavaScript modules split the
 property into ``get`` and ``set`` declarations where the accessors differ.
 
-A deprecated service is marked too: the C# extension method and service class, the C++, Java and
-Python service class, and the Go ``Service`` type and ``New`` function. The Python and Lua clients keep it out of the client's attributes, so
+A deprecated service is marked too: the C# extension method and service class, the C++, Java,
+Python and Rust service class, and the Go ``Service`` type and ``New`` function. The Python and Lua clients keep it out of the client's attributes, so
 that reading it reaches the attribute-miss hook, which warns. In JavaScript it is a getter on the
 connection, which warns.
 
@@ -587,7 +614,8 @@ C-nano treat any other message as a protocol error, including a ``stream_update`
 
 JavaScript also runs on one thread, but the socket's ``message`` event reads each message, so
 several calls can wait at once and stream updates arrive between calls. The :doc:`JavaScript page
-<client-design/js>` covers it.
+<client-design/js>` covers it. The Rust client reads in a tokio task of its own, as the :doc:`Rust
+page <client-design/rust>` describes.
 
 Threaded Clients
 ----------------
@@ -778,3 +806,4 @@ dispatcher thread, from a callback:
    client-design/lua
    client-design/js
    client-design/go
+   client-design/rust

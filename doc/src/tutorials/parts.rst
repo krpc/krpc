@@ -55,6 +55,11 @@ your Kerbals by deploying all the parachutes:
          :language: go
          :end-before: // The value of a call, exiting on an error
 
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/tutorials/parts/DeployParachutes.rs
+         :language: rust
+
 The script deploys the parachutes one call at a time, and the game can advance between the
 calls. A :ref:`server side function <server-side-functions>` deploys them all in the same
 physics tick, with a single call. Python and JavaScript compile it from a function. A C#
@@ -124,6 +129,14 @@ lambda holds no loop, so C# and the other clients build the loop with the
          :end-before: [/docs]
          :dedent:
 
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/tutorials/parts/DeployParachutesFunction.rs
+         :language: rust
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
 'Control From Here' for Docking Ports
 -------------------------------------
 
@@ -172,6 +185,11 @@ control the vessel from it:
       .. literalinclude:: /scripts/tutorials/parts/ControlFromHere.go
          :language: go
          :end-before: // The value of a call, exiting on an error
+
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/tutorials/parts/ControlFromHere.rs
+         :language: rust
 
 Combined Specific Impulse
 -------------------------
@@ -222,6 +240,11 @@ https://wiki.kerbalspaceprogram.com/wiki/Specific_impulse#Multiple_engines
       .. literalinclude:: /scripts/tutorials/parts/CombinedIsp.go
          :language: go
          :end-before: // The value of a call, exiting on an error
+
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/tutorials/parts/CombinedIsp.rs
+         :language: rust
 
 The script reads the thrust and specific impulse of each engine with separate calls, which can
 land in different physics ticks. A :ref:`server side function <server-side-functions>`
@@ -293,6 +316,14 @@ function, and the other clients build it with the
 
       .. literalinclude:: /scripts/tutorials/parts/CombinedIspFunction.go
          :language: go
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/tutorials/parts/CombinedIspFunction.rs
+         :language: rust
          :start-after: [docs]
          :end-before: [/docs]
          :dedent:

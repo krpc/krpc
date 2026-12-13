@@ -109,6 +109,12 @@ jobs:
         with:
           name: client-go
           path: artifacts/client-go/
+      - name: upload-client-rust
+        if: steps.merge-group-run.outputs.run-id
+        uses: actions/upload-artifact@v7
+        with:
+          name: client-rust
+          path: artifacts/client-rust/
       - name: upload-krpc
         if: steps.merge-group-run.outputs.run-id
         uses: actions/upload-artifact@v7

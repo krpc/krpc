@@ -8,12 +8,13 @@ tools of the step being run. This guide releases the KSP mod, the clients and th
 mod releases separately.
 
 All the credentials live in one git-ignored TOML file at the root of the repository. Copy
-`tools/release/release-credentials.toml.template` to `release-credentials.toml`, fill in every value, and `chmod 600` it; the template says what each one is and where to get it. The scripts pass these to `gh`, `twine`,
-`dotnet`, `luarocks`, `aws`, `gpg` and `npm` explicitly, so none of those tools needs to be configured
-or logged in beforehand, and whatever account they are already set up with is ignored. Git is the
-exception: pushes to `krpc/krpc`, `krpc-arduino`, `krpc-go` and your vcpkg fork use your normal git
-setup. The `krpc-arduino` and `krpc-go` clones and the vcpkg fork are reached over SSH, so they need
-an SSH key on the release account.
+`tools/release/release-credentials.toml.template` to `release-credentials.toml`, fill in every
+value, and `chmod 600` it; the template says what each one is and where to get it. The scripts pass
+these to `gh`, `twine`, `dotnet`, `luarocks`, `aws`, `gpg`, `cargo` and `npm` explicitly, so none of
+those tools needs to be configured or logged in beforehand, and whatever account they are already
+set up with is ignored. Git is the exception: pushes to `krpc/krpc`, `krpc-arduino`, `krpc-go` and
+your vcpkg fork use your normal git setup. The `krpc-arduino` and `krpc-go` clones and the vcpkg
+fork are reached over SSH, so they need an SSH key on the release account.
 
 The two vcpkg steps also need a git checkout of vcpkg pointed to by `VCPKG_ROOT` (the same one the
 client vcpkg test scripts use) and a fork of `microsoft/vcpkg` on the release account; `gh` creates
@@ -69,10 +70,11 @@ release builds, with no `-dev` marker.
    * `bazel`, `git` and `gh` are installed. A missing publish tool, such as `npm`, or a missing
      `VCPKG_ROOT`, is a warning, as only its own step needs it.
    * Every credential is present. It logs in to GitHub, luarocks.org, AWS, the Central Portal,
-     npm and SpaceDock, and imports the GPG key. The PyPI and nuget.org keys get a format check
-     only, as an upload is their only test.
-   * The version is not already on npm or Maven Central, where it cannot be published again, or a
-     tag of `krpc-arduino` or `krpc-go`. This also checks that SSH reaches both repositories.
+     crates.io, npm and SpaceDock, and imports the GPG key. The PyPI and nuget.org keys get a
+     format check only, as an upload is their only test.
+   * The version is not already on npm, Maven Central or crates.io, where it cannot be published
+     again, or a tag of `krpc-arduino` or `krpc-go`. This also checks that SSH reaches both
+     repositories.
 7. `tools/release/20-build-and-test.py` - runs the gates, `tools/gates.py --clean`, plus
    `//doc:linkcheck`, which needs network access. The gates build everything from a clean output
    tree, fail on a build log with warnings, and run every test with no cached results. Pass
@@ -96,10 +98,10 @@ release builds, with no `-dev` marker.
 ## 4. Release the mod, clients and tools
 
 Each script releases one package, and they can be run in any order, except that the npm approval
-follows the npm staging. The Python, krpctools, C#, Lua, Java, Go and JavaScript scripts build and
-re-test the component first. Each script prompts
-before publishing. Every step needs the whole credentials file, even the keys it does not use, so
-a release with a missing key stops before it publishes anything.
+follows the npm staging. The Python, krpctools, C#, Lua, Java, Go, Rust and JavaScript scripts build
+and re-test the component first. Each script prompts before publishing. Every step needs the whole
+credentials file, even the keys it does not use, so a release with a missing key stops before it
+publishes anything.
 
 11. `tools/release/60-release-python.py` - Python client to PyPI.
 12. `tools/release/61-release-krpctools.py` - krpctools to PyPI.
@@ -108,19 +110,20 @@ a release with a missing key stops before it publishes anything.
 15. `tools/release/64-release-lua.py` - Lua client archive to S3 and the rockspec to luarocks.org.
 16. `tools/release/65-release-maven.py` - Java client to Maven Central.
 17. `tools/release/66-release-go.py` - updates and tags the `krpc-go` repository, the Go client.
-18. `tools/release/67-release-vcpkg-cpp.py` - C++ client port to `microsoft/vcpkg`.
-19. `tools/release/68-release-vcpkg-cnano.py` - C-nano client port to `microsoft/vcpkg`.
-20. `tools/release/69-release-ckan.py` - confirms the mod reached CKAN.
-21. `tools/release/70-stage-npm.py` - stages the JavaScript client on npm.
-22. `tools/release/71-approve-npm.py` - publishes the staged JavaScript client.
-23. `tools/release/72-release-spacedock.py` - the mod to SpaceDock, emailing its followers.
+18. `tools/release/67-release-rust.py` - Rust client to crates.io.
+19. `tools/release/68-release-vcpkg-cpp.py` - C++ client port to `microsoft/vcpkg`.
+20. `tools/release/69-release-vcpkg-cnano.py` - C-nano client port to `microsoft/vcpkg`.
+21. `tools/release/70-release-ckan.py` - confirms the mod reached CKAN.
+22. `tools/release/71-stage-npm.py` - stages the JavaScript client on npm.
+23. `tools/release/72-approve-npm.py` - publishes the staged JavaScript client.
+24. `tools/release/73-release-spacedock.py` - the mod to SpaceDock, emailing its followers.
 
 Two steps are done by hand:
 
-24. Upload `assets/krpc-x.x.x.zip` to
+25. Upload `assets/krpc-x.x.x.zip` to
     [CurseForge](https://www.curseforge.com/kerbal/ksp-mods/krpc-control-the-game-using-c-c-java-lua-python)
     by hand, linking the changelog at `https://krpc.github.io/krpc/<version>/changelog.html`.
-25. Bump the version number on [KSP-AVC online](https://ksp-avc.cybutek.net/).
+26. Bump the version number on [KSP-AVC online](https://ksp-avc.cybutek.net/).
 
 The Arduino step builds the C-nano client and lays it out as an Arduino library. It then pushes
 the library and tags it, and the Arduino Library Manager indexes the tag. No CI job compiles the
@@ -148,6 +151,12 @@ makes [pkg.go.dev](https://pkg.go.dev/github.com/krpc/krpc-go) list it. A pushed
 as the Go checksum database keeps the hash of its contents. To withdraw a bad release, add a
 `retract` line for it to `client/go/go.mod`, and release a new patch version.
 
+The Rust step publishes the crate as `krpc-rust`, as another project has the name `krpc`. It needs
+`cargo`, which builds the package before the prompt, against the latest releases of its
+dependencies. A version on crates.io cannot be replaced. To withdraw a bad release, run
+`cargo yank krpc-rust@x.x.x`, which keeps new projects from selecting it, and release a new patch
+version.
+
 The two vcpkg steps hash the archive attached to the published GitHub release and open a pull
 request to `microsoft/vcpkg` from your fork, so run them after step 10's release has been published,
 not just drafted.
@@ -172,7 +181,7 @@ docs, so it checks that the docs workflow of the tag has published that page.
 
 ## 5. Announce the release
 
-26. `tools/release/73-announcements.py` - prints the checklist of announcements:
+27. `tools/release/74-announcements.py` - prints the checklist of announcements:
     * Update the forum release thread, and post an update notice to it.
     * Post on Discord and Reddit.
 

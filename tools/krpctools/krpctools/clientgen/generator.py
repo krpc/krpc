@@ -34,6 +34,25 @@ LanguageT = TypeVar("LanguageT", bound=Language)
 _RETURNS = re.compile(r"\s*<returns>.*?</returns>", re.DOTALL)
 
 
+# The kinds of member a procedure is
+PROCEDURE = "procedure"
+GETTER = "getter"
+SETTER = "setter"
+METHOD = "method"
+STATIC_METHOD = "static_method"
+CLASS_GETTER = "class_getter"
+CLASS_SETTER = "class_setter"
+
+
+def classify(procedure):
+    """The kind of member a call's procedure is, its class, and the member's name on the
+    server. A class's property accessor is called through an object."""
+    kind, cls = procedure["kind"], procedure["class"]
+    if cls is not None and kind in ACCESSORS:
+        kind = "class_" + kind
+    return kind, cls, procedure["member"]
+
+
 def inherit_deprecation(defs):
     """A copy of the definitions of a service, where each member of a deprecated service,
     class, enumeration or structure is deprecated. A member with no reason of its own takes

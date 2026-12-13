@@ -1,4 +1,4 @@
-.. grid:: 2 4 4 4
+.. grid:: 2 3 3 3
    :gutter: 2
 
    .. grid-item-card:: Python
@@ -62,6 +62,14 @@
       :link-type: doc
       :text-align: center
       :img-top: _static/clients/go.svg
+      :img-alt:
+      :class-card: client-card
+
+   .. grid-item-card:: Rust
+      :link: rust
+      :link-type: doc
+      :text-align: center
+      :img-top: _static/clients/rust.svg
       :img-alt:
       :class-card: client-card
 

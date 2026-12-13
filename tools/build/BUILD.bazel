@@ -59,9 +59,22 @@ py_binary(
     deps = ["@krpc_pypi//cogapp"],
 )
 
+py_library(
+    name = "package_check",
+    srcs = ["package_check.py"],
+    imports = ["."],
+)
+
 py_binary(
     name = "check_go_module",
     srcs = ["check_go_module.py"],
+    deps = [":package_check"],
+)
+
+py_binary(
+    name = "check_rust_crate",
+    srcs = ["check_rust_crate.py"],
+    deps = [":package_check"],
 )
 
 py_binary(
@@ -87,6 +100,8 @@ test_suite(
         "//tools/build/python:pyright",
         "//tools/build/python:requirements.test",
         "//tools/build/python:ruff",
+        "//tools/build/rust:clippy",
+        "//tools/build/rust:rustfmt",
     ],
 )
 

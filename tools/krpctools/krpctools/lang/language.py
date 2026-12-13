@@ -39,6 +39,16 @@ _INTEGER_EXTREMES = {
 }
 
 
+def error_name(name: str) -> str:
+    """The name of an exception of a service as an error type, for a language whose error
+    types end in Error: a trailing Exception becomes Error, and another name gains it"""
+    if name.endswith("Exception"):
+        return name.removesuffix("Exception") + "Error"
+    if name.endswith("Error"):
+        return name
+    return name + "Error"
+
+
 def special_value_name(value, typ):
     """The symbolic name of value, if it is a special value of the value type typ,
     otherwise None."""
@@ -87,6 +97,21 @@ def string_literal(text):
     return text.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n")
 
 
+# The name of each value type, as the codecs of a client and the fields of a conformance Value
+# name it
+VALUE_TYPE_NAMES = {
+    Type.DOUBLE: "double",
+    Type.FLOAT: "float",
+    Type.SINT32: "sint32",
+    Type.SINT64: "sint64",
+    Type.UINT32: "uint32",
+    Type.UINT64: "uint64",
+    Type.BOOL: "bool",
+    Type.STRING: "string",
+    Type.BYTES: "bytes",
+}
+
+
 class Language:
     # Language source for each special value, keyed by (protobuf type code, symbolic name).
     # A value with no entry is written as an ordinary literal.
@@ -128,6 +153,12 @@ class Language:
             for x in type(value).__members__.values()
             if x.value != 0 and x.value & (x.value - 1) == 0 and value.value & x.value
         ]
+
+    def array_item_type(self, typ):
+        """The type of the values of a tuple whose values share one type, which a language
+        with arrays gives as an array, or None for a tuple of mixed types"""
+        items = {self.parse_type(t) for t in typ.value_types}
+        return items.pop() if len(items) == 1 else None
 
     def parse_type(self, typ):
         raise NotImplementedError

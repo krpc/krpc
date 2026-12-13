@@ -19,4 +19,5 @@ and the `Discord server <https://discord.gg/bXuaTrj>`_.
    lua
    js
    go
+   rust
    http

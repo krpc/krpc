@@ -13,7 +13,7 @@ from krpc.types import (
 )
 from krpc.utils import lower_camel_case
 
-from .language import Language, float32_literal, string_literal
+from .language import Language, error_name, float32_literal, string_literal
 
 # The import path of the client's module, whose root package is the runtime and holds the
 # stubs of the KRPC service
@@ -35,12 +35,8 @@ def type_name(name):
 
 def exception_type_name(name):
     """The name of the error type of an exception of a service, which ends in Error as a Go
-    error type does: a trailing Exception becomes Error, and another name gains it"""
-    if name.endswith("Exception"):
-        name = name.removesuffix("Exception") + "Error"
-    elif not name.endswith("Error"):
-        name += "Error"
-    return type_name(name)
+    error type does"""
+    return type_name(error_name(name))
 
 
 def codec_name(name):
@@ -247,12 +243,6 @@ class GoLanguage(Language):
             raise RuntimeError(
                 "%s.%s has the name of the structure's %s method" % (struct, name, name)
             )
-
-    def array_item_type(self, typ):
-        """The Go type of the values of a tuple whose values share one type, which is an
-        array, or None for a tuple of mixed types"""
-        items = {self.parse_type(t) for t in typ.value_types}
-        return items.pop() if len(items) == 1 else None
 
     def array_type(self, typ):
         """The array type of a tuple whose values share one type, ignoring whether the tuple

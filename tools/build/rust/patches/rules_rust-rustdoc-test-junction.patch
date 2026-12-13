@@ -1,0 +1,11 @@
+--- a/rust/private/rustdoc/rustdoc_test_writer.rs
++++ b/rust/private/rustdoc/rustdoc_test_writer.rs
+@@ -248,7 +248,7 @@
+         // TODO: Instead of creating a symlink to mimic the behavior of
+         // --legacy_external_runfiles, this rule should be able to correctly
+         // sanitize the action args to run in a runfiles without this link.
+-        "powershell.exe -c \"if (!(Test-Path .\\external)) { New-Item -Path .\\external -ItemType SymbolicLink -Value ..\\ }\""
++        "powershell.exe -c \"if (!(Test-Path .\\external)) { New-Item -Path .\\external -ItemType Junction -Value (Resolve-Path ..\\).Path }\""
+             .to_owned(),
+         "".to_owned(),
+         format!("powershell.exe -c \"{capture}; {env_str}; {restore}; & {argv_str}\""),

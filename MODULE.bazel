@@ -220,6 +220,48 @@ go_deps = use_extension("@gazelle//:extensions.bzl", "go_deps")
 go_deps.from_file(go_work = "//:go.work")
 use_repo(go_deps, "co_honnef_go_tools", "org_golang_google_protobuf", "org_golang_x_tools")
 
+# Rust and the Rust client's crates, from its Cargo manifests and lock file. After a
+# manifest edit, regenerate the lock file:
+#   CARGO_BAZEL_REPIN=1 bazel fetch @crates//...
+bazel_dep(name = "rules_rust", version = "0.75.0")
+
+# Link external in a rustdoc test's runfiles with a directory junction, which needs no
+# administrator rights on Windows, where a symbolic link does
+single_version_override(
+    module_name = "rules_rust",
+    patch_strip = 1,
+    patches = ["//tools/build/rust/patches:rules_rust-rustdoc-test-junction.patch"],
+)
+
+rust = use_extension("@rules_rust//rust:extensions.bzl", "rust")
+rust.toolchain(
+    edition = "2024",
+    versions = ["1.99.1"],
+)
+use_repo(rust, "rust_toolchains")
+
+register_toolchains("@rust_toolchains//:all")
+
+crate = use_extension("@rules_rust//crate_universe:extensions.bzl", "crate")
+crate.from_cargo(
+    name = "crates",
+    cargo_lockfile = "//client/rust:Cargo.lock",
+    manifests = [
+        "//client/rust:Cargo.toml",
+        "//client/rust:conformance/Cargo.toml",
+        "//tools/build/rust:Cargo.toml",
+    ],
+)
+use_repo(crate, "crates")
+
+# The same packages as cargo downloads them, for the test that builds the packaged crate
+cargo_packages = use_repo_rule("//tools/build/rust:packages.bzl", "cargo_packages")
+
+cargo_packages(
+    name = "cargo_packages",
+    lockfile = "//client/rust:Cargo.lock",
+)
+
 http_archive(
     name = "com_google_googletest",
     sha256 = "6e3191c1455468b3fc35a417fb565c1c5071aee1b7e7f85e30cf48a98d37d8b5",

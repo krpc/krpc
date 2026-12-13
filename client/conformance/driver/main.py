@@ -1,7 +1,7 @@
 """Runs the conformance tests against one client.
 
   krpc-conformance --testee COMMAND [--server PATH] [--protocol PROTOCOL]
-                   [--expected-failures PATH] [--unsupported PATH] [--profiles PATH]
+                   [--expected-failures PATH]... [--unsupported PATH]... [--profiles PATH]
                    [--conventions PATH] [PYTEST ARGS]
   krpc-conformance --config CONFIG [PYTEST ARGS]
 
@@ -33,8 +33,8 @@ def main() -> int:
         help="The TestServer executable or assembly, by default the one krpctools bundles",
     )
     parser.add_argument("--protocol", default="tcpip")
-    parser.add_argument("--expected-failures", default="")
-    parser.add_argument("--unsupported", default="")
+    parser.add_argument("--expected-failures", action="append", default=[])
+    parser.add_argument("--unsupported", action="append", default=[])
     parser.add_argument("--profiles", default="")
     parser.add_argument("--conventions", default="")
     args, pytest_args = parser.parse_known_args()
@@ -72,10 +72,10 @@ def main() -> int:
         "--testee=" + args.testee,
         "--server=" + args.server,
         "--protocol=" + args.protocol,
-        "--expected-failures=" + args.expected_failures,
-        "--unsupported=" + args.unsupported,
         "--profiles=" + args.profiles,
         "--conventions=" + args.conventions,
+        *["--expected-failures=" + x for x in args.expected_failures],
+        *["--unsupported=" + x for x in args.unsupported],
     ]
     # Bazel keeps the XML of each failed attempt, which the CI flaky test report reads
     xml_output = os.environ.get("XML_OUTPUT_FILE")

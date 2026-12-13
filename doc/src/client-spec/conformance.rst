@@ -108,7 +108,8 @@ A client lists the tests its language has no way to carry out in an unsupported 
    test_objects.py::test_hash  # The language has no hash of an object
    test_calls.py::test_abandoned_id  # A thread cannot be interrupted
 
-A listed test is skipped when the testee replies with an ``UNSUPPORTED`` error. An ``UNSUPPORTED``
+Both options can be given more than once, so that two testees of one client share a list and
+add their own. A listed test is skipped when the testee replies with an ``UNSUPPORTED`` error. An ``UNSUPPORTED``
 reply in a test that is not listed fails the test, as does a listed test that runs. A limitation
 of the testee belongs in the expected failures file.
 

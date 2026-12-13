@@ -215,6 +215,7 @@ test_suite(
         "//client/js:test",
         "//client/lua:test",
         "//client/python:test",
+        "//client/rust:test",
         "//core:test",
         "//doc:test",
         "//experimental/ksa:test",

@@ -119,6 +119,7 @@ COVERAGE_CLIENTS = {
     "lua": "Lua",
     "js": "JavaScript",
     "go": "Go",
+    "rust": "Rust",
 }
 
 # The areas in the specification's page order

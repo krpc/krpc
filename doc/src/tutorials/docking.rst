@@ -26,7 +26,8 @@ whole program in your chosen language:
 :download:`Java</scripts/tutorials/docking/Docking.java>`,
 :download:`Lua</scripts/tutorials/docking/Docking.lua>`,
 :download:`JavaScript</scripts/tutorials/docking/Docking.js>`,
-:download:`Go</scripts/tutorials/docking/Docking.go>`
+:download:`Go</scripts/tutorials/docking/Docking.go>`,
+:download:`Rust</scripts/tutorials/docking/Docking.rs>`
 
 Finding the Ports
 -----------------
@@ -89,6 +90,13 @@ controlled from, and the target port is the one you set as the target. The C pro
       .. literalinclude:: /scripts/tutorials/docking/Docking.go
          :language: go
          :start-at: conn := must(krpc.Connect(ctx, krpc.Options{Name: "Docking"}))
+         :end-before: // Turn to face the target port
+
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/tutorials/docking/Docking.rs
+         :language: rust
+         :start-at: let options = krpc::Options::new().name("Docking");
          :end-before: // Turn to face the target port
 
 The script measures everything in the target port's reference frame. Its origin is at the target
@@ -160,6 +168,13 @@ The vessel is controlled from our port, so the autopilot points the port:
          :start-at: // Turn to face the target port
          :end-before: // Draw the docking axis, and a line from our port to the target
 
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/tutorials/docking/Docking.rs
+         :language: rust
+         :start-at: // Turn to face the target port
+         :end-before: // Draw the docking axis, and a line from our port to the target
+
 This also switches off SAS, as the autopilot does the steering, and switches on RCS for the
 approach.
 
@@ -228,6 +243,13 @@ the script moves its start as our port moves:
          :start-at: // Draw the docking axis, and a line from our port to the target
          :end-before: // Approach the target port along its axis
 
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/tutorials/docking/Docking.rs
+         :language: rust
+         :start-at: // Draw the docking axis, and a line from our port to the target
+         :end-before: // Approach the target port along its axis
+
 Approaching the Target
 ----------------------
 
@@ -293,6 +315,13 @@ catch each other, and our port's state changes to docking:
          :start-at: // Approach the target port along its axis
          :end-before: // Stop the thrusters, and remove the drawing
 
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/tutorials/docking/Docking.rs
+         :language: rust
+         :start-at: // Approach the target port along its axis
+         :end-before: // Stop the thrusters, and remove the drawing
+
 The script picks a goal on the axis to fly towards. While our port is more than 0.5 m off the
 axis, the goal is level with it, at least 5 m out from the target. So the vessel first moves
 sideways onto the axis. Once it is on the axis, the goal is the target port itself.
@@ -305,8 +334,8 @@ controls take a direction in the vessel's reference frame: right along its x-axi
 its y-axis, and up opposite its z-axis. So :meth:`SpaceCenter.transform_direction` converts the
 thrust from the target port's frame to the vessel's frame.
 
-The Python, C#, C++, Java and JavaScript scripts read the position and velocity from streams. The
-C and Lua clients do not support streams, so their scripts call for them on every pass.
+The Python, C#, C++, Java, JavaScript, Go and Rust scripts read the position and velocity from
+streams. The C and Lua clients do not support streams, so their scripts call for them on every pass.
 
 Finishing
 ---------
@@ -364,5 +393,11 @@ drawing:
          :language: go
          :start-at: // Stop the thrusters, and remove the drawing
          :end-before: // The value of a call, exiting on an error
+
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/tutorials/docking/Docking.rs
+         :language: rust
+         :start-at: // Stop the thrusters, and remove the drawing
 
 The two vessels are now docked together.
