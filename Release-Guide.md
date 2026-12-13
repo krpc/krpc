@@ -11,9 +11,9 @@ All the credentials live in one git-ignored TOML file at the root of the reposit
 `tools/release/release-credentials.toml.template` to `release-credentials.toml`, fill in every value, and `chmod 600` it; the template says what each one is and where to get it. The scripts pass these to `gh`, `twine`,
 `dotnet`, `luarocks`, `aws`, `gpg` and `npm` explicitly, so none of those tools needs to be configured
 or logged in beforehand, and whatever account they are already set up with is ignored. Git is the
-exception: pushes to `krpc/krpc`, `krpc-arduino` and your vcpkg fork use your normal git setup.
-The `krpc-arduino` clone and the vcpkg fork are reached over SSH, so they need an SSH key on the
-release account.
+exception: pushes to `krpc/krpc`, `krpc-arduino`, `krpc-go` and your vcpkg fork use your normal git
+setup. The `krpc-arduino` and `krpc-go` clones and the vcpkg fork are reached over SSH, so they need
+an SSH key on the release account.
 
 The two vcpkg steps also need a git checkout of vcpkg pointed to by `VCPKG_ROOT` (the same one the
 client vcpkg test scripts use) and a fork of `microsoft/vcpkg` on the release account; `gh` creates
@@ -71,7 +71,8 @@ release builds, with no `-dev` marker.
    * Every credential is present. It logs in to GitHub, luarocks.org, AWS, the Central Portal,
      npm and SpaceDock, and imports the GPG key. The PyPI and nuget.org keys get a format check
      only, as an upload is their only test.
-   * The version is not already on npm or Maven Central, where it cannot be published again.
+   * The version is not already on npm or Maven Central, where it cannot be published again, or a
+     tag of `krpc-arduino` or `krpc-go`. This also checks that SSH reaches both repositories.
 7. `tools/release/20-build-and-test.py` - runs the gates, `tools/gates.py --clean`, plus
    `//doc:linkcheck`, which needs network access. The gates build everything from a clean output
    tree, fail on a build log with warnings, and run every test with no cached results. Pass
@@ -95,7 +96,7 @@ release builds, with no `-dev` marker.
 ## 4. Release the mod, clients and tools
 
 Each script releases one package, and they can be run in any order, except that the npm approval
-follows the npm staging. The Python, krpctools, C#, Lua, Java and JavaScript scripts build and
+follows the npm staging. The Python, krpctools, C#, Lua, Java, Go and JavaScript scripts build and
 re-test the component first. Each script prompts
 before publishing. Every step needs the whole credentials file, even the keys it does not use, so
 a release with a missing key stops before it publishes anything.
@@ -106,19 +107,20 @@ a release with a missing key stops before it publishes anything.
 14. `tools/release/63-release-arduino.py` - updates and tags the `krpc-arduino` repository.
 15. `tools/release/64-release-lua.py` - Lua client archive to S3 and the rockspec to luarocks.org.
 16. `tools/release/65-release-maven.py` - Java client to Maven Central.
-17. `tools/release/67-release-vcpkg-cpp.py` - C++ client port to `microsoft/vcpkg`.
-18. `tools/release/68-release-vcpkg-cnano.py` - C-nano client port to `microsoft/vcpkg`.
-19. `tools/release/69-release-ckan.py` - confirms the mod reached CKAN.
-20. `tools/release/70-stage-npm.py` - stages the JavaScript client on npm.
-21. `tools/release/71-approve-npm.py` - publishes the staged JavaScript client.
-22. `tools/release/72-release-spacedock.py` - the mod to SpaceDock, emailing its followers.
+17. `tools/release/66-release-go.py` - updates and tags the `krpc-go` repository, the Go client.
+18. `tools/release/67-release-vcpkg-cpp.py` - C++ client port to `microsoft/vcpkg`.
+19. `tools/release/68-release-vcpkg-cnano.py` - C-nano client port to `microsoft/vcpkg`.
+20. `tools/release/69-release-ckan.py` - confirms the mod reached CKAN.
+21. `tools/release/70-stage-npm.py` - stages the JavaScript client on npm.
+22. `tools/release/71-approve-npm.py` - publishes the staged JavaScript client.
+23. `tools/release/72-release-spacedock.py` - the mod to SpaceDock, emailing its followers.
 
 Two steps are done by hand:
 
-23. Upload `assets/krpc-x.x.x.zip` to
+24. Upload `assets/krpc-x.x.x.zip` to
     [CurseForge](https://www.curseforge.com/kerbal/ksp-mods/krpc-control-the-game-using-c-c-java-lua-python)
     by hand, linking the changelog at `https://krpc.github.io/krpc/<version>/changelog.html`.
-24. Bump the version number on [KSP-AVC online](https://ksp-avc.cybutek.net/).
+25. Bump the version number on [KSP-AVC online](https://ksp-avc.cybutek.net/).
 
 The Arduino step builds the C-nano client and lays it out as an Arduino library. It then pushes
 the library and tags it, and the Arduino Library Manager indexes the tag. No CI job compiles the
@@ -139,6 +141,12 @@ The Maven Central step uploads the signed bundle to the Central Portal, which va
 publishing. The step publishes it only once validation passes and you confirm. A version on Maven
 Central cannot be removed or replaced. Declining drops the upload, so the step can be re-run. The
 step returns once publishing starts, and prints the Central Portal page to check it finishes.
+
+The Go step replaces the contents of the `krpc-go` repository with the module in
+`assets/krpc-go-x.x.x.zip`, and tags it. It then requests the version from the Go module proxy, which
+makes [pkg.go.dev](https://pkg.go.dev/github.com/krpc/krpc-go) list it. A pushed tag can never move,
+as the Go checksum database keeps the hash of its contents. To withdraw a bad release, add a
+`retract` line for it to `client/go/go.mod`, and release a new patch version.
 
 The two vcpkg steps hash the archive attached to the published GitHub release and open a pull
 request to `microsoft/vcpkg` from your fork, so run them after step 10's release has been published,
@@ -164,7 +172,7 @@ docs, so it checks that the docs workflow of the tag has published that page.
 
 ## 5. Announce the release
 
-25. `tools/release/73-announcements.py` - prints the checklist of announcements:
+26. `tools/release/73-announcements.py` - prints the checklist of announcements:
     * Update the forum release thread, and post an update notice to it.
     * Post on Discord and Reddit.
 

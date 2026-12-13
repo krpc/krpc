@@ -104,7 +104,7 @@ def run(*command, env=None, stdin=None, cwd=None):
         raise ReleaseError(f"{command[0]} failed with exit status {status.returncode}")
 
 
-def capture(*command, env=None, stdin=None, cwd=None):
+def capture(*command, env=None, stdin=None):
     """Run a command and return its standard output, stripped."""
     command = [str(argument) for argument in command]
     status = subprocess.run(
@@ -113,7 +113,6 @@ def capture(*command, env=None, stdin=None, cwd=None):
         text=True,
         input=stdin,
         env=env,
-        cwd=cwd,
         check=False,
     )
     if status.returncode != 0:
@@ -273,7 +272,8 @@ CREDENTIALS_FILE = Path(os.environ.get("CREDENTIALS_FILE", "release-credentials.
 CREDENTIALS_TEMPLATE = Path("tools/release/release-credentials.toml.template")
 
 # Every key the credentials file must define. Git is deliberately absent:
-# pushes to krpc/krpc and krpc-arduino use the normal development git setup.
+# pushes to krpc/krpc, krpc-arduino and krpc-go use the normal development git
+# setup.
 CREDENTIAL_KEYS = (
     "GITHUB_TOKEN",
     "PYPI_TOKEN_KRPC",
