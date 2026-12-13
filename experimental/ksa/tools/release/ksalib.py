@@ -8,8 +8,6 @@ as importing lib does.
 import os
 import re
 import sys
-import urllib.error
-import urllib.request
 from pathlib import Path
 
 import tomllib
@@ -125,27 +123,11 @@ def gh_environment(credentials):
     return dict(os.environ, GH_TOKEN=credentials["GITHUB_TOKEN"])
 
 
-def fetch(url):
-    """The body of a URL, or None if it is not found."""
-    request = urllib.request.Request(url, headers={"User-Agent": "krpc-release-tools"})
-    try:
-        with urllib.request.urlopen(request, timeout=30) as response:
-            return response.read().decode()
-    except urllib.error.HTTPError as exception:
-        if exception.code == 404:
-            return None
-        raise lib.ReleaseError(
-            f"could not fetch {url} ({exception.code} {exception.reason})"
-        ) from exception
-    except urllib.error.URLError as exception:
-        raise lib.ReleaseError(
-            f"could not fetch {url}: {exception.reason}"
-        ) from exception
-
-
 def listing():
     """The text of the mod's listing in the Borea content index."""
-    text = fetch(f"https://raw.githubusercontent.com/{CONTENT_INDEX}/main/{LISTING}")
+    text = lib.fetch(
+        f"https://raw.githubusercontent.com/{CONTENT_INDEX}/main/{LISTING}"
+    )
     if text is None:
         raise lib.ReleaseError(f"no {LISTING} in {CONTENT_INDEX}")
     return text

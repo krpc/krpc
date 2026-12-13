@@ -286,6 +286,7 @@ CREDENTIAL_KEYS = (
     "MAVEN_CENTRAL_PASSWORD",
     "MAVEN_GPG_KEY",
     "MAVEN_GPG_PASSPHRASE",
+    "CRATES_IO_TOKEN",
     "NPM_TOKEN",
     "SPACEDOCK_USERNAME",
     "SPACEDOCK_PASSWORD",
@@ -340,6 +341,27 @@ def load_credentials():
     if missing:
         raise ReleaseError(f"{CREDENTIALS_FILE} does not define: {' '.join(missing)}")
     return credentials
+
+
+# Some services, such as SpaceDock and crates.io, ask API clients to identify
+# themselves
+USER_AGENT = "krpc-release-tools (https://github.com/krpc/krpc)"
+
+
+def fetch(url):
+    """The body of a URL, or None if it is not found."""
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            return response.read().decode()
+    except urllib.error.HTTPError as exception:
+        if exception.code == 404:
+            return None
+        raise ReleaseError(
+            f"could not fetch {url} ({exception.code} {exception.reason})"
+        ) from exception
+    except OSError as exception:
+        raise ReleaseError(f"could not fetch {url}: {exception}") from exception
 
 
 def github_user(token):

@@ -26,7 +26,7 @@ def main():
     print(f"Watching {url}")
     deadline = time.monotonic() + POLL_MINUTES * 60
     while True:
-        text = ksalib.fetch(url)
+        text = lib.fetch(url)
         if text is not None:
             release = json.loads(text)
             lib.banner("Done")

@@ -9,6 +9,7 @@ import shutil
 from pathlib import Path
 
 import changelog
+import crates
 import lib
 import maven
 import mirror
@@ -136,7 +137,16 @@ def check_tools(report):
             report.fail(f"{tool} not found (required)")
     # Needed by the individual publish steps; missing ones only matter for the
     # steps that use them, so they warn rather than fail.
-    for tool in ("twine", "dotnet", "luarocks", "aws", "gpg", "gpgconf", "npm"):
+    for tool in (
+        "twine",
+        "dotnet",
+        "luarocks",
+        "aws",
+        "gpg",
+        "gpgconf",
+        "cargo",
+        "npm",
+    ):
         if shutil.which(tool):
             report.ok(tool)
         else:
@@ -240,13 +250,13 @@ def check_credentials(report):
         else:
             report.fail(f"{key} is not set in {lib.CREDENTIALS_FILE}")
 
-    # GitHub, luarocks.org, AWS, the Central Portal, npm and SpaceDock can all
-    # be asked whether a credential works without publishing anything, so a
-    # bad one is a failure. PyPI and nuget.org offer no such check: the only
-    # thing that exercises those keys is an upload, which cannot be undone.
-    # They get a check of the format the services issue, which catches a
-    # truncated or misplaced value but cannot tell whether the key is live, so
-    # a surprise there is a warning.
+    # GitHub, luarocks.org, AWS, the Central Portal, crates.io, npm and
+    # SpaceDock can all be asked whether a credential works without publishing
+    # anything, so a bad one is a failure. PyPI and nuget.org offer no such
+    # check: the only thing that exercises those keys is an upload, which
+    # cannot be undone. They get a check of the format the services issue,
+    # which catches a truncated or misplaced value but cannot tell whether the
+    # key is live, so a surprise there is a warning.
     if credentials.get("GITHUB_TOKEN"):
         check_github(report, credentials["GITHUB_TOKEN"])
 
@@ -276,6 +286,9 @@ def check_credentials(report):
     if all(credentials.get(key) for key in maven.CREDENTIAL_KEYS):
         check_maven(report, credentials)
 
+    if credentials.get("CRATES_IO_TOKEN"):
+        check_crates(report, credentials["CRATES_IO_TOKEN"])
+
     if credentials.get("NPM_TOKEN"):
         check_npm(report, credentials["NPM_TOKEN"])
 
@@ -293,6 +306,18 @@ def check_spacedock(report, credentials):
         report.fail(f"SPACEDOCK_*: {exception}")
         return
     report.ok("SpaceDock accepts the SPACEDOCK_* login")
+
+
+def check_crates(report, token):
+    try:
+        if crates.token_works(token):
+            report.ok("CRATES_IO_TOKEN is accepted by crates.io")
+        else:
+            report.fail("CRATES_IO_TOKEN was rejected by crates.io")
+        if crates.published():
+            report.fail(f"{crates.PACKAGE} {lib.VERSION} is already on crates.io")
+    except lib.ReleaseError as exception:
+        report.fail(str(exception))
 
 
 def check_npm(report, token):

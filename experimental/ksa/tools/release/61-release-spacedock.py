@@ -32,7 +32,7 @@ def main():
     if game_version not in session.game_versions(ksalib.SPACEDOCK_GAME):
         raise lib.ReleaseError(f"SpaceDock does not list KSA {game_version}")
     changelog = f"{ksalib.DOCS}changelog.html"
-    if f"v{ksalib.VERSION}" not in (ksalib.fetch(changelog) or ""):
+    if f"v{ksalib.VERSION}" not in (lib.fetch(changelog) or ""):
         raise lib.ReleaseError(
             f"{changelog} does not list v{ksalib.VERSION} (run 60-publish-docs.py)"
         )
