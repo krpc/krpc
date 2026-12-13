@@ -106,12 +106,12 @@ a release with a missing key stops before it publishes anything.
 14. `tools/release/63-release-arduino.py` - updates and tags the `krpc-arduino` repository.
 15. `tools/release/64-release-lua.py` - Lua client archive to S3 and the rockspec to luarocks.org.
 16. `tools/release/65-release-maven.py` - Java client to Maven Central.
-17. `tools/release/66-release-vcpkg-cpp.py` - C++ client port to `microsoft/vcpkg`.
-18. `tools/release/67-release-vcpkg-cnano.py` - C-nano client port to `microsoft/vcpkg`.
-19. `tools/release/68-release-ckan.py` - confirms the mod reached CKAN.
-20. `tools/release/69-stage-npm.py` - stages the JavaScript client on npm.
-21. `tools/release/70-approve-npm.py` - publishes the staged JavaScript client.
-22. `tools/release/71-release-spacedock.py` - the mod to SpaceDock, emailing its followers.
+17. `tools/release/67-release-vcpkg-cpp.py` - C++ client port to `microsoft/vcpkg`.
+18. `tools/release/68-release-vcpkg-cnano.py` - C-nano client port to `microsoft/vcpkg`.
+19. `tools/release/69-release-ckan.py` - confirms the mod reached CKAN.
+20. `tools/release/70-stage-npm.py` - stages the JavaScript client on npm.
+21. `tools/release/71-approve-npm.py` - publishes the staged JavaScript client.
+22. `tools/release/72-release-spacedock.py` - the mod to SpaceDock, emailing its followers.
 
 Two steps are done by hand:
 
@@ -164,7 +164,7 @@ docs, so it checks that the docs workflow of the tag has published that page.
 
 ## 5. Announce the release
 
-25. `tools/release/72-announcements.py` - prints the checklist of announcements:
+25. `tools/release/73-announcements.py` - prints the checklist of announcements:
     * Update the forum release thread, and post an update notice to it.
     * Post on Discord and Reddit.
 
