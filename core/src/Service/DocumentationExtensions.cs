@@ -90,7 +90,7 @@ namespace KRPC.Service
             document.Load (path);
             var membersNodes = document.DocumentElement.GetElementsByTagName ("members");
             if (membersNodes.Count == 0)
-                Logger.WriteLine ("Failed to load documentation for " + assemblyPath + " from " + path);
+                Logger.WriteLine ("Failed to load documentation for " + assemblyPath + " from " + path, Logger.Severity.Warning);
             return membersNodes.Item (0);
         }
 

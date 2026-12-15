@@ -102,6 +102,16 @@ namespace KRPC.Test.Mods
         }
 
         [Test]
+        public void RequiredMethodOfRuntimeType ()
+        {
+            var bind = new MemberBinder ("Mod", typeof (Base)).Require;
+            var error = Assert.Throws<ModMemberMissingException> (() => bind.Method (typeof (Func<Base, string>), "Missing"));
+            Assert.AreEqual ("Base.Missing", error.Member);
+            // The trace reaches the method that threw, below the call by reflection
+            StringAssert.Contains ("MemberBinder.Bind", error.StackTrace);
+        }
+
+        [Test]
         public void NullType ()
         {
             var bind = new MemberBinder ("Mod", (Type)null);

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Reflection;
+using System.Runtime.ExceptionServices;
 using KRPC.Mods;
 using KRPC.Utils;
 
@@ -156,7 +157,8 @@ namespace KRPC.Mods
             try {
                 return (Delegate)method.Invoke (this, new object [] { name });
             } catch (TargetInvocationException exn) {
-                throw exn.InnerException;
+                ExceptionDispatchInfo.Capture (exn.InnerException).Throw ();
+                throw;
             }
         }
 
