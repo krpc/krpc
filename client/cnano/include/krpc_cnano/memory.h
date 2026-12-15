@@ -14,7 +14,8 @@ void* krpc_malloc(size_t size);
 void* krpc_calloc(size_t num, size_t size);
 
 /* Realloc an array pointed to by ptr, from num elements to num+inc elements
- * of the given type. inc must be greater than 0. The new region of memory will be zeroed. */
+ * of the given type. inc must be greater than 0. The new region of memory will be zeroed.
+ * Returns NULL if the allocation fails, which leaves the array at ptr as it was. */
 void* krpc_recalloc(void* ptr, size_t num, size_t inc, size_t size);
 
 /* Free memory allocated on the heap */

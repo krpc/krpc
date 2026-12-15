@@ -1,50 +1,13 @@
 #include <krpc_cnano.h>
 
 #include <cstring>
-#include <deque>
 #include <iterator>
 #include <vector>
 
 #include "gtest/gtest.h"
+#include "memory_link.h"
 
 namespace {
-
-// A transport the program supplies: an in-memory link, with the bytes to read queued up front
-struct memory_link {
-  std::deque<uint8_t> incoming;
-  std::vector<uint8_t> outgoing;
-  int closes = 0;
-};
-
-krpc_error_t memory_read(uintptr_t handle, uint8_t* buf, size_t count) {
-  auto* link = reinterpret_cast<memory_link*>(handle);
-  for (size_t i = 0; i < count; i++) {
-    if (link->incoming.empty()) return KRPC_ERROR_EOF;
-    buf[i] = link->incoming.front();
-    link->incoming.pop_front();
-  }
-  return KRPC_OK;
-}
-
-krpc_error_t memory_write(uintptr_t handle, const uint8_t* buf, size_t count) {
-  auto* link = reinterpret_cast<memory_link*>(handle);
-  link->outgoing.insert(link->outgoing.end(), buf, buf + count);
-  return KRPC_OK;
-}
-
-krpc_error_t memory_close(uintptr_t handle) {
-  reinterpret_cast<memory_link*>(handle)->closes++;
-  return KRPC_OK;
-}
-
-const krpc_transport_t memory_transport = {&memory_read, &memory_write, &memory_close, false};
-
-krpc_connection_t memory_connection(memory_link* link, const krpc_transport_t* transport) {
-  krpc_connection_t connection;
-  connection.transport = transport;
-  connection.handle = reinterpret_cast<uintptr_t>(link);
-  return connection;
-}
 
 // A Message holding a connection response with status OK and protocol version 3, framed with
 // its size
@@ -58,7 +21,7 @@ const uint8_t connection_response_denied[] = {0x06, 0x2a, 0x04, 0x08, 0x05, 0x20
 TEST(test_transport, test_read_write_close) {
   memory_link link;
   link.incoming = {1, 2, 3};
-  krpc_connection_t connection = memory_connection(&link, &memory_transport);
+  krpc_connection_t connection = memory_connection(&link);
 
   uint8_t buf[3] = {0};
   ASSERT_EQ(KRPC_OK, krpc_read(connection, buf, sizeof(buf)));
@@ -83,7 +46,7 @@ TEST(test_transport, test_close_without_close_function) {
 TEST(test_transport, test_connect) {
   memory_link link;
   link.incoming.assign(std::begin(connection_response_ok), std::end(connection_response_ok));
-  krpc_connection_t connection = memory_connection(&link, &memory_transport);
+  krpc_connection_t connection = memory_connection(&link);
 
   ASSERT_EQ(KRPC_OK, krpc_connect(connection, "test"));
   ASSERT_FALSE(link.outgoing.empty());
@@ -108,8 +71,7 @@ TEST(test_transport, test_connect_failed) {
   const krpc_transport_t resumable = {&memory_read, &memory_write, &memory_close, true};
 
   memory_link closed;
-  ASSERT_EQ(KRPC_ERROR_CONNECTION,
-            krpc_connect(memory_connection(&closed, &memory_transport), "test"));
+  ASSERT_EQ(KRPC_ERROR_CONNECTION, krpc_connect(memory_connection(&closed), "test"));
   ASSERT_EQ(1, closed.closes);
 
   memory_link kept;

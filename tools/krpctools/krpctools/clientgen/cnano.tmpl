@@ -56,6 +56,7 @@ krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
 KRPC_CHECK(krpc_init_result(&_result));
 KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
 {% if return_type.ctype != 'void' %}
+krpc_error_t _error = KRPC_OK;
 if (returnValue) {
 {% if return_type.nullable and return_type.is_class %}
   if (_result.message.is_null) {
@@ -63,7 +64,7 @@ if (returnValue) {
   } else {
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_{{ return_type.name }}(&_stream, returnValue));
+    _error = krpc_decode_{{ return_type.name }}(&_stream, returnValue);
   }
 {% elif return_type.nullable %}
   if (_result.message.is_null) {
@@ -74,19 +75,21 @@ if (returnValue) {
       *returnValueIsNull = false;
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_{{ return_type.name }}(&_stream, {% if return_type.name == 'enum' %}(int*){% endif %}returnValue));
+    _error = krpc_decode_{{ return_type.name }}(&_stream, {% if return_type.name == 'enum' %}(int*){% endif %}returnValue);
   }
 {% else %}
   if (_result.message.is_null)
     KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
   pb_istream_t _stream;
   KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-  KRPC_CHECK(krpc_decode_{{ return_type.name }}(&_stream, {% if return_type.name == 'enum' %}(int*){% endif %}returnValue));
+  _error = krpc_decode_{{ return_type.name }}(&_stream, {% if return_type.name == 'enum' %}(int*){% endif %}returnValue);
 {% endif %}
 }
-{% else %}
 {% endif %}
 KRPC_CHECK(krpc_free_result(&_result));
+{% if return_type.ctype != 'void' %}
+KRPC_CHECK(_error);
+{% endif %}
 return KRPC_OK;
 {% endmacro %}
 {% macro _parameters(parameters) %}
@@ -492,11 +495,14 @@ static inline bool krpc_decode_callback_item_{{ typ.name }}(
   typedef struct State { size_t capacity; {{ typ.ctype }} * value; } State;
   State * state = (State*)(*arg);
   size_t i = state->value->size;
-  state->value->size++;
-  if (state->capacity > 0 && state->value->size > state->capacity) {
-    state->value->items = ({{ typ.value_type.ctype }}*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof({{ typ.value_type.ctype }}));
+  if (state->capacity > 0 && i == state->capacity) {
+    {{ typ.value_type.ctype }} * items = ({{ typ.value_type.ctype }}*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof({{ typ.value_type.ctype }}));
+    if (items == NULL)
+      KRPC_CALLBACK_FAIL(NO_MEMORY, "Out of memory for a {{ typ.name }}");
+    state->value->items = items;
     state->capacity += KRPC_ALLOC_BLOCK_SIZE;
   }
+  state->value->size++;
   KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_{{ typ.value_type.name }}(stream, {{ typ.value_type.structgetptr }}state->value->items[i]));
   return true;
 }
@@ -521,11 +527,14 @@ static inline bool krpc_decode_callback_entry_{{ typ.name }}(
   State * state = (State*)(*arg);
   {{ typ.ctype }} * value = state->value;
   size_t i = value->size;
-  value->size++;
-  if (state->capacity > 0 && state->value->size > state->capacity) {
-    state->value->entries = (krpc_dictionary_entry_{{ typ.key_type.name }}_{{ typ.value_type.name }}_t*)krpc_recalloc(state->value->entries, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_dictionary_entry_{{ typ.key_type.name }}_{{ typ.value_type.name }}_t));
+  if (state->capacity > 0 && i == state->capacity) {
+    krpc_dictionary_entry_{{ typ.key_type.name }}_{{ typ.value_type.name }}_t * entries = (krpc_dictionary_entry_{{ typ.key_type.name }}_{{ typ.value_type.name }}_t*)krpc_recalloc(value->entries, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_dictionary_entry_{{ typ.key_type.name }}_{{ typ.value_type.name }}_t));
+    if (entries == NULL)
+      KRPC_CALLBACK_FAIL(NO_MEMORY, "Out of memory for a {{ typ.name }}");
+    value->entries = entries;
     state->capacity += KRPC_ALLOC_BLOCK_SIZE;
   }
+  value->size++;
   krpc_schema_DictionaryEntry message = krpc_schema_DictionaryEntry_init_default;
   message.key.funcs.decode = &krpc_decode_callback_key_{{ typ.name }};
   message.key.arg = {{ typ.key_type.structgetptr }}value->entries[i].key;
@@ -572,6 +581,8 @@ static inline krpc_error_t krpc_decode_{{ typ.name }}(
   value->size = 0;
   if (value->items == NULL) {
     value->items = ({{ typ.value_type.ctype }}*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof({{ typ.value_type.ctype }}));
+    if (value->items == NULL)
+      KRPC_FAIL(NO_MEMORY, "Out of memory for a {{ typ.name }}");
     state.capacity = KRPC_ALLOC_BLOCK_SIZE;
   }
   {% if typ.kind == 'list' %}
@@ -591,6 +602,8 @@ static inline krpc_error_t krpc_decode_{{ typ.name }}(
   value->size = 0;
   if (value->entries == NULL) {
     value->entries = (krpc_dictionary_entry_{{ typ.key_type.name }}_{{ typ.value_type.name }}_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_dictionary_entry_{{ typ.key_type.name }}_{{ typ.value_type.name }}_t));
+    if (value->entries == NULL)
+      KRPC_FAIL(NO_MEMORY, "Out of memory for a {{ typ.name }}");
     state.capacity = KRPC_ALLOC_BLOCK_SIZE;
   }
   krpc_schema_Dictionary message = krpc_schema_Dictionary_init_default;

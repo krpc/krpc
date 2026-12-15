@@ -349,8 +349,9 @@ krpc_error_t krpc_disconnect(krpc_connection_t connection) {
   return KRPC_OK;
 }
 
-krpc_error_t krpc_invoke(krpc_connection_t connection, krpc_schema_ProcedureResult *result,
-                         krpc_schema_ProcedureCall *call) {
+static krpc_error_t krpc_send_and_receive(krpc_connection_t connection,
+                                          krpc_schema_ProcedureResult *result,
+                                          krpc_schema_ProcedureCall *call) {
   uint64_t id;
   krpc_clear_error_cause();
   if (krpc_session_ended) KRPC_FAIL(CONNECTION, "The connection has ended");
@@ -427,13 +428,19 @@ krpc_error_t krpc_invoke(krpc_connection_t connection, krpc_schema_ProcedureResu
     // A response holds one result, for its one call
     if (response->results_count != 1) return krpc_protocol_error(connection);
     *result = response->results[0];
-    if (result->is_null && krpc_result_has_value(result)) {
-      // The caller returns on the failure without freeing the result
-      krpc_free_result((krpc_result_t *)result->value.arg);
+    if (result->is_null && krpc_result_has_value(result))
       KRPC_FAIL(ENCODING, "A null result has a value");
-    }
     return KRPC_OK;
   }
+}
+
+krpc_error_t krpc_invoke(krpc_connection_t connection, krpc_schema_ProcedureResult *result,
+                         krpc_schema_ProcedureCall *call) {
+  krpc_error_t error = krpc_send_and_receive(connection, result, call);
+  // The caller returns on a failure without freeing the value that was decoded before it
+  if (error != KRPC_OK && krpc_result_has_value(result))
+    krpc_free_result((krpc_result_t *)result->value.arg);
+  return error;
 }
 
 static bool buffer_write_callback(pb_ostream_t *stream, const uint8_t *buf, size_t count) {
