@@ -305,3 +305,39 @@ async fn a_call_after_closing_a_lost_connection_is_closed() {
     client.close_async().await.unwrap();
     assert!(uint64(&client).await.unwrap_err().is_closed());
 }
+
+#[tokio::test(flavor = "multi_thread")]
+async fn a_close_after_a_protocol_error_sends_the_disconnect() {
+    let (mut server, client) = Server::start().await;
+    // A request larger than the socket's buffers holds the writer until the server reads it
+    let argument = schema::Argument {
+        value: vec![0; 32 << 20],
+        ..Default::default()
+    };
+    let large = call(
+        Some(&client),
+        "TestService",
+        "Large",
+        |c, d| codec::result(c, d, codec::dec_uint64),
+        [Some(Ok(argument))],
+    );
+    // A size prefix over 32 bits
+    let malformed = server
+        .socket
+        .write_all(&[0xff, 0xff, 0xff, 0xff, 0xff, 0x01]);
+    let (result, sent) = tokio::join!(large, malformed);
+    sent.unwrap();
+    assert!(!result.unwrap_err().is_closed());
+    let (closed, disconnect) = tokio::join!(client.close_async(), async {
+        read(&mut server.socket).await;
+        read(&mut server.socket).await
+    });
+    closed.unwrap();
+    let Some(Content::Disconnect(disconnect)) = disconnect.content else {
+        panic!("expected a disconnect");
+    };
+    assert_eq!(
+        disconnect.reason(),
+        schema::disconnect::Reason::MalformedMessage
+    );
+}

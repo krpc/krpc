@@ -697,9 +697,12 @@ impl Connection {
         let _ = self.inner.writes.send(Write::Shutdown);
         let reader = self.inner.reader.lock().unwrap().take();
         let writer = self.inner.writer.lock().unwrap().take();
-        for (task, wait) in [(reader, !ended), (writer, false)] {
+        // The writer ends once it has sent the disconnect, which after a failure answers a
+        // protocol error. The reader ends once the server closes, which a failure rules out.
+        let deadline = tokio::time::Instant::now() + CLOSE_WAIT;
+        for (task, wait) in [(writer, true), (reader, !ended)] {
             let Some(mut task) = task else { continue };
-            if !wait || tokio::time::timeout(CLOSE_WAIT, &mut task).await.is_err() {
+            if !wait || tokio::time::timeout_at(deadline, &mut task).await.is_err() {
                 task.abort();
                 let _ = task.await;
             }
