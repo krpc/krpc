@@ -336,6 +336,22 @@ namespace KRPC.Test
         }
 
         [Test]
+        public void ARateAppliesAfterATinyRate ()
+        {
+            var stream = new CountingStream ();
+            var id = Add (stream);
+            core.SetStreamRate (client, id, float.Epsilon);
+            Update ();
+            core.SetStreamRate (client, id, 10);
+            stream.Time = 99;
+            Update ();
+            Assert.AreEqual (1, stream.Runs);
+            stream.Time = 100;
+            Update ();
+            Assert.AreEqual (2, stream.Runs);
+        }
+
+        [Test]
         public void ARateLimitedStreamCatchesUpAtMostAFewUpdatesAfterAStall ()
         {
             var stream = new CountingStream ();

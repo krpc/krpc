@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import collections
 import copy
+import functools
 import sys
 import warnings
 from collections.abc import Callable, Iterable, Iterator, Mapping
@@ -823,6 +824,7 @@ class DynamicType:
         return getattr(cls, name)
 
 
+@functools.total_ordering
 class RemoteObject(DynamicType):
     """Base class for service-defined class types"""
 
@@ -840,23 +842,8 @@ class RemoteObject(DynamicType):
 
     def __lt__(self, other: object) -> bool:
         if not isinstance(other, RemoteObject):
-            raise NotImplementedError
+            return NotImplemented
         return self._object_id < other._object_id
-
-    def __le__(self, other: object) -> bool:
-        if not isinstance(other, RemoteObject):
-            raise NotImplementedError
-        return self._object_id <= other._object_id
-
-    def __gt__(self, other: object) -> bool:
-        if not isinstance(other, RemoteObject):
-            raise NotImplementedError
-        return self._object_id > other._object_id
-
-    def __ge__(self, other: object) -> bool:
-        if not isinstance(other, RemoteObject):
-            raise NotImplementedError
-        return self._object_id >= other._object_id
 
     def __hash__(self) -> int:
         return hash(self._object_id)

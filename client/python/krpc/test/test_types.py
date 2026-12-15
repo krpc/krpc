@@ -1,4 +1,8 @@
+from __future__ import annotations
+
+import operator
 import unittest
+from typing import TYPE_CHECKING, cast
 
 from krpc.schema.KRPC_pb2 import (
     Parameter,
@@ -9,7 +13,10 @@ from krpc.schema.KRPC_pb2 import (
     StructField,
     Type,
 )
-from krpc.types import StructType, Types, clear_type_ids
+from krpc.types import RemoteObject, StructType, Types, clear_type_ids
+
+if TYPE_CHECKING:
+    from krpc.connection import Connection
 
 
 class TestTypes(unittest.TestCase):
@@ -199,6 +206,14 @@ class TestTypes(unittest.TestCase):
         self.assertRaises(
             ValueError, types.coerce_to, [1], types.tuple_type(types.string_type)
         )
+
+    def test_order_remote_objects(self) -> None:
+        connection = cast("Connection", None)
+        first, second = RemoteObject(connection, 1), RemoteObject(connection, 2)
+        self.assertEqual([first, second], sorted([second, first]))
+        self.assertTrue(first <= second and second >= first and second > first)
+        for compare in (operator.lt, operator.le, operator.gt, operator.ge):
+            self.assertRaises(TypeError, compare, first, 1)
 
 
 if __name__ == "__main__":

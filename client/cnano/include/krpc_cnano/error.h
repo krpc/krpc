@@ -4,6 +4,11 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
+#if defined(KRPC_ERROR_CHECK_ASSERT)
+#include <assert.h>
+#elif defined(KRPC_ERROR_CHECK_EXIT)
+#include <stdlib.h>
+#endif
 #ifdef __AVR__
 #include <avr/pgmspace.h>
 #endif
