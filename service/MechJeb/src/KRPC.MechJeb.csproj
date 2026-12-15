@@ -59,6 +59,9 @@
     <Compile Include="RoverWaypoint.cs" />
     <Compile Include="SmartASS.cs" />
     <Compile Include="SmartRCS.cs" />
+    <Compile Include="StageSegment.cs" />
+    <Compile Include="StageSimulation.cs" />
+    <Compile Include="StageStats.cs" />
     <Compile Include="Autostaging.cs" />
     <Compile Include="TargetController.cs" />
     <Compile Include="ThrustLimiter.cs" />
