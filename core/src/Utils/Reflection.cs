@@ -207,7 +207,8 @@ namespace KRPC.Utils
         {
             object[] attributes = member.GetCustomAttributes (typeof(T), false);
             if (attributes.Length != 1)
-                throw new ArgumentException ("Does not have any attributes", nameof (member));
+                throw new ArgumentException (
+                    "Expected one " + typeof(T).Name + " on " + member + ", found " + attributes.Length, nameof (member));
             return (T)attributes [0];
         }
 

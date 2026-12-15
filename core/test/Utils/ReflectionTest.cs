@@ -83,6 +83,27 @@ namespace KRPC.Test.Utils
             Assert.Throws<ArgumentException> (() => Reflection.GetAttribute<KRPCServiceAttribute> (typeof(TestService.TestClass)));
         }
 
+        [AttributeUsage (AttributeTargets.Class, AllowMultiple = true)]
+        sealed class RepeatedAttribute : Attribute
+        {
+        }
+
+        [Repeated]
+        [Repeated]
+        static class TwoAttributes
+        {
+        }
+
+        [Test]
+        public void GetAttributeWrongCount ()
+        {
+            var error = Assert.Throws<ArgumentException> (() => Reflection.GetAttribute<RepeatedAttribute> (typeof(TwoAttributes)));
+            StringAssert.Contains ("Expected one RepeatedAttribute", error.Message);
+            StringAssert.Contains ("found 2", error.Message);
+            error = Assert.Throws<ArgumentException> (() => Reflection.GetAttribute<RepeatedAttribute> (typeof(TestService3)));
+            StringAssert.Contains ("found 0", error.Message);
+        }
+
         [Test]
         public void HasAttribute ()
         {
