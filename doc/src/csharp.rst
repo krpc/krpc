@@ -358,8 +358,9 @@ run. The following streams the vessel's altitude in kilometers:
 A function stream ends on an exception its function throws, just like an
 :ref:`ordinary stream <csharp-client-stream-endings>`. Unlike an ordinary stream, it also ends on
 :type:`~KRPC.Client.Services.KRPC.ObjectNotLoadedException`, thrown while the game loads or when a
-vessel unloads. The server cannot pause a function partway through, and running it again would
-repeat its effects.
+vessel unloads, and on :type:`~KRPC.Client.Services.KRPC.UnsupportedSceneException`, thrown by a
+call the current game scene does not support. The server cannot pause a function partway through,
+and running it again would repeat its effects.
 
 To keep a function running through a load, catch the exception in the function. A lambda holds a
 single expression, so build the function with the :ref:`expression API

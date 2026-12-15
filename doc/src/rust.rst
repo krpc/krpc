@@ -385,7 +385,8 @@ The stream takes the type of the function's value, as ``run`` does.
 
 A function stream ends on an exception its function throws, just like an :ref:`ordinary stream
 <rust-client-stream-endings>`. Unlike an ordinary stream, it also ends on
-``krpc::krpc::ObjectNotLoadedError``, thrown while the game loads or when a vessel unloads. The
+``krpc::krpc::ObjectNotLoadedError``, thrown while the game loads or when a vessel unloads, and on
+``krpc::krpc::UnsupportedSceneError``, thrown by a call the current game scene does not support. The
 server cannot pause a function partway through, and running it again would repeat its effects. To
 keep a function running through a load, catch the exception in the function:
 

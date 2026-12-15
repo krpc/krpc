@@ -1,7 +1,6 @@
 import unittest
 
 import krpc
-import krpc.error
 from krpctools.game.geometry import norm
 from krpctools.game.ksp import TestCase
 
@@ -26,7 +25,7 @@ class TestServerSideFunctions(TestCase):
     reach the real SpaceCenter service. The unit tests in core/test cover the expression
     algebra against mock procedures. These tests cover a function reading the vessel and
     its parts, changing them, and waiting for an operation. They also cover state kept
-    across stream updates, a handler catching a service exception, and the unnamed error
+    across stream updates, and a handler catching a service exception or the error
     of a procedure unavailable in the game scene.
     """
 
@@ -190,19 +189,19 @@ class TestServerSideFunctions(TestCase):
             self.conn.run(switch_modes),
         )
 
-    def test_a_procedure_unavailable_in_the_scene_is_an_unnamed_error(self):
+    def test_a_function_handles_a_procedure_unavailable_in_the_scene(self):
         sc = self.sc
-        with self.assertRaises(krpc.error.ServerError) as caught:
+        unsupported = self.conn.krpc.UnsupportedSceneException
+        with self.assertRaises(unsupported):
             self.conn.run(lambda: sc.editor.delta_v_altitude)
-        self.assertIs(krpc.error.ServerError, type(caught.exception))
 
-        def caught_by_a_catch_all() -> float:
+        def caught_by_name() -> float:
             try:
                 return sc.editor.delta_v_altitude
-            except Exception:
+            except unsupported:
                 return -1.0
 
-        self.assertEqual(-1.0, self.conn.run(caught_by_a_catch_all))
+        self.assertEqual(-1.0, self.conn.run(caught_by_name))
 
     def test_a_function_waits_for_an_operation(self):
         sc = self.sc
