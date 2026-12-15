@@ -24,7 +24,8 @@ namespace KRPC.Service
 
         float rate;
         float delay;
-        double due;
+        // When the last run was due
+        double scheduled;
         bool updated;
         bool ranWithNoValue;
 
@@ -75,11 +76,9 @@ namespace KRPC.Service
         /// </summary>
         public float Rate {
           set {
-              var newDelay = value == 0 ? 0 : 1000.0f / value;
-              // Count the new period from the last run, so a new rate applies at once
-              due += newDelay - delay;
+              // The next run is due a new period after the last, so a new rate applies at once
               rate = value;
-              delay = newDelay;
+              delay = value == 0 ? 0 : 1000f / value;
           }
         }
 
@@ -96,11 +95,11 @@ namespace KRPC.Service
             }
             // The first update is never rate limited, so a new stream sends its value at once
             if (updated && rate != 0) {
-                if (now < due)
+                if (now < scheduled + delay)
                     return;
-                due = Math.Max (due, now - MaxLag) + delay;
+                scheduled = Math.Max (scheduled + delay, now - MaxLag);
             } else {
-                due = now + delay;
+                scheduled = now;
             }
             updated = true;
             UpdateInternal();
