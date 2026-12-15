@@ -833,6 +833,7 @@
 <ul class="simple">
 <li><p><span class="changelog-marker breaking">Breaking</span> Remove <code class="docutils literal notranslate"><span class="pre">MJServiceException</span></code>. An invalid mode now throws <code class="docutils literal notranslate"><span class="pre">ArgumentException</span></code>, and a module or operation missing from the installed MechJeb throws the same error as any other missing member (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1435">#1435</a>)</p></li>
 <li><p>Add the base class <code class="docutils literal notranslate"><span class="pre">ComputerModule</span></code> for the modules a client can enable and disable, and the base classes <code class="docutils literal notranslate"><span class="pre">Operation</span></code> and <code class="docutils literal notranslate"><span class="pre">TimedOperation</span></code> for the maneuver planner’s operations (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1461">#1461</a>)</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">StageStats</span></code>, the delta-v, burn time, thrust and mass of each stage from MechJeb’s fuel flow simulation (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1518">#1518</a>)</p></li>
 </ul>
 </section>
 <section id="raster-prop-monitor-service">

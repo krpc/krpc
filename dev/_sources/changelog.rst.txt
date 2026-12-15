@@ -299,6 +299,7 @@ MechJeb service
 
 * :breaking:`Breaking` Remove ``MJServiceException``. An invalid mode now throws ``ArgumentException``, and a module or operation missing from the installed MechJeb throws the same error as any other missing member (:issue:`1435`)
 * Add the base class ``ComputerModule`` for the modules a client can enable and disable, and the base classes ``Operation`` and ``TimedOperation`` for the maneuver planner's operations (:issue:`1461`)
+* Add ``StageStats``, the delta-v, burn time, thrust and mass of each stage from MechJeb's fuel flow simulation (:issue:`1518`)
 
 
 Raster Prop Monitor service

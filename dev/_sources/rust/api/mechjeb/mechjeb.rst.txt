@@ -110,6 +110,20 @@ Service
       :Property: Read-only, cannot be set
       :Game Scenes: Flight
 
+   .. rust:fn:: stage_stats(&self) -> krpc::Result<StageStats>
+
+      The delta-v, burn time, thrust and mass of the vessel's stages.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         Waits for a simulation that starts after the call, so the result includes any change
+         made before it, such as staging. MechJeb starts a simulation at most every 0.1 seconds.
+
    .. rust:fn:: target_controller(&self) -> krpc::Result<TargetController>
 
       The target controller, which holds MechJeb's target.

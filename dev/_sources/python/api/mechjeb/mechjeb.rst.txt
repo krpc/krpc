@@ -172,6 +172,24 @@ This service provides functionality to interact with MechJeb 2.
 
 
 
+.. attribute:: stage_stats
+
+   The delta-v, burn time, thrust and mass of the vessel's stages.
+
+   :Attribute: Read-only, cannot be set
+   :rtype: :class:`StageStats`
+   :Game Scenes: Flight
+
+   :Multi-Tick: May take more than one game update to complete.
+
+   .. note::
+
+      Waits for a simulation that starts after the call, so the result includes any change
+      made before it, such as staging. MechJeb starts a simulation at most every 0.1 seconds.
+
+
+
+
 .. attribute:: target_controller
 
    The target controller, which holds MechJeb's target.
