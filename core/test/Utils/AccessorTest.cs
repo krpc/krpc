@@ -225,6 +225,12 @@ namespace KRPC.Test.Utils
         }
 
         [Test]
+        public void GetterFromBoxedStruct ()
+        {
+            Assert.AreEqual (0, Accessor.Getter<object, int> (typeof (Pair), "First") (new Pair ()));
+        }
+
+        [Test]
         public void ReadOnlySetterFromObject ()
         {
             var obj = new Base ();
