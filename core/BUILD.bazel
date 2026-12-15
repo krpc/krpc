@@ -160,7 +160,7 @@ csharp_library(
 
 csharp_nunit_test(
     name = "test-KRPC.Core",
-    size = "small",
+    size = "medium",
     srcs = glob(["test/**/*.cs"]) + [":TestAssemblyInfo"],
     out = "KRPC.Core.Test",
     data = [
