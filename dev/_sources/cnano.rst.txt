@@ -299,7 +299,8 @@ Initialize a string to ``NULL``, bytes to :macro:`KRPC_BYTES_NULL` and a collect
 :macro:`KRPC_NULL_LIST`, :macro:`KRPC_NULL_SET` or :macro:`KRPC_NULL_DICTIONARY` before each
 call. Free it with :func:`krpc_free`, :macro:`KRPC_FREE_BYTES`, :macro:`KRPC_FREE_LIST`,
 :macro:`KRPC_FREE_SET` or :macro:`KRPC_FREE_DICTIONARY` when you are done with it. Free the
-strings and collections a collection holds before freeing the collection.
+strings and collections a collection holds before freeing the collection. Free it after a failed
+call too, as a call that fails part way through decoding a collection leaves what it decoded.
 
 Handling Errors
 ---------------
@@ -763,7 +764,8 @@ Client API Reference
 .. function:: void * krpc_recalloc(void * ptr, size_t num, size_t inc, size_t size)
 
    Grows the array *ptr* from *num* to *num* + *inc* elements of *size* bytes, and zeroes the new
-   elements. *inc* must be greater than zero.
+   elements. *inc* must be greater than zero. Returns ``NULL`` if the allocation fails, which
+   leaves *ptr* as it was.
 
 .. function:: krpc_error_t krpc_read(krpc_connection_t connection, uint8_t * buf, size_t count)
 

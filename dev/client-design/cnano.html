@@ -739,7 +739,7 @@ replaces.</p>
 </tr>
 <tr class="row-even"><td><p>A result’s encoded value</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">krpc_malloc</span></code>, once per call with a value</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">krpc_free_result</span></code> in the stub</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">krpc_free_result</span></code> in the stub, or <code class="docutils literal notranslate"><span class="pre">krpc_invoke</span></code> when the call fails</p></td>
 </tr>
 <tr class="row-odd"><td><p>A returned string</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">krpc_malloc</span></code>, when the caller’s pointer is <code class="docutils literal notranslate"><span class="pre">NULL</span></code></p></td>

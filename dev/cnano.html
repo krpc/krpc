@@ -2466,7 +2466,8 @@ Initialize a string to <code class="docutils literal notranslate"><span class="p
 <a class="reference internal" href="#c.KRPC_NULL_LIST" title="KRPC_NULL_LIST"><code class="xref c c-macro docutils literal notranslate"><span class="pre">KRPC_NULL_LIST</span></code></a>, <code class="xref c c-macro docutils literal notranslate"><span class="pre">KRPC_NULL_SET</span></code> or <code class="xref c c-macro docutils literal notranslate"><span class="pre">KRPC_NULL_DICTIONARY</span></code> before each
 call. Free it with <a class="reference internal" href="#c.krpc_free" title="krpc_free"><code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_free()</span></code></a>, <a class="reference internal" href="#c.KRPC_FREE_BYTES" title="KRPC_FREE_BYTES"><code class="xref c c-macro docutils literal notranslate"><span class="pre">KRPC_FREE_BYTES</span></code></a>, <a class="reference internal" href="#c.KRPC_FREE_LIST" title="KRPC_FREE_LIST"><code class="xref c c-macro docutils literal notranslate"><span class="pre">KRPC_FREE_LIST</span></code></a>,
 <code class="xref c c-macro docutils literal notranslate"><span class="pre">KRPC_FREE_SET</span></code> or <code class="xref c c-macro docutils literal notranslate"><span class="pre">KRPC_FREE_DICTIONARY</span></code> when you are done with it. Free the
-strings and collections a collection holds before freeing the collection.</p>
+strings and collections a collection holds before freeing the collection. Free it after a failed
+call too, as a call that fails part way through decoding a collection leaves what it decoded.</p>
 </section>
 <section id="handling-errors">
 <h2>Handling Errors<a class="headerlink" href="#handling-errors" title="Link to this heading">#</a></h2>
@@ -3165,7 +3166,8 @@ decodes with these functions. Define <code class="docutils literal notranslate">
 <dt class="sig sig-object c" id="c.krpc_recalloc">
 <span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">krpc_recalloc</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">ptr</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n"><span class="pre">num</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n"><span class="pre">inc</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n"><span class="pre">size</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.krpc_recalloc" title="Link to this definition">#</a><br /></dt>
 <dd><p>Grows the array <em>ptr</em> from <em>num</em> to <em>num</em> + <em>inc</em> elements of <em>size</em> bytes, and zeroes the new
-elements. <em>inc</em> must be greater than zero.</p>
+elements. <em>inc</em> must be greater than zero. Returns <code class="docutils literal notranslate"><span class="pre">NULL</span></code> if the allocation fails, which
+leaves <em>ptr</em> as it was.</p>
 </dd></dl>
 
 <dl class="c function">
