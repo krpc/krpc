@@ -722,6 +722,7 @@
 <li><p><span class="changelog-marker deprecated">Deprecated</span> Rename the <code class="docutils literal notranslate"><span class="pre">RequiresMod</span></code> attribute to <code class="docutils literal notranslate"><span class="pre">KRPCRequiresMod</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1494">#1494</a>)</p></li>
 <li><p>Add the <code class="docutils literal notranslate"><span class="pre">KRPCNotStreamable</span></code> attribute, which marks a procedure, method or property that a stream cannot call (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1495">#1495</a>)</p></li>
 <li><p>Report whether a stream can call a procedure, as <code class="docutils literal notranslate"><span class="pre">NotStreamable</span></code> in <code class="docutils literal notranslate"><span class="pre">KRPC.Services</span></code> and in the service definitions (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1495">#1495</a>)</p></li>
+<li><p>Fix rate limiting of a stream whose rate was once set close to zero (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1514">#1514</a>)</p></li>
 </ul>
 </section>
 <section id="spacecenter-service">
@@ -868,6 +869,7 @@
 <li><p>Build the library optimized, as a Release build, when CMake is given no build type (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1442">#1442</a>)</p></li>
 <li><p><span class="changelog-marker breaking">Breaking</span> Use protocol version 3, so the client fails to connect to an earlier server (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
 <li><p><span class="changelog-marker breaking">Breaking</span> Regenerate the headers of other services, which send an object as an <code class="docutils literal notranslate"><span class="pre">Object</span></code> message (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
+<li><p>Fix a build error with <code class="docutils literal notranslate"><span class="pre">KRPC_ERROR_CHECK_ASSERT</span></code> or <code class="docutils literal notranslate"><span class="pre">KRPC_ERROR_CHECK_EXIT</span></code> defined and no include of <code class="docutils literal notranslate"><span class="pre">assert.h</span></code> or <code class="docutils literal notranslate"><span class="pre">stdlib.h</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1514">#1514</a>)</p></li>
 </ul>
 </section>
 <section id="c-client">
@@ -1044,6 +1046,7 @@
 <li><p>Fix a stream value that arrives during a callback’s first call being dropped when the stream ends soon after (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1503">#1503</a>)</p></li>
 <li><p>Fix closing a connection on macOS hanging while streams are open (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1503">#1503</a>)</p></li>
 <li><p>Fix a wait on a stream skipping a value when values arrive quickly (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1503">#1503</a>)</p></li>
+<li><p>Raise <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> when ordering a remote object against another type, in place of <code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1514">#1514</a>)</p></li>
 </ul>
 </section>
 <section id="rust-client">
