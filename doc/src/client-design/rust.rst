@@ -105,9 +105,11 @@ Lifetime
 * The connection closes on ``close()``, on a connection failure, or when its last handle is
   dropped. Dropping the state drops the writer's channel, and the writer shuts the socket down.
 * ``close()`` fails the waiting calls at once, as the server can answer them before it reads the
-  ``disconnect``. It then queues the ``disconnect`` and a shutdown of the socket, and waits up to a
-  second for the server to close it. A write blocked on a full send buffer leaves the wait to time
-  out. A second ``close()`` does nothing.
+  ``disconnect``. It then queues the ``disconnect`` and a shutdown of the socket. It waits up to a
+  second for the writer task to send them, and for the server to close the socket. A write blocked
+  on a full send buffer leaves the wait to time out. A second ``close()`` does nothing.
+* ``close()`` after a failure waits for the writer task alone, which sends the ``disconnect``
+  that answers a protocol error.
 * After a close or a failure, the state holds the error. Each waiting call and each later call
   returns it, and each stream ends with it.
 * The tasks run on the connection's own thread for ``connect``, and on the caller's runtime for
