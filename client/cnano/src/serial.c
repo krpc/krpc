@@ -3,6 +3,7 @@
 
 #if defined(KRPC_PLATFORM_POSIX)
 
+#include <errno.h>
 #include <fcntl.h>
 #include <stdint.h>
 #include <unistd.h>
@@ -12,6 +13,8 @@ static krpc_error_t krpc_serial_read(uintptr_t handle, uint8_t* buf, size_t coun
   while (total < count) {
     ssize_t result = read((int)handle, buf + total, count - total);
     if (result == -1) {
+      // A signal interrupted the read, which resumes where it stopped
+      if (errno == EINTR) continue;
       krpc_set_system_error_cause();
       return KRPC_ERROR_IO;
     } else if (result == 0) {
@@ -24,12 +27,20 @@ static krpc_error_t krpc_serial_read(uintptr_t handle, uint8_t* buf, size_t coun
 }
 
 static krpc_error_t krpc_serial_write(uintptr_t handle, const uint8_t* buf, size_t count) {
-  ssize_t result = write((int)handle, buf, count);
-  if (result < 0) {
-    krpc_set_system_error_cause();
-    return KRPC_ERROR_IO;
+  size_t total = 0;
+  while (total < count) {
+    ssize_t result = write((int)handle, buf + total, count - total);
+    if (result == -1) {
+      if (errno == EINTR) continue;
+      krpc_set_system_error_cause();
+      return KRPC_ERROR_IO;
+    } else if (result == 0) {
+      KRPC_TRANSPORT_FAIL(IO, "Write failed");
+    } else {
+      // A signal can end a write part way through
+      total += result;
+    }
   }
-  if ((size_t)result != count) KRPC_TRANSPORT_FAIL(IO, "Write failed");
   return KRPC_OK;
 }
 
