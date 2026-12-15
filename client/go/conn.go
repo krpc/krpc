@@ -3,7 +3,6 @@ package krpc
 import (
 	"bytes"
 	"context"
-	"encoding/binary"
 	"errors"
 	"fmt"
 	"io"
@@ -32,6 +31,9 @@ const closeWaitLimit = time.Second
 
 // The size limit of a message, as the size prefix is a 32-bit value
 const maxMessageSize = 1<<32 - 1
+
+// The most bytes a size prefix takes
+const maxPrefixLength = 5
 
 // Opens the socket of a connection. The in-game tests of the documentation examples replace it,
 // in a build with the krpc_test_redirect tag.
@@ -274,15 +276,9 @@ func (e *protocolFailure) Error() string { return e.message }
 // timeout, when it is positive.
 func readMessage(conn net.Conn, stallTimeout time.Duration) (*schema.Message, error) {
 	r := &stallReader{conn: conn, stallTimeout: stallTimeout}
-	size, err := binary.ReadUvarint(r)
+	size, err := readSize(r)
 	if err != nil {
-		if r.err != nil {
-			return nil, r.err
-		}
-		return nil, &protocolFailure{schema.Disconnect_MALFORMED_MESSAGE, "malformed message size"}
-	}
-	if size > maxMessageSize {
-		return nil, &protocolFailure{schema.Disconnect_MALFORMED_MESSAGE, "message size over 32 bits"}
+		return nil, err
 	}
 	// The buffer grows as the message arrives, so a corrupt size allocates no more than the
 	// bytes the connection gives
@@ -303,13 +299,30 @@ func readMessage(conn net.Conn, stallTimeout time.Duration) (*schema.Message, er
 	return message, nil
 }
 
+// Reads the size prefix of a message, a varint of a 32-bit value
+func readSize(r io.ByteReader) (uint64, error) {
+	var size uint64
+	for i := 0; i < maxPrefixLength; i++ {
+		b, err := r.ReadByte()
+		if err != nil {
+			return 0, err
+		}
+		size |= uint64(b&0x7f) << (7 * i)
+		if b&0x80 == 0 {
+			if size > maxMessageSize {
+				return 0, &protocolFailure{schema.Disconnect_MALFORMED_MESSAGE, "message size over 32 bits"}
+			}
+			return size, nil
+		}
+	}
+	return 0, &protocolFailure{schema.Disconnect_MALFORMED_MESSAGE, "malformed message size"}
+}
+
 // Reads the bytes of one message, with the stall timeout from its first byte
 type stallReader struct {
 	conn         net.Conn
 	stallTimeout time.Duration
 	started      bool
-	// The last error from the connection
-	err error
 }
 
 var errStall = &protocolFailure{schema.Disconnect_TIMEOUT, "a message stalled partway"}
@@ -329,7 +342,6 @@ func (r *stallReader) Read(p []byte) (int, error) {
 		} else if r.started && err == io.EOF {
 			err = io.ErrUnexpectedEOF
 		}
-		r.err = err
 	}
 	return n, err
 }

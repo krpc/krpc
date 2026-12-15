@@ -225,8 +225,9 @@ OK = KRPC.Message(
 )
 
 
-# A size prefix that has not ended within five bytes, the most a uint32 takes
-MALFORMED_SIZE = b"\xff\xff\xff\xff\xff\x01"
+# A size prefix that has not ended within five bytes, the most a uint32 takes. No sixth byte
+# follows, so a client that reads on waits for it.
+MALFORMED_SIZE = b"\xff\xff\xff\xff\xff"
 
 
 # The handshake timeout a resuming client is given, above the server's stall timeout
@@ -789,6 +790,39 @@ def test_malformed_size(client, server, scripted_server):
         "MALFORMED_MESSAGE",
         framed=False,
     )
+
+
+# The first prefix ends at its sixth byte, at a size of zero, so a client that checks only the
+# size takes it for a whole message. The second does not end, so the client cannot wait for the
+# rest of it.
+@pytest.mark.parametrize(
+    "prefix",
+    [b"\x80\x80\x80\x80\x80\x00", b"\x80\x80\x80\x80\x80"],
+    ids=["ended", "unended"],
+)
+def test_malformed_size_after_response(client, server, scripted_server, prefix):
+    """A size prefix that has not ended within five bytes fails the connection when it
+    arrives together with a response. The client returns the response to its call, and sends
+    a ``disconnect`` with the reason ``MALFORMED_MESSAGE`` by the end of the next call."""
+    skip_when_framed(server)
+    reasons = []
+
+    def script(scripted: ScriptedServer) -> None:
+        scripted.accept()
+        request = scripted.answer_until("GetClientName")
+        data = KRPC.Message(response=scripted.response(request)).SerializeToString()
+        scripted.send_raw(frame(data) + prefix)
+        until_disconnect(scripted, reasons)
+
+    scripted = served(scripted_server(script), server)
+    client.connect(scripted.endpoint())
+    try:
+        get_client_name(client)
+        connection_error(lambda: get_client_name(client))
+    finally:
+        client.close_quietly()
+    scripted.join()
+    assert reasons == ["MALFORMED_MESSAGE"]
 
 
 def test_size_over_32_bits(client, server, scripted_server):

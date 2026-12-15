@@ -40,6 +40,20 @@ class MalformedSize(Exception):
     has more than 32 bits."""
 
 
+def _decode_size(buffer: bytearray) -> tuple[int, int]:
+    """Decode the size prefix of a message, returning the size of the message and the
+    length of the prefix. Raises IndexError if the buffer does not yet hold the whole
+    prefix, and MalformedSize for a prefix over five bytes or 32 bits."""
+    if len(buffer) >= _MAXIMUM_PREFIX_LENGTH and all(
+        x & 0x80 for x in buffer[:_MAXIMUM_PREFIX_LENGTH]
+    ):
+        raise MalformedSize("The size of a message has more than five bytes")
+    size, prefix_length = Decoder.decode_size_prefix(buffer)
+    if size > 0xFFFFFFFF:
+        raise MalformedSize("The size of a message has more than 32 bits")
+    return size, prefix_length
+
+
 def _readable(socks: list[socket.socket], timeout: float | None) -> bool:
     """Whether one of the sockets has data to read, or has closed, within the timeout. poll
     takes a socket of any number, where select takes one below FD_SETSIZE. Windows has no
@@ -126,14 +140,8 @@ class Transport:
         deadline = None if timeout is None else time.perf_counter() + timeout
         buffer = self._buffer
         while True:
-            if len(buffer) >= _MAXIMUM_PREFIX_LENGTH and all(
-                x & 0x80 for x in buffer[:_MAXIMUM_PREFIX_LENGTH]
-            ):
-                raise MalformedSize("The size of a message has more than five bytes")
             try:
-                size, prefix_length = Decoder.decode_size_prefix(buffer)
-                if size > 0xFFFFFFFF:
-                    raise MalformedSize("The size of a message has more than 32 bits")
+                size, prefix_length = _decode_size(buffer)
                 end = prefix_length + size
                 if len(buffer) >= end:
                     break
@@ -175,9 +183,12 @@ class Transport:
         if not buffer:
             return False
         try:
-            size, prefix_length = Decoder.decode_size_prefix(buffer)
+            size, prefix_length = _decode_size(buffer)
         except IndexError:
             return False
+        except MalformedSize:
+            # The next read raises the error
+            return True
         return len(buffer) >= prefix_length + size
 
     def has_buffered(self) -> bool:
