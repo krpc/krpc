@@ -42,6 +42,20 @@ namespace KRPC.Client
         int start;
         int end;
 
+        /// <summary>
+        /// Connect a new socket, closing it if the connection fails.
+        /// </summary>
+        protected static Socket Connect (Socket socket, Action<Socket> connect)
+        {
+            try {
+                connect (socket);
+            } catch {
+                socket.Close ();
+                throw;
+            }
+            return socket;
+        }
+
         protected Transport (Socket connectedSocket)
         {
             socket = connectedSocket;

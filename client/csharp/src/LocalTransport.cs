@@ -12,20 +12,10 @@ namespace KRPC.Client
         /// fails.
         /// </summary>
         public LocalTransport (string path)
-            : base (Open (path))
+            : base (Connect (
+                new Socket (AddressFamily.Unix, SocketType.Stream, ProtocolType.Unspecified),
+                socket => socket.Connect (new UnixEndPoint (path))))
         {
-        }
-
-        static Socket Open (string path)
-        {
-            var socket = new Socket (AddressFamily.Unix, SocketType.Stream, ProtocolType.Unspecified);
-            try {
-                socket.Connect (new UnixEndPoint (path));
-            } catch (SocketException) {
-                socket.Close ();
-                throw;
-            }
-            return socket;
         }
     }
 }
