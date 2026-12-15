@@ -41,6 +41,11 @@ class TestScanSat(TestCase):
         cls.kerbin = cls.sc.bodies["Kerbin"]
         cls.mun = cls.sc.bodies["Mun"]
 
+    def setUp(self):
+        # SCANsat stops a scanner that is short of electric charge, and the hour of
+        # scanning in test_scan uses up the batteries
+        self.fill_resources("ElectricCharge")
+
     def scanner(self, name):
         return self.scansat.scanner(self.vessel.parts.with_name(name)[0])
 
