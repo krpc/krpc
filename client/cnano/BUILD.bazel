@@ -126,6 +126,8 @@ test_suite(
         ":communication-transport",
         ":conformance",
         ":doxygen",
+        ":error-check-assert",
+        ":error-check-exit",
         ":errors-codes",
         ":errors-details",
         ":errors-messages",
@@ -210,6 +212,21 @@ cc_library(
         ("codes", ":krpc_cnano_codes_only"),
         ("details", ":krpc_cnano"),
         ("messages", ":krpc_cnano_error_messages"),
+    ]
+]
+
+# The error header alone, with each KRPC_CHECK that calls a function of the C library
+[
+    cc_test(
+        name = "error-check-" + option.lower(),
+        size = "small",
+        srcs = ["test/error_check.c"],
+        local_defines = ["KRPC_ERROR_CHECK_" + option],
+        deps = [":krpc_cnano"],
+    )
+    for option in [
+        "ASSERT",
+        "EXIT",
     ]
 ]
 
@@ -420,6 +437,8 @@ clang_tidy_test(
         ":communication-socket",
         ":communication-transport",
         ":conformance-testee",
+        ":error-check-assert",
+        ":error-check-exit",
         ":errors-codes",
         ":errors-details",
         ":errors-messages",
@@ -443,6 +462,7 @@ clang_format_test(
         "src/*.c",
         "test-consumer/*.c",
         "include/**/*.h",
+        "test/*.c",
         "test/*.cpp",
         "test/*.h",
     ]),
