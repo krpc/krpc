@@ -697,9 +697,11 @@ connection with a <code class="docutils literal notranslate"><span class="pre">d
 <li><p>The connection closes on <code class="docutils literal notranslate"><span class="pre">close()</span></code>, on a connection failure, or when its last handle is
 dropped. Dropping the state drops the writer’s channel, and the writer shuts the socket down.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">close()</span></code> fails the waiting calls at once, as the server can answer them before it reads the
-<code class="docutils literal notranslate"><span class="pre">disconnect</span></code>. It then queues the <code class="docutils literal notranslate"><span class="pre">disconnect</span></code> and a shutdown of the socket, and waits up to a
-second for the server to close it. A write blocked on a full send buffer leaves the wait to time
-out. A second <code class="docutils literal notranslate"><span class="pre">close()</span></code> does nothing.</p></li>
+<code class="docutils literal notranslate"><span class="pre">disconnect</span></code>. It then queues the <code class="docutils literal notranslate"><span class="pre">disconnect</span></code> and a shutdown of the socket. It waits up to a
+second for the writer task to send them, and for the server to close the socket. A write blocked
+on a full send buffer leaves the wait to time out. A second <code class="docutils literal notranslate"><span class="pre">close()</span></code> does nothing.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">close()</span></code> after a failure waits for the writer task alone, which sends the <code class="docutils literal notranslate"><span class="pre">disconnect</span></code>
+that answers a protocol error.</p></li>
 <li><p>After a close or a failure, the state holds the error. Each waiting call and each later call
 returns it, and each stream ends with it.</p></li>
 <li><p>The tasks run on the connection’s own thread for <code class="docutils literal notranslate"><span class="pre">connect</span></code>, and on the caller’s runtime for
