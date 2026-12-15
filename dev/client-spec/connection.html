@@ -752,6 +752,12 @@ connection. The client sends a <code class="docutils literal notranslate"><span 
 sends a <code class="docutils literal notranslate"><span class="pre">disconnect</span></code> with the reason <code class="docutils literal notranslate"><span class="pre">MALFORMED_MESSAGE</span></code>.</p>
 </dd>
 </dl>
+<dl class="simple" id="spec-connection-malformed-size-after-response">
+<dt><code class="docutils literal notranslate"><span class="pre">connection-malformed-size-after-response</span> <span class="pre">[core]</span> <span class="pre">[MUST]</span></code></dt><dd><p>A size prefix that has not ended within five bytes fails the connection when it
+arrives together with a response. The client returns the response to its call, and sends
+a <code class="docutils literal notranslate"><span class="pre">disconnect</span></code> with the reason <code class="docutils literal notranslate"><span class="pre">MALFORMED_MESSAGE</span></code> by the end of the next call.</p>
+</dd>
+</dl>
 <dl class="simple" id="spec-connection-size-over-32-bits">
 <dt><code class="docutils literal notranslate"><span class="pre">connection-size-over-32-bits</span> <span class="pre">[core]</span> <span class="pre">[MUST]</span></code></dt><dd><p>A size prefix whose value does not fit in 32 bits fails the connection. The client
 sends a <code class="docutils literal notranslate"><span class="pre">disconnect</span></code> with the reason <code class="docutils literal notranslate"><span class="pre">MALFORMED_MESSAGE</span></code>.</p>
