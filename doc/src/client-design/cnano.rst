@@ -148,7 +148,7 @@ replaces.
      - The stub's return
    * - A result's encoded value
      - ``krpc_malloc``, once per call with a value
-     - ``krpc_free_result`` in the stub
+     - ``krpc_free_result`` in the stub, or ``krpc_invoke`` when the call fails
    * - A returned string
      - ``krpc_malloc``, when the caller's pointer is ``NULL``
      - The caller, with ``krpc_free``

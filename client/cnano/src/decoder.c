@@ -16,9 +16,15 @@
 static bool krpc_return_value_decoder(pb_istream_t *stream, const pb_field_t *field, void **arg) {
   krpc_result_t *result = (krpc_result_t *)(*arg);
   uint32_t size = stream->bytes_left;
-  uint8_t *buffer = (uint8_t *)krpc_malloc(sizeof(uint8_t) * size);
-  if (buffer == NULL && size > 0) KRPC_CALLBACK_FAIL(NO_MEMORY, "Out of memory for a result");
-  if (!pb_read(stream, buffer, size)) KRPC_CALLBACK_RETURN_ERROR("decoding return value");
+  uint8_t *buffer;
+  // An empty value needs no buffer
+  if (size == 0) return true;
+  buffer = (uint8_t *)krpc_malloc(sizeof(uint8_t) * size);
+  if (buffer == NULL) KRPC_CALLBACK_FAIL(NO_MEMORY, "Out of memory for a result");
+  if (!pb_read(stream, buffer, size)) {
+    krpc_free(buffer);
+    KRPC_CALLBACK_RETURN_ERROR("decoding return value");
+  }
   result->size = size;
   result->buffer = buffer;
   return true;
@@ -151,6 +157,7 @@ krpc_error_t krpc_decode_string(pb_istream_t *stream, char **value) {
   if (!pb_decode_varint32(stream, &length))
     KRPC_FAIL_STREAM(ENCODING, "Failed to decode length of string", stream);
   if (!*value) *value = (char *)krpc_malloc(length + 1);
+  if (!*value) KRPC_FAIL(NO_MEMORY, "Out of memory for a string");
   if (!pb_read(stream, (pb_byte_t *)(*value), length))
     KRPC_FAIL_STREAM(ENCODING, "Failed to decode value of type string", stream);
   *((*value) + length) = 0;

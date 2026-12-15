@@ -179,7 +179,10 @@ cc_test(
 cc_test(
     name = "communication-transport",
     size = "small",
-    srcs = ["test/test_transport.cpp"],
+    srcs = [
+        "test/memory_link.h",
+        "test/test_transport.cpp",
+    ],
     deps = [
         ":krpc_cnano_error_messages",
         "@cpp_googletest//:gtest",
@@ -202,7 +205,10 @@ cc_library(
     cc_test(
         name = "errors-" + level,
         size = "small",
-        srcs = ["test/test_errors.cpp"],
+        srcs = [
+            "test/memory_link.h",
+            "test/test_errors.cpp",
+        ],
         deps = [
             library,
             "@cpp_googletest//:gtest",
@@ -248,8 +254,12 @@ cc_test(
     srcs = [
         "test/memory.cpp",
         "test/memory.h",
+        "test/memory_link.h",
         "test/test_procedure_call.cpp",
+        "test/test_results.cpp",
+        ":services-testservice",
     ],
+    includes = ["test"],
     deps = [
         ":krpc_cnano_custom_memory",
         "@cpp_googletest//:gtest",

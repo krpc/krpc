@@ -5389,11 +5389,14 @@ static inline bool krpc_decode_callback_item_list_enum(
   typedef struct State { size_t capacity; krpc_list_enum_t * value; } State;
   State * state = (State*)(*arg);
   size_t i = state->value->size;
-  state->value->size++;
-  if (state->capacity > 0 && state->value->size > state->capacity) {
-    state->value->items = (krpc_enum_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_enum_t));
+  if (state->capacity > 0 && i == state->capacity) {
+    krpc_enum_t * items = (krpc_enum_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_enum_t));
+    if (items == NULL)
+      KRPC_CALLBACK_FAIL(NO_MEMORY, "Out of memory for a list_enum");
+    state->value->items = items;
     state->capacity += KRPC_ALLOC_BLOCK_SIZE;
   }
+  state->value->size++;
   KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_enum(stream, &state->value->items[i]));
   return true;
 }
@@ -5405,6 +5408,8 @@ static inline krpc_error_t krpc_decode_list_enum(
   value->size = 0;
   if (value->items == NULL) {
     value->items = (krpc_enum_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_enum_t));
+    if (value->items == NULL)
+      KRPC_FAIL(NO_MEMORY, "Out of memory for a list_enum");
     state.capacity = KRPC_ALLOC_BLOCK_SIZE;
   }
   krpc_schema_List message = krpc_schema_List_init_default;
@@ -5470,11 +5475,14 @@ static inline bool krpc_decode_callback_item_list_KRPC_ModRequirementInfo(
   typedef struct State { size_t capacity; krpc_list_KRPC_ModRequirementInfo_t * value; } State;
   State * state = (State*)(*arg);
   size_t i = state->value->size;
-  state->value->size++;
-  if (state->capacity > 0 && state->value->size > state->capacity) {
-    state->value->items = (krpc_KRPC_ModRequirementInfo_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_ModRequirementInfo_t));
+  if (state->capacity > 0 && i == state->capacity) {
+    krpc_KRPC_ModRequirementInfo_t * items = (krpc_KRPC_ModRequirementInfo_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_ModRequirementInfo_t));
+    if (items == NULL)
+      KRPC_CALLBACK_FAIL(NO_MEMORY, "Out of memory for a list_KRPC_ModRequirementInfo");
+    state->value->items = items;
     state->capacity += KRPC_ALLOC_BLOCK_SIZE;
   }
+  state->value->size++;
   KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_ModRequirementInfo(stream, &state->value->items[i]));
   return true;
 }
@@ -5486,6 +5494,8 @@ static inline krpc_error_t krpc_decode_list_KRPC_ModRequirementInfo(
   value->size = 0;
   if (value->items == NULL) {
     value->items = (krpc_KRPC_ModRequirementInfo_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_ModRequirementInfo_t));
+    if (value->items == NULL)
+      KRPC_FAIL(NO_MEMORY, "Out of memory for a list_KRPC_ModRequirementInfo");
     state.capacity = KRPC_ALLOC_BLOCK_SIZE;
   }
   krpc_schema_List message = krpc_schema_List_init_default;
@@ -5718,11 +5728,14 @@ static inline bool krpc_decode_callback_item_list_string(
   typedef struct State { size_t capacity; krpc_list_string_t * value; } State;
   State * state = (State*)(*arg);
   size_t i = state->value->size;
-  state->value->size++;
-  if (state->capacity > 0 && state->value->size > state->capacity) {
-    state->value->items = (char **)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(char *));
+  if (state->capacity > 0 && i == state->capacity) {
+    char * * items = (char **)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(char *));
+    if (items == NULL)
+      KRPC_CALLBACK_FAIL(NO_MEMORY, "Out of memory for a list_string");
+    state->value->items = items;
     state->capacity += KRPC_ALLOC_BLOCK_SIZE;
   }
+  state->value->size++;
   KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_string(stream, &state->value->items[i]));
   return true;
 }
@@ -5734,6 +5747,8 @@ static inline krpc_error_t krpc_decode_list_string(
   value->size = 0;
   if (value->items == NULL) {
     value->items = (char **)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(char *));
+    if (value->items == NULL)
+      KRPC_FAIL(NO_MEMORY, "Out of memory for a list_string");
     state.capacity = KRPC_ALLOC_BLOCK_SIZE;
   }
   krpc_schema_List message = krpc_schema_List_init_default;
@@ -6419,11 +6434,14 @@ static inline bool krpc_decode_callback_item_list_KRPC_TypeInfo(
   typedef struct State { size_t capacity; krpc_list_KRPC_TypeInfo_t * value; } State;
   State * state = (State*)(*arg);
   size_t i = state->value->size;
-  state->value->size++;
-  if (state->capacity > 0 && state->value->size > state->capacity) {
-    state->value->items = (krpc_KRPC_TypeInfo_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_TypeInfo_t));
+  if (state->capacity > 0 && i == state->capacity) {
+    krpc_KRPC_TypeInfo_t * items = (krpc_KRPC_TypeInfo_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_TypeInfo_t));
+    if (items == NULL)
+      KRPC_CALLBACK_FAIL(NO_MEMORY, "Out of memory for a list_KRPC_TypeInfo");
+    state->value->items = items;
     state->capacity += KRPC_ALLOC_BLOCK_SIZE;
   }
+  state->value->size++;
   KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_TypeInfo(stream, &state->value->items[i]));
   return true;
 }
@@ -6435,6 +6453,8 @@ static inline krpc_error_t krpc_decode_list_KRPC_TypeInfo(
   value->size = 0;
   if (value->items == NULL) {
     value->items = (krpc_KRPC_TypeInfo_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_TypeInfo_t));
+    if (value->items == NULL)
+      KRPC_FAIL(NO_MEMORY, "Out of memory for a list_KRPC_TypeInfo");
     state.capacity = KRPC_ALLOC_BLOCK_SIZE;
   }
   krpc_schema_List message = krpc_schema_List_init_default;
@@ -6701,11 +6721,14 @@ static inline bool krpc_decode_callback_entry_dictionary_int32_object(
   State * state = (State*)(*arg);
   krpc_dictionary_int32_object_t * value = state->value;
   size_t i = value->size;
-  value->size++;
-  if (state->capacity > 0 && state->value->size > state->capacity) {
-    state->value->entries = (krpc_dictionary_entry_int32_object_t*)krpc_recalloc(state->value->entries, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_dictionary_entry_int32_object_t));
+  if (state->capacity > 0 && i == state->capacity) {
+    krpc_dictionary_entry_int32_object_t * entries = (krpc_dictionary_entry_int32_object_t*)krpc_recalloc(value->entries, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_dictionary_entry_int32_object_t));
+    if (entries == NULL)
+      KRPC_CALLBACK_FAIL(NO_MEMORY, "Out of memory for a dictionary_int32_object");
+    value->entries = entries;
     state->capacity += KRPC_ALLOC_BLOCK_SIZE;
   }
+  value->size++;
   krpc_schema_DictionaryEntry message = krpc_schema_DictionaryEntry_init_default;
   message.key.funcs.decode = &krpc_decode_callback_key_dictionary_int32_object;
   message.key.arg = &value->entries[i].key;
@@ -6722,6 +6745,8 @@ static inline krpc_error_t krpc_decode_dictionary_int32_object(
   value->size = 0;
   if (value->entries == NULL) {
     value->entries = (krpc_dictionary_entry_int32_object_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_dictionary_entry_int32_object_t));
+    if (value->entries == NULL)
+      KRPC_FAIL(NO_MEMORY, "Out of memory for a dictionary_int32_object");
     state.capacity = KRPC_ALLOC_BLOCK_SIZE;
   }
   krpc_schema_Dictionary message = krpc_schema_Dictionary_init_default;
@@ -6833,11 +6858,14 @@ static inline bool krpc_decode_callback_entry_dictionary_string_object(
   State * state = (State*)(*arg);
   krpc_dictionary_string_object_t * value = state->value;
   size_t i = value->size;
-  value->size++;
-  if (state->capacity > 0 && state->value->size > state->capacity) {
-    state->value->entries = (krpc_dictionary_entry_string_object_t*)krpc_recalloc(state->value->entries, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_dictionary_entry_string_object_t));
+  if (state->capacity > 0 && i == state->capacity) {
+    krpc_dictionary_entry_string_object_t * entries = (krpc_dictionary_entry_string_object_t*)krpc_recalloc(value->entries, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_dictionary_entry_string_object_t));
+    if (entries == NULL)
+      KRPC_CALLBACK_FAIL(NO_MEMORY, "Out of memory for a dictionary_string_object");
+    value->entries = entries;
     state->capacity += KRPC_ALLOC_BLOCK_SIZE;
   }
+  value->size++;
   krpc_schema_DictionaryEntry message = krpc_schema_DictionaryEntry_init_default;
   message.key.funcs.decode = &krpc_decode_callback_key_dictionary_string_object;
   message.key.arg = &value->entries[i].key;
@@ -6854,6 +6882,8 @@ static inline krpc_error_t krpc_decode_dictionary_string_object(
   value->size = 0;
   if (value->entries == NULL) {
     value->entries = (krpc_dictionary_entry_string_object_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_dictionary_entry_string_object_t));
+    if (value->entries == NULL)
+      KRPC_FAIL(NO_MEMORY, "Out of memory for a dictionary_string_object");
     state.capacity = KRPC_ALLOC_BLOCK_SIZE;
   }
   krpc_schema_Dictionary message = krpc_schema_Dictionary_init_default;
@@ -6919,11 +6949,14 @@ static inline bool krpc_decode_callback_item_list_KRPC_ClassInfo(
   typedef struct State { size_t capacity; krpc_list_KRPC_ClassInfo_t * value; } State;
   State * state = (State*)(*arg);
   size_t i = state->value->size;
-  state->value->size++;
-  if (state->capacity > 0 && state->value->size > state->capacity) {
-    state->value->items = (krpc_KRPC_ClassInfo_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_ClassInfo_t));
+  if (state->capacity > 0 && i == state->capacity) {
+    krpc_KRPC_ClassInfo_t * items = (krpc_KRPC_ClassInfo_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_ClassInfo_t));
+    if (items == NULL)
+      KRPC_CALLBACK_FAIL(NO_MEMORY, "Out of memory for a list_KRPC_ClassInfo");
+    state->value->items = items;
     state->capacity += KRPC_ALLOC_BLOCK_SIZE;
   }
+  state->value->size++;
   KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_ClassInfo(stream, &state->value->items[i]));
   return true;
 }
@@ -6935,6 +6968,8 @@ static inline krpc_error_t krpc_decode_list_KRPC_ClassInfo(
   value->size = 0;
   if (value->items == NULL) {
     value->items = (krpc_KRPC_ClassInfo_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_ClassInfo_t));
+    if (value->items == NULL)
+      KRPC_FAIL(NO_MEMORY, "Out of memory for a list_KRPC_ClassInfo");
     state.capacity = KRPC_ALLOC_BLOCK_SIZE;
   }
   krpc_schema_List message = krpc_schema_List_init_default;
@@ -7000,11 +7035,14 @@ static inline bool krpc_decode_callback_item_list_KRPC_ProcedureInfo(
   typedef struct State { size_t capacity; krpc_list_KRPC_ProcedureInfo_t * value; } State;
   State * state = (State*)(*arg);
   size_t i = state->value->size;
-  state->value->size++;
-  if (state->capacity > 0 && state->value->size > state->capacity) {
-    state->value->items = (krpc_KRPC_ProcedureInfo_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_ProcedureInfo_t));
+  if (state->capacity > 0 && i == state->capacity) {
+    krpc_KRPC_ProcedureInfo_t * items = (krpc_KRPC_ProcedureInfo_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_ProcedureInfo_t));
+    if (items == NULL)
+      KRPC_CALLBACK_FAIL(NO_MEMORY, "Out of memory for a list_KRPC_ProcedureInfo");
+    state->value->items = items;
     state->capacity += KRPC_ALLOC_BLOCK_SIZE;
   }
+  state->value->size++;
   KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_ProcedureInfo(stream, &state->value->items[i]));
   return true;
 }
@@ -7016,6 +7054,8 @@ static inline krpc_error_t krpc_decode_list_KRPC_ProcedureInfo(
   value->size = 0;
   if (value->items == NULL) {
     value->items = (krpc_KRPC_ProcedureInfo_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_ProcedureInfo_t));
+    if (value->items == NULL)
+      KRPC_FAIL(NO_MEMORY, "Out of memory for a list_KRPC_ProcedureInfo");
     state.capacity = KRPC_ALLOC_BLOCK_SIZE;
   }
   krpc_schema_List message = krpc_schema_List_init_default;
@@ -7081,11 +7121,14 @@ static inline bool krpc_decode_callback_item_list_KRPC_PropertyInfo(
   typedef struct State { size_t capacity; krpc_list_KRPC_PropertyInfo_t * value; } State;
   State * state = (State*)(*arg);
   size_t i = state->value->size;
-  state->value->size++;
-  if (state->capacity > 0 && state->value->size > state->capacity) {
-    state->value->items = (krpc_KRPC_PropertyInfo_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_PropertyInfo_t));
+  if (state->capacity > 0 && i == state->capacity) {
+    krpc_KRPC_PropertyInfo_t * items = (krpc_KRPC_PropertyInfo_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_PropertyInfo_t));
+    if (items == NULL)
+      KRPC_CALLBACK_FAIL(NO_MEMORY, "Out of memory for a list_KRPC_PropertyInfo");
+    state->value->items = items;
     state->capacity += KRPC_ALLOC_BLOCK_SIZE;
   }
+  state->value->size++;
   KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_PropertyInfo(stream, &state->value->items[i]));
   return true;
 }
@@ -7097,6 +7140,8 @@ static inline krpc_error_t krpc_decode_list_KRPC_PropertyInfo(
   value->size = 0;
   if (value->items == NULL) {
     value->items = (krpc_KRPC_PropertyInfo_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_PropertyInfo_t));
+    if (value->items == NULL)
+      KRPC_FAIL(NO_MEMORY, "Out of memory for a list_KRPC_PropertyInfo");
     state.capacity = KRPC_ALLOC_BLOCK_SIZE;
   }
   krpc_schema_List message = krpc_schema_List_init_default;
@@ -7397,11 +7442,14 @@ static inline bool krpc_decode_callback_item_list_KRPC_ParameterInfo(
   typedef struct State { size_t capacity; krpc_list_KRPC_ParameterInfo_t * value; } State;
   State * state = (State*)(*arg);
   size_t i = state->value->size;
-  state->value->size++;
-  if (state->capacity > 0 && state->value->size > state->capacity) {
-    state->value->items = (krpc_KRPC_ParameterInfo_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_ParameterInfo_t));
+  if (state->capacity > 0 && i == state->capacity) {
+    krpc_KRPC_ParameterInfo_t * items = (krpc_KRPC_ParameterInfo_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_ParameterInfo_t));
+    if (items == NULL)
+      KRPC_CALLBACK_FAIL(NO_MEMORY, "Out of memory for a list_KRPC_ParameterInfo");
+    state->value->items = items;
     state->capacity += KRPC_ALLOC_BLOCK_SIZE;
   }
+  state->value->size++;
   KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_ParameterInfo(stream, &state->value->items[i]));
   return true;
 }
@@ -7413,6 +7461,8 @@ static inline krpc_error_t krpc_decode_list_KRPC_ParameterInfo(
   value->size = 0;
   if (value->items == NULL) {
     value->items = (krpc_KRPC_ParameterInfo_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_ParameterInfo_t));
+    if (value->items == NULL)
+      KRPC_FAIL(NO_MEMORY, "Out of memory for a list_KRPC_ParameterInfo");
     state.capacity = KRPC_ALLOC_BLOCK_SIZE;
   }
   krpc_schema_List message = krpc_schema_List_init_default;
@@ -8023,11 +8073,14 @@ static inline bool krpc_decode_callback_item_list_KRPC_ClientInfo(
   typedef struct State { size_t capacity; krpc_list_KRPC_ClientInfo_t * value; } State;
   State * state = (State*)(*arg);
   size_t i = state->value->size;
-  state->value->size++;
-  if (state->capacity > 0 && state->value->size > state->capacity) {
-    state->value->items = (krpc_KRPC_ClientInfo_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_ClientInfo_t));
+  if (state->capacity > 0 && i == state->capacity) {
+    krpc_KRPC_ClientInfo_t * items = (krpc_KRPC_ClientInfo_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_ClientInfo_t));
+    if (items == NULL)
+      KRPC_CALLBACK_FAIL(NO_MEMORY, "Out of memory for a list_KRPC_ClientInfo");
+    state->value->items = items;
     state->capacity += KRPC_ALLOC_BLOCK_SIZE;
   }
+  state->value->size++;
   KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_ClientInfo(stream, &state->value->items[i]));
   return true;
 }
@@ -8039,6 +8092,8 @@ static inline krpc_error_t krpc_decode_list_KRPC_ClientInfo(
   value->size = 0;
   if (value->items == NULL) {
     value->items = (krpc_KRPC_ClientInfo_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_ClientInfo_t));
+    if (value->items == NULL)
+      KRPC_FAIL(NO_MEMORY, "Out of memory for a list_KRPC_ClientInfo");
     state.capacity = KRPC_ALLOC_BLOCK_SIZE;
   }
   krpc_schema_List message = krpc_schema_List_init_default;
@@ -8211,11 +8266,14 @@ static inline bool krpc_decode_callback_item_list_KRPC_EnumerationInfo(
   typedef struct State { size_t capacity; krpc_list_KRPC_EnumerationInfo_t * value; } State;
   State * state = (State*)(*arg);
   size_t i = state->value->size;
-  state->value->size++;
-  if (state->capacity > 0 && state->value->size > state->capacity) {
-    state->value->items = (krpc_KRPC_EnumerationInfo_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_EnumerationInfo_t));
+  if (state->capacity > 0 && i == state->capacity) {
+    krpc_KRPC_EnumerationInfo_t * items = (krpc_KRPC_EnumerationInfo_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_EnumerationInfo_t));
+    if (items == NULL)
+      KRPC_CALLBACK_FAIL(NO_MEMORY, "Out of memory for a list_KRPC_EnumerationInfo");
+    state->value->items = items;
     state->capacity += KRPC_ALLOC_BLOCK_SIZE;
   }
+  state->value->size++;
   KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_EnumerationInfo(stream, &state->value->items[i]));
   return true;
 }
@@ -8227,6 +8285,8 @@ static inline krpc_error_t krpc_decode_list_KRPC_EnumerationInfo(
   value->size = 0;
   if (value->items == NULL) {
     value->items = (krpc_KRPC_EnumerationInfo_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_EnumerationInfo_t));
+    if (value->items == NULL)
+      KRPC_FAIL(NO_MEMORY, "Out of memory for a list_KRPC_EnumerationInfo");
     state.capacity = KRPC_ALLOC_BLOCK_SIZE;
   }
   krpc_schema_List message = krpc_schema_List_init_default;
@@ -8292,11 +8352,14 @@ static inline bool krpc_decode_callback_item_list_KRPC_EnumerationValueInfo(
   typedef struct State { size_t capacity; krpc_list_KRPC_EnumerationValueInfo_t * value; } State;
   State * state = (State*)(*arg);
   size_t i = state->value->size;
-  state->value->size++;
-  if (state->capacity > 0 && state->value->size > state->capacity) {
-    state->value->items = (krpc_KRPC_EnumerationValueInfo_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_EnumerationValueInfo_t));
+  if (state->capacity > 0 && i == state->capacity) {
+    krpc_KRPC_EnumerationValueInfo_t * items = (krpc_KRPC_EnumerationValueInfo_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_EnumerationValueInfo_t));
+    if (items == NULL)
+      KRPC_CALLBACK_FAIL(NO_MEMORY, "Out of memory for a list_KRPC_EnumerationValueInfo");
+    state->value->items = items;
     state->capacity += KRPC_ALLOC_BLOCK_SIZE;
   }
+  state->value->size++;
   KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_EnumerationValueInfo(stream, &state->value->items[i]));
   return true;
 }
@@ -8308,6 +8371,8 @@ static inline krpc_error_t krpc_decode_list_KRPC_EnumerationValueInfo(
   value->size = 0;
   if (value->items == NULL) {
     value->items = (krpc_KRPC_EnumerationValueInfo_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_EnumerationValueInfo_t));
+    if (value->items == NULL)
+      KRPC_FAIL(NO_MEMORY, "Out of memory for a list_KRPC_EnumerationValueInfo");
     state.capacity = KRPC_ALLOC_BLOCK_SIZE;
   }
   krpc_schema_List message = krpc_schema_List_init_default;
@@ -8659,11 +8724,14 @@ static inline bool krpc_decode_callback_item_list_KRPC_ExceptionInfo(
   typedef struct State { size_t capacity; krpc_list_KRPC_ExceptionInfo_t * value; } State;
   State * state = (State*)(*arg);
   size_t i = state->value->size;
-  state->value->size++;
-  if (state->capacity > 0 && state->value->size > state->capacity) {
-    state->value->items = (krpc_KRPC_ExceptionInfo_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_ExceptionInfo_t));
+  if (state->capacity > 0 && i == state->capacity) {
+    krpc_KRPC_ExceptionInfo_t * items = (krpc_KRPC_ExceptionInfo_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_ExceptionInfo_t));
+    if (items == NULL)
+      KRPC_CALLBACK_FAIL(NO_MEMORY, "Out of memory for a list_KRPC_ExceptionInfo");
+    state->value->items = items;
     state->capacity += KRPC_ALLOC_BLOCK_SIZE;
   }
+  state->value->size++;
   KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_ExceptionInfo(stream, &state->value->items[i]));
   return true;
 }
@@ -8675,6 +8743,8 @@ static inline krpc_error_t krpc_decode_list_KRPC_ExceptionInfo(
   value->size = 0;
   if (value->items == NULL) {
     value->items = (krpc_KRPC_ExceptionInfo_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_ExceptionInfo_t));
+    if (value->items == NULL)
+      KRPC_FAIL(NO_MEMORY, "Out of memory for a list_KRPC_ExceptionInfo");
     state.capacity = KRPC_ALLOC_BLOCK_SIZE;
   }
   krpc_schema_List message = krpc_schema_List_init_default;
@@ -8883,11 +8953,14 @@ static inline bool krpc_decode_callback_item_list_KRPC_ServiceInfo(
   typedef struct State { size_t capacity; krpc_list_KRPC_ServiceInfo_t * value; } State;
   State * state = (State*)(*arg);
   size_t i = state->value->size;
-  state->value->size++;
-  if (state->capacity > 0 && state->value->size > state->capacity) {
-    state->value->items = (krpc_KRPC_ServiceInfo_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_ServiceInfo_t));
+  if (state->capacity > 0 && i == state->capacity) {
+    krpc_KRPC_ServiceInfo_t * items = (krpc_KRPC_ServiceInfo_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_ServiceInfo_t));
+    if (items == NULL)
+      KRPC_CALLBACK_FAIL(NO_MEMORY, "Out of memory for a list_KRPC_ServiceInfo");
+    state->value->items = items;
     state->capacity += KRPC_ALLOC_BLOCK_SIZE;
   }
+  state->value->size++;
   KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_ServiceInfo(stream, &state->value->items[i]));
   return true;
 }
@@ -8899,6 +8972,8 @@ static inline krpc_error_t krpc_decode_list_KRPC_ServiceInfo(
   value->size = 0;
   if (value->items == NULL) {
     value->items = (krpc_KRPC_ServiceInfo_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_ServiceInfo_t));
+    if (value->items == NULL)
+      KRPC_FAIL(NO_MEMORY, "Out of memory for a list_KRPC_ServiceInfo");
     state.capacity = KRPC_ALLOC_BLOCK_SIZE;
   }
   krpc_schema_List message = krpc_schema_List_init_default;
@@ -8964,11 +9039,14 @@ static inline bool krpc_decode_callback_item_list_KRPC_StructInfo(
   typedef struct State { size_t capacity; krpc_list_KRPC_StructInfo_t * value; } State;
   State * state = (State*)(*arg);
   size_t i = state->value->size;
-  state->value->size++;
-  if (state->capacity > 0 && state->value->size > state->capacity) {
-    state->value->items = (krpc_KRPC_StructInfo_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_StructInfo_t));
+  if (state->capacity > 0 && i == state->capacity) {
+    krpc_KRPC_StructInfo_t * items = (krpc_KRPC_StructInfo_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_StructInfo_t));
+    if (items == NULL)
+      KRPC_CALLBACK_FAIL(NO_MEMORY, "Out of memory for a list_KRPC_StructInfo");
+    state->value->items = items;
     state->capacity += KRPC_ALLOC_BLOCK_SIZE;
   }
+  state->value->size++;
   KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_StructInfo(stream, &state->value->items[i]));
   return true;
 }
@@ -8980,6 +9058,8 @@ static inline krpc_error_t krpc_decode_list_KRPC_StructInfo(
   value->size = 0;
   if (value->items == NULL) {
     value->items = (krpc_KRPC_StructInfo_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_StructInfo_t));
+    if (value->items == NULL)
+      KRPC_FAIL(NO_MEMORY, "Out of memory for a list_KRPC_StructInfo");
     state.capacity = KRPC_ALLOC_BLOCK_SIZE;
   }
   krpc_schema_List message = krpc_schema_List_init_default;
@@ -9248,11 +9328,14 @@ static inline bool krpc_decode_callback_item_list_KRPC_StructFieldInfo(
   typedef struct State { size_t capacity; krpc_list_KRPC_StructFieldInfo_t * value; } State;
   State * state = (State*)(*arg);
   size_t i = state->value->size;
-  state->value->size++;
-  if (state->capacity > 0 && state->value->size > state->capacity) {
-    state->value->items = (krpc_KRPC_StructFieldInfo_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_StructFieldInfo_t));
+  if (state->capacity > 0 && i == state->capacity) {
+    krpc_KRPC_StructFieldInfo_t * items = (krpc_KRPC_StructFieldInfo_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_StructFieldInfo_t));
+    if (items == NULL)
+      KRPC_CALLBACK_FAIL(NO_MEMORY, "Out of memory for a list_KRPC_StructFieldInfo");
+    state->value->items = items;
     state->capacity += KRPC_ALLOC_BLOCK_SIZE;
   }
+  state->value->size++;
   KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_StructFieldInfo(stream, &state->value->items[i]));
   return true;
 }
@@ -9264,6 +9347,8 @@ static inline krpc_error_t krpc_decode_list_KRPC_StructFieldInfo(
   value->size = 0;
   if (value->items == NULL) {
     value->items = (krpc_KRPC_StructFieldInfo_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_StructFieldInfo_t));
+    if (value->items == NULL)
+      KRPC_FAIL(NO_MEMORY, "Out of memory for a list_KRPC_StructFieldInfo");
     state.capacity = KRPC_ALLOC_BLOCK_SIZE;
   }
   krpc_schema_List message = krpc_schema_List_init_default;
@@ -9603,11 +9688,14 @@ static inline bool krpc_decode_callback_item_list_object(
   typedef struct State { size_t capacity; krpc_list_object_t * value; } State;
   State * state = (State*)(*arg);
   size_t i = state->value->size;
-  state->value->size++;
-  if (state->capacity > 0 && state->value->size > state->capacity) {
-    state->value->items = (krpc_object_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_object_t));
+  if (state->capacity > 0 && i == state->capacity) {
+    krpc_object_t * items = (krpc_object_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_object_t));
+    if (items == NULL)
+      KRPC_CALLBACK_FAIL(NO_MEMORY, "Out of memory for a list_object");
+    state->value->items = items;
     state->capacity += KRPC_ALLOC_BLOCK_SIZE;
   }
+  state->value->size++;
   KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_object(stream, &state->value->items[i]));
   return true;
 }
@@ -9619,6 +9707,8 @@ static inline krpc_error_t krpc_decode_list_object(
   value->size = 0;
   if (value->items == NULL) {
     value->items = (krpc_object_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_object_t));
+    if (value->items == NULL)
+      KRPC_FAIL(NO_MEMORY, "Out of memory for a list_object");
     state.capacity = KRPC_ALLOC_BLOCK_SIZE;
   }
   krpc_schema_List message = krpc_schema_List_init_default;
@@ -9684,11 +9774,14 @@ static inline bool krpc_decode_callback_item_list_list_object(
   typedef struct State { size_t capacity; krpc_list_list_object_t * value; } State;
   State * state = (State*)(*arg);
   size_t i = state->value->size;
-  state->value->size++;
-  if (state->capacity > 0 && state->value->size > state->capacity) {
-    state->value->items = (krpc_list_object_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_list_object_t));
+  if (state->capacity > 0 && i == state->capacity) {
+    krpc_list_object_t * items = (krpc_list_object_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_list_object_t));
+    if (items == NULL)
+      KRPC_CALLBACK_FAIL(NO_MEMORY, "Out of memory for a list_list_object");
+    state->value->items = items;
     state->capacity += KRPC_ALLOC_BLOCK_SIZE;
   }
+  state->value->size++;
   KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_list_object(stream, &state->value->items[i]));
   return true;
 }
@@ -9700,6 +9793,8 @@ static inline krpc_error_t krpc_decode_list_list_object(
   value->size = 0;
   if (value->items == NULL) {
     value->items = (krpc_list_object_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_list_object_t));
+    if (value->items == NULL)
+      KRPC_FAIL(NO_MEMORY, "Out of memory for a list_list_object");
     state.capacity = KRPC_ALLOC_BLOCK_SIZE;
   }
   krpc_schema_List message = krpc_schema_List_init_default;
@@ -9821,11 +9916,14 @@ static inline bool krpc_decode_callback_item_list_nullable_bytes(
   typedef struct State { size_t capacity; krpc_list_nullable_bytes_t * value; } State;
   State * state = (State*)(*arg);
   size_t i = state->value->size;
-  state->value->size++;
-  if (state->capacity > 0 && state->value->size > state->capacity) {
-    state->value->items = (krpc_nullable_bytes_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_nullable_bytes_t));
+  if (state->capacity > 0 && i == state->capacity) {
+    krpc_nullable_bytes_t * items = (krpc_nullable_bytes_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_nullable_bytes_t));
+    if (items == NULL)
+      KRPC_CALLBACK_FAIL(NO_MEMORY, "Out of memory for a list_nullable_bytes");
+    state->value->items = items;
     state->capacity += KRPC_ALLOC_BLOCK_SIZE;
   }
+  state->value->size++;
   KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_nullable_bytes(stream, &state->value->items[i]));
   return true;
 }
@@ -9837,6 +9935,8 @@ static inline krpc_error_t krpc_decode_list_nullable_bytes(
   value->size = 0;
   if (value->items == NULL) {
     value->items = (krpc_nullable_bytes_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_nullable_bytes_t));
+    if (value->items == NULL)
+      KRPC_FAIL(NO_MEMORY, "Out of memory for a list_nullable_bytes");
     state.capacity = KRPC_ALLOC_BLOCK_SIZE;
   }
   krpc_schema_List message = krpc_schema_List_init_default;
@@ -9902,11 +10002,14 @@ static inline bool krpc_decode_callback_item_set_object(
   typedef struct State { size_t capacity; krpc_set_object_t * value; } State;
   State * state = (State*)(*arg);
   size_t i = state->value->size;
-  state->value->size++;
-  if (state->capacity > 0 && state->value->size > state->capacity) {
-    state->value->items = (krpc_object_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_object_t));
+  if (state->capacity > 0 && i == state->capacity) {
+    krpc_object_t * items = (krpc_object_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_object_t));
+    if (items == NULL)
+      KRPC_CALLBACK_FAIL(NO_MEMORY, "Out of memory for a set_object");
+    state->value->items = items;
     state->capacity += KRPC_ALLOC_BLOCK_SIZE;
   }
+  state->value->size++;
   KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_object(stream, &state->value->items[i]));
   return true;
 }
@@ -9918,6 +10021,8 @@ static inline krpc_error_t krpc_decode_set_object(
   value->size = 0;
   if (value->items == NULL) {
     value->items = (krpc_object_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_object_t));
+    if (value->items == NULL)
+      KRPC_FAIL(NO_MEMORY, "Out of memory for a set_object");
     state.capacity = KRPC_ALLOC_BLOCK_SIZE;
   }
   krpc_schema_Set message = krpc_schema_Set_init_default;
@@ -9935,14 +10040,16 @@ static inline krpc_error_t krpc_KRPC_GetClientID(krpc_connection_t connection, k
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_bytes(&_stream, returnValue));
+    _error = krpc_decode_bytes(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -9961,14 +10068,16 @@ static inline krpc_error_t krpc_KRPC_GetClientName(krpc_connection_t connection,
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_string(&_stream, returnValue));
+    _error = krpc_decode_string(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -9987,14 +10096,16 @@ static inline krpc_error_t krpc_KRPC_GetStatus(krpc_connection_t connection, krp
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_KRPC_ServerStatus(&_stream, returnValue));
+    _error = krpc_decode_KRPC_ServerStatus(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -10070,14 +10181,16 @@ static inline krpc_error_t krpc_KRPC_Clients(krpc_connection_t connection, krpc_
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_list_KRPC_ClientInfo(&_stream, returnValue));
+    _error = krpc_decode_list_KRPC_ClientInfo(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -10096,14 +10209,16 @@ static inline krpc_error_t krpc_KRPC_GameScene(krpc_connection_t connection, krp
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_enum(&_stream, (int*)returnValue));
+    _error = krpc_decode_enum(&_stream, (int*)returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -10144,14 +10259,16 @@ static inline krpc_error_t krpc_KRPC_GameStateLoads(krpc_connection_t connection
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_uint32(&_stream, returnValue));
+    _error = krpc_decode_uint32(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -10170,14 +10287,16 @@ static inline krpc_error_t krpc_KRPC_Paused(krpc_connection_t connection, bool *
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_bool(&_stream, returnValue));
+    _error = krpc_decode_bool(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -10218,14 +10337,16 @@ static inline krpc_error_t krpc_KRPC_Services(krpc_connection_t connection, krpc
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_list_KRPC_ServiceInfo(&_stream, returnValue));
+    _error = krpc_decode_list_KRPC_ServiceInfo(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -10246,14 +10367,16 @@ static inline krpc_error_t krpc_KRPC_Expression_HasReturnType(krpc_connection_t 
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_bool(&_stream, returnValue));
+    _error = krpc_decode_bool(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -10275,14 +10398,16 @@ static inline krpc_error_t krpc_KRPC_Expression_ParameterTypes(krpc_connection_t
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_list_object(&_stream, returnValue));
+    _error = krpc_decode_list_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -10304,14 +10429,16 @@ static inline krpc_error_t krpc_KRPC_Expression_ReturnType(krpc_connection_t con
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -10334,14 +10461,16 @@ static inline krpc_error_t krpc_KRPC_Expression_Add(krpc_connection_t connection
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -10365,14 +10494,16 @@ static inline krpc_error_t krpc_KRPC_Expression_Aggregate(krpc_connection_t conn
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -10397,14 +10528,16 @@ static inline krpc_error_t krpc_KRPC_Expression_AggregateWithSeed(krpc_connectio
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -10429,14 +10562,16 @@ static inline krpc_error_t krpc_KRPC_Expression_All(krpc_connection_t connection
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -10460,14 +10595,16 @@ static inline krpc_error_t krpc_KRPC_Expression_And(krpc_connection_t connection
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -10491,14 +10628,16 @@ static inline krpc_error_t krpc_KRPC_Expression_Any(krpc_connection_t connection
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -10522,14 +10661,16 @@ static inline krpc_error_t krpc_KRPC_Expression_Append(krpc_connection_t connect
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -10553,14 +10694,16 @@ static inline krpc_error_t krpc_KRPC_Expression_Assign(krpc_connection_t connect
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -10583,14 +10726,16 @@ static inline krpc_error_t krpc_KRPC_Expression_Average(krpc_connection_t connec
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -10612,14 +10757,16 @@ static inline krpc_error_t krpc_KRPC_Expression_Block(krpc_connection_t connecti
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -10642,14 +10789,16 @@ static inline krpc_error_t krpc_KRPC_Expression_BlockWithVariables(krpc_connecti
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -10670,14 +10819,16 @@ static inline krpc_error_t krpc_KRPC_Expression_Break(krpc_connection_t connecti
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -10700,14 +10851,16 @@ static inline krpc_error_t krpc_KRPC_Expression_BuildDictionary(krpc_connection_
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -10731,14 +10884,16 @@ static inline krpc_error_t krpc_KRPC_Expression_Call(krpc_connection_t connectio
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -10761,14 +10916,16 @@ static inline krpc_error_t krpc_KRPC_Expression_CallWithArguments(krpc_connectio
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -10792,14 +10949,16 @@ static inline krpc_error_t krpc_KRPC_Expression_Cast(krpc_connection_t connectio
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -10822,14 +10981,16 @@ static inline krpc_error_t krpc_KRPC_Expression_Clear(krpc_connection_t connecti
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -10852,14 +11013,16 @@ static inline krpc_error_t krpc_KRPC_Expression_Concat(krpc_connection_t connect
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -10884,14 +11047,16 @@ static inline krpc_error_t krpc_KRPC_Expression_Conditional(krpc_connection_t co
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -10916,14 +11081,16 @@ static inline krpc_error_t krpc_KRPC_Expression_ConditionalAnd(krpc_connection_t
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -10947,14 +11114,16 @@ static inline krpc_error_t krpc_KRPC_Expression_ConditionalOr(krpc_connection_t 
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -10977,14 +11146,16 @@ static inline krpc_error_t krpc_KRPC_Expression_ConstantBool(krpc_connection_t c
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -11006,14 +11177,16 @@ static inline krpc_error_t krpc_KRPC_Expression_ConstantBytes(krpc_connection_t 
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -11035,14 +11208,16 @@ static inline krpc_error_t krpc_KRPC_Expression_ConstantDouble(krpc_connection_t
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -11066,14 +11241,16 @@ static inline krpc_error_t krpc_KRPC_Expression_ConstantEnum(krpc_connection_t c
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -11099,14 +11276,16 @@ static inline krpc_error_t krpc_KRPC_Expression_ConstantEnumById(krpc_connection
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -11130,14 +11309,16 @@ static inline krpc_error_t krpc_KRPC_Expression_ConstantFloat(krpc_connection_t 
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -11159,14 +11340,16 @@ static inline krpc_error_t krpc_KRPC_Expression_ConstantInt(krpc_connection_t co
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -11188,14 +11371,16 @@ static inline krpc_error_t krpc_KRPC_Expression_ConstantLong(krpc_connection_t c
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -11217,14 +11402,16 @@ static inline krpc_error_t krpc_KRPC_Expression_ConstantNull(krpc_connection_t c
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -11246,14 +11433,16 @@ static inline krpc_error_t krpc_KRPC_Expression_ConstantObject(krpc_connection_t
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -11275,14 +11464,16 @@ static inline krpc_error_t krpc_KRPC_Expression_ConstantString(krpc_connection_t
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -11304,14 +11495,16 @@ static inline krpc_error_t krpc_KRPC_Expression_ConstantUInt(krpc_connection_t c
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -11333,14 +11526,16 @@ static inline krpc_error_t krpc_KRPC_Expression_ConstantULong(krpc_connection_t 
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -11363,14 +11558,16 @@ static inline krpc_error_t krpc_KRPC_Expression_Contains(krpc_connection_t conne
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -11394,14 +11591,16 @@ static inline krpc_error_t krpc_KRPC_Expression_ContainsKey(krpc_connection_t co
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -11422,14 +11621,16 @@ static inline krpc_error_t krpc_KRPC_Expression_Continue(krpc_connection_t conne
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -11450,14 +11651,16 @@ static inline krpc_error_t krpc_KRPC_Expression_ConvertToString(krpc_connection_
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -11479,14 +11682,16 @@ static inline krpc_error_t krpc_KRPC_Expression_Count(krpc_connection_t connecti
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -11509,14 +11714,16 @@ static inline krpc_error_t krpc_KRPC_Expression_CreateDictionary(krpc_connection
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -11540,14 +11747,16 @@ static inline krpc_error_t krpc_KRPC_Expression_CreateEmptyDictionary(krpc_conne
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -11570,14 +11779,16 @@ static inline krpc_error_t krpc_KRPC_Expression_CreateEmptyList(krpc_connection_
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -11599,14 +11810,16 @@ static inline krpc_error_t krpc_KRPC_Expression_CreateEmptySet(krpc_connection_t
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -11628,14 +11841,16 @@ static inline krpc_error_t krpc_KRPC_Expression_CreateList(krpc_connection_t con
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -11657,14 +11872,16 @@ static inline krpc_error_t krpc_KRPC_Expression_CreateSet(krpc_connection_t conn
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -11687,14 +11904,16 @@ static inline krpc_error_t krpc_KRPC_Expression_CreateStruct(krpc_connection_t c
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -11717,14 +11936,16 @@ static inline krpc_error_t krpc_KRPC_Expression_CreateTuple(krpc_connection_t co
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -11746,14 +11967,16 @@ static inline krpc_error_t krpc_KRPC_Expression_DictionaryKeys(krpc_connection_t
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -11775,14 +11998,16 @@ static inline krpc_error_t krpc_KRPC_Expression_DictionaryValues(krpc_connection
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -11804,14 +12029,16 @@ static inline krpc_error_t krpc_KRPC_Expression_Distinct(krpc_connection_t conne
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -11834,14 +12061,16 @@ static inline krpc_error_t krpc_KRPC_Expression_Divide(krpc_connection_t connect
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -11865,14 +12094,16 @@ static inline krpc_error_t krpc_KRPC_Expression_ElementAt(krpc_connection_t conn
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -11896,14 +12127,16 @@ static inline krpc_error_t krpc_KRPC_Expression_Equal(krpc_connection_t connecti
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -11927,14 +12160,16 @@ static inline krpc_error_t krpc_KRPC_Expression_Except(krpc_connection_t connect
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -11958,14 +12193,16 @@ static inline krpc_error_t krpc_KRPC_Expression_ExclusiveOr(krpc_connection_t co
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -11988,14 +12225,16 @@ static inline krpc_error_t krpc_KRPC_Expression_First(krpc_connection_t connecti
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -12019,14 +12258,16 @@ static inline krpc_error_t krpc_KRPC_Expression_ForEach(krpc_connection_t connec
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -12051,14 +12292,16 @@ static inline krpc_error_t krpc_KRPC_Expression_Get(krpc_connection_t connection
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -12082,14 +12325,16 @@ static inline krpc_error_t krpc_KRPC_Expression_GetField(krpc_connection_t conne
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -12113,14 +12358,16 @@ static inline krpc_error_t krpc_KRPC_Expression_GetFieldByIndex(krpc_connection_
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -12144,14 +12391,16 @@ static inline krpc_error_t krpc_KRPC_Expression_GreaterThan(krpc_connection_t co
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -12175,14 +12424,16 @@ static inline krpc_error_t krpc_KRPC_Expression_GreaterThanOrEqual(krpc_connecti
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -12206,14 +12457,16 @@ static inline krpc_error_t krpc_KRPC_Expression_GroupBy(krpc_connection_t connec
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -12237,14 +12490,16 @@ static inline krpc_error_t krpc_KRPC_Expression_IfThen(krpc_connection_t connect
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -12269,14 +12524,16 @@ static inline krpc_error_t krpc_KRPC_Expression_IfThenElse(krpc_connection_t con
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -12301,14 +12558,16 @@ static inline krpc_error_t krpc_KRPC_Expression_Intersect(krpc_connection_t conn
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -12332,14 +12591,16 @@ static inline krpc_error_t krpc_KRPC_Expression_Invoke(krpc_connection_t connect
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -12363,14 +12624,16 @@ static inline krpc_error_t krpc_KRPC_Expression_IsInstance(krpc_connection_t con
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -12393,14 +12656,16 @@ static inline krpc_error_t krpc_KRPC_Expression_IsNull(krpc_connection_t connect
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -12423,14 +12688,16 @@ static inline krpc_error_t krpc_KRPC_Expression_Lambda(krpc_connection_t connect
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -12453,14 +12720,16 @@ static inline krpc_error_t krpc_KRPC_Expression_Last(krpc_connection_t connectio
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -12483,14 +12752,16 @@ static inline krpc_error_t krpc_KRPC_Expression_LeftShift(krpc_connection_t conn
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -12514,14 +12785,16 @@ static inline krpc_error_t krpc_KRPC_Expression_LessThan(krpc_connection_t conne
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -12545,14 +12818,16 @@ static inline krpc_error_t krpc_KRPC_Expression_LessThanOrEqual(krpc_connection_
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -12577,14 +12852,16 @@ static inline krpc_error_t krpc_KRPC_Expression_Match(krpc_connection_t connecti
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -12608,14 +12885,16 @@ static inline krpc_error_t krpc_KRPC_Expression_Max(krpc_connection_t connection
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -12638,14 +12917,16 @@ static inline krpc_error_t krpc_KRPC_Expression_MaxBy(krpc_connection_t connecti
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -12668,14 +12949,16 @@ static inline krpc_error_t krpc_KRPC_Expression_Min(krpc_connection_t connection
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -12698,14 +12981,16 @@ static inline krpc_error_t krpc_KRPC_Expression_MinBy(krpc_connection_t connecti
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -12729,14 +13014,16 @@ static inline krpc_error_t krpc_KRPC_Expression_Modulo(krpc_connection_t connect
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -12760,14 +13047,16 @@ static inline krpc_error_t krpc_KRPC_Expression_Multiply(krpc_connection_t conne
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -12790,14 +13079,16 @@ static inline krpc_error_t krpc_KRPC_Expression_Negate(krpc_connection_t connect
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -12819,14 +13110,16 @@ static inline krpc_error_t krpc_KRPC_Expression_Not(krpc_connection_t connection
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -12849,14 +13142,16 @@ static inline krpc_error_t krpc_KRPC_Expression_NotEqual(krpc_connection_t conne
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -12880,14 +13175,16 @@ static inline krpc_error_t krpc_KRPC_Expression_Or(krpc_connection_t connection,
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -12911,14 +13208,16 @@ static inline krpc_error_t krpc_KRPC_Expression_OrderBy(krpc_connection_t connec
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -12942,14 +13241,16 @@ static inline krpc_error_t krpc_KRPC_Expression_Parameter(krpc_connection_t conn
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -12973,14 +13274,16 @@ static inline krpc_error_t krpc_KRPC_Expression_Power(krpc_connection_t connecti
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -13004,14 +13307,16 @@ static inline krpc_error_t krpc_KRPC_Expression_Remove(krpc_connection_t connect
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -13035,14 +13340,16 @@ static inline krpc_error_t krpc_KRPC_Expression_RemoveAt(krpc_connection_t conne
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -13065,14 +13372,16 @@ static inline krpc_error_t krpc_KRPC_Expression_Return(krpc_connection_t connect
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -13092,14 +13401,16 @@ static inline krpc_error_t krpc_KRPC_Expression_ReturnNothing(krpc_connection_t 
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -13120,14 +13431,16 @@ static inline krpc_error_t krpc_KRPC_Expression_Reverse(krpc_connection_t connec
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -13150,14 +13463,16 @@ static inline krpc_error_t krpc_KRPC_Expression_RightShift(krpc_connection_t con
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -13181,14 +13496,16 @@ static inline krpc_error_t krpc_KRPC_Expression_Select(krpc_connection_t connect
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -13212,14 +13529,16 @@ static inline krpc_error_t krpc_KRPC_Expression_SelectMany(krpc_connection_t con
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -13244,14 +13563,16 @@ static inline krpc_error_t krpc_KRPC_Expression_Set(krpc_connection_t connection
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -13276,14 +13597,16 @@ static inline krpc_error_t krpc_KRPC_Expression_Skip(krpc_connection_t connectio
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -13307,14 +13630,16 @@ static inline krpc_error_t krpc_KRPC_Expression_StateVariable(krpc_connection_t 
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -13337,14 +13662,16 @@ static inline krpc_error_t krpc_KRPC_Expression_StringConcat(krpc_connection_t c
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -13367,14 +13694,16 @@ static inline krpc_error_t krpc_KRPC_Expression_StringContains(krpc_connection_t
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -13398,14 +13727,16 @@ static inline krpc_error_t krpc_KRPC_Expression_StringEndsWith(krpc_connection_t
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -13429,14 +13760,16 @@ static inline krpc_error_t krpc_KRPC_Expression_StringGet(krpc_connection_t conn
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -13460,14 +13793,16 @@ static inline krpc_error_t krpc_KRPC_Expression_StringIndexOf(krpc_connection_t 
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -13491,14 +13826,16 @@ static inline krpc_error_t krpc_KRPC_Expression_StringJoin(krpc_connection_t con
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -13521,14 +13858,16 @@ static inline krpc_error_t krpc_KRPC_Expression_StringLength(krpc_connection_t c
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -13552,14 +13891,16 @@ static inline krpc_error_t krpc_KRPC_Expression_StringReplace(krpc_connection_t 
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -13584,14 +13925,16 @@ static inline krpc_error_t krpc_KRPC_Expression_StringSplit(krpc_connection_t co
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -13615,14 +13958,16 @@ static inline krpc_error_t krpc_KRPC_Expression_StringStartsWith(krpc_connection
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -13647,14 +13992,16 @@ static inline krpc_error_t krpc_KRPC_Expression_StringSubstring(krpc_connection_
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -13678,14 +14025,16 @@ static inline krpc_error_t krpc_KRPC_Expression_StringToLower(krpc_connection_t 
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -13707,14 +14056,16 @@ static inline krpc_error_t krpc_KRPC_Expression_StringToUpper(krpc_connection_t 
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -13736,14 +14087,16 @@ static inline krpc_error_t krpc_KRPC_Expression_StringTrim(krpc_connection_t con
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -13765,14 +14118,16 @@ static inline krpc_error_t krpc_KRPC_Expression_StringTrimEnd(krpc_connection_t 
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -13794,14 +14149,16 @@ static inline krpc_error_t krpc_KRPC_Expression_StringTrimStart(krpc_connection_
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -13824,14 +14181,16 @@ static inline krpc_error_t krpc_KRPC_Expression_Subtract(krpc_connection_t conne
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -13854,14 +14213,16 @@ static inline krpc_error_t krpc_KRPC_Expression_Sum(krpc_connection_t connection
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -13885,14 +14246,16 @@ static inline krpc_error_t krpc_KRPC_Expression_Switch(krpc_connection_t connect
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -13917,14 +14280,16 @@ static inline krpc_error_t krpc_KRPC_Expression_Take(krpc_connection_t connectio
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -13949,14 +14314,16 @@ static inline krpc_error_t krpc_KRPC_Expression_Throw(krpc_connection_t connecti
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -13982,14 +14349,16 @@ static inline krpc_error_t krpc_KRPC_Expression_ThrowById(krpc_connection_t conn
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -14013,14 +14382,16 @@ static inline krpc_error_t krpc_KRPC_Expression_ToList(krpc_connection_t connect
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -14042,14 +14413,16 @@ static inline krpc_error_t krpc_KRPC_Expression_ToSet(krpc_connection_t connecti
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -14079,14 +14452,16 @@ static inline krpc_error_t krpc_KRPC_Expression_TryCatch(krpc_connection_t conne
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -14122,14 +14497,16 @@ static inline krpc_error_t krpc_KRPC_Expression_TryCatchAll(krpc_connection_t co
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -14165,14 +14542,16 @@ static inline krpc_error_t krpc_KRPC_Expression_TryCatchById(krpc_connection_t c
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -14203,14 +14582,16 @@ static inline krpc_error_t krpc_KRPC_Expression_TryFinally(krpc_connection_t con
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -14234,14 +14615,16 @@ static inline krpc_error_t krpc_KRPC_Expression_Union(krpc_connection_t connecti
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -14265,14 +14648,16 @@ static inline krpc_error_t krpc_KRPC_Expression_Variable(krpc_connection_t conne
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -14295,14 +14680,16 @@ static inline krpc_error_t krpc_KRPC_Expression_WaitTicks(krpc_connection_t conn
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -14325,14 +14712,16 @@ static inline krpc_error_t krpc_KRPC_Expression_WaitUntil(krpc_connection_t conn
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -14356,14 +14745,16 @@ static inline krpc_error_t krpc_KRPC_Expression_Where(krpc_connection_t connecti
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -14387,14 +14778,16 @@ static inline krpc_error_t krpc_KRPC_Expression_While(krpc_connection_t connecti
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -14419,14 +14812,16 @@ static inline krpc_error_t krpc_KRPC_Expression_Zip(krpc_connection_t connection
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -14450,14 +14845,16 @@ static inline krpc_error_t krpc_KRPC_Type_Code(krpc_connection_t connection, krp
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_enum(&_stream, (int*)returnValue));
+    _error = krpc_decode_enum(&_stream, (int*)returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -14479,14 +14876,16 @@ static inline krpc_error_t krpc_KRPC_Type_Name(krpc_connection_t connection, cha
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_string(&_stream, returnValue));
+    _error = krpc_decode_string(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -14508,14 +14907,16 @@ static inline krpc_error_t krpc_KRPC_Type_Nullable(krpc_connection_t connection,
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_bool(&_stream, returnValue));
+    _error = krpc_decode_bool(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -14537,14 +14938,16 @@ static inline krpc_error_t krpc_KRPC_Type_Service(krpc_connection_t connection, 
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_string(&_stream, returnValue));
+    _error = krpc_decode_string(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -14566,14 +14969,16 @@ static inline krpc_error_t krpc_KRPC_Type_Types(krpc_connection_t connection, kr
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_list_object(&_stream, returnValue));
+    _error = krpc_decode_list_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -14593,14 +14998,16 @@ static inline krpc_error_t krpc_KRPC_Type_Bool(krpc_connection_t connection, krp
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -14619,14 +15026,16 @@ static inline krpc_error_t krpc_KRPC_Type_Bytes(krpc_connection_t connection, kr
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -14648,14 +15057,16 @@ static inline krpc_error_t krpc_KRPC_Type_ClassType(krpc_connection_t connection
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -14679,14 +15090,16 @@ static inline krpc_error_t krpc_KRPC_Type_ClassTypeById(krpc_connection_t connec
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -14710,14 +15123,16 @@ static inline krpc_error_t krpc_KRPC_Type_DictionaryType(krpc_connection_t conne
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -14738,14 +15153,16 @@ static inline krpc_error_t krpc_KRPC_Type_Double(krpc_connection_t connection, k
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -14767,14 +15184,16 @@ static inline krpc_error_t krpc_KRPC_Type_EnumerationType(krpc_connection_t conn
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -14798,14 +15217,16 @@ static inline krpc_error_t krpc_KRPC_Type_EnumerationTypeById(krpc_connection_t 
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -14826,14 +15247,16 @@ static inline krpc_error_t krpc_KRPC_Type_Float(krpc_connection_t connection, kr
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -14852,14 +15275,16 @@ static inline krpc_error_t krpc_KRPC_Type_Int(krpc_connection_t connection, krpc
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -14880,14 +15305,16 @@ static inline krpc_error_t krpc_KRPC_Type_ListType(krpc_connection_t connection,
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -14907,14 +15334,16 @@ static inline krpc_error_t krpc_KRPC_Type_Long(krpc_connection_t connection, krp
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -14935,14 +15364,16 @@ static inline krpc_error_t krpc_KRPC_Type_NullableType(krpc_connection_t connect
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -14964,14 +15395,16 @@ static inline krpc_error_t krpc_KRPC_Type_SetType(krpc_connection_t connection, 
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -14991,14 +15424,16 @@ static inline krpc_error_t krpc_KRPC_Type_String(krpc_connection_t connection, k
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -15020,14 +15455,16 @@ static inline krpc_error_t krpc_KRPC_Type_StructType(krpc_connection_t connectio
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -15051,14 +15488,16 @@ static inline krpc_error_t krpc_KRPC_Type_StructTypeById(krpc_connection_t conne
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -15081,14 +15520,16 @@ static inline krpc_error_t krpc_KRPC_Type_TupleType(krpc_connection_t connection
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -15108,14 +15549,16 @@ static inline krpc_error_t krpc_KRPC_Type_UInt(krpc_connection_t connection, krp
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 
@@ -15134,14 +15577,16 @@ static inline krpc_error_t krpc_KRPC_Type_ULong(krpc_connection_t connection, kr
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
   KRPC_CHECK(krpc_init_result(&_result));
   KRPC_CHECK(krpc_invoke(connection, &_result.message, &_call.message));
+  krpc_error_t _error = KRPC_OK;
   if (returnValue) {
     if (_result.message.is_null)
       KRPC_FAIL(ENCODING, "A null result for a type that cannot hold null");
     pb_istream_t _stream;
     KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    KRPC_CHECK(krpc_decode_object(&_stream, returnValue));
+    _error = krpc_decode_object(&_stream, returnValue);
   }
   KRPC_CHECK(krpc_free_result(&_result));
+  KRPC_CHECK(_error);
   return KRPC_OK;
 }
 

@@ -6,40 +6,12 @@
 #include <krpc_cnano/pb_encode.h>
 
 #include <cstring>
-#include <deque>
 #include <string>
-#include <vector>
 
 #include "gtest/gtest.h"
+#include "memory_link.h"
 
 namespace {
-
-// An in-memory link, with the messages from the server queued up front
-struct memory_link {
-  std::deque<uint8_t> incoming;
-  std::string write_failure;
-};
-
-krpc_error_t memory_read(uintptr_t handle, uint8_t* buf, size_t count) {
-  auto* link = reinterpret_cast<memory_link*>(handle);
-  for (size_t i = 0; i < count; i++) {
-    if (link->incoming.empty()) return KRPC_ERROR_EOF;
-    buf[i] = link->incoming.front();
-    link->incoming.pop_front();
-  }
-  return KRPC_OK;
-}
-
-krpc_error_t memory_write(uintptr_t handle, const uint8_t* buf, size_t count) {
-  auto* link = reinterpret_cast<memory_link*>(handle);
-  (void)buf;
-  (void)count;
-  if (link->write_failure.empty()) return KRPC_OK;
-  krpc_set_error_cause(link->write_failure.c_str());
-  return KRPC_ERROR_IO;
-}
-
-const krpc_transport_t memory_transport = {&memory_read, &memory_write, nullptr, false};
 
 bool encode_error(pb_ostream_t* stream, const pb_field_t* field, void* const* arg) {
   return pb_encode_tag_for_field(stream, field) &&
@@ -48,31 +20,7 @@ bool encode_error(pb_ostream_t* stream, const pb_field_t* field, void* const* ar
 
 class ErrorsTest : public ::testing::Test {
  protected:
-  void SetUp() override {
-    connection.transport = &memory_transport;
-    connection.handle = reinterpret_cast<uintptr_t>(&link);
-  }
-
-  // Queue a message from the server, prefixed with its size. Message_init_default initializes
-  // only the first case of the content union, so each message sets its own case to its default
-  void queue(const krpc_schema_Message& message) {
-    std::vector<uint8_t> data(1024);
-    pb_ostream_t stream = pb_ostream_from_buffer(data.data(), data.size());
-    ASSERT_TRUE(pb_encode_delimited(&stream, krpc_schema_Message_fields, &message));
-    link.incoming.insert(link.incoming.end(), data.begin(), data.begin() + stream.bytes_written);
-  }
-
-  void queue_connection_response(krpc_schema_ConnectionResponse_Status status,
-                                 const char* message) {
-    krpc_schema_Message response = krpc_schema_Message_init_default;
-    response.which_content = krpc_schema_Message_connection_response_tag;
-    response.content.connection_response = krpc_schema_ConnectionResponse_init_default;
-    response.content.connection_response.status = status;
-    response.content.connection_response.protocol_version = 3;
-    response.content.connection_response.message.funcs.encode = &krpc_encode_callback_cstring;
-    response.content.connection_response.message.arg = const_cast<char*>(message);
-    queue(response);
-  }
+  void SetUp() override { connection = memory_connection(&link); }
 
   // Queue the response to the first call, the error Service.Name with ids 11 and 22
   void queue_server_error() {
@@ -91,11 +39,11 @@ class ErrorsTest : public ::testing::Test {
     message.content.response.id = 1;
     message.content.response.error.funcs.encode = &encode_error;
     message.content.response.error.arg = &error;
-    queue(message);
+    link.queue(message);
   }
 
   void connect() {
-    queue_connection_response(krpc_schema_ConnectionResponse_Status_OK, "");
+    link.queue_connection_response();
     ASSERT_EQ(KRPC_OK, krpc_connect(connection, "test"));
   }
 
@@ -139,7 +87,7 @@ TEST_F(ErrorsTest, ServerError) {
   ok.content.response = krpc_schema_Response_init_default;
   ok.content.response.id = 2;
   ok.content.response.results_count = 1;
-  queue(ok);
+  link.queue(ok);
   ASSERT_EQ(KRPC_OK, invoke());
 }
 
@@ -162,7 +110,7 @@ TEST_F(ErrorsTest, SuccessKeepsTheLastError) {
   ok.content.response = krpc_schema_Response_init_default;
   ok.content.response.id = 2;
   ok.content.response.results_count = 1;
-  queue(ok);
+  link.queue(ok);
   krpc_schema_ProcedureResult result = krpc_schema_ProcedureResult_init_default;
   ASSERT_EQ(KRPC_OK, krpc_invoke(connection, &result, &call.message));
 
@@ -189,7 +137,7 @@ TEST_F(ErrorsTest, NullBytes) {
 }
 
 TEST_F(ErrorsTest, Refused) {
-  queue_connection_response(krpc_schema_ConnectionResponse_Status_DENIED, "Not today");
+  link.queue_connection_response(krpc_schema_ConnectionResponse_Status_DENIED, "Not today");
   ASSERT_EQ(KRPC_ERROR_CONNECTION_REFUSED, krpc_connect(connection, "test"));
 #ifndef KRPC_ERROR_CODES_ONLY
   EXPECT_EQ(krpc_schema_ConnectionResponse_Status_DENIED, krpc_get_error_info()->status);
@@ -208,7 +156,7 @@ TEST_F(ErrorsTest, Disconnected) {
   message.content.disconnect.reason = krpc_schema_Disconnect_Reason_SERVER_STOPPED;
   message.content.disconnect.message.funcs.encode = &krpc_encode_callback_cstring;
   message.content.disconnect.message.arg = const_cast<char*>("Stopping");
-  queue(message);
+  link.queue(message);
 
   ASSERT_EQ(KRPC_ERROR_CONNECTION, invoke());
 #ifndef KRPC_ERROR_CODES_ONLY
