@@ -27,6 +27,9 @@ const CLOSE_WAIT: Duration = Duration::from_secs(1);
 /// The size limit of a message, as the size prefix is a 32-bit value
 const MAX_MESSAGE_SIZE: u64 = u32::MAX as u64;
 
+/// The most bytes a size prefix takes
+const MAX_PREFIX_LENGTH: u32 = 5;
+
 /// The settings of a connection.
 ///
 /// ```no_run
@@ -848,10 +851,10 @@ async fn read_message(
         let mut byte = first;
         let mut shift = 7;
         while byte & 0x80 != 0 {
-            byte = reader.read_u8().await.map_err(eof_partway)?;
-            if shift == 63 && byte > 1 || shift > 63 {
+            if shift == 7 * MAX_PREFIX_LENGTH {
                 return Err(malformed("malformed message size"));
             }
+            byte = reader.read_u8().await.map_err(eof_partway)?;
             size |= u64::from(byte & 0x7f) << shift;
             shift += 7;
         }

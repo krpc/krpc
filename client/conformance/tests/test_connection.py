@@ -225,8 +225,9 @@ OK = KRPC.Message(
 )
 
 
-# A size prefix that has not ended within five bytes, the most a uint32 takes
-MALFORMED_SIZE = b"\xff\xff\xff\xff\xff\x01"
+# A size prefix that has not ended within five bytes, the most a uint32 takes. No sixth byte
+# follows, so a client that reads on waits for it.
+MALFORMED_SIZE = b"\xff\xff\xff\xff\xff"
 
 
 # The handshake timeout a resuming client is given, above the server's stall timeout
