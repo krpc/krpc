@@ -1,3 +1,4 @@
+load("@bazel_skylib//rules:build_test.bzl", "build_test")
 load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library", "cc_test")
 load("//:config.bzl", "readable_version", "version_file", "versions")
 load("//tools/build:client_test.bzl", "client_test")
@@ -133,6 +134,7 @@ test_suite(
         ":errors-messages",
         ":lint",
         ":memory",
+        ":print-errors-no-errmsg",
     ],
 )
 
@@ -235,6 +237,26 @@ cc_library(
         "EXIT",
     ]
 ]
+
+# The library printing its errors without nanopb's error messages, the Arduino default. Only
+# compiled, as nanopb itself is built with its messages.
+cc_library(
+    name = "krpc_cnano_print_errors_no_errmsg",
+    testonly = True,
+    srcs = srcs + [":protobuf"],
+    hdrs = hdrs + [":protobuf"],
+    defines = [
+        "KRPC_PRINT_ERRORS_TO_STDERR",
+        "PB_NO_ERRMSG",
+    ],
+    includes = ["include"],
+    deps = ["@c_nanopb//:nanopb"],
+)
+
+build_test(
+    name = "print-errors-no-errmsg",
+    targets = [":krpc_cnano_print_errors_no_errmsg"],
+)
 
 # The library with an allocator a test supplies
 cc_library(
