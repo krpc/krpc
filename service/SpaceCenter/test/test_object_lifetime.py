@@ -353,6 +353,21 @@ class TestObjectLifetime(TestCase):
             message="the removed force was not dropped from the object store",
         )
 
+    def test_removing_a_force_another_client_added(self):
+        # A force belongs to the client that added it, as every created object does
+        other = self.connect(use_cached=False)
+        part = other.space_center.active_vessel.parts.with_name("mk1-3pod")[0]
+        theirs = other.debug.add_force(part, (1, 2, 3), (0, 0, 0), part.reference_frame)
+        ours = self.space_center.Force(self.conn, theirs._object_id)
+        self.assertRaisesRegex(
+            RuntimeError, "not found among those created by this client", ours.remove
+        )
+        # Refusing it leaves the force applied for the client it belongs to
+        self.assertEqual((1, 2, 3), ours.force_vector)
+        theirs.remove()
+        self.assertRaises(self.destroyed, getattr, ours, "force_vector")
+        other.close()
+
     def test_the_store_drops_dead_objects_on_a_load(self):
         # A maneuver node is what a load definitively kills. The game builds the vessel's
         # parts again under the ids their objects name them by, so those survive a load
