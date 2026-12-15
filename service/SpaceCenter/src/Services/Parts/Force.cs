@@ -127,8 +127,10 @@ namespace KRPC.SpaceCenter.Services.Parts
         public void Remove ()
         {
             CheckExists ();
+            // The addon drops a force once its part is destroyed
+            if (Part.GameObjectState != GameObjectState.Destroyed)
+                PartForcesAddon.Remove (this);
             removed = true;
-            PartForcesAddon.Remove (this);
         }
 
         /// <summary>

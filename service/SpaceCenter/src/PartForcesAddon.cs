@@ -43,11 +43,12 @@ namespace KRPC.SpaceCenter
         }
 
         /// <summary>
-        /// Remove a force
+        /// Remove a force. Throws an exception if the calling client did not add it, which is
+        /// also what a force let go of on a scene change looks like.
         /// </summary>
         static internal void Remove (Force force)
         {
-            forces.Remove (force);
+            forces.RemoveOwnedByCaller (force, "Force");
         }
 
         /// <summary>
