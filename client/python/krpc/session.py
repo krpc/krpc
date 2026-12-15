@@ -220,10 +220,7 @@ class Session:
         pending = self._pending
         try:
             while not slot.done:
-                try:
-                    data = transport.receive_message_data(None, self._stall_timeout)
-                except (OSError, MalformedSize) as exn:
-                    self._receive_failed(exn)
+                data = self._receive_data()
                 try:
                     response = decode_response_message(data)
                 except Exception as exn:
@@ -256,7 +253,7 @@ class Session:
         rest of any partial message. Raises _Ended once the connection has ended."""
         transport = self._transport
         while self._error is None and transport.has_message():
-            self._handle(self._parse(transport.receive_message_data()))
+            self._handle(self._receive())
 
     def _await(self, slot: _Slot) -> None:
         """Wait for a call's response, reading the socket once no other thread is. The
