@@ -283,10 +283,10 @@ void krpc_append_error_message(const char* str, size_t length);
   }
 
 /* Return a stream error from a nanopb callback function */
-#define KRPC_CALLBACK_RETURN_STREAM_ERROR(msg, stream)                             \
-  {                                                                                \
-    KRPC_PRINT_ERROR("kRPC error: %s, %s (in callback)\n", msg, (stream)->errmsg); \
-    return false;                                                                  \
+#define KRPC_CALLBACK_RETURN_STREAM_ERROR(msg, stream)                                 \
+  {                                                                                    \
+    KRPC_PRINT_ERROR("kRPC error: %s, %s (in callback)\n", msg, PB_GET_ERROR(stream)); \
+    return false;                                                                      \
   }
 
 /* Return from a nanopb callback function if the given code returns an error, passing the error
