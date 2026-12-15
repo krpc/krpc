@@ -381,8 +381,10 @@ The stream's type parameter must hold the function's value. Otherwise assigning 
 A function stream ends on an exception its function throws, just like an :std:ref:`ordinary stream
 <java-client-stream-endings>`. Unlike an ordinary stream, it also ends on
 :type:`~krpc.client.services.KRPC.ObjectNotLoadedException`, thrown while the game loads or when a
-vessel unloads. The server cannot pause a function partway through, and running it again would
-repeat its effects. To keep a function running through a load, catch the exception in the function:
+vessel unloads, and on :type:`~krpc.client.services.KRPC.UnsupportedSceneException`, thrown by a
+call the current game scene does not support. The server cannot pause a function partway through,
+and running it again would repeat its effects. To keep a function running through a load, catch the
+exception in the function:
 
 .. literalinclude:: /scripts/java/NotLoadedStream.java
    :language: java

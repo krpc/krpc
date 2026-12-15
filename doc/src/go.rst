@@ -413,7 +413,8 @@ kilometers:
    :dedent:
 
 A function stream ends on an error its function raises, as an ordinary stream does. It also ends
-when the game loads or a vessel unloads, as the server cannot pause a function partway through.
+when the game loads, when a vessel unloads, or when it makes a call the current game scene does not
+support, as the server cannot pause a function partway through.
 
 Function Events
 ^^^^^^^^^^^^^^^

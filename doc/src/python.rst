@@ -345,8 +345,9 @@ vessel's altitude in kilometers:
 A function stream ends on an exception its function raises, just like an
 :ref:`ordinary stream <python-client-stream-endings>`. Unlike an ordinary stream, it also ends on
 ``ObjectNotLoadedException`` from the ``KRPC`` service, raised while the game loads or when a vessel
-unloads. The server cannot pause a function partway through, and running it again would repeat
-its effects. To keep a function running through a load, catch the exception in the function:
+unloads, and on ``UnsupportedSceneException``, raised by a call the current game scene does not
+support. The server cannot pause a function partway through, and running it again would repeat its
+effects. To keep a function running through a load, catch the exception in the function:
 
 .. literalinclude:: /scripts/python/NotLoadedStream.py
    :language: python

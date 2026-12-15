@@ -3705,6 +3705,21 @@ class TestFunctionCompiler(ServerTestCase, unittest.TestCase):
 
         self.assertEqual("caught inner", self.conn.run(guarded))
 
+    def test_except_unsupported_scene(self) -> None:
+        # The server runs in the space center, and the getter is available in flight
+        service = self.conn.test_service
+        unsupported = self.conn.krpc.UnsupportedSceneException
+
+        def guarded() -> int:
+            try:
+                return service.accessor_game_scenes_property
+            except unsupported:
+                return -1
+
+        self.assertEqual(-1, self.conn.run(guarded))
+        with self.assertRaises(unsupported):
+            self.conn.run(lambda: service.accessor_game_scenes_property + 1)
+
     def test_try_that_returns_on_every_path_ends_a_function(self) -> None:
         obj = self.conn.test_service.create_test_object("tryreturn")
         obj.int_property = 3

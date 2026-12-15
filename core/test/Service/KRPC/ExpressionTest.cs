@@ -172,7 +172,7 @@ namespace KRPC.Test.Service.KRPC
             var obj = new global::KRPC.Test.Service.TestService.TestClass ("foo");
             var expr = Expression.Call (BuildCall (
                 "TestClass_MethodAvailableInSpecifiedGameScene", new Argument (0, obj)));
-            Assert.Throws<global::KRPC.Service.RPCException> (() => Eval<string> (expr));
+            Assert.Throws<global::KRPC.Service.KRPC.UnsupportedSceneException> (() => Eval<string> (expr));
         }
 
         [Test]
@@ -183,7 +183,7 @@ namespace KRPC.Test.Service.KRPC
             Assert.AreEqual ("base", Eval<string> (Expression.Call (call)));
             call = BuildCall ("TestService3Name", "TestBaseClass3_VirtualMethod", new Argument (0, new TestFlightDerivedClass3 ()));
             var expr = Expression.Call (call);
-            Assert.Throws<global::KRPC.Service.RPCException> (() => Eval<string> (expr));
+            Assert.Throws<global::KRPC.Service.KRPC.UnsupportedSceneException> (() => Eval<string> (expr));
         }
 
         static Type ClassType3 (string name)
@@ -245,7 +245,7 @@ namespace KRPC.Test.Service.KRPC
             Assert.DoesNotThrow (() => Eval<string> (Expression.Call (call)));
             call = BuildCall ("TestService3Name", "TestBaseClass3_ExtensionMethodOnABaseClass", new Argument (0, new TestFlightDerivedClass3 ()));
             var expr = Expression.Call (call);
-            Assert.Throws<global::KRPC.Service.RPCException> (() => Eval<string> (expr));
+            Assert.Throws<global::KRPC.Service.KRPC.UnsupportedSceneException> (() => Eval<string> (expr));
         }
 
         [Test]

@@ -284,12 +284,15 @@ namespace KRPC.Service
             return procedure.Handler.IsExtension ? arguments [0] : null;
         }
 
-        // Runs before the game scene check, as a missing mod is the more useful error
-        static void CheckRequiredMod (Availability availability)
+        static void CheckAvailable (Availability availability)
         {
+            // Before the game scene check, as a missing mod is the more useful error
             var mods = availability.RequiredMods;
             if (mods != null)
                 mods.Check ();
+            if ((CallContext.GameScene & availability.GameScene) == 0)
+                throw new KRPC.UnsupportedSceneException (
+                    "Procedure not available in game scene '" + GameSceneUtils.Name (CallContext.GameScene) + "'");
         }
 
         /// <summary>
@@ -299,16 +302,7 @@ namespace KRPC.Service
         /// </summary>
         public static void CheckExpressionAvailable (ProcedureSignature procedure)
         {
-            CheckExpressionAvailable (procedure.Availability);
-        }
-
-        static void CheckExpressionAvailable (Availability availability)
-        {
-            CheckRequiredMod (availability);
-            if ((CallContext.GameScene & availability.GameScene) == 0)
-                throw new RPCException (
-                    "Procedure not available in game scene '" + GameSceneUtils.Name (CallContext.GameScene) + "'",
-                    ErrorCategory.FailedPrecondition);
+            CheckAvailable (procedure.Availability);
         }
 
         /// <summary>
@@ -321,7 +315,7 @@ namespace KRPC.Service
         {
             if (procedure == null)
                 throw new ArgumentNullException (nameof (procedure));
-            CheckExpressionAvailable (procedure.AvailabilityFor (instance));
+            CheckAvailable (procedure.AvailabilityFor (instance));
         }
 
         /// <summary>
@@ -386,9 +380,7 @@ namespace KRPC.Service
             try {
                 SetArguments (procedure, call.Arguments);
                 var available = procedure.AvailabilityFor (ObjectOf (procedure, instanceBuffer, argumentBuffer));
-                CheckRequiredMod (available);
-                if ((CallContext.GameScene & available.GameScene) == 0)
-                    throw new KRPC.UnsupportedSceneException ("Procedure not available in game scene '" + GameSceneUtils.Name (CallContext.GameScene) + "'");
+                CheckAvailable (available);
                 returnValue = procedure.Handler.Invoke (instanceBuffer, argumentBuffer);
                 if (procedure.IsOperation)
                     return Operation.CheckStarted ((Operation)returnValue, procedure.FullyQualifiedName);
