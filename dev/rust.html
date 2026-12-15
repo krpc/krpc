@@ -2679,7 +2679,8 @@ kilometers:</p>
 </div>
 <p>The stream takes the type of the function’s value, as <code class="docutils literal notranslate"><span class="pre">run</span></code> does.</p>
 <p>A function stream ends on an exception its function throws, just like an <a class="reference internal" href="#rust-client-stream-endings"><span class="std std-ref">ordinary stream</span></a>. Unlike an ordinary stream, it also ends on
-<code class="docutils literal notranslate"><span class="pre">krpc::krpc::ObjectNotLoadedError</span></code>, thrown while the game loads or when a vessel unloads. The
+<code class="docutils literal notranslate"><span class="pre">krpc::krpc::ObjectNotLoadedError</span></code>, thrown while the game loads or when a vessel unloads, and on
+<code class="docutils literal notranslate"><span class="pre">krpc::krpc::UnsupportedSceneError</span></code>, thrown by a call the current game scene does not support. The
 server cannot pause a function partway through, and running it again would repeat its effects. To
 keep a function running through a load, catch the exception in the function:</p>
 <div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="kd">let</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Expression</span><span class="p">::</span><span class="n">bind</span><span class="p">(</span><span class="o">&amp;</span><span class="n">conn</span><span class="p">);</span>

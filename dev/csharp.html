@@ -2717,8 +2717,9 @@ run. The following streams the vessel’s altitude in kilometers:</p>
 <p>A function stream ends on an exception its function throws, just like an
 <a class="reference internal" href="#csharp-client-stream-endings"><span class="std std-ref">ordinary stream</span></a>. Unlike an ordinary stream, it also ends on
 <a class="reference internal" href="csharp/api/krpc/krpc.html#class-KRPC.Client.Services.KRPC.ObjectNotLoadedException" title="class: KRPC.Client.Services.KRPC.ObjectNotLoadedException"><code class="xref cs cs-type docutils literal notranslate"><span class="pre">ObjectNotLoadedException</span></code></a>, thrown while the game loads or when a
-vessel unloads. The server cannot pause a function partway through, and running it again would
-repeat its effects.</p>
+vessel unloads, and on <a class="reference internal" href="csharp/api/krpc/krpc.html#class-KRPC.Client.Services.KRPC.UnsupportedSceneException" title="class: KRPC.Client.Services.KRPC.UnsupportedSceneException"><code class="xref cs cs-type docutils literal notranslate"><span class="pre">UnsupportedSceneException</span></code></a>, thrown by a
+call the current game scene does not support. The server cannot pause a function partway through,
+and running it again would repeat its effects.</p>
 <p>To keep a function running through a load, catch the exception in the function. A lambda holds a
 single expression, so build the function with the <a class="reference internal" href="user-guide/server-side-functions.html#server-side-functions-api"><span class="std std-ref">expression API</span></a>, and catch the exception with
 <a class="reference internal" href="csharp/api/krpc/expressions.html#function-KRPC.Client.Services.KRPC.Expression.TryCatch" title="function: KRPC.Client.Services.KRPC.Expression.TryCatch"><code class="xref cs cs-meth docutils literal notranslate"><span class="pre">TryCatch</span></code></a>:</p>

@@ -472,9 +472,10 @@ value during a run. The following streams the vessel's altitude in kilometers:
 A function stream ends on an exception its function throws, just like an
 :ref:`ordinary stream <cpp-client-stream-endings>`. Unlike an ordinary stream, it also ends on
 :class:`~krpc::services::KRPC::ObjectNotLoadedException`, thrown while the game loads or when a
-vessel unloads. The server cannot pause a function partway through, and running it again would
-repeat its effects. To keep a function running through a load, catch the exception in the
-function:
+vessel unloads, and on :class:`~krpc::services::KRPC::UnsupportedSceneException`, thrown by a call
+the current game scene does not support. The server cannot pause a function partway through, and
+running it again would repeat its effects. To keep a function running through a load, catch the
+exception in the function:
 
 .. literalinclude:: /scripts/cpp/NotLoadedStream.cpp
    :language: cpp

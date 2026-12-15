@@ -2576,8 +2576,9 @@ vessel’s altitude in kilometers:</p>
 <p>A function stream ends on an exception its function raises, just like an
 <a class="reference internal" href="#python-client-stream-endings"><span class="std std-ref">ordinary stream</span></a>. Unlike an ordinary stream, it also ends on
 <code class="docutils literal notranslate"><span class="pre">ObjectNotLoadedException</span></code> from the <code class="docutils literal notranslate"><span class="pre">KRPC</span></code> service, raised while the game loads or when a vessel
-unloads. The server cannot pause a function partway through, and running it again would repeat
-its effects. To keep a function running through a load, catch the exception in the function:</p>
+unloads, and on <code class="docutils literal notranslate"><span class="pre">UnsupportedSceneException</span></code>, raised by a call the current game scene does not
+support. The server cannot pause a function partway through, and running it again would repeat its
+effects. To keep a function running through a load, catch the exception in the function:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">altitude_km</span><span class="p">():</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">flight</span><span class="o">.</span><span class="n">mean_altitude</span> <span class="o">/</span> <span class="mi">1000</span>

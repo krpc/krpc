@@ -672,10 +672,9 @@ These rules apply to handlers:
 * **A handler also catches exceptions from the calls in the function.** A handler for an
   exception catches it whether the function raises it, or a remote procedure the function calls
   does.
-* **Some errors are caught only by a catch-all handler**, as they have no exception class to name.
-  These are a call to a procedure that is unavailable in the current game scene, and a procedure
-  that returns null when its return type does not allow it. Uncaught, each reaches your program
-  as a plain error.
+* **A procedure that returns null when its return type does not allow it** raises an error with
+  no exception class to name. Only a catch-all handler catches it, and uncaught, it reaches your
+  program as a plain error.
 
 The Standard Library
 ^^^^^^^^^^^^^^^^^^^^
@@ -820,7 +819,8 @@ new event or stream once the cause clears.
 **Loads and unloaded vessels.** A stream of a remote procedure pauses while its object is not
 loaded, and resumes after. A function stream or event ends instead, with
 ``KRPC.ObjectNotLoadedException``. Examples are a part of an unloaded vessel, and a vessel part
-way through a load. To keep one running, catch the exception in the function:
+way through a load. It also ends with ``KRPC.UnsupportedSceneException``, on a call the current game
+scene does not support. To keep one running, catch the exception in the function:
 
 .. tabs::
 

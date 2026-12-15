@@ -2855,9 +2855,10 @@ value during a run. The following streams the vessel’s altitude in kilometers:
 <p>A function stream ends on an exception its function throws, just like an
 <a class="reference internal" href="#cpp-client-stream-endings"><span class="std std-ref">ordinary stream</span></a>. Unlike an ordinary stream, it also ends on
 <a class="reference internal" href="cpp/api/krpc/krpc.html#_CPPv4N4krpc8services4KRPC24ObjectNotLoadedExceptionE" title="krpc::services::KRPC::ObjectNotLoadedException"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">ObjectNotLoadedException</span></code></a>, thrown while the game loads or when a
-vessel unloads. The server cannot pause a function partway through, and running it again would
-repeat its effects. To keep a function running through a load, catch the exception in the
-function:</p>
+vessel unloads, and on <a class="reference internal" href="cpp/api/krpc/krpc.html#_CPPv4N4krpc8services4KRPC25UnsupportedSceneExceptionE" title="krpc::services::KRPC::UnsupportedSceneException"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">UnsupportedSceneException</span></code></a>, thrown by a call
+the current game scene does not support. The server cannot pause a function partway through, and
+running it again would repeat its effects. To keep a function running through a load, catch the
+exception in the function:</p>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">auto</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Expr</span><span class="o">::</span><span class="n">bind</span><span class="p">(</span><span class="n">conn</span><span class="p">);</span>
 <span class="k">auto</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KType</span><span class="o">::</span><span class="n">bind</span><span class="p">(</span><span class="n">conn</span><span class="p">);</span>
 <span class="c1">// altitude = mean_altitude / 1000, or 0 if the vessel is not loaded</span>

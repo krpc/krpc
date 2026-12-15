@@ -239,7 +239,8 @@ scenes, and carries on when the game returns to one where it is available.
 when a load is complete.
 
 A stream or event over a :ref:`server side function <server-side-functions>` ends with
-``KRPC.ObjectNotLoadedException``, unless the function catches it.
+``KRPC.ObjectNotLoadedException`` or ``KRPC.UnsupportedSceneException``, unless the function catches
+it.
 
 Objects in the Editor
 ---------------------

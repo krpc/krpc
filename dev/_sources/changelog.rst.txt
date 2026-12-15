@@ -170,6 +170,7 @@ Server
   * Check an ``Expression.Cast`` of an object to a derived class when the function runs (:issue:`1459`)
   * Let a function wait for a procedure that takes several ticks, such as ``WarpTo`` (:issue:`1470`)
   * Add ``Expression.WaitTicks`` and ``Expression.WaitUntil`` (:issue:`1470`)
+  * :breaking:`Breaking` Throw ``KRPC.UnsupportedSceneException`` for a call outside its game scenes, which a function can now catch by name (:issue:`1508`)
 
 * Protocol
 

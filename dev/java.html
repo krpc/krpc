@@ -2835,8 +2835,10 @@ vessel’s altitude in kilometers:</p>
 <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/ClassCastException.html" title="java.lang.ClassCastException"><code class="xref java java-type docutils literal notranslate"><span class="pre">ClassCastException</span></code></a>.</p>
 <p>A function stream ends on an exception its function throws, just like an <a class="reference internal" href="#java-client-stream-endings"><span class="std std-ref">ordinary stream</span></a>. Unlike an ordinary stream, it also ends on
 <a class="reference internal" href="java/api/krpc/krpc.html#krpc.client.services.KRPC.ObjectNotLoadedException" title="krpc.client.services.KRPC.ObjectNotLoadedException"><code class="xref java java-type docutils literal notranslate"><span class="pre">ObjectNotLoadedException</span></code></a>, thrown while the game loads or when a
-vessel unloads. The server cannot pause a function partway through, and running it again would
-repeat its effects. To keep a function running through a load, catch the exception in the function:</p>
+vessel unloads, and on <a class="reference internal" href="java/api/krpc/krpc.html#krpc.client.services.KRPC.UnsupportedSceneException" title="krpc.client.services.KRPC.UnsupportedSceneException"><code class="xref java java-type docutils literal notranslate"><span class="pre">UnsupportedSceneException</span></code></a>, thrown by a
+call the current game scene does not support. The server cannot pause a function partway through,
+and running it again would repeat its effects. To keep a function running through a load, catch the
+exception in the function:</p>
 <div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="n">Expression</span><span class="p">.</span><span class="na">Bound</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Expression</span><span class="p">.</span><span class="na">bind</span><span class="p">(</span><span class="n">connection</span><span class="p">);</span>
 <span class="c1">// altitude = meanAltitude / 1000, or 0 if the vessel is not loaded</span>
 <span class="n">Expression</span><span class="w"> </span><span class="n">altitude</span><span class="w"> </span><span class="o">=</span>

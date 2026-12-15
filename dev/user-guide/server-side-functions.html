@@ -1286,10 +1286,9 @@ holding the message. In JavaScript, the handler reads it as <code class="docutil
 <li><p><strong>A handler also catches exceptions from the calls in the function.</strong> A handler for an
 exception catches it whether the function raises it, or a remote procedure the function calls
 does.</p></li>
-<li><p><strong>Some errors are caught only by a catch-all handler</strong>, as they have no exception class to name.
-These are a call to a procedure that is unavailable in the current game scene, and a procedure
-that returns null when its return type does not allow it. Uncaught, each reaches your program
-as a plain error.</p></li>
+<li><p><strong>A procedure that returns null when its return type does not allow it</strong> raises an error with
+no exception class to name. Only a catch-all handler catches it, and uncaught, it reaches your
+program as a plain error.</p></li>
 </ul>
 </section>
 <section id="the-standard-library">
@@ -1413,7 +1412,8 @@ new event or stream once the cause clears.</p>
 <p><strong>Loads and unloaded vessels.</strong> A stream of a remote procedure pauses while its object is not
 loaded, and resumes after. A function stream or event ends instead, with
 <code class="docutils literal notranslate"><span class="pre">KRPC.ObjectNotLoadedException</span></code>. Examples are a part of an unloaded vessel, and a vessel part
-way through a load. To keep one running, catch the exception in the function:</p>
+way through a load. It also ends with <code class="docutils literal notranslate"><span class="pre">KRPC.UnsupportedSceneException</span></code>, on a call the current game
+scene does not support. To keep one running, catch the exception in the function:</p>
 <div class="sphinx-tabs docutils container">
 <div aria-label="Tabbed content" role="tablist"><button aria-controls="panel-19-UHl0aG9u" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-19-UHl0aG9u" name="UHl0aG9u" role="tab" tabindex="0">Python</button><button aria-controls="panel-19-QyM=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-19-QyM=" name="QyM=" role="tab" tabindex="-1">C#</button><button aria-controls="panel-19-Qysr" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-19-Qysr" name="Qysr" role="tab" tabindex="-1">C++</button><button aria-controls="panel-19-Qw==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-19-Qw==" name="Qw==" role="tab" tabindex="-1">C</button><button aria-controls="panel-19-SmF2YQ==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-19-SmF2YQ==" name="SmF2YQ==" role="tab" tabindex="-1">Java</button><button aria-controls="panel-19-THVh" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-19-THVh" name="THVh" role="tab" tabindex="-1">Lua</button><button aria-controls="panel-19-SmF2YVNjcmlwdA==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-19-SmF2YVNjcmlwdA==" name="SmF2YVNjcmlwdA==" role="tab" tabindex="-1">JavaScript</button><button aria-controls="panel-19-R28=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-19-R28=" name="R28=" role="tab" tabindex="-1">Go</button><button aria-controls="panel-19-UnVzdA==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-19-UnVzdA==" name="UnVzdA==" role="tab" tabindex="-1">Rust</button></div><div aria-labelledby="tab-19-UHl0aG9u" class="sphinx-tabs-panel group-tab" id="panel-19-UHl0aG9u" name="UHl0aG9u" role="tabpanel" tabindex="0"><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">krpc</span>
 
