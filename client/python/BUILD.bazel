@@ -220,7 +220,7 @@ py_binary(
 
 conformance_test(
     name = "conformance",
-    size = "medium",
+    size = "large",
     conventions = "conformance/conventions.json",
     expected_failures = "conformance/expected-failures.txt",
     profiles = [
