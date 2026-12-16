@@ -454,6 +454,8 @@ class Testee:
                 kwargs["address"] = command.address
             if command.port:
                 kwargs["port"] = command.port
+            if command.HasField("connect_timeout"):
+                kwargs["timeout"] = command.connect_timeout
             conn = krpc.connect(**kwargs)
         else:
             raise ValueError("Unknown protocol %s" % command.protocol)

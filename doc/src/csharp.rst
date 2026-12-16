@@ -691,7 +691,7 @@ Client API Reference
    basic functionality. The client calls some of its procedures itself, such as to add and remove
    streams.
 
-   .. function:: Connection(string name = "", System.Net.IPAddress address = null, int port = 50000, System.TimeSpan timeout = default, System.TimeSpan? handshakeTimeout = null, System.TimeSpan? stallTimeout = null)
+   .. function:: Connection(string name = "", System.Net.IPAddress address = null, int port = 50000, System.TimeSpan? timeout = null, System.TimeSpan? handshakeTimeout = null, System.TimeSpan? stallTimeout = null)
 
       Connects to a kRPC server over TCP/IP.
 
@@ -700,9 +700,9 @@ Client API Reference
        * **name** -- A name for the connection, shown in the server window in the game.
        * **address** -- The address of the server. Defaults to ``127.0.0.1`` when null.
        * **port** -- The port of the server. Defaults to 50000.
-       * **timeout** -- How long to wait for the connection to open. Defaults to zero, which waits
-         indefinitely. Without a timeout, a network that drops the connection attempt leaves the
-         client waiting.
+       * **timeout** -- How long to wait for the connection to open. Null, the default, and
+         ``Timeout.InfiniteTimeSpan`` wait indefinitely. Without a timeout, a network that drops
+         the connection attempt leaves the client waiting.
        * **handshakeTimeout** -- How long to wait for the server to accept the connection.
          Defaults to 5 seconds when null. ``Timeout.InfiniteTimeSpan`` waits indefinitely, such
          as for a server that asks the player to approve each connection.
@@ -711,8 +711,8 @@ Client API Reference
          ``Timeout.InfiniteTimeSpan`` waits indefinitely.
 
       Throws :type:`~KRPC.Client.ConnectionException` if the connection fails or the server refuses
-      it. Throws :type:`System.ArgumentOutOfRangeException` for a negative timeout, or a handshake
-      or stall timeout that is neither positive nor infinite.
+      it. Throws :type:`System.ArgumentOutOfRangeException` for a timeout that is neither
+      positive nor infinite.
 
    .. function:: static Connection ConnectLocal(string name = "", string path = "", System.TimeSpan? handshakeTimeout = null, System.TimeSpan? stallTimeout = null)
 

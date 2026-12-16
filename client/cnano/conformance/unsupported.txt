@@ -43,3 +43,7 @@ test_codec.py::test_nullable[tuple(sint32,nullable string)]  # As test_collectio
 test_codec.py::test_nullable[list(nullable bool)]  # As test_collections[tuple(uint32)]
 test_codec.py::test_nullable[list(nullable bytes)]  # As test_collections[tuple(uint32)]
 test_codec.py::test_dictionary_value_left_out  # As test_collections[tuple(uint32)], for dictionary(string,list(uint32))
+test_connection.py::test_connect_timeout_values[zero]  # The client sets no timeout of its own
+test_connection.py::test_connect_timeout_values[infinite]  # As test_connect_timeout_values[zero]
+test_connection.py::test_connect_timeout_values[negative]  # As test_connect_timeout_values[zero]
+test_connection.py::test_connect_timeout_values[nan]  # As test_connect_timeout_values[zero]

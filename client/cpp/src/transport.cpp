@@ -16,6 +16,7 @@
 #include <exception>
 #include <memory>
 #include <new>
+#include <optional>
 #include <ostream>
 #include <stdexcept>
 #include <string>
@@ -34,7 +35,7 @@ namespace krpc {
 Transport::Transport() : socket(io_context) {}
 
 TCPIPTransport::TCPIPTransport(const std::string& address, unsigned int port,
-                               std::chrono::milliseconds timeout)
+                               std::optional<std::chrono::milliseconds> timeout)
     : address(address), port(port), timeout(timeout), resolver(io_context) {}
 
 // The socket is protocol agnostic, so it is connected through an endpoint of the same kind,
@@ -90,11 +91,12 @@ void TCPIPTransport::connect() {
   // reached through whichever of them answers, and the failure reported when none of them does
   // is the one from the last address tried. The timeout is what connecting is given as a
   // whole, so they share one deadline.
-  auto deadline = std::chrono::steady_clock::now() + timeout;
+  auto deadline =
+      std::chrono::steady_clock::now() + timeout.value_or(std::chrono::milliseconds::zero());
   std::exception_ptr failure;
   for (auto& endpoint : endpoints) {
     try {
-      if (timeout == std::chrono::milliseconds::zero())
+      if (!timeout)
         connect_generic(socket, endpoint.endpoint());
       else
         connect_generic(io_context, socket, endpoint.endpoint(), deadline);

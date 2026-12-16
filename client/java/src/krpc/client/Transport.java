@@ -179,11 +179,11 @@ abstract class Transport {
   }
 
   /**
-   * Read the next message, waiting no longer than the timeout. Zero waits indefinitely. Throws a
+   * Read the next message, waiting no longer than the timeout. Null waits indefinitely. Throws a
    * SocketTimeoutException if no whole message arrives in time. The channel is left blocking.
    */
   byte[] read(Duration timeout) throws IOException {
-    if (timeout.isZero()) {
+    if (timeout == null) {
       return read();
     }
     long deadline = System.nanoTime() + timeout.toNanos();
@@ -210,10 +210,9 @@ abstract class Transport {
   /**
    * Read the next message once the channel is non-blocking. Throws a SocketTimeoutException if a
    * message that has started to arrive receives no new byte within the stall timeout, unless it is
-   * zero, and an InterruptedIOException if the thread is interrupted while waiting.
+   * null, and an InterruptedIOException if the thread is interrupted while waiting.
    */
   byte[] readNonBlocking(Duration stallTimeout) throws IOException {
-    long stall = stallTimeout.toNanos();
     while (true) {
       byte[] message = take();
       if (message != null) {
@@ -221,9 +220,9 @@ abstract class Transport {
       }
       // Waiting first, as a read straight after a request finds nothing
       long timeout = MAXIMUM_WAIT_MILLISECONDS;
-      // A stall timeout of zero waits indefinitely
-      if (partial && stall > 0) {
-        long remaining = stall - (System.nanoTime() - lastProgress);
+      // A null stall timeout waits indefinitely
+      if (partial && stallTimeout != null) {
+        long remaining = stallTimeout.toNanos() - (System.nanoTime() - lastProgress);
         // Bytes already waiting are no stall, such as after a long pause of this thread
         if (remaining <= 0 && fill() == 0) {
           throw new SocketTimeoutException("A message from the server stalled");

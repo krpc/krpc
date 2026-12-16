@@ -523,7 +523,9 @@ final class Testee {
     } else if (command.getProtocol().equals("tcpip")) {
       String address = command.getAddress().isEmpty() ? "127.0.0.1" : command.getAddress();
       int port = command.getPort() > 0 ? command.getPort() : 50000;
-      connection = Connection.newInstance(command.getName(), address, port, Duration.ZERO,
+      Duration timeout =
+          command.hasConnectTimeout() ? toDuration(command.getConnectTimeout()) : null;
+      connection = Connection.newInstance(command.getName(), address, port, timeout,
                                           handshakeTimeout, stallTimeout);
     } else {
       throw new UnsupportedOperationException("Unknown protocol " + command.getProtocol());
@@ -560,13 +562,13 @@ final class Testee {
     return (Event) Values.getHandle(handle);
   }
 
-  /** A timeout as the client takes it, where zero is no timeout. */
+  /** A timeout as the client takes it, where null is no timeout. */
   private static Duration toDuration(double seconds) {
     if (Double.isNaN(seconds)) {
       throw new UnsupportedException("A Duration cannot hold NaN");
     }
     if (Double.isInfinite(seconds) && seconds > 0) {
-      return Duration.ZERO;
+      return null;
     }
     return Duration.ofMillis((long) (seconds * 1000));
   }

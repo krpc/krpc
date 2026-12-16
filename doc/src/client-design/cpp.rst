@@ -176,6 +176,9 @@ Mapping the Spec to C++
      - A generated class deriving the standard exception
    * - Nullable value
      - ``std::optional``, checked by the compiler where a parameter is not nullable
+   * - Infinite timeout
+     - ``std::nullopt`` to connect, as a ``std::chrono::milliseconds`` has no infinite value.
+       An infinite ``double`` to wait
    * - Null object
      - An empty ``std::optional``. A default-constructed object is refused as an argument
    * - Interrupting a blocked thread

@@ -56,7 +56,9 @@ namespace KRPC.Client
         /// <param name="name">A name for the client, up to 32 bytes of UTF-8 encoded text.</param>
         /// <param name="address">The address of the server, the loopback address if null.</param>
         /// <param name="port">The port of the server.</param>
-        /// <param name="timeout">How long to wait for a connection, or indefinitely if zero.</param>
+        /// <param name="timeout">How long to wait for a connection. Null or
+        /// <see cref="Timeout.InfiniteTimeSpan"/> waits for as long as the operating system
+        /// does.</param>
         /// <param name="handshakeTimeout">How long to wait for the server to accept the
         /// connection, 5 seconds if null, or indefinitely if
         /// <see cref="Timeout.InfiniteTimeSpan"/>, such as for a server that asks the player to
@@ -65,7 +67,7 @@ namespace KRPC.Client
         /// once it has started to arrive, 30 seconds if null, or indefinitely if
         /// <see cref="Timeout.InfiniteTimeSpan"/>.</param>
         public Connection (string name = "", IPAddress address = null, int port = 50000,
-                           TimeSpan timeout = default (TimeSpan), TimeSpan? handshakeTimeout = null,
+                           TimeSpan? timeout = null, TimeSpan? handshakeTimeout = null,
                            TimeSpan? stallTimeout = null)
             : this (name, Connect (address ?? IPAddress.Loopback, port, timeout, handshakeTimeout, stallTimeout),
                     handshakeTimeout, stallTimeout)
@@ -82,7 +84,8 @@ namespace KRPC.Client
         public static Connection ConnectLocal (string name = "", string path = "", TimeSpan? handshakeTimeout = null,
                                                TimeSpan? stallTimeout = null)
         {
-            CheckTimeouts (handshakeTimeout, stallTimeout);
+            CheckTimeout (handshakeTimeout, nameof (handshakeTimeout));
+            CheckTimeout (stallTimeout, nameof (stallTimeout));
             return new Connection (name, ConnectToPath (PathOrDefault (path)), handshakeTimeout, stallTimeout);
         }
 
@@ -95,27 +98,23 @@ namespace KRPC.Client
         }
 
         /// <summary>
-        /// Throw ArgumentOutOfRangeException for a handshake or stall timeout that is neither
-        /// positive nor infinite.
+        /// Throw ArgumentOutOfRangeException for a timeout that is neither null, positive nor
+        /// infinite.
         /// </summary>
-        static void CheckTimeouts (TimeSpan? handshakeTimeout, TimeSpan? stallTimeout)
-        {
-            CheckTimeout (handshakeTimeout, nameof (handshakeTimeout));
-            CheckTimeout (stallTimeout, nameof (stallTimeout));
-        }
-
         static void CheckTimeout (TimeSpan? timeout, string name)
         {
             if (timeout.HasValue && timeout.Value <= TimeSpan.Zero && timeout.Value != Timeout.InfiniteTimeSpan)
                 throw new ArgumentOutOfRangeException (name, timeout.Value, "The timeout must be positive or infinite");
         }
 
-        static Transport Connect (IPAddress address, int port, TimeSpan timeout,
+        static Transport Connect (IPAddress address, int port, TimeSpan? timeout,
                                   TimeSpan? handshakeTimeout, TimeSpan? stallTimeout)
         {
-            CheckTimeouts (handshakeTimeout, stallTimeout);
+            CheckTimeout (timeout, nameof (timeout));
+            CheckTimeout (handshakeTimeout, nameof (handshakeTimeout));
+            CheckTimeout (stallTimeout, nameof (stallTimeout));
             try {
-                return new TCPIPTransport (address, port, timeout);
+                return new TCPIPTransport (address, port, timeout ?? Timeout.InfiniteTimeSpan);
             } catch (SocketException exn) {
                 throw new ConnectionException ("Failed to connect to the server: " + exn.Message, exn);
             }

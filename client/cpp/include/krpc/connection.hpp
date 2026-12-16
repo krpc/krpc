@@ -3,9 +3,11 @@
 #include <chrono>
 #include <cstdint>
 #include <functional>
+#include <limits>
 #include <map>
 #include <memory>
 #include <mutex>
+#include <optional>
 #include <string>
 #include <string_view>
 #include <utility>
@@ -50,17 +52,18 @@ class Connection {
  public:
   Connection() = default;
   Connection(const std::string& name, const std::string& address, unsigned int port = 50000,
-             std::chrono::milliseconds timeout = std::chrono::milliseconds::zero(),
-             std::chrono::milliseconds handshake_timeout = std::chrono::seconds(5),
-             std::chrono::milliseconds stall_timeout = std::chrono::seconds(30));
+             std::optional<std::chrono::milliseconds> timeout = std::nullopt,
+             std::optional<std::chrono::milliseconds> handshake_timeout = std::chrono::seconds(5),
+             std::optional<std::chrono::milliseconds> stall_timeout = std::chrono::seconds(30));
   /** Perform the connection handshake over the given transport, which has been built but not
       yet opened. The handshake is the same whatever carries it. Gives up after
       handshake_timeout of waiting for the server to accept the connection, or waits
-      indefinitely if it is zero. Fails the connection when a message from the server receives
-      no new byte for stall_timeout once it has started to arrive, or never if it is zero. */
+      indefinitely if it is std::nullopt. Fails the connection when a message from the server
+      receives no new byte for stall_timeout once it has started to arrive, or never if it is
+      std::nullopt. Throws std::invalid_argument for a timeout that is not positive. */
   Connection(const std::string& name, const std::shared_ptr<Transport>& transport,
-             std::chrono::milliseconds handshake_timeout = std::chrono::seconds(5),
-             std::chrono::milliseconds stall_timeout = std::chrono::seconds(30));
+             std::optional<std::chrono::milliseconds> handshake_timeout = std::chrono::seconds(5),
+             std::optional<std::chrono::milliseconds> stall_timeout = std::chrono::seconds(30));
 
   /** Invoke the calls of a request, and return the result of the first. The first call fetches
       the server's list of services, to find the procedures that return a new stream or event.
@@ -150,9 +153,9 @@ class Connection {
   void acquire_stream_update();
   /** Unlock the condition's mutex */
   void release_stream_update();
-  /** Wait until the next stream update message. If timeout >= 0, the
-      operation times out after that many seconds. */
-  void wait_for_stream_update(double timeout = -1);
+  /** Wait until the next stream update message, or the timeout in seconds. An infinite timeout
+      waits indefinitely. Throws std::invalid_argument for a negative or NaN timeout. */
+  void wait_for_stream_update(double timeout = std::numeric_limits<double>::infinity());
   typedef std::function<void()> Callback;
   /**
    * Add a callback that is invoked whenever a stream update message has

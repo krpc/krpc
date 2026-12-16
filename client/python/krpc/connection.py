@@ -486,9 +486,9 @@ class Connection:
         """Wait until the next stream update message or a timeout occurs.
         The condition variable must be locked before calling this method.
 
-        When timeout is not None, it should be a floating point number
-        specifying the timeout in seconds for the operation."""
-        self._stream_manager.wait_for_update(timeout)
+        The timeout is in seconds, and None or math.inf waits indefinitely. Raises
+        ValueError for a negative or NaN timeout."""
+        self._stream_manager.wait_for_update(krpc.stream.wait_timeout(timeout))
 
     def add_stream_update_callback(self, callback: Callable[[], None]) -> None:
         """Add a callback that is invoked whenever

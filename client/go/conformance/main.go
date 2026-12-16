@@ -279,6 +279,9 @@ func connect(ctx context.Context, name string, c *testee.Connect) error {
 		clearHandles()
 		clearStreamHandles()
 	}
+	if c.ConnectTimeout != nil {
+		return unsupported("the dial is bounded by the context and the handshake timeout")
+	}
 	opts := krpc.Options{Name: c.Name}
 	var err error
 	if c.HandshakeTimeout != nil {

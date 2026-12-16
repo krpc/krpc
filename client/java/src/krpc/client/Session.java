@@ -30,7 +30,7 @@ import krpc.schema.KRPC;
  * starts.
  */
 class Session {
-  // A partial message's limit without a new byte, none if zero
+  // A partial message's limit without a new byte, none if null
   private final Duration stallTimeout;
   // The wait for the server to close its side once ours is closed
   private static final long CLOSE_TIMEOUT_MILLISECONDS = 1000;
@@ -527,7 +527,7 @@ class Session {
       }
       try {
         // A wait that finds no data reads only to time a partial message
-        if (!readable && (stallTimeout.isZero() || !transport.hasBuffered())) {
+        if (!readable && (stallTimeout == null || !transport.hasBuffered())) {
           stopReading();
           continue;
         }

@@ -2,6 +2,7 @@ using System;
 using System.Diagnostics;
 using System.Net;
 using System.Net.Sockets;
+using System.Threading;
 using NUnit.Framework;
 
 namespace KRPC.Client.Test
@@ -26,11 +27,11 @@ namespace KRPC.Client.Test
         }
 
         // Note: the handle count is always 0 on macOS
-        [TestCase (0)]
-        [TestCase (10)]
-        public void FailedConnectClosesTheSocket (int timeoutSeconds)
+        [TestCase (true)]
+        [TestCase (false)]
+        public void FailedConnectClosesTheSocket (bool infinite)
         {
-            var timeout = TimeSpan.FromSeconds (timeoutSeconds);
+            var timeout = infinite ? Timeout.InfiniteTimeSpan : TimeSpan.FromSeconds (10);
             // The first attempt opens the handles the runtime keeps
             FailToConnect (timeout);
             var before = HandleCount;

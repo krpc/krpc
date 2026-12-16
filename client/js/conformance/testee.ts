@@ -616,6 +616,11 @@ async function connectCommand(command: Connect, name: string): Promise<void> {
   if (command.protocol !== "websockets") {
     throw new Unsupported(`No protocol ${command.protocol}`);
   }
+  if (command.connectTimeout !== undefined) {
+    throw new Unsupported(
+      "No connect timeout, as the handshake timeout bounds opening a WebSocket",
+    );
+  }
   // The client takes no stall timeout, so it has no invalid one to refuse
   if (command.stallTimeout !== undefined && !(command.stallTimeout > 0)) {
     throw new Unsupported("No stall timeout, as a WebSocket message arrives whole");

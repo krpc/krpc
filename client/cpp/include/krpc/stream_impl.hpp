@@ -1,6 +1,7 @@
 #pragma once
 
 #include <atomic>
+#include <chrono>
 #include <condition_variable>
 #include <cstdint>
 #include <deque>
@@ -9,6 +10,7 @@
 #include <map>
 #include <memory>
 #include <mutex>
+#include <optional>
 #include <stdexcept>
 #include <string>
 #include <thread>
@@ -19,6 +21,10 @@
 #include "krpc/connection.hpp"
 
 namespace krpc {
+
+/** The duration of a wait with a timeout in seconds, or std::nullopt for an infinite timeout.
+    Throws std::invalid_argument for a negative or NaN timeout. */
+std::optional<std::chrono::steady_clock::duration> wait_duration(double timeout);
 
 class Connection;
 class StreamManager;

@@ -39,3 +39,7 @@ test_streams.py::test_wait_timeout_values[nan]  # A wait takes a Duration, which
 test_events.py::test_wait_timeout_values[negative]  # As test_streams.py::test_wait_timeout_values[negative]
 test_events.py::test_wait_timeout_values[nan]  # As test_streams.py::test_wait_timeout_values[nan]
 test_streams.py::test_procedure_returning_an_event  # A procedure that returns an event returns an EventCall, which has no stream
+test_connection.py::test_connect_timeout_values[zero]  # The client has no connect timeout, as the handshake timeout bounds the dial
+test_connection.py::test_connect_timeout_values[infinite]  # As test_connect_timeout_values[zero]
+test_connection.py::test_connect_timeout_values[negative]  # As test_connect_timeout_values[zero]
+test_connection.py::test_connect_timeout_values[nan]  # As test_connect_timeout_values[zero]

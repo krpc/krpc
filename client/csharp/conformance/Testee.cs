@@ -447,7 +447,11 @@ namespace KRPC.Client.Conformance
             } else if (command.Protocol == "tcpip") {
                 var address = command.Address.Length > 0 ? IPAddress.Parse (command.Address) : null;
                 var port = command.Port > 0 ? (int)command.Port : 50000;
-                connection = new Connection (command.Name, address, port, handshakeTimeout: handshakeTimeout, stallTimeout: stallTimeout);
+                TimeSpan? timeout = null;
+                if (command.HasConnectTimeout)
+                    timeout = ToTimeSpan (command.ConnectTimeout);
+                connection = new Connection (
+                    command.Name, address, port, timeout, handshakeTimeout, stallTimeout);
             } else {
                 throw new NotSupportedException ("Unknown protocol " + command.Protocol);
             }

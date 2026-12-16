@@ -47,3 +47,7 @@ test_streams.py::test_procedure_returning_an_event  # A procedure that returns a
 test_streams.py::test_members[extension-member]  # As test_calls.py::test_class_extension_members
 test_functions.py::test_null_for_non_nullable_type[TestClass]  # A Go class type can hold null
 test_functions.py::test_stream_null_for_non_nullable_type[TestClass]  # As test_null_for_non_nullable_type[TestClass]
+test_connection.py::test_connect_timeout_values[zero]  # The client has no connect timeout, as the context and the handshake timeout bound the dial
+test_connection.py::test_connect_timeout_values[infinite]  # As test_connect_timeout_values[zero]
+test_connection.py::test_connect_timeout_values[negative]  # As test_connect_timeout_values[zero]
+test_connection.py::test_connect_timeout_values[nan]  # As test_connect_timeout_values[zero]

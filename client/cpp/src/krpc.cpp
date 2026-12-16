@@ -3,6 +3,7 @@
 #include <chrono>
 #include <cstdlib>
 #include <memory>
+#include <optional>
 #include <string>
 
 #ifndef _WIN32
@@ -16,8 +17,9 @@
 namespace krpc {
 
 Connection connect(const std::string& name, const std::string& address, unsigned int port,
-                   std::chrono::milliseconds timeout, std::chrono::milliseconds handshake_timeout,
-                   std::chrono::milliseconds stall_timeout) {
+                   std::optional<std::chrono::milliseconds> timeout,
+                   std::optional<std::chrono::milliseconds> handshake_timeout,
+                   std::optional<std::chrono::milliseconds> stall_timeout) {
   return Connection(name, address, port, timeout, handshake_timeout, stall_timeout);
 }
 
@@ -71,8 +73,8 @@ std::string default_path() {
 }  // namespace
 
 Connection connect_local(const std::string& name, const std::string& path,
-                         std::chrono::milliseconds handshake_timeout,
-                         std::chrono::milliseconds stall_timeout) {
+                         std::optional<std::chrono::milliseconds> handshake_timeout,
+                         std::optional<std::chrono::milliseconds> stall_timeout) {
   return Connection(name, std::make_shared<LocalTransport>(path.empty() ? default_path() : path),
                     handshake_timeout, stall_timeout);
 }

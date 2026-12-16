@@ -7,6 +7,7 @@
 #include <exception>
 #include <iostream>
 #include <memory>
+#include <optional>
 #include <string>
 #include <thread>
 #include <utility>
@@ -208,17 +209,22 @@ StreamImpl::EndCallbacks StreamImpl::end(const std::exception_ptr& ending) {
   return result;
 }
 
-bool StreamImpl::wait(double timeout, const std::function<bool()>& done) {
+std::optional<std::chrono::steady_clock::duration> wait_duration(double timeout) {
   if (std::isnan(timeout) || timeout < 0)
     throw std::invalid_argument("The timeout must not be negative or NaN");
-  bool infinite = std::isinf(timeout);
+  if (std::isinf(timeout)) return std::nullopt;
   // Clamped so that the deadline does not overflow the clock
   auto duration = std::chrono::duration<double>(std::min(timeout, 1e9));
+  return std::chrono::duration_cast<std::chrono::steady_clock::duration>(duration);
+}
+
+bool StreamImpl::wait(double timeout, const std::function<bool()>& done) {
+  auto duration = wait_duration(timeout);
   auto deadline = std::chrono::steady_clock::now() +
-                  std::chrono::duration_cast<std::chrono::steady_clock::duration>(duration);
+                  duration.value_or(std::chrono::steady_clock::duration::zero());
   while (!done()) {
     throw_if_ended();
-    if (!infinite && std::chrono::steady_clock::now() >= deadline) return false;
+    if (duration && std::chrono::steady_clock::now() >= deadline) return false;
     // Counted as a waiter for an announce to wake, until the condition is taken back
     struct Waiting {
       explicit Waiting(StreamImpl* stream) : stream(stream), generation(stream->wakes) {
@@ -238,10 +244,10 @@ bool StreamImpl::wait(double timeout, const std::function<bool()>& done) {
       StreamImpl* stream;
       uint64_t generation;
     } waiting(this);
-    if (infinite)
-      condition.wait();
-    else
+    if (duration)
       condition.wait_until(deadline);
+    else
+      condition.wait();
   }
   return true;
 }

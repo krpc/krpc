@@ -2,6 +2,7 @@
 
 #include <chrono>
 #include <cstddef>
+#include <optional>
 #include <stdexcept>
 #include <string>
 #include <utility>
@@ -113,14 +114,14 @@ class TimeoutError : public std::runtime_error {
 class TCPIPTransport : public Transport {
  public:
   TCPIPTransport(const std::string& address, unsigned int port,
-                 std::chrono::milliseconds timeout = std::chrono::milliseconds::zero());
+                 std::optional<std::chrono::milliseconds> timeout = std::nullopt);
   void connect() override;
 
  private:
   const std::string address;
   const unsigned int port;
-  // The time to wait for the connection to be made. Zero waits indefinitely.
-  const std::chrono::milliseconds timeout;
+  // The time to wait for the connection to be made, or std::nullopt to wait indefinitely
+  const std::optional<std::chrono::milliseconds> timeout;
   asio::ip::tcp::resolver resolver;
 };
 

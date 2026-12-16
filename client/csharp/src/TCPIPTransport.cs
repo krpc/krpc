@@ -1,6 +1,7 @@
 using System;
 using System.Net;
 using System.Net.Sockets;
+using System.Threading;
 
 namespace KRPC.Client
 {
@@ -10,7 +11,7 @@ namespace KRPC.Client
     sealed class TCPIPTransport : Transport
     {
         /// <summary>
-        /// Connect. A zero timeout waits for as long as the operating system does. Throws a
+        /// Connect. An infinite timeout waits for as long as the operating system does. Throws a
         /// SocketException if the connection fails.
         /// </summary>
         public TCPIPTransport (IPAddress address, int port, TimeSpan timeout)
@@ -22,7 +23,7 @@ namespace KRPC.Client
 
         static void Open (Socket socket, IPAddress address, int port, TimeSpan timeout)
         {
-            if (timeout == TimeSpan.Zero) {
+            if (timeout == Timeout.InfiniteTimeSpan) {
                 socket.Connect (address, port);
             } else {
                 // A network that drops a connection attempt instead of refusing it leaves the
