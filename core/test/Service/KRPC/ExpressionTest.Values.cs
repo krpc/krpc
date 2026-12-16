@@ -474,7 +474,7 @@ namespace KRPC.Test.Service.KRPC
             Assert.IsFalse (set.ReturnType.Types [0].Nullable);
             var exn = Assert.Throws<global::KRPC.Service.KRPC.NullReferenceException> (
                 () => Eval<HashSet<long>> (set));
-            StringAssert.Contains ("A value of a set is null", exn.Message);
+            StringAssert.Contains ("A value of a set cannot be null", exn.Message);
             Assert.AreEqual (
                 new Dictionary<long, string> { { 3, "a" }, { 2, "b" } },
                 Eval<IDictionary<long, string>> (Expression.CreateDictionary (
@@ -485,7 +485,7 @@ namespace KRPC.Test.Service.KRPC
             Assert.IsFalse (key.ReturnType.Types [0].Nullable);
             exn = Assert.Throws<global::KRPC.Service.KRPC.NullReferenceException> (
                 () => Eval<IDictionary<int, int>> (key));
-            StringAssert.Contains ("A key of a dictionary is null", exn.Message);
+            StringAssert.Contains ("A key of a dictionary cannot be null", exn.Message);
         }
 
         [Test]

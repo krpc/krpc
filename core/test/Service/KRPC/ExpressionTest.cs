@@ -647,7 +647,7 @@ namespace KRPC.Test.Service.KRPC
             var cast = Expression.Cast (Expression.ConstantNull (Type.String ()), Type.String ());
             var exn = Assert.Throws<global::KRPC.Service.KRPC.NullReferenceException> (
                 () => Eval<string> (cast));
-            StringAssert.Contains ("is null", exn.Message);
+            StringAssert.Contains ("cannot be null", exn.Message);
             var conditional = Expression.Conditional (
                 Expression.ConstantBool (true), Expression.ConstantString ("a"),
                 Expression.ConstantNull (Type.String ()));
@@ -679,7 +679,7 @@ namespace KRPC.Test.Service.KRPC
             Assert.IsFalse (cast.ReturnType.Nullable);
             var exn = Assert.Throws<global::KRPC.Service.KRPC.NullReferenceException> (
                 () => Eval<string> (cast));
-            StringAssert.Contains ("is null", exn.Message);
+            StringAssert.Contains ("cannot be null", exn.Message);
             Assert.AreEqual ("a", Eval<string> (Expression.Cast (NullableString ("a"), Type.String ())));
             Assert.IsTrue (Expression.Cast (
                 Expression.ConstantString ("a"), Type.NullableType (Type.String ())).ReturnType.Nullable);
@@ -886,7 +886,7 @@ namespace KRPC.Test.Service.KRPC
         {
             var add = Expression.Add (Expression.ConstantInt (1), Expression.ConstantNull (Type.Int ()));
             var exn = Assert.Throws<global::KRPC.Service.KRPC.NullReferenceException> (() => Eval<int> (add));
-            Assert.AreEqual ("The second operand of Add is null, which its type does not allow", exn.Message);
+            Assert.AreEqual ("The second operand of Add cannot be null", exn.Message);
         }
 
         [Test]
