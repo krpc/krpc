@@ -44,7 +44,7 @@ The two messages are:
    :end-before: // Messages for calling remote procedures
 
 Set ``protocol_version`` to 3. The ``client_name`` field can be set to the name of the client to
-display on the in-game UI. The ``connection_response`` holds one of the following statuses:
+display on the in-game UI, which procedure ``KRPC.GetClientName`` returns. The ``connection_response`` holds one of the following statuses:
 
 .. list-table::
    :header-rows: 1

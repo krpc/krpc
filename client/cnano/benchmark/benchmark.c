@@ -8,9 +8,8 @@
  *
  * The client is built for a socket here rather than for a serial port, which is the only way the
  * figures mean anything next to the other clients': the server reads a serial port on a poll
- * whose interval is longer than everything measured here put together. Which socket is settled
- * when this is compiled, as the cnano client picks its transport with a macro, so there is a
- * program per transport and the runner runs both.
+ * whose interval is longer than everything measured here put together. The program opens the
+ * local socket the runner names, or else TCP/IP.
  */
 
 /* clock_gettime is POSIX rather than C. See the same note in src/communication.c. macOS also
