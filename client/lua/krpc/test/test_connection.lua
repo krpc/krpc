@@ -10,8 +10,8 @@ local Types = require 'krpc.types'
 TestConnection = class()
 
 function TestConnection:setUp()
-  local port = os.getenv('KRPC_TEST_TCPIP_PORT') or 50000
-  self.conn = krpc.connect('LuaClientTest', 'localhost', port)
+  self.port = os.getenv('KRPC_TEST_TCPIP_PORT') or 50000
+  self.conn = krpc.connect('LuaClientTest', 'localhost', self.port)
 end
 
 function TestConnection:tearDown()
@@ -63,6 +63,16 @@ function TestConnection:test_property_with_no_setter()
   luaunit.assertEquals('alpha', obj.string_property_private_set)
 end
 
+function TestConnection:test_close_at_end_of_scope()
+  -- A to-be-closed variable closes the connection when it goes out of scope
+  local closed
+  do
+    local conn <close> = krpc.connect('LuaClientTest', 'localhost', self.port)
+    closed = conn
+  end
+  luaunit.assertErrorMsgContains('Connection closed', closed.krpc.get_client_name)
+end
+
 function TestConnection:test_argument_error_names_the_types()
   local service = self.conn.test_service
   luaunit.assertErrorMsgContains('TestService.CreateTestObject() argument 1 must be a string, got nil',
@@ -98,7 +108,7 @@ function TestConnection:test_run_with_nil_arguments()
 end
 
 function TestConnection:test_run_with_a_function_of_a_closed_connection()
-  local other = krpc.connect('LuaClientTestOther', 'localhost', os.getenv('KRPC_TEST_TCPIP_PORT') or 50000)
+  local other = krpc.connect('LuaClientTestOther', 'localhost', self.port)
   local func = other.krpc.Expression.constant_int(1)
   other:close()
   luaunit.assertEquals(1, self.conn:run(func))
@@ -142,7 +152,7 @@ function TestConnection:test_get_call_expects_a_procedure()
 end
 
 function TestConnection:test_get_call_with_a_procedure_of_another_connection()
-  local other = krpc.connect('LuaClientTestOther', 'localhost', os.getenv('KRPC_TEST_TCPIP_PORT') or 50000)
+  local other = krpc.connect('LuaClientTestOther', 'localhost', self.port)
   local call = self.conn:get_call(other.test_service.int32_to_string, 42)
   other:close()
   local func = self.conn.krpc.Expression.call(call)

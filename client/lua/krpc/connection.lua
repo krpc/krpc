@@ -98,6 +98,9 @@ function Connection:close()
   self._transport:close()
 end
 
+-- A to-be-closed variable, `local conn <close> = krpc.connect()` on Lua 5.4, closes the connection
+Connection.__close = Connection.close
+
 --- End the connection on a message the server should not have sent, or one that fails to
 --- parse, sending the server a disconnect with the given reason, PROTOCOL_ERROR by default
 function Connection:_protocol_error(text, reason)
