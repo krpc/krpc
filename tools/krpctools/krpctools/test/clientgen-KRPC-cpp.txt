@@ -64,22 +64,34 @@ class KRPC : public ::krpc::RemoteService {
    * A method was invoked where at least one of the passed arguments does not
    * meet the parameter specification of the method.
    */
-  using ArgumentException = ::std::invalid_argument;
+  class ArgumentException : public ::std::invalid_argument {
+   public:
+    inline explicit ArgumentException(const ::std::string& msg) : ::std::invalid_argument(msg) {}
+  };
 
   /**
    * A null reference was passed to a method that does not accept it as a valid argument.
    */
-  using ArgumentNullException = ::std::invalid_argument;
+  class ArgumentNullException : public ::std::invalid_argument {
+   public:
+    inline explicit ArgumentNullException(const ::std::string& msg) : ::std::invalid_argument(msg) {}
+  };
 
   /**
    * The value of an argument is outside the allowable range of values as defined by the invoked method.
    */
-  using ArgumentOutOfRangeException = ::std::out_of_range;
+  class ArgumentOutOfRangeException : public ::std::out_of_range {
+   public:
+    inline explicit ArgumentOutOfRangeException(const ::std::string& msg) : ::std::out_of_range(msg) {}
+  };
 
   /**
    * An integer was divided by zero.
    */
-  using DivideByZeroException = ::std::domain_error;
+  class DivideByZeroException : public ::std::domain_error {
+   public:
+    inline explicit DivideByZeroException(const ::std::string& msg) : ::std::domain_error(msg) {}
+  };
 
   /**
    * A general error, described by its message.
@@ -92,18 +104,27 @@ class KRPC : public ::krpc::RemoteService {
   /**
    * An index was outside the bounds of a collection, string or array.
    */
-  using IndexOutOfRangeException = ::std::out_of_range;
+  class IndexOutOfRangeException : public ::std::out_of_range {
+   public:
+    inline explicit IndexOutOfRangeException(const ::std::string& msg) : ::std::out_of_range(msg) {}
+  };
 
   /**
    * A method call was made to a method that is invalid
    * given the current state of the object.
    */
-  using InvalidOperationException = ::std::logic_error;
+  class InvalidOperationException : public ::std::logic_error {
+   public:
+    inline explicit InvalidOperationException(const ::std::string& msg) : ::std::logic_error(msg) {}
+  };
 
   /**
    * A key was not found in a dictionary.
    */
-  using KeyNotFoundException = ::std::out_of_range;
+  class KeyNotFoundException : public ::std::out_of_range {
+   public:
+    inline explicit KeyNotFoundException(const ::std::string& msg) : ::std::out_of_range(msg) {}
+  };
 
   /**
    * A method was invoked that is not supported.
@@ -148,7 +169,10 @@ class KRPC : public ::krpc::RemoteService {
   /**
    * An arithmetic or conversion operation overflowed.
    */
-  using OverflowException = ::std::overflow_error;
+  class OverflowException : public ::std::overflow_error {
+   public:
+    inline explicit OverflowException(const ::std::string& msg) : ::std::overflow_error(msg) {}
+  };
 
   /**
    * A stream was removed by the server, e.g. an event that has finished.

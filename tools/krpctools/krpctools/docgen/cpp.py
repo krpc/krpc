@@ -44,10 +44,12 @@ class CppDomain(Domain[CppLanguage]):
         alias = self.language.exception_alias(
             exception.service_name, exception.name, exception.mapped_type
         )
-        if alias == self.language.stream_error():
-            return "An alias of :class:`krpc::StreamError`."
+        # The only alias is the stream error's
         if alias is not None:
-            return "An alias of ``%s``." % alias
+            return "An alias of :class:`krpc::StreamError`."
+        native = self.language.native_exception(exception.mapped_type)
+        if native is not None:
+            return "A subclass of ``%s``." % native.removeprefix("::")
         return "A subclass of :class:`krpc::ServerError`."
 
     def currentmodule(self, name):

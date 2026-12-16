@@ -3061,7 +3061,7 @@
    A method was invoked where at least one of the passed arguments does not
    meet the parameter specification of the method.
 
-   An alias of ``std::invalid_argument``.
+   A subclass of ``std::invalid_argument``.
 
 
 
@@ -3070,7 +3070,7 @@
 
    A null reference was passed to a method that does not accept it as a valid argument.
 
-   An alias of ``std::invalid_argument``.
+   A subclass of ``std::invalid_argument``.
 
 
 
@@ -3079,7 +3079,7 @@
 
    The value of an argument is outside the allowable range of values as defined by the invoked method.
 
-   An alias of ``std::out_of_range``.
+   A subclass of ``std::out_of_range``.
 
 
 
@@ -3088,7 +3088,7 @@
 
    An integer was divided by zero.
 
-   An alias of ``std::domain_error``.
+   A subclass of ``std::domain_error``.
 
 
 
@@ -3106,7 +3106,7 @@
 
    An index was outside the bounds of a collection, string or array.
 
-   An alias of ``std::out_of_range``.
+   A subclass of ``std::out_of_range``.
 
 
 
@@ -3116,7 +3116,7 @@
    A method call was made to a method that is invalid
    given the current state of the object.
 
-   An alias of ``std::logic_error``.
+   A subclass of ``std::logic_error``.
 
 
 
@@ -3125,7 +3125,7 @@
 
    A key was not found in a dictionary.
 
-   An alias of ``std::out_of_range``.
+   A subclass of ``std::out_of_range``.
 
 
 
@@ -3178,7 +3178,7 @@
 
    An arithmetic or conversion operation overflowed.
 
-   An alias of ``std::overflow_error``.
+   A subclass of ``std::overflow_error``.
 
 
 

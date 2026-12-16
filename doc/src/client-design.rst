@@ -529,8 +529,8 @@ each with ``errors.As``. Rust returns one ``Error`` enum, with a variant per kin
   catch-all.
 * **The client raises the generated class of a mapped exception.** A ``catch`` of the class or of
   the native type matches it, and the class tells apart the exceptions that share a native type.
-  C++ generates an alias of the native type in place of a class. A mapped exception with no native
-  type in a language is a generated class deriving ``ServerError``.
+  A mapped exception with no native type in a language is a generated class deriving
+  ``ServerError``.
 * **Misuse is the language's own error.** An argument the client rejects raises the language's
   argument error. A call in a state the client rejects raises its state error, such as Python's
   ``TypeError`` for calling a declaration. Neither derives ``RemoteError``, as nothing remote has

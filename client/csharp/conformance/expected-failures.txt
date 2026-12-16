@@ -32,3 +32,4 @@ test_concurrency.py::test_interrupted_wait[stream] @flaky  # Fails now and then,
 test_concurrency.py::test_wake_waiter_holding_another[close] @flaky  # Fails now and then, seen only on CI: a wait woken by the close does not raise
 test_calls.py::test_deprecated_class_inherited_member  # An inherited member is the base class's member, so only the name of the deprecated class warns
 test_objects.py::test_extension_member_of_a_base_class  # The bundled stubs lack the extension members, which only the server's build holds
+test_errors.py::test_mapped_exceptions[IndexOutOfRangeException]  # System.IndexOutOfRangeException is sealed, so the client throws it with no class of its own
