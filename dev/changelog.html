@@ -723,6 +723,7 @@
 <li><p>Add the <code class="docutils literal notranslate"><span class="pre">KRPCNotStreamable</span></code> attribute, which marks a procedure, method or property that a stream cannot call (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1495">#1495</a>)</p></li>
 <li><p>Report whether a stream can call a procedure, as <code class="docutils literal notranslate"><span class="pre">NotStreamable</span></code> in <code class="docutils literal notranslate"><span class="pre">KRPC.Services</span></code> and in the service definitions (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1495">#1495</a>)</p></li>
 <li><p>Fix rate limiting of a stream whose rate was once set close to zero (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1514">#1514</a>)</p></li>
+<li><p>Fix the error for a null value in a server side function, such as a null condition, which said its type does not allow null (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1523">#1523</a>)</p></li>
 </ul>
 </section>
 <section id="spacecenter-service">
@@ -875,6 +876,9 @@
 <li><p>Fix a crash when an allocation for a returned string or collection fails, which now returns <code class="docutils literal notranslate"><span class="pre">KRPC_ERROR_NO_MEMORY</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1517">#1517</a>)</p></li>
 <li><p>Fix a memory leak when a call fails after its result arrives, such as with <code class="docutils literal notranslate"><span class="pre">KRPC_ERROR_BUFFER_TOO_SMALL</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1517">#1517</a>)</p></li>
 <li><p>Fix the build with both <code class="docutils literal notranslate"><span class="pre">KRPC_PRINT_ERRORS_TO_STDERR</span></code> and <code class="docutils literal notranslate"><span class="pre">PB_NO_ERRMSG</span></code> defined (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1519">#1519</a>)</p></li>
+<li><p>Fix the connection ending when an event that a call returned fires (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1523">#1523</a>)</p></li>
+<li><p>Fix a crash in <code class="docutils literal notranslate"><span class="pre">krpc_connect</span></code> given a null name, which now connects with no name (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1523">#1523</a>)</p></li>
+<li><p>Fix <code class="docutils literal notranslate"><span class="pre">krpc_disconnect</span></code> closing a connection a second time, after a failed <code class="docutils literal notranslate"><span class="pre">krpc_connect</span></code> or an earlier <code class="docutils literal notranslate"><span class="pre">krpc_disconnect</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1523">#1523</a>)</p></li>
 </ul>
 </section>
 <section id="c-client">
@@ -975,6 +979,7 @@
 <li><p><span class="changelog-marker breaking">Breaking</span> Stop accepting the connection as the first argument to <code class="docutils literal notranslate"><span class="pre">addStream</span></code> and <code class="docutils literal notranslate"><span class="pre">getCall</span></code> for a static method (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1502">#1502</a>)</p></li>
 <li><p>Fix a stream value that arrives during a callback’s first call being dropped when the stream ends soon after (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1503">#1503</a>)</p></li>
 <li><p>Fix a wait on a stream skipping a value when values arrive quickly (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1503">#1503</a>)</p></li>
+<li><p>Fix the hash code of equal streams on two connections differing (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1523">#1523</a>)</p></li>
 </ul>
 </section>
 <section id="javascript-client">
@@ -1016,6 +1021,9 @@
 </ul>
 </li>
 <li><p><span class="changelog-marker breaking">Breaking</span> Remove <code class="docutils literal notranslate"><span class="pre">krpc.platform.sleep</span></code>. Use luasocket’s <code class="docutils literal notranslate"><span class="pre">socket.sleep</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1502">#1502</a>)</p></li>
+<li><p>Fix the connection ending when an event that a call returned fires (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1523">#1523</a>)</p></li>
+<li><p>Raise an error when assigning to a property that has no setter, which stored the value in the client (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1523">#1523</a>)</p></li>
+<li><p>Close a connection held in a to-be-closed variable, on Lua 5.4 (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1523">#1523</a>)</p></li>
 </ul>
 </section>
 <section id="python-client">

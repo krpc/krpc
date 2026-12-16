@@ -2924,7 +2924,8 @@ supports one session at a time.</p>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>connection</strong> – The connection.</p></li>
-<li><p><strong>name</strong> – A name for the connection, shown in the server window in the game.</p></li>
+<li><p><strong>name</strong> – A name for the connection, shown in the server window in the game, or
+<code class="docutils literal notranslate"><span class="pre">NULL</span></code> for none.</p></li>
 </ul>
 </dd>
 </dl>
@@ -2943,7 +2944,9 @@ then call this again.</p>
 <dt class="sig sig-object c" id="c.krpc_disconnect">
 <a class="reference internal" href="#c.krpc_error_t" title="krpc_error_t"><span class="n"><span class="pre">krpc_error_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_disconnect</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.krpc_connection_t" title="krpc_connection_t"><span class="n"><span class="pre">krpc_connection_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">connection</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.krpc_disconnect" title="Link to this definition">#</a><br /></dt>
 <dd><p>Tells the server the session is ending, then closes the connection. Returns
-<code class="xref c c-macro docutils literal notranslate"><span class="pre">KRPC_ERROR_CONNECTION</span></code> if the connection is not open or fails to close.</p>
+<code class="xref c c-macro docutils literal notranslate"><span class="pre">KRPC_ERROR_CONNECTION</span></code> if the connection is not open or fails to close. Does nothing
+once the client has closed the connection, in a failed <a class="reference internal" href="#c.krpc_connect" title="krpc_connect"><code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_connect()</span></code></a> or an earlier
+<a class="reference internal" href="#c.krpc_disconnect" title="krpc_disconnect"><code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_disconnect()</span></code></a>.</p>
 </dd></dl>
 
 <dl class="c function">

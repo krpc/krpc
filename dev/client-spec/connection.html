@@ -737,6 +737,12 @@ next message.</p>
 the protocol does not define.</p>
 </dd>
 </dl>
+<dl class="simple" id="spec-connection-update-for-no-stream">
+<dt><code class="docutils literal notranslate"><span class="pre">connection-update-for-no-stream</span> <span class="pre">[core]</span> <span class="pre">[MUST]</span></code></dt><dd><p>Once the connection is established, the client skips a <code class="docutils literal notranslate"><span class="pre">stream_update</span></code> for a
+stream it holds no handle for. A client with no streams skips every update, such as the
+firings of an event a call returns.</p>
+</dd>
+</dl>
 <dl class="simple" id="spec-connection-wrong-direction">
 <dt><code class="docutils literal notranslate"><span class="pre">connection-wrong-direction</span> <span class="pre">[core]</span> <span class="pre">[MUST]</span></code></dt><dd><p>A <code class="docutils literal notranslate"><span class="pre">Message</span></code> holding a case the client sends, such as a <code class="docutils literal notranslate"><span class="pre">request</span></code>, fails the
 connection. The client sends a <code class="docutils literal notranslate"><span class="pre">disconnect</span></code> with the reason <code class="docutils literal notranslate"><span class="pre">PROTOCOL_ERROR</span></code>.</p>

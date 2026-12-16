@@ -193,6 +193,7 @@ Server
 * Add the ``KRPCNotStreamable`` attribute, which marks a procedure, method or property that a stream cannot call (:issue:`1495`)
 * Report whether a stream can call a procedure, as ``NotStreamable`` in ``KRPC.Services`` and in the service definitions (:issue:`1495`)
 * Fix rate limiting of a stream whose rate was once set close to zero (:issue:`1514`)
+* Fix the error for a null value in a server side function, such as a null condition, which said its type does not allow null (:issue:`1523`)
 
 
 SpaceCenter service
@@ -341,6 +342,9 @@ C-nano client
 * Fix a crash when an allocation for a returned string or collection fails, which now returns ``KRPC_ERROR_NO_MEMORY`` (:issue:`1517`)
 * Fix a memory leak when a call fails after its result arrives, such as with ``KRPC_ERROR_BUFFER_TOO_SMALL`` (:issue:`1517`)
 * Fix the build with both ``KRPC_PRINT_ERRORS_TO_STDERR`` and ``PB_NO_ERRMSG`` defined (:issue:`1519`)
+* Fix the connection ending when an event that a call returned fires (:issue:`1523`)
+* Fix a crash in ``krpc_connect`` given a null name, which now connects with no name (:issue:`1523`)
+* Fix ``krpc_disconnect`` closing a connection a second time, after a failed ``krpc_connect`` or an earlier ``krpc_disconnect`` (:issue:`1523`)
 
 
 C# client
@@ -433,6 +437,7 @@ Java client
 * :breaking:`Breaking` Stop accepting the connection as the first argument to ``addStream`` and ``getCall`` for a static method (:issue:`1502`)
 * Fix a stream value that arrives during a callback's first call being dropped when the stream ends soon after (:issue:`1503`)
 * Fix a wait on a stream skipping a value when values arrive quickly (:issue:`1503`)
+* Fix the hash code of equal streams on two connections differing (:issue:`1523`)
 
 
 JavaScript client
@@ -472,6 +477,9 @@ Lua client
   * :breaking:`Breaking` Take a ``krpc.Procedure``, which ``Call`` and ``CallTemplate`` derive from, in ``KRPC.Expression.call`` and ``call_with_arguments`` (:issue:`1486`)
 
 * :breaking:`Breaking` Remove ``krpc.platform.sleep``. Use luasocket's ``socket.sleep`` (:issue:`1502`)
+* Fix the connection ending when an event that a call returned fires (:issue:`1523`)
+* Raise an error when assigning to a property that has no setter, which stored the value in the client (:issue:`1523`)
+* Close a connection held in a to-be-closed variable, on Lua 5.4 (:issue:`1523`)
 
 
 Python client

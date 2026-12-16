@@ -28,7 +28,8 @@ that list.
 * ``_construct_func`` compiles each procedure with ``load``, into a function with fixed parameters.
   Arguments are read by position, so a ``nil`` leaves a hole and the later ones are still sent.
 * Service and class tables derive from Penlight's ``class.properties``. A property is a ``get_x``
-  and a ``set_x`` on the class table, reached through ``__index`` and ``__newindex``.
+  and a ``set_x`` on the class table, reached through ``__index`` and ``__newindex``. Assigning
+  to a property with no setter raises an error, where Penlight would store the value on the table.
 * A member named ``IsA`` or ``ClassOf`` is ``is_a_`` or ``class_of_``, as the client calls those
   Penlight methods. A service named as a method of the connection, such as ``Close``, is the
   field ``close_``.
@@ -119,9 +120,9 @@ Lifetime
 * ``close()`` closes the sending side of the socket, then drains it for up to a second.
 * After a close or a failure, ``Connection._error`` holds the ``ConnectionError``, and a call
   through any holder raises it. A second ``close()`` does nothing.
-* ``Connection`` has no ``__gc`` or ``__close``. luasocket's finalizer closes a collected socket,
-  including at the end of the program, and sends no ``disconnect``. An orderly close needs
-  ``close()``.
+* ``Connection.__close`` is ``close()``, for a to-be-closed variable on Lua 5.4. There is no
+  ``__gc``. luasocket's finalizer closes a collected socket, including at the end of the program,
+  and sends no ``disconnect``.
 
 Single Thread
 -------------

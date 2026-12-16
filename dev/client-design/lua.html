@@ -622,7 +622,8 @@ that list.</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">_construct_func</span></code> compiles each procedure with <code class="docutils literal notranslate"><span class="pre">load</span></code>, into a function with fixed parameters.
 Arguments are read by position, so a <code class="docutils literal notranslate"><span class="pre">nil</span></code> leaves a hole and the later ones are still sent.</p></li>
 <li><p>Service and class tables derive from Penlight’s <code class="docutils literal notranslate"><span class="pre">class.properties</span></code>. A property is a <code class="docutils literal notranslate"><span class="pre">get_x</span></code>
-and a <code class="docutils literal notranslate"><span class="pre">set_x</span></code> on the class table, reached through <code class="docutils literal notranslate"><span class="pre">__index</span></code> and <code class="docutils literal notranslate"><span class="pre">__newindex</span></code>.</p></li>
+and a <code class="docutils literal notranslate"><span class="pre">set_x</span></code> on the class table, reached through <code class="docutils literal notranslate"><span class="pre">__index</span></code> and <code class="docutils literal notranslate"><span class="pre">__newindex</span></code>. Assigning
+to a property with no setter raises an error, where Penlight would store the value on the table.</p></li>
 <li><p>A member named <code class="docutils literal notranslate"><span class="pre">IsA</span></code> or <code class="docutils literal notranslate"><span class="pre">ClassOf</span></code> is <code class="docutils literal notranslate"><span class="pre">is_a_</span></code> or <code class="docutils literal notranslate"><span class="pre">class_of_</span></code>, as the client calls those
 Penlight methods. A service named as a method of the connection, such as <code class="docutils literal notranslate"><span class="pre">Close</span></code>, is the
 field <code class="docutils literal notranslate"><span class="pre">close_</span></code>.</p></li>
@@ -717,9 +718,9 @@ collected.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">close()</span></code> closes the sending side of the socket, then drains it for up to a second.</p></li>
 <li><p>After a close or a failure, <code class="docutils literal notranslate"><span class="pre">Connection._error</span></code> holds the <code class="docutils literal notranslate"><span class="pre">ConnectionError</span></code>, and a call
 through any holder raises it. A second <code class="docutils literal notranslate"><span class="pre">close()</span></code> does nothing.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">Connection</span></code> has no <code class="docutils literal notranslate"><span class="pre">__gc</span></code> or <code class="docutils literal notranslate"><span class="pre">__close</span></code>. luasocket’s finalizer closes a collected socket,
-including at the end of the program, and sends no <code class="docutils literal notranslate"><span class="pre">disconnect</span></code>. An orderly close needs
-<code class="docutils literal notranslate"><span class="pre">close()</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Connection.__close</span></code> is <code class="docutils literal notranslate"><span class="pre">close()</span></code>, for a to-be-closed variable on Lua 5.4. There is no
+<code class="docutils literal notranslate"><span class="pre">__gc</span></code>. luasocket’s finalizer closes a collected socket, including at the end of the program,
+and sends no <code class="docutils literal notranslate"><span class="pre">disconnect</span></code>.</p></li>
 </ul>
 </section>
 </section>
