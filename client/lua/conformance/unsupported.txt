@@ -17,3 +17,7 @@ test_codec.py::test_integers[uint64]  # As test_calls.py::test_default_values[ui
 test_values.py::test_integer_to_float[double-uint64]  # As test_calls.py::test_default_values[uint64-extremes]
 test_values.py::test_integer_to_float[float-uint64]  # As test_calls.py::test_default_values[uint64-extremes]
 test_functions.py::test_argument_types[uint64-max]  # As test_calls.py::test_default_values[uint64-extremes]
+test_connection.py::test_connect_timeout_values[zero]  # The client has no connect timeout
+test_connection.py::test_connect_timeout_values[infinite]  # As test_connect_timeout_values[zero]
+test_connection.py::test_connect_timeout_values[negative]  # As test_connect_timeout_values[zero]
+test_connection.py::test_connect_timeout_values[nan]  # As test_connect_timeout_values[zero]

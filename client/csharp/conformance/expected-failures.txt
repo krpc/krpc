@@ -6,6 +6,10 @@ test_streams.py::test_abandoned_add  # As test_calls.py::test_abandoned_id
 test_connection.py::test_unknown_host  # The constructor takes an IPAddress, so the program resolves a host name
 test_streams.py::test_update_callback  # A connection has no stream update callback
 test_concurrency.py::test_wait_for_update  # A connection has no stream update condition
+test_concurrency.py::test_wait_for_update_timeout_values[zero]  # As test_wait_for_update
+test_concurrency.py::test_wait_for_update_timeout_values[infinite]  # As test_wait_for_update
+test_concurrency.py::test_wait_for_update_timeout_values[negative]  # As test_wait_for_update
+test_concurrency.py::test_wait_for_update_timeout_values[nan]  # As test_wait_for_update
 test_streams.py::test_procedure_returning_an_event  # The testee cannot stream a procedure that returns an event
 test_concurrency.py::test_close_while_holding[updates]  # As test_wait_for_update
 test_concurrency.py::test_wake_update_waiter[close]  # As test_wait_for_update

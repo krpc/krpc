@@ -50,7 +50,6 @@ public class Connection implements AutoCloseable {
   private static String EMPTY_NAME = "";
   private static InetAddress DEFAULT_ADDRESS = InetAddress.getLoopbackAddress();
   private static final int DEFAULT_PORT = 50000;
-  private static Duration DEFAULT_TIMEOUT = Duration.ZERO;
   private static Duration DEFAULT_HANDSHAKE_TIMEOUT = Duration.ofSeconds(5);
   private static Duration DEFAULT_STALL_TIMEOUT = Duration.ofSeconds(30);
 
@@ -105,7 +104,7 @@ public class Connection implements AutoCloseable {
    * @return A connection to the kRPC server.
    */
   public static Connection newInstance(String name, InetAddress address, int port) {
-    return newInstance(name, address, port, DEFAULT_TIMEOUT);
+    return newInstance(name, address, port, null);
   }
 
   /**
@@ -120,7 +119,8 @@ public class Connection implements AutoCloseable {
    * @param port
    *            The port to connect to.
    * @param timeout
-   *            How long to wait for a connection. Zero waits indefinitely.
+   *            How long to wait for a connection, or null to wait for as long as
+   *            the operating system does.
    *
    * @return A connection to the kRPC server.
    */
@@ -140,11 +140,12 @@ public class Connection implements AutoCloseable {
    * @param port
    *            The port to connect to.
    * @param timeout
-   *            How long to wait for a connection. Zero waits indefinitely.
+   *            How long to wait for a connection, or null to wait for as long as
+   *            the operating system does.
    * @param handshakeTimeout
-   *            How long to wait for the server to accept the connection. Zero
-   *            waits indefinitely, such as for a server that asks the player to
-   *            approve each connection.
+   *            How long to wait for the server to accept the connection, or null
+   *            to wait indefinitely, such as for a server that asks the player
+   *            to approve each connection.
    *
    * @return A connection to the kRPC server.
    */
@@ -165,22 +166,25 @@ public class Connection implements AutoCloseable {
    * @param port
    *            The port to connect to.
    * @param timeout
-   *            How long to wait for a connection. Zero waits indefinitely.
+   *            How long to wait for a connection, or null to wait for as long as
+   *            the operating system does.
    * @param handshakeTimeout
-   *            How long to wait for the server to accept the connection. Zero
-   *            waits indefinitely, such as for a server that asks the player to
-   *            approve each connection.
+   *            How long to wait for the server to accept the connection, or null
+   *            to wait indefinitely, such as for a server that asks the player
+   *            to approve each connection.
    * @param stallTimeout
    *            How long a message from the server may go without a new byte once
-   *            it has started to arrive, before the connection fails. Zero waits
-   *            indefinitely.
+   *            it has started to arrive, before the connection fails, or null to
+   *            wait indefinitely.
    *
    * @return A connection to the kRPC server.
    */
   public static Connection newInstance(
       String name, InetAddress address, int port, Duration timeout,
       Duration handshakeTimeout, Duration stallTimeout) {
-    checkTimeouts(handshakeTimeout, stallTimeout);
+    checkTimeout(timeout, "connect");
+    checkTimeout(handshakeTimeout, "handshake");
+    checkTimeout(stallTimeout, "stall");
     return new Connection(name, open(address, port, timeout), handshakeTimeout, stallTimeout);
   }
 
@@ -231,7 +235,8 @@ public class Connection implements AutoCloseable {
    * @param port
    *            The port to connect to.
    * @param timeout
-   *            How long to wait for a connection. Zero waits indefinitely.
+   *            How long to wait for a connection, or null to wait for as long as
+   *            the operating system does.
    *
    * @return A connection to the kRPC server.
    */
@@ -253,10 +258,11 @@ public class Connection implements AutoCloseable {
    * @param port
    *            The port to connect to.
    * @param timeout
-   *            How long to wait for a connection. Zero waits indefinitely.
+   *            How long to wait for a connection, or null to wait for as long as
+   *            the operating system does.
    * @param handshakeTimeout
-   *            How long to wait for the server to accept the connection. Zero
-   *            waits indefinitely.
+   *            How long to wait for the server to accept the connection, or null
+   *            to wait indefinitely.
    *
    * @return A connection to the kRPC server.
    */
@@ -278,13 +284,14 @@ public class Connection implements AutoCloseable {
    * @param port
    *            The port to connect to.
    * @param timeout
-   *            How long to wait for a connection. Zero waits indefinitely.
+   *            How long to wait for a connection, or null to wait for as long as
+   *            the operating system does.
    * @param handshakeTimeout
-   *            How long to wait for the server to accept the connection. Zero
-   *            waits indefinitely.
+   *            How long to wait for the server to accept the connection, or null
+   *            to wait indefinitely.
    * @param stallTimeout
    *            How long a message from the server may go without a new byte once
-   *            it has started to arrive. Zero waits indefinitely.
+   *            it has started to arrive, or null to wait indefinitely.
    *
    * @return A connection to the kRPC server.
    */
@@ -344,8 +351,8 @@ public class Connection implements AutoCloseable {
    * @param path
    *            The path of the socket the server is listening on.
    * @param handshakeTimeout
-   *            How long to wait for the server to accept the connection. Zero
-   *            waits indefinitely.
+   *            How long to wait for the server to accept the connection, or null
+   *            to wait indefinitely.
    *
    * @return A connection to the kRPC server.
    */
@@ -363,17 +370,18 @@ public class Connection implements AutoCloseable {
    * @param path
    *            The path of the socket the server is listening on.
    * @param handshakeTimeout
-   *            How long to wait for the server to accept the connection. Zero
-   *            waits indefinitely.
+   *            How long to wait for the server to accept the connection, or null
+   *            to wait indefinitely.
    * @param stallTimeout
    *            How long a message from the server may go without a new byte once
-   *            it has started to arrive. Zero waits indefinitely.
+   *            it has started to arrive, or null to wait indefinitely.
    *
    * @return A connection to the kRPC server.
    */
   public static Connection newLocalInstance(
       String name, String path, Duration handshakeTimeout, Duration stallTimeout) {
-    checkTimeouts(handshakeTimeout, stallTimeout);
+    checkTimeout(handshakeTimeout, "handshake");
+    checkTimeout(stallTimeout, "stall");
     return new Connection(name, openLocal(path), handshakeTimeout, stallTimeout);
   }
 
@@ -386,13 +394,11 @@ public class Connection implements AutoCloseable {
     }
   }
 
-  /** Throws IllegalArgumentException for a negative handshake or stall timeout. */
-  private static void checkTimeouts(Duration handshakeTimeout, Duration stallTimeout) {
-    if (handshakeTimeout.isNegative()) {
-      throw new IllegalArgumentException("The handshake timeout must not be negative");
-    }
-    if (stallTimeout.isNegative()) {
-      throw new IllegalArgumentException("The stall timeout must not be negative");
+  /** Throws IllegalArgumentException for a timeout that is neither null nor positive. */
+  private static void checkTimeout(Duration timeout, String name) {
+    if (timeout != null && (timeout.isZero() || timeout.isNegative())) {
+      throw new IllegalArgumentException(
+          "The " + name + " timeout must be positive, or null, not " + timeout);
     }
   }
 

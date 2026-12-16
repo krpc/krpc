@@ -24,3 +24,7 @@ test_functions.py::test_null_in_callback[TestClass]  # As test_null_for_non_null
 test_connection.py::test_stall_timeout_values[zero]  # The client has no stall timeout, as a WebSocket message arrives whole
 test_connection.py::test_stall_timeout_values[negative]  # As test_stall_timeout_values[zero]
 test_connection.py::test_stall_timeout_values[nan]  # As test_stall_timeout_values[zero]
+test_connection.py::test_connect_timeout_values[zero]  # The client has no connect timeout, as the handshake timeout bounds opening the WebSocket
+test_connection.py::test_connect_timeout_values[infinite]  # As test_connect_timeout_values[zero]
+test_connection.py::test_connect_timeout_values[negative]  # As test_connect_timeout_values[zero]
+test_connection.py::test_connect_timeout_values[nan]  # As test_connect_timeout_values[zero]

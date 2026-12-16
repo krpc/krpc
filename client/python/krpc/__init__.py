@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import getpass
 import inspect
+import math
 import os
 import sys
 import tempfile
@@ -67,16 +68,20 @@ def _connect_tcpip(
     """
     Connect to a kRPC server on the specified IP address and port number.
     Optionally give the kRPC server the supplied name to identify the client.
-    If timeout is given, gives up after that many seconds of waiting for a
-    connection. Gives up after handshake_timeout seconds of waiting for the server
+    Gives up after timeout seconds of waiting for a connection, or waits for as long
+    as the operating system does if it is None. Gives up after handshake_timeout seconds of waiting for the server
     to accept the connection, or waits indefinitely if it is None, such as for a
     server that asks the player to approve each connection. Fails the connection when a message from the server
     receives no new byte for stall_timeout seconds once it has started to arrive,
     or never if it is None.
     """
 
-    _check_timeouts(handshake_timeout, stall_timeout)
-    transport = TCPIPTransport(address, port, timeout)
+    _check_timeouts(
+        timeout=timeout,
+        handshake_timeout=handshake_timeout,
+        stall_timeout=stall_timeout,
+    )
+    transport = TCPIPTransport(address, port, None if timeout == math.inf else timeout)
     return _connect(connection_type, name, transport, handshake_timeout, stall_timeout)
 
 
@@ -96,7 +101,7 @@ def _connect_local(
     timeout.
     """
 
-    _check_timeouts(handshake_timeout, stall_timeout)
+    _check_timeouts(handshake_timeout=handshake_timeout, stall_timeout=stall_timeout)
     transport = LocalTransport(path or _default_path())
     return _connect(connection_type, name, transport, handshake_timeout, stall_timeout)
 
@@ -168,14 +173,9 @@ def get_object_id(obj: RemoteObject) -> int:
     return obj._object_id
 
 
-def _check_timeouts(
-    handshake_timeout: float | None, stall_timeout: float | None
-) -> None:
+def _check_timeouts(**timeouts: float | None) -> None:
     """Raise ValueError for a timeout that is not positive, including NaN."""
-    for name, timeout in (
-        ("handshake_timeout", handshake_timeout),
-        ("stall_timeout", stall_timeout),
-    ):
+    for name, timeout in timeouts.items():
         if timeout is not None and not timeout > 0:
             raise ValueError("%s must be positive, or None, not %r" % (name, timeout))
 

@@ -16,9 +16,11 @@ from driver.framing import encode_sint32
 from driver.helpers import counter, name, raised, round_trip, to_string, watched
 from driver.scripted import ScriptedServer, definitions, is_call
 from driver.testee import (
+    AT_ONCE,
     REPLY_TIMEOUT,
     SETTLE,
     SHORT_WAIT,
+    TIMEOUT_VALUES,
     Callback,
     Stream,
     TesteeError,
@@ -229,6 +231,34 @@ def test_wait_for_update(connected, request):
             assert stream.get() == count
         connected.wait_for_update(0)
         assert stream.get() == count
+
+
+@should
+@profile("streams", "conditions")
+@pytest.mark.parametrize("timeout", list(TIMEOUT_VALUES))
+def test_wait_for_update_timeout_values(connected, request, timeout):
+    """A zero timeout returns at once. An infinite timeout waits with no deadline, as a
+    wait without a timeout does. A negative or NaN timeout raises the argument error."""
+    testee = connected.testee
+    if timeout == "zero":
+        # No stream, so no update ends the wait
+        start = time.perf_counter()
+        connected.wait_for_update(0)
+        assert time.perf_counter() - start < AT_ONCE
+        return
+    if timeout in ("negative", "nan"):
+        waiting = testee.send(
+            wait_for_update=pb.WaitForUpdate(timeout=TIMEOUT_VALUES[timeout])
+        )
+        error = raised(lambda: testee.reply(waiting, REPLY_TIMEOUT))
+        assert error.kind == pb.Error.ARGUMENT, error
+        return
+    counter(connected, name(request))
+    # The counter's next update ends the wait
+    waiting = testee.send(
+        wait_for_update=pb.WaitForUpdate(timeout=TIMEOUT_VALUES["infinite"])
+    )
+    testee.reply(waiting, REPLY_TIMEOUT)
 
 
 @profile("streams", "conditions", "concurrency")

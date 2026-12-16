@@ -59,8 +59,8 @@ server, and connect with the matching method.
 .. note::
 
    A server with "Auto-accept new clients" turned off answers only once the player approves the
-   connection in game. The connection fails after 5 seconds by default. Pass a longer
-   ``handshakeTimeout``, such as ``Duration.ofMinutes(5)``, to give the player time to approve it.
+   connection in game. The connection fails after 5 seconds by default. Pass a
+   ``handshakeTimeout`` of ``null`` to wait indefinitely for the player.
 
 Over TCP/IP
 ^^^^^^^^^^^
@@ -521,18 +521,20 @@ Client API Reference
                              :type:`~java.net.InetAddress`. Defaults to ``127.0.0.1``.
       :param int port: The port of the server. Defaults to 50000.
       :param java.time.Duration timeout: How long to wait for the connection to open. Defaults to
-                                         zero, which waits indefinitely. Without a timeout, a
+                                         ``null``, which waits indefinitely. Without a timeout, a
                                          network that drops the connection attempt leaves the
                                          client waiting.
       :param java.time.Duration handshakeTimeout: How long to wait for the server to accept the
-                                                  connection. Defaults to 5 seconds.
+                                                  connection. Defaults to 5 seconds. ``null``
+                                                  waits indefinitely, such as for a server that
+                                                  asks the player to approve each connection.
       :param java.time.Duration stallTimeout: How long a message from the server can go without a
                                               new byte, once it has started to arrive, before the
-                                              connection fails. Defaults to 30 seconds.
+                                              connection fails. Defaults to 30 seconds. ``null``
+                                              waits indefinitely.
 
       Throws a :type:`ConnectionException` if the connection fails or the server refuses it, and
-      an :type:`~java.lang.IllegalArgumentException` for a negative timeout, or a handshake or
-      stall timeout of zero.
+      an :type:`~java.lang.IllegalArgumentException` for a timeout that is not positive.
 
    .. method:: static Connection newLocalInstance()
    .. method:: static Connection newLocalInstance(String name)

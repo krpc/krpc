@@ -3,6 +3,7 @@
 #include <exception>
 #include <locale>
 #include <memory>
+#include <optional>
 #include <sstream>
 #include <stdexcept>
 #include <string>
@@ -34,6 +35,14 @@ std::string format_seconds(std::chrono::milliseconds duration) {
   out << static_cast<double>(duration.count()) / 1000.0
       << (duration == std::chrono::seconds(1) ? " second" : " seconds");
   return out.str();
+}
+
+/** The timeout. Throws std::invalid_argument for a timeout that is not positive. */
+std::optional<std::chrono::milliseconds> checked_timeout(
+    std::optional<std::chrono::milliseconds> timeout, const std::string& name) {
+  if (timeout && timeout->count() <= 0)
+    throw std::invalid_argument("The " + name + " timeout must be positive, or std::nullopt");
+  return timeout;
 }
 
 /** Send the connection request, and check the server's response to it. */
@@ -99,20 +108,23 @@ struct Connection::State {
 };
 
 Connection::Connection(const std::string& name, const std::string& address, unsigned int port,
-                       std::chrono::milliseconds timeout,
-                       std::chrono::milliseconds handshake_timeout,
-                       std::chrono::milliseconds stall_timeout)
-    : Connection(name, std::make_shared<TCPIPTransport>(address, port, timeout), handshake_timeout,
-                 stall_timeout) {}
+                       std::optional<std::chrono::milliseconds> timeout,
+                       std::optional<std::chrono::milliseconds> handshake_timeout,
+                       std::optional<std::chrono::milliseconds> stall_timeout)
+    : Connection(
+          name,
+          std::make_shared<TCPIPTransport>(address, port, checked_timeout(timeout, "connect")),
+          handshake_timeout, stall_timeout) {}
 
 Connection::Connection(const std::string& name, const std::shared_ptr<Transport>& transport,
-                       std::chrono::milliseconds handshake_timeout,
-                       std::chrono::milliseconds stall_timeout)
+                       std::optional<std::chrono::milliseconds> handshake_timeout,
+                       std::optional<std::chrono::milliseconds> stall_timeout)
     : state(std::make_shared<State>()) {
-  if (handshake_timeout.count() < 0)
-    throw std::invalid_argument("The handshake timeout must not be negative");
-  if (stall_timeout.count() < 0)
-    throw std::invalid_argument("The stall timeout must not be negative");
+  // The handshake and the session take zero as no limit
+  auto handshake_limit =
+      checked_timeout(handshake_timeout, "handshake").value_or(std::chrono::milliseconds::zero());
+  auto stall_limit =
+      checked_timeout(stall_timeout, "stall").value_or(std::chrono::milliseconds::zero());
   try {
     transport->connect();
   } catch (const ConnectionError&) {
@@ -124,12 +136,12 @@ Connection::Connection(const std::string& name, const std::shared_ptr<Transport>
         ConnectionError(std::string("Failed to connect to the server: ") + exn.what()));
   }
   try {
-    handshake(transport.get(), name, handshake_timeout);
+    handshake(transport.get(), name, handshake_limit);
   } catch (...) {
     transport->close();
     throw;
   }
-  state->stream_manager = StreamManager::create(state->throwers, transport, stall_timeout);
+  state->stream_manager = StreamManager::create(state->throwers, transport, stall_limit);
   // Constructing the KRPC service registers its exception types
   services::KRPC krpc_service(*this);
 }
@@ -375,14 +387,13 @@ void Connection::acquire_stream_update() { streams().acquire_update(); }
 void Connection::release_stream_update() { streams().release_update(); }
 
 void Connection::wait_for_stream_update(double timeout) {
+  auto duration = wait_duration(timeout);
   // Set before the close wakes the waiters, so a wait that starts after the wake returns
   if (streams().is_closed()) return;
-  if (timeout < 0) {
+  if (duration)
+    streams().get_update_condition().wait_for(*duration);
+  else
     streams().get_update_condition().wait();
-  } else {
-    auto rel_time = std::chrono::milliseconds(static_cast<int>(timeout * 1000));
-    streams().get_update_condition().wait_for(rel_time);
-  }
 }
 
 int Connection::add_stream_update_callback(const Callback& callback) {

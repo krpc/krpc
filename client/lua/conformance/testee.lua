@@ -432,6 +432,9 @@ local function connect(command, connection)
   end
   connections[connection] = nil
   conn = nil
+  if command._connect_timeout ~= nil then
+    unsupported('No connect timeout')
+  end
   local handshake_timeout = nil
   if command._handshake_timeout ~= nil then
     handshake_timeout = command.handshake_timeout

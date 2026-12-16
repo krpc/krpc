@@ -32,6 +32,9 @@ SETTLE = 0.2
 # The longest a return the requirements call at once can take
 AT_ONCE = 1
 
+# The timeout values a client takes, as the testee sends them
+TIMEOUT_VALUES = {"zero": 0.0, "infinite": math.inf, "negative": -1.0, "nan": math.nan}
+
 # The timeout of a wait a test expects to time out
 SHORT_WAIT = 0.2
 
@@ -301,6 +304,7 @@ class Client:
         handshake_timeout: float | None = None,
         connection: str = "",
         stall_timeout: float | None = None,
+        connect_timeout: float | None = None,
     ) -> None:
         """Connect. A named connection is opened beside the default one."""
         command = pb.Connect(
@@ -314,6 +318,8 @@ class Client:
             command.handshake_timeout = handshake_timeout
         if stall_timeout is not None:
             command.stall_timeout = stall_timeout
+        if connect_timeout is not None:
+            command.connect_timeout = connect_timeout
         self.testee.run(connect=command, connection=connection)
 
     def close(self) -> None:

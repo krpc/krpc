@@ -16,14 +16,21 @@ if TYPE_CHECKING:
     from krpc.streammanager import StreamImpl
 
 
-def wait_deadline(timeout: float | None) -> float | None:
-    """The monotonic time a wait with the given timeout gives up at, or None for no
-    deadline. Raises ValueError for a negative or NaN timeout."""
+def wait_timeout(timeout: float | None) -> float | None:
+    """The timeout of a wait, or None for no limit. Raises ValueError for a negative or
+    NaN timeout."""
     if timeout is None or timeout == math.inf:
         return None
     if not timeout >= 0:
         raise ValueError("timeout must not be negative or NaN, not %r" % timeout)
-    return time.perf_counter() + timeout
+    return timeout
+
+
+def wait_deadline(timeout: float | None) -> float | None:
+    """The monotonic time a wait with the given timeout gives up at, or None for no
+    deadline. Raises ValueError for a negative or NaN timeout."""
+    timeout = wait_timeout(timeout)
+    return None if timeout is None else time.perf_counter() + timeout
 
 
 class Stream:

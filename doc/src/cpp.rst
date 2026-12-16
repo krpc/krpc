@@ -139,7 +139,7 @@ server, and connect with the matching function.
 
    A server with "Auto-accept new clients" turned off answers only once the player approves the
    connection in game. The connection fails after 5 seconds by default. Pass a ``handshake_timeout``
-   of zero to wait indefinitely for the player.
+   of ``std::nullopt`` to wait indefinitely for the player.
 
 Over TCP/IP
 ^^^^^^^^^^^
@@ -586,7 +586,7 @@ Client API Reference
 
 .. namespace:: krpc
 
-.. function:: Connection connect(const std::string& name = "", const std::string& address = "127.0.0.1", unsigned int port = 50000, std::chrono::milliseconds timeout = std::chrono::milliseconds::zero(), std::chrono::milliseconds handshake_timeout = std::chrono::seconds(5), std::chrono::milliseconds stall_timeout = std::chrono::seconds(30))
+.. function:: Connection connect(const std::string& name = "", const std::string& address = "127.0.0.1", unsigned int port = 50000, std::optional<std::chrono::milliseconds> timeout = std::nullopt, std::optional<std::chrono::milliseconds> handshake_timeout = std::chrono::seconds(5), std::optional<std::chrono::milliseconds> stall_timeout = std::chrono::seconds(30))
 
    Connects to a kRPC server, and returns a :class:`~krpc::Connection`.
 
@@ -597,20 +597,20 @@ Client API Reference
       * **address** (*std::string*) -- The address of the server, as a host name or an IP
         address. Defaults to ``"127.0.0.1"``.
       * **port** (*unsigned int*) -- The port of the server. Defaults to 50000.
-      * **timeout** (*std::chrono::milliseconds*) -- How long to wait for the connection to open.
-        Defaults to zero, which waits indefinitely. Without a timeout, a network that drops the
-        connection attempt leaves the client waiting.
-      * **handshake_timeout** (*std::chrono::milliseconds*) -- How long to wait for the server to
-        accept the connection. Defaults to 5 seconds. Zero waits indefinitely, such as for a
-        server that asks the player to approve each connection.
-      * **stall_timeout** (*std::chrono::milliseconds*) -- How long a message from the server can
-        go without a new byte, once it has started to arrive, before the connection fails.
-        Defaults to 30 seconds. Zero waits indefinitely.
+      * **timeout** (*std::optional<std::chrono::milliseconds>*) -- How long to wait for the
+        connection to open. Defaults to ``std::nullopt``, which waits indefinitely. Without a
+        timeout, a network that drops the connection attempt leaves the client waiting.
+      * **handshake_timeout** (*std::optional<std::chrono::milliseconds>*) -- How long to wait for
+        the server to accept the connection. Defaults to 5 seconds. ``std::nullopt`` waits
+        indefinitely, such as for a server that asks the player to approve each connection.
+      * **stall_timeout** (*std::optional<std::chrono::milliseconds>*) -- How long a message from
+        the server can go without a new byte, once it has started to arrive, before the
+        connection fails. Defaults to 30 seconds. ``std::nullopt`` waits indefinitely.
 
    Throws :class:`~krpc::ConnectionError` if the connection fails or the server refuses it, and
-   ``std::invalid_argument`` for a negative handshake or stall timeout.
+   ``std::invalid_argument`` for a timeout that is not positive.
 
-.. function:: Connection connect_local(const std::string& name = "", const std::string& path = "", std::chrono::milliseconds handshake_timeout = std::chrono::seconds(5), std::chrono::milliseconds stall_timeout = std::chrono::seconds(30))
+.. function:: Connection connect_local(const std::string& name = "", const std::string& path = "", std::optional<std::chrono::milliseconds> handshake_timeout = std::chrono::seconds(5), std::optional<std::chrono::milliseconds> stall_timeout = std::chrono::seconds(30))
 
    Connects to a kRPC server on the same machine over a local socket, and returns a
    :class:`~krpc::Connection`. The server must use the local socket protocol.
@@ -625,8 +625,10 @@ Client API Reference
       * **path** (*std::string*) -- The path of the server's socket, shown in the server window in
         the game. An empty path, the default, is the path the server uses unless it was
         configured with another.
-      * **handshake_timeout** (*std::chrono::milliseconds*) -- As for :func:`~krpc::connect`.
-      * **stall_timeout** (*std::chrono::milliseconds*) -- As for :func:`~krpc::connect`.
+      * **handshake_timeout** (*std::optional<std::chrono::milliseconds>*) -- As for
+        :func:`~krpc::connect`.
+      * **stall_timeout** (*std::optional<std::chrono::milliseconds>*) -- As for
+        :func:`~krpc::connect`.
 
    Throws :class:`~krpc::ConnectionError` and ``std::invalid_argument`` as :func:`~krpc::connect`
    does.
@@ -648,11 +650,12 @@ Client API Reference
       update callbacks, and waits for a callback in progress unless called from a callback. Does nothing if the connection is already closed, or the client is not
       connected.
 
-   .. function:: void wait_for_stream_update(double timeout = -1)
+   .. function:: void wait_for_stream_update(double timeout = std::numeric_limits<double>::infinity())
 
-      Blocks until the next stream update message is processed, or the timeout elapses. A timeout
-      of zero or more is in seconds, and a negative one waits indefinitely. Hold the stream update
-      condition, with :func:`acquire_stream_update`, when calling this method.
+      Blocks until the next stream update message is processed, or the timeout elapses. The
+      timeout is in seconds, and the default waits indefinitely. Throws ``std::invalid_argument``
+      for a negative or NaN timeout. Hold the stream update condition, with
+      :func:`acquire_stream_update`, when calling this method.
 
       Returns straight away once the connection has failed. It can also return before an update,
       so check for the change you are waiting for.

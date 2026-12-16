@@ -468,6 +468,7 @@ class Testee {
     open = false;
     Handles::instance().clear();
     krpc_connection_t result;
+    if (command.has_connect_timeout()) throw Unsupported("The client sets no timeout of its own");
     if (command.protocol() == "tcpip") {
       std::string address = command.address().empty() ? "127.0.0.1" : command.address();
       uint16_t port = command.port() > 0 ? static_cast<uint16_t>(command.port()) : 50000;

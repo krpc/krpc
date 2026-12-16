@@ -1,6 +1,5 @@
 """Connection requirements: connecting, refusals and closing."""
 
-import math
 import os
 import socket
 import sys
@@ -31,6 +30,7 @@ from driver.scripted import ScriptedServer, definitions, is_call
 from driver.testee import (
     AT_ONCE,
     REPLY_TIMEOUT,
+    TIMEOUT_VALUES,
     Endpoint,
     TesteeError,
     invocation,
@@ -249,10 +249,6 @@ REMOVED_MESSAGE = "Removed by the script"
 DELAY = 0.5
 
 
-# The timeout values a client takes, as the testee sends them
-TIMEOUT_VALUES = {"zero": 0.0, "infinite": math.inf, "negative": -1.0, "nan": math.nan}
-
-
 STREAM_UPDATE = KRPC.StreamUpdate()
 
 
@@ -281,6 +277,23 @@ section("Connecting")
 def test_tcpip(client, server):
     """The client connects over TCP/IP to an address and a port."""
     client.connect(server)
+    assert client.invoke("TestService", "Int32ToString", values.sint32(42)) == "42"
+
+
+@should
+@protocol("tcpip")
+@pytest.mark.parametrize("timeout", list(TIMEOUT_VALUES))
+def test_connect_timeout_values(client, server, timeout):
+    """The client takes a timeout for opening a TCP/IP connection. An infinite timeout
+    sets no deadline of the client's own. A zero, negative or NaN timeout raises the
+    argument error."""
+    seconds = TIMEOUT_VALUES[timeout]
+    if timeout != "infinite":
+        with pytest.raises(TesteeError) as info:
+            client.connect(server, connect_timeout=seconds)
+        assert info.value.error.kind == pb.Error.ARGUMENT, info.value.error
+        return
+    client.connect(server, connect_timeout=seconds)
     assert client.invoke("TestService", "Int32ToString", values.sint32(42)) == "42"
 
 

@@ -444,6 +444,9 @@ async fn connect(name: &str, c: &testee::Connect) -> R<()> {
         streams::clear();
         set_default_client(None);
     }
+    if c.connect_timeout.is_some() {
+        return Err(unsupported("the handshake timeout bounds the dial"));
+    }
     let mut options = Options::new().name(c.name.clone());
     if let Some(x) = c.handshake_timeout {
         options = options.handshake_timeout(duration(x)?);

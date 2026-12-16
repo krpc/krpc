@@ -284,10 +284,10 @@ Error to_error(const std::exception& exn) {
   return error;
 }
 
-/** A timeout as the client takes it, where zero is no timeout. */
-std::chrono::milliseconds to_timeout(double seconds) {
+/** A timeout as the client takes it, where std::nullopt is no timeout. */
+std::optional<std::chrono::milliseconds> to_timeout(double seconds) {
   if (std::isnan(seconds)) throw Unsupported("A std::chrono::milliseconds cannot hold NaN");
-  if (std::isinf(seconds) && seconds > 0) return std::chrono::milliseconds::zero();
+  if (std::isinf(seconds) && seconds > 0) return std::nullopt;
   return std::chrono::milliseconds(static_cast<int64_t>(seconds * 1000));
 }
 
@@ -751,7 +751,10 @@ class Testee {
         const auto& wait = command.wait_for_update();
         connection.acquire_stream_update();
         try {
-          connection.wait_for_stream_update(wait.has_timeout() ? wait.timeout() : -1);
+          if (wait.has_timeout())
+            connection.wait_for_stream_update(wait.timeout());
+          else
+            connection.wait_for_stream_update();
         } catch (...) {
           connection.release_stream_update();
           throw;
@@ -951,10 +954,10 @@ class Testee {
       destroy(name);
     }
     std::shared_ptr<krpc::Connection> connection;
-    std::chrono::milliseconds handshake_timeout = std::chrono::seconds(5);
+    std::optional<std::chrono::milliseconds> handshake_timeout = std::chrono::seconds(5);
     if (command.has_handshake_timeout())
       handshake_timeout = to_timeout(command.handshake_timeout());
-    std::chrono::milliseconds stall_timeout = std::chrono::seconds(30);
+    std::optional<std::chrono::milliseconds> stall_timeout = std::chrono::seconds(30);
     if (command.has_stall_timeout()) stall_timeout = to_timeout(command.stall_timeout());
     if (command.protocol() == "localsocket") {
       connection = std::make_shared<krpc::Connection>(
@@ -962,9 +965,10 @@ class Testee {
     } else if (command.protocol() == "tcpip") {
       std::string address = command.address().empty() ? "127.0.0.1" : command.address();
       unsigned int port = command.port() > 0 ? command.port() : 50000;
+      std::optional<std::chrono::milliseconds> timeout;
+      if (command.has_connect_timeout()) timeout = to_timeout(command.connect_timeout());
       connection = std::make_shared<krpc::Connection>(
-          krpc::connect(command.name(), address, port, std::chrono::milliseconds::zero(),
-                        handshake_timeout, stall_timeout));
+          krpc::connect(command.name(), address, port, timeout, handshake_timeout, stall_timeout));
     } else {
       throw std::invalid_argument("Unknown protocol " + command.protocol());
     }

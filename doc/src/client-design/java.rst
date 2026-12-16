@@ -161,7 +161,8 @@ Mapping the Spec to Java
    * - Condition
      - A plain monitor from ``getCondition()``, held with ``synchronized``
    * - Infinite timeout
-     - ``Duration.ZERO`` to connect, ``Double.POSITIVE_INFINITY`` to wait
+     - ``null`` to connect, as a ``Duration`` has no infinite value. ``Double.POSITIVE_INFINITY``
+       to wait
    * - Static method
      - ``Class.method(connection, ...)``, or ``Class.bind(connection).method(...)``. ``addStream`` and ``getCall`` take the method's other arguments, as the call runs on their connection
    * - Flags enumeration
