@@ -304,6 +304,8 @@ class CsharpGenerator(Generator[CsharpLanguage]):
             for expression, name in self._type_specs.items()
         ]
         context["service_accessor"] = service_accessor(self.service_name)
+        for info in context["exceptions"].values():
+            info["message_arguments"] = self.language.message_arguments(info["native"])
         # The types of the service, by their names in the generated code, keeping the name
         # the server gives each
         for kind in ("classes", "enumerations", "structs", "exceptions"):

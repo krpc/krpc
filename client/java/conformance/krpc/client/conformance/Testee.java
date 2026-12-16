@@ -604,13 +604,12 @@ final class Testee {
       error.setKind(Error.Kind.ARGUMENT);
     } else {
       error.setKind(Error.Kind.SERVER);
-      // A generated exception type is nested in the class of its service
-      Class<?> outer = exn.getClass().getEnclosingClass();
-      if (exn instanceof ServerException && outer != null
-          && outer.getPackageName().equals("krpc.client.services")) {
-        error.setService(outer.getSimpleName());
-        error.setName(exn.getClass().getSimpleName());
-      }
+    }
+    // A generated exception type is nested in the class of its service
+    Class<?> outer = exn.getClass().getEnclosingClass();
+    if (outer != null && outer.getPackageName().equals("krpc.client.services")) {
+      error.setService(outer.getSimpleName());
+      error.setName(exn.getClass().getSimpleName());
     }
     return error.build();
   }

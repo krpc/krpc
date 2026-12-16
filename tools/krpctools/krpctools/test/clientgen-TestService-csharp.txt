@@ -1493,7 +1493,7 @@ namespace KRPC.Client.Services.TestService
         /// </summary>
         /// <remarks>
         /// Links to each kind of member: <see cref="global::KRPC.Client.Services.TestService.Service" />, <see cref="global::KRPC.Client.Services.TestService.TestClass" />,
-        /// <see cref="global::KRPC.Client.Services.TestService.TestEnum" />, <see cref="global::KRPC.Client.Services.TestService.TestStruct" />, <see cref="global::System.InvalidOperationException" />,
+        /// <see cref="global::KRPC.Client.Services.TestService.TestEnum" />, <see cref="global::KRPC.Client.Services.TestService.TestStruct" />, <see cref="global::KRPC.Client.Services.KRPC.InvalidOperationException" />,
         /// <see cref="global::KRPC.Client.Services.TestService.Service.FloatToString" />, <see cref="global::KRPC.Client.Services.TestService.Service.StringProperty" />,
         /// <see cref="global::KRPC.Client.Services.TestService.Service.StringPropertyPrivateGet" />, <see cref="global::KRPC.Client.Services.TestService.TestClass.FloatToString" />,
         /// <see cref="global::KRPC.Client.Services.TestService.TestClass.StaticMethod" />, <see cref="global::KRPC.Client.Services.TestService.TestClass.IntProperty" />,

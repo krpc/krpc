@@ -2707,7 +2707,7 @@
    A method was invoked where at least one of the passed arguments does not
    meet the parameter specification of the method.
 
-   The client throws :type:`java.lang.IllegalArgumentException` for this exception, and has no class for it.
+   A subclass of :type:`java.lang.IllegalArgumentException`.
 
 
 
@@ -2715,7 +2715,7 @@
 
    A null reference was passed to a method that does not accept it as a valid argument.
 
-   The client throws :type:`java.lang.IllegalArgumentException` for this exception, and has no class for it.
+   A subclass of :type:`java.lang.IllegalArgumentException`.
 
 
 
@@ -2723,7 +2723,7 @@
 
    The value of an argument is outside the allowable range of values as defined by the invoked method.
 
-   The client throws :type:`java.lang.IllegalArgumentException` for this exception, and has no class for it.
+   A subclass of :type:`java.lang.IllegalArgumentException`.
 
 
 
@@ -2731,7 +2731,7 @@
 
    An integer was divided by zero.
 
-   The client throws :type:`java.lang.ArithmeticException` for this exception, and has no class for it.
+   A subclass of :type:`java.lang.ArithmeticException`.
 
 
 
@@ -2747,7 +2747,7 @@
 
    An index was outside the bounds of a collection, string or array.
 
-   The client throws :type:`java.lang.IndexOutOfBoundsException` for this exception, and has no class for it.
+   A subclass of :type:`java.lang.IndexOutOfBoundsException`.
 
 
 
@@ -2756,7 +2756,7 @@
    A method call was made to a method that is invalid
    given the current state of the object.
 
-   The client throws :type:`java.lang.IllegalStateException` for this exception, and has no class for it.
+   A subclass of :type:`java.lang.IllegalStateException`.
 
 
 
@@ -2764,7 +2764,7 @@
 
    A key was not found in a dictionary.
 
-   The client throws :type:`java.util.NoSuchElementException` for this exception, and has no class for it.
+   A subclass of :type:`java.util.NoSuchElementException`.
 
 
 
@@ -2772,7 +2772,7 @@
 
    A method was invoked that is not supported.
 
-   The client throws :type:`java.lang.UnsupportedOperationException` for this exception, and has no class for it.
+   A subclass of :type:`java.lang.UnsupportedOperationException`.
 
 
 
@@ -2780,7 +2780,7 @@
 
    A value was null where its type does not allow one.
 
-   The client throws :type:`java.lang.NullPointerException` for this exception, and has no class for it.
+   A subclass of :type:`java.lang.NullPointerException`.
 
 
 
@@ -2812,7 +2812,7 @@
 
    An arithmetic or conversion operation overflowed.
 
-   The client throws :type:`java.lang.ArithmeticException` for this exception, and has no class for it.
+   A subclass of :type:`java.lang.ArithmeticException`.
 
 
 

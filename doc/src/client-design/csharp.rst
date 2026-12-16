@@ -163,8 +163,9 @@ Mapping the Spec to C#
    * - Server error with no mapped type
      - ``ServerException``, the base of each exception class a service declares
    * - Server exception with a mapped type
-     - The .NET exception itself, from the table in ``lang/csharp.py`` in ``krpctools``. The stubs
-       generate no class for it, and register a function that creates it
+     - A generated class deriving the .NET exception, from the table in ``lang/csharp.py`` in
+       ``krpctools``. ``System.IndexOutOfRangeException`` is sealed, so the client throws it
+       with no class of its own
    * - Nullable value
      - ``T?`` for a value type, and a reference type holds null. A generated ``TypeSpec`` names the position
    * - Holding a condition

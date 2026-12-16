@@ -578,7 +578,6 @@ namespace KRPC.Client.Conformance
             if (cause != null)
                 error.Cause = cause.GetType ().FullName + ": " + cause.Message;
             var connectionException = exn as ConnectionException;
-            var serverException = exn as ServerException;
             if (exn is UnsupportedException) {
                 error.Kind = Error.Types.Kind.Unsupported;
             } else if (connectionException != null) {
@@ -601,14 +600,14 @@ namespace KRPC.Client.Conformance
                 error.Kind = Error.Types.Kind.Argument;
             } else {
                 error.Kind = Error.Types.Kind.Server;
-                // A generated exception type is named after the server's, in a namespace named
-                // after its service
-                const string prefix = "KRPC.Client.Services.";
-                var ns = exn.GetType ().Namespace ?? string.Empty;
-                if (serverException != null && ns.StartsWith (prefix, StringComparison.Ordinal)) {
-                    error.Service = ns.Substring (prefix.Length);
-                    error.Name = exn.GetType ().Name;
-                }
+            }
+            // A generated exception type is named after the server's, in a namespace named
+            // after its service
+            const string prefix = "KRPC.Client.Services.";
+            var ns = exn.GetType ().Namespace ?? string.Empty;
+            if (ns.StartsWith (prefix, StringComparison.Ordinal)) {
+                error.Service = ns.Substring (prefix.Length);
+                error.Name = exn.GetType ().Name;
             }
             return error;
         }

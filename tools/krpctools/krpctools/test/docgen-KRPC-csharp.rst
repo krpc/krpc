@@ -3136,7 +3136,7 @@
    A method was invoked where at least one of the passed arguments does not
    meet the parameter specification of the method.
 
-   The client throws :type:`System.ArgumentException` for this exception, and has no class for it.
+   A subclass of :type:`System.ArgumentException`.
 
 
 
@@ -3144,7 +3144,7 @@
 
    A null reference was passed to a method that does not accept it as a valid argument.
 
-   The client throws :type:`System.ArgumentNullException` for this exception, and has no class for it.
+   A subclass of :type:`System.ArgumentNullException`.
 
 
 
@@ -3152,7 +3152,7 @@
 
    The value of an argument is outside the allowable range of values as defined by the invoked method.
 
-   The client throws :type:`System.ArgumentOutOfRangeException` for this exception, and has no class for it.
+   A subclass of :type:`System.ArgumentOutOfRangeException`.
 
 
 
@@ -3160,7 +3160,7 @@
 
    An integer was divided by zero.
 
-   The client throws :type:`System.DivideByZeroException` for this exception, and has no class for it.
+   A subclass of :type:`System.DivideByZeroException`.
 
 
 
@@ -3185,7 +3185,7 @@
    A method call was made to a method that is invalid
    given the current state of the object.
 
-   The client throws :type:`System.InvalidOperationException` for this exception, and has no class for it.
+   A subclass of :type:`System.InvalidOperationException`.
 
 
 
@@ -3193,7 +3193,7 @@
 
    A key was not found in a dictionary.
 
-   The client throws :type:`System.Collections.Generic.KeyNotFoundException` for this exception, and has no class for it.
+   A subclass of :type:`System.Collections.Generic.KeyNotFoundException`.
 
 
 
@@ -3201,7 +3201,7 @@
 
    A method was invoked that is not supported.
 
-   The client throws :type:`System.NotSupportedException` for this exception, and has no class for it.
+   A subclass of :type:`System.NotSupportedException`.
 
 
 
@@ -3209,7 +3209,7 @@
 
    A value was null where its type does not allow one.
 
-   The client throws :type:`System.NullReferenceException` for this exception, and has no class for it.
+   A subclass of :type:`System.NullReferenceException`.
 
 
 
@@ -3241,7 +3241,7 @@
 
    An arithmetic or conversion operation overflowed.
 
-   The client throws :type:`System.OverflowException` for this exception, and has no class for it.
+   A subclass of :type:`System.OverflowException`.
 
 
 
@@ -3257,7 +3257,7 @@
 
    An operation did not complete in the time allotted to it.
 
-   The client throws :type:`System.TimeoutException` for this exception, and has no class for it.
+   A subclass of :type:`System.TimeoutException`.
 
 
 

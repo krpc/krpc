@@ -49,6 +49,9 @@ class JavaDomain(Domain[JavaLanguage]):
                 "The client throws :type:`%s` for this exception, and has no class for it."
                 % (alias)
             )
+        native = self.language.native_exception(exception.mapped_type)
+        if native is not None:
+            return "A subclass of :type:`%s`." % native
         return "A subclass of :type:`krpc.client.ServerException`."
 
     def currentmodule(self, name):

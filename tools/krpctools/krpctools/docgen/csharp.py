@@ -53,6 +53,9 @@ class CsharpDomain(Domain[CsharpLanguage]):
                 "The client throws :type:`%s` for this exception, and has no class for it."
                 % (typ.removeprefix("global::"))
             )
+        native = self.language.native_exception(exception.mapped_type)
+        if native is not None:
+            return "A subclass of :type:`%s`." % native.removeprefix("global::")
         return "A subclass of :type:`KRPC.Client.ServerException`."
 
     def currentmodule(self, name):

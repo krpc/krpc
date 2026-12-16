@@ -31,6 +31,9 @@ _NATIVE_EXCEPTIONS = {
     "System.OverflowException": "global::System.OverflowException",
 }
 
+# The native exceptions that are sealed, which the client throws with no class of its own
+_SEALED_EXCEPTIONS = {"global::System.IndexOutOfRangeException"}
+
 # The exceptions whose constructors take the parameter name before the message
 _PARAMETER_NAME_FIRST = {
     "global::System.ArgumentNullException",
@@ -202,11 +205,22 @@ class CsharpLanguage(Language):
         (Type.UINT64, "max"): "ulong.MaxValue",
     }
 
+    def native_exception(self, mapped_type: str) -> str | None:
+        return _NATIVE_EXCEPTIONS.get(mapped_type)
+
+    @staticmethod
+    def message_arguments(native: str | None) -> str:
+        """The arguments that pass a message to a constructor of the exception's base"""
+        if native in _PARAMETER_NAME_FIRST:
+            return "string.Empty, message"
+        return "message"
+
     def exception_type(self, service: str, name: str, mapped_type: str) -> str | None:
         """The type an exception with no class of its own is thrown as, or None"""
         # The base class's alias, as our own exception_alias wraps this type
         alias = super().exception_alias(service, name, mapped_type)
-        return alias or _NATIVE_EXCEPTIONS.get(mapped_type)
+        native = self.native_exception(mapped_type)
+        return alias or (native if native in _SEALED_EXCEPTIONS else None)
 
     def stream_error(self) -> str | None:
         return "global::KRPC.Client.StreamException"
@@ -215,8 +229,6 @@ class CsharpLanguage(Language):
         typ = self.exception_type(service, name, mapped_type)
         if typ is None:
             return None
-        if typ in _PARAMETER_NAME_FIRST:
-            return "new %s (string.Empty, message)" % typ
         return "new %s (message)" % typ
 
     @staticmethod
