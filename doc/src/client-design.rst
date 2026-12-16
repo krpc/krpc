@@ -609,8 +609,9 @@ Single-Threaded Clients
 A call writes its request, then reads until the response with its id. Only a call reads the socket.
 These clients have no streams or events, as a stream update needs a thread to read it between calls.
 
-The read loop skips a message case it does not know, and fails the call on a ``disconnect``. Lua and
-C-nano treat any other message as a protocol error, including a ``stream_update``.
+The read loop skips a message case it does not know, and a ``stream_update``, which can only be the
+firing of an event a call returned. It fails the call on a ``disconnect``, and treats any other
+message as a protocol error.
 
 JavaScript also runs on one thread, but the socket's ``message`` event reads each message, so
 several calls can wait at once and stream updates arrive between calls. The :doc:`JavaScript page

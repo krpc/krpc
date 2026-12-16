@@ -108,7 +108,7 @@ namespace KRPC.Test.Service.KRPC
         {
             var exn = Assert.Throws<global::KRPC.Service.KRPC.NullReferenceException> (
                 () => Eval<string> (Expression.ConvertToString (Expression.ConstantNull (Type.Int ()))));
-            StringAssert.Contains ("The argument of ConvertToString is null", exn.Message);
+            StringAssert.Contains ("The argument of ConvertToString cannot be null", exn.Message);
             Assert.Throws<global::KRPC.Service.KRPC.NullReferenceException> (
                 () => Eval<string> (Expression.ConvertToString (NullableString (null))));
             Assert.AreEqual ("1", Eval<string> (Expression.ConvertToString (
@@ -214,7 +214,7 @@ namespace KRPC.Test.Service.KRPC
         {
             var exn = Assert.Throws<global::KRPC.Service.KRPC.NullReferenceException> (
                 () => Eval<int> (Expression.StringLength (NullableString (null))));
-            StringAssert.Contains ("The argument of StringLength is null", exn.Message);
+            StringAssert.Contains ("The argument of StringLength cannot be null", exn.Message);
             Assert.AreEqual (1, Eval<int> (Expression.StringLength (NullableString ("a"))));
             Assert.Throws<global::KRPC.Service.KRPC.NullReferenceException> (
                 () => Eval<string> (Expression.StringConcat (new List<Expression> {

@@ -39,11 +39,12 @@ extern "C" {
  * transport with resumable false, closes the connection. Over a resumable transport, such as a
  * serial port, a partial message from an earlier session on the line can garble the connection
  * request or its response. The connection then stays open, for the program to call this again.
- * One connection is open at a time. */
+ * One connection is open at a time. A null clientName gives the connection no name. */
 krpc_error_t krpc_connect(krpc_connection_t connection, const char* clientName);
 
 /* Tell the server the connection is ending, then close it. On a serial port this is how the
- * server learns the session has ended. */
+ * server learns the session has ended. Does nothing once the client has closed the connection,
+ * in a failed krpc_connect or an earlier krpc_disconnect. */
 krpc_error_t krpc_disconnect(krpc_connection_t connection);
 
 /* Make an RPC call. Returns a procedure result containing the return value, if any. Returns

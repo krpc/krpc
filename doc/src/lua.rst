@@ -81,6 +81,12 @@ Closing the Connection
 
 .. literalinclude:: /scripts/lua/Connecting3.lua
 
+On Lua 5.4, a to-be-closed variable closes the connection when it goes out of scope:
+
+.. code-block:: lua
+
+   local conn <close> = krpc.connect('My Example Program')
+
 A connection you do not close stays open until the garbage collector collects it, or your program
 exits.
 

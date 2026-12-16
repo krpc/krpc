@@ -78,8 +78,7 @@ namespace KRPC.Test.Service.KRPC
             var exn = Assert.Throws<global::KRPC.Service.KRPC.NullReferenceException> (
                 () => Eval<IList<int>> (expr));
             Assert.AreEqual (
-                "A collection the function given to SelectMany returns is null, " +
-                "which its type does not allow", exn.Message);
+                "A collection the function given to SelectMany returns cannot be null", exn.Message);
         }
 
         [Test]
@@ -1003,7 +1002,7 @@ namespace KRPC.Test.Service.KRPC
             var select = Expression.ToList (Expression.Select (list, isA));
             var exn = Assert.Throws<global::KRPC.Service.KRPC.NullReferenceException> (
                 () => Eval<IList<bool>> (select));
-            StringAssert.Contains ("is null", exn.Message);
+            StringAssert.Contains ("cannot be null", exn.Message);
             var nullableParameter = Expression.Parameter ("y", Type.NullableType (Type.String ()));
             var identity = Expression.Lambda (new List<Expression> { nullableParameter }, nullableParameter);
             var selected = Expression.ToList (Expression.Select (list, identity));
@@ -1016,7 +1015,7 @@ namespace KRPC.Test.Service.KRPC
         {
             var count = Expression.Count (Expression.ConstantNull (Type.ListType (Type.Int ())));
             var exn = Assert.Throws<global::KRPC.Service.KRPC.NullReferenceException> (() => Eval<int> (count));
-            Assert.AreEqual ("The collection given to Count is null, which its type does not allow", exn.Message);
+            Assert.AreEqual ("The collection given to Count cannot be null", exn.Message);
         }
 
         [Test]
@@ -1059,7 +1058,7 @@ namespace KRPC.Test.Service.KRPC
                     "A key of a dictionary", () => Eval<object> (Expression.BuildDictionary (withNull, identity, identity)))
             }) {
                 var exn = Assert.Throws<global::KRPC.Service.KRPC.NullReferenceException> (build.Item2);
-                StringAssert.Contains (build.Item1 + " is null", exn.Message);
+                StringAssert.Contains (build.Item1 + " cannot be null", exn.Message);
             }
         }
 

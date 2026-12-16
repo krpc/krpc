@@ -760,6 +760,29 @@ def test_unknown_message(client, server, scripted_server):
         client.close()
 
 
+def test_update_for_no_stream(client, server, scripted_server):
+    """Once the connection is established, the client skips a ``stream_update`` for a
+    stream it holds no handle for. A client with no streams skips every update, such as the
+    firings of an event a call returns."""
+
+    def script(scripted: ScriptedServer) -> None:
+        scripted.accept()
+        scripted.serve()
+
+    scripted = served(scripted_server(script), server)
+    update = KRPC.StreamUpdate()
+    update.results.add(id=99, result=KRPC.ProcedureResult(value=b"\x01"))
+    scripted.before_response["GetClientName"] = lambda call: scripted.send(
+        KRPC.Message(stream_update=update)
+    )
+    client.connect(scripted.endpoint())
+    try:
+        assert values.native(get_client_name(client)) == ""
+        assert values.native(get_client_name(client)) == ""
+    finally:
+        client.close()
+
+
 def test_wrong_direction(client, server, scripted_server):
     """A ``Message`` holding a case the client sends, such as a ``request``, fails the
     connection. The client sends a ``disconnect`` with the reason ``PROTOCOL_ERROR``."""

@@ -138,7 +138,7 @@ namespace KRPC.Service.KRPC
 
         static string NullNotAllowedMessage (string position)
         {
-            return position + " is null, which its type does not allow";
+            return position + " cannot be null";
         }
 
         static T NoNulls<T> (T value, TypeSpec target, string position)

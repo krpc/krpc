@@ -742,6 +742,22 @@ end
 
 Types.DynamicType = class(class.properties)
 
+-- Penlight stores a value assigned to a property with no setter on the table, which would hide
+-- the getter, so the assignment raises an error. Each class derived from this one copies it.
+function Types.DynamicType._class_init(klass)
+  class.properties._class_init(klass)
+  klass.__newindex = function(t, key, value)
+    local setter = klass['set_' .. key]
+    if setter then
+      setter(t, value)
+    elseif klass['get_' .. key] ~= nil then
+      error("property '" .. key .. "' has no setter", 2)
+    else
+      rawset(t, key, value)
+    end
+  end
+end
+
 --- Add a method
 function Types.DynamicType:_add_method(name, func)
   self[name] = func

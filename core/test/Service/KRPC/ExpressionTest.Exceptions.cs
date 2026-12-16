@@ -219,7 +219,7 @@ namespace KRPC.Test.Service.KRPC
             var thrown = Expression.Throw ("KRPC", "ArgumentException", NullableString (null));
             var exn = Assert.Throws<global::KRPC.Service.KRPC.NullReferenceException> (
                 () => System.Linq.Expressions.Expression.Lambda<System.Action> (thrown).Compile () ());
-            StringAssert.Contains ("The third argument of Throw is null", exn.Message);
+            StringAssert.Contains ("The third argument of Throw cannot be null", exn.Message);
         }
 
         [Test]

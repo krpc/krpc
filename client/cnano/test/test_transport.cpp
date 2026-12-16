@@ -86,3 +86,30 @@ TEST(test_transport, test_connect_failed) {
             krpc_connect(memory_connection(&refused, &resumable), "test"));
   ASSERT_EQ(1, refused.closes);
 }
+
+// A disconnect after a failed connect, or after another disconnect, does not close the
+// connection again
+TEST(test_transport, test_disconnect_once_closed) {
+  memory_link failed;
+  krpc_connection_t connection = memory_connection(&failed);
+  ASSERT_EQ(KRPC_ERROR_CONNECTION, krpc_connect(connection, "test"));
+  ASSERT_EQ(KRPC_OK, krpc_disconnect(connection));
+  ASSERT_EQ(1, failed.closes);
+
+  memory_link link;
+  link.incoming.assign(std::begin(connection_response_ok), std::end(connection_response_ok));
+  connection = memory_connection(&link);
+  ASSERT_EQ(KRPC_OK, krpc_connect(connection, "test"));
+  ASSERT_EQ(KRPC_OK, krpc_disconnect(connection));
+  ASSERT_EQ(KRPC_OK, krpc_disconnect(connection));
+  ASSERT_EQ(1, link.closes);
+}
+
+// A null name connects with no name
+TEST(test_transport, test_connect_without_a_name) {
+  memory_link link;
+  link.incoming.assign(std::begin(connection_response_ok), std::end(connection_response_ok));
+  krpc_connection_t connection = memory_connection(&link);
+  ASSERT_EQ(KRPC_OK, krpc_connect(connection, nullptr));
+  ASSERT_EQ(KRPC_OK, krpc_disconnect(connection));
+}

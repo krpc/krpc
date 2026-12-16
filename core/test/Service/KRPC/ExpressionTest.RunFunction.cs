@@ -192,7 +192,7 @@ namespace KRPC.Test.Service.KRPC
             var function = Expression.Lambda (new List<Expression> { param }, param);
             var exn = Assert.Throws<global::KRPC.Service.KRPC.ArgumentException> (
                 () => RunFunction (function, new List<byte[]> { null }));
-            StringAssert.Contains ("parameter s is null", exn.Message);
+            StringAssert.Contains ("parameter s cannot be null", exn.Message);
         }
 
         [Test]

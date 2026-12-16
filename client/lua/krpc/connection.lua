@@ -98,6 +98,9 @@ function Connection:close()
   self._transport:close()
 end
 
+-- A to-be-closed variable, `local conn <close> = krpc.connect()` on Lua 5.4, closes the connection
+Connection.__close = Connection.close
+
 --- End the connection on a message the server should not have sent, or one that fails to
 --- parse, sending the server a disconnect with the given reason, PROTOCOL_ERROR by default
 function Connection:_protocol_error(text, reason)
@@ -160,7 +163,9 @@ function Connection:_receive_response(id, return_type)
       self._transport:close()
       error(self._error, 0)
     end
-    if message.request ~= nil or message.stream_update ~= nil or
+    -- A stream update can only be a firing of an event a call returned, as the client has no
+    -- streams
+    if message.request ~= nil or
        message.connection_request ~= nil or message.connection_response ~= nil then
       self:_protocol_error('Unexpected message from the server')
     end

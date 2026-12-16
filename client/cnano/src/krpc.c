@@ -44,6 +44,9 @@ static bool krpc_session_ended = false;
    reading. */
 static bool krpc_awaiting_first_response = true;
 
+/* Whether the client has closed the connection, which leaves krpc_disconnect nothing to close */
+static bool krpc_closed = false;
+
 /* Where a message is encoded before it is sent, for the common case of one that fits. Written
    to through a callback of its own rather than by pb_ostream_from_buffer, so that a message too
    big for the buffer is told apart from one that failed to encode: only the first is worth
@@ -114,8 +117,10 @@ static krpc_error_t krpc_malformed_message(krpc_connection_t connection) {
    connection. */
 static krpc_error_t krpc_handshake_failed(krpc_connection_t connection, krpc_error_t error) {
   krpc_session_ended = true;
-  if (!connection.transport->resumable || error == KRPC_ERROR_CONNECTION_REFUSED)
+  if (!connection.transport->resumable || error == KRPC_ERROR_CONNECTION_REFUSED) {
     krpc_close(connection);
+    krpc_closed = true;
+  }
   return error;
 }
 
@@ -277,6 +282,7 @@ krpc_error_t krpc_connect(krpc_connection_t connection, const char *client_name)
   krpc_next_id = 1;
   krpc_session_ended = false;
   krpc_awaiting_first_response = true;
+  krpc_closed = false;
   {
     // Send connection request message
     krpc_schema_Message message = krpc_schema_Message_init_default;
@@ -285,7 +291,7 @@ krpc_error_t krpc_connect(krpc_connection_t connection, const char *client_name)
     message.which_content = krpc_schema_Message_connection_request_tag;
     request->protocol_version = KRPC_PROTOCOL_VERSION;
     request->client_name.funcs.encode = &krpc_encode_callback_cstring;
-    request->client_name.arg = (void *)client_name;
+    request->client_name.arg = (void *)(client_name != NULL ? client_name : "");
     error = krpc_send_message(connection, krpc_schema_Message_fields, &message);
     if (error != KRPC_OK) return krpc_handshake_failed(connection, error);
   }
@@ -337,6 +343,7 @@ krpc_error_t krpc_disconnect(krpc_connection_t connection) {
   krpc_error_t error;
   krpc_clear_error_cause();
   if (connection.transport == NULL) KRPC_FAIL(CONNECTION, "The connection is not open");
+  if (krpc_closed) return KRPC_OK;
   if (!krpc_session_ended) {
     // The connection closes whether or not the server hears of it
     KRPC_MUTE_FAILURES(true);
@@ -344,6 +351,7 @@ krpc_error_t krpc_disconnect(krpc_connection_t connection) {
     KRPC_MUTE_FAILURES(false);
   }
   krpc_session_ended = true;
+  krpc_closed = true;
   error = krpc_close(connection);
   if (error != KRPC_OK) KRPC_FAIL_CAUSE(CONNECTION, "Failed to close the connection", error);
   return KRPC_OK;
@@ -404,7 +412,9 @@ static krpc_error_t krpc_send_and_receive(krpc_connection_t connection,
         }
         return krpc_protocol_error(connection);
       case 0:
-        // A message of a kind this client does not know is skipped
+      case krpc_schema_Message_stream_update_tag:
+        // A message of a kind this client does not know is skipped, as is a stream update. With
+        // no streams, an update can only be a firing of an event a call returned.
         continue;
       default:
         return krpc_protocol_error(connection);

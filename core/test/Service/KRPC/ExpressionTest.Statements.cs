@@ -503,9 +503,17 @@ namespace KRPC.Test.Service.KRPC
         public void NullableBooleanCondition ()
         {
             Expression nullBool = LinqExpression.Constant (null, typeof (bool?));
-            var loop = Expression.While (nullBool, Expression.Break ());
-            Assert.Throws<global::KRPC.Service.KRPC.NullReferenceException> (
-                () => LinqExpression.Lambda<System.Action> (loop).Compile () ());
+            var body = Expression.ConstantInt (1);
+            var statements = new [] {
+                Expression.While (nullBool, Expression.Break ()),
+                Expression.IfThen (nullBool, body),
+                Expression.IfThenElse (nullBool, body, body)
+            };
+            foreach (var statement in statements) {
+                var exn = Assert.Throws<global::KRPC.Service.KRPC.NullReferenceException> (
+                    () => LinqExpression.Lambda<System.Action> (statement).Compile () ());
+                Assert.AreEqual ("The condition cannot be null", exn.Message);
+            }
         }
 
         [Test]
