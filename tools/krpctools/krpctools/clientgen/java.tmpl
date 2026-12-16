@@ -56,16 +56,18 @@ return ({{type.name}}) krpc.client.Decoder.decode(_data.getValue(), {{type.spec}
 {% endif %}
 {% if exception.deprecated %}    @java.lang.Deprecated
 {% endif %}
-    public static class {{ exception_name }} extends krpc.client.ServerException {
+    public static class {{ exception_name }} extends {{ exception.native or 'krpc.client.ServerException' }} {
         private static final long serialVersionUID = {{ exception.serial_version_uid }}L;
 
         public {{ exception_name }}(java.lang.String message) {
             super(message);
         }
+        {% if not exception.native %}
 
         public {{ exception_name }}(java.lang.String message, java.lang.Exception innerException) {
             super(message, innerException);
         }
+        {% endif %}
     }
     {% endfor %}
 

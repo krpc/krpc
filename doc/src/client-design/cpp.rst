@@ -173,8 +173,7 @@ Mapping the Spec to C++
    * - Server error with no mapped type
      - ``krpc::ServerError``, the base of each exception class a service declares
    * - Server exception with a mapped type
-     - The standard exception itself. The generated name is a ``using`` alias of it, so the
-       server's message tells apart the exceptions that share a type
+     - A generated class deriving the standard exception
    * - Nullable value
      - ``std::optional``, checked by the compiler where a parameter is not nullable
    * - Null object

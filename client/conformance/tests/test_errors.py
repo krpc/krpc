@@ -204,16 +204,13 @@ section(
 @profile("error-types")
 @pytest.mark.parametrize("name", sorted(MAPPED_EXCEPTIONS))
 def test_mapped_exceptions(connected, control, name):
-    """A mapped exception raises the language's native error type for it, which does not
-    derive the client's remote error type. A client may raise a class of its own for the
-    exception, with the native type as its only base. An exception with no native type in
-    the language raises the client's type for it, which derives the server error."""
+    """A mapped exception raises the client's type for it. Its base is the language's native
+    error type for the exception, which does not derive the client's remote error type. An
+    exception with no native type in the language derives the server error instead."""
     procedure, args = MAPPED_EXCEPTIONS[name]
     error = raised(connected, "TestService", procedure, *args)
     assert_native_error(connected, control, error, name)
-    if error.name:
-        # A client that gives its own type for the exception names it
-        assert (error.service, error.name) == ("KRPC", name)
+    assert (error.service, error.name) == ("KRPC", name), error
     if native_type(connected, control, name) is None:
         assert error.kind == pb.Error.SERVER, error
 

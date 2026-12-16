@@ -26,6 +26,51 @@ public class KRPC extends krpc.client.RemoteService {
     }
 
     /**
+     * A method was invoked where at least one of the passed arguments does not
+     * meet the parameter specification of the method.
+     */
+    public static class ArgumentException extends java.lang.IllegalArgumentException {
+        private static final long serialVersionUID = 377474724205502861L;
+
+        public ArgumentException(java.lang.String message) {
+            super(message);
+        }
+    }
+
+    /**
+     * A null reference was passed to a method that does not accept it as a valid argument.
+     */
+    public static class ArgumentNullException extends java.lang.IllegalArgumentException {
+        private static final long serialVersionUID = 60827241297754827L;
+
+        public ArgumentNullException(java.lang.String message) {
+            super(message);
+        }
+    }
+
+    /**
+     * The value of an argument is outside the allowable range of values as defined by the invoked method.
+     */
+    public static class ArgumentOutOfRangeException extends java.lang.IllegalArgumentException {
+        private static final long serialVersionUID = 162519086660421481L;
+
+        public ArgumentOutOfRangeException(java.lang.String message) {
+            super(message);
+        }
+    }
+
+    /**
+     * An integer was divided by zero.
+     */
+    public static class DivideByZeroException extends java.lang.ArithmeticException {
+        private static final long serialVersionUID = 155158905732003123L;
+
+        public DivideByZeroException(java.lang.String message) {
+            super(message);
+        }
+    }
+
+    /**
      * A general error, described by its message.
      */
     public static class Error extends krpc.client.ServerException {
@@ -37,6 +82,62 @@ public class KRPC extends krpc.client.RemoteService {
 
         public Error(java.lang.String message, java.lang.Exception innerException) {
             super(message, innerException);
+        }
+    }
+
+    /**
+     * An index was outside the bounds of a collection, string or array.
+     */
+    public static class IndexOutOfRangeException extends java.lang.IndexOutOfBoundsException {
+        private static final long serialVersionUID = 141958295071651548L;
+
+        public IndexOutOfRangeException(java.lang.String message) {
+            super(message);
+        }
+    }
+
+    /**
+     * A method call was made to a method that is invalid
+     * given the current state of the object.
+     */
+    public static class InvalidOperationException extends java.lang.IllegalStateException {
+        private static final long serialVersionUID = 552621418602975270L;
+
+        public InvalidOperationException(java.lang.String message) {
+            super(message);
+        }
+    }
+
+    /**
+     * A key was not found in a dictionary.
+     */
+    public static class KeyNotFoundException extends java.util.NoSuchElementException {
+        private static final long serialVersionUID = 120868463306829657L;
+
+        public KeyNotFoundException(java.lang.String message) {
+            super(message);
+        }
+    }
+
+    /**
+     * A method was invoked that is not supported.
+     */
+    public static class NotSupportedException extends java.lang.UnsupportedOperationException {
+        private static final long serialVersionUID = 696690495131123845L;
+
+        public NotSupportedException(java.lang.String message) {
+            super(message);
+        }
+    }
+
+    /**
+     * A value was null where its type does not allow one.
+     */
+    public static class NullReferenceException extends java.lang.NullPointerException {
+        private static final long serialVersionUID = 448333879438971820L;
+
+        public NullReferenceException(java.lang.String message) {
+            super(message);
         }
     }
 
@@ -79,6 +180,17 @@ public class KRPC extends krpc.client.RemoteService {
     }
 
     /**
+     * An arithmetic or conversion operation overflowed.
+     */
+    public static class OverflowException extends java.lang.ArithmeticException {
+        private static final long serialVersionUID = 587966240932241043L;
+
+        public OverflowException(java.lang.String message) {
+            super(message);
+        }
+    }
+
+    /**
      * An operation did not complete in the time allotted to it.
      */
     public static class TimeoutException extends krpc.client.ServerException {
@@ -109,19 +221,19 @@ public class KRPC extends krpc.client.RemoteService {
     }
 
     private void addExceptionTypes(krpc.client.Connection connection) {
-        connection.addExceptionType("KRPC", "ArgumentException", java.lang.IllegalArgumentException.class);
-        connection.addExceptionType("KRPC", "ArgumentNullException", java.lang.IllegalArgumentException.class);
-        connection.addExceptionType("KRPC", "ArgumentOutOfRangeException", java.lang.IllegalArgumentException.class);
-        connection.addExceptionType("KRPC", "DivideByZeroException", java.lang.ArithmeticException.class);
+        connection.addExceptionType("KRPC", "ArgumentException", ArgumentException.class);
+        connection.addExceptionType("KRPC", "ArgumentNullException", ArgumentNullException.class);
+        connection.addExceptionType("KRPC", "ArgumentOutOfRangeException", ArgumentOutOfRangeException.class);
+        connection.addExceptionType("KRPC", "DivideByZeroException", DivideByZeroException.class);
         connection.addExceptionType("KRPC", "Error", Error.class);
-        connection.addExceptionType("KRPC", "IndexOutOfRangeException", java.lang.IndexOutOfBoundsException.class);
-        connection.addExceptionType("KRPC", "InvalidOperationException", java.lang.IllegalStateException.class);
-        connection.addExceptionType("KRPC", "KeyNotFoundException", java.util.NoSuchElementException.class);
-        connection.addExceptionType("KRPC", "NotSupportedException", java.lang.UnsupportedOperationException.class);
-        connection.addExceptionType("KRPC", "NullReferenceException", java.lang.NullPointerException.class);
+        connection.addExceptionType("KRPC", "IndexOutOfRangeException", IndexOutOfRangeException.class);
+        connection.addExceptionType("KRPC", "InvalidOperationException", InvalidOperationException.class);
+        connection.addExceptionType("KRPC", "KeyNotFoundException", KeyNotFoundException.class);
+        connection.addExceptionType("KRPC", "NotSupportedException", NotSupportedException.class);
+        connection.addExceptionType("KRPC", "NullReferenceException", NullReferenceException.class);
         connection.addExceptionType("KRPC", "ObjectDestroyedException", ObjectDestroyedException.class);
         connection.addExceptionType("KRPC", "ObjectNotLoadedException", ObjectNotLoadedException.class);
-        connection.addExceptionType("KRPC", "OverflowException", java.lang.ArithmeticException.class);
+        connection.addExceptionType("KRPC", "OverflowException", OverflowException.class);
         connection.addExceptionType("KRPC", "StreamRemovedException", krpc.client.StreamException.class);
         connection.addExceptionType("KRPC", "TimeoutException", TimeoutException.class);
         connection.addExceptionType("KRPC", "UnsupportedSceneException", UnsupportedSceneException.class);

@@ -523,13 +523,13 @@ each with ``errors.As``. Rust returns one ``Error`` enum, with a variant per kin
 * **The server error is named for where it comes from.** A server error reaches the program through
   a call, a stream or an event, so a name for one of them would mislead. It can still be the
   program's mistake, such as ``KRPC.ArgumentException``.
-* **A mapped server exception is only the language's own type.** It is caught as the same failure
-  in local code would be. Deriving ``ServerError`` as well would take multiple inheritance in
-  Python and C++, which C# and Java lack. A program that handles every error uses the language's
+* **A mapped server exception derives only the language's own type.** It is caught as the same
+  failure in local code would be. Deriving ``ServerError`` as well would take multiple inheritance
+  in Python and C++, which C# and Java lack. A program that handles every error uses the language's
   catch-all.
-* **No generated class stands for a mapped exception the client never raises.** A ``catch`` naming
-  such a class would never fire. C# and Java generate no class, and C++ generates an alias of the
-  native type. A mapped exception with no native type in a language is a generated class deriving
+* **The client raises the generated class of a mapped exception.** A ``catch`` of the class or of
+  the native type matches it, and the class tells apart the exceptions that share a native type.
+  A mapped exception with no native type in a language is a generated class deriving
   ``ServerError``.
 * **Misuse is the language's own error.** An argument the client rejects raises the language's
   argument error. A call in a state the client rejects raises its state error, such as Python's

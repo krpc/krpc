@@ -279,8 +279,8 @@ Error to_error(const std::exception& exn) {
     error.set_kind(Error::ARGUMENT);
   } else {
     error.set_kind(Error::SERVER);
-    if (!name_error_krpc(exn, &error)) name_error_test_service(exn, &error);
   }
+  if (!name_error_krpc(exn, &error)) name_error_test_service(exn, &error);
   return error;
 }
 

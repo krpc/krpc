@@ -304,7 +304,7 @@ namespace KRPC.Client.Services.{{ service_name }}
     [global::System.Serializable]
 {% if exception.deprecated %}    [global::System.Obsolete{% if exception.deprecated_reason %} ("{{ exception.deprecated_reason | string_literal }}"){% endif %}]
 {% endif %}
-    public class {{ exception_name }} : global::KRPC.Client.ServerException
+    public class {{ exception_name }} : {{ exception.native or 'global::KRPC.Client.ServerException' }}
     {
         /// <summary>
         /// Construct an {{ exception_name }} with no message.
@@ -316,7 +316,7 @@ namespace KRPC.Client.Services.{{ service_name }}
         /// <summary>
         /// Construct an {{ exception_name }} with the given message.
         /// </summary>
-        public {{ exception_name }} (string message) : base (message)
+        public {{ exception_name }} (string message) : base ({{ exception.message_arguments }})
         {
         }
 

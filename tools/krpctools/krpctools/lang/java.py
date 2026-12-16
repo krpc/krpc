@@ -155,8 +155,8 @@ class JavaLanguage(Language):
     def get_tuple_class_name(cls, value_types):
         return cls.tuple_types[len(value_types) - 1]
 
-    # The exceptions the mapped types are thrown as. TimeoutException is checked, so a
-    # timeout is thrown as the generated exception
+    # The exceptions that the generated class of each mapped type extends. TimeoutException
+    # is checked, so the class for a timeout extends ServerException
     native_exceptions = {
         "System.InvalidOperationException": "java.lang.IllegalStateException",
         "System.ArgumentException": "java.lang.IllegalArgumentException",
@@ -184,10 +184,6 @@ class JavaLanguage(Language):
 
     def native_exception(self, mapped_type: str) -> str | None:
         return self.native_exceptions.get(mapped_type)
-
-    def exception_alias(self, service: str, name: str, mapped_type: str) -> str | None:
-        alias = super().exception_alias(service, name, mapped_type)
-        return alias or self.native_exception(mapped_type)
 
     def stream_error(self) -> str | None:
         return "krpc.client.StreamException"

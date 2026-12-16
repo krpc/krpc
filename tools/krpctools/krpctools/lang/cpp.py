@@ -223,10 +223,6 @@ class CppLanguage(Language):
         native = self.native_exceptions.get(mapped_type)
         return None if native is None else self.qualify(native)
 
-    def exception_alias(self, service: str, name: str, mapped_type: str) -> str | None:
-        alias = super().exception_alias(service, name, mapped_type)
-        return alias or self.native_exception(mapped_type)
-
     def stream_error(self) -> str | None:
         return "::krpc::StreamError"
 

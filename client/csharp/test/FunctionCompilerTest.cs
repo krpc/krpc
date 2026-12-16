@@ -7,6 +7,7 @@ using KRPC.Client.Services.TestService;
 using NUnit.Framework;
 
 using Expr = KRPC.Client.Services.KRPC.Expression;
+using KRPCService = KRPC.Client.Services.KRPC;
 using KType = KRPC.Client.Services.KRPC.Type;
 // TestService has a class named Tuple
 using Tuple = System.Tuple;
@@ -309,13 +310,13 @@ namespace KRPC.Client.Test
             var testService = Connection.TestService ();
             Assert.AreEqual (5, Connection.Run (
                 () => Math.Clamp (testService.StringToInt32 ("5"), 1, 10)));
-            var exn = Assert.Throws<ArgumentException> (
+            var exn = Assert.Throws<KRPCService.ArgumentException> (
                 () => Connection.Run (
                     () => Math.Clamp (testService.StringToInt32 ("5"), 10, 1)));
             StringAssert.Contains ("'10' cannot be greater than 1.", exn.Message);
             Assert.AreEqual (5.0, Connection.Run (
                 () => Math.Clamp (testService.StringToInt32 ("5") * 1.0, 1.0, 10.0)));
-            exn = Assert.Throws<ArgumentException> (
+            exn = Assert.Throws<KRPCService.ArgumentException> (
                 () => Connection.Run (
                     () => Math.Clamp (testService.StringToInt32 ("5") * 1.0, 10.0, 1.0)));
             StringAssert.Contains ("cannot be greater than", exn.Message);
@@ -351,7 +352,7 @@ namespace KRPC.Client.Test
             var obj = Connection.TestService ().CreateTestObject ("missingkey");
             obj.IntProperty = 9;
             var values = new Dictionary<int, int> { { 1, 2 } };
-            var exn = Assert.Throws<KeyNotFoundException> (
+            var exn = Assert.Throws<KRPCService.KeyNotFoundException> (
                 () => Evaluate (() => values [obj.IntProperty]));
             StringAssert.Contains ("not in the dictionary", exn.Message);
         }
@@ -364,7 +365,7 @@ namespace KRPC.Client.Test
             var values = new List<int> { 1 };
             Assert.Throws<IndexOutOfRangeException> (
                 () => Evaluate (() => values [obj.IntProperty + 1]));
-            Assert.Throws<DivideByZeroException> (
+            Assert.Throws<KRPCService.DivideByZeroException> (
                 () => Evaluate (() => 1 / obj.IntProperty));
         }
 
@@ -389,7 +390,7 @@ namespace KRPC.Client.Test
             var empty = new List<int> ();
             Assert.AreEqual (5, Evaluate (() => obj.IntProperty > 0 ? obj.IntProperty : empty [0]));
             obj.IntProperty = -1;
-            var exn = Assert.Throws<InvalidOperationException> (
+            var exn = Assert.Throws<KRPCService.InvalidOperationException> (
                 () => Evaluate (() => obj.IntProperty > 0 ? obj.IntProperty : empty [0]));
             StringAssert.Contains ("Error evaluating client side sub-expression", exn.Message);
         }
@@ -1256,11 +1257,11 @@ namespace KRPC.Client.Test
         {
             var testService = Connection.TestService ();
             var obj = testService.CreateTestObject ("non-nullable-position");
-            var exn = Assert.Throws<NullReferenceException> (
+            var exn = Assert.Throws<KRPCService.NullReferenceException> (
                 () => Connection.Run (
                     () => testService.NotNullableObject (testService.EchoTestObject (null))));
             StringAssert.Contains ("null", exn.Message);
-            exn = Assert.Throws<NullReferenceException> (
+            exn = Assert.Throws<KRPCService.NullReferenceException> (
                 () => Connection.Run (() => testService.EchoListOfNullableObjects (
                     new List<TestClass> { obj, testService.EchoTestObject (null) })
                     .Select (x => testService.NotNullableObject (x)).ToList ()));
@@ -1275,7 +1276,7 @@ namespace KRPC.Client.Test
             Assert.IsTrue (Connection.Run (() => testService.EchoNullableInt (3).HasValue));
             Assert.AreEqual (3, Connection.Run (() => testService.EchoNullableInt (3).Value));
             Assert.AreEqual (4, Connection.Run (() => testService.EchoNullableInt (3).Value + 1));
-            Assert.Throws<NullReferenceException> (
+            Assert.Throws<KRPCService.NullReferenceException> (
                 () => Connection.Run (() => testService.EchoNullableInt (null).Value));
             Assert.AreEqual (0, Connection.Run (
                 () => testService.EchoNullableInt (null).GetValueOrDefault ()));
@@ -1400,7 +1401,7 @@ namespace KRPC.Client.Test
             var obj = Connection.TestService ().CreateTestObject ("WaitUntilTimesOut");
             obj.IntProperty = 1;
             // The timeout is computed on the server
-            var exn = Assert.Throws<TimeoutException> (
+            var exn = Assert.Throws<KRPCService.TimeoutException> (
                 () => Connection.Run (() => Function.WaitUntil (() => false, obj.IntProperty + 1)));
             StringAssert.Contains ("Timed out after 2 ticks", exn.Message);
         }
@@ -1600,7 +1601,7 @@ namespace KRPC.Client.Test
             Assert.IsFalse (Evaluate (() => testService.EchoNullableInt (null) == 2.5));
             Assert.AreEqual (5L, Evaluate (() => ((long?)testService.EchoNullableInt (null)) ?? 5L));
             Assert.IsFalse (Evaluate (() => ((long?)testService.EchoNullableInt (null)).HasValue));
-            Assert.Throws<NullReferenceException> (
+            Assert.Throws<KRPCService.NullReferenceException> (
                 () => Evaluate (() => (int)testService.EchoNullableInt (null)));
             CollectionAssert.AreEqual (
                 new [] { 5 }, Evaluate (() => new List<int> { (int)testService.EchoNullableInt (5) }));
@@ -1624,7 +1625,7 @@ namespace KRPC.Client.Test
                 () => FormattableString.Invariant ($"{testService.EchoNullableInt (7) + 1}")));
             CollectionAssert.AreEqual (new int? [] { 8 }, Evaluate (
                 () => new List<int?> { testService.EchoNullableInt (7) + 1 }));
-            Assert.Throws<NullReferenceException> (
+            Assert.Throws<KRPCService.NullReferenceException> (
                 () => Evaluate (() => testService.EchoNullableInt (null) + 1));
         }
 
@@ -1686,7 +1687,7 @@ namespace KRPC.Client.Test
             Assert.IsFalse (Evaluate (() => obj.IntProperty > 0 && empty [0] > 1));
             Assert.IsTrue (Evaluate (() => obj.IntProperty < 0 || empty [0] > 1));
             obj.IntProperty = 1;
-            var exn = Assert.Throws<InvalidOperationException> (
+            var exn = Assert.Throws<KRPCService.InvalidOperationException> (
                 () => Evaluate (() => obj.IntProperty > 0 && empty [0] > 1));
             StringAssert.Contains ("Error evaluating client side sub-expression", exn.Message);
         }
@@ -1703,10 +1704,10 @@ namespace KRPC.Client.Test
                 () => obj.IntProperty > 0 && testService.IncrementList (new List<int> { 1 }) [0] > empty [0]));
             Assert.AreEqual (1, Evaluate (() => obj.IntProperty > 0 ? obj.IntProperty + int.Parse (bad, CultureInfo.InvariantCulture) : 1));
             obj.IntProperty = 1;
-            var exn = Assert.Throws<InvalidOperationException> (() => Evaluate (
+            var exn = Assert.Throws<KRPCService.InvalidOperationException> (() => Evaluate (
                 () => obj.IntProperty > 0 && testService.IncrementList (new List<int> { 1 }) [0] > empty [0]));
             StringAssert.Contains ("Error evaluating client side sub-expression", exn.Message);
-            exn = Assert.Throws<InvalidOperationException> (
+            exn = Assert.Throws<KRPCService.InvalidOperationException> (
                 () => Evaluate (() => obj.IntProperty > 0 ? obj.IntProperty + int.Parse (bad, CultureInfo.InvariantCulture) : 1));
             StringAssert.Contains ("Error evaluating client side sub-expression", exn.Message);
         }
@@ -1776,7 +1777,7 @@ namespace KRPC.Client.Test
             Assert.AreEqual (count + 2, result [count + 1]);
             Assert.AreEqual (count + 4, result [count + 3]);
             testService.StringProperty = "key";
-            Assert.Throws<ArgumentException> (() => Evaluate (() => new Dictionary<string, int> {
+            Assert.Throws<KRPCService.ArgumentException> (() => Evaluate (() => new Dictionary<string, int> {
                 { testService.StringProperty, 1 }, { testService.StringProperty, 2 }
             }));
         }
@@ -1955,7 +1956,7 @@ namespace KRPC.Client.Test
             var (testService, circle, shape, triangle) = Shapes ();
             Assert.AreEqual (2, Evaluate (() => ((Circle)testService.EchoShape (circle)).Radius));
             Assert.AreEqual (2, Evaluate (() => ((Circle)shape).Radius));
-            var error = Assert.Throws<System.InvalidOperationException> (
+            var error = Assert.Throws<KRPCService.InvalidOperationException> (
                 () => Evaluate (() => ((Circle)triangle).Radius));
             StringAssert.Contains ("TestService.Circle", error.Message);
             Shape nothing = null;
