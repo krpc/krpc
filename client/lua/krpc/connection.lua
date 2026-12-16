@@ -160,7 +160,9 @@ function Connection:_receive_response(id, return_type)
       self._transport:close()
       error(self._error, 0)
     end
-    if message.request ~= nil or message.stream_update ~= nil or
+    -- A stream update can only be a firing of an event a call returned, as the client has no
+    -- streams
+    if message.request ~= nil or
        message.connection_request ~= nil or message.connection_response ~= nil then
       self:_protocol_error('Unexpected message from the server')
     end

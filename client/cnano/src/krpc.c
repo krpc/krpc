@@ -404,7 +404,9 @@ static krpc_error_t krpc_send_and_receive(krpc_connection_t connection,
         }
         return krpc_protocol_error(connection);
       case 0:
-        // A message of a kind this client does not know is skipped
+      case krpc_schema_Message_stream_update_tag:
+        // A message of a kind this client does not know is skipped, as is a stream update. With
+        // no streams, an update can only be a firing of an event a call returned.
         continue;
       default:
         return krpc_protocol_error(connection);
