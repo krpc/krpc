@@ -580,7 +580,8 @@ Client API Reference
    supports one session at a time.
 
    :param connection: The connection.
-   :param name: A name for the connection, shown in the server window in the game.
+   :param name: A name for the connection, shown in the server window in the game, or
+                ``NULL`` for none.
 
    Returns :macro:`KRPC_ERROR_CONNECTION_REFUSED`, and closes the connection, if the server
    denies it or does not support the client's protocol version. Returns
@@ -596,7 +597,9 @@ Client API Reference
 .. function:: krpc_error_t krpc_disconnect(krpc_connection_t connection)
 
    Tells the server the session is ending, then closes the connection. Returns
-   :macro:`KRPC_ERROR_CONNECTION` if the connection is not open or fails to close.
+   :macro:`KRPC_ERROR_CONNECTION` if the connection is not open or fails to close. Does nothing
+   once the client has closed the connection, in a failed :func:`krpc_connect` or an earlier
+   :func:`krpc_disconnect`.
 
 .. function:: krpc_error_t krpc_close(krpc_connection_t connection)
 

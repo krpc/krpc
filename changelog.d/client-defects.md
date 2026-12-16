@@ -10,6 +10,9 @@
 ## client/cnano
 
 - Fix the connection ending when an event that a call returned fires (#1523)
+- Fix a crash in `krpc_connect` given a null name, which now connects with no name (#1523)
+- Fix `krpc_disconnect` closing a connection a second time, after a failed `krpc_connect` or an
+  earlier `krpc_disconnect` (#1523)
 
 ## client/java
 
