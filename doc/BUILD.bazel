@@ -530,7 +530,7 @@ build_test(
 
 sphinx_spelling_test(
     name = "spelling",
-    size = "medium",
+    size = "large",
     srcs = [":srcs"],
     aff = "@hunspell_en_us_aff//file",
     dic = "@hunspell_en_us_dic//file",

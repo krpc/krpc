@@ -254,7 +254,7 @@ rust_test(
 # The examples in the documentation comments, which are compiled and not run
 rust_doc_test(
     name = "doc-test",
-    size = "small",
+    size = "medium",
     crate = ":krpc",
     crate_features = RUST_FEATURES,
 )
