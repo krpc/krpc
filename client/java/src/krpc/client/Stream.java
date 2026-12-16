@@ -28,7 +28,7 @@ public class Stream<T> implements Comparable<Stream<T>>, AutoCloseable {
 
   @Override
     public int hashCode() {
-    return stream.hashCode();
+    return Long.hashCode(stream.getId());
   }
 
   @Override

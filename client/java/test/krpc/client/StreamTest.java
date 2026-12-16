@@ -1,5 +1,6 @@
 package krpc.client;
 
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
 import java.io.IOException;
@@ -27,6 +28,23 @@ public class StreamTest {
       assertTrue(conn.streamManager.isRegistered(id));
     } finally {
       conn.close();
+    }
+  }
+
+  @Test(timeout = 30000)
+  public void testEqualStreamsHashEqual() throws IOException {
+    // Streams with one id on two connections are equal, so their hashes are too
+    Type bool = Type.newBuilder().setCode(Type.TypeCode.BOOL).build();
+    Connection first = TestUtils.connect();
+    Connection second = TestUtils.connect();
+    try {
+      Stream<Boolean> a = new Stream<Boolean>(first, bool, 42);
+      Stream<Boolean> b = new Stream<Boolean>(second, bool, 42);
+      assertEquals(a, b);
+      assertEquals(a.hashCode(), b.hashCode());
+    } finally {
+      first.close();
+      second.close();
     }
   }
 
