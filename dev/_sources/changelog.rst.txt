@@ -340,6 +340,7 @@ C-nano client
 * Fix calls over a serial port failing on Linux and macOS when a signal interrupts them (:issue:`1516`)
 * Fix a crash when an allocation for a returned string or collection fails, which now returns ``KRPC_ERROR_NO_MEMORY`` (:issue:`1517`)
 * Fix a memory leak when a call fails after its result arrives, such as with ``KRPC_ERROR_BUFFER_TOO_SMALL`` (:issue:`1517`)
+* Fix the build with both ``KRPC_PRINT_ERRORS_TO_STDERR`` and ``PB_NO_ERRMSG`` defined (:issue:`1519`)
 
 
 C# client
