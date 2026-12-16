@@ -655,10 +655,9 @@ description.</p>
 <h2>Error Types<a class="headerlink" href="#error-types" title="Link to this heading">#</a></h2>
 <p>A client with error types reports each exception a service lists with a type of its own, such as an exception class. A mapped exception is one whose definition, in <code class="docutils literal notranslate"><span class="pre">KRPC.GetServices</span></code>, names a <code class="docutils literal notranslate"><span class="pre">mapped_type</span></code>: the .NET exception it stands for.</p>
 <dl class="simple" id="spec-errors-mapped-exceptions">
-<dt><code class="docutils literal notranslate"><span class="pre">errors-mapped-exceptions</span> <span class="pre">[error-types]</span> <span class="pre">[MUST]</span></code></dt><dd><p>A mapped exception raises the language’s native error type for it, which does not
-derive the client’s remote error type. A client may raise a class of its own for the
-exception, with the native type as its only base. An exception with no native type in
-the language raises the client’s type for it, which derives the server error.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">errors-mapped-exceptions</span> <span class="pre">[error-types]</span> <span class="pre">[MUST]</span></code></dt><dd><p>A mapped exception raises the client’s type for it. Its base is the language’s native
+error type for the exception, which does not derive the client’s remote error type. An
+exception with no native type in the language derives the server error instead.</p>
 </dd>
 </dl>
 <dl class="simple" id="spec-errors-service-exceptions">

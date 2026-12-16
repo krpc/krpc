@@ -381,6 +381,7 @@ C# client
 * Fix a stream value that arrives during a callback's first call being dropped when the stream ends soon after (:issue:`1503`)
 * Fix a wait on a stream skipping a value when values arrive quickly (:issue:`1503`)
 * Close the socket when a connection fails (:issue:`1509`)
+* :breaking:`Breaking` Throw a class of the ``KRPC`` service for a standard error, derived from the .NET exception. A file using both ``System`` and ``KRPC.Client.Services.KRPC`` qualifies the names they share (:issue:`1524`)
 
 
 C++ client
@@ -403,6 +404,7 @@ C++ client
 
 * Fix a stream value that arrives during a callback's first call being dropped when the stream ends soon after (:issue:`1503`)
 * Fix a wait on a stream skipping a value when values arrive quickly (:issue:`1503`)
+* :breaking:`Breaking` Throw a class of the ``KRPC`` service for a standard error, derived from the standard exception, in place of the standard exception itself (:issue:`1524`)
 
 
 Go client
@@ -438,6 +440,7 @@ Java client
 * Fix a stream value that arrives during a callback's first call being dropped when the stream ends soon after (:issue:`1503`)
 * Fix a wait on a stream skipping a value when values arrive quickly (:issue:`1503`)
 * Fix the hash code of equal streams on two connections differing (:issue:`1523`)
+* Throw a class of the ``KRPC`` service for a standard error, extending the Java exception (:issue:`1524`)
 
 
 JavaScript client

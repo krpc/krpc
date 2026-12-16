@@ -919,6 +919,7 @@
 <li><p>Fix a stream value that arrives during a callback’s first call being dropped when the stream ends soon after (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1503">#1503</a>)</p></li>
 <li><p>Fix a wait on a stream skipping a value when values arrive quickly (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1503">#1503</a>)</p></li>
 <li><p>Close the socket when a connection fails (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1509">#1509</a>)</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Throw a class of the <code class="docutils literal notranslate"><span class="pre">KRPC</span></code> service for a standard error, derived from the .NET exception. A file using both <code class="docutils literal notranslate"><span class="pre">System</span></code> and <code class="docutils literal notranslate"><span class="pre">KRPC.Client.Services.KRPC</span></code> qualifies the names they share (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1524">#1524</a>)</p></li>
 </ul>
 </section>
 <section id="id1">
@@ -943,6 +944,7 @@
 </li>
 <li><p>Fix a stream value that arrives during a callback’s first call being dropped when the stream ends soon after (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1503">#1503</a>)</p></li>
 <li><p>Fix a wait on a stream skipping a value when values arrive quickly (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1503">#1503</a>)</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Throw a class of the <code class="docutils literal notranslate"><span class="pre">KRPC</span></code> service for a standard error, derived from the standard exception, in place of the standard exception itself (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1524">#1524</a>)</p></li>
 </ul>
 </section>
 <section id="go-client">
@@ -980,6 +982,7 @@
 <li><p>Fix a stream value that arrives during a callback’s first call being dropped when the stream ends soon after (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1503">#1503</a>)</p></li>
 <li><p>Fix a wait on a stream skipping a value when values arrive quickly (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1503">#1503</a>)</p></li>
 <li><p>Fix the hash code of equal streams on two connections differing (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1523">#1523</a>)</p></li>
+<li><p>Throw a class of the <code class="docutils literal notranslate"><span class="pre">KRPC</span></code> service for a standard error, extending the Java exception (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1524">#1524</a>)</p></li>
 </ul>
 </section>
 <section id="javascript-client">

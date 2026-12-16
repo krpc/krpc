@@ -135,9 +135,9 @@ error from loading a save that does not exist:
 
 The exception you catch depends on the error:
 
-* A standard error, such as an invalid argument, throws the matching Java exception. The example
-  catches :type:`~java.lang.IllegalArgumentException`, as a missing save is a
-  :type:`~krpc.client.services.KRPC.ArgumentException` on the server.
+* A standard error, such as an invalid argument, throws a class of the ``KRPC`` service extending
+  the matching Java exception. The example catches :type:`~java.lang.IllegalArgumentException`, as
+  a missing save throws :type:`~krpc.client.services.KRPC.ArgumentException`.
 * An error particular to a service throws a class of that service, such as
   :type:`~krpc.client.services.KRPC.ObjectDestroyedException`, derived from
   :type:`~krpc.client.ServerException`.
@@ -146,7 +146,7 @@ The exception you catch depends on the error:
   :type:`~krpc.client.ConnectionException`.
 
 Every exception is unchecked. Every exception of the client's own derives
-:type:`~krpc.client.RemoteException`, and a standard Java exception does not.
+:type:`~krpc.client.RemoteException`, and the class of a standard error does not.
 
 .. _java-client-values:
 

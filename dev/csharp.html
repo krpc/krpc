@@ -2251,9 +2251,9 @@ the error from loading a save that does not exist:</p>
 </div>
 <p>The exception you catch depends on the error:</p>
 <ul class="simple">
-<li><p>A standard error, such as an invalid argument, throws the matching .NET exception from the
-<code class="docutils literal notranslate"><span class="pre">System</span></code> namespace. The example catches <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.ArgumentException" title="type: msdn ~&gt; System.ArgumentException"><code class="xref cs cs-type docutils literal notranslate"><span class="pre">System.ArgumentException</span></code></a>, which a missing save
-throws.</p></li>
+<li><p>A standard error, such as an invalid argument, throws a class of the <code class="docutils literal notranslate"><span class="pre">KRPC</span></code> service derived
+from the matching .NET exception. The example catches <a class="reference external" href="https://learn.microsoft.com/en-us/dotnet/api/System.ArgumentException" title="type: msdn ~&gt; System.ArgumentException"><code class="xref cs cs-type docutils literal notranslate"><span class="pre">System.ArgumentException</span></code></a>, as a
+missing save throws <a class="reference internal" href="csharp/api/krpc/krpc.html#class-KRPC.Client.Services.KRPC.ArgumentException" title="class: KRPC.Client.Services.KRPC.ArgumentException"><code class="xref cs cs-type docutils literal notranslate"><span class="pre">ArgumentException</span></code></a>.</p></li>
 <li><p>An error particular to a service throws a class of that service, such as
 <a class="reference internal" href="csharp/api/krpc/krpc.html#class-KRPC.Client.Services.KRPC.ObjectDestroyedException" title="class: KRPC.Client.Services.KRPC.ObjectDestroyedException"><code class="xref cs cs-type docutils literal notranslate"><span class="pre">ObjectDestroyedException</span></code></a>, derived from
 <a class="reference internal" href="#class-KRPC.Client.ServerException" title="class: KRPC.Client.ServerException"><code class="xref cs cs-type docutils literal notranslate"><span class="pre">ServerException</span></code></a>.</p></li>
@@ -2261,8 +2261,13 @@ throws.</p></li>
 <li><p>A call made once the connection has closed or failed throws
 <a class="reference internal" href="#class-KRPC.Client.ConnectionException" title="class: KRPC.Client.ConnectionException"><code class="xref cs cs-type docutils literal notranslate"><span class="pre">ConnectionException</span></code></a>.</p></li>
 </ul>
-<p>Every exception of the client’s own derives <a class="reference internal" href="#class-KRPC.Client.RemoteException" title="class: KRPC.Client.RemoteException"><code class="xref cs cs-type docutils literal notranslate"><span class="pre">RemoteException</span></code></a>. A .NET exception
-does not.</p>
+<p>Every exception of the client’s own derives <a class="reference internal" href="#class-KRPC.Client.RemoteException" title="class: KRPC.Client.RemoteException"><code class="xref cs cs-type docutils literal notranslate"><span class="pre">RemoteException</span></code></a>. The class of a
+standard error does not.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The classes of the standard errors share their names with the .NET exceptions. A file with
+<code class="docutils literal notranslate"><span class="pre">using</span> <span class="pre">System;</span></code> and <code class="docutils literal notranslate"><span class="pre">using</span> <span class="pre">KRPC.Client.Services.KRPC;</span></code> names them with their namespace.</p>
+</div>
 </section>
 <section id="values">
 <span id="csharp-client-values"></span><h2>Values<a class="headerlink" href="#values" title="Link to this heading">#</a></h2>

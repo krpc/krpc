@@ -112,9 +112,9 @@ the error from loading a save that does not exist:
 
 The exception you catch depends on the error:
 
-* A standard error, such as an invalid argument, throws the matching .NET exception from the
-  ``System`` namespace. The example catches :type:`System.ArgumentException`, which a missing save
-  throws.
+* A standard error, such as an invalid argument, throws a class of the ``KRPC`` service derived
+  from the matching .NET exception. The example catches :type:`System.ArgumentException`, as a
+  missing save throws :type:`~KRPC.Client.Services.KRPC.ArgumentException`.
 * An error particular to a service throws a class of that service, such as
   :type:`~KRPC.Client.Services.KRPC.ObjectDestroyedException`, derived from
   :type:`~KRPC.Client.ServerException`.
@@ -122,8 +122,13 @@ The exception you catch depends on the error:
 * A call made once the connection has closed or failed throws
   :type:`~KRPC.Client.ConnectionException`.
 
-Every exception of the client's own derives :type:`~KRPC.Client.RemoteException`. A .NET exception
-does not.
+Every exception of the client's own derives :type:`~KRPC.Client.RemoteException`. The class of a
+standard error does not.
+
+.. note::
+
+   The classes of the standard errors share their names with the .NET exceptions. A file with
+   ``using System;`` and ``using KRPC.Client.Services.KRPC;`` names them with their namespace.
 
 .. _csharp-client-values:
 

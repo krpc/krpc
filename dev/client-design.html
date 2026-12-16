@@ -1175,13 +1175,13 @@ each with <code class="docutils literal notranslate"><span class="pre">errors.As
 <li><p><strong>The server error is named for where it comes from.</strong> A server error reaches the program through
 a call, a stream or an event, so a name for one of them would mislead. It can still be the
 program’s mistake, such as <code class="docutils literal notranslate"><span class="pre">KRPC.ArgumentException</span></code>.</p></li>
-<li><p><strong>A mapped server exception is only the language’s own type.</strong> It is caught as the same failure
-in local code would be. Deriving <code class="docutils literal notranslate"><span class="pre">ServerError</span></code> as well would take multiple inheritance in
-Python and C++, which C# and Java lack. A program that handles every error uses the language’s
+<li><p><strong>A mapped server exception derives only the language’s own type.</strong> It is caught as the same
+failure in local code would be. Deriving <code class="docutils literal notranslate"><span class="pre">ServerError</span></code> as well would take multiple inheritance
+in Python and C++, which C# and Java lack. A program that handles every error uses the language’s
 catch-all.</p></li>
-<li><p><strong>No generated class stands for a mapped exception the client never raises.</strong> A <code class="docutils literal notranslate"><span class="pre">catch</span></code> naming
-such a class would never fire. C# and Java generate no class, and C++ generates an alias of the
-native type. A mapped exception with no native type in a language is a generated class deriving
+<li><p><strong>The client raises the generated class of a mapped exception.</strong> A <code class="docutils literal notranslate"><span class="pre">catch</span></code> of the class or of
+the native type matches it, and the class tells apart the exceptions that share a native type.
+A mapped exception with no native type in a language is a generated class deriving
 <code class="docutils literal notranslate"><span class="pre">ServerError</span></code>.</p></li>
 <li><p><strong>Misuse is the language’s own error.</strong> An argument the client rejects raises the language’s
 argument error. A call in a state the client rejects raises its state error, such as Python’s

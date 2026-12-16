@@ -147,7 +147,7 @@ Mapping the Spec to Java
    * - Connection, stream, encoding error
      - ``ConnectionException``, ``StreamException``, ``EncodingException``
    * - Server error with a native type
-     - The JDK type, from ``lang/java.py`` in ``krpctools``. The stubs generate no class for it
+     - A generated class extending the JDK type, from ``lang/java.py`` in ``krpctools``
    * - Server error of a service, or with no mapped type
      - ``ServerException`` or a generated subclass. ``KRPC.TimeoutException`` has a generated
        class, as ``java.util.concurrent.TimeoutException`` is checked

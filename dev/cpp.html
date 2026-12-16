@@ -2331,19 +2331,19 @@ the error from loading a save that does not exist:</p>
 </div>
 <p>The exception you catch depends on the error:</p>
 <ul class="simple">
-<li><p>A standard error, such as an invalid argument, throws the matching standard exception. The
-example catches <code class="docutils literal notranslate"><span class="pre">std::invalid_argument</span></code>, as a missing save throws
-<a class="reference internal" href="cpp/api/krpc/krpc.html#_CPPv4N4krpc8services4KRPC17ArgumentExceptionE" title="krpc::services::KRPC::ArgumentException"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">ArgumentException</span></code></a>, an alias of it. The standard exceptions share
-bases, so a <code class="docutils literal notranslate"><span class="pre">catch</span></code> of <code class="docutils literal notranslate"><span class="pre">InvalidOperationException</span></code>, an alias of <code class="docutils literal notranslate"><span class="pre">std::logic_error</span></code>, also
-catches the argument and index exceptions.</p></li>
+<li><p>A standard error, such as an invalid argument, throws a class of the <code class="docutils literal notranslate"><span class="pre">KRPC</span></code> service derived
+from the matching standard exception. The example catches <code class="docutils literal notranslate"><span class="pre">std::invalid_argument</span></code>, as a
+missing save throws <a class="reference internal" href="cpp/api/krpc/krpc.html#_CPPv4N4krpc8services4KRPC17ArgumentExceptionE" title="krpc::services::KRPC::ArgumentException"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">ArgumentException</span></code></a>. The standard exceptions
+share bases, so a <code class="docutils literal notranslate"><span class="pre">catch</span></code> of <code class="docutils literal notranslate"><span class="pre">std::logic_error</span></code> also catches the argument and index
+exceptions.</p></li>
 <li><p>An error particular to a service throws a class of that service, such as
 <a class="reference internal" href="cpp/api/krpc/krpc.html#_CPPv4N4krpc8services4KRPC24ObjectDestroyedExceptionE" title="krpc::services::KRPC::ObjectDestroyedException"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">ObjectDestroyedException</span></code></a>, derived from
 <a class="reference internal" href="#_CPPv4N4krpc11ServerErrorE" title="krpc::ServerError"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">ServerError</span></code></a>.</p></li>
 <li><p>An error the client has no class for throws <a class="reference internal" href="#_CPPv4N4krpc11ServerErrorE" title="krpc::ServerError"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">ServerError</span></code></a>.</p></li>
 <li><p>A call made once the connection has failed throws <a class="reference internal" href="#_CPPv4N4krpc15ConnectionErrorE" title="krpc::ConnectionError"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">ConnectionError</span></code></a>.</p></li>
 </ul>
-<p>Every error of the client’s own derives <a class="reference internal" href="#_CPPv4N4krpc11RemoteErrorE" title="krpc::RemoteError"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">RemoteError</span></code></a>. A standard exception does
-not.</p>
+<p>Every error of the client’s own derives <a class="reference internal" href="#_CPPv4N4krpc11RemoteErrorE" title="krpc::RemoteError"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">RemoteError</span></code></a>. The class of a standard
+error does not.</p>
 </section>
 <section id="values">
 <span id="cpp-client-values"></span><h2>Values<a class="headerlink" href="#values" title="Link to this heading">#</a></h2>

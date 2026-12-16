@@ -224,19 +224,19 @@ the error from loading a save that does not exist:
 
 The exception you catch depends on the error:
 
-* A standard error, such as an invalid argument, throws the matching standard exception. The
-  example catches ``std::invalid_argument``, as a missing save throws
-  :class:`~krpc::services::KRPC::ArgumentException`, an alias of it. The standard exceptions share
-  bases, so a ``catch`` of ``InvalidOperationException``, an alias of ``std::logic_error``, also
-  catches the argument and index exceptions.
+* A standard error, such as an invalid argument, throws a class of the ``KRPC`` service derived
+  from the matching standard exception. The example catches ``std::invalid_argument``, as a
+  missing save throws :class:`~krpc::services::KRPC::ArgumentException`. The standard exceptions
+  share bases, so a ``catch`` of ``std::logic_error`` also catches the argument and index
+  exceptions.
 * An error particular to a service throws a class of that service, such as
   :class:`~krpc::services::KRPC::ObjectDestroyedException`, derived from
   :class:`~krpc::ServerError`.
 * An error the client has no class for throws :class:`~krpc::ServerError`.
 * A call made once the connection has failed throws :class:`~krpc::ConnectionError`.
 
-Every error of the client's own derives :class:`~krpc::RemoteError`. A standard exception does
-not.
+Every error of the client's own derives :class:`~krpc::RemoteError`. The class of a standard
+error does not.
 
 .. _cpp-client-values:
 

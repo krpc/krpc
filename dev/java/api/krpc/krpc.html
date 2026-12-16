@@ -3304,7 +3304,7 @@ exceptions.</p>
 <span class="pre">public</span> <span class="pre">class</span> <span class="sig-name descname"><span class="pre">InvalidOperationException</span></span><a class="headerlink" href="#krpc.client.services.KRPC.InvalidOperationException" title="Link to this definition">#</a></dt>
 <dd><p>A method call was made to a method that is invalid
 given the current state of the object.</p>
-<p>The client throws <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalStateException.html" title="java.lang.IllegalStateException"><code class="xref java java-type docutils literal notranslate"><span class="pre">java.lang.IllegalStateException</span></code></a> for this exception, and has no class for it.</p>
+<p>A subclass of <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalStateException.html" title="java.lang.IllegalStateException"><code class="xref java java-type docutils literal notranslate"><span class="pre">java.lang.IllegalStateException</span></code></a>.</p>
 </dd></dl>
 
 <dl class="java type">
@@ -3312,56 +3312,56 @@ given the current state of the object.</p>
 <span class="pre">public</span> <span class="pre">class</span> <span class="sig-name descname"><span class="pre">ArgumentException</span></span><a class="headerlink" href="#krpc.client.services.KRPC.ArgumentException" title="Link to this definition">#</a></dt>
 <dd><p>A method was invoked where at least one of the passed arguments does not
 meet the parameter specification of the method.</p>
-<p>The client throws <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="java.lang.IllegalArgumentException"><code class="xref java java-type docutils literal notranslate"><span class="pre">java.lang.IllegalArgumentException</span></code></a> for this exception, and has no class for it.</p>
+<p>A subclass of <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="java.lang.IllegalArgumentException"><code class="xref java java-type docutils literal notranslate"><span class="pre">java.lang.IllegalArgumentException</span></code></a>.</p>
 </dd></dl>
 
 <dl class="java type">
 <dt class="sig sig-object java" id="krpc.client.services.KRPC.ArgumentNullException">
 <span class="pre">public</span> <span class="pre">class</span> <span class="sig-name descname"><span class="pre">ArgumentNullException</span></span><a class="headerlink" href="#krpc.client.services.KRPC.ArgumentNullException" title="Link to this definition">#</a></dt>
 <dd><p>A null reference was passed to a method that does not accept it as a valid argument.</p>
-<p>The client throws <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="java.lang.IllegalArgumentException"><code class="xref java java-type docutils literal notranslate"><span class="pre">java.lang.IllegalArgumentException</span></code></a> for this exception, and has no class for it.</p>
+<p>A subclass of <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="java.lang.IllegalArgumentException"><code class="xref java java-type docutils literal notranslate"><span class="pre">java.lang.IllegalArgumentException</span></code></a>.</p>
 </dd></dl>
 
 <dl class="java type">
 <dt class="sig sig-object java" id="krpc.client.services.KRPC.ArgumentOutOfRangeException">
 <span class="pre">public</span> <span class="pre">class</span> <span class="sig-name descname"><span class="pre">ArgumentOutOfRangeException</span></span><a class="headerlink" href="#krpc.client.services.KRPC.ArgumentOutOfRangeException" title="Link to this definition">#</a></dt>
 <dd><p>The value of an argument is outside the allowable range of values as defined by the invoked method.</p>
-<p>The client throws <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="java.lang.IllegalArgumentException"><code class="xref java java-type docutils literal notranslate"><span class="pre">java.lang.IllegalArgumentException</span></code></a> for this exception, and has no class for it.</p>
+<p>A subclass of <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="java.lang.IllegalArgumentException"><code class="xref java java-type docutils literal notranslate"><span class="pre">java.lang.IllegalArgumentException</span></code></a>.</p>
 </dd></dl>
 
 <dl class="java type">
 <dt class="sig sig-object java" id="krpc.client.services.KRPC.NullReferenceException">
 <span class="pre">public</span> <span class="pre">class</span> <span class="sig-name descname"><span class="pre">NullReferenceException</span></span><a class="headerlink" href="#krpc.client.services.KRPC.NullReferenceException" title="Link to this definition">#</a></dt>
 <dd><p>A value was null where its type does not allow one.</p>
-<p>The client throws <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/NullPointerException.html" title="java.lang.NullPointerException"><code class="xref java java-type docutils literal notranslate"><span class="pre">java.lang.NullPointerException</span></code></a> for this exception, and has no class for it.</p>
+<p>A subclass of <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/NullPointerException.html" title="java.lang.NullPointerException"><code class="xref java java-type docutils literal notranslate"><span class="pre">java.lang.NullPointerException</span></code></a>.</p>
 </dd></dl>
 
 <dl class="java type">
 <dt class="sig sig-object java" id="krpc.client.services.KRPC.KeyNotFoundException">
 <span class="pre">public</span> <span class="pre">class</span> <span class="sig-name descname"><span class="pre">KeyNotFoundException</span></span><a class="headerlink" href="#krpc.client.services.KRPC.KeyNotFoundException" title="Link to this definition">#</a></dt>
 <dd><p>A key was not found in a dictionary.</p>
-<p>The client throws <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/NoSuchElementException.html" title="java.util.NoSuchElementException"><code class="xref java java-type docutils literal notranslate"><span class="pre">java.util.NoSuchElementException</span></code></a> for this exception, and has no class for it.</p>
+<p>A subclass of <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/NoSuchElementException.html" title="java.util.NoSuchElementException"><code class="xref java java-type docutils literal notranslate"><span class="pre">java.util.NoSuchElementException</span></code></a>.</p>
 </dd></dl>
 
 <dl class="java type">
 <dt class="sig sig-object java" id="krpc.client.services.KRPC.IndexOutOfRangeException">
 <span class="pre">public</span> <span class="pre">class</span> <span class="sig-name descname"><span class="pre">IndexOutOfRangeException</span></span><a class="headerlink" href="#krpc.client.services.KRPC.IndexOutOfRangeException" title="Link to this definition">#</a></dt>
 <dd><p>An index was outside the bounds of a collection, string or array.</p>
-<p>The client throws <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IndexOutOfBoundsException.html" title="java.lang.IndexOutOfBoundsException"><code class="xref java java-type docutils literal notranslate"><span class="pre">java.lang.IndexOutOfBoundsException</span></code></a> for this exception, and has no class for it.</p>
+<p>A subclass of <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IndexOutOfBoundsException.html" title="java.lang.IndexOutOfBoundsException"><code class="xref java java-type docutils literal notranslate"><span class="pre">java.lang.IndexOutOfBoundsException</span></code></a>.</p>
 </dd></dl>
 
 <dl class="java type">
 <dt class="sig sig-object java" id="krpc.client.services.KRPC.DivideByZeroException">
 <span class="pre">public</span> <span class="pre">class</span> <span class="sig-name descname"><span class="pre">DivideByZeroException</span></span><a class="headerlink" href="#krpc.client.services.KRPC.DivideByZeroException" title="Link to this definition">#</a></dt>
 <dd><p>An integer was divided by zero.</p>
-<p>The client throws <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/ArithmeticException.html" title="java.lang.ArithmeticException"><code class="xref java java-type docutils literal notranslate"><span class="pre">java.lang.ArithmeticException</span></code></a> for this exception, and has no class for it.</p>
+<p>A subclass of <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/ArithmeticException.html" title="java.lang.ArithmeticException"><code class="xref java java-type docutils literal notranslate"><span class="pre">java.lang.ArithmeticException</span></code></a>.</p>
 </dd></dl>
 
 <dl class="java type">
 <dt class="sig sig-object java" id="krpc.client.services.KRPC.NotSupportedException">
 <span class="pre">public</span> <span class="pre">class</span> <span class="sig-name descname"><span class="pre">NotSupportedException</span></span><a class="headerlink" href="#krpc.client.services.KRPC.NotSupportedException" title="Link to this definition">#</a></dt>
 <dd><p>A method was invoked that is not supported.</p>
-<p>The client throws <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/UnsupportedOperationException.html" title="java.lang.UnsupportedOperationException"><code class="xref java java-type docutils literal notranslate"><span class="pre">java.lang.UnsupportedOperationException</span></code></a> for this exception, and has no class for it.</p>
+<p>A subclass of <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/UnsupportedOperationException.html" title="java.lang.UnsupportedOperationException"><code class="xref java java-type docutils literal notranslate"><span class="pre">java.lang.UnsupportedOperationException</span></code></a>.</p>
 </dd></dl>
 
 <dl class="java type">
@@ -3375,7 +3375,7 @@ meet the parameter specification of the method.</p>
 <dt class="sig sig-object java" id="krpc.client.services.KRPC.OverflowException">
 <span class="pre">public</span> <span class="pre">class</span> <span class="sig-name descname"><span class="pre">OverflowException</span></span><a class="headerlink" href="#krpc.client.services.KRPC.OverflowException" title="Link to this definition">#</a></dt>
 <dd><p>An arithmetic or conversion operation overflowed.</p>
-<p>The client throws <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/ArithmeticException.html" title="java.lang.ArithmeticException"><code class="xref java java-type docutils literal notranslate"><span class="pre">java.lang.ArithmeticException</span></code></a> for this exception, and has no class for it.</p>
+<p>A subclass of <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/ArithmeticException.html" title="java.lang.ArithmeticException"><code class="xref java java-type docutils literal notranslate"><span class="pre">java.lang.ArithmeticException</span></code></a>.</p>
 </dd></dl>
 
 <dl class="java type">

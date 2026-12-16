@@ -768,8 +768,7 @@ alias of it</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">krpc::ServerError</span></code>, the base of each exception class a service declares</p></td>
 </tr>
 <tr class="row-odd"><td><p>Server exception with a mapped type</p></td>
-<td><p>The standard exception itself. The generated name is a <code class="docutils literal notranslate"><span class="pre">using</span></code> alias of it, so the
-server’s message tells apart the exceptions that share a type</p></td>
+<td><p>A generated class deriving the standard exception</p></td>
 </tr>
 <tr class="row-even"><td><p>Nullable value</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">std::optional</span></code>, checked by the compiler where a parameter is not nullable</p></td>

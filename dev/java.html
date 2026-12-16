@@ -2276,9 +2276,9 @@ error from loading a save that does not exist:</p>
 </div>
 <p>The exception you catch depends on the error:</p>
 <ul class="simple">
-<li><p>A standard error, such as an invalid argument, throws the matching Java exception. The example
-catches <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="java.lang.IllegalArgumentException"><code class="xref java java-type docutils literal notranslate"><span class="pre">IllegalArgumentException</span></code></a>, as a missing save is a
-<a class="reference internal" href="java/api/krpc/krpc.html#krpc.client.services.KRPC.ArgumentException" title="krpc.client.services.KRPC.ArgumentException"><code class="xref java java-type docutils literal notranslate"><span class="pre">ArgumentException</span></code></a> on the server.</p></li>
+<li><p>A standard error, such as an invalid argument, throws a class of the <code class="docutils literal notranslate"><span class="pre">KRPC</span></code> service extending
+the matching Java exception. The example catches <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="java.lang.IllegalArgumentException"><code class="xref java java-type docutils literal notranslate"><span class="pre">IllegalArgumentException</span></code></a>, as
+a missing save throws <a class="reference internal" href="java/api/krpc/krpc.html#krpc.client.services.KRPC.ArgumentException" title="krpc.client.services.KRPC.ArgumentException"><code class="xref java java-type docutils literal notranslate"><span class="pre">ArgumentException</span></code></a>.</p></li>
 <li><p>An error particular to a service throws a class of that service, such as
 <a class="reference internal" href="java/api/krpc/krpc.html#krpc.client.services.KRPC.ObjectDestroyedException" title="krpc.client.services.KRPC.ObjectDestroyedException"><code class="xref java java-type docutils literal notranslate"><span class="pre">ObjectDestroyedException</span></code></a>, derived from
 <a class="reference internal" href="#krpc.client.ServerException" title="krpc.client.ServerException"><code class="xref java java-type docutils literal notranslate"><span class="pre">ServerException</span></code></a>.</p></li>
@@ -2287,7 +2287,7 @@ catches <a class="reference external" href="https://docs.oracle.com/en/java/java
 <a class="reference internal" href="#krpc.client.ConnectionException" title="krpc.client.ConnectionException"><code class="xref java java-type docutils literal notranslate"><span class="pre">ConnectionException</span></code></a>.</p></li>
 </ul>
 <p>Every exception is unchecked. Every exception of the client’s own derives
-<a class="reference internal" href="#krpc.client.RemoteException" title="krpc.client.RemoteException"><code class="xref java java-type docutils literal notranslate"><span class="pre">RemoteException</span></code></a>, and a standard Java exception does not.</p>
+<a class="reference internal" href="#krpc.client.RemoteException" title="krpc.client.RemoteException"><code class="xref java java-type docutils literal notranslate"><span class="pre">RemoteException</span></code></a>, and the class of a standard error does not.</p>
 </section>
 <section id="values">
 <span id="java-client-values"></span><h2>Values<a class="headerlink" href="#values" title="Link to this heading">#</a></h2>

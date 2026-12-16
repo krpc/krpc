@@ -749,8 +749,9 @@ and <code class="docutils literal notranslate"><span class="pre">AddCallback</sp
 <td><p><code class="docutils literal notranslate"><span class="pre">ServerException</span></code>, the base of each exception class a service declares</p></td>
 </tr>
 <tr class="row-even"><td><p>Server exception with a mapped type</p></td>
-<td><p>The .NET exception itself, from the table in <code class="docutils literal notranslate"><span class="pre">lang/csharp.py</span></code> in <code class="docutils literal notranslate"><span class="pre">krpctools</span></code>. The stubs
-generate no class for it, and register a function that creates it</p></td>
+<td><p>A generated class deriving the .NET exception, from the table in <code class="docutils literal notranslate"><span class="pre">lang/csharp.py</span></code> in
+<code class="docutils literal notranslate"><span class="pre">krpctools</span></code>. <code class="docutils literal notranslate"><span class="pre">System.IndexOutOfRangeException</span></code> is sealed, so the client throws it
+with no class of its own</p></td>
 </tr>
 <tr class="row-odd"><td><p>Nullable value</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">T?</span></code> for a value type, and a reference type holds null. A generated <code class="docutils literal notranslate"><span class="pre">TypeSpec</span></code> names the position</p></td>
