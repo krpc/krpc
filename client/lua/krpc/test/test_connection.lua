@@ -51,6 +51,18 @@ function TestConnection:test_nil_for_a_null()
   luaunit.assertNil(obj:echo_nullable_object(nil))
 end
 
+function TestConnection:test_property_with_no_setter()
+  -- Assigning to a property with no setter raises an error, and the getter still reads it
+  local service = self.conn.test_service
+  luaunit.assertErrorMsgContains("property 'string_property_private_set' has no setter",
+                                 function() service.string_property_private_set = 'x' end)
+  luaunit.assertNotEquals('x', service.string_property_private_set)
+  local obj = service.create_test_object('alpha')
+  luaunit.assertErrorMsgContains("property 'string_property_private_set' has no setter",
+                                 function() obj.string_property_private_set = 'x' end)
+  luaunit.assertEquals('alpha', obj.string_property_private_set)
+end
+
 function TestConnection:test_argument_error_names_the_types()
   local service = self.conn.test_service
   luaunit.assertErrorMsgContains('TestService.CreateTestObject() argument 1 must be a string, got nil',

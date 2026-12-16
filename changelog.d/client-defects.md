@@ -5,3 +5,4 @@
 ## client/lua
 
 - Fix the connection ending when an event that a call returned fires (#1523)
+- Raise an error when assigning to a property that has no setter, which stored the value in the client (#1523)
