@@ -373,6 +373,7 @@ C# client
 * Connections
 
   * :breaking:`Breaking` Give ``ConnectionException.Status`` and ``Reason`` the client's own ``ConnectionStatus`` and ``DisconnectReason`` enumerations (:issue:`1484`)
+  * :breaking:`Breaking` Take the connect timeout as a ``TimeSpan?``, with null or ``Timeout.InfiniteTimeSpan`` for no timeout. A zero timeout throws ``ArgumentOutOfRangeException`` (:issue:`1525`)
 
 * Services and types
 
@@ -405,6 +406,11 @@ C++ client
 * Fix a stream value that arrives during a callback's first call being dropped when the stream ends soon after (:issue:`1503`)
 * Fix a wait on a stream skipping a value when values arrive quickly (:issue:`1503`)
 * :breaking:`Breaking` Throw a class of the ``KRPC`` service for a standard error, derived from the standard exception, in place of the standard exception itself (:issue:`1524`)
+* Connections
+
+  * :breaking:`Breaking` Take the ``connect`` timeouts as ``std::optional``, with ``std::nullopt`` for no timeout. A zero timeout throws ``std::invalid_argument`` (:issue:`1525`)
+  * :breaking:`Breaking` Wait indefinitely by default in ``Connection::wait_for_stream_update``, and throw ``std::invalid_argument`` for a negative or NaN timeout (:issue:`1525`)
+
 
 
 Go client
@@ -430,6 +436,7 @@ Java client
 * Connections
 
   * :breaking:`Breaking` Give ``ConnectionException.getStatus`` and ``getReason`` the client's own ``ConnectionStatus`` and ``DisconnectReason`` enumerations (:issue:`1484`)
+  * :breaking:`Breaking` Take ``null`` for no timeout in ``Connection.newInstance`` and ``newLocalInstance``. A zero timeout throws ``IllegalArgumentException`` (:issue:`1525`)
 
 * Server side functions
 
@@ -518,6 +525,11 @@ Python client
 * Fix a wait on a stream skipping a value when values arrive quickly (:issue:`1503`)
 * Fix streams stopping with no error when a message with a malformed size follows a response (:issue:`1512`)
 * Raise ``TypeError`` when ordering a remote object against another type, in place of ``NotImplementedError`` (:issue:`1514`)
+* Connections
+
+  * Raise ``ValueError`` for a connect timeout that is not positive (:issue:`1525`)
+  * Raise ``ValueError`` from ``wait_for_stream_update`` for a negative or NaN timeout (:issue:`1525`)
+
 
 
 Rust client

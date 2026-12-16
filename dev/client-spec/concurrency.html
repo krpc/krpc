@@ -642,6 +642,11 @@ condition for the connection’s updates. Holding that condition, a thread sees 
 update per wait.</p>
 </dd>
 </dl>
+<dl class="simple" id="spec-concurrency-wait-for-update-timeout-values">
+<dt><code class="docutils literal notranslate"><span class="pre">concurrency-wait-for-update-timeout-values</span> <span class="pre">[streams,</span> <span class="pre">conditions]</span> <span class="pre">[SHOULD]</span></code></dt><dd><p>A zero timeout returns at once. An infinite timeout waits with no deadline, as a
+wait without a timeout does. A negative or NaN timeout raises the argument error.</p>
+</dd>
+</dl>
 <dl class="simple" id="spec-concurrency-held-value">
 <dt><code class="docutils literal notranslate"><span class="pre">concurrency-held-value</span> <span class="pre">[streams,</span> <span class="pre">conditions,</span> <span class="pre">concurrency]</span> <span class="pre">[MUST]</span></code></dt><dd><p>While a thread holds the condition of a stream, the value it reads changes only
 when it waits. A thread that does not hold the condition reads the latest value. A

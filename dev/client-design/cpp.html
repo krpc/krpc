@@ -773,16 +773,20 @@ alias of it</p></td>
 <tr class="row-even"><td><p>Nullable value</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">std::optional</span></code>, checked by the compiler where a parameter is not nullable</p></td>
 </tr>
-<tr class="row-odd"><td><p>Null object</p></td>
+<tr class="row-odd"><td><p>Infinite timeout</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">std::nullopt</span></code> to connect, as a <code class="docutils literal notranslate"><span class="pre">std::chrono::milliseconds</span></code> has no infinite value.
+An infinite <code class="docutils literal notranslate"><span class="pre">double</span></code> to wait</p></td>
+</tr>
+<tr class="row-even"><td><p>Null object</p></td>
 <td><p>An empty <code class="docutils literal notranslate"><span class="pre">std::optional</span></code>. A default-constructed object is refused as an argument</p></td>
 </tr>
-<tr class="row-even"><td><p>Interrupting a blocked thread</p></td>
+<tr class="row-odd"><td><p>Interrupting a blocked thread</p></td>
 <td><p>Unsupported, as a C++ thread cannot be interrupted</p></td>
 </tr>
-<tr class="row-odd"><td><p>Scoped stream or event</p></td>
+<tr class="row-even"><td><p>Scoped stream or event</p></td>
 <td><p>A block holding the last copy. A copy kept past the block keeps the stream running</p></td>
 </tr>
-<tr class="row-even"><td><p>Flags enumeration</p></td>
+<tr class="row-odd"><td><p>Flags enumeration</p></td>
 <td><p>An <code class="docutils literal notranslate"><span class="pre">enum</span> <span class="pre">struct</span></code> with generated operators, as hidden friends of the service class that
 declares it. <code class="docutils literal notranslate"><span class="pre">~</span></code> keeps to the declared values, so a complement holds no undeclared bit</p></td>
 </tr>

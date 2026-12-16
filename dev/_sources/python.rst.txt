@@ -945,8 +945,8 @@ Client API Reference
    .. method:: wait_for_stream_update(timeout=None)
 
       Blocks until the next stream update message is processed, or the timeout elapses. The
-      timeout is in seconds, and ``None`` waits indefinitely. Hold
-      :attr:`stream_update_condition` when calling this method.
+      timeout is in seconds, and ``None`` waits indefinitely. Raises ``ValueError`` for a
+      negative or NaN timeout. Hold :attr:`stream_update_condition` when calling this method.
 
    .. method:: add_stream_update_callback(callback)
 

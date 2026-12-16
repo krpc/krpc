@@ -194,6 +194,9 @@ message Connect {
   // The stall timeout in seconds, as for the handshake timeout. A testee whose client has no
   // setting ignores it.
   optional double stall_timeout = 7;
+  // The TCP/IP connect timeout in seconds, as for the handshake timeout. A testee whose client
+  // has no connect timeout replies with an UNSUPPORTED error.
+  optional double connect_timeout = 8;
 }
 
 // Closes the connection. With interrupted, the thread first interrupts itself, as the language

@@ -3325,8 +3325,8 @@ message is processed.</p>
 <dt class="sig sig-object py" id="krpc.Connection.wait_for_stream_update">
 <span class="sig-name descname"><span class="pre">wait_for_stream_update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.Connection.wait_for_stream_update" title="Link to this definition">#</a></dt>
 <dd><p>Blocks until the next stream update message is processed, or the timeout elapses. The
-timeout is in seconds, and <code class="docutils literal notranslate"><span class="pre">None</span></code> waits indefinitely. Hold
-<a class="reference internal" href="#krpc.Connection.stream_update_condition" title="krpc.Connection.stream_update_condition"><code class="xref py py-attr docutils literal notranslate"><span class="pre">stream_update_condition</span></code></a> when calling this method.</p>
+timeout is in seconds, and <code class="docutils literal notranslate"><span class="pre">None</span></code> waits indefinitely. Raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> for a
+negative or NaN timeout. Hold <a class="reference internal" href="#krpc.Connection.stream_update_condition" title="krpc.Connection.stream_update_condition"><code class="xref py py-attr docutils literal notranslate"><span class="pre">stream_update_condition</span></code></a> when calling this method.</p>
 </dd></dl>
 
 <dl class="py method">

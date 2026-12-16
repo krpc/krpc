@@ -909,6 +909,7 @@
 <li><p>Connections</p>
 <ul>
 <li><p><span class="changelog-marker breaking">Breaking</span> Give <code class="docutils literal notranslate"><span class="pre">ConnectionException.Status</span></code> and <code class="docutils literal notranslate"><span class="pre">Reason</span></code> the client’s own <code class="docutils literal notranslate"><span class="pre">ConnectionStatus</span></code> and <code class="docutils literal notranslate"><span class="pre">DisconnectReason</span></code> enumerations (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1484">#1484</a>)</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Take the connect timeout as a <code class="docutils literal notranslate"><span class="pre">TimeSpan?</span></code>, with null or <code class="docutils literal notranslate"><span class="pre">Timeout.InfiniteTimeSpan</span></code> for no timeout. A zero timeout throws <code class="docutils literal notranslate"><span class="pre">ArgumentOutOfRangeException</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1525">#1525</a>)</p></li>
 </ul>
 </li>
 <li><p>Services and types</p>
@@ -945,6 +946,12 @@
 <li><p>Fix a stream value that arrives during a callback’s first call being dropped when the stream ends soon after (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1503">#1503</a>)</p></li>
 <li><p>Fix a wait on a stream skipping a value when values arrive quickly (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1503">#1503</a>)</p></li>
 <li><p><span class="changelog-marker breaking">Breaking</span> Throw a class of the <code class="docutils literal notranslate"><span class="pre">KRPC</span></code> service for a standard error, derived from the standard exception, in place of the standard exception itself (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1524">#1524</a>)</p></li>
+<li><p>Connections</p>
+<ul>
+<li><p><span class="changelog-marker breaking">Breaking</span> Take the <code class="docutils literal notranslate"><span class="pre">connect</span></code> timeouts as <code class="docutils literal notranslate"><span class="pre">std::optional</span></code>, with <code class="docutils literal notranslate"><span class="pre">std::nullopt</span></code> for no timeout. A zero timeout throws <code class="docutils literal notranslate"><span class="pre">std::invalid_argument</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1525">#1525</a>)</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Wait indefinitely by default in <code class="docutils literal notranslate"><span class="pre">Connection::wait_for_stream_update</span></code>, and throw <code class="docutils literal notranslate"><span class="pre">std::invalid_argument</span></code> for a negative or NaN timeout (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1525">#1525</a>)</p></li>
+</ul>
+</li>
 </ul>
 </section>
 <section id="go-client">
@@ -970,6 +977,7 @@
 <li><p>Connections</p>
 <ul>
 <li><p><span class="changelog-marker breaking">Breaking</span> Give <code class="docutils literal notranslate"><span class="pre">ConnectionException.getStatus</span></code> and <code class="docutils literal notranslate"><span class="pre">getReason</span></code> the client’s own <code class="docutils literal notranslate"><span class="pre">ConnectionStatus</span></code> and <code class="docutils literal notranslate"><span class="pre">DisconnectReason</span></code> enumerations (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1484">#1484</a>)</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Take <code class="docutils literal notranslate"><span class="pre">null</span></code> for no timeout in <code class="docutils literal notranslate"><span class="pre">Connection.newInstance</span></code> and <code class="docutils literal notranslate"><span class="pre">newLocalInstance</span></code>. A zero timeout throws <code class="docutils literal notranslate"><span class="pre">IllegalArgumentException</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1525">#1525</a>)</p></li>
 </ul>
 </li>
 <li><p>Server side functions</p>
@@ -1064,6 +1072,12 @@
 <li><p>Fix a wait on a stream skipping a value when values arrive quickly (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1503">#1503</a>)</p></li>
 <li><p>Fix streams stopping with no error when a message with a malformed size follows a response (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1512">#1512</a>)</p></li>
 <li><p>Raise <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> when ordering a remote object against another type, in place of <code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1514">#1514</a>)</p></li>
+<li><p>Connections</p>
+<ul>
+<li><p>Raise <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> for a connect timeout that is not positive (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1525">#1525</a>)</p></li>
+<li><p>Raise <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> from <code class="docutils literal notranslate"><span class="pre">wait_for_stream_update</span></code> for a negative or NaN timeout (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1525">#1525</a>)</p></li>
+</ul>
+</li>
 </ul>
 </section>
 <section id="rust-client">

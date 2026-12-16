@@ -2127,8 +2127,8 @@ server, and connect with the matching method.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>A server with “Auto-accept new clients” turned off answers only once the player approves the
-connection in game. The connection fails after 5 seconds by default. Pass a longer
-<code class="docutils literal notranslate"><span class="pre">handshakeTimeout</span></code>, such as <code class="docutils literal notranslate"><span class="pre">Duration.ofMinutes(5)</span></code>, to give the player time to approve it.</p>
+connection in game. The connection fails after 5 seconds by default. Pass a
+<code class="docutils literal notranslate"><span class="pre">handshakeTimeout</span></code> of <code class="docutils literal notranslate"><span class="pre">null</span></code> to wait indefinitely for the player.</p>
 </div>
 <section id="over-tcp-ip">
 <h3>Over TCP/IP<a class="headerlink" href="#over-tcp-ip" title="Link to this heading">#</a></h3>
@@ -3140,20 +3140,22 @@ statement closes it at the end of the block.</p>
 <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/net/InetAddress.html" title="java.net.InetAddress"><code class="xref java java-type docutils literal notranslate"><span class="pre">InetAddress</span></code></a>. Defaults to <code class="docutils literal notranslate"><span class="pre">127.0.0.1</span></code>.</p></li>
 <li><p><strong>port</strong> (<span><code class="xref java java-type docutils literal notranslate"><span class="pre">int</span></code></span>) – The port of the server. Defaults to 50000.</p></li>
 <li><p><strong>timeout</strong> (<span><a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Duration.html" title="java.time.Duration"><code class="xref java java-type docutils literal notranslate"><span class="pre">java.time.Duration</span></code></a></span>) – How long to wait for the connection to open. Defaults to
-zero, which waits indefinitely. Without a timeout, a
+<code class="docutils literal notranslate"><span class="pre">null</span></code>, which waits indefinitely. Without a timeout, a
 network that drops the connection attempt leaves the
 client waiting.</p></li>
 <li><p><strong>handshakeTimeout</strong> (<span><a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Duration.html" title="java.time.Duration"><code class="xref java java-type docutils literal notranslate"><span class="pre">java.time.Duration</span></code></a></span>) – How long to wait for the server to accept the
-connection. Defaults to 5 seconds.</p></li>
+connection. Defaults to 5 seconds. <code class="docutils literal notranslate"><span class="pre">null</span></code>
+waits indefinitely, such as for a server that
+asks the player to approve each connection.</p></li>
 <li><p><strong>stallTimeout</strong> (<span><a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Duration.html" title="java.time.Duration"><code class="xref java java-type docutils literal notranslate"><span class="pre">java.time.Duration</span></code></a></span>) – How long a message from the server can go without a
 new byte, once it has started to arrive, before the
-connection fails. Defaults to 30 seconds.</p></li>
+connection fails. Defaults to 30 seconds. <code class="docutils literal notranslate"><span class="pre">null</span></code>
+waits indefinitely.</p></li>
 </ul>
 </dd>
 </dl>
 <p>Throws a <a class="reference internal" href="#krpc.client.ConnectionException" title="krpc.client.ConnectionException"><code class="xref java java-type docutils literal notranslate"><span class="pre">ConnectionException</span></code></a> if the connection fails or the server refuses it, and
-an <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="java.lang.IllegalArgumentException"><code class="xref java java-type docutils literal notranslate"><span class="pre">IllegalArgumentException</span></code></a> for a negative timeout, or a handshake or
-stall timeout of zero.</p>
+an <a class="reference external" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="java.lang.IllegalArgumentException"><code class="xref java java-type docutils literal notranslate"><span class="pre">IllegalArgumentException</span></code></a> for a timeout that is not positive.</p>
 </dd></dl>
 
 <dl class="java method">
