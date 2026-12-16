@@ -425,7 +425,9 @@ func (c *Connection) fail(err error) {
 	case errors.As(err, &connErr):
 		// The error the connection ended with already, which Close passes
 	case errors.As(err, &failure):
-		c.writeDisconnect(&schema.Disconnect{Reason: failure.reason, Message: failure.message})
+		if c.writeDisconnect(&schema.Disconnect{Reason: failure.reason, Message: failure.message}) {
+			c.drain()
+		}
 		err = &ConnectionError{Message: "the connection failed", Err: failure}
 	default:
 		err = &ConnectionError{Message: "the connection ended", Err: err}
@@ -436,6 +438,22 @@ func (c *Connection) fail(err error) {
 	}
 	c.failPending(err, false)
 	c.conn.Close()
+}
+
+// Closes the write side of the connection, which sends the server an end of stream
+func (c *Connection) closeWrite() {
+	if hc, ok := c.conn.(interface{ CloseWrite() error }); ok {
+		hc.CloseWrite()
+	}
+}
+
+// Closes the write side, then discards what the server sends until it closes, for up to the
+// close wait limit. Called on the reading goroutine. A socket closed with unread bytes resets
+// the connection, and on Windows the reset discards the disconnect before the server reads it.
+func (c *Connection) drain() {
+	c.closeWrite()
+	c.conn.SetReadDeadline(time.Now().Add(closeWaitLimit))
+	io.Copy(io.Discard, c.conn)
 }
 
 // Fails the calls waiting for responses, and ends each stream, discarding an unseen firing for
@@ -472,9 +490,7 @@ func (c *Connection) Close() error {
 	// reads the disconnect
 	c.failPending(c.err, true)
 	if !ended && c.writeDisconnect(&schema.Disconnect{Reason: schema.Disconnect_CLOSED}) {
-		if hc, ok := c.conn.(interface{ CloseWrite() error }); ok {
-			hc.CloseWrite()
-		}
+		c.closeWrite()
 		select {
 		case <-c.done:
 		case <-time.After(closeWaitLimit):

@@ -252,7 +252,9 @@ Connections
   to close. The calls still waiting fail at once. It skips the disconnect when another write
   holds the write lock for a second, as one blocked on a full send buffer does.
 * The reading goroutine writes the disconnect for a protocol failure, with the same limit. It
-  reads no further message, so its wait blocks no other read.
+  reads no further message, so its wait blocks no other read. It then closes the write side and
+  discards the bytes that arrive until the server closes, for up to a second. A socket closed
+  with unread bytes resets the connection, and on Windows the reset discards the disconnect.
 * The local socket path is checked against the size of a socket address before dialing.
 
 API Reference
