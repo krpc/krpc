@@ -346,8 +346,8 @@ Values
 
 Procedures take and return C values, such as ``int32_t``, ``char *`` and :type:`krpc_bytes_t`. A
 collection is a generated ``struct``, such as ``krpc_list_string_t``. A null argument is ``NULL``,
-and a result that can be null comes with a ``bool`` the call sets. The services also define their
-own types:
+and a result that can be null comes with a ``bool`` the call sets. A null result also empties the
+variable, and frees the memory it holds. The services also define their own types:
 
 * A class is a remote object, described below.
 * A structure is a generated ``struct``.

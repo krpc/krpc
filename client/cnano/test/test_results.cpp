@@ -308,6 +308,51 @@ TEST_F(ResultsTest, BytesIntoBytes) {
   EXPECT_EQ(0, live_blocks);
 }
 
+// A null result empties the variable of an earlier call, and frees what it holds on the heap
+TEST_F(ResultsTest, NullResultEmpties) {
+  bool is_null = false;
+  uint32_t number = 0;
+  queue_result({5});
+  ASSERT_EQ(KRPC_OK, krpc_TestService_EchoNullableUInt(connection, &number, &is_null, nullptr));
+  queue_result({}, 2, true);
+  ASSERT_EQ(KRPC_OK, krpc_TestService_EchoNullableUInt(connection, &number, &is_null, nullptr));
+  EXPECT_TRUE(is_null);
+  EXPECT_EQ(0u, number);
+
+  char* string = nullptr;
+  queue_result({2, 'h', 'i'}, 3);
+  ASSERT_EQ(KRPC_OK, krpc_TestService_EchoNullableString(connection, &string, nullptr, nullptr));
+  queue_result({}, 4, true);
+  ASSERT_EQ(KRPC_OK, krpc_TestService_EchoNullableString(connection, &string, nullptr, nullptr));
+  EXPECT_EQ(nullptr, string);
+
+  krpc_list_int32_t list = KRPC_NULL_LIST;
+  queue_result(list_of(3), 5);
+  ASSERT_EQ(KRPC_OK, krpc_TestService_EchoNullableList(connection, &list, nullptr, nullptr));
+  queue_result({}, 6, true);
+  ASSERT_EQ(KRPC_OK, krpc_TestService_EchoNullableList(connection, &list, nullptr, nullptr));
+  EXPECT_EQ(0u, list.size);
+  EXPECT_EQ(nullptr, list.items);
+
+  KRPC_BYTES(buffer, 8);
+  queue_result({3, 1, 2, 3}, 7);
+  ASSERT_EQ(KRPC_OK, krpc_TestService_EchoNullableBytes(connection, &buffer, nullptr, nullptr));
+  queue_result({}, 8, true);
+  ASSERT_EQ(KRPC_OK, krpc_TestService_EchoNullableBytes(connection, &buffer, nullptr, nullptr));
+  EXPECT_EQ(0u, buffer.size);
+  EXPECT_EQ(krpc_buffer_buffer, buffer.data);
+
+  krpc_tuple_int32_int64_t tuple = {};
+  queue_result({0x0a, 1, 2, 0x0a, 1, 4}, 9);
+  ASSERT_EQ(KRPC_OK, krpc_TestService_EchoNullableTuple(connection, &tuple, nullptr, nullptr));
+  EXPECT_EQ(1, tuple.e0);
+  queue_result({}, 10, true);
+  ASSERT_EQ(KRPC_OK, krpc_TestService_EchoNullableTuple(connection, &tuple, nullptr, nullptr));
+  EXPECT_EQ(0, tuple.e0);
+  EXPECT_EQ(0, tuple.e1);
+  EXPECT_EQ(0, live_blocks);
+}
+
 // A null value empties the result of an earlier run
 TEST_F(ResultsTest, RunFunctionNullValue) {
   krpc_bytes_t result = KRPC_BYTES_NULL;

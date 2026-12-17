@@ -10303,6 +10303,7 @@ static inline krpc_error_t krpc_TestService_EchoNullableBool(krpc_connection_t c
     if (_result.message.is_null) {
       if (returnValueIsNull)
         *returnValueIsNull = true;
+      memset(returnValue, 0, sizeof(*returnValue));
     } else {
       if (returnValueIsNull)
         *returnValueIsNull = false;
@@ -10347,6 +10348,7 @@ static inline krpc_error_t krpc_TestService_EchoNullableBytes(krpc_connection_t 
     if (_result.message.is_null) {
       if (returnValueIsNull)
         *returnValueIsNull = true;
+      KRPC_FREE_BYTES((*returnValue));
     } else {
       if (returnValueIsNull)
         *returnValueIsNull = false;
@@ -10391,6 +10393,7 @@ static inline krpc_error_t krpc_TestService_EchoNullableDictionary(krpc_connecti
     if (_result.message.is_null) {
       if (returnValueIsNull)
         *returnValueIsNull = true;
+      KRPC_FREE_DICTIONARY((*returnValue));
     } else {
       if (returnValueIsNull)
         *returnValueIsNull = false;
@@ -10435,6 +10438,7 @@ static inline krpc_error_t krpc_TestService_EchoNullableDouble(krpc_connection_t
     if (_result.message.is_null) {
       if (returnValueIsNull)
         *returnValueIsNull = true;
+      memset(returnValue, 0, sizeof(*returnValue));
     } else {
       if (returnValueIsNull)
         *returnValueIsNull = false;
@@ -10479,6 +10483,7 @@ static inline krpc_error_t krpc_TestService_EchoNullableEnum(krpc_connection_t c
     if (_result.message.is_null) {
       if (returnValueIsNull)
         *returnValueIsNull = true;
+      memset(returnValue, 0, sizeof(*returnValue));
     } else {
       if (returnValueIsNull)
         *returnValueIsNull = false;
@@ -10523,6 +10528,7 @@ static inline krpc_error_t krpc_TestService_EchoNullableFlags(krpc_connection_t 
     if (_result.message.is_null) {
       if (returnValueIsNull)
         *returnValueIsNull = true;
+      memset(returnValue, 0, sizeof(*returnValue));
     } else {
       if (returnValueIsNull)
         *returnValueIsNull = false;
@@ -10567,6 +10573,7 @@ static inline krpc_error_t krpc_TestService_EchoNullableFloat(krpc_connection_t 
     if (_result.message.is_null) {
       if (returnValueIsNull)
         *returnValueIsNull = true;
+      memset(returnValue, 0, sizeof(*returnValue));
     } else {
       if (returnValueIsNull)
         *returnValueIsNull = false;
@@ -10611,6 +10618,7 @@ static inline krpc_error_t krpc_TestService_EchoNullableInt(krpc_connection_t co
     if (_result.message.is_null) {
       if (returnValueIsNull)
         *returnValueIsNull = true;
+      memset(returnValue, 0, sizeof(*returnValue));
     } else {
       if (returnValueIsNull)
         *returnValueIsNull = false;
@@ -10655,6 +10663,7 @@ static inline krpc_error_t krpc_TestService_EchoNullableList(krpc_connection_t c
     if (_result.message.is_null) {
       if (returnValueIsNull)
         *returnValueIsNull = true;
+      KRPC_FREE_LIST((*returnValue));
     } else {
       if (returnValueIsNull)
         *returnValueIsNull = false;
@@ -10699,6 +10708,7 @@ static inline krpc_error_t krpc_TestService_EchoNullableLong(krpc_connection_t c
     if (_result.message.is_null) {
       if (returnValueIsNull)
         *returnValueIsNull = true;
+      memset(returnValue, 0, sizeof(*returnValue));
     } else {
       if (returnValueIsNull)
         *returnValueIsNull = false;
@@ -10743,6 +10753,7 @@ static inline krpc_error_t krpc_TestService_EchoNullableSet(krpc_connection_t co
     if (_result.message.is_null) {
       if (returnValueIsNull)
         *returnValueIsNull = true;
+      KRPC_FREE_SET((*returnValue));
     } else {
       if (returnValueIsNull)
         *returnValueIsNull = false;
@@ -10787,6 +10798,8 @@ static inline krpc_error_t krpc_TestService_EchoNullableString(krpc_connection_t
     if (_result.message.is_null) {
       if (returnValueIsNull)
         *returnValueIsNull = true;
+      krpc_free(*returnValue);
+      *returnValue = NULL;
     } else {
       if (returnValueIsNull)
         *returnValueIsNull = false;
@@ -10831,6 +10844,7 @@ static inline krpc_error_t krpc_TestService_EchoNullableTuple(krpc_connection_t 
     if (_result.message.is_null) {
       if (returnValueIsNull)
         *returnValueIsNull = true;
+      memset(returnValue, 0, sizeof(*returnValue));
     } else {
       if (returnValueIsNull)
         *returnValueIsNull = false;
@@ -10875,6 +10889,7 @@ static inline krpc_error_t krpc_TestService_EchoNullableUInt(krpc_connection_t c
     if (_result.message.is_null) {
       if (returnValueIsNull)
         *returnValueIsNull = true;
+      memset(returnValue, 0, sizeof(*returnValue));
     } else {
       if (returnValueIsNull)
         *returnValueIsNull = false;
@@ -10919,6 +10934,7 @@ static inline krpc_error_t krpc_TestService_EchoNullableULong(krpc_connection_t 
     if (_result.message.is_null) {
       if (returnValueIsNull)
         *returnValueIsNull = true;
+      memset(returnValue, 0, sizeof(*returnValue));
     } else {
       if (returnValueIsNull)
         *returnValueIsNull = false;
@@ -12936,6 +12952,7 @@ static inline krpc_error_t krpc_TestService_StructEchoNullable(krpc_connection_t
     if (_result.message.is_null) {
       if (returnValueIsNull)
         *returnValueIsNull = true;
+      memset(returnValue, 0, sizeof(*returnValue));
     } else {
       if (returnValueIsNull)
         *returnValueIsNull = false;

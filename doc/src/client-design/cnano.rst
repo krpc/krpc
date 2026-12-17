@@ -122,6 +122,10 @@ A null result at a nullable type returns no error code, as null is a valid value
 would trip ``KRPC_CHECK``. At any other type it returns ``KRPC_ERROR_ENCODING``, as an empty
 ``Object`` would decode as ``KRPC_NULL``.
 
+A null result empties the variable, as a nested null does, so the variable never holds the value of
+an earlier call. The stub frees a string, bytes or collection, and zeroes any other type. A struct
+or tuple is zeroed without freeing the strings it holds.
+
 ``KRPC_CHECK`` and ``KRPC_ALLOC_BLOCK_SIZE`` are read when the program compiles the stubs.
 ``KRPC_BUFFER_SIZE``, the detail level and ``KRPC_CUSTOM_MEMORY_ALLOC`` are read when the library
 compiles. ``KRPC_ERROR_CHECK_FN`` is read by both.

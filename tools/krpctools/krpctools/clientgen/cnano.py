@@ -122,6 +122,8 @@ class CnanoGenerator(Generator[CnanoLanguage]):
         #  removeconst - removes constness from a pointer for a value
         #  nullable - whether the slot or position holding the value can be null
         #  is_class - whether the value is an instance of a class
+        #  free - the macro that frees and empties a value on the heap, or None for a value
+        #         that holds no heap memory of its own, which is zeroed in its place
         return {
             "name": self.parse_type_name(typ),
             "nullable": typ.nullable,
@@ -138,7 +140,22 @@ class CnanoGenerator(Generator[CnanoLanguage]):
             "structgetval": "&" if ptr else "",
             "structgetptr": "&",
             "removeconst": "(%s*)" % ctype if ptr else "",
+            "free": self.parse_free(typ),
         }
+
+    @staticmethod
+    def parse_free(typ):
+        if isinstance(typ, ValueType) and typ.protobuf_type.code == Type.STRING:
+            return "krpc_free"
+        if isinstance(typ, ValueType) and typ.protobuf_type.code == Type.BYTES:
+            return "KRPC_FREE_BYTES"
+        if isinstance(typ, ListType):
+            return "KRPC_FREE_LIST"
+        if isinstance(typ, SetType):
+            return "KRPC_FREE_SET"
+        if isinstance(typ, DictionaryType):
+            return "KRPC_FREE_DICTIONARY"
+        return None
 
     def parse_collection_type(self, typ):
         # A structure carries the values of its fields in order, which is the same encoding as
