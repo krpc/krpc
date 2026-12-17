@@ -124,8 +124,8 @@ would trip ``KRPC_CHECK``. At any other type it returns ``KRPC_ERROR_ENCODING``,
 ``Object`` would decode as ``KRPC_NULL``.
 
 A null result empties the variable, as a nested null does, so the variable never holds the value of
-an earlier call. The stub frees a string, bytes or collection, and zeroes any other type. A struct
-or tuple is zeroed without freeing the strings it holds.
+an earlier call. The stub empties a string, bytes or composite value with its free function, and
+zeroes a scalar.
 
 ``KRPC_CHECK`` and ``KRPC_ALLOC_BLOCK_SIZE`` are read when the program compiles the stubs.
 ``KRPC_BUFFER_SIZE``, the detail level and ``KRPC_CUSTOM_MEMORY_ALLOC`` are read when the library
@@ -157,14 +157,14 @@ replaces.
    * - A returned string
      - ``krpc_malloc``, when the caller's ``capacity`` is 0, in place of the string of an
        earlier call
-     - The caller, with ``KRPC_FREE_STRING``
+     - The caller, with ``krpc_free_string``
    * - Returned bytes
      - ``krpc_malloc``, when the caller's ``capacity`` is 0, in place of earlier bytes
-     - The caller, with ``KRPC_FREE_BYTES``
+     - The caller, with ``krpc_free_bytes``
    * - A returned collection
      - ``krpc_calloc``, grown by ``KRPC_ALLOC_BLOCK_SIZE`` items, or the collection of an
        earlier call grown the same way
-     - The caller, with ``KRPC_FREE_*``
+     - The caller, with the generated ``krpc_free_<type>``
    * - An argument
      - The caller, borrowed for the call
      - The caller
@@ -176,12 +176,15 @@ The caller initializes its variable before the first call, and a later call reus
 string and heap bytes carry no block size, so a call frees them and allocates anew. It frees first.
 A heap that hands out the first free block that fits, as on AVR, then gives a value of the same
 length the same block, so polling a string does not fragment the heap. A collection's capacity is
-at least its size, and the decoder grows it from there. Each item, and the value of a nullable, is
-zeroed before it is decoded. A program frees the strings a collection holds without resetting
-them, so a nested value is never reused.
+at least its size, and the decoder grows it from there. The decoder first frees the values the old
+items hold, so a shorter value leaks nothing. Items past the old size are zeroed by the allocation.
 
-A string and bytes carry a ``capacity``, as a buffer of the caller's cannot be reallocated. A
-struct or tuple has no reset macro, so the caller zeroes it. ``KRPC_FREE_*`` frees one level.
+Each generated collection, tuple, structure and nullable type has a ``krpc_free_<type>``, which
+frees the values it holds, as nanopb's ``pb_release`` does. A free empties the value: a buffer
+of the caller's is kept, and every other member is zeroed. The frees are functions, as a macro
+evaluates its argument more than once and cannot call itself.
+
+A string and bytes carry a ``capacity``, as a buffer of the caller's cannot be reallocated.
 
 A string and bytes also carry ``owned``, which the library sets when it allocates ``data``. The
 library frees only such a block. Borrowed data, as from ``KRPC_STR``, and a zeroed or hand-built

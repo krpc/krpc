@@ -25,7 +25,7 @@ int main() {
   FILE* file = fopen("camera.png", "wb");
   fwrite(image.data, 1, image.size, file);
   fclose(file);
-  KRPC_FREE_BYTES(image);
-  KRPC_FREE_LIST(cameras);
+  krpc_free_bytes(&image);
+  krpc_free_list_object(&cameras);
   krpc_disconnect(conn);
 }

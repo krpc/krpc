@@ -51,7 +51,7 @@ int main() {
   bool reached;
   pb_istream_t stream = pb_istream_from_buffer(data.data, data.size);
   krpc_decode_bool(&stream, &reached);
-  KRPC_FREE_BYTES(data);
+  krpc_free_bytes(&data);
   if (reached) printf("Altitude reached 1000m\n");
 
   krpc_disconnect(conn);

@@ -32,7 +32,7 @@ int main() {
     double value;
     pb_istream_t stream = pb_istream_from_buffer(data.data, data.size);
     krpc_decode_double(&stream, &value);
-    KRPC_FREE_BYTES(data);
+    krpc_free_bytes(&data);
     printf("Altitude: %.3f km\n", value);
   }
 

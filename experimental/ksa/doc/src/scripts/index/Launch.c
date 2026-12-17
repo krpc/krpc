@@ -33,5 +33,5 @@ int main() {
   krpc_KSA_Control_set_EngineOn(conn, control, false);
   krpc_KSA_AutoPilot_Disengage(conn, auto_pilot);
   printf("%s reached 10 km\n", name.data);
-  KRPC_FREE_STRING(name);
+  krpc_free_string(&name);
 }

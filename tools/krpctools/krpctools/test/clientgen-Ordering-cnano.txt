@@ -36,6 +36,7 @@ static inline bool krpc_encode_callback_list_enum(
   pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
 static inline krpc_error_t krpc_decode_list_enum(
   pb_istream_t * stream, krpc_list_enum_t * value);
+static inline void krpc_free_list_enum(krpc_list_enum_t * value);
 
 #endif  // KRPC_TYPE_LIST_ENUM
 
@@ -138,10 +139,15 @@ static inline bool krpc_decode_callback_item_list_enum(
     state->value->items = items;
     state->capacity += KRPC_ALLOC_BLOCK_SIZE;
   }
-  memset(&state->value->items[i], 0, sizeof(state->value->items[i]));
   state->value->size++;
   KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_enum(stream, &state->value->items[i]));
   return true;
+}
+
+static inline void krpc_free_list_enum(krpc_list_enum_t * value) {
+  krpc_free((void*)value->items);
+  value->items = NULL;
+  value->size = 0;
 }
 
 static inline krpc_error_t krpc_decode_list_enum(

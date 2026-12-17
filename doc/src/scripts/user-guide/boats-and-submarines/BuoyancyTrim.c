@@ -21,7 +21,7 @@ int main() {
     krpc_string_t name = KRPC_STRING_NULL;
     krpc_SpaceCenter_CelestialBody_Name(conn, &name, body);
     fprintf(stderr, "%s has no ocean\n", name.data);
-    KRPC_FREE_STRING(name);
+    krpc_free_string(&name);
     krpc_disconnect(conn);
     return 1;
   }

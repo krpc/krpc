@@ -50,6 +50,7 @@ static inline bool krpc_encode_callback_DeprecatedService_ServiceStruct(
   pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
 static inline krpc_error_t krpc_decode_DeprecatedService_ServiceStruct(
   pb_istream_t * stream, krpc_DeprecatedService_ServiceStruct_t * value);
+static inline void krpc_free_DeprecatedService_ServiceStruct(krpc_DeprecatedService_ServiceStruct_t * value);
 
 #endif  // KRPC_TYPE_DEPRECATEDSERVICE_SERVICESTRUCT
 
@@ -290,6 +291,10 @@ static inline bool krpc_decode_callback_item_DeprecatedService_ServiceStruct(
   }
   state->pos++;
   return true;
+}
+
+static inline void krpc_free_DeprecatedService_ServiceStruct(krpc_DeprecatedService_ServiceStruct_t * value) {
+  memset(&value->field, 0, sizeof(value->field));
 }
 
 static inline krpc_error_t krpc_decode_DeprecatedService_ServiceStruct(

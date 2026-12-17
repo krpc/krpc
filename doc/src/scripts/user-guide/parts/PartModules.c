@@ -36,19 +36,19 @@ int main() {
         krpc_SpaceCenter_PartField_GuiName(conn, &gui_name, field);
         krpc_SpaceCenter_PartField_Value(conn, &value, field);
         printf("%s %s %s\n", title.data, gui_name.data, value.data);
-        KRPC_FREE_STRING(gui_name);
-        KRPC_FREE_STRING(value);
+        krpc_free_string(&gui_name);
+        krpc_free_string(&value);
       }
       krpc_string_t name = KRPC_STRING_NULL;
       if (krpc_SpaceCenter_PartField_Name(conn, &name, field) == KRPC_OK &&
           strcmp(name.data, "thrustPercentage") == 0)
         krpc_SpaceCenter_PartField_set_FloatValue(conn, field, 50);
-      KRPC_FREE_STRING(name);
+      krpc_free_string(&name);
     }
-    KRPC_FREE_LIST(fields);
-    KRPC_FREE_STRING(title);
+    krpc_free_list_object(&fields);
+    krpc_free_string(&title);
   }
-  KRPC_FREE_LIST(engines);
+  krpc_free_list_object(&engines);
 
   // Extend the solar panels, as their Extend button does
   krpc_list_object_t panels = KRPC_NULL_LIST;
@@ -66,11 +66,11 @@ int main() {
               KRPC_OK &&
           strcmp(name.data, "Extend") == 0 && active)
         krpc_SpaceCenter_PartEvent_Trigger(conn, event);
-      KRPC_FREE_STRING(name);
+      krpc_free_string(&name);
     }
-    KRPC_FREE_LIST(events);
+    krpc_free_list_object(&events);
   }
-  KRPC_FREE_LIST(panels);
+  krpc_free_list_object(&panels);
   // [/docs]
 
   krpc_disconnect(conn);

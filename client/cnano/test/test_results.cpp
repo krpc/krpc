@@ -116,7 +116,7 @@ TEST_F(ResultsTest, StringOutOfMemory) {
     krpc_string_t result = KRPC_STRING_NULL;
     krpc_error_t error = krpc_TestService_Int32ToString(connection, &result, 1);
     if (error == KRPC_OK) EXPECT_STREQ("hi", result.data);
-    KRPC_FREE_STRING(result);
+    krpc_free_string(&result);
     return error;
   });
 }
@@ -131,7 +131,7 @@ TEST_F(ResultsTest, ListOutOfMemory) {
       EXPECT_EQ(5u, result.size);
       for (size_t i = 0; i < result.size; i++) EXPECT_EQ(static_cast<int32_t>(i), result.items[i]);
     }
-    KRPC_FREE_LIST(result);
+    krpc_free_list_int32(&result);
     return error;
   });
 }
@@ -143,8 +143,7 @@ TEST_F(ResultsTest, DictionaryOutOfMemory) {
     krpc_dictionary_string_int32_t result = KRPC_NULL_DICTIONARY;
     krpc_error_t error = krpc_TestService_IncrementDictionary(connection, &result, &argument);
     if (error == KRPC_OK) EXPECT_EQ(5u, result.size);
-    for (size_t i = 0; i < result.size; i++) KRPC_FREE_STRING(result.entries[i].key);
-    KRPC_FREE_DICTIONARY(result);
+    krpc_free_dictionary_string_int32(&result);
     return error;
   });
 }
@@ -217,7 +216,7 @@ TEST_F(ResultsTest, StringIntoString) {
   EXPECT_TRUE(guards_intact());
   EXPECT_EQ(longer.size(), result.size);
   EXPECT_STREQ(longer.c_str(), result.data);
-  KRPC_FREE_STRING(result);
+  krpc_free_string(&result);
   EXPECT_EQ(0, live_blocks);
 }
 
@@ -231,19 +230,19 @@ TEST_F(ResultsTest, StringIntoBorrowed) {
   EXPECT_TRUE(result.owned);
   EXPECT_STREQ("hi", result.data);
   EXPECT_STREQ("old", text);
-  KRPC_FREE_STRING(result);
+  krpc_free_string(&result);
   EXPECT_EQ(0, live_blocks);
 }
 
 // Freeing borrowed data empties the variable and frees nothing
 TEST_F(ResultsTest, FreeBorrowed) {
   krpc_string_t text = KRPC_STR("abc");
-  KRPC_FREE_STRING(text);
+  krpc_free_string(&text);
   EXPECT_EQ(nullptr, text.data);
   EXPECT_EQ(0u, text.size);
   uint8_t buffer[4] = {1, 2, 3, 4};
   krpc_bytes_t bytes = {4, buffer};
-  KRPC_FREE_BYTES(bytes);
+  krpc_free_bytes(&bytes);
   EXPECT_EQ(nullptr, bytes.data);
   EXPECT_EQ(0u, bytes.size);
 }
@@ -258,7 +257,7 @@ TEST_F(ResultsTest, BytesIntoBorrowed) {
   EXPECT_TRUE(result.owned);
   EXPECT_EQ(2u, result.size);
   EXPECT_EQ(9, buffer[0]);
-  KRPC_FREE_BYTES(result);
+  krpc_free_bytes(&result);
   EXPECT_EQ(0, live_blocks);
 }
 
@@ -284,7 +283,7 @@ TEST_F(ResultsTest, StringWithNul) {
   queue_result({3, 'a', 0, 'b'});
   ASSERT_EQ(KRPC_OK, krpc_TestService_Int32ToString(connection, &result, 1));
   EXPECT_EQ(std::string("a\0b", 3), std::string(result.data, result.size));
-  KRPC_FREE_STRING(result);
+  krpc_free_string(&result);
   EXPECT_EQ(0, live_blocks);
 }
 
@@ -296,7 +295,7 @@ TEST_F(ResultsTest, StringCutShort) {
   ASSERT_NE(nullptr, result.data);
   EXPECT_EQ(0u, result.size);
   EXPECT_STREQ("", result.data);
-  KRPC_FREE_STRING(result);
+  krpc_free_string(&result);
   EXPECT_EQ(0, live_blocks);
 }
 
@@ -308,7 +307,7 @@ TEST_F(ResultsTest, StringLengthPastEnd) {
   ASSERT_NE(nullptr, result.data);
   EXPECT_EQ(0u, result.size);
   EXPECT_STREQ("", result.data);
-  KRPC_FREE_STRING(result);
+  krpc_free_string(&result);
   EXPECT_EQ(0, live_blocks);
 }
 
@@ -317,7 +316,7 @@ TEST_F(ResultsTest, FreeStringInBuffer) {
   KRPC_STRING(result, 8);
   queue_result({2, 'h', 'i'});
   ASSERT_EQ(KRPC_OK, krpc_TestService_Int32ToString(connection, &result, 1));
-  KRPC_FREE_STRING(result);
+  krpc_free_string(&result);
   EXPECT_EQ(0u, result.size);
   EXPECT_EQ(krpc_buffer_result, result.data);
   EXPECT_STREQ("", result.data);
@@ -336,27 +335,38 @@ TEST_F(ResultsTest, ListIntoList) {
   EXPECT_TRUE(guards_intact());
   ASSERT_EQ(size, result.size);
   for (size_t i = 0; i < result.size; i++) EXPECT_EQ(static_cast<int32_t>(i), result.items[i]);
-  KRPC_FREE_LIST(result);
+  krpc_free_list_int32(&result);
   EXPECT_EQ(0, live_blocks);
 }
 
-// A dictionary from an earlier call grows, and its keys are decoded anew
+// A dictionary from an earlier call grows, and the keys it holds are freed as it is decoded into
 TEST_F(ResultsTest, DictionaryIntoDictionary) {
   krpc_dictionary_string_int32_t argument = KRPC_NULL_DICTIONARY;
   krpc_dictionary_string_int32_t result = KRPC_NULL_DICTIONARY;
   queue_result({0x0a, 7, 0x0a, 2, 1, 'z', 0x12, 1, 2});
   ASSERT_EQ(KRPC_OK, krpc_TestService_IncrementDictionary(connection, &result, &argument));
-  // The key is freed and not reset, which the decoder survives as it decodes each entry anew
-  krpc_free(result.entries[0].key.data);
   queue_result(five_entry_dictionary, 2);
   ASSERT_EQ(KRPC_OK, krpc_TestService_IncrementDictionary(connection, &result, &argument));
   EXPECT_TRUE(guards_intact());
   ASSERT_EQ(5u, result.size);
-  for (size_t i = 0; i < result.size; i++) {
+  for (size_t i = 0; i < result.size; i++)
     EXPECT_EQ(std::string(1, static_cast<char>('a' + i)), result.entries[i].key.data);
-    KRPC_FREE_STRING(result.entries[i].key);
-  }
-  KRPC_FREE_DICTIONARY(result);
+  // Freeing the dictionary frees its keys
+  krpc_free_dictionary_string_int32(&result);
+  EXPECT_EQ(0, live_blocks);
+}
+
+// A shorter dictionary frees the keys of the entries it no longer holds
+TEST_F(ResultsTest, DictionaryIntoShorterDictionary) {
+  krpc_dictionary_string_int32_t argument = KRPC_NULL_DICTIONARY;
+  krpc_dictionary_string_int32_t result = KRPC_NULL_DICTIONARY;
+  queue_result(five_entry_dictionary);
+  ASSERT_EQ(KRPC_OK, krpc_TestService_IncrementDictionary(connection, &result, &argument));
+  queue_result({0x0a, 7, 0x0a, 2, 1, 'z', 0x12, 1, 2}, 2);
+  ASSERT_EQ(KRPC_OK, krpc_TestService_IncrementDictionary(connection, &result, &argument));
+  ASSERT_EQ(1u, result.size);
+  EXPECT_STREQ("z", result.entries[0].key.data);
+  krpc_free_dictionary_string_int32(&result);
   EXPECT_EQ(0, live_blocks);
 }
 
@@ -377,7 +387,7 @@ TEST_F(ResultsTest, FreeBytesInBuffer) {
   KRPC_BYTES(result, 8);
   queue_result({3, 1, 2, 3});
   ASSERT_EQ(KRPC_OK, krpc_TestService_HexStringToBytes(connection, &result, KRPC_STR("")));
-  KRPC_FREE_BYTES(result);
+  krpc_free_bytes(&result);
   EXPECT_EQ(0u, result.size);
   EXPECT_EQ(krpc_buffer_result, result.data);
   EXPECT_EQ(8u, result.capacity);

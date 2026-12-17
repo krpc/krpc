@@ -12,6 +12,6 @@ int main() {
   krpc_string_t name = KRPC_STRING_NULL;
   krpc_SpaceCenter_Vessel_Name(conn, &name, vessel);
   printf("%s\n", name.data);
-  KRPC_FREE_STRING(name);
+  krpc_free_string(&name);
   krpc_disconnect(conn);
 }

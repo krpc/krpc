@@ -55,12 +55,14 @@ static inline krpc_error_t krpc_run_function(krpc_connection_t connection, krpc_
   if (isNull) *isNull = _result.message.is_null;
   // A value that fails to decode is freed before the failure is returned
   krpc_error_t _error = KRPC_OK;
-  if (result && _result.message.is_null) {
-    KRPC_FREE_BYTES((*result));
-  } else if (result) {
-    pb_istream_t _stream;
-    KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    _error = krpc_decode_bytes(&_stream, result);
+  if (result) {
+    if (_result.message.is_null) {
+      krpc_free_bytes(result);
+    } else {
+      pb_istream_t _stream;
+      KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
+      _error = krpc_decode_bytes(&_stream, result);
+    }
   }
   KRPC_CHECK(krpc_free_result(&_result));
   KRPC_CHECK(_error);

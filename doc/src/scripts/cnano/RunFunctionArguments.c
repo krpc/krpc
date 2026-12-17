@@ -37,7 +37,7 @@ int main() {
   double value;
   pb_istream_t input = pb_istream_from_buffer(data.data, data.size);
   krpc_decode_double(&input, &value);
-  KRPC_FREE_BYTES(data);
+  krpc_free_bytes(&data);
   printf("Result: %.1f\n", value);
 
   krpc_disconnect(conn);

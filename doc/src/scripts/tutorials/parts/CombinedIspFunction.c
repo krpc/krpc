@@ -81,7 +81,7 @@ int main() {
   float combined_isp;
   pb_istream_t stream = pb_istream_from_buffer(data.data, data.size);
   krpc_decode_float(&stream, &combined_isp);
-  KRPC_FREE_BYTES(data);
+  krpc_free_bytes(&data);
   // [/docs]
   printf("Combined Isp = %.0f seconds\n", combined_isp);
 

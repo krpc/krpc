@@ -62,6 +62,8 @@ class CnanoGenerator(Generator[CnanoLanguage]):
             "structgetval": "&",
             "structgetptr": "&",
             "removeconst": "(krpc_%s_t*)" % name,
+            "free": "krpc_free_%s" % name,
+            "holds_heap": value_type["holds_heap"],
             "value_type": value_type,
         }
 
@@ -122,8 +124,8 @@ class CnanoGenerator(Generator[CnanoLanguage]):
         #  removeconst - removes constness from a pointer for a value
         #  nullable - whether the slot or position holding the value can be null
         #  is_class - whether the value is an instance of a class
-        #  free - the macro that frees and empties a value on the heap, or None for a value
-        #         that holds no heap memory of its own, which is zeroed in its place
+        #  free - the function that empties a value, or None for a scalar, which is zeroed
+        #  holds_heap - whether a value can hold heap memory, which its free releases
         return {
             "name": self.parse_type_name(typ),
             "nullable": typ.nullable,
@@ -141,21 +143,27 @@ class CnanoGenerator(Generator[CnanoLanguage]):
             "structgetptr": "&",
             "removeconst": "(%s*)" % ctype if ptr else "",
             "free": self.parse_free(typ),
+            "holds_heap": self.holds_heap(typ),
         }
 
-    @staticmethod
-    def parse_free(typ):
-        if isinstance(typ, ValueType) and typ.protobuf_type.code == Type.STRING:
-            return "KRPC_FREE_STRING"
-        if isinstance(typ, ValueType) and typ.protobuf_type.code == Type.BYTES:
-            return "KRPC_FREE_BYTES"
-        if isinstance(typ, ListType):
-            return "KRPC_FREE_LIST"
-        if isinstance(typ, SetType):
-            return "KRPC_FREE_SET"
-        if isinstance(typ, DictionaryType):
-            return "KRPC_FREE_DICTIONARY"
-        return None
+    def parse_free(self, typ):
+        scalar = isinstance(typ, (ValueType, ClassType, EnumerationType, EventType))
+        if scalar and not self.holds_heap(typ):
+            return None
+        return "krpc_free_%s" % self.parse_type_name(typ)
+
+    @classmethod
+    def holds_heap(cls, typ):
+        """Whether a value of the type can hold heap memory, which a free releases"""
+        if isinstance(typ, ValueType):
+            return typ.protobuf_type.code in (Type.STRING, Type.BYTES)
+        if isinstance(typ, (ListType, SetType, DictionaryType)):
+            return True
+        if isinstance(typ, TupleType):
+            return any(cls.holds_heap(t) for t in typ.value_types)
+        if isinstance(typ, StructType):
+            return any(cls.holds_heap(t) for t in typ.field_types)
+        return False
 
     def parse_collection_type(self, typ):
         # A structure carries the values of its fields in order, which is the same encoding as

@@ -112,20 +112,20 @@ static double now(void) {
 static void call_float_to_string(void) {
   krpc_string_t result = KRPC_STRING_NULL;
   check(krpc_TestService_FloatToString(connection, &result, 3.14159f), "FloatToString");
-  KRPC_FREE_STRING(result);
+  krpc_free_string(&result);
 }
 
 static void call_add_multiple_values(void) {
   krpc_string_t result = KRPC_STRING_NULL;
   check(krpc_TestService_AddMultipleValues(connection, &result, 3.14159f, 1, 2),
         "AddMultipleValues");
-  KRPC_FREE_STRING(result);
+  krpc_free_string(&result);
 }
 
 static void call_increment_list(void) {
   krpc_list_int32_t result = KRPC_NULL_LIST;
   check(krpc_TestService_IncrementList(connection, &result, &list_argument), "IncrementList");
-  KRPC_FREE_LIST(result);
+  krpc_free_list_int32(&result);
 }
 
 /* Call for a short while and return the milliseconds one call took. */
@@ -239,7 +239,7 @@ int main(void) {
   cases[count++] = round_trip("round trip, 3 arguments", &call_add_multiple_values);
   cases[count++] = round_trip(list_name, &call_increment_list);
 
-  KRPC_FREE_LIST(list_argument);
+  krpc_free_list_int32(&list_argument);
 
   emit(cases, count);
   check(krpc_close(connection), "close");

@@ -16,12 +16,12 @@ int main() {
   krpc_SpaceCenter_Parts_WithTitle(conn, &docking_port_parts, parts,
                                    KRPC_STR("Clamp-O-Tron Docking Port"));
   if (docking_port_parts.size == 0) {
-    KRPC_FREE_LIST(docking_port_parts);
+    krpc_free_list_object(&docking_port_parts);
     krpc_disconnect(conn);
     return 1;
   }
   krpc_object_t part = docking_port_parts.items[0];
-  KRPC_FREE_LIST(docking_port_parts);
+  krpc_free_list_object(&docking_port_parts);
   krpc_SpaceCenter_Parts_set_Controlling(conn, parts, part);
 
   krpc_disconnect(conn);

@@ -452,7 +452,7 @@ class Testee {
     check(krpc_run_function(connected(), &data, &is_null, arg_object(command.function()),
                             &arguments));
     std::string value(reinterpret_cast<const char*>(data.data), data.size);
-    KRPC_FREE_BYTES(data);
+    krpc_free_bytes(&data);
     if (command.type().empty()) return result_null();
     if (is_null) {
       if (command.type().rfind("nullable ", 0) == 0) return result_null();

@@ -25,10 +25,10 @@ int main() {
       krpc_string_t title = KRPC_STRING_NULL;
       krpc_SpaceCenter_Part_Title(conn, &title, part);
       printf("%s is over its pressure limit\n", title.data);
-      KRPC_FREE_STRING(title);
+      krpc_free_string(&title);
     }
   }
-  KRPC_FREE_LIST(all);
+  krpc_free_list_object(&all);
   // [/docs]
 
   krpc_disconnect(conn);

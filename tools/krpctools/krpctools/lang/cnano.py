@@ -29,7 +29,6 @@ LIBRARY_PREFIXES = frozenset(
         "EXCEPTION",
         "FAIL",
         "FAILURES",
-        "FREE",
         "HAS",
         "IS",
         "MUTE",

@@ -48,7 +48,7 @@ int main() {
   bool any_out_of_fuel;
   pb_istream_t stream = pb_istream_from_buffer(data.data, data.size);
   krpc_decode_bool(&stream, &any_out_of_fuel);
-  KRPC_FREE_BYTES(data);
+  krpc_free_bytes(&data);
   if (any_out_of_fuel) printf("An engine has run out of fuel\n");
 
   krpc_disconnect(conn);

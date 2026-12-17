@@ -17,7 +17,7 @@ int main() {
                                   KRPC_STR("parachuteSingle"));
   krpc_SpaceCenter_Parachute_t parachute;
   krpc_SpaceCenter_Part_Parachute(conn, &parachute, chutes.items[0]);
-  KRPC_FREE_LIST(chutes);
+  krpc_free_list_object(&chutes);
   krpc_SpaceCenter_Quickload(conn);
   // reads the parachute of the loaded game
   krpc_SpaceCenter_ParachuteState_t state;

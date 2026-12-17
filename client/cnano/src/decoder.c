@@ -152,28 +152,37 @@ krpc_error_t krpc_decode_object(pb_istream_t *stream, krpc_object_t *value) {
   return KRPC_OK;
 }
 
+// Empties a value. The data is freed when the library owns it, a caller's buffer is kept, and
+// borrowed data is let go.
+static void krpc_free_buffer(pb_byte_t **data, size_t *size, size_t capacity, bool *owned,
+                             bool terminated) {
+  bool callers = capacity > 0 && !*owned;
+  if (*owned) krpc_free(*data);
+  if (!callers)
+    *data = NULL;
+  else if (terminated)
+    (*data)[0] = 0;
+  *size = 0;
+  *owned = false;
+}
+
 // Decodes a length-prefixed value into a caller's buffer, when capacity is above 0, or else into
-// a new heap block, freeing the block at data when the library owns it. A terminated value has a
-// terminator after it, and the buffer holds one. A value that fails to decode leaves the variable
-// empty.
+// a new heap block. A terminated value has a terminator after it, and the buffer holds one.
 static krpc_error_t krpc_decode_buffer(pb_istream_t *stream, pb_byte_t **data, size_t *size,
                                        size_t capacity, bool *owned, bool terminated) {
+  // The variable is emptied first, so a value that fails to decode leaves it empty. A heap block
+  // is freed before the next is allocated, so that a first-fit allocator can give a value of the
+  // same length its block.
+  krpc_free_buffer(data, size, capacity, owned, terminated);
   uint32_t length;
   if (!pb_decode_varint32(stream, &length))
     KRPC_FAIL_STREAM(ENCODING, "Failed to decode the length of a value", stream);
-  *size = 0;
-  // A length past the end of the stream fails at the read, so it gets no block of that size
-  size_t available = length <= stream->bytes_left ? length : 0;
-  if (capacity > 0 && !*owned) {
-    if (terminated) (*data)[0] = 0;
+  if (*data) {
     if (length > capacity - terminated)
       KRPC_FAIL(BUFFER_TOO_SMALL, "Not enough space for a value in the buffer");
   } else {
-    // A heap block from an earlier call is replaced, as its size is unknown. It is freed first,
-    // so that a first-fit allocator can give a value of the same length its block.
-    if (*owned) krpc_free(*data);
-    *data = NULL;
-    *owned = false;
+    // A length past the end of the stream fails at the read, so it gets no block of that size
+    size_t available = length <= stream->bytes_left ? length : 0;
     if (available + terminated > 0) {
       *data = (pb_byte_t *)krpc_malloc(available + terminated);
       if (!*data) KRPC_FAIL(NO_MEMORY, "Out of memory for a value");
@@ -187,6 +196,16 @@ static krpc_error_t krpc_decode_buffer(pb_istream_t *stream, pb_byte_t **data, s
   if (terminated) (*data)[length] = 0;
   *size = length;
   return KRPC_OK;
+}
+
+void krpc_free_string(krpc_string_t *value) {
+  pb_byte_t *data = (pb_byte_t *)value->data;
+  krpc_free_buffer(&data, &value->size, value->capacity, &value->owned, true);
+  value->data = (char *)data;
+}
+
+void krpc_free_bytes(krpc_bytes_t *value) {
+  krpc_free_buffer(&value->data, &value->size, value->capacity, &value->owned, false);
 }
 
 krpc_error_t krpc_decode_string(pb_istream_t *stream, krpc_string_t *value) {

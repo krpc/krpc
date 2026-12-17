@@ -244,6 +244,7 @@ static inline bool krpc_encode_callback_TestService_DeprecatedStruct(
   pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
 static inline krpc_error_t krpc_decode_TestService_DeprecatedStruct(
   pb_istream_t * stream, krpc_TestService_DeprecatedStruct_t * value);
+static inline void krpc_free_TestService_DeprecatedStruct(krpc_TestService_DeprecatedStruct_t * value);
 
 #endif  // KRPC_TYPE_TESTSERVICE_DEPRECATEDSTRUCT
 
@@ -267,6 +268,7 @@ static inline bool krpc_encode_callback_TestService_NamesStruct(
   pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
 static inline krpc_error_t krpc_decode_TestService_NamesStruct(
   pb_istream_t * stream, krpc_TestService_NamesStruct_t * value);
+static inline void krpc_free_TestService_NamesStruct(krpc_TestService_NamesStruct_t * value);
 
 #endif  // KRPC_TYPE_TESTSERVICE_NAMESSTRUCT
 
@@ -287,6 +289,7 @@ static inline bool krpc_encode_callback_TestService_PartlyDeprecatedStruct(
   pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
 static inline krpc_error_t krpc_decode_TestService_PartlyDeprecatedStruct(
   pb_istream_t * stream, krpc_TestService_PartlyDeprecatedStruct_t * value);
+static inline void krpc_free_TestService_PartlyDeprecatedStruct(krpc_TestService_PartlyDeprecatedStruct_t * value);
 
 #endif  // KRPC_TYPE_TESTSERVICE_PARTLYDEPRECATEDSTRUCT
 
@@ -307,6 +310,7 @@ static inline bool krpc_encode_callback_list_TestService_TestLeaf(
   pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
 static inline krpc_error_t krpc_decode_list_TestService_TestLeaf(
   pb_istream_t * stream, krpc_list_TestService_TestLeaf_t * value);
+static inline void krpc_free_list_TestService_TestLeaf(krpc_list_TestService_TestLeaf_t * value);
 
 #endif  // KRPC_TYPE_LIST_TESTSERVICE_TESTLEAF
 
@@ -326,6 +330,7 @@ static inline bool krpc_encode_callback_TestService_TestBranch(
   pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
 static inline krpc_error_t krpc_decode_TestService_TestBranch(
   pb_istream_t * stream, krpc_TestService_TestBranch_t * value);
+static inline void krpc_free_TestService_TestBranch(krpc_TestService_TestBranch_t * value);
 
 #endif  // KRPC_TYPE_TESTSERVICE_TESTBRANCH
 
@@ -345,6 +350,7 @@ static inline bool krpc_encode_callback_TestService_TestLeaf(
   pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
 static inline krpc_error_t krpc_decode_TestService_TestLeaf(
   pb_istream_t * stream, krpc_TestService_TestLeaf_t * value);
+static inline void krpc_free_TestService_TestLeaf(krpc_TestService_TestLeaf_t * value);
 
 #endif  // KRPC_TYPE_TESTSERVICE_TESTLEAF
 
@@ -363,6 +369,7 @@ static inline bool krpc_encode_callback_TestService_TestFlagsStruct(
   pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
 static inline krpc_error_t krpc_decode_TestService_TestFlagsStruct(
   pb_istream_t * stream, krpc_TestService_TestFlagsStruct_t * value);
+static inline void krpc_free_TestService_TestFlagsStruct(krpc_TestService_TestFlagsStruct_t * value);
 
 #endif  // KRPC_TYPE_TESTSERVICE_TESTFLAGSSTRUCT
 
@@ -383,6 +390,7 @@ static inline bool krpc_encode_callback_list_TestService_TestGrid(
   pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
 static inline krpc_error_t krpc_decode_list_TestService_TestGrid(
   pb_istream_t * stream, krpc_list_TestService_TestGrid_t * value);
+static inline void krpc_free_list_TestService_TestGrid(krpc_list_TestService_TestGrid_t * value);
 
 #endif  // KRPC_TYPE_LIST_TESTSERVICE_TESTGRID
 
@@ -403,6 +411,7 @@ static inline bool krpc_encode_callback_list_list_TestService_TestGrid(
   pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
 static inline krpc_error_t krpc_decode_list_list_TestService_TestGrid(
   pb_istream_t * stream, krpc_list_list_TestService_TestGrid_t * value);
+static inline void krpc_free_list_list_TestService_TestGrid(krpc_list_list_TestService_TestGrid_t * value);
 
 #endif  // KRPC_TYPE_LIST_LIST_TESTSERVICE_TESTGRID
 
@@ -422,6 +431,7 @@ static inline bool krpc_encode_callback_TestService_TestGrid(
   pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
 static inline krpc_error_t krpc_decode_TestService_TestGrid(
   pb_istream_t * stream, krpc_TestService_TestGrid_t * value);
+static inline void krpc_free_TestService_TestGrid(krpc_TestService_TestGrid_t * value);
 
 #endif  // KRPC_TYPE_TESTSERVICE_TESTGRID
 
@@ -442,6 +452,7 @@ static inline bool krpc_encode_callback_nullable_object(
   pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
 static inline krpc_error_t krpc_decode_nullable_object(
   pb_istream_t * stream, krpc_nullable_object_t * value);
+static inline void krpc_free_nullable_object(krpc_nullable_object_t * value);
 
 #endif  // KRPC_TYPE_NULLABLE_OBJECT
 
@@ -462,6 +473,7 @@ static inline bool krpc_encode_callback_list_nullable_object(
   pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
 static inline krpc_error_t krpc_decode_list_nullable_object(
   pb_istream_t * stream, krpc_list_nullable_object_t * value);
+static inline void krpc_free_list_nullable_object(krpc_list_nullable_object_t * value);
 
 #endif  // KRPC_TYPE_LIST_NULLABLE_OBJECT
 
@@ -481,6 +493,7 @@ static inline bool krpc_encode_callback_TestService_TestNestedNullableStruct(
   pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
 static inline krpc_error_t krpc_decode_TestService_TestNestedNullableStruct(
   pb_istream_t * stream, krpc_TestService_TestNestedNullableStruct_t * value);
+static inline void krpc_free_TestService_TestNestedNullableStruct(krpc_TestService_TestNestedNullableStruct_t * value);
 
 #endif  // KRPC_TYPE_TESTSERVICE_TESTNESTEDNULLABLESTRUCT
 
@@ -501,6 +514,7 @@ static inline bool krpc_encode_callback_list_int32(
   pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
 static inline krpc_error_t krpc_decode_list_int32(
   pb_istream_t * stream, krpc_list_int32_t * value);
+static inline void krpc_free_list_int32(krpc_list_int32_t * value);
 
 #endif  // KRPC_TYPE_LIST_INT32
 
@@ -522,6 +536,7 @@ static inline bool krpc_encode_callback_TestService_TestStruct(
   pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
 static inline krpc_error_t krpc_decode_TestService_TestStruct(
   pb_istream_t * stream, krpc_TestService_TestStruct_t * value);
+static inline void krpc_free_TestService_TestStruct(krpc_TestService_TestStruct_t * value);
 
 #endif  // KRPC_TYPE_TESTSERVICE_TESTSTRUCT
 
@@ -542,6 +557,7 @@ static inline bool krpc_encode_callback_TestService_TestNestedStruct(
   pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
 static inline krpc_error_t krpc_decode_TestService_TestNestedStruct(
   pb_istream_t * stream, krpc_TestService_TestNestedStruct_t * value);
+static inline void krpc_free_TestService_TestNestedStruct(krpc_TestService_TestNestedStruct_t * value);
 
 #endif  // KRPC_TYPE_TESTSERVICE_TESTNESTEDSTRUCT
 
@@ -562,6 +578,7 @@ static inline bool krpc_encode_callback_nullable_int32(
   pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
 static inline krpc_error_t krpc_decode_nullable_int32(
   pb_istream_t * stream, krpc_nullable_int32_t * value);
+static inline void krpc_free_nullable_int32(krpc_nullable_int32_t * value);
 
 #endif  // KRPC_TYPE_NULLABLE_INT32
 
@@ -582,6 +599,7 @@ static inline bool krpc_encode_callback_nullable_enum(
   pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
 static inline krpc_error_t krpc_decode_nullable_enum(
   pb_istream_t * stream, krpc_nullable_enum_t * value);
+static inline void krpc_free_nullable_enum(krpc_nullable_enum_t * value);
 
 #endif  // KRPC_TYPE_NULLABLE_ENUM
 
@@ -602,6 +620,7 @@ static inline bool krpc_encode_callback_nullable_string(
   pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
 static inline krpc_error_t krpc_decode_nullable_string(
   pb_istream_t * stream, krpc_nullable_string_t * value);
+static inline void krpc_free_nullable_string(krpc_nullable_string_t * value);
 
 #endif  // KRPC_TYPE_NULLABLE_STRING
 
@@ -624,6 +643,7 @@ static inline bool krpc_encode_callback_TestService_TestNullableStruct(
   pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
 static inline krpc_error_t krpc_decode_TestService_TestNullableStruct(
   pb_istream_t * stream, krpc_TestService_TestNullableStruct_t * value);
+static inline void krpc_free_TestService_TestNullableStruct(krpc_TestService_TestNullableStruct_t * value);
 
 #endif  // KRPC_TYPE_TESTSERVICE_TESTNULLABLESTRUCT
 
@@ -644,6 +664,7 @@ static inline bool krpc_encode_callback_list_TestService_TestTree(
   pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
 static inline krpc_error_t krpc_decode_list_TestService_TestTree(
   pb_istream_t * stream, krpc_list_TestService_TestTree_t * value);
+static inline void krpc_free_list_TestService_TestTree(krpc_list_TestService_TestTree_t * value);
 
 #endif  // KRPC_TYPE_LIST_TESTSERVICE_TESTTREE
 
@@ -663,6 +684,7 @@ static inline bool krpc_encode_callback_TestService_TestTree(
   pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
 static inline krpc_error_t krpc_decode_TestService_TestTree(
   pb_istream_t * stream, krpc_TestService_TestTree_t * value);
+static inline void krpc_free_TestService_TestTree(krpc_TestService_TestTree_t * value);
 
 #endif  // KRPC_TYPE_TESTSERVICE_TESTTREE
 
@@ -689,6 +711,7 @@ static inline bool krpc_encode_callback_dictionary_int32_bool(
   pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
 static inline krpc_error_t krpc_decode_dictionary_int32_bool(
   pb_istream_t * stream, krpc_dictionary_int32_bool_t * value);
+static inline void krpc_free_dictionary_int32_bool(krpc_dictionary_int32_bool_t * value);
 
 #endif  // KRPC_TYPE_DICTIONARY_INT32_BOOL
 
@@ -715,6 +738,7 @@ static inline bool krpc_encode_callback_dictionary_string_int32(
   pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
 static inline krpc_error_t krpc_decode_dictionary_string_int32(
   pb_istream_t * stream, krpc_dictionary_string_int32_t * value);
+static inline void krpc_free_dictionary_string_int32(krpc_dictionary_string_int32_t * value);
 
 #endif  // KRPC_TYPE_DICTIONARY_STRING_INT32
 
@@ -741,6 +765,7 @@ static inline bool krpc_encode_callback_dictionary_string_list_int32(
   pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
 static inline krpc_error_t krpc_decode_dictionary_string_list_int32(
   pb_istream_t * stream, krpc_dictionary_string_list_int32_t * value);
+static inline void krpc_free_dictionary_string_list_int32(krpc_dictionary_string_list_int32_t * value);
 
 #endif  // KRPC_TYPE_DICTIONARY_STRING_LIST_INT32
 
@@ -767,6 +792,7 @@ static inline bool krpc_encode_callback_dictionary_string_nullable_object(
   pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
 static inline krpc_error_t krpc_decode_dictionary_string_nullable_object(
   pb_istream_t * stream, krpc_dictionary_string_nullable_object_t * value);
+static inline void krpc_free_dictionary_string_nullable_object(krpc_dictionary_string_nullable_object_t * value);
 
 #endif  // KRPC_TYPE_DICTIONARY_STRING_NULLABLE_OBJECT
 
@@ -793,6 +819,7 @@ static inline bool krpc_encode_callback_dictionary_string_object(
   pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
 static inline krpc_error_t krpc_decode_dictionary_string_object(
   pb_istream_t * stream, krpc_dictionary_string_object_t * value);
+static inline void krpc_free_dictionary_string_object(krpc_dictionary_string_object_t * value);
 
 #endif  // KRPC_TYPE_DICTIONARY_STRING_OBJECT
 
@@ -813,6 +840,7 @@ static inline bool krpc_encode_callback_list_TestService_TestStruct(
   pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
 static inline krpc_error_t krpc_decode_list_TestService_TestStruct(
   pb_istream_t * stream, krpc_list_TestService_TestStruct_t * value);
+static inline void krpc_free_list_TestService_TestStruct(krpc_list_TestService_TestStruct_t * value);
 
 #endif  // KRPC_TYPE_LIST_TESTSERVICE_TESTSTRUCT
 
@@ -833,6 +861,7 @@ static inline bool krpc_encode_callback_list_double(
   pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
 static inline krpc_error_t krpc_decode_list_double(
   pb_istream_t * stream, krpc_list_double_t * value);
+static inline void krpc_free_list_double(krpc_list_double_t * value);
 
 #endif  // KRPC_TYPE_LIST_DOUBLE
 
@@ -853,6 +882,7 @@ static inline bool krpc_encode_callback_list_enum(
   pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
 static inline krpc_error_t krpc_decode_list_enum(
   pb_istream_t * stream, krpc_list_enum_t * value);
+static inline void krpc_free_list_enum(krpc_list_enum_t * value);
 
 #endif  // KRPC_TYPE_LIST_ENUM
 
@@ -873,6 +903,7 @@ static inline bool krpc_encode_callback_list_float(
   pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
 static inline krpc_error_t krpc_decode_list_float(
   pb_istream_t * stream, krpc_list_float_t * value);
+static inline void krpc_free_list_float(krpc_list_float_t * value);
 
 #endif  // KRPC_TYPE_LIST_FLOAT
 
@@ -893,6 +924,7 @@ static inline bool krpc_encode_callback_list_int64(
   pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
 static inline krpc_error_t krpc_decode_list_int64(
   pb_istream_t * stream, krpc_list_int64_t * value);
+static inline void krpc_free_list_int64(krpc_list_int64_t * value);
 
 #endif  // KRPC_TYPE_LIST_INT64
 
@@ -913,6 +945,7 @@ static inline bool krpc_encode_callback_list_list_nullable_object(
   pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
 static inline krpc_error_t krpc_decode_list_list_nullable_object(
   pb_istream_t * stream, krpc_list_list_nullable_object_t * value);
+static inline void krpc_free_list_list_nullable_object(krpc_list_list_nullable_object_t * value);
 
 #endif  // KRPC_TYPE_LIST_LIST_NULLABLE_OBJECT
 
@@ -933,6 +966,7 @@ static inline bool krpc_encode_callback_list_nullable_int32(
   pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
 static inline krpc_error_t krpc_decode_list_nullable_int32(
   pb_istream_t * stream, krpc_list_nullable_int32_t * value);
+static inline void krpc_free_list_nullable_int32(krpc_list_nullable_int32_t * value);
 
 #endif  // KRPC_TYPE_LIST_NULLABLE_INT32
 
@@ -953,6 +987,7 @@ static inline bool krpc_encode_callback_list_object(
   pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
 static inline krpc_error_t krpc_decode_list_object(
   pb_istream_t * stream, krpc_list_object_t * value);
+static inline void krpc_free_list_object(krpc_list_object_t * value);
 
 #endif  // KRPC_TYPE_LIST_OBJECT
 
@@ -973,6 +1008,7 @@ static inline bool krpc_encode_callback_list_string(
   pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
 static inline krpc_error_t krpc_decode_list_string(
   pb_istream_t * stream, krpc_list_string_t * value);
+static inline void krpc_free_list_string(krpc_list_string_t * value);
 
 #endif  // KRPC_TYPE_LIST_STRING
 
@@ -993,6 +1029,7 @@ static inline bool krpc_encode_callback_list_uint32(
   pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
 static inline krpc_error_t krpc_decode_list_uint32(
   pb_istream_t * stream, krpc_list_uint32_t * value);
+static inline void krpc_free_list_uint32(krpc_list_uint32_t * value);
 
 #endif  // KRPC_TYPE_LIST_UINT32
 
@@ -1013,6 +1050,7 @@ static inline bool krpc_encode_callback_list_uint64(
   pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
 static inline krpc_error_t krpc_decode_list_uint64(
   pb_istream_t * stream, krpc_list_uint64_t * value);
+static inline void krpc_free_list_uint64(krpc_list_uint64_t * value);
 
 #endif  // KRPC_TYPE_LIST_UINT64
 
@@ -1033,6 +1071,7 @@ static inline bool krpc_encode_callback_set_int32(
   pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
 static inline krpc_error_t krpc_decode_set_int32(
   pb_istream_t * stream, krpc_set_int32_t * value);
+static inline void krpc_free_set_int32(krpc_set_int32_t * value);
 
 #endif  // KRPC_TYPE_SET_INT32
 
@@ -1053,6 +1092,7 @@ static inline bool krpc_encode_callback_set_object(
   pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
 static inline krpc_error_t krpc_decode_set_object(
   pb_istream_t * stream, krpc_set_object_t * value);
+static inline void krpc_free_set_object(krpc_set_object_t * value);
 
 #endif  // KRPC_TYPE_SET_OBJECT
 
@@ -1073,6 +1113,7 @@ static inline bool krpc_encode_callback_set_string(
   pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
 static inline krpc_error_t krpc_decode_set_string(
   pb_istream_t * stream, krpc_set_string_t * value);
+static inline void krpc_free_set_string(krpc_set_string_t * value);
 
 #endif  // KRPC_TYPE_SET_STRING
 
@@ -1093,6 +1134,7 @@ static inline bool krpc_encode_callback_tuple_int32_bool(
   pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
 static inline krpc_error_t krpc_decode_tuple_int32_bool(
   pb_istream_t * stream, krpc_tuple_int32_bool_t * value);
+static inline void krpc_free_tuple_int32_bool(krpc_tuple_int32_bool_t * value);
 
 #endif  // KRPC_TYPE_TUPLE_INT32_BOOL
 
@@ -1113,6 +1155,7 @@ static inline bool krpc_encode_callback_tuple_int32_int64(
   pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
 static inline krpc_error_t krpc_decode_tuple_int32_int64(
   pb_istream_t * stream, krpc_tuple_int32_int64_t * value);
+static inline void krpc_free_tuple_int32_int64(krpc_tuple_int32_int64_t * value);
 
 #endif  // KRPC_TYPE_TUPLE_INT32_INT64
 
@@ -1133,6 +1176,7 @@ static inline bool krpc_encode_callback_tuple_int32_nullable_object(
   pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
 static inline krpc_error_t krpc_decode_tuple_int32_nullable_object(
   pb_istream_t * stream, krpc_tuple_int32_nullable_object_t * value);
+static inline void krpc_free_tuple_int32_nullable_object(krpc_tuple_int32_nullable_object_t * value);
 
 #endif  // KRPC_TYPE_TUPLE_INT32_NULLABLE_OBJECT
 
@@ -1153,6 +1197,7 @@ static inline bool krpc_encode_callback_tuple_object_object(
   pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
 static inline krpc_error_t krpc_decode_tuple_object_object(
   pb_istream_t * stream, krpc_tuple_object_object_t * value);
+static inline void krpc_free_tuple_object_object(krpc_tuple_object_object_t * value);
 
 #endif  // KRPC_TYPE_TUPLE_OBJECT_OBJECT
 
@@ -5056,6 +5101,11 @@ static inline bool krpc_decode_callback_item_TestService_DeprecatedStruct(
   return true;
 }
 
+static inline void krpc_free_TestService_DeprecatedStruct(krpc_TestService_DeprecatedStruct_t * value) {
+  memset(&value->value, 0, sizeof(value->value));
+  memset(&value->old_value, 0, sizeof(value->old_value));
+}
+
 static inline krpc_error_t krpc_decode_TestService_DeprecatedStruct(
   pb_istream_t * stream, krpc_TestService_DeprecatedStruct_t * value) {
   krpc_schema_Tuple message = krpc_schema_Tuple_init_default;
@@ -5199,6 +5249,15 @@ static inline bool krpc_decode_callback_item_TestService_NamesStruct(
   return true;
 }
 
+static inline void krpc_free_TestService_NamesStruct(krpc_TestService_NamesStruct_t * value) {
+  memset(&value->other, 0, sizeof(value->other));
+  memset(&value->result, 0, sizeof(value->result));
+  memset(&value->java, 0, sizeof(value->java));
+  memset(&value->krpc, 0, sizeof(value->krpc));
+  memset(&value->class_, 0, sizeof(value->class_));
+  memset(&value->bound, 0, sizeof(value->bound));
+}
+
 static inline krpc_error_t krpc_decode_TestService_NamesStruct(
   pb_istream_t * stream, krpc_TestService_NamesStruct_t * value) {
   krpc_schema_Tuple message = krpc_schema_Tuple_init_default;
@@ -5294,6 +5353,11 @@ static inline bool krpc_decode_callback_item_TestService_PartlyDeprecatedStruct(
   return true;
 }
 
+static inline void krpc_free_TestService_PartlyDeprecatedStruct(krpc_TestService_PartlyDeprecatedStruct_t * value) {
+  memset(&value->value, 0, sizeof(value->value));
+  memset(&value->old_value, 0, sizeof(value->old_value));
+}
+
 static inline krpc_error_t krpc_decode_TestService_PartlyDeprecatedStruct(
   pb_istream_t * stream, krpc_TestService_PartlyDeprecatedStruct_t * value) {
   krpc_schema_Tuple message = krpc_schema_Tuple_init_default;
@@ -5370,16 +5434,27 @@ static inline bool krpc_decode_callback_item_list_TestService_TestLeaf(
     state->value->items = items;
     state->capacity += KRPC_ALLOC_BLOCK_SIZE;
   }
-  memset(&state->value->items[i], 0, sizeof(state->value->items[i]));
   state->value->size++;
   KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_TestService_TestLeaf(stream, &state->value->items[i]));
   return true;
+}
+
+static inline void krpc_free_list_TestService_TestLeaf(krpc_list_TestService_TestLeaf_t * value) {
+  size_t i = 0;
+  for (; i < value->size; i++)
+    krpc_free_TestService_TestLeaf(&value->items[i]);
+  krpc_free((void*)value->items);
+  value->items = NULL;
+  value->size = 0;
 }
 
 static inline krpc_error_t krpc_decode_list_TestService_TestLeaf(
   pb_istream_t * stream, krpc_list_TestService_TestLeaf_t * value) {
   typedef struct State { size_t capacity; krpc_list_TestService_TestLeaf_t * value; } State;
   State state = { value->size, value };
+  size_t i = 0;
+  for (; i < value->size; i++)
+    krpc_free_TestService_TestLeaf(&value->items[i]);
   value->size = 0;
   if (value->items == NULL) {
     value->items = (krpc_TestService_TestLeaf_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_TestService_TestLeaf_t));
@@ -5474,6 +5549,11 @@ static inline bool krpc_decode_callback_item_TestService_TestBranch(
   }
   state->pos++;
   return true;
+}
+
+static inline void krpc_free_TestService_TestBranch(krpc_TestService_TestBranch_t * value) {
+  krpc_free_string(&value->name);
+  krpc_free_list_TestService_TestLeaf(&value->leaves);
 }
 
 static inline krpc_error_t krpc_decode_TestService_TestBranch(
@@ -5571,6 +5651,11 @@ static inline bool krpc_decode_callback_item_TestService_TestLeaf(
   return true;
 }
 
+static inline void krpc_free_TestService_TestLeaf(krpc_TestService_TestLeaf_t * value) {
+  memset(&value->value, 0, sizeof(value->value));
+  krpc_free_TestService_TestBranch(&value->branch);
+}
+
 static inline krpc_error_t krpc_decode_TestService_TestLeaf(
   pb_istream_t * stream, krpc_TestService_TestLeaf_t * value) {
   krpc_schema_Tuple message = krpc_schema_Tuple_init_default;
@@ -5654,6 +5739,10 @@ static inline bool krpc_decode_callback_item_TestService_TestFlagsStruct(
   return true;
 }
 
+static inline void krpc_free_TestService_TestFlagsStruct(krpc_TestService_TestFlagsStruct_t * value) {
+  memset(&value->flags_field, 0, sizeof(value->flags_field));
+}
+
 static inline krpc_error_t krpc_decode_TestService_TestFlagsStruct(
   pb_istream_t * stream, krpc_TestService_TestFlagsStruct_t * value) {
   krpc_schema_Tuple message = krpc_schema_Tuple_init_default;
@@ -5730,16 +5819,27 @@ static inline bool krpc_decode_callback_item_list_TestService_TestGrid(
     state->value->items = items;
     state->capacity += KRPC_ALLOC_BLOCK_SIZE;
   }
-  memset(&state->value->items[i], 0, sizeof(state->value->items[i]));
   state->value->size++;
   KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_TestService_TestGrid(stream, &state->value->items[i]));
   return true;
+}
+
+static inline void krpc_free_list_TestService_TestGrid(krpc_list_TestService_TestGrid_t * value) {
+  size_t i = 0;
+  for (; i < value->size; i++)
+    krpc_free_TestService_TestGrid(&value->items[i]);
+  krpc_free((void*)value->items);
+  value->items = NULL;
+  value->size = 0;
 }
 
 static inline krpc_error_t krpc_decode_list_TestService_TestGrid(
   pb_istream_t * stream, krpc_list_TestService_TestGrid_t * value) {
   typedef struct State { size_t capacity; krpc_list_TestService_TestGrid_t * value; } State;
   State state = { value->size, value };
+  size_t i = 0;
+  for (; i < value->size; i++)
+    krpc_free_TestService_TestGrid(&value->items[i]);
   value->size = 0;
   if (value->items == NULL) {
     value->items = (krpc_TestService_TestGrid_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_TestService_TestGrid_t));
@@ -5817,16 +5917,27 @@ static inline bool krpc_decode_callback_item_list_list_TestService_TestGrid(
     state->value->items = items;
     state->capacity += KRPC_ALLOC_BLOCK_SIZE;
   }
-  memset(&state->value->items[i], 0, sizeof(state->value->items[i]));
   state->value->size++;
   KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_list_TestService_TestGrid(stream, &state->value->items[i]));
   return true;
+}
+
+static inline void krpc_free_list_list_TestService_TestGrid(krpc_list_list_TestService_TestGrid_t * value) {
+  size_t i = 0;
+  for (; i < value->size; i++)
+    krpc_free_list_TestService_TestGrid(&value->items[i]);
+  krpc_free((void*)value->items);
+  value->items = NULL;
+  value->size = 0;
 }
 
 static inline krpc_error_t krpc_decode_list_list_TestService_TestGrid(
   pb_istream_t * stream, krpc_list_list_TestService_TestGrid_t * value) {
   typedef struct State { size_t capacity; krpc_list_list_TestService_TestGrid_t * value; } State;
   State state = { value->size, value };
+  size_t i = 0;
+  for (; i < value->size; i++)
+    krpc_free_list_TestService_TestGrid(&value->items[i]);
   value->size = 0;
   if (value->items == NULL) {
     value->items = (krpc_list_TestService_TestGrid_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_list_TestService_TestGrid_t));
@@ -5923,6 +6034,11 @@ static inline bool krpc_decode_callback_item_TestService_TestGrid(
   return true;
 }
 
+static inline void krpc_free_TestService_TestGrid(krpc_TestService_TestGrid_t * value) {
+  krpc_free_string(&value->name);
+  krpc_free_list_list_TestService_TestGrid(&value->cells);
+}
+
 static inline krpc_error_t krpc_decode_TestService_TestGrid(
   pb_istream_t * stream, krpc_TestService_TestGrid_t * value) {
   krpc_schema_Tuple message = krpc_schema_Tuple_init_default;
@@ -5974,10 +6090,14 @@ static inline bool krpc_encode_callback_nullable_object(
 }
 
 
+static inline void krpc_free_nullable_object(krpc_nullable_object_t * value) {
+  memset(&value->value, 0, sizeof(value->value));
+  value->has_value = false;
+}
+
 static inline krpc_error_t krpc_decode_nullable_object(
   pb_istream_t * stream, krpc_nullable_object_t * value) {
-  // An absent value is left zeroed, so the member is defined whatever the caller passed in
-  memset(&value->value, 0, sizeof(value->value));
+  krpc_free_nullable_object(value);
   uint32_t present;
   if (!pb_decode_varint32(stream, &present))
     KRPC_FAIL_STREAM(ENCODING, "A nullable value carries no presence bool", stream);
@@ -6055,10 +6175,15 @@ static inline bool krpc_decode_callback_item_list_nullable_object(
     state->value->items = items;
     state->capacity += KRPC_ALLOC_BLOCK_SIZE;
   }
-  memset(&state->value->items[i], 0, sizeof(state->value->items[i]));
   state->value->size++;
   KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_nullable_object(stream, &state->value->items[i]));
   return true;
+}
+
+static inline void krpc_free_list_nullable_object(krpc_list_nullable_object_t * value) {
+  krpc_free((void*)value->items);
+  value->items = NULL;
+  value->size = 0;
 }
 
 static inline krpc_error_t krpc_decode_list_nullable_object(
@@ -6161,6 +6286,11 @@ static inline bool krpc_decode_callback_item_TestService_TestNestedNullableStruc
   return true;
 }
 
+static inline void krpc_free_TestService_TestNestedNullableStruct(krpc_TestService_TestNestedNullableStruct_t * value) {
+  krpc_free_list_nullable_object(&value->list_field);
+  krpc_free_string(&value->string_field);
+}
+
 static inline krpc_error_t krpc_decode_TestService_TestNestedNullableStruct(
   pb_istream_t * stream, krpc_TestService_TestNestedNullableStruct_t * value) {
   krpc_schema_Tuple message = krpc_schema_Tuple_init_default;
@@ -6237,10 +6367,15 @@ static inline bool krpc_decode_callback_item_list_int32(
     state->value->items = items;
     state->capacity += KRPC_ALLOC_BLOCK_SIZE;
   }
-  memset(&state->value->items[i], 0, sizeof(state->value->items[i]));
   state->value->size++;
   KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_int32(stream, &state->value->items[i]));
   return true;
+}
+
+static inline void krpc_free_list_int32(krpc_list_int32_t * value) {
+  krpc_free((void*)value->items);
+  value->items = NULL;
+  value->size = 0;
 }
 
 static inline krpc_error_t krpc_decode_list_int32(
@@ -6367,6 +6502,13 @@ static inline bool krpc_decode_callback_item_TestService_TestStruct(
   return true;
 }
 
+static inline void krpc_free_TestService_TestStruct(krpc_TestService_TestStruct_t * value) {
+  memset(&value->int_field, 0, sizeof(value->int_field));
+  krpc_free_string(&value->string_field);
+  memset(&value->enum_field, 0, sizeof(value->enum_field));
+  krpc_free_list_int32(&value->list_field);
+}
+
 static inline krpc_error_t krpc_decode_TestService_TestStruct(
   pb_istream_t * stream, krpc_TestService_TestStruct_t * value) {
   krpc_schema_Tuple message = krpc_schema_Tuple_init_default;
@@ -6474,6 +6616,12 @@ static inline bool krpc_decode_callback_item_TestService_TestNestedStruct(
   return true;
 }
 
+static inline void krpc_free_TestService_TestNestedStruct(krpc_TestService_TestNestedStruct_t * value) {
+  krpc_free_TestService_TestStruct(&value->struct_field);
+  memset(&value->object_field, 0, sizeof(value->object_field));
+  krpc_free_string(&value->string_field);
+}
+
 static inline krpc_error_t krpc_decode_TestService_TestNestedStruct(
   pb_istream_t * stream, krpc_TestService_TestNestedStruct_t * value) {
   krpc_schema_Tuple message = krpc_schema_Tuple_init_default;
@@ -6525,10 +6673,14 @@ static inline bool krpc_encode_callback_nullable_int32(
 }
 
 
+static inline void krpc_free_nullable_int32(krpc_nullable_int32_t * value) {
+  memset(&value->value, 0, sizeof(value->value));
+  value->has_value = false;
+}
+
 static inline krpc_error_t krpc_decode_nullable_int32(
   pb_istream_t * stream, krpc_nullable_int32_t * value) {
-  // An absent value is left zeroed, so the member is defined whatever the caller passed in
-  memset(&value->value, 0, sizeof(value->value));
+  krpc_free_nullable_int32(value);
   uint32_t present;
   if (!pb_decode_varint32(stream, &present))
     KRPC_FAIL_STREAM(ENCODING, "A nullable value carries no presence bool", stream);
@@ -6581,10 +6733,14 @@ static inline bool krpc_encode_callback_nullable_enum(
 }
 
 
+static inline void krpc_free_nullable_enum(krpc_nullable_enum_t * value) {
+  memset(&value->value, 0, sizeof(value->value));
+  value->has_value = false;
+}
+
 static inline krpc_error_t krpc_decode_nullable_enum(
   pb_istream_t * stream, krpc_nullable_enum_t * value) {
-  // An absent value is left zeroed, so the member is defined whatever the caller passed in
-  memset(&value->value, 0, sizeof(value->value));
+  krpc_free_nullable_enum(value);
   uint32_t present;
   if (!pb_decode_varint32(stream, &present))
     KRPC_FAIL_STREAM(ENCODING, "A nullable value carries no presence bool", stream);
@@ -6637,10 +6793,14 @@ static inline bool krpc_encode_callback_nullable_string(
 }
 
 
+static inline void krpc_free_nullable_string(krpc_nullable_string_t * value) {
+  krpc_free_string(&value->value);
+  value->has_value = false;
+}
+
 static inline krpc_error_t krpc_decode_nullable_string(
   pb_istream_t * stream, krpc_nullable_string_t * value) {
-  // An absent value is left zeroed, so the member is defined whatever the caller passed in
-  memset(&value->value, 0, sizeof(value->value));
+  krpc_free_nullable_string(value);
   uint32_t present;
   if (!pb_decode_varint32(stream, &present))
     KRPC_FAIL_STREAM(ENCODING, "A nullable value carries no presence bool", stream);
@@ -6773,6 +6933,14 @@ static inline bool krpc_decode_callback_item_TestService_TestNullableStruct(
   return true;
 }
 
+static inline void krpc_free_TestService_TestNullableStruct(krpc_TestService_TestNullableStruct_t * value) {
+  memset(&value->int_field, 0, sizeof(value->int_field));
+  krpc_free_nullable_int32(&value->nullable_int_field);
+  krpc_free_nullable_enum(&value->nullable_enum_field);
+  krpc_free_nullable_string(&value->nullable_string_field);
+  krpc_free_nullable_object(&value->nullable_object_field);
+}
+
 static inline krpc_error_t krpc_decode_TestService_TestNullableStruct(
   pb_istream_t * stream, krpc_TestService_TestNullableStruct_t * value) {
   krpc_schema_Tuple message = krpc_schema_Tuple_init_default;
@@ -6849,16 +7017,27 @@ static inline bool krpc_decode_callback_item_list_TestService_TestTree(
     state->value->items = items;
     state->capacity += KRPC_ALLOC_BLOCK_SIZE;
   }
-  memset(&state->value->items[i], 0, sizeof(state->value->items[i]));
   state->value->size++;
   KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_TestService_TestTree(stream, &state->value->items[i]));
   return true;
+}
+
+static inline void krpc_free_list_TestService_TestTree(krpc_list_TestService_TestTree_t * value) {
+  size_t i = 0;
+  for (; i < value->size; i++)
+    krpc_free_TestService_TestTree(&value->items[i]);
+  krpc_free((void*)value->items);
+  value->items = NULL;
+  value->size = 0;
 }
 
 static inline krpc_error_t krpc_decode_list_TestService_TestTree(
   pb_istream_t * stream, krpc_list_TestService_TestTree_t * value) {
   typedef struct State { size_t capacity; krpc_list_TestService_TestTree_t * value; } State;
   State state = { value->size, value };
+  size_t i = 0;
+  for (; i < value->size; i++)
+    krpc_free_TestService_TestTree(&value->items[i]);
   value->size = 0;
   if (value->items == NULL) {
     value->items = (krpc_TestService_TestTree_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_TestService_TestTree_t));
@@ -6953,6 +7132,11 @@ static inline bool krpc_decode_callback_item_TestService_TestTree(
   }
   state->pos++;
   return true;
+}
+
+static inline void krpc_free_TestService_TestTree(krpc_TestService_TestTree_t * value) {
+  memset(&value->value, 0, sizeof(value->value));
+  krpc_free_list_TestService_TestTree(&value->children);
 }
 
 static inline krpc_error_t krpc_decode_TestService_TestTree(
@@ -7077,7 +7261,6 @@ static inline bool krpc_decode_callback_entry_dictionary_int32_bool(
     value->entries = entries;
     state->capacity += KRPC_ALLOC_BLOCK_SIZE;
   }
-  memset(&value->entries[i], 0, sizeof(value->entries[i]));
   value->size++;
   krpc_schema_DictionaryEntry message = krpc_schema_DictionaryEntry_init_default;
   message.key.funcs.decode = &krpc_decode_callback_key_dictionary_int32_bool;
@@ -7086,6 +7269,12 @@ static inline bool krpc_decode_callback_entry_dictionary_int32_bool(
   message.value.arg = &value->entries[i].value;
   KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_message_DictionaryEntry(stream, &message));
   return true;
+}
+
+static inline void krpc_free_dictionary_int32_bool(krpc_dictionary_int32_bool_t * value) {
+  krpc_free(value->entries);
+  value->entries = NULL;
+  value->size = 0;
 }
 
 static inline krpc_error_t krpc_decode_dictionary_int32_bool(
@@ -7215,7 +7404,6 @@ static inline bool krpc_decode_callback_entry_dictionary_string_int32(
     value->entries = entries;
     state->capacity += KRPC_ALLOC_BLOCK_SIZE;
   }
-  memset(&value->entries[i], 0, sizeof(value->entries[i]));
   value->size++;
   krpc_schema_DictionaryEntry message = krpc_schema_DictionaryEntry_init_default;
   message.key.funcs.decode = &krpc_decode_callback_key_dictionary_string_int32;
@@ -7226,10 +7414,24 @@ static inline bool krpc_decode_callback_entry_dictionary_string_int32(
   return true;
 }
 
+static inline void krpc_free_dictionary_string_int32(krpc_dictionary_string_int32_t * value) {
+  size_t i = 0;
+  for (; i < value->size; i++) {
+    krpc_free_string(&value->entries[i].key);
+  }
+  krpc_free(value->entries);
+  value->entries = NULL;
+  value->size = 0;
+}
+
 static inline krpc_error_t krpc_decode_dictionary_string_int32(
   pb_istream_t * stream, krpc_dictionary_string_int32_t * value) {
   typedef struct State { size_t capacity; krpc_dictionary_string_int32_t * value; } State;
   State state = { value->size, value };
+  size_t i = 0;
+  for (; i < value->size; i++) {
+    krpc_free_string(&value->entries[i].key);
+  }
   value->size = 0;
   if (value->entries == NULL) {
     value->entries = (krpc_dictionary_entry_string_int32_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_dictionary_entry_string_int32_t));
@@ -7353,7 +7555,6 @@ static inline bool krpc_decode_callback_entry_dictionary_string_list_int32(
     value->entries = entries;
     state->capacity += KRPC_ALLOC_BLOCK_SIZE;
   }
-  memset(&value->entries[i], 0, sizeof(value->entries[i]));
   value->size++;
   krpc_schema_DictionaryEntry message = krpc_schema_DictionaryEntry_init_default;
   message.key.funcs.decode = &krpc_decode_callback_key_dictionary_string_list_int32;
@@ -7364,10 +7565,26 @@ static inline bool krpc_decode_callback_entry_dictionary_string_list_int32(
   return true;
 }
 
+static inline void krpc_free_dictionary_string_list_int32(krpc_dictionary_string_list_int32_t * value) {
+  size_t i = 0;
+  for (; i < value->size; i++) {
+    krpc_free_string(&value->entries[i].key);
+    krpc_free_list_int32(&value->entries[i].value);
+  }
+  krpc_free(value->entries);
+  value->entries = NULL;
+  value->size = 0;
+}
+
 static inline krpc_error_t krpc_decode_dictionary_string_list_int32(
   pb_istream_t * stream, krpc_dictionary_string_list_int32_t * value) {
   typedef struct State { size_t capacity; krpc_dictionary_string_list_int32_t * value; } State;
   State state = { value->size, value };
+  size_t i = 0;
+  for (; i < value->size; i++) {
+    krpc_free_string(&value->entries[i].key);
+    krpc_free_list_int32(&value->entries[i].value);
+  }
   value->size = 0;
   if (value->entries == NULL) {
     value->entries = (krpc_dictionary_entry_string_list_int32_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_dictionary_entry_string_list_int32_t));
@@ -7491,7 +7708,6 @@ static inline bool krpc_decode_callback_entry_dictionary_string_nullable_object(
     value->entries = entries;
     state->capacity += KRPC_ALLOC_BLOCK_SIZE;
   }
-  memset(&value->entries[i], 0, sizeof(value->entries[i]));
   value->size++;
   krpc_schema_DictionaryEntry message = krpc_schema_DictionaryEntry_init_default;
   message.key.funcs.decode = &krpc_decode_callback_key_dictionary_string_nullable_object;
@@ -7502,10 +7718,24 @@ static inline bool krpc_decode_callback_entry_dictionary_string_nullable_object(
   return true;
 }
 
+static inline void krpc_free_dictionary_string_nullable_object(krpc_dictionary_string_nullable_object_t * value) {
+  size_t i = 0;
+  for (; i < value->size; i++) {
+    krpc_free_string(&value->entries[i].key);
+  }
+  krpc_free(value->entries);
+  value->entries = NULL;
+  value->size = 0;
+}
+
 static inline krpc_error_t krpc_decode_dictionary_string_nullable_object(
   pb_istream_t * stream, krpc_dictionary_string_nullable_object_t * value) {
   typedef struct State { size_t capacity; krpc_dictionary_string_nullable_object_t * value; } State;
   State state = { value->size, value };
+  size_t i = 0;
+  for (; i < value->size; i++) {
+    krpc_free_string(&value->entries[i].key);
+  }
   value->size = 0;
   if (value->entries == NULL) {
     value->entries = (krpc_dictionary_entry_string_nullable_object_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_dictionary_entry_string_nullable_object_t));
@@ -7629,7 +7859,6 @@ static inline bool krpc_decode_callback_entry_dictionary_string_object(
     value->entries = entries;
     state->capacity += KRPC_ALLOC_BLOCK_SIZE;
   }
-  memset(&value->entries[i], 0, sizeof(value->entries[i]));
   value->size++;
   krpc_schema_DictionaryEntry message = krpc_schema_DictionaryEntry_init_default;
   message.key.funcs.decode = &krpc_decode_callback_key_dictionary_string_object;
@@ -7640,10 +7869,24 @@ static inline bool krpc_decode_callback_entry_dictionary_string_object(
   return true;
 }
 
+static inline void krpc_free_dictionary_string_object(krpc_dictionary_string_object_t * value) {
+  size_t i = 0;
+  for (; i < value->size; i++) {
+    krpc_free_string(&value->entries[i].key);
+  }
+  krpc_free(value->entries);
+  value->entries = NULL;
+  value->size = 0;
+}
+
 static inline krpc_error_t krpc_decode_dictionary_string_object(
   pb_istream_t * stream, krpc_dictionary_string_object_t * value) {
   typedef struct State { size_t capacity; krpc_dictionary_string_object_t * value; } State;
   State state = { value->size, value };
+  size_t i = 0;
+  for (; i < value->size; i++) {
+    krpc_free_string(&value->entries[i].key);
+  }
   value->size = 0;
   if (value->entries == NULL) {
     value->entries = (krpc_dictionary_entry_string_object_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_dictionary_entry_string_object_t));
@@ -7721,16 +7964,27 @@ static inline bool krpc_decode_callback_item_list_TestService_TestStruct(
     state->value->items = items;
     state->capacity += KRPC_ALLOC_BLOCK_SIZE;
   }
-  memset(&state->value->items[i], 0, sizeof(state->value->items[i]));
   state->value->size++;
   KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_TestService_TestStruct(stream, &state->value->items[i]));
   return true;
+}
+
+static inline void krpc_free_list_TestService_TestStruct(krpc_list_TestService_TestStruct_t * value) {
+  size_t i = 0;
+  for (; i < value->size; i++)
+    krpc_free_TestService_TestStruct(&value->items[i]);
+  krpc_free((void*)value->items);
+  value->items = NULL;
+  value->size = 0;
 }
 
 static inline krpc_error_t krpc_decode_list_TestService_TestStruct(
   pb_istream_t * stream, krpc_list_TestService_TestStruct_t * value) {
   typedef struct State { size_t capacity; krpc_list_TestService_TestStruct_t * value; } State;
   State state = { value->size, value };
+  size_t i = 0;
+  for (; i < value->size; i++)
+    krpc_free_TestService_TestStruct(&value->items[i]);
   value->size = 0;
   if (value->items == NULL) {
     value->items = (krpc_TestService_TestStruct_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_TestService_TestStruct_t));
@@ -7808,10 +8062,15 @@ static inline bool krpc_decode_callback_item_list_double(
     state->value->items = items;
     state->capacity += KRPC_ALLOC_BLOCK_SIZE;
   }
-  memset(&state->value->items[i], 0, sizeof(state->value->items[i]));
   state->value->size++;
   KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_double(stream, &state->value->items[i]));
   return true;
+}
+
+static inline void krpc_free_list_double(krpc_list_double_t * value) {
+  krpc_free((void*)value->items);
+  value->items = NULL;
+  value->size = 0;
 }
 
 static inline krpc_error_t krpc_decode_list_double(
@@ -7895,10 +8154,15 @@ static inline bool krpc_decode_callback_item_list_enum(
     state->value->items = items;
     state->capacity += KRPC_ALLOC_BLOCK_SIZE;
   }
-  memset(&state->value->items[i], 0, sizeof(state->value->items[i]));
   state->value->size++;
   KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_enum(stream, &state->value->items[i]));
   return true;
+}
+
+static inline void krpc_free_list_enum(krpc_list_enum_t * value) {
+  krpc_free((void*)value->items);
+  value->items = NULL;
+  value->size = 0;
 }
 
 static inline krpc_error_t krpc_decode_list_enum(
@@ -7982,10 +8246,15 @@ static inline bool krpc_decode_callback_item_list_float(
     state->value->items = items;
     state->capacity += KRPC_ALLOC_BLOCK_SIZE;
   }
-  memset(&state->value->items[i], 0, sizeof(state->value->items[i]));
   state->value->size++;
   KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_float(stream, &state->value->items[i]));
   return true;
+}
+
+static inline void krpc_free_list_float(krpc_list_float_t * value) {
+  krpc_free((void*)value->items);
+  value->items = NULL;
+  value->size = 0;
 }
 
 static inline krpc_error_t krpc_decode_list_float(
@@ -8069,10 +8338,15 @@ static inline bool krpc_decode_callback_item_list_int64(
     state->value->items = items;
     state->capacity += KRPC_ALLOC_BLOCK_SIZE;
   }
-  memset(&state->value->items[i], 0, sizeof(state->value->items[i]));
   state->value->size++;
   KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_int64(stream, &state->value->items[i]));
   return true;
+}
+
+static inline void krpc_free_list_int64(krpc_list_int64_t * value) {
+  krpc_free((void*)value->items);
+  value->items = NULL;
+  value->size = 0;
 }
 
 static inline krpc_error_t krpc_decode_list_int64(
@@ -8156,16 +8430,27 @@ static inline bool krpc_decode_callback_item_list_list_nullable_object(
     state->value->items = items;
     state->capacity += KRPC_ALLOC_BLOCK_SIZE;
   }
-  memset(&state->value->items[i], 0, sizeof(state->value->items[i]));
   state->value->size++;
   KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_list_nullable_object(stream, &state->value->items[i]));
   return true;
+}
+
+static inline void krpc_free_list_list_nullable_object(krpc_list_list_nullable_object_t * value) {
+  size_t i = 0;
+  for (; i < value->size; i++)
+    krpc_free_list_nullable_object(&value->items[i]);
+  krpc_free((void*)value->items);
+  value->items = NULL;
+  value->size = 0;
 }
 
 static inline krpc_error_t krpc_decode_list_list_nullable_object(
   pb_istream_t * stream, krpc_list_list_nullable_object_t * value) {
   typedef struct State { size_t capacity; krpc_list_list_nullable_object_t * value; } State;
   State state = { value->size, value };
+  size_t i = 0;
+  for (; i < value->size; i++)
+    krpc_free_list_nullable_object(&value->items[i]);
   value->size = 0;
   if (value->items == NULL) {
     value->items = (krpc_list_nullable_object_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_list_nullable_object_t));
@@ -8243,10 +8528,15 @@ static inline bool krpc_decode_callback_item_list_nullable_int32(
     state->value->items = items;
     state->capacity += KRPC_ALLOC_BLOCK_SIZE;
   }
-  memset(&state->value->items[i], 0, sizeof(state->value->items[i]));
   state->value->size++;
   KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_nullable_int32(stream, &state->value->items[i]));
   return true;
+}
+
+static inline void krpc_free_list_nullable_int32(krpc_list_nullable_int32_t * value) {
+  krpc_free((void*)value->items);
+  value->items = NULL;
+  value->size = 0;
 }
 
 static inline krpc_error_t krpc_decode_list_nullable_int32(
@@ -8330,10 +8620,15 @@ static inline bool krpc_decode_callback_item_list_object(
     state->value->items = items;
     state->capacity += KRPC_ALLOC_BLOCK_SIZE;
   }
-  memset(&state->value->items[i], 0, sizeof(state->value->items[i]));
   state->value->size++;
   KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_object(stream, &state->value->items[i]));
   return true;
+}
+
+static inline void krpc_free_list_object(krpc_list_object_t * value) {
+  krpc_free((void*)value->items);
+  value->items = NULL;
+  value->size = 0;
 }
 
 static inline krpc_error_t krpc_decode_list_object(
@@ -8417,16 +8712,27 @@ static inline bool krpc_decode_callback_item_list_string(
     state->value->items = items;
     state->capacity += KRPC_ALLOC_BLOCK_SIZE;
   }
-  memset(&state->value->items[i], 0, sizeof(state->value->items[i]));
   state->value->size++;
   KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_string(stream, &state->value->items[i]));
   return true;
+}
+
+static inline void krpc_free_list_string(krpc_list_string_t * value) {
+  size_t i = 0;
+  for (; i < value->size; i++)
+    krpc_free_string(&value->items[i]);
+  krpc_free((void*)value->items);
+  value->items = NULL;
+  value->size = 0;
 }
 
 static inline krpc_error_t krpc_decode_list_string(
   pb_istream_t * stream, krpc_list_string_t * value) {
   typedef struct State { size_t capacity; krpc_list_string_t * value; } State;
   State state = { value->size, value };
+  size_t i = 0;
+  for (; i < value->size; i++)
+    krpc_free_string(&value->items[i]);
   value->size = 0;
   if (value->items == NULL) {
     value->items = (krpc_string_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_string_t));
@@ -8504,10 +8810,15 @@ static inline bool krpc_decode_callback_item_list_uint32(
     state->value->items = items;
     state->capacity += KRPC_ALLOC_BLOCK_SIZE;
   }
-  memset(&state->value->items[i], 0, sizeof(state->value->items[i]));
   state->value->size++;
   KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_uint32(stream, &state->value->items[i]));
   return true;
+}
+
+static inline void krpc_free_list_uint32(krpc_list_uint32_t * value) {
+  krpc_free((void*)value->items);
+  value->items = NULL;
+  value->size = 0;
 }
 
 static inline krpc_error_t krpc_decode_list_uint32(
@@ -8591,10 +8902,15 @@ static inline bool krpc_decode_callback_item_list_uint64(
     state->value->items = items;
     state->capacity += KRPC_ALLOC_BLOCK_SIZE;
   }
-  memset(&state->value->items[i], 0, sizeof(state->value->items[i]));
   state->value->size++;
   KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_uint64(stream, &state->value->items[i]));
   return true;
+}
+
+static inline void krpc_free_list_uint64(krpc_list_uint64_t * value) {
+  krpc_free((void*)value->items);
+  value->items = NULL;
+  value->size = 0;
 }
 
 static inline krpc_error_t krpc_decode_list_uint64(
@@ -8678,10 +8994,15 @@ static inline bool krpc_decode_callback_item_set_int32(
     state->value->items = items;
     state->capacity += KRPC_ALLOC_BLOCK_SIZE;
   }
-  memset(&state->value->items[i], 0, sizeof(state->value->items[i]));
   state->value->size++;
   KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_int32(stream, &state->value->items[i]));
   return true;
+}
+
+static inline void krpc_free_set_int32(krpc_set_int32_t * value) {
+  krpc_free((void*)value->items);
+  value->items = NULL;
+  value->size = 0;
 }
 
 static inline krpc_error_t krpc_decode_set_int32(
@@ -8765,10 +9086,15 @@ static inline bool krpc_decode_callback_item_set_object(
     state->value->items = items;
     state->capacity += KRPC_ALLOC_BLOCK_SIZE;
   }
-  memset(&state->value->items[i], 0, sizeof(state->value->items[i]));
   state->value->size++;
   KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_object(stream, &state->value->items[i]));
   return true;
+}
+
+static inline void krpc_free_set_object(krpc_set_object_t * value) {
+  krpc_free((void*)value->items);
+  value->items = NULL;
+  value->size = 0;
 }
 
 static inline krpc_error_t krpc_decode_set_object(
@@ -8852,16 +9178,27 @@ static inline bool krpc_decode_callback_item_set_string(
     state->value->items = items;
     state->capacity += KRPC_ALLOC_BLOCK_SIZE;
   }
-  memset(&state->value->items[i], 0, sizeof(state->value->items[i]));
   state->value->size++;
   KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_string(stream, &state->value->items[i]));
   return true;
+}
+
+static inline void krpc_free_set_string(krpc_set_string_t * value) {
+  size_t i = 0;
+  for (; i < value->size; i++)
+    krpc_free_string(&value->items[i]);
+  krpc_free((void*)value->items);
+  value->items = NULL;
+  value->size = 0;
 }
 
 static inline krpc_error_t krpc_decode_set_string(
   pb_istream_t * stream, krpc_set_string_t * value) {
   typedef struct State { size_t capacity; krpc_set_string_t * value; } State;
   State state = { value->size, value };
+  size_t i = 0;
+  for (; i < value->size; i++)
+    krpc_free_string(&value->items[i]);
   value->size = 0;
   if (value->items == NULL) {
     value->items = (krpc_string_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_string_t));
@@ -8955,6 +9292,11 @@ static inline bool krpc_decode_callback_item_tuple_int32_bool(
   }
   state->pos++;
   return true;
+}
+
+static inline void krpc_free_tuple_int32_bool(krpc_tuple_int32_bool_t * value) {
+  memset(&value->e0, 0, sizeof(value->e0));
+  memset(&value->e1, 0, sizeof(value->e1));
 }
 
 static inline krpc_error_t krpc_decode_tuple_int32_bool(
@@ -9051,6 +9393,11 @@ static inline bool krpc_decode_callback_item_tuple_int32_int64(
   return true;
 }
 
+static inline void krpc_free_tuple_int32_int64(krpc_tuple_int32_int64_t * value) {
+  memset(&value->e0, 0, sizeof(value->e0));
+  memset(&value->e1, 0, sizeof(value->e1));
+}
+
 static inline krpc_error_t krpc_decode_tuple_int32_int64(
   pb_istream_t * stream, krpc_tuple_int32_int64_t * value) {
   krpc_schema_Tuple message = krpc_schema_Tuple_init_default;
@@ -9145,6 +9492,11 @@ static inline bool krpc_decode_callback_item_tuple_int32_nullable_object(
   return true;
 }
 
+static inline void krpc_free_tuple_int32_nullable_object(krpc_tuple_int32_nullable_object_t * value) {
+  memset(&value->e0, 0, sizeof(value->e0));
+  krpc_free_nullable_object(&value->e1);
+}
+
 static inline krpc_error_t krpc_decode_tuple_int32_nullable_object(
   pb_istream_t * stream, krpc_tuple_int32_nullable_object_t * value) {
   krpc_schema_Tuple message = krpc_schema_Tuple_init_default;
@@ -9237,6 +9589,11 @@ static inline bool krpc_decode_callback_item_tuple_object_object(
   }
   state->pos++;
   return true;
+}
+
+static inline void krpc_free_tuple_object_object(krpc_tuple_object_object_t * value) {
+  memset(&value->e0, 0, sizeof(value->e0));
+  memset(&value->e1, 0, sizeof(value->e1));
 }
 
 static inline krpc_error_t krpc_decode_tuple_object_object(
@@ -10348,7 +10705,7 @@ static inline krpc_error_t krpc_TestService_EchoNullableBytes(krpc_connection_t 
     if (_result.message.is_null) {
       if (returnValueIsNull)
         *returnValueIsNull = true;
-      KRPC_FREE_BYTES((*returnValue));
+      krpc_free_bytes(returnValue);
     } else {
       if (returnValueIsNull)
         *returnValueIsNull = false;
@@ -10393,7 +10750,7 @@ static inline krpc_error_t krpc_TestService_EchoNullableDictionary(krpc_connecti
     if (_result.message.is_null) {
       if (returnValueIsNull)
         *returnValueIsNull = true;
-      KRPC_FREE_DICTIONARY((*returnValue));
+      krpc_free_dictionary_string_int32(returnValue);
     } else {
       if (returnValueIsNull)
         *returnValueIsNull = false;
@@ -10663,7 +11020,7 @@ static inline krpc_error_t krpc_TestService_EchoNullableList(krpc_connection_t c
     if (_result.message.is_null) {
       if (returnValueIsNull)
         *returnValueIsNull = true;
-      KRPC_FREE_LIST((*returnValue));
+      krpc_free_list_int32(returnValue);
     } else {
       if (returnValueIsNull)
         *returnValueIsNull = false;
@@ -10753,7 +11110,7 @@ static inline krpc_error_t krpc_TestService_EchoNullableSet(krpc_connection_t co
     if (_result.message.is_null) {
       if (returnValueIsNull)
         *returnValueIsNull = true;
-      KRPC_FREE_SET((*returnValue));
+      krpc_free_set_int32(returnValue);
     } else {
       if (returnValueIsNull)
         *returnValueIsNull = false;
@@ -10798,7 +11155,7 @@ static inline krpc_error_t krpc_TestService_EchoNullableString(krpc_connection_t
     if (_result.message.is_null) {
       if (returnValueIsNull)
         *returnValueIsNull = true;
-      KRPC_FREE_STRING((*returnValue));
+      krpc_free_string(returnValue);
     } else {
       if (returnValueIsNull)
         *returnValueIsNull = false;
@@ -10843,7 +11200,7 @@ static inline krpc_error_t krpc_TestService_EchoNullableTuple(krpc_connection_t 
     if (_result.message.is_null) {
       if (returnValueIsNull)
         *returnValueIsNull = true;
-      memset(returnValue, 0, sizeof(*returnValue));
+      krpc_free_tuple_int32_int64(returnValue);
     } else {
       if (returnValueIsNull)
         *returnValueIsNull = false;
@@ -12951,7 +13308,7 @@ static inline krpc_error_t krpc_TestService_StructEchoNullable(krpc_connection_t
     if (_result.message.is_null) {
       if (returnValueIsNull)
         *returnValueIsNull = true;
-      memset(returnValue, 0, sizeof(*returnValue));
+      krpc_free_TestService_TestStruct(returnValue);
     } else {
       if (returnValueIsNull)
         *returnValueIsNull = false;

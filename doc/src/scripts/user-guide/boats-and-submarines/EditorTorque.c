@@ -15,9 +15,7 @@ int main() {
   for (size_t i = 0; i < bodies.size; i++)
     if (!strcmp(bodies.entries[i].key.data, "Kerbin"))
       body = bodies.entries[i].value;
-  for (size_t i = 0; i < bodies.size; i++)
-    KRPC_FREE_STRING(bodies.entries[i].key);
-  KRPC_FREE_DICTIONARY(bodies);
+  krpc_free_dictionary_string_object(&bodies);
   // [docs]
   double density, gravity;
   krpc_SpaceCenter_CelestialBody_OceanDensity(conn, &density, body);

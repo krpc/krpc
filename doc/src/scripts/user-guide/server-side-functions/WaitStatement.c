@@ -33,7 +33,7 @@ int main() {
   double result;
   pb_istream_t stream = pb_istream_from_buffer(data.data, data.size);
   krpc_decode_double(&stream, &result);
-  KRPC_FREE_BYTES(data);
+  krpc_free_bytes(&data);
   printf("%f\n", result);
   // [/docs]
 

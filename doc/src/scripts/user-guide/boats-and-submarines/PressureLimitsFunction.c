@@ -73,13 +73,11 @@ int main() {
   krpc_list_string_t over_limit = KRPC_NULL_LIST;
   pb_istream_t stream = pb_istream_from_buffer(data.data, data.size);
   krpc_decode_list_string(&stream, &over_limit);
-  KRPC_FREE_BYTES(data);
+  krpc_free_bytes(&data);
   // [/docs]
-  for (size_t i = 0; i < over_limit.size; i++) {
+  for (size_t i = 0; i < over_limit.size; i++)
     printf("%s\n", over_limit.items[i].data);
-    KRPC_FREE_STRING(over_limit.items[i]);
-  }
-  KRPC_FREE_LIST(over_limit);
+  krpc_free_list_string(&over_limit);
 
   krpc_disconnect(conn);
 }

@@ -43,7 +43,7 @@ int main() {
   int32_t result;
   pb_istream_t stream = pb_istream_from_buffer(data.data, data.size);
   krpc_decode_int32(&stream, &result);
-  KRPC_FREE_BYTES(data);
+  krpc_free_bytes(&data);
   printf("%d\n", (int)result);
 
   krpc_disconnect(conn);

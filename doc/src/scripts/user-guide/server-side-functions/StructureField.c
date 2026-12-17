@@ -24,6 +24,6 @@ int main() {
       conn, &expr, value, KRPC_FIELD_SPACECENTER_COMMNODE_NAME);
   // [/docs]
 
-  KRPC_FREE_LIST(control_path);
+  krpc_free_list_object(&control_path);
   krpc_disconnect(conn);
 }

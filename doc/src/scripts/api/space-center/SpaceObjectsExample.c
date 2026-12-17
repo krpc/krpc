@@ -20,9 +20,9 @@ int main() {
       krpc_string_t name = KRPC_STRING_NULL;
       krpc_SpaceCenter_Vessel_Name(conn, &name, vessels.items[i]);
       printf("Tracking %s\n", name.data);
-      KRPC_FREE_STRING(name);
+      krpc_free_string(&name);
     }
   }
-  KRPC_FREE_LIST(vessels);
+  krpc_free_list_object(&vessels);
   krpc_disconnect(conn);
 }

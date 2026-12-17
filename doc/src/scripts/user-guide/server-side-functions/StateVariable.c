@@ -47,7 +47,7 @@ int main() {
     int32_t runs;
     pb_istream_t stream = pb_istream_from_buffer(data.data, data.size);
     krpc_decode_int32(&stream, &runs);
-    KRPC_FREE_BYTES(data);
+    krpc_free_bytes(&data);
     printf("Runs with the engines firing: %d\n", (int)runs);
   }
   // [/docs]

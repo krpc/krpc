@@ -297,13 +297,14 @@ pointer for the result if it has one, then its arguments. It returns a :type:`kr
 A procedure that returns a string, bytes or a collection allocates memory for it on the heap,
 unless a string or bytes go into a buffer of yours. Initialize a string to
 :macro:`KRPC_STRING_NULL`, bytes to :macro:`KRPC_BYTES_NULL` and a collection to
-:macro:`KRPC_NULL_LIST`, :macro:`KRPC_NULL_SET` or :macro:`KRPC_NULL_DICTIONARY` before the
-first call. A later call into the same variable reuses or frees the memory it holds. The values
-inside a collection or a nullable value are decoded anew, so free the strings and collections
-they hold before the next call. Free it with :macro:`KRPC_FREE_STRING`,
-:macro:`KRPC_FREE_BYTES`, :macro:`KRPC_FREE_LIST`, :macro:`KRPC_FREE_SET` or
-:macro:`KRPC_FREE_DICTIONARY` when you are done with it. Free the strings and collections a
-collection holds before freeing the collection. Free it after a failed call too, as a call that
+:macro:`KRPC_NULL_LIST`, :macro:`KRPC_NULL_SET` or :macro:`KRPC_NULL_DICTIONARY`, and zero
+a tuple or structure, before the first call. A later call into the same variable reuses or frees
+the memory it holds, including the values inside it.
+
+Free a value with :func:`krpc_free_string`, :func:`krpc_free_bytes`, or the free function of its
+type when you are done with it. Each collection, tuple, structure and nullable type has one, named for the
+type, such as ``krpc_free_list_string`` for a ``krpc_list_string_t``. It also frees the
+strings and collections the value holds. Free a value after a failed call too, as a call that
 fails part way through decoding a collection leaves what it decoded.
 
 Handling Errors
@@ -777,7 +778,7 @@ Client API Reference
    string into it allocates the string on the heap, and leaves the borrowed string alone. A null
    pointer gives a string that fails with :macro:`KRPC_ERROR_ARGUMENT` when passed.
 
-.. macro:: KRPC_FREE_STRING(s)
+.. function:: void krpc_free_string(krpc_string_t * value)
 
    Empties a string, and frees its data when the library allocated it. A buffer of yours is
    kept.
@@ -804,7 +805,7 @@ Client API Reference
 
    A byte array over an existing buffer of *size* bytes, used as with :macro:`KRPC_BYTES`.
 
-.. macro:: KRPC_FREE_BYTES(b)
+.. function:: void krpc_free_bytes(krpc_bytes_t * value)
 
    Empties a byte array, and frees its data when the library allocated it. A buffer of yours is
    kept.
@@ -813,13 +814,8 @@ Client API Reference
 
    An empty list. Initialize a list to it before a procedure returns into it.
    :macro:`KRPC_NULL_SET` and :macro:`KRPC_NULL_DICTIONARY` do the same for a set and a
-   dictionary.
-
-.. macro:: KRPC_FREE_LIST(l)
-
-   Frees the items of a list, and empties it. The memory the items hold, such as strings, is not
-   freed. :macro:`KRPC_FREE_SET` and :macro:`KRPC_FREE_DICTIONARY` do the same for a set and a
-   dictionary.
+   dictionary. Free a collection with the free function of its type, such as
+   ``krpc_free_list_string`` for a ``krpc_list_string_t``.
 
 .. function:: void * krpc_malloc(size_t size)
 

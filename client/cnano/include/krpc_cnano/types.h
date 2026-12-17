@@ -22,13 +22,8 @@ struct krpc_bytes_s {
   krpc_bytes_t name = {(size), (krpc_buffer_##name), (size), false};
 #define KRPC_BYTES_FROM_BUFFER(buffer, size) {(size), (buffer), (size), false}
 #define KRPC_BYTES_NULL {0, NULL, 0, false}
-#define KRPC_FREE_BYTES(b)                         \
-  {                                                \
-    if (b.owned) krpc_free(b.data);                \
-    if (b.owned || b.capacity == 0) b.data = NULL; \
-    b.owned = false;                               \
-    b.size = 0;                                    \
-  }
+// Empties bytes, and frees their data when the library allocated it
+void krpc_free_bytes(krpc_bytes_t* value);
 
 typedef struct krpc_string_s krpc_string_t;
 struct krpc_string_s {
@@ -55,19 +50,8 @@ struct krpc_string_s {
 #define KRPC_STR(literal) \
   ((krpc_string_t){sizeof("" literal "") - 1, (char*)("" literal ""), 0, false})
 #endif
-#define KRPC_FREE_STRING(s)      \
-  {                              \
-    if (s.owned) {               \
-      krpc_free(s.data);         \
-      s.data = NULL;             \
-    } else if (s.capacity > 0) { \
-      s.data[0] = 0;             \
-    } else {                     \
-      s.data = NULL;             \
-    }                            \
-    s.owned = false;             \
-    s.size = 0;                  \
-  }
+// Empties a string, and frees its data when the library allocated it
+void krpc_free_string(krpc_string_t* value);
 
 static inline krpc_string_t krpc_string_from_cstr(const char* value) {
   // A null pointer gives a size with no data, which the encoder rejects
@@ -81,28 +65,10 @@ typedef uint64_t krpc_object_t;
 typedef int krpc_enum_t;
 
 #define KRPC_NULL_LIST {0, NULL}
-#define KRPC_FREE_LIST(l)      \
-  {                            \
-    krpc_free((void*)l.items); \
-    l.items = NULL;            \
-    l.size = 0;                \
-  }
 
 #define KRPC_NULL_SET {0, NULL}
-#define KRPC_FREE_SET(s)       \
-  {                            \
-    krpc_free((void*)s.items); \
-    s.items = NULL;            \
-    s.size = 0;                \
-  }
 
 #define KRPC_NULL_DICTIONARY {0, NULL}
-#define KRPC_FREE_DICTIONARY(d) \
-  {                             \
-    krpc_free(d.entries);       \
-    d.entries = NULL;           \
-    d.size = 0;                 \
-  }
 
 #ifdef __cplusplus
 }  // extern "C"

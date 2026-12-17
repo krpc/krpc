@@ -46,7 +46,7 @@ int main() {
   krpc_SpaceCenter_Control_set_Throttle(conn, control, 0);
   krpc_SpaceCenter_AutoPilot_set_Engaged(conn, auto_pilot, false);
   printf("%s reached 10 km\n", name.data);
-  KRPC_FREE_STRING(name);
+  krpc_free_string(&name);
 
   krpc_disconnect(conn);
 }
