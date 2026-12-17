@@ -585,6 +585,7 @@ CLIENT = [
         "client/ConnectingSerial",
         "client/ConnectingTcp",
         "client/FlagsFunction",
+        "client/Memory",
         "client/Imports",
         "client/NotLoadedStream",
         "client/NullValues",

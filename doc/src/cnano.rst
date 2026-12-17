@@ -294,18 +294,8 @@ Each service has a header, such as ``krpc_cnano/services/space_center.h`` for th
 </cnano/api/space-center>` service. Each procedure is a function that takes the connection, then a
 pointer for the result if it has one, then its arguments. It returns a :type:`krpc_error_t`.
 
-A procedure that returns a string, bytes or a collection allocates memory for it on the heap,
-unless a string or bytes go into a buffer of yours. Initialize a string to
-:macro:`KRPC_STRING_NULL`, bytes to :macro:`KRPC_BYTES_NULL` and a collection to
-:macro:`KRPC_NULL_LIST`, :macro:`KRPC_NULL_SET` or :macro:`KRPC_NULL_DICTIONARY`, and zero
-a tuple or structure, before the first call. A later call into the same variable reuses or frees
-the memory it holds, including the values inside it.
-
-Free a value with :func:`krpc_free_string`, :func:`krpc_free_bytes`, or the free function of its
-type when you are done with it. Each collection, tuple, structure and nullable type has one, named for the
-type, such as ``krpc_free_list_string`` for a ``krpc_list_string_t``. It also frees the
-strings and collections the value holds. Free a value after a failed call too, as a call that
-fails part way through decoding a collection leaves what it decoded.
+A procedure that returns a string, bytes or a collection can allocate memory for it, which you
+free as :ref:`cnano-client-memory` describes.
 
 Handling Errors
 ---------------
@@ -348,34 +338,83 @@ assertion or call a handler on each error from a procedure. The functions that o
 Values
 ------
 
-Procedures take and return C values, such as ``int32_t``, :type:`krpc_string_t` and
-:type:`krpc_bytes_t`. A collection is a generated ``struct``, such as ``krpc_list_string_t``. A
-null argument is ``NULL``, and a result that can be null comes with a ``bool`` the call sets. A
-null result also empties the variable, and frees the memory it holds. The services also define
-their own types:
+Each type in the API maps to a C type:
 
-* A class is a remote object, described below.
-* A structure is a generated ``struct``.
-* An enumeration is a ``typedef enum``.
+.. list-table::
+   :header-rows: 1
+
+   * - Type in the API
+     - C type
+   * - Number or boolean
+     - ``int32_t``, ``uint32_t``, ``int64_t``, ``uint64_t``, ``float``, ``double`` or ``bool``
+   * - String
+     - :type:`krpc_string_t`
+   * - Bytes
+     - :type:`krpc_bytes_t`
+   * - List, set, dictionary or tuple
+     - A generated ``struct``, such as ``krpc_list_string_t``
+   * - Class
+     - A remote object, described in :ref:`cnano-client-remote-objects`
+   * - Structure
+     - A generated ``struct``
+   * - Enumeration
+     - A ``typedef enum``
 
 Strings
 ^^^^^^^
 
-A string is a :type:`krpc_string_t`, which holds its length in ``size`` beside the characters
-in ``data``. A procedure returns a string into a buffer you declare with :macro:`KRPC_STRING`,
-which uses no heap memory. An argument sends ``size`` characters, so it can point into a longer
-string:
+A string is a :type:`krpc_string_t`. It holds the length of the string in ``size``, and the
+characters in ``data``:
 
 .. literalinclude:: /scripts/cnano/Strings.c
    :start-after: [docs]
    :end-before: [/docs]
    :dedent:
 
-A returned string ends with a terminator, so ``data`` works with ``printf``. A value too long
-for the buffer fails with :macro:`KRPC_ERROR_BUFFER_TOO_SMALL`, and leaves the buffer empty. The
-``needed_size`` of :func:`krpc_get_error_info` gives the length the value needs.
-:macro:`KRPC_STR` makes an argument from a literal, and :func:`krpc_string_from_cstr` from a
-null-terminated string.
+To pass a string as an argument:
+
+* :macro:`KRPC_STR` makes a string from a literal.
+* :func:`krpc_string_from_cstr` makes one from a null-terminated string.
+* A string you fill in yourself can point into a longer string. The call sends only ``size``
+  characters.
+
+To receive a string from a procedure, declare it with :macro:`KRPC_STRING`. The macro declares a
+buffer on the stack, and the procedure writes the string into it. The string ends with a
+terminator, so ``data`` works with ``printf``.
+
+A string too long for the buffer fails with :macro:`KRPC_ERROR_BUFFER_TOO_SMALL`, and the buffer
+is left empty. The ``needed_size`` of :func:`krpc_get_error_info` gives the length the string
+needs. Without a buffer, a procedure puts the string on the heap, as :ref:`cnano-client-memory`
+describes.
+
+Bytes
+^^^^^
+
+Bytes are a :type:`krpc_bytes_t`, with the same fields as a string. :macro:`KRPC_BYTES` declares
+a buffer for them. Returned bytes have no terminator.
+
+Collections
+^^^^^^^^^^^
+
+A list, set, dictionary or tuple is a generated ``struct``, named for the types it holds. A list
+of strings is a ``krpc_list_string_t``, with the number of items in ``size`` and the items in
+``items``:
+
+.. code-block:: c
+
+   for (size_t i = 0; i < names.size; i++)
+     printf("%s\n", names.items[i].data);
+
+A set has the same fields. A dictionary holds ``entries``, each with a ``key`` and a ``value``.
+A tuple has one member per item, named ``e0``, ``e1`` and so on. A procedure always puts a
+collection on the heap.
+
+Null Values
+^^^^^^^^^^^
+
+Some arguments and results can be null. Pass ``NULL`` for a null argument. A result that can be
+null comes with a ``bool`` that the call sets to whether the result is null. A null result also
+empties the variable.
 
 .. _cnano-client-flags:
 
@@ -389,6 +428,41 @@ its values. You combine values with ``|``, and test for one with ``&``:
    :start-after: [docs]
    :end-before: [/docs]
    :dedent:
+
+.. _cnano-client-memory:
+
+Memory
+------
+
+A procedure allocates heap memory for a collection, string or bytes, unless you give it a
+pre-allocated buffer. The following lists the craft saved in the VAB and the SPH, then frees the list:
+
+.. literalinclude:: /scripts/cnano/Memory.c
+   :start-after: [docs]
+   :end-before: [/docs]
+   :dedent:
+
+A variable that receives a value on the heap goes through three steps:
+
+* **Before the first call**, initialize it. Set a string to :macro:`KRPC_STRING_NULL`, bytes to
+  :macro:`KRPC_BYTES_NULL`, and a collection to :macro:`KRPC_NULL_LIST`, :macro:`KRPC_NULL_SET`
+  or :macro:`KRPC_NULL_DICTIONARY`. Set a tuple or structure to zero.
+* **Between calls**, leave it as it is. Each call cleans up the value of the previous call, so
+  you can call a procedure in a loop without freeing in between.
+* **When you are done**, free it. :func:`krpc_free_string` frees a string, and
+  :func:`krpc_free_bytes` frees bytes. Every other type has a free function named for it, such as
+  ``krpc_free_list_string`` for a ``krpc_list_string_t``. The function also frees the values
+  inside the variable.
+
+Free the variable after a failed call too. A call that fails part way through a collection keeps
+the items it decoded.
+
+The library frees only memory it allocated. A buffer of yours keeps its data, as does a string
+from :macro:`KRPC_STR` or :func:`krpc_string_from_cstr`. The library allocates through
+:func:`krpc_malloc`, which the :ref:`compilation options <cnano-client-compilation-options>` let
+you replace.
+
+.. _cnano-client-remote-objects:
 
 Remote Objects
 --------------
@@ -745,10 +819,6 @@ Client API Reference
 
    The null object.
 
-.. function:: void krpc_free(void * ptr)
-
-   Frees memory allocated on the heap.
-
 .. type:: krpc_string_t
 
    A string, with the fields ``size_t size``, ``char * data``, ``size_t capacity`` and
@@ -837,6 +907,11 @@ Client API Reference
    Grows the array *ptr* from *num* to *num* + *inc* elements of *size* bytes, and zeroes the new
    elements. *inc* must be greater than zero. Returns ``NULL`` if the allocation fails, which
    leaves *ptr* as it was.
+
+.. function:: void krpc_free(void * ptr)
+
+   Frees memory from :func:`krpc_malloc`, :func:`krpc_calloc` or :func:`krpc_recalloc`. Free a
+   value a procedure returned with the free function of its type instead.
 
 .. function:: krpc_error_t krpc_read(krpc_connection_t connection, uint8_t * buf, size_t count)
 

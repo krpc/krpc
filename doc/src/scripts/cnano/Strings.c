@@ -12,8 +12,12 @@ int main() {
   // [docs]
   // Receive the vessel's name into a buffer on the stack
   KRPC_STRING(name, 32);
-  if (krpc_SpaceCenter_Vessel_Name(conn, &name, vessel) == KRPC_OK)
+  krpc_error_t error = krpc_SpaceCenter_Vessel_Name(conn, &name, vessel);
+  if (error == KRPC_OK)
     printf("%s, %zu characters\n", name.data, name.size);
+  else if (error == KRPC_ERROR_BUFFER_TOO_SMALL)
+    printf("The name needs %zu characters\n",
+           krpc_get_error_info()->needed_size);
 
   // Rename the vessel to the first word of its name, without copying it
   krpc_string_t word = {strcspn(name.data, " "), name.data, 0};
