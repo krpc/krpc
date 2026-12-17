@@ -35,7 +35,6 @@ before the service header:
 .. code-block:: c
 
    #include <stdio.h>
-   #include <stdlib.h>
    #include <krpc_cnano.h>
    #include <krpc_cnano/services/ksa.h>
 
@@ -45,10 +44,10 @@ before the service header:
 
    krpc_KSA_Vehicle_t vehicle;
    krpc_KSA_ActiveVehicle(conn, &vehicle);
-   char * name = NULL;
+   krpc_string_t name = KRPC_STRING_NULL;
    krpc_KSA_Vehicle_Name(conn, &name, vehicle);
-   printf("%s\n", name);
-   free(name);
+   printf("%s\n", name.data);
+   krpc_free_string(&name);
 
 The `kRPC C-nano client guide <https://krpc.github.io/krpc/@KRPC_VERSION@/cnano.html>`_ covers the build options and the
 client's other features.

@@ -18,10 +18,10 @@ int main() {
   bool has_ocean;
   krpc_SpaceCenter_CelestialBody_HasOcean(conn, &has_ocean, body);
   if (!has_ocean) {
-    char* name = NULL;
+    krpc_string_t name = KRPC_STRING_NULL;
     krpc_SpaceCenter_CelestialBody_Name(conn, &name, body);
-    fprintf(stderr, "%s has no ocean\n", name);
-    krpc_free(name);
+    fprintf(stderr, "%s has no ocean\n", name.data);
+    krpc_free_string(&name);
     krpc_disconnect(conn);
     return 1;
   }

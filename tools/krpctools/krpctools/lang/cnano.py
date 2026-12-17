@@ -25,13 +25,14 @@ LIBRARY_PREFIXES = frozenset(
         "CAUSE",
         "CUSTOM",
         "DEPRECATED",
+        "DICTIONARY",
         "ERROR",
         "EXCEPTION",
         "FAIL",
         "FAILURES",
-        "FREE",
         "HAS",
         "IS",
+        "LIST",
         "MUTE",
         "NO",
         "NULL",
@@ -45,6 +46,7 @@ LIBRARY_PREFIXES = frozenset(
         "SEND",
         "SET",
         "SIZE",
+        "STRING",
         "TRANSPORT",
     ]
 )
@@ -165,7 +167,7 @@ class CnanoLanguage(Language):
         Type.UINT32: "uint32_t",
         Type.UINT64: "uint64_t",
         Type.BOOL: "bool",
-        Type.STRING: "char *",
+        Type.STRING: "krpc_string_t",
         Type.BYTES: "krpc_bytes_t",
     }
 
@@ -335,15 +337,11 @@ class CnanoLanguage(Language):
     @staticmethod
     def passes_null_by_pointer(typ):
         """Whether a nullable parameter of the type is passed as a pointer, which is NULL for
-        null. A scalar or enumeration has no null value of its own. A string or collection
-        is a pointer already, and a class is KRPC_NULL."""
+        null. A value type or enumeration has no null value of its own. A collection is a
+        pointer already, and a class is KRPC_NULL."""
         if not typ.nullable:
             return False
-        if isinstance(typ, EnumerationType):
-            return True
-        if isinstance(typ, ValueType):
-            return typ.protobuf_type.code != Type.STRING
-        return False
+        return isinstance(typ, (EnumerationType, ValueType))
 
     @staticmethod
     def returns_null_flag(typ):

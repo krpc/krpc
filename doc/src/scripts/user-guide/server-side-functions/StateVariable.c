@@ -16,7 +16,8 @@ int main() {
   // updates = 0, kept from one evaluation to the next
   krpc_KRPC_Expression_t zero, updates;
   krpc_KRPC_Expression_ConstantInt(conn, &zero, 0);
-  krpc_KRPC_Expression_StateVariable(conn, &updates, "updates", zero);
+  krpc_KRPC_Expression_StateVariable(conn, &updates, KRPC_STR("updates"),
+                                     zero);
 
   // if (vessel.thrust > 0) updates++;
   krpc_schema_ProcedureCall thrust_call;
@@ -46,7 +47,7 @@ int main() {
     int32_t runs;
     pb_istream_t stream = pb_istream_from_buffer(data.data, data.size);
     krpc_decode_int32(&stream, &runs);
-    KRPC_FREE_BYTES(data);
+    krpc_free_bytes(&data);
     printf("Runs with the engines firing: %d\n", (int)runs);
   }
   // [/docs]

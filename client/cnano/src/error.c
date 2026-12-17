@@ -41,7 +41,7 @@ const char* krpc_get_error(krpc_error_t error) {
 
 #ifndef KRPC_ERROR_CODES_ONLY
 
-krpc_error_info_t krpc_last_error = {KRPC_OK, KRPC_NO_CAUSE, 0, 0, -1, -1};
+krpc_error_info_t krpc_last_error = {KRPC_OK, KRPC_NO_CAUSE, 0, 0, -1, -1, 0};
 
 const krpc_error_info_t* krpc_get_error_info(void) { return &krpc_last_error; }
 
@@ -121,6 +121,7 @@ krpc_error_t krpc_fail(krpc_error_t code, const char* message, krpc_error_t caus
   krpc_last_error.exception = 0;
   krpc_last_error.status = -1;
   krpc_last_error.reason = -1;
+  krpc_last_error.needed_size = 0;
 #else
   (void)cause;
 #endif

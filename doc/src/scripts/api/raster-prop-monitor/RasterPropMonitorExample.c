@@ -18,10 +18,10 @@ int main() {
   krpc_RasterPropMonitor_Monitor_Display(conn, &display, monitor);
 
   // Raster Prop Monitor formats the SAS variable, and keeps it up to date
-  krpc_RasterPropMonitor_Display_set_Text(conn, display,
-                                          "SAS: {0:ON;OFF;OFF} $&$ SAS");
+  krpc_RasterPropMonitor_Display_set_Text(
+      conn, display, KRPC_STR("SAS: {0:ON;OFF;OFF} $&$ SAS"));
 
   // A press of the NAV button shows the page
-  krpc_RasterPropMonitor_Monitor_CaptureButton(conn, monitor, "buttonR1",
-                                               "krpc");
+  krpc_RasterPropMonitor_Monitor_CaptureButton(
+      conn, monitor, KRPC_STR("buttonR1"), KRPC_STR("krpc"));
 }

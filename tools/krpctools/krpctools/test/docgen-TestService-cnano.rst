@@ -18,7 +18,7 @@ Service documentation string.
 
 
 
-.. function:: krpc_error_t krpc_TestService_AddMultipleValues(krpc_connection_t connection, char * * returnValue, float x, int32_t y, int64_t z)
+.. function:: krpc_error_t krpc_TestService_AddMultipleValues(krpc_connection_t connection, krpc_string_t * returnValue, float x, int32_t y, int64_t z)
 
 
 
@@ -33,7 +33,7 @@ Service documentation string.
 
 
 
-.. function:: krpc_error_t krpc_TestService_AddToObjectDictionary(krpc_connection_t connection, krpc_dictionary_string_object_t * returnValue, const krpc_dictionary_string_object_t * d, const char * key)
+.. function:: krpc_error_t krpc_TestService_AddToObjectDictionary(krpc_connection_t connection, krpc_dictionary_string_object_t * returnValue, const krpc_dictionary_string_object_t * d, krpc_string_t key)
 
 
 
@@ -47,7 +47,7 @@ Service documentation string.
 
 
 
-.. function:: krpc_error_t krpc_TestService_AddToObjectList(krpc_connection_t connection, krpc_list_object_t * returnValue, const krpc_list_object_t * l, const char * value)
+.. function:: krpc_error_t krpc_TestService_AddToObjectList(krpc_connection_t connection, krpc_list_object_t * returnValue, const krpc_list_object_t * l, krpc_string_t value)
 
 
 
@@ -61,7 +61,7 @@ Service documentation string.
 
 
 
-.. function:: krpc_error_t krpc_TestService_AddToObjectSet(krpc_connection_t connection, krpc_set_object_t * returnValue, const krpc_set_object_t * h, const char * value)
+.. function:: krpc_error_t krpc_TestService_AddToObjectSet(krpc_connection_t connection, krpc_set_object_t * returnValue, const krpc_set_object_t * h, krpc_string_t value)
 
 
 
@@ -90,7 +90,7 @@ Service documentation string.
 
 
 
-.. function:: krpc_error_t krpc_TestService_BoolToString(krpc_connection_t connection, char * * returnValue, bool value)
+.. function:: krpc_error_t krpc_TestService_BoolToString(krpc_connection_t connection, krpc_string_t * returnValue, bool value)
 
 
 
@@ -116,7 +116,7 @@ Service documentation string.
 
 
 
-.. function:: krpc_error_t krpc_TestService_BytesToHexString(krpc_connection_t connection, char * * returnValue, krpc_bytes_t value)
+.. function:: krpc_error_t krpc_TestService_BytesToHexString(krpc_connection_t connection, krpc_string_t * returnValue, krpc_bytes_t value)
 
 
 
@@ -159,7 +159,7 @@ Service documentation string.
 
 
 
-.. function:: krpc_error_t krpc_TestService_Counter(krpc_connection_t connection, int32_t * returnValue, const char * id, int32_t divisor)
+.. function:: krpc_error_t krpc_TestService_Counter(krpc_connection_t connection, int32_t * returnValue, krpc_string_t id, int32_t divisor)
 
 
 
@@ -173,7 +173,7 @@ Service documentation string.
 
 
 
-.. function:: krpc_error_t krpc_TestService_CounterStruct(krpc_connection_t connection, krpc_TestService_TestStruct_t * returnValue, const char * id)
+.. function:: krpc_error_t krpc_TestService_CounterStruct(krpc_connection_t connection, krpc_TestService_TestStruct_t * returnValue, krpc_string_t id)
 
    Returns a struct whose IntField counts the number of times it has been called,
    so that a stream on it changes on every update.
@@ -187,7 +187,7 @@ Service documentation string.
 
 
 
-.. function:: krpc_error_t krpc_TestService_CreateCircle(krpc_connection_t connection, krpc_TestService_Circle_t * returnValue, const char * name, double radius)
+.. function:: krpc_error_t krpc_TestService_CreateCircle(krpc_connection_t connection, krpc_TestService_Circle_t * returnValue, krpc_string_t name, double radius)
 
    A new circle.
 
@@ -213,7 +213,7 @@ Service documentation string.
 
 
 
-.. function:: krpc_error_t krpc_TestService_CreateObject(krpc_connection_t connection, krpc_TestService_Object_t * returnValue, const char * name)
+.. function:: krpc_error_t krpc_TestService_CreateObject(krpc_connection_t connection, krpc_TestService_Object_t * returnValue, krpc_string_t name)
 
    A new object of the class named Object.
 
@@ -227,7 +227,7 @@ Service documentation string.
 
 
 
-.. function:: krpc_error_t krpc_TestService_CreateTestObject(krpc_connection_t connection, krpc_TestService_TestClass_t * returnValue, const char * value)
+.. function:: krpc_error_t krpc_TestService_CreateTestObject(krpc_connection_t connection, krpc_TestService_TestClass_t * returnValue, krpc_string_t value)
 
 
 
@@ -240,7 +240,7 @@ Service documentation string.
 
 
 
-.. function:: krpc_error_t krpc_TestService_CreateTriangle(krpc_connection_t connection, krpc_TestService_Triangle_t * returnValue, const char * name)
+.. function:: krpc_error_t krpc_TestService_CreateTriangle(krpc_connection_t connection, krpc_TestService_Triangle_t * returnValue, krpc_string_t name)
 
    A new triangle.
 
@@ -267,7 +267,7 @@ Service documentation string.
 
 
 
-.. function:: krpc_error_t krpc_TestService_DeprecatedProcedure(krpc_connection_t connection, char * * returnValue, float value)
+.. function:: krpc_error_t krpc_TestService_DeprecatedProcedure(krpc_connection_t connection, krpc_string_t * returnValue, float value)
 
    .. warning:: Deprecated. Use :func:`krpc_TestService_FloatToString` instead.
 
@@ -282,7 +282,7 @@ Service documentation string.
 
 
 
-.. function:: krpc_error_t krpc_TestService_DeprecatedProcedureNoMessage(krpc_connection_t connection, char * * returnValue, float value)
+.. function:: krpc_error_t krpc_TestService_DeprecatedProcedureNoMessage(krpc_connection_t connection, krpc_string_t * returnValue, float value)
 
    .. warning:: Deprecated.
 
@@ -297,8 +297,8 @@ Service documentation string.
 
 
 
-.. function:: krpc_error_t krpc_TestService_DeprecatedProperty(krpc_connection_t connection, char * * returnValue)
-.. function:: krpc_error_t krpc_TestService_set_DeprecatedProperty(krpc_connection_t connection, const char * value)
+.. function:: krpc_error_t krpc_TestService_DeprecatedProperty(krpc_connection_t connection, krpc_string_t * returnValue)
+.. function:: krpc_error_t krpc_TestService_set_DeprecatedProperty(krpc_connection_t connection, krpc_string_t value)
 
    .. warning:: Deprecated. Use :func:`krpc_TestService_StringProperty` instead.
 
@@ -333,7 +333,7 @@ Service documentation string.
 
 
 
-.. function:: krpc_error_t krpc_TestService_DescribeShape(krpc_connection_t connection, char * * returnValue, krpc_TestService_Shape_t shape)
+.. function:: krpc_error_t krpc_TestService_DescribeShape(krpc_connection_t connection, krpc_string_t * returnValue, krpc_TestService_Shape_t shape)
 
    The description of a shape.
 
@@ -376,7 +376,7 @@ Service documentation string.
 
 
 
-.. function:: krpc_error_t krpc_TestService_DoubleToString(krpc_connection_t connection, char * * returnValue, double value)
+.. function:: krpc_error_t krpc_TestService_DoubleToString(krpc_connection_t connection, krpc_string_t * returnValue, double value)
 
 
 
@@ -389,7 +389,7 @@ Service documentation string.
 
 
 
-.. function:: krpc_error_t krpc_TestService_DumpExpressionTree(krpc_connection_t connection, char * * returnValue, krpc_KRPC_Expression_t expression)
+.. function:: krpc_error_t krpc_TestService_DumpExpressionTree(krpc_connection_t connection, krpc_string_t * returnValue, krpc_KRPC_Expression_t expression)
 
    The expression tree of a function, as text.
 
@@ -637,7 +637,7 @@ Service documentation string.
 
 
 
-.. function:: krpc_error_t krpc_TestService_EchoNullableString(krpc_connection_t connection, char * * returnValue, bool * returnValueIsNull, const char * value)
+.. function:: krpc_error_t krpc_TestService_EchoNullableString(krpc_connection_t connection, krpc_string_t * returnValue, bool * returnValueIsNull, const krpc_string_t * value)
 
 
 
@@ -819,7 +819,7 @@ Service documentation string.
 
 
 
-.. function:: krpc_error_t krpc_TestService_EnumToString(krpc_connection_t connection, char * * returnValue, krpc_TestService_TestEnum_t x)
+.. function:: krpc_error_t krpc_TestService_EnumToString(krpc_connection_t connection, krpc_string_t * returnValue, krpc_TestService_TestEnum_t x)
 
 
 
@@ -917,7 +917,7 @@ Service documentation string.
 
 
 
-.. function:: krpc_error_t krpc_TestService_FloatToString(krpc_connection_t connection, char * * returnValue, float value)
+.. function:: krpc_error_t krpc_TestService_FloatToString(krpc_connection_t connection, krpc_string_t * returnValue, float value)
 
    Procedure documentation string.
 
@@ -930,7 +930,7 @@ Service documentation string.
 
 
 
-.. function:: krpc_error_t krpc_TestService_HexStringToBytes(krpc_connection_t connection, krpc_bytes_t * returnValue, const char * value)
+.. function:: krpc_error_t krpc_TestService_HexStringToBytes(krpc_connection_t connection, krpc_bytes_t * returnValue, krpc_string_t value)
 
 
 
@@ -1035,7 +1035,7 @@ Service documentation string.
 
 
 
-.. function:: krpc_error_t krpc_TestService_Int32ToString(krpc_connection_t connection, char * * returnValue, int32_t value)
+.. function:: krpc_error_t krpc_TestService_Int32ToString(krpc_connection_t connection, krpc_string_t * returnValue, int32_t value)
 
 
 
@@ -1062,7 +1062,7 @@ Service documentation string.
 
 
 
-.. function:: krpc_error_t krpc_TestService_Int64ToString(krpc_connection_t connection, char * * returnValue, int64_t value)
+.. function:: krpc_error_t krpc_TestService_Int64ToString(krpc_connection_t connection, krpc_string_t * returnValue, int64_t value)
 
 
 
@@ -1101,7 +1101,7 @@ Service documentation string.
 
 
 
-.. function:: krpc_error_t krpc_TestService_JoinWithAtSign(krpc_connection_t connection, char * * returnValue, const char * firstValue, const char * from)
+.. function:: krpc_error_t krpc_TestService_JoinWithAtSign(krpc_connection_t connection, krpc_string_t * returnValue, krpc_string_t firstValue, krpc_string_t from)
 
    Returns *firstValue* and *from* joined by an at
    sign, e.g. ``name@host``. The parameter names are:
@@ -1201,7 +1201,7 @@ Service documentation string.
 
 
 
-.. function:: krpc_error_t krpc_TestService_NullDefault(krpc_connection_t connection, char * * returnValue, krpc_TestService_TestClass_t obj)
+.. function:: krpc_error_t krpc_TestService_NullDefault(krpc_connection_t connection, krpc_string_t * returnValue, krpc_TestService_TestClass_t obj)
 
 
 
@@ -1263,7 +1263,7 @@ Service documentation string.
 
 
 
-.. function:: krpc_error_t krpc_TestService_OptionalArguments(krpc_connection_t connection, char * * returnValue, const char * x, const char * y, const char * z, krpc_TestService_TestClass_t obj)
+.. function:: krpc_error_t krpc_TestService_OptionalArguments(krpc_connection_t connection, krpc_string_t * returnValue, krpc_string_t x, krpc_string_t y, krpc_string_t z, krpc_TestService_TestClass_t obj)
 
 
 
@@ -1427,7 +1427,7 @@ Service documentation string.
 
 
 
-.. function:: krpc_error_t krpc_TestService_StringDefault(krpc_connection_t connection, char * * returnValue, const char * x)
+.. function:: krpc_error_t krpc_TestService_StringDefault(krpc_connection_t connection, krpc_string_t * returnValue, krpc_string_t x)
 
 
 
@@ -1440,8 +1440,8 @@ Service documentation string.
 
 
 
-.. function:: krpc_error_t krpc_TestService_StringProperty(krpc_connection_t connection, char * * returnValue)
-.. function:: krpc_error_t krpc_TestService_set_StringProperty(krpc_connection_t connection, const char * value)
+.. function:: krpc_error_t krpc_TestService_StringProperty(krpc_connection_t connection, krpc_string_t * returnValue)
+.. function:: krpc_error_t krpc_TestService_set_StringProperty(krpc_connection_t connection, krpc_string_t value)
 
    Property documentation string.
 
@@ -1450,7 +1450,7 @@ Service documentation string.
 
 
 
-.. function:: krpc_error_t krpc_TestService_set_StringPropertyPrivateGet(krpc_connection_t connection, const char * value)
+.. function:: krpc_error_t krpc_TestService_set_StringPropertyPrivateGet(krpc_connection_t connection, krpc_string_t value)
 
 
 
@@ -1459,7 +1459,7 @@ Service documentation string.
 
 
 
-.. function:: krpc_error_t krpc_TestService_StringPropertyPrivateSet(krpc_connection_t connection, char * * returnValue)
+.. function:: krpc_error_t krpc_TestService_StringPropertyPrivateSet(krpc_connection_t connection, krpc_string_t * returnValue)
 
 
 
@@ -1468,7 +1468,7 @@ Service documentation string.
 
 
 
-.. function:: krpc_error_t krpc_TestService_StringToBool(krpc_connection_t connection, bool * returnValue, const char * value)
+.. function:: krpc_error_t krpc_TestService_StringToBool(krpc_connection_t connection, bool * returnValue, krpc_string_t value)
 
 
 
@@ -1481,7 +1481,7 @@ Service documentation string.
 
 
 
-.. function:: krpc_error_t krpc_TestService_StringToDouble(krpc_connection_t connection, double * returnValue, const char * value)
+.. function:: krpc_error_t krpc_TestService_StringToDouble(krpc_connection_t connection, double * returnValue, krpc_string_t value)
 
 
 
@@ -1494,7 +1494,7 @@ Service documentation string.
 
 
 
-.. function:: krpc_error_t krpc_TestService_StringToEnum(krpc_connection_t connection, krpc_TestService_TestEnum_t * returnValue, const char * value)
+.. function:: krpc_error_t krpc_TestService_StringToEnum(krpc_connection_t connection, krpc_TestService_TestEnum_t * returnValue, krpc_string_t value)
 
 
 
@@ -1507,7 +1507,7 @@ Service documentation string.
 
 
 
-.. function:: krpc_error_t krpc_TestService_StringToFloat(krpc_connection_t connection, float * returnValue, const char * value)
+.. function:: krpc_error_t krpc_TestService_StringToFloat(krpc_connection_t connection, float * returnValue, krpc_string_t value)
 
 
 
@@ -1520,7 +1520,7 @@ Service documentation string.
 
 
 
-.. function:: krpc_error_t krpc_TestService_StringToInt32(krpc_connection_t connection, int32_t * returnValue, const char * value)
+.. function:: krpc_error_t krpc_TestService_StringToInt32(krpc_connection_t connection, int32_t * returnValue, krpc_string_t value)
 
 
 
@@ -1533,7 +1533,7 @@ Service documentation string.
 
 
 
-.. function:: krpc_error_t krpc_TestService_StringToInt64(krpc_connection_t connection, int64_t * returnValue, const char * value)
+.. function:: krpc_error_t krpc_TestService_StringToInt64(krpc_connection_t connection, int64_t * returnValue, krpc_string_t value)
 
 
 
@@ -1546,7 +1546,7 @@ Service documentation string.
 
 
 
-.. function:: krpc_error_t krpc_TestService_StringToUInt32(krpc_connection_t connection, uint32_t * returnValue, const char * value)
+.. function:: krpc_error_t krpc_TestService_StringToUInt32(krpc_connection_t connection, uint32_t * returnValue, krpc_string_t value)
 
 
 
@@ -1559,7 +1559,7 @@ Service documentation string.
 
 
 
-.. function:: krpc_error_t krpc_TestService_StringToUInt64(krpc_connection_t connection, uint64_t * returnValue, const char * value)
+.. function:: krpc_error_t krpc_TestService_StringToUInt64(krpc_connection_t connection, uint64_t * returnValue, krpc_string_t value)
 
 
 
@@ -1634,7 +1634,7 @@ Service documentation string.
 
 
 
-.. function:: krpc_error_t krpc_TestService_ThrowArgumentNullException(krpc_connection_t connection, int32_t * returnValue, const char * foo)
+.. function:: krpc_error_t krpc_TestService_ThrowArgumentNullException(krpc_connection_t connection, int32_t * returnValue, krpc_string_t foo)
 
 
 
@@ -1724,7 +1724,7 @@ Service documentation string.
 
 
 
-.. function:: krpc_error_t krpc_TestService_ThrowMappedException(krpc_connection_t connection, int32_t * returnValue, const char * name)
+.. function:: krpc_error_t krpc_TestService_ThrowMappedException(krpc_connection_t connection, int32_t * returnValue, krpc_string_t name)
 
    Throws the system exception of the given name, which the server maps to the KRPC
    exception of that name.
@@ -1751,7 +1751,7 @@ Service documentation string.
 
 
 
-.. function:: krpc_error_t krpc_TestService_UInt32ToString(krpc_connection_t connection, char * * returnValue, uint32_t value)
+.. function:: krpc_error_t krpc_TestService_UInt32ToString(krpc_connection_t connection, krpc_string_t * returnValue, uint32_t value)
 
 
 
@@ -1764,7 +1764,7 @@ Service documentation string.
 
 
 
-.. function:: krpc_error_t krpc_TestService_UInt64ToString(krpc_connection_t connection, char * * returnValue, uint64_t value)
+.. function:: krpc_error_t krpc_TestService_UInt64ToString(krpc_connection_t connection, krpc_string_t * returnValue, uint64_t value)
 
 
 
@@ -1858,7 +1858,7 @@ Service documentation string.
 
    
 
-   .. function:: krpc_error_t krpc_TestService_Circle_Describe(krpc_connection_t connection, char * * returnValue, krpc_TestService_Circle_t instance)
+   .. function:: krpc_error_t krpc_TestService_Circle_Describe(krpc_connection_t connection, krpc_string_t * returnValue, krpc_TestService_Circle_t instance)
 
       A description of the shape.
 
@@ -1867,7 +1867,7 @@ Service documentation string.
 
    
 
-   .. function:: krpc_error_t krpc_TestService_Circle_DescribeCall(krpc_connection_t connection, char * * returnValue, krpc_TestService_Circle_t instance)
+   .. function:: krpc_error_t krpc_TestService_Circle_DescribeCall(krpc_connection_t connection, krpc_string_t * returnValue, krpc_TestService_Circle_t instance)
 
       The description of the circle, named as the C++ call helper of the method of
       the base class, which is named apart from it.
@@ -1875,8 +1875,8 @@ Service documentation string.
 
    
 
-   .. function:: krpc_error_t krpc_TestService_Circle_Name(krpc_connection_t connection, char * * returnValue, krpc_TestService_Circle_t instance)
-   .. function:: krpc_error_t krpc_TestService_Circle_set_Name(krpc_connection_t connection, krpc_TestService_Circle_t instance, const char * value)
+   .. function:: krpc_error_t krpc_TestService_Circle_Name(krpc_connection_t connection, krpc_string_t * returnValue, krpc_TestService_Circle_t instance)
+   .. function:: krpc_error_t krpc_TestService_Circle_set_Name(krpc_connection_t connection, krpc_TestService_Circle_t instance, krpc_string_t value)
 
       The name of the shape.
 
@@ -1891,7 +1891,7 @@ Service documentation string.
 
    
 
-   .. function:: krpc_error_t krpc_TestService_Circle_Unit(krpc_connection_t connection, krpc_TestService_Circle_t * returnValue, const char * name)
+   .. function:: krpc_error_t krpc_TestService_Circle_Unit(krpc_connection_t connection, krpc_TestService_Circle_t * returnValue, krpc_string_t name)
 
       A new circle with a radius of one.
 
@@ -1953,7 +1953,7 @@ Service documentation string.
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_TestService_DeprecatedClass_DeprecatedMethod(krpc_connection_t connection, char * * returnValue, krpc_TestService_DeprecatedClass_t instance)
+   .. function:: krpc_error_t krpc_TestService_DeprecatedClass_DeprecatedMethod(krpc_connection_t connection, krpc_string_t * returnValue, krpc_TestService_DeprecatedClass_t instance)
 
       .. warning:: Deprecated. Use :func:`krpc_TestService_TestClass_GetValue` instead.
 
@@ -1962,21 +1962,21 @@ Service documentation string.
 
    
 
-   .. function:: krpc_error_t krpc_TestService_DeprecatedClass_InheritedMethod(krpc_connection_t connection, char * * returnValue, krpc_TestService_DeprecatedClass_t instance)
+   .. function:: krpc_error_t krpc_TestService_DeprecatedClass_InheritedMethod(krpc_connection_t connection, krpc_string_t * returnValue, krpc_TestService_DeprecatedClass_t instance)
 
       Method with no deprecation of its own documentation string.
 
 
    
 
-   .. function:: krpc_error_t krpc_TestService_DeprecatedClass_InheritedProperty(krpc_connection_t connection, char * * returnValue, krpc_TestService_DeprecatedClass_t instance)
-   .. function:: krpc_error_t krpc_TestService_DeprecatedClass_set_InheritedProperty(krpc_connection_t connection, krpc_TestService_DeprecatedClass_t instance, const char * value)
+   .. function:: krpc_error_t krpc_TestService_DeprecatedClass_InheritedProperty(krpc_connection_t connection, krpc_string_t * returnValue, krpc_TestService_DeprecatedClass_t instance)
+   .. function:: krpc_error_t krpc_TestService_DeprecatedClass_set_InheritedProperty(krpc_connection_t connection, krpc_TestService_DeprecatedClass_t instance, krpc_string_t value)
 
       Property with no deprecation of its own documentation string.
 
    
 
-   .. function:: krpc_error_t krpc_TestService_DeprecatedClass_InheritedStaticMethod(krpc_connection_t connection, char * * returnValue)
+   .. function:: krpc_error_t krpc_TestService_DeprecatedClass_InheritedStaticMethod(krpc_connection_t connection, krpc_string_t * returnValue)
 
       Static method with no deprecation of its own documentation string.
 
@@ -2226,7 +2226,7 @@ Service documentation string.
 
    
 
-   .. function:: krpc_error_t krpc_TestService_Names_ToString(krpc_connection_t connection, char * * returnValue, krpc_TestService_Names_t instance, int32_t value)
+   .. function:: krpc_error_t krpc_TestService_Names_ToString(krpc_connection_t connection, krpc_string_t * returnValue, krpc_TestService_Names_t instance, int32_t value)
 
       A method named after a method of java.lang.Object.
 
@@ -2303,7 +2303,7 @@ Service documentation string.
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_TestService_Object_Name(krpc_connection_t connection, char * * returnValue, krpc_TestService_Object_t instance)
+   .. function:: krpc_error_t krpc_TestService_Object_Name(krpc_connection_t connection, krpc_string_t * returnValue, krpc_TestService_Object_t instance)
 
       The name of the object.
 
@@ -2398,14 +2398,14 @@ Service documentation string.
 
    
 
-   .. function:: krpc_error_t krpc_TestService_Shape_Describe(krpc_connection_t connection, char * * returnValue, krpc_TestService_Shape_t instance)
+   .. function:: krpc_error_t krpc_TestService_Shape_Describe(krpc_connection_t connection, krpc_string_t * returnValue, krpc_TestService_Shape_t instance)
 
       A description of the shape.
 
 
    
 
-   .. function:: krpc_error_t krpc_TestService_Shape_KindOf(krpc_connection_t connection, char * * returnValue, krpc_TestService_Shape_t shape)
+   .. function:: krpc_error_t krpc_TestService_Shape_KindOf(krpc_connection_t connection, krpc_string_t * returnValue, krpc_TestService_Shape_t shape)
 
       The kind of a shape.
 
@@ -2415,8 +2415,8 @@ Service documentation string.
 
    
 
-   .. function:: krpc_error_t krpc_TestService_Shape_Name(krpc_connection_t connection, char * * returnValue, krpc_TestService_Shape_t instance)
-   .. function:: krpc_error_t krpc_TestService_Shape_set_Name(krpc_connection_t connection, krpc_TestService_Shape_t instance, const char * value)
+   .. function:: krpc_error_t krpc_TestService_Shape_Name(krpc_connection_t connection, krpc_string_t * returnValue, krpc_TestService_Shape_t instance)
+   .. function:: krpc_error_t krpc_TestService_Shape_set_Name(krpc_connection_t connection, krpc_TestService_Shape_t instance, krpc_string_t value)
 
       The name of the shape.
 
@@ -2462,7 +2462,7 @@ Service documentation string.
 
    
 
-   .. function:: krpc_error_t krpc_TestService_TestClass_FloatToString(krpc_connection_t connection, char * * returnValue, krpc_TestService_TestClass_t instance, float x)
+   .. function:: krpc_error_t krpc_TestService_TestClass_FloatToString(krpc_connection_t connection, krpc_string_t * returnValue, krpc_TestService_TestClass_t instance, float x)
 
 
 
@@ -2472,7 +2472,7 @@ Service documentation string.
 
    
 
-   .. function:: krpc_error_t krpc_TestService_TestClass_GetValue(krpc_connection_t connection, char * * returnValue, krpc_TestService_TestClass_t instance)
+   .. function:: krpc_error_t krpc_TestService_TestClass_GetValue(krpc_connection_t connection, krpc_string_t * returnValue, krpc_TestService_TestClass_t instance)
 
       Method documentation string.
 
@@ -2494,7 +2494,7 @@ Service documentation string.
       :returns: The other object, or ``nullptr``.
    
 
-   .. function:: krpc_error_t krpc_TestService_TestClass_ObjectToString(krpc_connection_t connection, char * * returnValue, krpc_TestService_TestClass_t instance, krpc_TestService_TestClass_t other)
+   .. function:: krpc_error_t krpc_TestService_TestClass_ObjectToString(krpc_connection_t connection, krpc_string_t * returnValue, krpc_TestService_TestClass_t instance, krpc_TestService_TestClass_t other)
 
 
 
@@ -2504,7 +2504,7 @@ Service documentation string.
 
    
 
-   .. function:: krpc_error_t krpc_TestService_TestClass_OptionalArguments(krpc_connection_t connection, char * * returnValue, krpc_TestService_TestClass_t instance, const char * x, const char * y, const char * z, krpc_TestService_TestClass_t obj)
+   .. function:: krpc_error_t krpc_TestService_TestClass_OptionalArguments(krpc_connection_t connection, krpc_string_t * returnValue, krpc_TestService_TestClass_t instance, krpc_string_t x, krpc_string_t y, krpc_string_t z, krpc_TestService_TestClass_t obj)
 
 
 
@@ -2517,7 +2517,7 @@ Service documentation string.
 
    
 
-   .. function:: krpc_error_t krpc_TestService_TestClass_StaticMethod(krpc_connection_t connection, char * * returnValue, const char * a, const char * b)
+   .. function:: krpc_error_t krpc_TestService_TestClass_StaticMethod(krpc_connection_t connection, krpc_string_t * returnValue, krpc_string_t a, krpc_string_t b)
 
       Returns static followed by *a* and *b*.
 
@@ -2539,7 +2539,7 @@ Service documentation string.
 
    
 
-   .. function:: krpc_error_t krpc_TestService_TestClass_StaticOptionalArguments(krpc_connection_t connection, char * * returnValue, const char * x, const char * y, const char * z, krpc_TestService_TestClass_t obj)
+   .. function:: krpc_error_t krpc_TestService_TestClass_StaticOptionalArguments(krpc_connection_t connection, krpc_string_t * returnValue, krpc_string_t x, krpc_string_t y, krpc_string_t z, krpc_TestService_TestClass_t obj)
 
 
 
@@ -2552,13 +2552,13 @@ Service documentation string.
 
    
 
-   .. function:: krpc_error_t krpc_TestService_TestClass_set_StringPropertyPrivateGet(krpc_connection_t connection, krpc_TestService_TestClass_t instance, const char * value)
+   .. function:: krpc_error_t krpc_TestService_TestClass_set_StringPropertyPrivateGet(krpc_connection_t connection, krpc_TestService_TestClass_t instance, krpc_string_t value)
 
 
 
    
 
-   .. function:: krpc_error_t krpc_TestService_TestClass_StringPropertyPrivateSet(krpc_connection_t connection, char * * returnValue, krpc_TestService_TestClass_t instance)
+   .. function:: krpc_error_t krpc_TestService_TestClass_StringPropertyPrivateSet(krpc_connection_t connection, krpc_string_t * returnValue, krpc_TestService_TestClass_t instance)
 
 
 
@@ -2595,7 +2595,7 @@ Service documentation string.
 
    
 
-   .. function:: krpc_error_t krpc_TestService_Triangle_Describe(krpc_connection_t connection, char * * returnValue, krpc_TestService_Triangle_t instance)
+   .. function:: krpc_error_t krpc_TestService_Triangle_Describe(krpc_connection_t connection, krpc_string_t * returnValue, krpc_TestService_Triangle_t instance)
 
       A description of the shape.
 
@@ -2604,8 +2604,8 @@ Service documentation string.
 
    
 
-   .. function:: krpc_error_t krpc_TestService_Triangle_Name(krpc_connection_t connection, char * * returnValue, krpc_TestService_Triangle_t instance)
-   .. function:: krpc_error_t krpc_TestService_Triangle_set_Name(krpc_connection_t connection, krpc_TestService_Triangle_t instance, const char * value)
+   .. function:: krpc_error_t krpc_TestService_Triangle_Name(krpc_connection_t connection, krpc_string_t * returnValue, krpc_TestService_Triangle_t instance)
+   .. function:: krpc_error_t krpc_TestService_Triangle_set_Name(krpc_connection_t connection, krpc_TestService_Triangle_t instance, krpc_string_t value)
 
       The name of the shape.
 
@@ -2940,7 +2940,7 @@ Service documentation string.
       The service and structure ids of the structure, for :func:`krpc_KRPC_Type_StructTypeById`.
 
 
-   .. member:: char * name
+   .. member:: krpc_string_t name
 
 
 
@@ -2987,7 +2987,7 @@ Service documentation string.
       The service and structure ids of the structure, for :func:`krpc_KRPC_Type_StructTypeById`.
 
 
-   .. member:: char * name
+   .. member:: krpc_string_t name
 
 
 
@@ -3052,7 +3052,7 @@ Service documentation string.
          The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
 
 
-   .. member:: char * string_field
+   .. member:: krpc_string_t string_field
 
 
 
@@ -3089,7 +3089,7 @@ Service documentation string.
          The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
 
 
-   .. member:: char * string_field
+   .. member:: krpc_string_t string_field
 
 
 
@@ -3172,7 +3172,7 @@ Service documentation string.
          The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
 
 
-   .. member:: char * string_field
+   .. member:: krpc_string_t string_field
 
 
 

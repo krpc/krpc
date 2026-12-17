@@ -99,7 +99,7 @@ TEST_F(ErrorsTest, SuccessKeepsTheLastError) {
   ASSERT_EQ(KRPC_ERROR_SERVER, invoke());
 
   std::string long_string(size_t{2} * KRPC_BUFFER_SIZE, 'x');
-  const char* value = long_string.c_str();
+  krpc_string_t value = krpc_string_from_cstr(long_string.c_str());
   krpc_argument_t arguments[1];
   krpc_call_t call;
   ASSERT_EQ(KRPC_OK, krpc_call(&call, 1, 1, 1, arguments));

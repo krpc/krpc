@@ -41,7 +41,8 @@ int main() {
   krpc_KRPC_Type_ClassTypeById(conn, &engine_type,
                                KRPC_CLASS_SPACECENTER_ENGINE);
   krpc_KRPC_Expression_t engine;
-  krpc_KRPC_Expression_Parameter(conn, &engine, "engine", engine_type);
+  krpc_KRPC_Expression_Parameter(conn, &engine, KRPC_STR("engine"),
+                                 engine_type);
 
   // The active engines with fuel
   krpc_KRPC_Expression_t active, has_fuel, fueled, is_fueled;
@@ -80,7 +81,7 @@ int main() {
   float combined_isp;
   pb_istream_t stream = pb_istream_from_buffer(data.data, data.size);
   krpc_decode_float(&stream, &combined_isp);
-  KRPC_FREE_BYTES(data);
+  krpc_free_bytes(&data);
   // [/docs]
   printf("Combined Isp = %.0f seconds\n", combined_isp);
 

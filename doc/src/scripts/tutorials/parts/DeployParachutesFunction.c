@@ -18,7 +18,7 @@ int main() {
   krpc_KRPC_Type_ClassTypeById(conn, &parachute_type,
                                KRPC_CLASS_SPACECENTER_PARACHUTE);
   krpc_KRPC_Expression_t parachute;
-  krpc_KRPC_Expression_Variable(conn, &parachute, "parachute",
+  krpc_KRPC_Expression_Variable(conn, &parachute, KRPC_STR("parachute"),
                                 parachute_type);
 
   krpc_schema_ProcedureCall deploy_call;

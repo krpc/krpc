@@ -16,6 +16,51 @@
 #include <{{ include }}>
 {% endfor %}
 {% endif %}
+{# Frees the values the items from start to end hold #}
+{% macro free_held(typ, start='0', end='value->size') %}
+{% if typ.kind in ('list', 'set') and typ.value_type.holds_heap %}
+  size_t i = {{ start }};
+  for (; i < {{ end }}; i++)
+    {{ typ.value_type.free }}(&value->items[i]);
+{% elif typ.kind == 'dictionary' and (typ.key_type.holds_heap or typ.value_type.holds_heap) %}
+  size_t i = {{ start }};
+  for (; i < {{ end }}; i++) {
+{% if typ.key_type.holds_heap %}
+    {{ typ.key_type.free }}(&value->entries[i].key);
+{% endif %}
+{% if typ.value_type.holds_heap %}
+    {{ typ.value_type.free }}(&value->entries[i].value);
+{% endif %}
+  }
+{% endif %}
+{% endmacro %}
+{% macro array_field(typ) %}{{ 'entries' if typ.kind == 'dictionary' else 'items' }}{% endmacro %}
+{% macro array_item_ctype(typ) %}{% if typ.kind == 'dictionary' %}krpc_dictionary_entry_{{ typ.key_type.name }}_{{ typ.value_type.name }}_t{% else %}{{ typ.value_type.ctype }}{% endif %}{% endmacro %}
+{# Makes room for the next item of a collection. A slot past the items of the earlier call is zeroed, as a caller's array can hold anything #}
+{# The state of a collection decode, shared by the decoder and its item callback #}
+{% macro collection_state(typ) %}typedef struct State { {{ typ.ctype }} * value; size_t held; size_t skipped; } State;{% endmacro %}
+{% macro next_slot(typ) %}
+{% set field = array_field(typ) %}
+  {{ collection_state(typ) }}
+  State * state = (State*)(*arg);
+  {{ typ.ctype }} * value = state->value;
+  size_t i = value->size;
+  if (i == value->capacity) {
+    {# The items past the end of a caller's array are counted, for the size the value needs #}
+    if (!value->owned && value->capacity > 0) {
+      state->skipped++;
+      return pb_read(stream, NULL, stream->bytes_left);
+    }
+    void * array = value->{{ field }};
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_grow_array(&array, &value->capacity, &value->owned, sizeof(value->{{ field }}[0])));
+    value->{{ field }} = ({{ array_item_ctype(typ) }}*)array;
+  }
+  if (i >= state->held)
+    memset(&value->{{ field }}[i], 0, sizeof(value->{{ field }}[i]));
+  value->size++;
+{% endmacro %}
+{# Empties the value, an lvalue, which the pointer points to #}
+{% macro empty(typ, value, pointer=None) %}{% set pointer = pointer or '&' + value %}{% if typ.free %}{{ typ.free }}({{ pointer }});{% else %}memset({{ pointer }}, 0, sizeof({{ value }}));{% endif %}{% endmacro %}
 {% macro call(service_id, procedure_id, parameters) %}
 krpc_call_t _call;
 {% if parameters | length > 0 %}
@@ -70,6 +115,8 @@ if (returnValue) {
   if (_result.message.is_null) {
     if (returnValueIsNull)
       *returnValueIsNull = true;
+    {# A null result empties the variable, so it holds no value of an earlier call #}
+    {{ empty(return_type, '*returnValue', 'returnValue') }}
   } else {
     if (returnValueIsNull)
       *returnValueIsNull = false;
@@ -178,6 +225,8 @@ typedef struct krpc_{{ typ.name }}_s krpc_{{ typ.name }}_t;
 struct krpc_{{ typ.name }}_s {
   size_t size;
   {{ typ.value_type.ctype }} * items;
+  size_t capacity;
+  bool owned;
 };
 {% elif typ.kind == 'dictionary' %}
 typedef struct krpc_dictionary_entry_{{ typ.key_type.name }}_{{ typ.value_type.name }}_s krpc_dictionary_entry_{{ typ.key_type.name }}_{{ typ.value_type.name }}_t;
@@ -190,6 +239,8 @@ typedef struct krpc_{{ typ.name }}_s krpc_{{ typ.name }}_t;
 struct krpc_{{ typ.name }}_s {
   size_t size;
   krpc_dictionary_entry_{{ typ.key_type.name }}_{{ typ.value_type.name }}_t * entries;
+  size_t capacity;
+  bool owned;
 };
 {% endif %}
 
@@ -201,6 +252,7 @@ static inline bool krpc_encode_callback_{{ typ.name }}(
   pb_ostream_t * stream, const pb_field_t * field, void * const * arg);
 static inline krpc_error_t krpc_decode_{{ typ.name }}(
   pb_istream_t * stream, {{ typ.ctype }} * value);
+static inline void krpc_free_{{ typ.name }}({{ typ.ctype }} * value);
 
 #endif  // KRPC_TYPE_{{ typ.name | upper }}
 {% endfor %}
@@ -410,8 +462,8 @@ static inline bool krpc_encode_callback_entry_{{ typ.name }}(
 static inline krpc_error_t krpc_encode_{{ typ.name }}(
   pb_ostream_t * stream, {{ typ.ccvtype }} value) {
 {% if typ.kind == 'nullable' %}
-  // A nullable position carries a presence bool before its value, and holds nothing else
-  // when that bool is false
+  {# A nullable position carries a presence bool before its value, and holds nothing else
+     when that bool is false #}
   KRPC_RETURN_ON_ERROR(krpc_encode_bool(stream, value->has_value));
   if (value->has_value)
     KRPC_RETURN_ON_ERROR(krpc_encode_{{ typ.value_type.name }}(stream, {{ typ.value_type.structgetval }}value->value));
@@ -474,13 +526,13 @@ static inline bool krpc_decode_callback_item_{{ typ.name }}(
   {% endfor %}
   default:
 {% if typ.kind == 'struct' %}
-    // Fields are only ever appended to a structure, so a value from a newer server may
-    // carry more items than this client knows about, and those are skipped
+    {# Fields are only ever appended to a structure, so a value from a newer server may
+       carry more items than this client knows about, and those are skipped #}
     if (!pb_read(stream, NULL, stream->bytes_left))
       KRPC_CALLBACK_RETURN_ERROR("skipping an appended struct field");
     break;
 {% else %}
-    // Items past the size of the tuple type are skipped
+    {# Items past the size of the tuple type are skipped #}
     if (!pb_read(stream, NULL, stream->bytes_left))
       KRPC_CALLBACK_RETURN_ERROR("skipping an extra tuple item");
     break;
@@ -492,24 +544,17 @@ static inline bool krpc_decode_callback_item_{{ typ.name }}(
 {% elif typ.kind in ('list', 'set') %}
 static inline bool krpc_decode_callback_item_{{ typ.name }}(
   pb_istream_t * stream, const pb_field_t * field, void ** arg) {
-  typedef struct State { size_t capacity; {{ typ.ctype }} * value; } State;
-  State * state = (State*)(*arg);
-  size_t i = state->value->size;
-  if (state->capacity > 0 && i == state->capacity) {
-    {{ typ.value_type.ctype }} * items = ({{ typ.value_type.ctype }}*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof({{ typ.value_type.ctype }}));
-    if (items == NULL)
-      KRPC_CALLBACK_FAIL(NO_MEMORY, "Out of memory for a {{ typ.name }}");
-    state->value->items = items;
-    state->capacity += KRPC_ALLOC_BLOCK_SIZE;
-  }
-  state->value->size++;
-  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_{{ typ.value_type.name }}(stream, {{ typ.value_type.structgetptr }}state->value->items[i]));
+{{ next_slot(typ) }}  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_{{ typ.value_type.name }}(stream, {{ typ.value_type.structgetptr }}value->items[i]));
   return true;
 }
 {% elif typ.kind == 'dictionary' %}
 static inline bool krpc_decode_callback_key_{{ typ.name }}(
   pb_istream_t * stream, const pb_field_t * field, void ** arg) {
   {{ typ.key_type.ctype }} * key = ({{ typ.key_type.ctype }}*)(*arg);
+  if (key == NULL)
+    KRPC_CALLBACK_FAIL(ENCODING, "A dictionary entry has two keys");
+  {# The cleared argument marks the key as decoded #}
+  *arg = NULL;
   KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_{{ typ.key_type.name }}(stream, key));
   return true;
 }
@@ -517,41 +562,54 @@ static inline bool krpc_decode_callback_key_{{ typ.name }}(
 static inline bool krpc_decode_callback_value_{{ typ.name }}(
   pb_istream_t * stream, const pb_field_t * field, void ** arg) {
   {{ typ.value_type.ctype }} * value = ({{ typ.value_type.ctype }}*)(*arg);
+  if (value == NULL)
+    KRPC_CALLBACK_FAIL(ENCODING, "A dictionary entry has two values");
+  {# The cleared argument marks the value as decoded #}
+  *arg = NULL;
   KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_{{ typ.value_type.name }}(stream, value));
   return true;
 }
 
 static inline bool krpc_decode_callback_entry_{{ typ.name }}(
   pb_istream_t * stream, const pb_field_t * field, void ** arg) {
-  typedef struct State { size_t capacity; {{ typ.ctype }} * value; } State;
-  State * state = (State*)(*arg);
-  {{ typ.ctype }} * value = state->value;
-  size_t i = value->size;
-  if (state->capacity > 0 && i == state->capacity) {
-    krpc_dictionary_entry_{{ typ.key_type.name }}_{{ typ.value_type.name }}_t * entries = (krpc_dictionary_entry_{{ typ.key_type.name }}_{{ typ.value_type.name }}_t*)krpc_recalloc(value->entries, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_dictionary_entry_{{ typ.key_type.name }}_{{ typ.value_type.name }}_t));
-    if (entries == NULL)
-      KRPC_CALLBACK_FAIL(NO_MEMORY, "Out of memory for a {{ typ.name }}");
-    value->entries = entries;
-    state->capacity += KRPC_ALLOC_BLOCK_SIZE;
-  }
-  value->size++;
-  krpc_schema_DictionaryEntry message = krpc_schema_DictionaryEntry_init_default;
+{{ next_slot(typ) }}  krpc_schema_DictionaryEntry message = krpc_schema_DictionaryEntry_init_default;
   message.key.funcs.decode = &krpc_decode_callback_key_{{ typ.name }};
   message.key.arg = {{ typ.key_type.structgetptr }}value->entries[i].key;
   message.value.funcs.decode = &krpc_decode_callback_value_{{ typ.name }};
   message.value.arg = {{ typ.value_type.structgetptr }}value->entries[i].value;
   KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_message_DictionaryEntry(stream, &message));
+  {# An entry omits an empty key or value, such as an empty collection, so the one of the earlier call is emptied #}
+  if (message.key.arg != NULL)
+    {{ empty(typ.key_type, 'value->entries[i].key') }}
+  if (message.value.arg != NULL)
+    {{ empty(typ.value_type, 'value->entries[i].value') }}
   return true;
 }
 {% endif %}
 
+static inline void krpc_free_{{ typ.name }}({{ typ.ctype }} * value) {
+{% if typ.kind == 'nullable' %}
+  {{ empty(typ.value_type, 'value->value') }}
+  value->has_value = false;
+{% elif typ.kind in ('tuple', 'struct') %}
+  {% for value_type in typ.value_types %}
+  {{ empty(value_type, 'value->' + value_type.member) }}
+  {% endfor %}
+{% elif typ.kind in ('list', 'set', 'dictionary') %}
+{{ free_held(typ) }}  value->{{ array_field(typ) }} = ({{ array_item_ctype(typ) }}*)krpc_release_block(value->{{ array_field(typ) }}, &value->capacity, &value->owned);
+  value->size = 0;
+{% endif %}
+}
+
 static inline krpc_error_t krpc_decode_{{ typ.name }}(
   pb_istream_t * stream, {{ typ.ctype }} * value) {
 {% if typ.kind == 'nullable' %}
-  // An absent value is left zeroed, so the member is defined whatever the caller passed in
-  memset(&value->value, 0, sizeof(value->value));
-  uint32_t present;
-  if (!pb_decode_varint32(stream, &present))
+  uint32_t present = 0;
+  bool decoded = pb_decode_varint32(stream, &present);
+  {# A present value is decoded into the value of an earlier call, so its blocks are reused #}
+  if (present != 1)
+    krpc_free_{{ typ.name }}(value);
+  if (!decoded)
     KRPC_FAIL_STREAM(ENCODING, "A nullable value carries no presence bool", stream);
   if (present > 1)
     KRPC_FAIL(ENCODING, "A presence bool is neither 0 nor 1");
@@ -575,41 +633,28 @@ static inline krpc_error_t krpc_decode_{{ typ.name }}(
   if (state.pos < {{ typ.value_types | length }})
     KRPC_FAIL(ENCODING, "Too few items for a {{ typ.name }}");
 {% endif %}
-{% elif typ.kind in ('list', 'set') %}
-  typedef struct State { size_t capacity; {{ typ.ctype }} * value; } State;
-  State state = { 0, value };
+{% elif typ.kind in ('list', 'set', 'dictionary') %}
+{% set message = typ.kind | capitalize %}
+  {{ collection_state(typ) }}
+  {# The items of an earlier call are decoded into, so the blocks their values hold are reused #}
+  State state = { value, value->capacity > 0 ? value->size : 0, 0 };
+  {# A borrowed array is let go, and the items go into one of the library's #}
+  if (value->capacity == 0)
+    value->{{ array_field(typ) }} = NULL;
   value->size = 0;
-  if (value->items == NULL) {
-    value->items = ({{ typ.value_type.ctype }}*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof({{ typ.value_type.ctype }}));
-    if (value->items == NULL)
-      KRPC_FAIL(NO_MEMORY, "Out of memory for a {{ typ.name }}");
-    state.capacity = KRPC_ALLOC_BLOCK_SIZE;
+  krpc_schema_{{ message }} message = krpc_schema_{{ message }}_init_default;
+  message.{{ array_field(typ) }}.funcs.decode = &krpc_decode_callback_{{ 'entry' if typ.kind == 'dictionary' else 'item' }}_{{ typ.name }};
+  message.{{ array_field(typ) }}.arg = &state;
+  krpc_error_t error = krpc_decode_message_{{ message }}(stream, &message);
+  {# The items of the earlier call past the new items are freed, on a failure too #}
+{{ free_held(typ, 'value->size', 'state.held') }}  if (error != KRPC_OK)
+    return error;
+  if (state.skipped > 0) {
+    {# Only a caller's array overflows, and its free empties it and keeps it #}
+    size_t needed = value->capacity + state.skipped;
+    krpc_free_{{ typ.name }}(value);
+    return krpc_buffer_too_small(needed);
   }
-  {% if typ.kind == 'list' %}
-  krpc_schema_List message = krpc_schema_List_init_default;
-  message.items.funcs.decode = &krpc_decode_callback_item_{{ typ.name }};
-  message.items.arg = &state;
-  KRPC_RETURN_ON_ERROR(krpc_decode_message_List(stream, &message));
-  {% elif typ.kind == 'set' %}
-  krpc_schema_Set message = krpc_schema_Set_init_default;
-  message.items.funcs.decode = &krpc_decode_callback_item_{{ typ.name }};
-  message.items.arg = &state;
-  KRPC_RETURN_ON_ERROR(krpc_decode_message_Set(stream, &message));
-  {% endif %}
-{% elif typ.kind == 'dictionary' %}
-  typedef struct State { size_t capacity; {{ typ.ctype }} * value; } State;
-  State state = { 0, value };
-  value->size = 0;
-  if (value->entries == NULL) {
-    value->entries = (krpc_dictionary_entry_{{ typ.key_type.name }}_{{ typ.value_type.name }}_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_dictionary_entry_{{ typ.key_type.name }}_{{ typ.value_type.name }}_t));
-    if (value->entries == NULL)
-      KRPC_FAIL(NO_MEMORY, "Out of memory for a {{ typ.name }}");
-    state.capacity = KRPC_ALLOC_BLOCK_SIZE;
-  }
-  krpc_schema_Dictionary message = krpc_schema_Dictionary_init_default;
-  message.entries.funcs.decode = &krpc_decode_callback_entry_{{ typ.name }};
-  message.entries.arg = &state;
-  KRPC_RETURN_ON_ERROR(krpc_decode_message_Dictionary(stream, &message));
 {% endif %}
   return KRPC_OK;
 }

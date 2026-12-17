@@ -14,7 +14,7 @@ int main() {
   krpc_list_object_t all = KRPC_NULL_LIST;
   krpc_SpaceCenter_Parts_All(conn, &all, parts);
   krpc_SpaceCenter_Part_t part = all.items[0];
-  KRPC_FREE_LIST(all);
+  krpc_free_list_object(&all);
 
   // [docs]
   double temperature;

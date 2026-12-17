@@ -65,7 +65,7 @@ types = [
   ('uint32', 'uint32_t'),
   ('uint64', 'uint64_t'),
   ('bool',   'bool'),
-  ('string', 'const char *'),
+  ('string', 'krpc_string_t'),
   ('bytes',  'krpc_bytes_t'),
   ('object', 'krpc_object_t'),
   ('enum',   'krpc_enum_t')
@@ -89,7 +89,7 @@ krpc_error_t krpc_encode_int64(pb_ostream_t* stream, int64_t value);
 krpc_error_t krpc_encode_uint32(pb_ostream_t* stream, uint32_t value);
 krpc_error_t krpc_encode_uint64(pb_ostream_t* stream, uint64_t value);
 krpc_error_t krpc_encode_bool(pb_ostream_t* stream, bool value);
-krpc_error_t krpc_encode_string(pb_ostream_t* stream, const char* value);
+krpc_error_t krpc_encode_string(pb_ostream_t* stream, krpc_string_t value);
 krpc_error_t krpc_encode_bytes(pb_ostream_t* stream, krpc_bytes_t value);
 krpc_error_t krpc_encode_object(pb_ostream_t* stream, krpc_object_t value);
 krpc_error_t krpc_encode_enum(pb_ostream_t* stream, krpc_enum_t value);
@@ -101,7 +101,7 @@ krpc_error_t krpc_encode_size_int64(size_t* size, int64_t value);
 krpc_error_t krpc_encode_size_uint32(size_t* size, uint32_t value);
 krpc_error_t krpc_encode_size_uint64(size_t* size, uint64_t value);
 krpc_error_t krpc_encode_size_bool(size_t* size, bool value);
-krpc_error_t krpc_encode_size_string(size_t* size, const char* value);
+krpc_error_t krpc_encode_size_string(size_t* size, krpc_string_t value);
 krpc_error_t krpc_encode_size_bytes(size_t* size, krpc_bytes_t value);
 krpc_error_t krpc_encode_size_object(size_t* size, krpc_object_t value);
 krpc_error_t krpc_encode_size_enum(size_t* size, krpc_enum_t value);

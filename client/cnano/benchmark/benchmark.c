@@ -77,7 +77,8 @@ struct benchmark_case {
 /* What every case is measured against, and the list the collection case sends. Held here rather
    than passed through the settling and timing code, which only ever needs to make the call. */
 static krpc_connection_t connection;
-static krpc_list_int32_t list_argument = KRPC_NULL_LIST;
+static int32_t list_values[LIST_VALUES];
+static krpc_list_int32_t list_argument = {LIST_VALUES, list_values};
 
 static void check(krpc_error_t error, const char *what) {
   if (error == KRPC_OK) return;
@@ -110,22 +111,22 @@ static double now(void) {
    allocates one per call and these figures are read against theirs. */
 
 static void call_float_to_string(void) {
-  char *result = NULL;
+  krpc_string_t result = KRPC_STRING_NULL;
   check(krpc_TestService_FloatToString(connection, &result, 3.14159f), "FloatToString");
-  krpc_free(result);
+  krpc_free_string(&result);
 }
 
 static void call_add_multiple_values(void) {
-  char *result = NULL;
+  krpc_string_t result = KRPC_STRING_NULL;
   check(krpc_TestService_AddMultipleValues(connection, &result, 3.14159f, 1, 2),
         "AddMultipleValues");
-  krpc_free(result);
+  krpc_free_string(&result);
 }
 
 static void call_increment_list(void) {
   krpc_list_int32_t result = KRPC_NULL_LIST;
   check(krpc_TestService_IncrementList(connection, &result, &list_argument), "IncrementList");
-  KRPC_FREE_LIST(result);
+  krpc_free_list_int32(&result);
 }
 
 /* Call for a short while and return the milliseconds one call took. */
@@ -230,16 +231,12 @@ int main(void) {
   check(open_connection(), "open");
   check(krpc_connect(connection, "cnano_client_benchmark"), "connect");
 
-  list_argument.size = LIST_VALUES;
-  list_argument.items = (int32_t *)krpc_calloc(LIST_VALUES, sizeof(int32_t));
-  for (i = 0; i < LIST_VALUES; i++) list_argument.items[i] = i;
+  for (i = 0; i < LIST_VALUES; i++) list_values[i] = i;
   snprintf(list_name, sizeof(list_name), "round trip, list of %d values", LIST_VALUES);
 
   cases[count++] = round_trip("round trip", &call_float_to_string);
   cases[count++] = round_trip("round trip, 3 arguments", &call_add_multiple_values);
   cases[count++] = round_trip(list_name, &call_increment_list);
-
-  KRPC_FREE_LIST(list_argument);
 
   emit(cases, count);
   check(krpc_close(connection), "close");

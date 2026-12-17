@@ -12,11 +12,11 @@ int main() {
   krpc_KerbalAlarmClock_Alarm_t alarm;
   krpc_KerbalAlarmClock_CreateAlarm(conn, &alarm,
                                     KRPC_KERBALALARMCLOCK_ALARMTYPE_RAW,
-                                    "My New Alarm", ut + 10);
+                                    KRPC_STR("My New Alarm"), ut + 10);
 
   krpc_KerbalAlarmClock_Alarm_set_Notes(
       conn, alarm,
-      "10 seconds have now passed since the alarm was created.");
+      KRPC_STR("10 seconds have now passed since the alarm was created."));
   krpc_KerbalAlarmClock_Alarm_set_Action(
       conn, alarm, KRPC_KERBALALARMCLOCK_ALARMACTION_MESSAGEONLY);
 }

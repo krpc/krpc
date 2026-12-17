@@ -36,14 +36,12 @@ TEST_F(test_client, test_optional_return_value) {
 
 // The ids in the generated macros name the server's types
 static void expect_type(krpc_connection_t conn, krpc_KRPC_Type_t type, const char* name) {
-  char* value = nullptr;
+  krpc_string_t value = KRPC_STRING_NULL;
   ASSERT_EQ(KRPC_OK, krpc_KRPC_Type_Service(conn, &value, type));
-  EXPECT_STREQ("TestService", value);
-  krpc_free(value);
-  value = nullptr;
+  EXPECT_STREQ("TestService", value.data);
   ASSERT_EQ(KRPC_OK, krpc_KRPC_Type_Name(conn, &value, type));
-  EXPECT_STREQ(name, value);
-  krpc_free(value);
+  EXPECT_STREQ(name, value.data);
+  krpc_free_string(&value);
 }
 
 TEST_F(test_client, test_type_ids) {
@@ -70,7 +68,7 @@ class test_field_positions : public test_client {
     krpc_list_object_t list_values = {1, list_items};
     krpc_KRPC_Expression_t fields[4];
     EXPECT_EQ(KRPC_OK, krpc_KRPC_Expression_ConstantInt(conn, &fields[0], 42));
-    EXPECT_EQ(KRPC_OK, krpc_KRPC_Expression_ConstantString(conn, &fields[1], "foo"));
+    EXPECT_EQ(KRPC_OK, krpc_KRPC_Expression_ConstantString(conn, &fields[1], KRPC_STR("foo")));
     EXPECT_EQ(KRPC_OK, krpc_KRPC_Expression_ConstantEnumById(conn, &fields[2],
                                                              KRPC_ENUMERATION_TESTSERVICE_TESTENUM,
                                                              KRPC_TESTSERVICE_TESTENUM_VALUEC));
@@ -83,13 +81,12 @@ class test_field_positions : public test_client {
   pb_istream_t field(int32_t index) {
     krpc_KRPC_Expression_t expr;
     EXPECT_EQ(KRPC_OK, krpc_KRPC_Expression_GetFieldByIndex(conn, &expr, value, index));
-    KRPC_FREE_BYTES(result);
-    result = KRPC_BYTES_NULL;
+    krpc_free_bytes(&result);
     EXPECT_EQ(KRPC_OK, krpc_run_function(conn, &result, nullptr, expr, nullptr));
     return pb_istream_from_buffer(result.data, result.size);
   }
 
-  ~test_field_positions() override { KRPC_FREE_BYTES(result); }
+  ~test_field_positions() override { krpc_free_bytes(&result); }
 
   krpc_KRPC_Expression_t value;
   krpc_bytes_t result = KRPC_BYTES_NULL;
@@ -102,10 +99,10 @@ TEST_F(test_field_positions, test_field_positions) {
   EXPECT_EQ(42, int_value);
 
   stream = field(KRPC_FIELD_TESTSERVICE_TESTSTRUCT_STRINGFIELD);
-  char* string_value = nullptr;
+  krpc_string_t string_value = KRPC_STRING_NULL;
   ASSERT_EQ(KRPC_OK, krpc_decode_string(&stream, &string_value));
-  EXPECT_STREQ("foo", string_value);
-  krpc_free(string_value);
+  EXPECT_STREQ("foo", string_value.data);
+  krpc_free_string(&string_value);
 
   stream = field(KRPC_FIELD_TESTSERVICE_TESTSTRUCT_ENUMFIELD);
   krpc_enum_t enum_value;
@@ -117,7 +114,7 @@ TEST_F(test_field_positions, test_field_positions) {
   ASSERT_EQ(KRPC_OK, krpc_decode_list_int32(&stream, &list_value));
   ASSERT_EQ(1u, list_value.size);
   EXPECT_EQ(7, list_value.items[0]);
-  KRPC_FREE_LIST(list_value);
+  krpc_free_list_int32(&list_value);
 }
 
 // The float conversions the AVR build encodes and decodes with

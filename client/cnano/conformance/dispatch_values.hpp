@@ -130,34 +130,28 @@ KRPC_CONFORMANCE_SCALAR(Bool, bool, bool_)
 
 #undef KRPC_CONFORMANCE_SCALAR
 
-/** A string, which is NULL for null */
+/** A heap copy of a string or bytes value, terminated, which the library owns */
+template <typename T>
+T heap_copy(const std::string& x) {
+  using item = std::remove_pointer_t<decltype(T::data)>;
+  T result{x.size(), static_cast<item*>(krpc_malloc(x.size() + 1)), x.size() + 1, true};
+  std::memcpy(result.data, x.c_str(), x.size() + 1);
+  return result;
+}
+
 struct String {
-  using type = char*;
-  static type arg(const Value& value) {
-    if (is_null(value)) return nullptr;
-    const std::string& x = value.string();
-    if (x.find('\0') != std::string::npos)
-      throw Unsupported("A C string ends at its first NUL character");
-    auto* result = static_cast<char*>(krpc_malloc(x.size() + 1));
-    std::memcpy(result, x.c_str(), x.size() + 1);
-    return result;
-  }
+  using type = krpc_string_t;
+  static type arg(const Value& value) { return heap_copy<type>(not_null(value).string()); }
   static Value result(const type& x) {
-    if (x == nullptr) return result_null();
     Value value;
-    value.set_string(x);
+    value.set_string(std::string(x.data, x.size));
     return value;
   }
 };
 
 struct Bytes {
   using type = krpc_bytes_t;
-  static type arg(const Value& value) {
-    const std::string& x = not_null(value).bytes();
-    type result{x.size(), static_cast<uint8_t*>(krpc_malloc(x.size() + 1))};
-    std::memcpy(result.data, x.data(), x.size());
-    return result;
-  }
+  static type arg(const Value& value) { return heap_copy<type>(not_null(value).bytes()); }
   static Value result(const type& x) {
     Value value;
     value.set_bytes(std::string(reinterpret_cast<const char*>(x.data), x.size));
@@ -235,6 +229,8 @@ struct List {
     type result{};
     result.size = static_cast<size_t>(items.size());
     result.items = static_cast<item_type*>(krpc_calloc(result.size + 1, sizeof(item_type)));
+    result.capacity = result.size + 1;
+    result.owned = true;
     for (size_t i = 0; i < result.size; i++)
       result.items[i] = Tag::arg(items.Get(static_cast<int>(i)));
     return result;
@@ -270,6 +266,8 @@ struct Dictionary {
     type result{};
     result.size = static_cast<size_t>(entries.size());
     result.entries = static_cast<entry_type*>(krpc_calloc(result.size + 1, sizeof(entry_type)));
+    result.capacity = result.size + 1;
+    result.owned = true;
     for (size_t i = 0; i < result.size; i++) {
       const auto& entry = entries.Get(static_cast<int>(i));
       result.entries[i].key = Key::arg(entry.key());
@@ -289,16 +287,13 @@ struct Dictionary {
   }
 };
 
-/** A value at a position that cannot hold null. A string is passed as NULL, which the client
-    refuses, and any other C type cannot refuse null. An object is its id, and a null object is
-    KRPC_NULL, the id 0. */
+/** A value at a position that cannot hold null, which no C type can refuse. An object is its id,
+    and a null object is KRPC_NULL, the id 0. */
 template <typename Tag>
 struct NotNull {
   using type = typename Tag::type;
   static type arg(const Value& value) {
-    if constexpr (!std::is_same_v<type, char*>) {
-      if (value.value_case() == Value::kNull) throw Unsupported("The C type cannot refuse null");
-    }
+    if (value.value_case() == Value::kNull) throw Unsupported("The C type cannot refuse null");
     return Tag::arg(value);
   }
   static Value result(const type& x) { return Tag::result(x); }

@@ -59,8 +59,8 @@ A service whose members require mods.
 
 
 
-.. function:: krpc_error_t krpc_ModsService_Tag(krpc_connection_t connection, char * * returnValue)
-.. function:: krpc_error_t krpc_ModsService_set_Tag(krpc_connection_t connection, const char * value)
+.. function:: krpc_error_t krpc_ModsService_Tag(krpc_connection_t connection, krpc_string_t * returnValue)
+.. function:: krpc_error_t krpc_ModsService_set_Tag(krpc_connection_t connection, krpc_string_t value)
 
    A property that requires a mod.
 
@@ -70,8 +70,8 @@ A service whose members require mods.
 
 
 
-.. function:: krpc_error_t krpc_ModsService_Trim(krpc_connection_t connection, char * * returnValue)
-.. function:: krpc_error_t krpc_ModsService_set_Trim(krpc_connection_t connection, const char * value)
+.. function:: krpc_error_t krpc_ModsService_Trim(krpc_connection_t connection, krpc_string_t * returnValue)
+.. function:: krpc_error_t krpc_ModsService_set_Trim(krpc_connection_t connection, krpc_string_t value)
 
    A property whose getter and setter require different mods.
 

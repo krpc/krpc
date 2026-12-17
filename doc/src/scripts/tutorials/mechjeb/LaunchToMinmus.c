@@ -38,14 +38,14 @@ static void print_orbit(krpc_connection_t conn,
   krpc_SpaceCenter_Vessel_Orbit(conn, &orbit, vessel);
   krpc_SpaceCenter_CelestialBody_t body;
   krpc_SpaceCenter_Orbit_Body(conn, &body, orbit);
-  char* name = NULL;
+  krpc_string_t name = KRPC_STRING_NULL;
   krpc_SpaceCenter_CelestialBody_Name(conn, &name, body);
   double apoapsis, periapsis;
   krpc_SpaceCenter_Orbit_ApoapsisAltitude(conn, &apoapsis, orbit);
   krpc_SpaceCenter_Orbit_PeriapsisAltitude(conn, &periapsis, orbit);
-  printf("Orbit of %s, %.0f km by %.0f km\n", name, apoapsis / 1000,
+  printf("Orbit of %s, %.0f km by %.0f km\n", name.data, apoapsis / 1000,
          periapsis / 1000);
-  krpc_free(name);
+  krpc_free_string(&name);
 }
 
 // Execute the vessel's maneuver nodes, and wait for the burns
@@ -94,10 +94,10 @@ int main() {
   char step[128] = "";
   bool enabled = true;
   while (enabled) {
-    char* status = NULL;
+    krpc_string_t status = KRPC_STRING_NULL;
     krpc_MechJeb_AscentGuidance_Status(conn, &status, ascent);
-    print_step(status, step, sizeof(step));
-    krpc_free(status);
+    print_step(status.data, step, sizeof(step));
+    krpc_free_string(&status);
     sleep_ms(100);
     krpc_MechJeb_AscentGuidance_Enabled(conn, &enabled, ascent);
   }
@@ -119,9 +119,9 @@ int main() {
   krpc_SpaceCenter_Bodies(conn, &bodies);
   krpc_SpaceCenter_CelestialBody_t minmus = KRPC_NULL;
   for (size_t i = 0; i < bodies.size; i++)
-    if (!strcmp(bodies.entries[i].key, "Minmus"))
+    if (!strcmp(bodies.entries[i].key.data, "Minmus"))
       minmus = bodies.entries[i].value;
-  KRPC_FREE_DICTIONARY(bodies);
+  krpc_free_dictionary_string_object(&bodies);
   krpc_SpaceCenter_set_TargetBody(conn, minmus);
   krpc_MechJeb_TargetController_t target_controller;
   krpc_MechJeb_TargetController(conn, &target_controller);
@@ -141,7 +141,7 @@ int main() {
   krpc_MechJeb_TimeSelector_set_TimeReference(
       conn, time_selector, KRPC_MECHJEB_TIMEREFERENCE_RELNEARESTAD);
   krpc_MechJeb_OperationPlane_MakeNodes(conn, &nodes, plane);
-  KRPC_FREE_LIST(nodes);
+  krpc_free_list_object(&nodes);
   execute_nodes(conn, planner);
 
   // The Hohmann transfer, to an encounter with no capture burn
@@ -153,7 +153,7 @@ int main() {
       conn, time_selector, KRPC_MECHJEB_TIMEREFERENCE_COMPUTED);
   krpc_MechJeb_OperationTransfer_set_Capture(conn, transfer, false);
   krpc_MechJeb_OperationTransfer_MakeNodes(conn, &nodes, transfer);
-  KRPC_FREE_LIST(nodes);
+  krpc_free_list_object(&nodes);
   execute_nodes(conn, planner);
 
   // Fine tune the encounter, for a periapsis 20 km above Minmus
@@ -164,7 +164,7 @@ int main() {
       conn, correction, 20000);
   krpc_MechJeb_OperationCourseCorrection_MakeNodes(conn, &nodes,
                                                    correction);
-  KRPC_FREE_LIST(nodes);
+  krpc_free_list_object(&nodes);
   execute_nodes(conn, planner);
 
   // Warp into Minmus' sphere of influence
@@ -184,7 +184,7 @@ int main() {
   krpc_MechJeb_TimeSelector_set_TimeReference(
       conn, time_selector, KRPC_MECHJEB_TIMEREFERENCE_PERIAPSIS);
   krpc_MechJeb_OperationCircularize_MakeNodes(conn, &nodes, circularize);
-  KRPC_FREE_LIST(nodes);
+  krpc_free_list_object(&nodes);
   execute_nodes(conn, planner);
 
   krpc_SpaceCenter_ClearTarget(conn);
@@ -199,7 +199,7 @@ int main() {
   krpc_SpaceCenter_Parts_Legs(conn, &legs, parts);
   krpc_SpaceCenter_Part_t legs_part;
   krpc_SpaceCenter_Leg_Part(conn, &legs_part, legs.items[0]);
-  KRPC_FREE_LIST(legs);
+  krpc_free_list_object(&legs);
   int32_t legs_stage, current_stage;
   krpc_SpaceCenter_Part_DecoupleStage(conn, &legs_stage, legs_part);
   krpc_SpaceCenter_Control_CurrentStage(conn, &current_stage, control);
@@ -213,7 +213,7 @@ int main() {
   krpc_SpaceCenter_Parts_Engines(conn, &engines, parts);
   for (size_t i = 0; i < engines.size; i++)
     krpc_SpaceCenter_Engine_set_ThrustLimit(conn, engines.items[i], 0.3);
-  KRPC_FREE_LIST(engines);
+  krpc_free_list_object(&engines);
 
   // Land on Minmus' Great Flats, and wait for MechJeb to see the target
   krpc_MechJeb_LandingGuidance_t landing;
@@ -238,10 +238,10 @@ int main() {
   step[0] = '\0';
   enabled = true;
   while (enabled) {
-    char* status = NULL;
+    krpc_string_t status = KRPC_STRING_NULL;
     krpc_MechJeb_LandingGuidance_Status(conn, &status, landing);
-    print_step(status, step, sizeof(step));
-    krpc_free(status);
+    print_step(status.data, step, sizeof(step));
+    krpc_free_string(&status);
     sleep_ms(100);
     krpc_MechJeb_LandingGuidance_Enabled(conn, &enabled, landing);
   }

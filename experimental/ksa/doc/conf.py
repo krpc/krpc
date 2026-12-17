@@ -98,6 +98,7 @@ nitpick_ignore = [
     ("c:identifier", "krpc_list_string_t"),
     ("c:identifier", "krpc_list_tuple_double_double_double_t"),
     ("c:identifier", "krpc_nullable_string_t"),
+    ("c:identifier", "krpc_string_t"),
     ("c:identifier", "krpc_tuple_double_double_double_t"),
     ("c:identifier", "krpc_tuple_double_double_double_double_t"),
     ("c:identifier", "krpc_tuple_float_float_t"),

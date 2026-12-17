@@ -32,8 +32,8 @@ static inline krpc_error_t krpc_compile_function(krpc_connection_t connection,
  * Each argument is encoded at the type of its parameter with the krpc_encode_ functions, and the
  * value is decoded at the function's type with the krpc_decode_ functions.
  * @param connection A connection object.
- * @param result The encoded value of the function. No bytes for a function with no value. Pass
- * it empty, as a null value or a shorter value leaves bytes it already holds in place.
+ * @param result The encoded value of the function. No bytes for a null value or a function with
+ * no value.
  * @param isNull Set to whether the value is null.
  * @param function The function to run.
  * @param arguments The encoded arguments, one per parameter, or NULL for none.
@@ -55,10 +55,14 @@ static inline krpc_error_t krpc_run_function(krpc_connection_t connection, krpc_
   if (isNull) *isNull = _result.message.is_null;
   // A value that fails to decode is freed before the failure is returned
   krpc_error_t _error = KRPC_OK;
-  if (result && !_result.message.is_null) {
-    pb_istream_t _stream;
-    KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
-    _error = krpc_decode_bytes(&_stream, result);
+  if (result) {
+    if (_result.message.is_null) {
+      krpc_free_bytes(result);
+    } else {
+      pb_istream_t _stream;
+      KRPC_CHECK(krpc_get_return_value(&_result, &_stream));
+      _error = krpc_decode_bytes(&_stream, result);
+    }
   }
   KRPC_CHECK(krpc_free_result(&_result));
   KRPC_CHECK(_error);
