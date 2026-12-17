@@ -5091,8 +5091,6 @@ static inline bool krpc_decode_callback_item_TestService_DeprecatedStruct(
     KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_int32(stream, &value->old_value));
     break;
   default:
-    // Fields are only ever appended to a structure, so a value from a newer server may
-    // carry more items than this client knows about, and those are skipped
     if (!pb_read(stream, NULL, stream->bytes_left))
       KRPC_CALLBACK_RETURN_ERROR("skipping an appended struct field");
     break;
@@ -5239,8 +5237,6 @@ static inline bool krpc_decode_callback_item_TestService_NamesStruct(
     KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_int32(stream, &value->bound));
     break;
   default:
-    // Fields are only ever appended to a structure, so a value from a newer server may
-    // carry more items than this client knows about, and those are skipped
     if (!pb_read(stream, NULL, stream->bytes_left))
       KRPC_CALLBACK_RETURN_ERROR("skipping an appended struct field");
     break;
@@ -5343,8 +5339,6 @@ static inline bool krpc_decode_callback_item_TestService_PartlyDeprecatedStruct(
     KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_int32(stream, &value->old_value));
     break;
   default:
-    // Fields are only ever appended to a structure, so a value from a newer server may
-    // carry more items than this client knows about, and those are skipped
     if (!pb_read(stream, NULL, stream->bytes_left))
       KRPC_CALLBACK_RETURN_ERROR("skipping an appended struct field");
     break;
@@ -5541,8 +5535,6 @@ static inline bool krpc_decode_callback_item_TestService_TestBranch(
     KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_list_TestService_TestLeaf(stream, &value->leaves));
     break;
   default:
-    // Fields are only ever appended to a structure, so a value from a newer server may
-    // carry more items than this client knows about, and those are skipped
     if (!pb_read(stream, NULL, stream->bytes_left))
       KRPC_CALLBACK_RETURN_ERROR("skipping an appended struct field");
     break;
@@ -5641,8 +5633,6 @@ static inline bool krpc_decode_callback_item_TestService_TestLeaf(
     KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_TestService_TestBranch(stream, &value->branch));
     break;
   default:
-    // Fields are only ever appended to a structure, so a value from a newer server may
-    // carry more items than this client knows about, and those are skipped
     if (!pb_read(stream, NULL, stream->bytes_left))
       KRPC_CALLBACK_RETURN_ERROR("skipping an appended struct field");
     break;
@@ -5729,8 +5719,6 @@ static inline bool krpc_decode_callback_item_TestService_TestFlagsStruct(
     KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_enum(stream, &value->flags_field));
     break;
   default:
-    // Fields are only ever appended to a structure, so a value from a newer server may
-    // carry more items than this client knows about, and those are skipped
     if (!pb_read(stream, NULL, stream->bytes_left))
       KRPC_CALLBACK_RETURN_ERROR("skipping an appended struct field");
     break;
@@ -6024,8 +6012,6 @@ static inline bool krpc_decode_callback_item_TestService_TestGrid(
     KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_list_list_TestService_TestGrid(stream, &value->cells));
     break;
   default:
-    // Fields are only ever appended to a structure, so a value from a newer server may
-    // carry more items than this client knows about, and those are skipped
     if (!pb_read(stream, NULL, stream->bytes_left))
       KRPC_CALLBACK_RETURN_ERROR("skipping an appended struct field");
     break;
@@ -6060,8 +6046,6 @@ static inline krpc_error_t krpc_decode_TestService_TestGrid(
 
 static inline krpc_error_t krpc_encode_nullable_object(
   pb_ostream_t * stream, const krpc_nullable_object_t * value) {
-  // A nullable position carries a presence bool before its value, and holds nothing else
-  // when that bool is false
   KRPC_RETURN_ON_ERROR(krpc_encode_bool(stream, value->has_value));
   if (value->has_value)
     KRPC_RETURN_ON_ERROR(krpc_encode_object(stream, value->value));
@@ -6276,8 +6260,6 @@ static inline bool krpc_decode_callback_item_TestService_TestNestedNullableStruc
     KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_string(stream, &value->string_field));
     break;
   default:
-    // Fields are only ever appended to a structure, so a value from a newer server may
-    // carry more items than this client knows about, and those are skipped
     if (!pb_read(stream, NULL, stream->bytes_left))
       KRPC_CALLBACK_RETURN_ERROR("skipping an appended struct field");
     break;
@@ -6492,8 +6474,6 @@ static inline bool krpc_decode_callback_item_TestService_TestStruct(
     KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_list_int32(stream, &value->list_field));
     break;
   default:
-    // Fields are only ever appended to a structure, so a value from a newer server may
-    // carry more items than this client knows about, and those are skipped
     if (!pb_read(stream, NULL, stream->bytes_left))
       KRPC_CALLBACK_RETURN_ERROR("skipping an appended struct field");
     break;
@@ -6606,8 +6586,6 @@ static inline bool krpc_decode_callback_item_TestService_TestNestedStruct(
     KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_string(stream, &value->string_field));
     break;
   default:
-    // Fields are only ever appended to a structure, so a value from a newer server may
-    // carry more items than this client knows about, and those are skipped
     if (!pb_read(stream, NULL, stream->bytes_left))
       KRPC_CALLBACK_RETURN_ERROR("skipping an appended struct field");
     break;
@@ -6643,8 +6621,6 @@ static inline krpc_error_t krpc_decode_TestService_TestNestedStruct(
 
 static inline krpc_error_t krpc_encode_nullable_int32(
   pb_ostream_t * stream, const krpc_nullable_int32_t * value) {
-  // A nullable position carries a presence bool before its value, and holds nothing else
-  // when that bool is false
   KRPC_RETURN_ON_ERROR(krpc_encode_bool(stream, value->has_value));
   if (value->has_value)
     KRPC_RETURN_ON_ERROR(krpc_encode_int32(stream, value->value));
@@ -6703,8 +6679,6 @@ static inline krpc_error_t krpc_decode_nullable_int32(
 
 static inline krpc_error_t krpc_encode_nullable_enum(
   pb_ostream_t * stream, const krpc_nullable_enum_t * value) {
-  // A nullable position carries a presence bool before its value, and holds nothing else
-  // when that bool is false
   KRPC_RETURN_ON_ERROR(krpc_encode_bool(stream, value->has_value));
   if (value->has_value)
     KRPC_RETURN_ON_ERROR(krpc_encode_enum(stream, value->value));
@@ -6763,8 +6737,6 @@ static inline krpc_error_t krpc_decode_nullable_enum(
 
 static inline krpc_error_t krpc_encode_nullable_string(
   pb_ostream_t * stream, const krpc_nullable_string_t * value) {
-  // A nullable position carries a presence bool before its value, and holds nothing else
-  // when that bool is false
   KRPC_RETURN_ON_ERROR(krpc_encode_bool(stream, value->has_value));
   if (value->has_value)
     KRPC_RETURN_ON_ERROR(krpc_encode_string(stream, value->value));
@@ -6923,8 +6895,6 @@ static inline bool krpc_decode_callback_item_TestService_TestNullableStruct(
     KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_nullable_object(stream, &value->nullable_object_field));
     break;
   default:
-    // Fields are only ever appended to a structure, so a value from a newer server may
-    // carry more items than this client knows about, and those are skipped
     if (!pb_read(stream, NULL, stream->bytes_left))
       KRPC_CALLBACK_RETURN_ERROR("skipping an appended struct field");
     break;
@@ -7124,8 +7094,6 @@ static inline bool krpc_decode_callback_item_TestService_TestTree(
     KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_list_TestService_TestTree(stream, &value->children));
     break;
   default:
-    // Fields are only ever appended to a structure, so a value from a newer server may
-    // carry more items than this client knows about, and those are skipped
     if (!pb_read(stream, NULL, stream->bytes_left))
       KRPC_CALLBACK_RETURN_ERROR("skipping an appended struct field");
     break;
@@ -9285,7 +9253,6 @@ static inline bool krpc_decode_callback_item_tuple_int32_bool(
     KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_bool(stream, &value->e1));
     break;
   default:
-    // Items past the size of the tuple type are skipped
     if (!pb_read(stream, NULL, stream->bytes_left))
       KRPC_CALLBACK_RETURN_ERROR("skipping an extra tuple item");
     break;
@@ -9384,7 +9351,6 @@ static inline bool krpc_decode_callback_item_tuple_int32_int64(
     KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_int64(stream, &value->e1));
     break;
   default:
-    // Items past the size of the tuple type are skipped
     if (!pb_read(stream, NULL, stream->bytes_left))
       KRPC_CALLBACK_RETURN_ERROR("skipping an extra tuple item");
     break;
@@ -9483,7 +9449,6 @@ static inline bool krpc_decode_callback_item_tuple_int32_nullable_object(
     KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_nullable_object(stream, &value->e1));
     break;
   default:
-    // Items past the size of the tuple type are skipped
     if (!pb_read(stream, NULL, stream->bytes_left))
       KRPC_CALLBACK_RETURN_ERROR("skipping an extra tuple item");
     break;
@@ -9582,7 +9547,6 @@ static inline bool krpc_decode_callback_item_tuple_object_object(
     KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_object(stream, &value->e1));
     break;
   default:
-    // Items past the size of the tuple type are skipped
     if (!pb_read(stream, NULL, stream->bytes_left))
       KRPC_CALLBACK_RETURN_ERROR("skipping an extra tuple item");
     break;

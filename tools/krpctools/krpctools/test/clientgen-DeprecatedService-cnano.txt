@@ -283,8 +283,6 @@ static inline bool krpc_decode_callback_item_DeprecatedService_ServiceStruct(
     KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_int32(stream, &value->field));
     break;
   default:
-    // Fields are only ever appended to a structure, so a value from a newer server may
-    // carry more items than this client knows about, and those are skipped
     if (!pb_read(stream, NULL, stream->bytes_left))
       KRPC_CALLBACK_RETURN_ERROR("skipping an appended struct field");
     break;

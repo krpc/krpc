@@ -432,8 +432,8 @@ static inline bool krpc_encode_callback_entry_{{ typ.name }}(
 static inline krpc_error_t krpc_encode_{{ typ.name }}(
   pb_ostream_t * stream, {{ typ.ccvtype }} value) {
 {% if typ.kind == 'nullable' %}
-  // A nullable position carries a presence bool before its value, and holds nothing else
-  // when that bool is false
+  {# A nullable position carries a presence bool before its value, and holds nothing else
+     when that bool is false #}
   KRPC_RETURN_ON_ERROR(krpc_encode_bool(stream, value->has_value));
   if (value->has_value)
     KRPC_RETURN_ON_ERROR(krpc_encode_{{ typ.value_type.name }}(stream, {{ typ.value_type.structgetval }}value->value));
@@ -496,13 +496,13 @@ static inline bool krpc_decode_callback_item_{{ typ.name }}(
   {% endfor %}
   default:
 {% if typ.kind == 'struct' %}
-    // Fields are only ever appended to a structure, so a value from a newer server may
-    // carry more items than this client knows about, and those are skipped
+    {# Fields are only ever appended to a structure, so a value from a newer server may
+       carry more items than this client knows about, and those are skipped #}
     if (!pb_read(stream, NULL, stream->bytes_left))
       KRPC_CALLBACK_RETURN_ERROR("skipping an appended struct field");
     break;
 {% else %}
-    // Items past the size of the tuple type are skipped
+    {# Items past the size of the tuple type are skipped #}
     if (!pb_read(stream, NULL, stream->bytes_left))
       KRPC_CALLBACK_RETURN_ERROR("skipping an extra tuple item");
     break;
