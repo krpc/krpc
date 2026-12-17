@@ -15,7 +15,8 @@
 - **Breaking:** Replace the `KRPC_FREE_*` macros with `krpc_free_string`, `krpc_free_bytes` and a free
   function per collection, tuple and structure type, such as `krpc_free_list_string`, which also
   frees the values it holds (#1526)
-- Free the strings and collections a collection holds when a call decodes into it again (#1526)
+- Reuse the memory of a variable when a call decodes into it again, including the strings and
+  collections inside a collection (#1526)
 - Make `KRPC_CHECK` work as the body of an `if` with an `else` (#1526)
 - **Breaking:** Add `capacity` and `owned` fields to lists, sets and dictionaries. A collection
   goes into an array of yours from `KRPC_LIST_FROM_BUFFER`, `KRPC_SET_FROM_BUFFER` or

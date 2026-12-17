@@ -469,9 +469,9 @@ A variable that receives a value on the heap goes through three steps:
   :macro:`KRPC_BYTES_NULL`, and a collection to :macro:`KRPC_NULL_LIST`, :macro:`KRPC_NULL_SET`
   or :macro:`KRPC_NULL_DICTIONARY`. Set a tuple or structure to zero.
 * **Between calls**, leave it as it is. Each call cleans up the value of the previous call, so
-  you can call a procedure in a loop without freeing in between. A string, bytes or collection
-  that fits the memory of the previous value reuses it. The strings and bytes inside the items of
-  a collection are allocated again on each call.
+  you can call a procedure in a loop without freeing in between. A value that fits the memory of
+  the previous value reuses it, down to the strings inside a collection, so a loop that polls a
+  value allocates only when it grows.
 * **When you are done**, free it. :func:`krpc_free_string` frees a string, and
   :func:`krpc_free_bytes` frees bytes. Every other type has a free function named for it, such as
   ``krpc_free_list_string`` for a ``krpc_list_string_t``. The function also frees the values

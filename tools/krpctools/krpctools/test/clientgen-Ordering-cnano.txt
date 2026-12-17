@@ -131,7 +131,7 @@ static inline bool krpc_encode_callback_list_enum(
 
 static inline bool krpc_decode_callback_item_list_enum(
   pb_istream_t * stream, const pb_field_t * field, void ** arg) {
-  typedef struct State { krpc_list_enum_t * value; size_t skipped; } State;
+  typedef struct State { krpc_list_enum_t * value; size_t held; size_t skipped; } State;
   State * state = (State*)(*arg);
   krpc_list_enum_t * value = state->value;
   size_t i = value->size;
@@ -144,7 +144,8 @@ static inline bool krpc_decode_callback_item_list_enum(
     KRPC_CALLBACK_RETURN_ON_ERROR(krpc_grow_array(&array, &value->capacity, &value->owned, sizeof(value->items[0])));
     value->items = (krpc_enum_t*)array;
   }
-  memset(&value->items[i], 0, sizeof(value->items[i]));
+  if (i >= state->held)
+    memset(&value->items[i], 0, sizeof(value->items[i]));
   value->size++;
   KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_enum(stream, &value->items[i]));
   return true;
@@ -157,15 +158,17 @@ static inline void krpc_free_list_enum(krpc_list_enum_t * value) {
 
 static inline krpc_error_t krpc_decode_list_enum(
   pb_istream_t * stream, krpc_list_enum_t * value) {
-  typedef struct State { krpc_list_enum_t * value; size_t skipped; } State;
-  State state = { value, 0 };
-  value->size = 0;
+  typedef struct State { krpc_list_enum_t * value; size_t held; size_t skipped; } State;
+  State state = { value, value->capacity > 0 ? value->size : 0, 0 };
   if (value->capacity == 0)
     value->items = NULL;
+  value->size = 0;
   krpc_schema_List message = krpc_schema_List_init_default;
   message.items.funcs.decode = &krpc_decode_callback_item_list_enum;
   message.items.arg = &state;
-  KRPC_RETURN_ON_ERROR(krpc_decode_message_List(stream, &message));
+  krpc_error_t error = krpc_decode_message_List(stream, &message);
+  if (error != KRPC_OK)
+    return error;
   if (state.skipped > 0) {
     size_t needed = value->capacity + state.skipped;
     krpc_free_list_enum(value);

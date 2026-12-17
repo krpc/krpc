@@ -177,12 +177,17 @@ replaces.
 
 The caller initializes its variable before the first call, and a later call reuses it. A string,
 bytes and a collection record the size of their block in ``capacity``. A value that fits reuses
-the block, so polling a string, bytes or a collection of scalars allocates nothing while the size
-holds. A longer string or bytes replaces the block, which is freed first so that a first-fit heap,
-as on AVR, can reuse its space. A longer collection grows its array by ``KRPC_ALLOC_BLOCK_SIZE``
-items at a time. The decoder first frees the values the old items hold, so a shorter value leaks
-nothing, and the strings inside the items are allocated again on each call. It zeroes each slot
-before it decodes an item into it, as an array of the caller's can hold anything.
+the block, so polling a value of the same or a smaller size allocates nothing. A longer string or
+bytes replaces the block, which is freed first so that a first-fit heap, as on AVR, can reuse its
+space. A longer collection grows its array by ``KRPC_ALLOC_BLOCK_SIZE`` items at a time.
+
+A collection decodes each item into the item of the earlier call at its position, so the blocks
+the item holds are reused too. The decoder then frees the values of the earlier items past the
+new size, on a failure as well, so a shorter value leaks nothing. A slot past the earlier items is
+zeroed before an item is decoded into it, as an array of the caller's can hold anything. A
+nullable value decodes a present value into the earlier one too, and empties it for a null. A
+dictionary entry omits an empty key or value, such as an empty list, so the decoder empties a key
+or value the entry did not carry.
 
 Each generated collection, tuple, structure and nullable type has a ``krpc_free_<type>``, which
 frees the values it holds, as nanopb's ``pb_release`` does. A free empties the value: a buffer

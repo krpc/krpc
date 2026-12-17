@@ -516,6 +516,149 @@ TEST_F(ResultsTest, DictionaryIntoArray) {
   EXPECT_EQ(0, live_blocks);
 }
 
+// The allocations a call makes
+int allocations(const std::function<void()>& call) {
+  const int budget = 1000;
+  allocations_left = budget;
+  call();
+  const int made = budget - allocations_left;
+  allocations_left = -1;
+  return made;
+}
+
+// A length-delimited field with the tag
+bytes field(uint8_t tag, const bytes& data) {
+  bytes value = length_prefixed(data);
+  value.insert(value.begin(), tag);
+  return value;
+}
+
+// An encoded string
+bytes string_value(const std::string& s) { return length_prefixed(bytes(s.begin(), s.end())); }
+
+// A list of the strings
+bytes string_list(const std::vector<std::string>& strings) {
+  bytes value;
+  for (const auto& s : strings) {
+    bytes item = field(0x0a, string_value(s));
+    value.insert(value.end(), item.begin(), item.end());
+  }
+  return value;
+}
+
+// A list reuses the blocks the strings of an earlier call hold, and frees the ones past its size
+TEST_F(ResultsTest, ListOfStringsReusesBlocks) {
+  krpc_list_string_t argument = KRPC_NULL_LIST;
+  krpc_list_string_t result = KRPC_NULL_LIST;
+  queue_result(string_list({"abc", "de", "f"}));
+  ASSERT_EQ(KRPC_OK, krpc_TestService_EmptyListDefault(connection, &result, &argument));
+  const char* first = result.items[0].data;
+  const char* second = result.items[1].data;
+  const int blocks = live_blocks;
+  // The one allocation is the copy of the encoded result
+  queue_result(string_list({"xy", "z"}), 2);
+  EXPECT_EQ(1, allocations([&]() {
+              ASSERT_EQ(KRPC_OK, krpc_TestService_EmptyListDefault(connection, &result, &argument));
+            }));
+  ASSERT_EQ(2u, result.size);
+  EXPECT_EQ(first, result.items[0].data);
+  EXPECT_EQ(second, result.items[1].data);
+  EXPECT_STREQ("xy", result.items[0].data);
+  EXPECT_STREQ("z", result.items[1].data);
+  EXPECT_EQ(blocks - 1, live_blocks);
+  krpc_free_list_string(&result);
+  EXPECT_EQ(0, live_blocks);
+}
+
+// A list that fails to decode part way frees the strings of the earlier call past the items it
+// decoded
+TEST_F(ResultsTest, ListOfStringsFailsPartWay) {
+  krpc_list_string_t argument = KRPC_NULL_LIST;
+  krpc_list_string_t result = KRPC_NULL_LIST;
+  queue_result(string_list({"abc", "de", "f"}));
+  ASSERT_EQ(KRPC_OK, krpc_TestService_EmptyListDefault(connection, &result, &argument));
+  bytes truncated = string_list({"xy"});
+  truncated.insert(truncated.end(), {0x0a, 5, 4, 'a'});
+  queue_result(truncated, 2);
+  EXPECT_NE(KRPC_OK, krpc_TestService_EmptyListDefault(connection, &result, &argument));
+  EXPECT_GE(2u, result.size);
+  krpc_free_list_string(&result);
+  EXPECT_EQ(0, live_blocks);
+}
+
+// An entry of a dictionary of lists
+bytes nested_entry(char key, uint8_t items) {
+  bytes entry = field(0x0a, string_value(std::string(1, key)));
+  bytes list = field(0x12, list_of(items));
+  entry.insert(entry.end(), list.begin(), list.end());
+  return field(0x0a, entry);
+}
+
+// A dictionary of lists reuses the keys and the arrays of the lists of an earlier call
+TEST_F(ResultsTest, NestedCollectionReusesBlocks) {
+  krpc_dictionary_string_list_int32_t argument = KRPC_NULL_DICTIONARY;
+  krpc_dictionary_string_list_int32_t result = KRPC_NULL_DICTIONARY;
+  bytes first = nested_entry('a', 3);
+  bytes second = nested_entry('b', 2);
+  first.insert(first.end(), second.begin(), second.end());
+  queue_result(first);
+  ASSERT_EQ(KRPC_OK, krpc_TestService_IncrementNestedCollection(connection, &result, &argument));
+  const char* key = result.entries[0].key.data;
+  const int32_t* items = result.entries[0].value.items;
+  const int blocks = live_blocks;
+  // The one allocation is the copy of the encoded result
+  queue_result(nested_entry('c', 1), 2);
+  EXPECT_EQ(1, allocations([&]() {
+              ASSERT_EQ(KRPC_OK,
+                        krpc_TestService_IncrementNestedCollection(connection, &result, &argument));
+            }));
+  ASSERT_EQ(1u, result.size);
+  EXPECT_EQ(key, result.entries[0].key.data);
+  EXPECT_STREQ("c", result.entries[0].key.data);
+  EXPECT_EQ(items, result.entries[0].value.items);
+  ASSERT_EQ(1u, result.entries[0].value.size);
+  EXPECT_EQ(0, result.entries[0].value.items[0]);
+  // The key and the array of the second entry are freed
+  EXPECT_EQ(blocks - 2, live_blocks);
+  krpc_free_dictionary_string_list_int32(&result);
+  EXPECT_EQ(0, live_blocks);
+}
+
+// A nullable string reuses the block of an earlier value, and a null frees it
+TEST_F(ResultsTest, NullableStringReusesBlock) {
+  krpc_nullable_string_t value = {};
+  const auto decode = [&value](bytes data) {
+    pb_istream_t stream = pb_istream_from_buffer(data.data(), data.size());
+    return krpc_decode_nullable_string(&stream, &value);
+  };
+  ASSERT_EQ(KRPC_OK, decode({1, 3, 'a', 'b', 'c'}));
+  const char* block = value.value.data;
+  // A value that fits allocates nothing
+  EXPECT_EQ(0, allocations([&]() { ASSERT_EQ(KRPC_OK, decode({1, 2, 'x', 'y'})); }));
+  EXPECT_TRUE(value.has_value);
+  EXPECT_EQ(block, value.value.data);
+  EXPECT_STREQ("xy", value.value.data);
+  EXPECT_EQ(1, live_blocks);
+  ASSERT_EQ(KRPC_OK, decode({0}));
+  EXPECT_FALSE(value.has_value);
+  EXPECT_EQ(0, live_blocks);
+}
+
+// An entry whose list is empty omits it, and the list of the earlier call is emptied
+TEST_F(ResultsTest, NestedCollectionEmptiedWhenOmitted) {
+  krpc_dictionary_string_list_int32_t argument = KRPC_NULL_DICTIONARY;
+  krpc_dictionary_string_list_int32_t result = KRPC_NULL_DICTIONARY;
+  queue_result(nested_entry('a', 3));
+  ASSERT_EQ(KRPC_OK, krpc_TestService_IncrementNestedCollection(connection, &result, &argument));
+  queue_result(field(0x0a, field(0x0a, string_value("a"))), 2);
+  ASSERT_EQ(KRPC_OK, krpc_TestService_IncrementNestedCollection(connection, &result, &argument));
+  ASSERT_EQ(1u, result.size);
+  EXPECT_STREQ("a", result.entries[0].key.data);
+  EXPECT_EQ(0u, result.entries[0].value.size);
+  krpc_free_dictionary_string_list_int32(&result);
+  EXPECT_EQ(0, live_blocks);
+}
+
 // Bytes in a buffer of the caller's take the received length, and the buffer keeps its size
 TEST_F(ResultsTest, BytesIntoBuffer) {
   KRPC_BYTES(result, 8);
