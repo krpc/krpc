@@ -57,7 +57,7 @@ int main() {
   while (true) {
     float liquid_fuel;
     krpc_SpaceCenter_Resources_Amount(conn, &liquid_fuel, resources,
-                                      "LiquidFuel");
+                                      KRPC_STR("LiquidFuel"));
     if (liquid_fuel < 0.1) break;
     sleep_ms(100);
   }

@@ -146,7 +146,7 @@ class CnanoGenerator(Generator[CnanoLanguage]):
     @staticmethod
     def parse_free(typ):
         if isinstance(typ, ValueType) and typ.protobuf_type.code == Type.STRING:
-            return "krpc_free"
+            return "KRPC_FREE_STRING"
         if isinstance(typ, ValueType) and typ.protobuf_type.code == Type.BYTES:
             return "KRPC_FREE_BYTES"
         if isinstance(typ, ListType):

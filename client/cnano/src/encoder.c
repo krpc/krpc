@@ -359,9 +359,9 @@ krpc_error_t krpc_encode_size_object(size_t* size, krpc_object_t value) {
   return KRPC_OK;
 }
 
-krpc_error_t krpc_encode_string(pb_ostream_t* stream, const char* str) {
-  if (str == NULL) KRPC_FAIL(ARGUMENT, "A string is null");
-  if (!pb_encode_string(stream, (const pb_byte_t*)str, strlen(str)))
+krpc_error_t krpc_encode_string(pb_ostream_t* stream, krpc_string_t value) {
+  if (value.size > 0 && value.data == NULL) KRPC_FAIL(ARGUMENT, "String data is null");
+  if (!pb_encode_string(stream, (const pb_byte_t*)value.data, value.size))
     KRPC_FAIL_STREAM(ENCODING, "Failed to encode string", stream);
   return KRPC_OK;
 }
@@ -373,9 +373,9 @@ krpc_error_t krpc_encode_bytes(pb_ostream_t* stream, krpc_bytes_t bytes) {
   return KRPC_OK;
 }
 
-krpc_error_t krpc_encode_size_string(size_t* size, const char* str) {
+krpc_error_t krpc_encode_size_string(size_t* size, krpc_string_t value) {
   pb_ostream_t stream = PB_OSTREAM_SIZING;
-  KRPC_RETURN_ON_ERROR(krpc_encode_string(&stream, str));
+  KRPC_RETURN_ON_ERROR(krpc_encode_string(&stream, value));
   *size = stream.bytes_written;
   return KRPC_OK;
 }
@@ -390,11 +390,11 @@ krpc_error_t krpc_encode_size_bytes(size_t* size, krpc_bytes_t bytes) {
 bool krpc_encode_callback_string(pb_ostream_t* stream, const pb_field_t* field, void* const* arg) {
   if (!pb_encode_tag_for_field(stream, field))
     KRPC_CALLBACK_RETURN_ERROR("encoding tag for string");
-  const char* value = *(const char**)(*arg);
+  krpc_string_t* value = (krpc_string_t*)(*arg);
   size_t size;
-  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_string(&size, value));
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_string(&size, *value));
   if (!pb_encode_varint(stream, size)) KRPC_CALLBACK_RETURN_ERROR("encoding size for string");
-  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_string(stream, value));
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_string(stream, *value));
   return true;
 }
 

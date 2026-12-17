@@ -17,8 +17,8 @@ int main() {
   krpc_KRPC_Type_t int_type;
   krpc_KRPC_Type_Int(conn, &int_type);
   krpc_KRPC_Expression_t total, x;
-  krpc_KRPC_Expression_Variable(conn, &total, "total", int_type);
-  krpc_KRPC_Expression_Variable(conn, &x, "x", int_type);
+  krpc_KRPC_Expression_Variable(conn, &total, KRPC_STR("total"), int_type);
+  krpc_KRPC_Expression_Variable(conn, &x, KRPC_STR("x"), int_type);
 
   krpc_KRPC_Expression_t items[3];
   for (int i = 0; i < 3; i++)

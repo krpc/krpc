@@ -85,7 +85,8 @@ program retries a garbled handshake on a serial line and gives up on a refusal.
   stays in flash.
 * **A callback's failure keeps its code.** A nanopb callback returns only false, so it stores its
   code in ``krpc_callback_error``. The function that ran nanopb returns that code in place of
-  ``KRPC_ERROR_ENCODING``. A null string argument thus returns ``KRPC_ERROR_ARGUMENT``.
+  ``KRPC_ERROR_ENCODING``. A string argument with a size and no data thus returns
+  ``KRPC_ERROR_ARGUMENT``.
 * **A cause's message comes first and the sentence goes in front of it.** A transport or the
   server gives the cause's message before the library knows the failure. ``krpc_fail`` then moves
   the message along to put the sentence and a colon in front, cutting what does not fit.
@@ -154,8 +155,9 @@ replaces.
      - ``krpc_malloc``, once per call with a value
      - ``krpc_free_result`` in the stub, or ``krpc_invoke`` when the call fails
    * - A returned string
-     - ``krpc_malloc``, in place of the string of an earlier call
-     - The caller, with ``krpc_free``
+     - ``krpc_malloc``, when the caller's ``capacity`` is 0, in place of the string of an
+       earlier call
+     - The caller, with ``KRPC_FREE_STRING``
    * - Returned bytes
      - ``krpc_malloc``, when the caller's ``capacity`` is 0, in place of earlier bytes
      - The caller, with ``KRPC_FREE_BYTES``
@@ -170,16 +172,16 @@ replaces.
      - ``krpc_calloc`` and ``krpc_malloc``
      - The caller, with ``krpc_free_procedure_call``
 
-The caller initializes its variable before the first call, and a later call reuses it. A string and
-heap bytes carry no size, so a call frees them and allocates anew. It frees first. A heap that hands
-out the first free block that fits, as on AVR, then gives a value of the same length the same block,
-so polling a string does not fragment the heap. A collection's capacity is at
-least its size, and the decoder grows it from there. Each item, and the value of a nullable, is
+The caller initializes its variable before the first call, and a later call reuses it. A heap
+string and heap bytes carry no block size, so a call frees them and allocates anew. It frees first.
+A heap that hands out the first free block that fits, as on AVR, then gives a value of the same
+length the same block, so polling a string does not fragment the heap. A collection's capacity is
+at least its size, and the decoder grows it from there. Each item, and the value of a nullable, is
 zeroed before it is decoded. A program frees the strings a collection holds without resetting
 them, so a nested value is never reused.
 
-Bytes carry a ``capacity``, as a buffer of the caller's cannot be reallocated. A struct or tuple
-has no reset macro, so the caller zeroes it. ``KRPC_FREE_*`` frees one level.
+A string and bytes carry a ``capacity``, as a buffer of the caller's cannot be reallocated. A
+struct or tuple has no reset macro, so the caller zeroes it. ``KRPC_FREE_*`` frees one level.
 
 A send encodes into its buffer with five bytes free in front, then writes the size prefix there,
 which avoids a sizing pass. A message that overflows is measured and encoded again, one buffer at a
@@ -246,6 +248,26 @@ connection. The platform decides at compile time which tables exist:
   share no base class with ``begin``.
 * ``krpc_open_stream`` takes a ``Stream``, the base class of ``HardwareSerial``, ``SoftwareSerial``
   and USB ports.
+
+Strings
+-------
+
+A string is a ``krpc_string_t``, with the layout of ``krpc_bytes_t``: a size, the data and a
+capacity. It is a type of its own, so the compiler rejects bytes passed as a string.
+
+* **The size gives the length.** An argument sends ``size`` bytes, so it can be a substring of a
+  longer buffer and can hold a NUL character.
+* **A returned string ends with a terminator.** ``data`` then works with the C string functions,
+  and a buffer holds one byte more than its longest string.
+* **A failed decode or a null result leaves the string empty**, as for bytes, so the variable never
+  holds the value of an earlier call. A value too long for the buffer is an error, as a cut
+  string would look whole.
+* **A literal argument is checked.** ``KRPC_STR`` takes the size from ``sizeof``, which gives
+  the length of a literal alone. The macro concatenates its argument with empty literals, so a
+  pointer or an array fails to compile.
+* **The library API stays C.** A C++ program wraps a literal argument as C does. The hand-written
+  functions, such as ``krpc_connect`` and ``krpc_open_tcp``, keep ``const char *``, as they pass
+  a whole string to the platform.
 
 Mapping the Spec to C
 ---------------------

@@ -596,6 +596,7 @@ CLIENT = [
         "client/StaticMethods",
         "client/StreamRate",
         "client/StreamScope",
+        "client/Strings",
         "client/Tasks",
         "client/Threads",
         "client/Timeout",

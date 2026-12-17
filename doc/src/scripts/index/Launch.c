@@ -27,7 +27,7 @@ int main() {
   krpc_SpaceCenter_Vessel_Control(conn, &control, vessel);
   krpc_SpaceCenter_Flight_t flight;
   krpc_SpaceCenter_Vessel_Flight(conn, &flight, vessel, KRPC_NULL);
-  char* name = NULL;
+  krpc_string_t name = KRPC_STRING_NULL;
   krpc_SpaceCenter_Vessel_Name(conn, &name, vessel);
 
   krpc_SpaceCenter_AutoPilot_TargetPitchAndHeading(conn, auto_pilot, 90,
@@ -35,7 +35,7 @@ int main() {
   krpc_SpaceCenter_AutoPilot_set_Engaged(conn, auto_pilot, true);
   krpc_SpaceCenter_Control_set_Throttle(conn, control, 1);
   krpc_SpaceCenter_Control_ActivateNextStage(conn, NULL, control);
-  printf("%s has launched\n", name);
+  printf("%s has launched\n", name.data);
 
   double mean_altitude = 0;
   while (mean_altitude < 10000) {
@@ -45,8 +45,8 @@ int main() {
 
   krpc_SpaceCenter_Control_set_Throttle(conn, control, 0);
   krpc_SpaceCenter_AutoPilot_set_Engaged(conn, auto_pilot, false);
-  printf("%s reached 10 km\n", name);
-  krpc_free(name);
+  printf("%s reached 10 km\n", name.data);
+  KRPC_FREE_STRING(name);
 
   krpc_disconnect(conn);
 }

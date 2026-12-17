@@ -13,7 +13,8 @@ int main() {
   krpc_SpaceCenter_Parts_t parts;
   krpc_SpaceCenter_Vessel_Parts(conn, &parts, vessel);
   krpc_list_object_t cameras = KRPC_NULL_LIST;
-  krpc_SpaceCenter_Parts_WithName(conn, &cameras, parts, "OnboardCamera");
+  krpc_SpaceCenter_Parts_WithName(conn, &cameras, parts,
+                                  KRPC_STR("OnboardCamera"));
 
   krpc_DockingCamera_Camera_t camera;
   krpc_DockingCamera_Camera(conn, &camera, cameras.items[0]);

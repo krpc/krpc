@@ -294,15 +294,17 @@ Each service has a header, such as ``krpc_cnano/services/space_center.h`` for th
 </cnano/api/space-center>` service. Each procedure is a function that takes the connection, then a
 pointer for the result if it has one, then its arguments. It returns a :type:`krpc_error_t`.
 
-A procedure that returns a string, bytes or a collection allocates memory for it on the heap.
-Initialize a string to ``NULL``, bytes to :macro:`KRPC_BYTES_NULL` and a collection to
+A procedure that returns a string, bytes or a collection allocates memory for it on the heap,
+unless a string or bytes go into a buffer of yours. Initialize a string to
+:macro:`KRPC_STRING_NULL`, bytes to :macro:`KRPC_BYTES_NULL` and a collection to
 :macro:`KRPC_NULL_LIST`, :macro:`KRPC_NULL_SET` or :macro:`KRPC_NULL_DICTIONARY` before the
 first call. A later call into the same variable reuses or frees the memory it holds. The values
 inside a collection or a nullable value are decoded anew, so free the strings and collections
-they hold before the next call. Free it with :func:`krpc_free`, :macro:`KRPC_FREE_BYTES`, :macro:`KRPC_FREE_LIST`,
-:macro:`KRPC_FREE_SET` or :macro:`KRPC_FREE_DICTIONARY` when you are done with it. Free the
-strings and collections a collection holds before freeing the collection. Free it after a failed
-call too, as a call that fails part way through decoding a collection leaves what it decoded.
+they hold before the next call. Free it with :macro:`KRPC_FREE_STRING`,
+:macro:`KRPC_FREE_BYTES`, :macro:`KRPC_FREE_LIST`, :macro:`KRPC_FREE_SET` or
+:macro:`KRPC_FREE_DICTIONARY` when you are done with it. Free the strings and collections a
+collection holds before freeing the collection. Free it after a failed call too, as a call that
+fails part way through decoding a collection leaves what it decoded.
 
 Handling Errors
 ---------------
@@ -321,9 +323,9 @@ The code is the kind of error, and :func:`krpc_get_error` names it:
 * :macro:`KRPC_ERROR_SERVER`: the procedure failed on the server.
 * :macro:`KRPC_ERROR_ENCODING`: an argument or a result failed to encode or decode.
 * :macro:`KRPC_ERROR_ARGUMENT`: the library rejected an argument before sending anything, such
-  as a null string.
+  as a string with a size and no data.
 * :macro:`KRPC_ERROR_NO_MEMORY`: an allocation failed.
-* :macro:`KRPC_ERROR_BUFFER_TOO_SMALL`: bytes did not fit in the buffer you passed.
+* :macro:`KRPC_ERROR_BUFFER_TOO_SMALL`: a string or bytes did not fit in the buffer you passed.
 
 :func:`krpc_get_error_info` returns the details of the last error. A server error carries the
 ids of its service and exception. :macro:`KRPC_IS_EXCEPTION` compares them with the
@@ -344,14 +346,33 @@ assertion or call a handler on each error from a procedure. The functions that o
 Values
 ------
 
-Procedures take and return C values, such as ``int32_t``, ``char *`` and :type:`krpc_bytes_t`. A
-collection is a generated ``struct``, such as ``krpc_list_string_t``. A null argument is ``NULL``,
-and a result that can be null comes with a ``bool`` the call sets. A null result also empties the
-variable, and frees the memory it holds. The services also define their own types:
+Procedures take and return C values, such as ``int32_t``, :type:`krpc_string_t` and
+:type:`krpc_bytes_t`. A collection is a generated ``struct``, such as ``krpc_list_string_t``. A
+null argument is ``NULL``, and a result that can be null comes with a ``bool`` the call sets. A
+null result also empties the variable, and frees the memory it holds. The services also define
+their own types:
 
 * A class is a remote object, described below.
 * A structure is a generated ``struct``.
 * An enumeration is a ``typedef enum``.
+
+Strings
+^^^^^^^
+
+A string is a :type:`krpc_string_t`, which holds its length in ``size`` beside the characters
+in ``data``. A procedure returns a string into a buffer you declare with :macro:`KRPC_STRING`,
+which uses no heap memory. An argument sends ``size`` characters, so it can point into a longer
+string:
+
+.. literalinclude:: /scripts/cnano/Strings.c
+   :start-after: [docs]
+   :end-before: [/docs]
+   :dedent:
+
+A returned string ends with a terminator, so ``data`` works with ``printf``. A value too long
+for the buffer fails with :macro:`KRPC_ERROR_BUFFER_TOO_SMALL`, and leaves the buffer empty.
+:macro:`KRPC_STR` makes an argument from a literal, and :func:`krpc_string_from_cstr` from a
+null-terminated string.
 
 .. _cnano-client-flags:
 
@@ -721,7 +742,44 @@ Client API Reference
 
 .. function:: void krpc_free(void * ptr)
 
-   Frees memory allocated on the heap, such as a string a procedure returned.
+   Frees memory allocated on the heap.
+
+.. type:: krpc_string_t
+
+   A string, with the fields ``size_t size``, ``char * data`` and ``size_t capacity``. ``size``
+   is the length, without the terminator a procedure writes after a returned string.
+   ``capacity`` is the size of your own buffer at ``data``, terminator included, or 0 for a
+   string on the heap.
+
+.. macro:: KRPC_STRING_NULL
+
+   An empty string. A procedure that returns a string into it allocates the string on the heap.
+
+.. macro:: KRPC_STRING(name, length)
+
+   Declares a string *name*, backed by a local buffer of *length* characters and a terminator. A
+   procedure that returns a string into it fails with :macro:`KRPC_ERROR_BUFFER_TOO_SMALL` if
+   the value does not fit. A call that fails to decode the string leaves it empty.
+
+.. macro:: KRPC_STRING_FROM_BUFFER(buffer, size)
+
+   A string over an existing buffer of *size* bytes, terminator included, used as with
+   :macro:`KRPC_STRING`. *size* is greater than 0, as a ``capacity`` of 0 marks a string on
+   the heap.
+
+.. macro:: KRPC_STR(literal)
+
+   A string argument from a string literal. Any other expression fails to compile.
+
+.. function:: krpc_string_t krpc_string_from_cstr(const char * value)
+
+   A string argument from a null-terminated string. Do not return a string into it, as its
+   ``capacity`` of 0 marks a string on the heap, which the call frees. A null pointer gives a string
+   that fails with :macro:`KRPC_ERROR_ARGUMENT` when passed.
+
+.. macro:: KRPC_FREE_STRING(s)
+
+   Empties a string, and frees its data when it is on the heap. A buffer of yours is kept.
 
 .. type:: krpc_bytes_t
 

@@ -13,9 +13,10 @@ int main() {
   krpc_SpaceCenter_Bodies(conn, &bodies);
   krpc_SpaceCenter_CelestialBody_t body = KRPC_NULL;
   for (size_t i = 0; i < bodies.size; i++)
-    if (!strcmp(bodies.entries[i].key, "Kerbin"))
+    if (!strcmp(bodies.entries[i].key.data, "Kerbin"))
       body = bodies.entries[i].value;
-  for (size_t i = 0; i < bodies.size; i++) krpc_free(bodies.entries[i].key);
+  for (size_t i = 0; i < bodies.size; i++)
+    KRPC_FREE_STRING(bodies.entries[i].key);
   KRPC_FREE_DICTIONARY(bodies);
   // [docs]
   double density, gravity;

@@ -21,10 +21,10 @@ int main() {
     krpc_SpaceCenter_CargoBay_set_Open(conn, bay, true);
     krpc_SpaceCenter_Part_t part;
     krpc_SpaceCenter_CargoBay_Part(conn, &part, bay);
-    char* title = NULL;
+    krpc_string_t title = KRPC_STRING_NULL;
     krpc_SpaceCenter_Part_Title(conn, &title, part);
-    printf("%s\n", title);
-    krpc_free(title);
+    printf("%s\n", title.data);
+    KRPC_FREE_STRING(title);
   }
   KRPC_FREE_LIST(bays);
   // [/docs]

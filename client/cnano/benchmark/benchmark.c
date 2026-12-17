@@ -110,16 +110,16 @@ static double now(void) {
    allocates one per call and these figures are read against theirs. */
 
 static void call_float_to_string(void) {
-  char *result = NULL;
+  krpc_string_t result = KRPC_STRING_NULL;
   check(krpc_TestService_FloatToString(connection, &result, 3.14159f), "FloatToString");
-  krpc_free(result);
+  KRPC_FREE_STRING(result);
 }
 
 static void call_add_multiple_values(void) {
-  char *result = NULL;
+  krpc_string_t result = KRPC_STRING_NULL;
   check(krpc_TestService_AddMultipleValues(connection, &result, 3.14159f, 1, 2),
         "AddMultipleValues");
-  krpc_free(result);
+  KRPC_FREE_STRING(result);
 }
 
 static void call_increment_list(void) {

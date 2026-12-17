@@ -79,7 +79,7 @@ typedef enum {
  * A procedure.
  */
 KRPC_DEPRECATED("Use TestService instead.")
-static inline krpc_error_t krpc_DeprecatedService_Procedure(krpc_connection_t connection, char * * returnValue);
+static inline krpc_error_t krpc_DeprecatedService_Procedure(krpc_connection_t connection, krpc_string_t * returnValue);
 
 /**
  * Fills in the call krpc_DeprecatedService_Procedure() makes, to pass to krpc_KRPC_Expression_Call(). Free it with
@@ -121,7 +121,7 @@ static inline krpc_error_t krpc_DeprecatedService_StructProcedure_call_template(
  * A property.
  */
 KRPC_DEPRECATED("Use TestService instead.")
-static inline krpc_error_t krpc_DeprecatedService_Property(krpc_connection_t connection, char * * returnValue);
+static inline krpc_error_t krpc_DeprecatedService_Property(krpc_connection_t connection, krpc_string_t * returnValue);
 
 /**
  * Fills in the call krpc_DeprecatedService_Property() makes, to pass to krpc_KRPC_Expression_Call(). Free it with
@@ -142,14 +142,14 @@ static inline krpc_error_t krpc_DeprecatedService_Property_call_template(krpc_sc
  * A property.
  */
 KRPC_DEPRECATED("Use TestService instead.")
-static inline krpc_error_t krpc_DeprecatedService_set_Property(krpc_connection_t connection, const char * value);
+static inline krpc_error_t krpc_DeprecatedService_set_Property(krpc_connection_t connection, krpc_string_t value);
 
 /**
  * Fills in the call krpc_DeprecatedService_set_Property() makes, to pass to krpc_KRPC_Expression_Call(). Free it with
  * krpc_free_procedure_call().
  */
 KRPC_DEPRECATED("Use TestService instead.")
-static inline krpc_error_t krpc_DeprecatedService_set_Property_call(krpc_schema_ProcedureCall * procedureCall, const char * value);
+static inline krpc_error_t krpc_DeprecatedService_set_Property_call(krpc_schema_ProcedureCall * procedureCall, krpc_string_t value);
 
 /**
  * Fills in the call template of krpc_DeprecatedService_set_Property(), which names the procedure and carries no
@@ -163,7 +163,7 @@ static inline krpc_error_t krpc_DeprecatedService_set_Property_call_template(krp
  * A static method.
  */
 KRPC_DEPRECATED("Use \"TestService.TestClass\" instead.")
-static inline krpc_error_t krpc_DeprecatedService_ReasonedClass_StaticMethod(krpc_connection_t connection, char * * returnValue);
+static inline krpc_error_t krpc_DeprecatedService_ReasonedClass_StaticMethod(krpc_connection_t connection, krpc_string_t * returnValue);
 
 /**
  * Fills in the call krpc_DeprecatedService_ReasonedClass_StaticMethod() makes, to pass to krpc_KRPC_Expression_Call(). Free it with
@@ -184,7 +184,7 @@ static inline krpc_error_t krpc_DeprecatedService_ReasonedClass_StaticMethod_cal
  * A method.
  */
 KRPC_DEPRECATED("Use TestService instead.")
-static inline krpc_error_t krpc_DeprecatedService_ServiceClass_Method(krpc_connection_t connection, char * * returnValue, krpc_DeprecatedService_ServiceClass_t instance);
+static inline krpc_error_t krpc_DeprecatedService_ServiceClass_Method(krpc_connection_t connection, krpc_string_t * returnValue, krpc_DeprecatedService_ServiceClass_t instance);
 
 /**
  * Fills in the call krpc_DeprecatedService_ServiceClass_Method() makes, to pass to krpc_KRPC_Expression_Call(). Free it with
@@ -205,7 +205,7 @@ static inline krpc_error_t krpc_DeprecatedService_ServiceClass_Method_call_templ
  * A static method.
  */
 KRPC_DEPRECATED("Use TestService instead.")
-static inline krpc_error_t krpc_DeprecatedService_ServiceClass_StaticMethod(krpc_connection_t connection, char * * returnValue);
+static inline krpc_error_t krpc_DeprecatedService_ServiceClass_StaticMethod(krpc_connection_t connection, krpc_string_t * returnValue);
 
 /**
  * Fills in the call krpc_DeprecatedService_ServiceClass_StaticMethod() makes, to pass to krpc_KRPC_Expression_Call(). Free it with
@@ -307,7 +307,7 @@ static inline krpc_error_t krpc_decode_DeprecatedService_ServiceStruct(
 
 #endif  // KRPC_IMPL_TYPE_DEPRECATEDSERVICE_SERVICESTRUCT
 
-static inline krpc_error_t krpc_DeprecatedService_Procedure(krpc_connection_t connection, char * * returnValue) {
+static inline krpc_error_t krpc_DeprecatedService_Procedure(krpc_connection_t connection, krpc_string_t * returnValue) {
   krpc_call_t _call;
   KRPC_CHECK(krpc_call(&_call, 1973646969, 2214733980, 0, NULL));
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
@@ -363,7 +363,7 @@ static inline krpc_error_t krpc_DeprecatedService_StructProcedure_call_template(
   return krpc_procedure_call(procedureCall, 1973646969, 977583504, 0);
 }
 
-static inline krpc_error_t krpc_DeprecatedService_Property(krpc_connection_t connection, char * * returnValue) {
+static inline krpc_error_t krpc_DeprecatedService_Property(krpc_connection_t connection, krpc_string_t * returnValue) {
   krpc_call_t _call;
   KRPC_CHECK(krpc_call(&_call, 1973646969, 1384588030, 0, NULL));
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
@@ -391,7 +391,7 @@ static inline krpc_error_t krpc_DeprecatedService_Property_call_template(krpc_sc
   return krpc_procedure_call(procedureCall, 1973646969, 1384588030, 0);
 }
 
-static inline krpc_error_t krpc_DeprecatedService_set_Property(krpc_connection_t connection, const char * value) {
+static inline krpc_error_t krpc_DeprecatedService_set_Property(krpc_connection_t connection, krpc_string_t value) {
   krpc_call_t _call;
   krpc_argument_t _arguments[1];
   KRPC_CHECK(krpc_call(&_call, 1973646969, 3646072595, 1, _arguments));
@@ -403,7 +403,7 @@ static inline krpc_error_t krpc_DeprecatedService_set_Property(krpc_connection_t
   return KRPC_OK;
 }
 
-static inline krpc_error_t krpc_DeprecatedService_set_Property_call(krpc_schema_ProcedureCall * procedureCall, const char * value) {
+static inline krpc_error_t krpc_DeprecatedService_set_Property_call(krpc_schema_ProcedureCall * procedureCall, krpc_string_t value) {
   KRPC_CHECK(krpc_procedure_call(procedureCall, 1973646969, 3646072595, 1));
   KRPC_CHECK(krpc_procedure_call_argument(procedureCall, 0, &krpc_encode_callback_string, &value));
   return KRPC_OK;
@@ -413,7 +413,7 @@ static inline krpc_error_t krpc_DeprecatedService_set_Property_call_template(krp
   return krpc_procedure_call(procedureCall, 1973646969, 3646072595, 0);
 }
 
-static inline krpc_error_t krpc_DeprecatedService_ReasonedClass_StaticMethod(krpc_connection_t connection, char * * returnValue) {
+static inline krpc_error_t krpc_DeprecatedService_ReasonedClass_StaticMethod(krpc_connection_t connection, krpc_string_t * returnValue) {
   krpc_call_t _call;
   KRPC_CHECK(krpc_call(&_call, 1973646969, 1032843800, 0, NULL));
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
@@ -441,7 +441,7 @@ static inline krpc_error_t krpc_DeprecatedService_ReasonedClass_StaticMethod_cal
   return krpc_procedure_call(procedureCall, 1973646969, 1032843800, 0);
 }
 
-static inline krpc_error_t krpc_DeprecatedService_ServiceClass_Method(krpc_connection_t connection, char * * returnValue, krpc_DeprecatedService_ServiceClass_t instance) {
+static inline krpc_error_t krpc_DeprecatedService_ServiceClass_Method(krpc_connection_t connection, krpc_string_t * returnValue, krpc_DeprecatedService_ServiceClass_t instance) {
   krpc_call_t _call;
   krpc_argument_t _arguments[1];
   KRPC_CHECK(krpc_call(&_call, 1973646969, 1036800599, 1, _arguments));
@@ -472,7 +472,7 @@ static inline krpc_error_t krpc_DeprecatedService_ServiceClass_Method_call_templ
   return krpc_procedure_call(procedureCall, 1973646969, 1036800599, 0);
 }
 
-static inline krpc_error_t krpc_DeprecatedService_ServiceClass_StaticMethod(krpc_connection_t connection, char * * returnValue) {
+static inline krpc_error_t krpc_DeprecatedService_ServiceClass_StaticMethod(krpc_connection_t connection, krpc_string_t * returnValue) {
   krpc_call_t _call;
   KRPC_CHECK(krpc_call(&_call, 1973646969, 1031327548, 0, NULL));
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;

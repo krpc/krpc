@@ -157,11 +157,11 @@ static inline krpc_error_t krpc_decode_list_KRPC_ModRequirementInfo(
 #define KRPC_TYPE_KRPC_ACCESSORINFO
 
 struct krpc_KRPC_AccessorInfo_s {
-  char * procedure;
+  krpc_string_t procedure;
   uint32_t id;
   krpc_list_enum_t game_scenes;
   bool deprecated;
-  char * deprecated_reason;
+  krpc_string_t deprecated_reason;
   bool multi_tick;
   krpc_list_KRPC_ModRequirementInfo_t required_mods;
   bool not_streamable;
@@ -184,7 +184,7 @@ static inline krpc_error_t krpc_decode_KRPC_AccessorInfo(
 typedef struct krpc_list_string_s krpc_list_string_t;
 struct krpc_list_string_s {
   size_t size;
-  char * * items;
+  krpc_string_t * items;
 };
 
 static inline krpc_error_t krpc_encode_list_string(
@@ -277,7 +277,7 @@ static inline krpc_error_t krpc_decode_KRPC_ServerStatistics(
 #define KRPC_TYPE_KRPC_SERVERSTATUS
 
 struct krpc_KRPC_ServerStatus_s {
-  char * version;
+  krpc_string_t version;
   uint32_t protocol_version;
   krpc_KRPC_ServerSettings_t settings;
   krpc_KRPC_ServerStatistics_t statistics;
@@ -319,8 +319,8 @@ static inline krpc_error_t krpc_decode_list_KRPC_TypeInfo(
 
 struct krpc_KRPC_TypeInfo_s {
   krpc_enum_t kind;
-  char * service;
-  char * name;
+  krpc_string_t service;
+  krpc_string_t name;
   uint32_t service_id;
   uint32_t id;
   bool nullable;
@@ -369,7 +369,7 @@ static inline krpc_error_t krpc_decode_dictionary_int32_object(
 
 typedef struct krpc_dictionary_entry_string_object_s krpc_dictionary_entry_string_object_t;
 struct krpc_dictionary_entry_string_object_s {
-  char * key;
+  krpc_string_t key;
   krpc_object_t value;
 };
 
@@ -474,15 +474,15 @@ static inline krpc_error_t krpc_decode_nullable_KRPC_TypeInfo(
 #define KRPC_TYPE_KRPC_CLASSINFO
 
 struct krpc_KRPC_ClassInfo_s {
-  char * name;
+  krpc_string_t name;
   uint32_t id;
   krpc_nullable_KRPC_TypeInfo_t base;
   krpc_list_KRPC_ProcedureInfo_t methods;
   krpc_list_KRPC_ProcedureInfo_t static_methods;
   krpc_list_KRPC_PropertyInfo_t properties;
-  char * documentation;
+  krpc_string_t documentation;
   bool deprecated;
-  char * deprecated_reason;
+  krpc_string_t deprecated_reason;
 };
 
 static inline krpc_error_t krpc_encode_KRPC_ClassInfo(
@@ -520,15 +520,15 @@ static inline krpc_error_t krpc_decode_list_KRPC_ParameterInfo(
 #define KRPC_TYPE_KRPC_PROCEDUREINFO
 
 struct krpc_KRPC_ProcedureInfo_s {
-  char * name;
-  char * procedure;
+  krpc_string_t name;
+  krpc_string_t procedure;
   uint32_t id;
   krpc_list_KRPC_ParameterInfo_t parameters;
   krpc_nullable_KRPC_TypeInfo_t return_type;
   krpc_list_enum_t game_scenes;
-  char * documentation;
+  krpc_string_t documentation;
   bool deprecated;
-  char * deprecated_reason;
+  krpc_string_t deprecated_reason;
   bool internal;
   bool multi_tick;
   krpc_list_KRPC_ModRequirementInfo_t required_mods;
@@ -550,7 +550,7 @@ static inline krpc_error_t krpc_decode_KRPC_ProcedureInfo(
 #define KRPC_TYPE_KRPC_PARAMETERINFO
 
 struct krpc_KRPC_ParameterInfo_s {
-  char * name;
+  krpc_string_t name;
   krpc_KRPC_TypeInfo_t type;
   bool has_default_value;
   krpc_bytes_t default_value;
@@ -592,9 +592,9 @@ static inline krpc_error_t krpc_decode_nullable_KRPC_AccessorInfo(
 #define KRPC_TYPE_KRPC_PROPERTYINFO
 
 struct krpc_KRPC_PropertyInfo_s {
-  char * name;
+  krpc_string_t name;
   krpc_KRPC_TypeInfo_t type;
-  char * documentation;
+  krpc_string_t documentation;
   krpc_nullable_KRPC_AccessorInfo_t getter;
   krpc_nullable_KRPC_AccessorInfo_t setter;
 };
@@ -635,8 +635,8 @@ static inline krpc_error_t krpc_decode_list_KRPC_ClientInfo(
 
 struct krpc_KRPC_ClientInfo_s {
   krpc_bytes_t id;
-  char * name;
-  char * address;
+  krpc_string_t name;
+  krpc_string_t address;
 };
 
 static inline krpc_error_t krpc_encode_KRPC_ClientInfo(
@@ -694,13 +694,13 @@ static inline krpc_error_t krpc_decode_list_KRPC_EnumerationValueInfo(
 #define KRPC_TYPE_KRPC_ENUMERATIONINFO
 
 struct krpc_KRPC_EnumerationInfo_s {
-  char * name;
+  krpc_string_t name;
   uint32_t id;
   krpc_list_KRPC_EnumerationValueInfo_t values;
   bool flags;
-  char * documentation;
+  krpc_string_t documentation;
   bool deprecated;
-  char * deprecated_reason;
+  krpc_string_t deprecated_reason;
 };
 
 static inline krpc_error_t krpc_encode_KRPC_EnumerationInfo(
@@ -718,11 +718,11 @@ static inline krpc_error_t krpc_decode_KRPC_EnumerationInfo(
 #define KRPC_TYPE_KRPC_ENUMERATIONVALUEINFO
 
 struct krpc_KRPC_EnumerationValueInfo_s {
-  char * name;
+  krpc_string_t name;
   int32_t value;
-  char * documentation;
+  krpc_string_t documentation;
   bool deprecated;
-  char * deprecated_reason;
+  krpc_string_t deprecated_reason;
 };
 
 static inline krpc_error_t krpc_encode_KRPC_EnumerationValueInfo(
@@ -760,12 +760,12 @@ static inline krpc_error_t krpc_decode_list_KRPC_ExceptionInfo(
 #define KRPC_TYPE_KRPC_EXCEPTIONINFO
 
 struct krpc_KRPC_ExceptionInfo_s {
-  char * name;
+  krpc_string_t name;
   uint32_t id;
-  char * mapped_type;
-  char * documentation;
+  krpc_string_t mapped_type;
+  krpc_string_t documentation;
   bool deprecated;
-  char * deprecated_reason;
+  krpc_string_t deprecated_reason;
 };
 
 static inline krpc_error_t krpc_encode_KRPC_ExceptionInfo(
@@ -823,7 +823,7 @@ static inline krpc_error_t krpc_decode_list_KRPC_StructInfo(
 #define KRPC_TYPE_KRPC_SERVICEINFO
 
 struct krpc_KRPC_ServiceInfo_s {
-  char * name;
+  krpc_string_t name;
   uint32_t id;
   krpc_list_KRPC_ProcedureInfo_t procedures;
   krpc_list_KRPC_PropertyInfo_t properties;
@@ -831,9 +831,9 @@ struct krpc_KRPC_ServiceInfo_s {
   krpc_list_KRPC_EnumerationInfo_t enumerations;
   krpc_list_KRPC_StructInfo_t structs;
   krpc_list_KRPC_ExceptionInfo_t exceptions;
-  char * documentation;
+  krpc_string_t documentation;
   bool deprecated;
-  char * deprecated_reason;
+  krpc_string_t deprecated_reason;
 };
 
 static inline krpc_error_t krpc_encode_KRPC_ServiceInfo(
@@ -871,12 +871,12 @@ static inline krpc_error_t krpc_decode_list_KRPC_StructFieldInfo(
 #define KRPC_TYPE_KRPC_STRUCTINFO
 
 struct krpc_KRPC_StructInfo_s {
-  char * name;
+  krpc_string_t name;
   uint32_t id;
   krpc_list_KRPC_StructFieldInfo_t fields;
-  char * documentation;
+  krpc_string_t documentation;
   bool deprecated;
-  char * deprecated_reason;
+  krpc_string_t deprecated_reason;
 };
 
 static inline krpc_error_t krpc_encode_KRPC_StructInfo(
@@ -894,11 +894,11 @@ static inline krpc_error_t krpc_decode_KRPC_StructInfo(
 #define KRPC_TYPE_KRPC_STRUCTFIELDINFO
 
 struct krpc_KRPC_StructFieldInfo_s {
-  char * name;
+  krpc_string_t name;
   krpc_KRPC_TypeInfo_t type;
-  char * documentation;
+  krpc_string_t documentation;
   bool deprecated;
-  char * deprecated_reason;
+  krpc_string_t deprecated_reason;
 };
 
 static inline krpc_error_t krpc_encode_KRPC_StructFieldInfo(
@@ -1392,7 +1392,7 @@ static inline krpc_error_t krpc_KRPC_GetClientID_call_template(krpc_schema_Proce
  * Returns the name of the current client.
  * This is an empty string if the client has no name.
  */
-static inline krpc_error_t krpc_KRPC_GetClientName(krpc_connection_t connection, char * * returnValue);
+static inline krpc_error_t krpc_KRPC_GetClientName(krpc_connection_t connection, krpc_string_t * returnValue);
 
 /**
  * Fills in the call krpc_KRPC_GetClientName() makes, to pass to krpc_KRPC_Expression_Call(). Free it with
@@ -2221,13 +2221,13 @@ static inline krpc_error_t krpc_KRPC_Expression_ConstantDouble_call_template(krp
  * @param name The name of the enumeration.
  * @param value The value of the member of the enumeration.
  */
-static inline krpc_error_t krpc_KRPC_Expression_ConstantEnum(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, const char * service, const char * name, int32_t value);
+static inline krpc_error_t krpc_KRPC_Expression_ConstantEnum(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, krpc_string_t service, krpc_string_t name, int32_t value);
 
 /**
  * Fills in the call krpc_KRPC_Expression_ConstantEnum() makes, to pass to krpc_KRPC_Expression_Call(). Free it with
  * krpc_free_procedure_call().
  */
-static inline krpc_error_t krpc_KRPC_Expression_ConstantEnum_call(krpc_schema_ProcedureCall * procedureCall, const char * service, const char * name, int32_t value);
+static inline krpc_error_t krpc_KRPC_Expression_ConstantEnum_call(krpc_schema_ProcedureCall * procedureCall, krpc_string_t service, krpc_string_t name, int32_t value);
 
 /**
  * Fills in the call template of krpc_KRPC_Expression_ConstantEnum(), which names the procedure and carries no
@@ -2374,13 +2374,13 @@ static inline krpc_error_t krpc_KRPC_Expression_ConstantObject_call_template(krp
  * @param returnValue The value returned.
  * @param value The value.
  */
-static inline krpc_error_t krpc_KRPC_Expression_ConstantString(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, const char * value);
+static inline krpc_error_t krpc_KRPC_Expression_ConstantString(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, krpc_string_t value);
 
 /**
  * Fills in the call krpc_KRPC_Expression_ConstantString() makes, to pass to krpc_KRPC_Expression_Call(). Free it with
  * krpc_free_procedure_call().
  */
-static inline krpc_error_t krpc_KRPC_Expression_ConstantString_call(krpc_schema_ProcedureCall * procedureCall, const char * value);
+static inline krpc_error_t krpc_KRPC_Expression_ConstantString_call(krpc_schema_ProcedureCall * procedureCall, krpc_string_t value);
 
 /**
  * Fills in the call template of krpc_KRPC_Expression_ConstantString(), which names the procedure and carries no
@@ -2996,13 +2996,13 @@ static inline krpc_error_t krpc_KRPC_Expression_Get_call_template(krpc_schema_Pr
  * @param arg The structure.
  * @param name The name of the field to access.
  */
-static inline krpc_error_t krpc_KRPC_Expression_GetField(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, krpc_KRPC_Expression_t arg, const char * name);
+static inline krpc_error_t krpc_KRPC_Expression_GetField(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, krpc_KRPC_Expression_t arg, krpc_string_t name);
 
 /**
  * Fills in the call krpc_KRPC_Expression_GetField() makes, to pass to krpc_KRPC_Expression_Call(). Free it with
  * krpc_free_procedure_call().
  */
-static inline krpc_error_t krpc_KRPC_Expression_GetField_call(krpc_schema_ProcedureCall * procedureCall, krpc_KRPC_Expression_t arg, const char * name);
+static inline krpc_error_t krpc_KRPC_Expression_GetField_call(krpc_schema_ProcedureCall * procedureCall, krpc_KRPC_Expression_t arg, krpc_string_t name);
 
 /**
  * Fills in the call template of krpc_KRPC_Expression_GetField(), which names the procedure and carries no
@@ -3652,13 +3652,13 @@ static inline krpc_error_t krpc_KRPC_Expression_OrderBy_call_template(krpc_schem
  * @param name The name of the parameter.
  * @param type The type of the parameter.
  */
-static inline krpc_error_t krpc_KRPC_Expression_Parameter(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, const char * name, krpc_KRPC_Type_t type);
+static inline krpc_error_t krpc_KRPC_Expression_Parameter(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, krpc_string_t name, krpc_KRPC_Type_t type);
 
 /**
  * Fills in the call krpc_KRPC_Expression_Parameter() makes, to pass to krpc_KRPC_Expression_Call(). Free it with
  * krpc_free_procedure_call().
  */
-static inline krpc_error_t krpc_KRPC_Expression_Parameter_call(krpc_schema_ProcedureCall * procedureCall, const char * name, krpc_KRPC_Type_t type);
+static inline krpc_error_t krpc_KRPC_Expression_Parameter_call(krpc_schema_ProcedureCall * procedureCall, krpc_string_t name, krpc_KRPC_Type_t type);
 
 /**
  * Fills in the call template of krpc_KRPC_Expression_Parameter(), which names the procedure and carries no
@@ -3936,13 +3936,13 @@ static inline krpc_error_t krpc_KRPC_Expression_Skip_call_template(krpc_schema_P
  * @param name The name of the variable.
  * @param initialValue The initial value of the variable.
  */
-static inline krpc_error_t krpc_KRPC_Expression_StateVariable(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, const char * name, krpc_KRPC_Expression_t initialValue);
+static inline krpc_error_t krpc_KRPC_Expression_StateVariable(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, krpc_string_t name, krpc_KRPC_Expression_t initialValue);
 
 /**
  * Fills in the call krpc_KRPC_Expression_StateVariable() makes, to pass to krpc_KRPC_Expression_Call(). Free it with
  * krpc_free_procedure_call().
  */
-static inline krpc_error_t krpc_KRPC_Expression_StateVariable_call(krpc_schema_ProcedureCall * procedureCall, const char * name, krpc_KRPC_Expression_t initialValue);
+static inline krpc_error_t krpc_KRPC_Expression_StateVariable_call(krpc_schema_ProcedureCall * procedureCall, krpc_string_t name, krpc_KRPC_Expression_t initialValue);
 
 /**
  * Fills in the call template of krpc_KRPC_Expression_StateVariable(), which names the procedure and carries no
@@ -4412,13 +4412,13 @@ static inline krpc_error_t krpc_KRPC_Expression_Take_call_template(krpc_schema_P
  * @param name The name of the exception.
  * @param message The message of the exception.
  */
-static inline krpc_error_t krpc_KRPC_Expression_Throw(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, const char * service, const char * name, krpc_KRPC_Expression_t message);
+static inline krpc_error_t krpc_KRPC_Expression_Throw(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, krpc_string_t service, krpc_string_t name, krpc_KRPC_Expression_t message);
 
 /**
  * Fills in the call krpc_KRPC_Expression_Throw() makes, to pass to krpc_KRPC_Expression_Call(). Free it with
  * krpc_free_procedure_call().
  */
-static inline krpc_error_t krpc_KRPC_Expression_Throw_call(krpc_schema_ProcedureCall * procedureCall, const char * service, const char * name, krpc_KRPC_Expression_t message);
+static inline krpc_error_t krpc_KRPC_Expression_Throw_call(krpc_schema_ProcedureCall * procedureCall, krpc_string_t service, krpc_string_t name, krpc_KRPC_Expression_t message);
 
 /**
  * Fills in the call template of krpc_KRPC_Expression_Throw(), which names the procedure and carries no
@@ -4510,13 +4510,13 @@ static inline krpc_error_t krpc_KRPC_Expression_ToSet_call_template(krpc_schema_
  * @param message A string variable assigned the exception's message, or null.
  * @param handler The statement evaluated when the exception is caught.
  */
-static inline krpc_error_t krpc_KRPC_Expression_TryCatch(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, krpc_KRPC_Expression_t body, const char * service, const char * name, krpc_KRPC_Expression_t message, krpc_KRPC_Expression_t handler);
+static inline krpc_error_t krpc_KRPC_Expression_TryCatch(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, krpc_KRPC_Expression_t body, krpc_string_t service, krpc_string_t name, krpc_KRPC_Expression_t message, krpc_KRPC_Expression_t handler);
 
 /**
  * Fills in the call krpc_KRPC_Expression_TryCatch() makes, to pass to krpc_KRPC_Expression_Call(). Free it with
  * krpc_free_procedure_call().
  */
-static inline krpc_error_t krpc_KRPC_Expression_TryCatch_call(krpc_schema_ProcedureCall * procedureCall, krpc_KRPC_Expression_t body, const char * service, const char * name, krpc_KRPC_Expression_t message, krpc_KRPC_Expression_t handler);
+static inline krpc_error_t krpc_KRPC_Expression_TryCatch_call(krpc_schema_ProcedureCall * procedureCall, krpc_KRPC_Expression_t body, krpc_string_t service, krpc_string_t name, krpc_KRPC_Expression_t message, krpc_KRPC_Expression_t handler);
 
 /**
  * Fills in the call template of krpc_KRPC_Expression_TryCatch(), which names the procedure and carries no
@@ -4632,13 +4632,13 @@ static inline krpc_error_t krpc_KRPC_Expression_Union_call_template(krpc_schema_
  * @param name The name of the variable.
  * @param type The type of the variable.
  */
-static inline krpc_error_t krpc_KRPC_Expression_Variable(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, const char * name, krpc_KRPC_Type_t type);
+static inline krpc_error_t krpc_KRPC_Expression_Variable(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, krpc_string_t name, krpc_KRPC_Type_t type);
 
 /**
  * Fills in the call krpc_KRPC_Expression_Variable() makes, to pass to krpc_KRPC_Expression_Call(). Free it with
  * krpc_free_procedure_call().
  */
-static inline krpc_error_t krpc_KRPC_Expression_Variable_call(krpc_schema_ProcedureCall * procedureCall, const char * name, krpc_KRPC_Type_t type);
+static inline krpc_error_t krpc_KRPC_Expression_Variable_call(krpc_schema_ProcedureCall * procedureCall, krpc_string_t name, krpc_KRPC_Type_t type);
 
 /**
  * Fills in the call template of krpc_KRPC_Expression_Variable(), which names the procedure and carries no
@@ -4879,13 +4879,13 @@ static inline krpc_error_t krpc_KRPC_Type_Bytes_call_template(krpc_schema_Proced
  * @param service The name of the service the class is defined in.
  * @param name The name of the class.
  */
-static inline krpc_error_t krpc_KRPC_Type_ClassType(krpc_connection_t connection, krpc_KRPC_Type_t * returnValue, const char * service, const char * name);
+static inline krpc_error_t krpc_KRPC_Type_ClassType(krpc_connection_t connection, krpc_KRPC_Type_t * returnValue, krpc_string_t service, krpc_string_t name);
 
 /**
  * Fills in the call krpc_KRPC_Type_ClassType() makes, to pass to krpc_KRPC_Expression_Call(). Free it with
  * krpc_free_procedure_call().
  */
-static inline krpc_error_t krpc_KRPC_Type_ClassType_call(krpc_schema_ProcedureCall * procedureCall, const char * service, const char * name);
+static inline krpc_error_t krpc_KRPC_Type_ClassType_call(krpc_schema_ProcedureCall * procedureCall, krpc_string_t service, krpc_string_t name);
 
 /**
  * Fills in the call template of krpc_KRPC_Type_ClassType(), which names the procedure and carries no
@@ -4964,13 +4964,13 @@ static inline krpc_error_t krpc_KRPC_Type_Double_call_template(krpc_schema_Proce
  * @param service The name of the service the enumeration is defined in.
  * @param name The name of the enumeration.
  */
-static inline krpc_error_t krpc_KRPC_Type_EnumerationType(krpc_connection_t connection, krpc_KRPC_Type_t * returnValue, const char * service, const char * name);
+static inline krpc_error_t krpc_KRPC_Type_EnumerationType(krpc_connection_t connection, krpc_KRPC_Type_t * returnValue, krpc_string_t service, krpc_string_t name);
 
 /**
  * Fills in the call krpc_KRPC_Type_EnumerationType() makes, to pass to krpc_KRPC_Expression_Call(). Free it with
  * krpc_free_procedure_call().
  */
-static inline krpc_error_t krpc_KRPC_Type_EnumerationType_call(krpc_schema_ProcedureCall * procedureCall, const char * service, const char * name);
+static inline krpc_error_t krpc_KRPC_Type_EnumerationType_call(krpc_schema_ProcedureCall * procedureCall, krpc_string_t service, krpc_string_t name);
 
 /**
  * Fills in the call template of krpc_KRPC_Type_EnumerationType(), which names the procedure and carries no
@@ -5143,13 +5143,13 @@ static inline krpc_error_t krpc_KRPC_Type_String_call_template(krpc_schema_Proce
  * @param service The name of the service the structure is defined in.
  * @param name The name of the structure.
  */
-static inline krpc_error_t krpc_KRPC_Type_StructType(krpc_connection_t connection, krpc_KRPC_Type_t * returnValue, const char * service, const char * name);
+static inline krpc_error_t krpc_KRPC_Type_StructType(krpc_connection_t connection, krpc_KRPC_Type_t * returnValue, krpc_string_t service, krpc_string_t name);
 
 /**
  * Fills in the call krpc_KRPC_Type_StructType() makes, to pass to krpc_KRPC_Expression_Call(). Free it with
  * krpc_free_procedure_call().
  */
-static inline krpc_error_t krpc_KRPC_Type_StructType_call(krpc_schema_ProcedureCall * procedureCall, const char * service, const char * name);
+static inline krpc_error_t krpc_KRPC_Type_StructType_call(krpc_schema_ProcedureCall * procedureCall, krpc_string_t service, krpc_string_t name);
 
 /**
  * Fills in the call template of krpc_KRPC_Type_StructType(), which names the procedure and carries no
@@ -5258,7 +5258,7 @@ static inline krpc_error_t krpc_KRPC_Type_Code_call_template(krpc_schema_Procedu
 /**
  * The name of a class, enumeration or structure type, or an empty string.
  */
-static inline krpc_error_t krpc_KRPC_Type_Name(krpc_connection_t connection, char * * returnValue, krpc_KRPC_Type_t instance);
+static inline krpc_error_t krpc_KRPC_Type_Name(krpc_connection_t connection, krpc_string_t * returnValue, krpc_KRPC_Type_t instance);
 
 /**
  * Fills in the call krpc_KRPC_Type_Name() makes, to pass to krpc_KRPC_Expression_Call(). Free it with
@@ -5297,7 +5297,7 @@ static inline krpc_error_t krpc_KRPC_Type_Nullable_call_template(krpc_schema_Pro
 /**
  * The service a class, enumeration or structure type is defined in, or an empty string.
  */
-static inline krpc_error_t krpc_KRPC_Type_Service(krpc_connection_t connection, char * * returnValue, krpc_KRPC_Type_t instance);
+static inline krpc_error_t krpc_KRPC_Type_Service(krpc_connection_t connection, krpc_string_t * returnValue, krpc_KRPC_Type_t instance);
 
 /**
  * Fills in the call krpc_KRPC_Type_Service() makes, to pass to krpc_KRPC_Expression_Call(). Free it with
@@ -5731,7 +5731,7 @@ static inline bool krpc_decode_callback_item_list_string(
   State * state = (State*)(*arg);
   size_t i = state->value->size;
   if (i == state->capacity) {
-    char * * items = (char **)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(char *));
+    krpc_string_t * items = (krpc_string_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_string_t));
     if (items == NULL)
       KRPC_CALLBACK_FAIL(NO_MEMORY, "Out of memory for a list_string");
     state->value->items = items;
@@ -5749,7 +5749,7 @@ static inline krpc_error_t krpc_decode_list_string(
   State state = { value->size, value };
   value->size = 0;
   if (value->items == NULL) {
-    value->items = (char **)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(char *));
+    value->items = (krpc_string_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_string_t));
     if (value->items == NULL)
       KRPC_FAIL(NO_MEMORY, "Out of memory for a list_string");
     state.capacity = KRPC_ALLOC_BLOCK_SIZE;
@@ -6770,7 +6770,7 @@ static inline bool krpc_encode_callback_key_dictionary_string_object(
   pb_ostream_t * stream, const pb_field_t * field, void * const * arg) {
   if (!pb_encode_tag_for_field(stream, field))
     KRPC_CALLBACK_RETURN_ERROR("encoding tag for dictionary entry key");
-  const char * * key = (const char **)(*arg);
+  const krpc_string_t * key = (const krpc_string_t*)(*arg);
   size_t size = 0;
   KRPC_CALLBACK_RETURN_ON_ERROR(krpc_encode_size_string(&size, *key));
   if (!pb_encode_varint(stream, size))
@@ -6845,7 +6845,7 @@ static inline bool krpc_encode_callback_dictionary_string_object(
 
 static inline bool krpc_decode_callback_key_dictionary_string_object(
   pb_istream_t * stream, const pb_field_t * field, void ** arg) {
-  char * * key = (char **)(*arg);
+  krpc_string_t * key = (krpc_string_t*)(*arg);
   KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_string(stream, key));
   return true;
 }
@@ -10083,7 +10083,7 @@ static inline krpc_error_t krpc_KRPC_GetClientID_call_template(krpc_schema_Proce
   return krpc_procedure_call(procedureCall, 1, 3459659327, 0);
 }
 
-static inline krpc_error_t krpc_KRPC_GetClientName(krpc_connection_t connection, char * * returnValue) {
+static inline krpc_error_t krpc_KRPC_GetClientName(krpc_connection_t connection, krpc_string_t * returnValue) {
   krpc_call_t _call;
   KRPC_CHECK(krpc_call(&_call, 1, 3449758574, 0, NULL));
   krpc_result_t _result = KRPC_RESULT_INIT_DEFAULT;
@@ -11252,7 +11252,7 @@ static inline krpc_error_t krpc_KRPC_Expression_ConstantDouble_call_template(krp
   return krpc_procedure_call(procedureCall, 1, 4218431537, 0);
 }
 
-static inline krpc_error_t krpc_KRPC_Expression_ConstantEnum(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, const char * service, const char * name, int32_t value) {
+static inline krpc_error_t krpc_KRPC_Expression_ConstantEnum(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, krpc_string_t service, krpc_string_t name, int32_t value) {
   krpc_call_t _call;
   krpc_argument_t _arguments[3];
   KRPC_CHECK(krpc_call(&_call, 1, 3317292423, 3, _arguments));
@@ -11275,7 +11275,7 @@ static inline krpc_error_t krpc_KRPC_Expression_ConstantEnum(krpc_connection_t c
   return KRPC_OK;
 }
 
-static inline krpc_error_t krpc_KRPC_Expression_ConstantEnum_call(krpc_schema_ProcedureCall * procedureCall, const char * service, const char * name, int32_t value) {
+static inline krpc_error_t krpc_KRPC_Expression_ConstantEnum_call(krpc_schema_ProcedureCall * procedureCall, krpc_string_t service, krpc_string_t name, int32_t value) {
   KRPC_CHECK(krpc_procedure_call(procedureCall, 1, 3317292423, 3));
   KRPC_CHECK(krpc_procedure_call_argument(procedureCall, 0, &krpc_encode_callback_string, &service));
   KRPC_CHECK(krpc_procedure_call_argument(procedureCall, 1, &krpc_encode_callback_string, &name));
@@ -11477,7 +11477,7 @@ static inline krpc_error_t krpc_KRPC_Expression_ConstantObject_call_template(krp
   return krpc_procedure_call(procedureCall, 1, 2260237755, 0);
 }
 
-static inline krpc_error_t krpc_KRPC_Expression_ConstantString(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, const char * value) {
+static inline krpc_error_t krpc_KRPC_Expression_ConstantString(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, krpc_string_t value) {
   krpc_call_t _call;
   krpc_argument_t _arguments[1];
   KRPC_CHECK(krpc_call(&_call, 1, 1769248828, 1, _arguments));
@@ -11498,7 +11498,7 @@ static inline krpc_error_t krpc_KRPC_Expression_ConstantString(krpc_connection_t
   return KRPC_OK;
 }
 
-static inline krpc_error_t krpc_KRPC_Expression_ConstantString_call(krpc_schema_ProcedureCall * procedureCall, const char * value) {
+static inline krpc_error_t krpc_KRPC_Expression_ConstantString_call(krpc_schema_ProcedureCall * procedureCall, krpc_string_t value) {
   KRPC_CHECK(krpc_procedure_call(procedureCall, 1, 1769248828, 1));
   KRPC_CHECK(krpc_procedure_call_argument(procedureCall, 0, &krpc_encode_callback_string, &value));
   return KRPC_OK;
@@ -12337,7 +12337,7 @@ static inline krpc_error_t krpc_KRPC_Expression_Get_call_template(krpc_schema_Pr
   return krpc_procedure_call(procedureCall, 1, 2486819832, 0);
 }
 
-static inline krpc_error_t krpc_KRPC_Expression_GetField(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, krpc_KRPC_Expression_t arg, const char * name) {
+static inline krpc_error_t krpc_KRPC_Expression_GetField(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, krpc_KRPC_Expression_t arg, krpc_string_t name) {
   krpc_call_t _call;
   krpc_argument_t _arguments[2];
   KRPC_CHECK(krpc_call(&_call, 1, 2008823776, 2, _arguments));
@@ -12359,7 +12359,7 @@ static inline krpc_error_t krpc_KRPC_Expression_GetField(krpc_connection_t conne
   return KRPC_OK;
 }
 
-static inline krpc_error_t krpc_KRPC_Expression_GetField_call(krpc_schema_ProcedureCall * procedureCall, krpc_KRPC_Expression_t arg, const char * name) {
+static inline krpc_error_t krpc_KRPC_Expression_GetField_call(krpc_schema_ProcedureCall * procedureCall, krpc_KRPC_Expression_t arg, krpc_string_t name) {
   KRPC_CHECK(krpc_procedure_call(procedureCall, 1, 2008823776, 2));
   KRPC_CHECK(krpc_procedure_call_argument(procedureCall, 0, &krpc_encode_callback_object, &arg));
   KRPC_CHECK(krpc_procedure_call_argument(procedureCall, 1, &krpc_encode_callback_string, &name));
@@ -13253,7 +13253,7 @@ static inline krpc_error_t krpc_KRPC_Expression_OrderBy_call_template(krpc_schem
   return krpc_procedure_call(procedureCall, 1, 240133706, 0);
 }
 
-static inline krpc_error_t krpc_KRPC_Expression_Parameter(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, const char * name, krpc_KRPC_Type_t type) {
+static inline krpc_error_t krpc_KRPC_Expression_Parameter(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, krpc_string_t name, krpc_KRPC_Type_t type) {
   krpc_call_t _call;
   krpc_argument_t _arguments[2];
   KRPC_CHECK(krpc_call(&_call, 1, 1654119025, 2, _arguments));
@@ -13275,7 +13275,7 @@ static inline krpc_error_t krpc_KRPC_Expression_Parameter(krpc_connection_t conn
   return KRPC_OK;
 }
 
-static inline krpc_error_t krpc_KRPC_Expression_Parameter_call(krpc_schema_ProcedureCall * procedureCall, const char * name, krpc_KRPC_Type_t type) {
+static inline krpc_error_t krpc_KRPC_Expression_Parameter_call(krpc_schema_ProcedureCall * procedureCall, krpc_string_t name, krpc_KRPC_Type_t type) {
   KRPC_CHECK(krpc_procedure_call(procedureCall, 1, 1654119025, 2));
   KRPC_CHECK(krpc_procedure_call_argument(procedureCall, 0, &krpc_encode_callback_string, &name));
   KRPC_CHECK(krpc_procedure_call_argument(procedureCall, 1, &krpc_encode_callback_object, &type));
@@ -13642,7 +13642,7 @@ static inline krpc_error_t krpc_KRPC_Expression_Skip_call_template(krpc_schema_P
   return krpc_procedure_call(procedureCall, 1, 3841397067, 0);
 }
 
-static inline krpc_error_t krpc_KRPC_Expression_StateVariable(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, const char * name, krpc_KRPC_Expression_t initialValue) {
+static inline krpc_error_t krpc_KRPC_Expression_StateVariable(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, krpc_string_t name, krpc_KRPC_Expression_t initialValue) {
   krpc_call_t _call;
   krpc_argument_t _arguments[2];
   KRPC_CHECK(krpc_call(&_call, 1, 3105493196, 2, _arguments));
@@ -13664,7 +13664,7 @@ static inline krpc_error_t krpc_KRPC_Expression_StateVariable(krpc_connection_t 
   return KRPC_OK;
 }
 
-static inline krpc_error_t krpc_KRPC_Expression_StateVariable_call(krpc_schema_ProcedureCall * procedureCall, const char * name, krpc_KRPC_Expression_t initialValue) {
+static inline krpc_error_t krpc_KRPC_Expression_StateVariable_call(krpc_schema_ProcedureCall * procedureCall, krpc_string_t name, krpc_KRPC_Expression_t initialValue) {
   KRPC_CHECK(krpc_procedure_call(procedureCall, 1, 3105493196, 2));
   KRPC_CHECK(krpc_procedure_call_argument(procedureCall, 0, &krpc_encode_callback_string, &name));
   KRPC_CHECK(krpc_procedure_call_argument(procedureCall, 1, &krpc_encode_callback_object, &initialValue));
@@ -14325,7 +14325,7 @@ static inline krpc_error_t krpc_KRPC_Expression_Take_call_template(krpc_schema_P
   return krpc_procedure_call(procedureCall, 1, 4077629481, 0);
 }
 
-static inline krpc_error_t krpc_KRPC_Expression_Throw(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, const char * service, const char * name, krpc_KRPC_Expression_t message) {
+static inline krpc_error_t krpc_KRPC_Expression_Throw(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, krpc_string_t service, krpc_string_t name, krpc_KRPC_Expression_t message) {
   krpc_call_t _call;
   krpc_argument_t _arguments[3];
   KRPC_CHECK(krpc_call(&_call, 1, 1755652913, 3, _arguments));
@@ -14348,7 +14348,7 @@ static inline krpc_error_t krpc_KRPC_Expression_Throw(krpc_connection_t connecti
   return KRPC_OK;
 }
 
-static inline krpc_error_t krpc_KRPC_Expression_Throw_call(krpc_schema_ProcedureCall * procedureCall, const char * service, const char * name, krpc_KRPC_Expression_t message) {
+static inline krpc_error_t krpc_KRPC_Expression_Throw_call(krpc_schema_ProcedureCall * procedureCall, krpc_string_t service, krpc_string_t name, krpc_KRPC_Expression_t message) {
   KRPC_CHECK(krpc_procedure_call(procedureCall, 1, 1755652913, 3));
   KRPC_CHECK(krpc_procedure_call_argument(procedureCall, 0, &krpc_encode_callback_string, &service));
   KRPC_CHECK(krpc_procedure_call_argument(procedureCall, 1, &krpc_encode_callback_string, &name));
@@ -14457,7 +14457,7 @@ static inline krpc_error_t krpc_KRPC_Expression_ToSet_call_template(krpc_schema_
   return krpc_procedure_call(procedureCall, 1, 3305669307, 0);
 }
 
-static inline krpc_error_t krpc_KRPC_Expression_TryCatch(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, krpc_KRPC_Expression_t body, const char * service, const char * name, krpc_KRPC_Expression_t message, krpc_KRPC_Expression_t handler) {
+static inline krpc_error_t krpc_KRPC_Expression_TryCatch(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, krpc_KRPC_Expression_t body, krpc_string_t service, krpc_string_t name, krpc_KRPC_Expression_t message, krpc_KRPC_Expression_t handler) {
   krpc_call_t _call;
   krpc_argument_t _arguments[5];
   KRPC_CHECK(krpc_call(&_call, 1, 2847307273, 5, _arguments));
@@ -14486,7 +14486,7 @@ static inline krpc_error_t krpc_KRPC_Expression_TryCatch(krpc_connection_t conne
   return KRPC_OK;
 }
 
-static inline krpc_error_t krpc_KRPC_Expression_TryCatch_call(krpc_schema_ProcedureCall * procedureCall, krpc_KRPC_Expression_t body, const char * service, const char * name, krpc_KRPC_Expression_t message, krpc_KRPC_Expression_t handler) {
+static inline krpc_error_t krpc_KRPC_Expression_TryCatch_call(krpc_schema_ProcedureCall * procedureCall, krpc_KRPC_Expression_t body, krpc_string_t service, krpc_string_t name, krpc_KRPC_Expression_t message, krpc_KRPC_Expression_t handler) {
   KRPC_CHECK(krpc_procedure_call(procedureCall, 1, 2847307273, 5));
   KRPC_CHECK(krpc_procedure_call_argument(procedureCall, 0, &krpc_encode_callback_object, &body));
   KRPC_CHECK(krpc_procedure_call_argument(procedureCall, 1, &krpc_encode_callback_string, &service));
@@ -14660,7 +14660,7 @@ static inline krpc_error_t krpc_KRPC_Expression_Union_call_template(krpc_schema_
   return krpc_procedure_call(procedureCall, 1, 2470515057, 0);
 }
 
-static inline krpc_error_t krpc_KRPC_Expression_Variable(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, const char * name, krpc_KRPC_Type_t type) {
+static inline krpc_error_t krpc_KRPC_Expression_Variable(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, krpc_string_t name, krpc_KRPC_Type_t type) {
   krpc_call_t _call;
   krpc_argument_t _arguments[2];
   KRPC_CHECK(krpc_call(&_call, 1, 316470410, 2, _arguments));
@@ -14682,7 +14682,7 @@ static inline krpc_error_t krpc_KRPC_Expression_Variable(krpc_connection_t conne
   return KRPC_OK;
 }
 
-static inline krpc_error_t krpc_KRPC_Expression_Variable_call(krpc_schema_ProcedureCall * procedureCall, const char * name, krpc_KRPC_Type_t type) {
+static inline krpc_error_t krpc_KRPC_Expression_Variable_call(krpc_schema_ProcedureCall * procedureCall, krpc_string_t name, krpc_KRPC_Type_t type) {
   KRPC_CHECK(krpc_procedure_call(procedureCall, 1, 316470410, 2));
   KRPC_CHECK(krpc_procedure_call_argument(procedureCall, 0, &krpc_encode_callback_string, &name));
   KRPC_CHECK(krpc_procedure_call_argument(procedureCall, 1, &krpc_encode_callback_object, &type));
@@ -14889,7 +14889,7 @@ static inline krpc_error_t krpc_KRPC_Type_Code_call_template(krpc_schema_Procedu
   return krpc_procedure_call(procedureCall, 1, 606384462, 0);
 }
 
-static inline krpc_error_t krpc_KRPC_Type_Name(krpc_connection_t connection, char * * returnValue, krpc_KRPC_Type_t instance) {
+static inline krpc_error_t krpc_KRPC_Type_Name(krpc_connection_t connection, krpc_string_t * returnValue, krpc_KRPC_Type_t instance) {
   krpc_call_t _call;
   krpc_argument_t _arguments[1];
   KRPC_CHECK(krpc_call(&_call, 1, 3411906158, 1, _arguments));
@@ -14951,7 +14951,7 @@ static inline krpc_error_t krpc_KRPC_Type_Nullable_call_template(krpc_schema_Pro
   return krpc_procedure_call(procedureCall, 1, 3435768660, 0);
 }
 
-static inline krpc_error_t krpc_KRPC_Type_Service(krpc_connection_t connection, char * * returnValue, krpc_KRPC_Type_t instance) {
+static inline krpc_error_t krpc_KRPC_Type_Service(krpc_connection_t connection, krpc_string_t * returnValue, krpc_KRPC_Type_t instance) {
   krpc_call_t _call;
   krpc_argument_t _arguments[1];
   KRPC_CHECK(krpc_call(&_call, 1, 3269084815, 1, _arguments));
@@ -15069,7 +15069,7 @@ static inline krpc_error_t krpc_KRPC_Type_Bytes_call_template(krpc_schema_Proced
   return krpc_procedure_call(procedureCall, 1, 336434841, 0);
 }
 
-static inline krpc_error_t krpc_KRPC_Type_ClassType(krpc_connection_t connection, krpc_KRPC_Type_t * returnValue, const char * service, const char * name) {
+static inline krpc_error_t krpc_KRPC_Type_ClassType(krpc_connection_t connection, krpc_KRPC_Type_t * returnValue, krpc_string_t service, krpc_string_t name) {
   krpc_call_t _call;
   krpc_argument_t _arguments[2];
   KRPC_CHECK(krpc_call(&_call, 1, 1466660596, 2, _arguments));
@@ -15091,7 +15091,7 @@ static inline krpc_error_t krpc_KRPC_Type_ClassType(krpc_connection_t connection
   return KRPC_OK;
 }
 
-static inline krpc_error_t krpc_KRPC_Type_ClassType_call(krpc_schema_ProcedureCall * procedureCall, const char * service, const char * name) {
+static inline krpc_error_t krpc_KRPC_Type_ClassType_call(krpc_schema_ProcedureCall * procedureCall, krpc_string_t service, krpc_string_t name) {
   KRPC_CHECK(krpc_procedure_call(procedureCall, 1, 1466660596, 2));
   KRPC_CHECK(krpc_procedure_call_argument(procedureCall, 0, &krpc_encode_callback_string, &service));
   KRPC_CHECK(krpc_procedure_call_argument(procedureCall, 1, &krpc_encode_callback_string, &name));
@@ -15196,7 +15196,7 @@ static inline krpc_error_t krpc_KRPC_Type_Double_call_template(krpc_schema_Proce
   return krpc_procedure_call(procedureCall, 1, 3290229521, 0);
 }
 
-static inline krpc_error_t krpc_KRPC_Type_EnumerationType(krpc_connection_t connection, krpc_KRPC_Type_t * returnValue, const char * service, const char * name) {
+static inline krpc_error_t krpc_KRPC_Type_EnumerationType(krpc_connection_t connection, krpc_KRPC_Type_t * returnValue, krpc_string_t service, krpc_string_t name) {
   krpc_call_t _call;
   krpc_argument_t _arguments[2];
   KRPC_CHECK(krpc_call(&_call, 1, 3684507858, 2, _arguments));
@@ -15218,7 +15218,7 @@ static inline krpc_error_t krpc_KRPC_Type_EnumerationType(krpc_connection_t conn
   return KRPC_OK;
 }
 
-static inline krpc_error_t krpc_KRPC_Type_EnumerationType_call(krpc_schema_ProcedureCall * procedureCall, const char * service, const char * name) {
+static inline krpc_error_t krpc_KRPC_Type_EnumerationType_call(krpc_schema_ProcedureCall * procedureCall, krpc_string_t service, krpc_string_t name) {
   KRPC_CHECK(krpc_procedure_call(procedureCall, 1, 3684507858, 2));
   KRPC_CHECK(krpc_procedure_call_argument(procedureCall, 0, &krpc_encode_callback_string, &service));
   KRPC_CHECK(krpc_procedure_call_argument(procedureCall, 1, &krpc_encode_callback_string, &name));
@@ -15467,7 +15467,7 @@ static inline krpc_error_t krpc_KRPC_Type_String_call_template(krpc_schema_Proce
   return krpc_procedure_call(procedureCall, 1, 269923514, 0);
 }
 
-static inline krpc_error_t krpc_KRPC_Type_StructType(krpc_connection_t connection, krpc_KRPC_Type_t * returnValue, const char * service, const char * name) {
+static inline krpc_error_t krpc_KRPC_Type_StructType(krpc_connection_t connection, krpc_KRPC_Type_t * returnValue, krpc_string_t service, krpc_string_t name) {
   krpc_call_t _call;
   krpc_argument_t _arguments[2];
   KRPC_CHECK(krpc_call(&_call, 1, 1427061179, 2, _arguments));
@@ -15489,7 +15489,7 @@ static inline krpc_error_t krpc_KRPC_Type_StructType(krpc_connection_t connectio
   return KRPC_OK;
 }
 
-static inline krpc_error_t krpc_KRPC_Type_StructType_call(krpc_schema_ProcedureCall * procedureCall, const char * service, const char * name) {
+static inline krpc_error_t krpc_KRPC_Type_StructType_call(krpc_schema_ProcedureCall * procedureCall, krpc_string_t service, krpc_string_t name) {
   KRPC_CHECK(krpc_procedure_call(procedureCall, 1, 1427061179, 2));
   KRPC_CHECK(krpc_procedure_call_argument(procedureCall, 0, &krpc_encode_callback_string, &service));
   KRPC_CHECK(krpc_procedure_call_argument(procedureCall, 1, &krpc_encode_callback_string, &name));

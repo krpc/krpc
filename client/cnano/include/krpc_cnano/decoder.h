@@ -35,7 +35,7 @@ types = [
   ('uint32', 'uint32_t'),
   ('uint64', 'uint64_t'),
   ('bool',   'bool'),
-  ('string', 'char *'),
+  ('string', 'krpc_string_t'),
   ('bytes',  'krpc_bytes_t'),
   ('object', 'krpc_object_t'),
   ('enum',   'krpc_enum_t')
@@ -50,7 +50,7 @@ krpc_error_t krpc_decode_int64(pb_istream_t* stream, int64_t* value);
 krpc_error_t krpc_decode_uint32(pb_istream_t* stream, uint32_t* value);
 krpc_error_t krpc_decode_uint64(pb_istream_t* stream, uint64_t* value);
 krpc_error_t krpc_decode_bool(pb_istream_t* stream, bool* value);
-krpc_error_t krpc_decode_string(pb_istream_t* stream, char** value);
+krpc_error_t krpc_decode_string(pb_istream_t* stream, krpc_string_t* value);
 krpc_error_t krpc_decode_bytes(pb_istream_t* stream, krpc_bytes_t* value);
 krpc_error_t krpc_decode_object(pb_istream_t* stream, krpc_object_t* value);
 krpc_error_t krpc_decode_enum(pb_istream_t* stream, krpc_enum_t* value);

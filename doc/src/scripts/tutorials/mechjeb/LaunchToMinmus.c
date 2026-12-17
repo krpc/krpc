@@ -38,14 +38,14 @@ static void print_orbit(krpc_connection_t conn,
   krpc_SpaceCenter_Vessel_Orbit(conn, &orbit, vessel);
   krpc_SpaceCenter_CelestialBody_t body;
   krpc_SpaceCenter_Orbit_Body(conn, &body, orbit);
-  char* name = NULL;
+  krpc_string_t name = KRPC_STRING_NULL;
   krpc_SpaceCenter_CelestialBody_Name(conn, &name, body);
   double apoapsis, periapsis;
   krpc_SpaceCenter_Orbit_ApoapsisAltitude(conn, &apoapsis, orbit);
   krpc_SpaceCenter_Orbit_PeriapsisAltitude(conn, &periapsis, orbit);
-  printf("Orbit of %s, %.0f km by %.0f km\n", name, apoapsis / 1000,
+  printf("Orbit of %s, %.0f km by %.0f km\n", name.data, apoapsis / 1000,
          periapsis / 1000);
-  krpc_free(name);
+  KRPC_FREE_STRING(name);
 }
 
 // Execute the vessel's maneuver nodes, and wait for the burns
@@ -94,10 +94,10 @@ int main() {
   char step[128] = "";
   bool enabled = true;
   while (enabled) {
-    char* status = NULL;
+    krpc_string_t status = KRPC_STRING_NULL;
     krpc_MechJeb_AscentGuidance_Status(conn, &status, ascent);
-    print_step(status, step, sizeof(step));
-    krpc_free(status);
+    print_step(status.data, step, sizeof(step));
+    KRPC_FREE_STRING(status);
     sleep_ms(100);
     krpc_MechJeb_AscentGuidance_Enabled(conn, &enabled, ascent);
   }
@@ -119,7 +119,7 @@ int main() {
   krpc_SpaceCenter_Bodies(conn, &bodies);
   krpc_SpaceCenter_CelestialBody_t minmus = KRPC_NULL;
   for (size_t i = 0; i < bodies.size; i++)
-    if (!strcmp(bodies.entries[i].key, "Minmus"))
+    if (!strcmp(bodies.entries[i].key.data, "Minmus"))
       minmus = bodies.entries[i].value;
   KRPC_FREE_DICTIONARY(bodies);
   krpc_SpaceCenter_set_TargetBody(conn, minmus);
@@ -238,10 +238,10 @@ int main() {
   step[0] = '\0';
   enabled = true;
   while (enabled) {
-    char* status = NULL;
+    krpc_string_t status = KRPC_STRING_NULL;
     krpc_MechJeb_LandingGuidance_Status(conn, &status, landing);
-    print_step(status, step, sizeof(step));
-    krpc_free(status);
+    print_step(status.data, step, sizeof(step));
+    KRPC_FREE_STRING(status);
     sleep_ms(100);
     krpc_MechJeb_LandingGuidance_Enabled(conn, &enabled, landing);
   }

@@ -17,12 +17,12 @@ int main() {
   // limit the thrust of each engine to half
   krpc_list_object_t engines = KRPC_NULL_LIST;
   krpc_SpaceCenter_Parts_ModulesWithName(conn, &engines, parts,
-                                         "ModuleEngines");
+                                         KRPC_STR("ModuleEngines"));
   for (size_t i = 0; i < engines.size; i++) {
     krpc_SpaceCenter_Module_t module = engines.items[i];
     krpc_SpaceCenter_Part_t part;
     krpc_SpaceCenter_Module_Part(conn, &part, module);
-    char* title = NULL;
+    krpc_string_t title = KRPC_STRING_NULL;
     krpc_SpaceCenter_Part_Title(conn, &title, part);
     krpc_list_object_t fields = KRPC_NULL_LIST;
     krpc_SpaceCenter_Module_FieldList(conn, &fields, module);
@@ -31,42 +31,42 @@ int main() {
       bool visible;
       krpc_SpaceCenter_PartField_Visible(conn, &visible, field);
       if (visible) {
-        char* gui_name = NULL;
-        char* value = NULL;
+        krpc_string_t gui_name = KRPC_STRING_NULL;
+        krpc_string_t value = KRPC_STRING_NULL;
         krpc_SpaceCenter_PartField_GuiName(conn, &gui_name, field);
         krpc_SpaceCenter_PartField_Value(conn, &value, field);
-        printf("%s %s %s\n", title, gui_name, value);
-        krpc_free(gui_name);
-        krpc_free(value);
+        printf("%s %s %s\n", title.data, gui_name.data, value.data);
+        KRPC_FREE_STRING(gui_name);
+        KRPC_FREE_STRING(value);
       }
-      char* name = NULL;
+      krpc_string_t name = KRPC_STRING_NULL;
       if (krpc_SpaceCenter_PartField_Name(conn, &name, field) == KRPC_OK &&
-          strcmp(name, "thrustPercentage") == 0)
+          strcmp(name.data, "thrustPercentage") == 0)
         krpc_SpaceCenter_PartField_set_FloatValue(conn, field, 50);
-      krpc_free(name);
+      KRPC_FREE_STRING(name);
     }
     KRPC_FREE_LIST(fields);
-    krpc_free(title);
+    KRPC_FREE_STRING(title);
   }
   KRPC_FREE_LIST(engines);
 
   // Extend the solar panels, as their Extend button does
   krpc_list_object_t panels = KRPC_NULL_LIST;
-  krpc_SpaceCenter_Parts_ModulesWithName(conn, &panels, parts,
-                                         "ModuleDeployableSolarPanel");
+  krpc_SpaceCenter_Parts_ModulesWithName(
+      conn, &panels, parts, KRPC_STR("ModuleDeployableSolarPanel"));
   for (size_t i = 0; i < panels.size; i++) {
     krpc_list_object_t events = KRPC_NULL_LIST;
     krpc_SpaceCenter_Module_EventList(conn, &events, panels.items[i]);
     for (size_t j = 0; j < events.size; j++) {
       krpc_SpaceCenter_PartEvent_t event = events.items[j];
-      char* name = NULL;
+      krpc_string_t name = KRPC_STRING_NULL;
       bool active;
       if (krpc_SpaceCenter_PartEvent_Name(conn, &name, event) == KRPC_OK &&
           krpc_SpaceCenter_PartEvent_Active(conn, &active, event) ==
               KRPC_OK &&
-          strcmp(name, "Extend") == 0 && active)
+          strcmp(name.data, "Extend") == 0 && active)
         krpc_SpaceCenter_PartEvent_Trigger(conn, event);
-      krpc_free(name);
+      KRPC_FREE_STRING(name);
     }
     KRPC_FREE_LIST(events);
   }

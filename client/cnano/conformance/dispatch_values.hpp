@@ -130,22 +130,17 @@ KRPC_CONFORMANCE_SCALAR(Bool, bool, bool_)
 
 #undef KRPC_CONFORMANCE_SCALAR
 
-/** A string, which is NULL for null */
 struct String {
-  using type = char*;
+  using type = krpc_string_t;
   static type arg(const Value& value) {
-    if (is_null(value)) return nullptr;
-    const std::string& x = value.string();
-    if (x.find('\0') != std::string::npos)
-      throw Unsupported("A C string ends at its first NUL character");
-    auto* result = static_cast<char*>(krpc_malloc(x.size() + 1));
-    std::memcpy(result, x.c_str(), x.size() + 1);
+    const std::string& x = not_null(value).string();
+    type result{x.size(), static_cast<char*>(krpc_malloc(x.size() + 1)), 0};
+    std::memcpy(result.data, x.c_str(), x.size() + 1);
     return result;
   }
   static Value result(const type& x) {
-    if (x == nullptr) return result_null();
     Value value;
-    value.set_string(x);
+    value.set_string(std::string(x.data, x.size));
     return value;
   }
 };
@@ -289,16 +284,13 @@ struct Dictionary {
   }
 };
 
-/** A value at a position that cannot hold null. A string is passed as NULL, which the client
-    refuses, and any other C type cannot refuse null. An object is its id, and a null object is
-    KRPC_NULL, the id 0. */
+/** A value at a position that cannot hold null, which no C type can refuse. An object is its id,
+    and a null object is KRPC_NULL, the id 0. */
 template <typename Tag>
 struct NotNull {
   using type = typename Tag::type;
   static type arg(const Value& value) {
-    if constexpr (!std::is_same_v<type, char*>) {
-      if (value.value_case() == Value::kNull) throw Unsupported("The C type cannot refuse null");
-    }
+    if (value.value_case() == Value::kNull) throw Unsupported("The C type cannot refuse null");
     return Tag::arg(value);
   }
   static Value result(const type& x) { return Tag::result(x); }

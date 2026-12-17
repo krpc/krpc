@@ -16,7 +16,8 @@ int main() {
   // updates = 0, kept from one evaluation to the next
   krpc_KRPC_Expression_t zero, updates;
   krpc_KRPC_Expression_ConstantInt(conn, &zero, 0);
-  krpc_KRPC_Expression_StateVariable(conn, &updates, "updates", zero);
+  krpc_KRPC_Expression_StateVariable(conn, &updates, KRPC_STR("updates"),
+                                     zero);
 
   // if (vessel.thrust > 0) updates++;
   krpc_schema_ProcedureCall thrust_call;

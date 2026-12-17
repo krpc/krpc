@@ -10,14 +10,17 @@ test_values.py::test_null_for_non_nullable[list]  # A collection cannot be null
 test_values.py::test_null_for_non_nullable[set]  # A collection cannot be null
 test_values.py::test_null_for_non_nullable[sint32]  # The C type cannot hold null
 test_values.py::test_null_for_non_nullable[sint64]  # The C type cannot hold null
+test_values.py::test_null_for_non_nullable[string]  # The C type cannot hold null
 test_values.py::test_null_for_non_nullable[struct]  # The C type cannot hold null
 test_values.py::test_null_for_non_nullable[tuple]  # The C type cannot hold null
 test_values.py::test_null_for_non_nullable[uint32]  # The C type cannot hold null
 test_values.py::test_null_for_non_nullable[uint64]  # The C type cannot hold null
+test_values.py::test_null_in_non_nullable_slot[dictionary-key]  # The C type cannot hold null
 test_values.py::test_null_in_non_nullable_slot[dictionary-value]  # The C type cannot hold null
 test_values.py::test_null_in_non_nullable_slot[list-element]  # The C type cannot hold null
 test_values.py::test_null_in_non_nullable_slot[nested-element]  # The C type cannot hold null
 test_values.py::test_null_in_non_nullable_slot[set-element]  # The C type cannot hold null
+test_values.py::test_null_in_non_nullable_slot[string-element]  # The C type cannot hold null
 test_values.py::test_null_in_non_nullable_slot[struct-field]  # The C type cannot hold null
 test_values.py::test_null_in_non_nullable_slot[tuple-item]  # The C type cannot hold null
 test_connection.py::test_localsocket_default_path  # The client has no default path
@@ -28,8 +31,6 @@ test_calls.py::test_deprecated_exception  # An exception has no C type
 test_calls.py::test_deprecated_service  # A service has no C type
 test_calls.py::test_deprecated_service_member[exception]  # As test_deprecated_exception
 test_calls.py::test_not_deprecated[exception]  # As test_deprecated_exception
-test_values.py::test_string[nul]  # A C string ends at its first NUL character
-test_codec.py::test_string[nul]  # As test_values.py::test_string[nul]
 test_values.py::test_null_for_non_nullable[object]  # An object is its id, and a null object is KRPC_NULL, the id 0
 test_values.py::test_null_in_non_nullable_slot[object-element]  # As test_null_for_non_nullable[object]
 test_codec.py::test_object  # As test_values.py::test_null_for_non_nullable[object]

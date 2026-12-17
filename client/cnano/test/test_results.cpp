@@ -100,7 +100,7 @@ class ResultsTest : public ::testing::Test {
   // A call returning an int32 fails with the given error, and frees its result
   void expect_failure(krpc_error_t expected) {
     int32_t result = 0;
-    EXPECT_EQ(expected, krpc_TestService_StringToInt32(connection, &result, "1"));
+    EXPECT_EQ(expected, krpc_TestService_StringToInt32(connection, &result, KRPC_STR("1")));
     EXPECT_EQ(0, live_blocks);
   }
 
@@ -113,10 +113,10 @@ class ResultsTest : public ::testing::Test {
 TEST_F(ResultsTest, StringOutOfMemory) {
   // The encoded value and the string
   out_of_memory({2, 'h', 'i'}, 2, [this]() {
-    char* result = nullptr;
+    krpc_string_t result = KRPC_STRING_NULL;
     krpc_error_t error = krpc_TestService_Int32ToString(connection, &result, 1);
-    if (error == KRPC_OK) EXPECT_STREQ("hi", result);
-    krpc_free(result);
+    if (error == KRPC_OK) EXPECT_STREQ("hi", result.data);
+    KRPC_FREE_STRING(result);
     return error;
   });
 }
@@ -143,7 +143,7 @@ TEST_F(ResultsTest, DictionaryOutOfMemory) {
     krpc_dictionary_string_int32_t result = KRPC_NULL_DICTIONARY;
     krpc_error_t error = krpc_TestService_IncrementDictionary(connection, &result, &argument);
     if (error == KRPC_OK) EXPECT_EQ(5u, result.size);
-    for (size_t i = 0; i < result.size; i++) krpc_free(result.entries[i].key);
+    for (size_t i = 0; i < result.size; i++) KRPC_FREE_STRING(result.entries[i].key);
     KRPC_FREE_DICTIONARY(result);
     return error;
   });
@@ -160,10 +160,10 @@ TEST_F(ResultsTest, BufferTooSmall) {
   uint8_t data[2];
   krpc_bytes_t result = KRPC_BYTES_FROM_BUFFER(data, sizeof(data));
   queue_result({2, 1, 2});
-  ASSERT_EQ(KRPC_OK, krpc_TestService_HexStringToBytes(connection, &result, "0102"));
+  ASSERT_EQ(KRPC_OK, krpc_TestService_HexStringToBytes(connection, &result, KRPC_STR("0102")));
   queue_result({3, 1, 2, 3}, 2);
   EXPECT_EQ(KRPC_ERROR_BUFFER_TOO_SMALL,
-            krpc_TestService_HexStringToBytes(connection, &result, "010203"));
+            krpc_TestService_HexStringToBytes(connection, &result, KRPC_STR("010203")));
   EXPECT_EQ(0u, result.size);
   EXPECT_EQ(0, live_blocks);
 }
@@ -172,9 +172,9 @@ TEST_F(ResultsTest, BufferTooSmall) {
 TEST_F(ResultsTest, BytesCutShort) {
   KRPC_BYTES(result, 8);
   queue_result({2, 1, 2});
-  ASSERT_EQ(KRPC_OK, krpc_TestService_HexStringToBytes(connection, &result, ""));
+  ASSERT_EQ(KRPC_OK, krpc_TestService_HexStringToBytes(connection, &result, KRPC_STR("")));
   queue_result({5, 1, 2}, 2);
-  EXPECT_NE(KRPC_OK, krpc_TestService_HexStringToBytes(connection, &result, ""));
+  EXPECT_NE(KRPC_OK, krpc_TestService_HexStringToBytes(connection, &result, KRPC_STR("")));
   EXPECT_EQ(0u, result.size);
   EXPECT_EQ(0, live_blocks);
 }
@@ -206,29 +206,81 @@ TEST_F(ResultsTest, RunFunctionFailsToDecode) {
   EXPECT_EQ(0, live_blocks);
 }
 
-// A string from an earlier call is replaced, whatever its length
+// A heap string from an earlier call is replaced, whatever its length
 TEST_F(ResultsTest, StringIntoString) {
-  char* result = nullptr;
+  krpc_string_t result = KRPC_STRING_NULL;
   queue_result({2, 'h', 'i'});
   ASSERT_EQ(KRPC_OK, krpc_TestService_Int32ToString(connection, &result, 1));
   const std::string longer(40, 'x');
   queue_result(length_prefixed(bytes(longer.begin(), longer.end())), 2);
   ASSERT_EQ(KRPC_OK, krpc_TestService_Int32ToString(connection, &result, 1));
   EXPECT_TRUE(guards_intact());
-  EXPECT_STREQ(longer.c_str(), result);
-  krpc_free(result);
+  EXPECT_EQ(longer.size(), result.size);
+  EXPECT_STREQ(longer.c_str(), result.data);
+  KRPC_FREE_STRING(result);
+  EXPECT_EQ(0, live_blocks);
+}
+
+// A string in a buffer of the caller's is terminated, and one too long for it fails and empties it
+TEST_F(ResultsTest, StringIntoBuffer) {
+  KRPC_STRING(result, 3);
+  EXPECT_STREQ("", result.data);
+  queue_result({3, 'a', 'b', 'c'});
+  ASSERT_EQ(KRPC_OK, krpc_TestService_Int32ToString(connection, &result, 1));
+  EXPECT_EQ(3u, result.size);
+  EXPECT_STREQ("abc", result.data);
+  queue_result({4, 'w', 'x', 'y', 'z'}, 2);
+  EXPECT_EQ(KRPC_ERROR_BUFFER_TOO_SMALL, krpc_TestService_Int32ToString(connection, &result, 1));
+  EXPECT_EQ(0u, result.size);
+  EXPECT_STREQ("", result.data);
+  EXPECT_EQ(krpc_buffer_result, result.data);
+  EXPECT_EQ(0, live_blocks);
+}
+
+// A string keeps a NUL character, as its size gives its length
+TEST_F(ResultsTest, StringWithNul) {
+  krpc_string_t result = KRPC_STRING_NULL;
+  queue_result({3, 'a', 0, 'b'});
+  ASSERT_EQ(KRPC_OK, krpc_TestService_Int32ToString(connection, &result, 1));
+  EXPECT_EQ(std::string("a\0b", 3), std::string(result.data, result.size));
+  KRPC_FREE_STRING(result);
   EXPECT_EQ(0, live_blocks);
 }
 
 // A string cut short by the end of the value fails, and leaves an empty string
 TEST_F(ResultsTest, StringCutShort) {
-  char* result = nullptr;
+  krpc_string_t result = KRPC_STRING_NULL;
   queue_result({10, 'h', 'i'});
   EXPECT_NE(KRPC_OK, krpc_TestService_Int32ToString(connection, &result, 1));
-  ASSERT_NE(nullptr, result);
-  EXPECT_STREQ("", result);
-  krpc_free(result);
+  ASSERT_NE(nullptr, result.data);
+  EXPECT_EQ(0u, result.size);
+  EXPECT_STREQ("", result.data);
+  KRPC_FREE_STRING(result);
   EXPECT_EQ(0, live_blocks);
+}
+
+// A length past the end of the value fails, with no allocation of that size
+TEST_F(ResultsTest, StringLengthPastEnd) {
+  krpc_string_t result = KRPC_STRING_NULL;
+  queue_result({0xff, 0xff, 0xff, 0xff, 0x0f, 'h', 'i'});
+  EXPECT_EQ(KRPC_ERROR_ENCODING, krpc_TestService_Int32ToString(connection, &result, 1));
+  ASSERT_NE(nullptr, result.data);
+  EXPECT_EQ(0u, result.size);
+  EXPECT_STREQ("", result.data);
+  KRPC_FREE_STRING(result);
+  EXPECT_EQ(0, live_blocks);
+}
+
+// Freeing a string in a buffer of the caller's empties it and keeps the buffer
+TEST_F(ResultsTest, FreeStringInBuffer) {
+  KRPC_STRING(result, 8);
+  queue_result({2, 'h', 'i'});
+  ASSERT_EQ(KRPC_OK, krpc_TestService_Int32ToString(connection, &result, 1));
+  KRPC_FREE_STRING(result);
+  EXPECT_EQ(0u, result.size);
+  EXPECT_EQ(krpc_buffer_result, result.data);
+  EXPECT_STREQ("", result.data);
+  EXPECT_EQ(9u, result.capacity);
 }
 
 // A list from an earlier call grows past its first block
@@ -253,15 +305,15 @@ TEST_F(ResultsTest, DictionaryIntoDictionary) {
   krpc_dictionary_string_int32_t result = KRPC_NULL_DICTIONARY;
   queue_result({0x0a, 7, 0x0a, 2, 1, 'z', 0x12, 1, 2});
   ASSERT_EQ(KRPC_OK, krpc_TestService_IncrementDictionary(connection, &result, &argument));
-  // The keys are freed and not reset, as the guide has a program do
-  krpc_free(result.entries[0].key);
+  // The key is freed and not reset, which the decoder survives as it decodes each entry anew
+  krpc_free(result.entries[0].key.data);
   queue_result(five_entry_dictionary, 2);
   ASSERT_EQ(KRPC_OK, krpc_TestService_IncrementDictionary(connection, &result, &argument));
   EXPECT_TRUE(guards_intact());
   ASSERT_EQ(5u, result.size);
   for (size_t i = 0; i < result.size; i++) {
-    EXPECT_EQ(std::string(1, static_cast<char>('a' + i)), result.entries[i].key);
-    krpc_free(result.entries[i].key);
+    EXPECT_EQ(std::string(1, static_cast<char>('a' + i)), result.entries[i].key.data);
+    KRPC_FREE_STRING(result.entries[i].key);
   }
   KRPC_FREE_DICTIONARY(result);
   EXPECT_EQ(0, live_blocks);
@@ -271,10 +323,10 @@ TEST_F(ResultsTest, DictionaryIntoDictionary) {
 TEST_F(ResultsTest, BytesIntoBuffer) {
   KRPC_BYTES(result, 8);
   queue_result({3, 1, 2, 3});
-  ASSERT_EQ(KRPC_OK, krpc_TestService_HexStringToBytes(connection, &result, ""));
+  ASSERT_EQ(KRPC_OK, krpc_TestService_HexStringToBytes(connection, &result, KRPC_STR("")));
   EXPECT_EQ(bytes({1, 2, 3}), bytes(result.data, result.data + result.size));
   queue_result({5, 1, 2, 3, 4, 5}, 2);
-  ASSERT_EQ(KRPC_OK, krpc_TestService_HexStringToBytes(connection, &result, ""));
+  ASSERT_EQ(KRPC_OK, krpc_TestService_HexStringToBytes(connection, &result, KRPC_STR("")));
   EXPECT_EQ(bytes({1, 2, 3, 4, 5}), bytes(result.data, result.data + result.size));
   EXPECT_EQ(0, live_blocks);
 }
@@ -283,7 +335,7 @@ TEST_F(ResultsTest, BytesIntoBuffer) {
 TEST_F(ResultsTest, FreeBytesInBuffer) {
   KRPC_BYTES(result, 8);
   queue_result({3, 1, 2, 3});
-  ASSERT_EQ(KRPC_OK, krpc_TestService_HexStringToBytes(connection, &result, ""));
+  ASSERT_EQ(KRPC_OK, krpc_TestService_HexStringToBytes(connection, &result, KRPC_STR("")));
   KRPC_FREE_BYTES(result);
   EXPECT_EQ(0u, result.size);
   EXPECT_EQ(krpc_buffer_result, result.data);
@@ -295,14 +347,14 @@ TEST_F(ResultsTest, FreeBytesInBuffer) {
 TEST_F(ResultsTest, BytesIntoBytes) {
   krpc_bytes_t result = KRPC_BYTES_NULL;
   queue_result({3, 1, 2, 3});
-  ASSERT_EQ(KRPC_OK, krpc_TestService_HexStringToBytes(connection, &result, ""));
+  ASSERT_EQ(KRPC_OK, krpc_TestService_HexStringToBytes(connection, &result, KRPC_STR("")));
   const bytes longer(20, 7);
   queue_result(length_prefixed(longer), 2);
-  ASSERT_EQ(KRPC_OK, krpc_TestService_HexStringToBytes(connection, &result, ""));
+  ASSERT_EQ(KRPC_OK, krpc_TestService_HexStringToBytes(connection, &result, KRPC_STR("")));
   EXPECT_TRUE(guards_intact());
   EXPECT_EQ(longer, bytes(result.data, result.data + result.size));
   queue_result({0}, 3);
-  ASSERT_EQ(KRPC_OK, krpc_TestService_HexStringToBytes(connection, &result, ""));
+  ASSERT_EQ(KRPC_OK, krpc_TestService_HexStringToBytes(connection, &result, KRPC_STR("")));
   EXPECT_EQ(0u, result.size);
   EXPECT_EQ(nullptr, result.data);
   EXPECT_EQ(0, live_blocks);
@@ -319,12 +371,13 @@ TEST_F(ResultsTest, NullResultEmpties) {
   EXPECT_TRUE(is_null);
   EXPECT_EQ(0u, number);
 
-  char* string = nullptr;
+  krpc_string_t string = KRPC_STRING_NULL;
   queue_result({2, 'h', 'i'}, 3);
   ASSERT_EQ(KRPC_OK, krpc_TestService_EchoNullableString(connection, &string, nullptr, nullptr));
   queue_result({}, 4, true);
   ASSERT_EQ(KRPC_OK, krpc_TestService_EchoNullableString(connection, &string, nullptr, nullptr));
-  EXPECT_EQ(nullptr, string);
+  EXPECT_EQ(nullptr, string.data);
+  EXPECT_EQ(0u, string.size);
 
   krpc_list_int32_t list = KRPC_NULL_LIST;
   queue_result(list_of(3), 5);

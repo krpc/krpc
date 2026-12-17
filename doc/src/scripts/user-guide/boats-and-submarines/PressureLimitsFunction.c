@@ -39,7 +39,7 @@ int main() {
   krpc_KRPC_Type_ClassTypeById(conn, &part_type,
                                KRPC_CLASS_SPACECENTER_PART);
   krpc_KRPC_Expression_t part;
-  krpc_KRPC_Expression_Parameter(conn, &part, "part", part_type);
+  krpc_KRPC_Expression_Parameter(conn, &part, KRPC_STR("part"), part_type);
 
   // The parts over their pressure limit
   krpc_KRPC_Expression_t static_pressure, dynamic_pressure, max_pressure;
@@ -76,8 +76,8 @@ int main() {
   KRPC_FREE_BYTES(data);
   // [/docs]
   for (size_t i = 0; i < over_limit.size; i++) {
-    printf("%s\n", over_limit.items[i]);
-    krpc_free(over_limit.items[i]);
+    printf("%s\n", over_limit.items[i].data);
+    KRPC_FREE_STRING(over_limit.items[i]);
   }
   KRPC_FREE_LIST(over_limit);
 

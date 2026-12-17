@@ -55,6 +55,31 @@ TEST_F(ProcedureCallTest, EncodesIdsAndArguments) {
   EXPECT_EQ(0, live_blocks);
 }
 
+// A string argument sends its size in bytes, so a substring needs no terminator and a NUL is kept
+TEST_F(ProcedureCallTest, StringArguments) {
+  auto encode = [](krpc_string_t value) {
+    std::vector<pb_byte_t> buffer(16);
+    pb_ostream_t stream = pb_ostream_from_buffer(buffer.data(), buffer.size());
+    EXPECT_EQ(KRPC_OK, krpc_encode_string(&stream, value));
+    buffer.resize(stream.bytes_written);
+    return buffer;
+  };
+  char text[] = "kerbin";
+  const krpc_string_t substring = {3, text + 1, 0};
+  EXPECT_EQ(std::vector<pb_byte_t>({3, 'e', 'r', 'b'}), encode(substring));
+  EXPECT_EQ(std::vector<pb_byte_t>({3, 'm', 'u', 'n'}), encode(KRPC_STR("mun")));
+  EXPECT_EQ(std::vector<pb_byte_t>({3, 'a', 0, 'b'}), encode(KRPC_STR("a\0b")));
+  EXPECT_EQ(std::vector<pb_byte_t>({4, 'e', 'v', 'e', 0x2e}),
+            encode(krpc_string_from_cstr("eve.")));
+  const krpc_string_t empty = KRPC_STRING_NULL;
+  EXPECT_EQ(std::vector<pb_byte_t>({0}), encode(empty));
+  const krpc_string_t missing = {1, nullptr, 0};
+  std::vector<pb_byte_t> buffer(16);
+  pb_ostream_t stream = pb_ostream_from_buffer(buffer.data(), buffer.size());
+  EXPECT_EQ(KRPC_ERROR_ARGUMENT, krpc_encode_string(&stream, missing));
+  EXPECT_EQ(KRPC_ERROR_ARGUMENT, krpc_encode_string(&stream, krpc_string_from_cstr(nullptr)));
+}
+
 TEST_F(ProcedureCallTest, CallWithNoArguments) {
   // A call template has no arguments, so it allocates nothing and can be made with none left
   allocations_left = 0;

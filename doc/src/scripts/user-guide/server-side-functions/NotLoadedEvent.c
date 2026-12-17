@@ -18,7 +18,7 @@ int main() {
   krpc_KRPC_Type_t bool_type;
   krpc_KRPC_Type_Bool(conn, &bool_type);
   krpc_KRPC_Expression_t above;
-  krpc_KRPC_Expression_Variable(conn, &above, "above", bool_type);
+  krpc_KRPC_Expression_Variable(conn, &above, KRPC_STR("above"), bool_type);
 
   krpc_schema_ProcedureCall mean_altitude;
   krpc_SpaceCenter_Flight_MeanAltitude_call(&mean_altitude, flight);

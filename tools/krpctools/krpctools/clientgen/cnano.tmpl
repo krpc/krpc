@@ -71,10 +71,7 @@ if (returnValue) {
     if (returnValueIsNull)
       *returnValueIsNull = true;
     {# A null result empties the variable, so it holds no value of an earlier call #}
-{% if return_type.free == 'krpc_free' %}
-    krpc_free(*returnValue);
-    *returnValue = NULL;
-{% elif return_type.free %}
+{% if return_type.free %}
     {{ return_type.free }}((*returnValue));
 {% else %}
     memset(returnValue, 0, sizeof(*returnValue));

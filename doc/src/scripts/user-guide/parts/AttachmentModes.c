@@ -31,11 +31,11 @@ int main() {
     bool axially_attached;
     krpc_SpaceCenter_Part_AxiallyAttached(conn, &axially_attached, part);
     const char* attach_mode = axially_attached ? "axial" : "radial";
-    char* title = NULL;
+    krpc_string_t title = KRPC_STRING_NULL;
     krpc_SpaceCenter_Part_Title(conn, &title, part);
     for (int i = 0; i < depth; i++) printf(" ");
-    printf("%s - %s\n", title, attach_mode);
-    krpc_free(title);
+    printf("%s - %s\n", title.data, attach_mode);
+    KRPC_FREE_STRING(title);
 
     krpc_list_object_t children = KRPC_NULL_LIST;
     krpc_SpaceCenter_Part_Children(conn, &children, part);

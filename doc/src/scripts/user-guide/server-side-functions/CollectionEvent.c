@@ -19,7 +19,8 @@ int main() {
   krpc_KRPC_Type_ClassTypeById(conn, &engine_type,
                                KRPC_CLASS_SPACECENTER_ENGINE);
   krpc_KRPC_Expression_t engine;
-  krpc_KRPC_Expression_Parameter(conn, &engine, "engine", engine_type);
+  krpc_KRPC_Expression_Parameter(conn, &engine, KRPC_STR("engine"),
+                                 engine_type);
 
   krpc_schema_ProcedureCall has_fuel;
   krpc_SpaceCenter_Engine_HasFuel_call_template(&has_fuel);

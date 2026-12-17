@@ -36,14 +36,12 @@ TEST_F(test_client, test_optional_return_value) {
 
 // The ids in the generated macros name the server's types
 static void expect_type(krpc_connection_t conn, krpc_KRPC_Type_t type, const char* name) {
-  char* value = nullptr;
+  krpc_string_t value = KRPC_STRING_NULL;
   ASSERT_EQ(KRPC_OK, krpc_KRPC_Type_Service(conn, &value, type));
-  EXPECT_STREQ("TestService", value);
-  krpc_free(value);
-  value = nullptr;
+  EXPECT_STREQ("TestService", value.data);
   ASSERT_EQ(KRPC_OK, krpc_KRPC_Type_Name(conn, &value, type));
-  EXPECT_STREQ(name, value);
-  krpc_free(value);
+  EXPECT_STREQ(name, value.data);
+  KRPC_FREE_STRING(value);
 }
 
 TEST_F(test_client, test_type_ids) {
@@ -70,7 +68,7 @@ class test_field_positions : public test_client {
     krpc_list_object_t list_values = {1, list_items};
     krpc_KRPC_Expression_t fields[4];
     EXPECT_EQ(KRPC_OK, krpc_KRPC_Expression_ConstantInt(conn, &fields[0], 42));
-    EXPECT_EQ(KRPC_OK, krpc_KRPC_Expression_ConstantString(conn, &fields[1], "foo"));
+    EXPECT_EQ(KRPC_OK, krpc_KRPC_Expression_ConstantString(conn, &fields[1], KRPC_STR("foo")));
     EXPECT_EQ(KRPC_OK, krpc_KRPC_Expression_ConstantEnumById(conn, &fields[2],
                                                              KRPC_ENUMERATION_TESTSERVICE_TESTENUM,
                                                              KRPC_TESTSERVICE_TESTENUM_VALUEC));
@@ -102,10 +100,10 @@ TEST_F(test_field_positions, test_field_positions) {
   EXPECT_EQ(42, int_value);
 
   stream = field(KRPC_FIELD_TESTSERVICE_TESTSTRUCT_STRINGFIELD);
-  char* string_value = nullptr;
+  krpc_string_t string_value = KRPC_STRING_NULL;
   ASSERT_EQ(KRPC_OK, krpc_decode_string(&stream, &string_value));
-  EXPECT_STREQ("foo", string_value);
-  krpc_free(string_value);
+  EXPECT_STREQ("foo", string_value.data);
+  KRPC_FREE_STRING(string_value);
 
   stream = field(KRPC_FIELD_TESTSERVICE_TESTSTRUCT_ENUMFIELD);
   krpc_enum_t enum_value;

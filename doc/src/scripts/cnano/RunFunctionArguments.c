@@ -12,7 +12,7 @@ int main() {
   krpc_KRPC_Type_t type;
   krpc_KRPC_Type_Double(conn, &type);
   krpc_KRPC_Expression_t x, two, body, function;
-  krpc_KRPC_Expression_Parameter(conn, &x, "x", type);
+  krpc_KRPC_Expression_Parameter(conn, &x, KRPC_STR("x"), type);
   krpc_KRPC_Expression_ConstantDouble(conn, &two, 2);
   krpc_KRPC_Expression_Multiply(conn, &body, x, two);
   krpc_list_object_t parameters = {1, &x};

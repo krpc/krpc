@@ -38,12 +38,12 @@ int main() {
     krpc_SpaceCenter_Engine_t engine = active_engines.items[i];
     krpc_SpaceCenter_Part_t part;
     krpc_SpaceCenter_Engine_Part(conn, &part, engine);
-    char* title = NULL;
+    krpc_string_t title = KRPC_STRING_NULL;
     int32_t stage;
     krpc_SpaceCenter_Part_Title(conn, &title, part);
     krpc_SpaceCenter_Part_Stage(conn, &stage, part);
-    printf("   %s in stage %ld\n", title, (long)stage);
-    krpc_free(title);
+    printf("   %s in stage %ld\n", title.data, (long)stage);
+    KRPC_FREE_STRING(title);
   }
 
   double thrust = 0;
