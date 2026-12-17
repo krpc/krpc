@@ -10,17 +10,21 @@ typedef struct krpc_bytes_s krpc_bytes_t;
 struct krpc_bytes_s {
   size_t size;
   uint8_t* data;
+  // The size of the caller's buffer at data, or 0 when data is NULL or a heap block
+  size_t capacity;
 };
 
 #define KRPC_BYTES(name, size)        \
   uint8_t krpc_buffer_##name[(size)]; \
-  krpc_bytes_t name = {(size), (krpc_buffer_##name)};
-#define KRPC_BYTES_FROM_BUFFER(buffer, size) {(size), (buffer)}
-#define KRPC_BYTES_NULL {0, NULL}
+  krpc_bytes_t name = {(size), (krpc_buffer_##name), (size)};
+#define KRPC_BYTES_FROM_BUFFER(buffer, size) {(size), (buffer), (size)}
+#define KRPC_BYTES_NULL {0, NULL, 0}
 #define KRPC_FREE_BYTES(b) \
   {                        \
-    krpc_free(b.data);     \
-    b.data = NULL;         \
+    if (b.capacity == 0) { \
+      krpc_free(b.data);   \
+      b.data = NULL;       \
+    }                      \
     b.size = 0;            \
   }
 

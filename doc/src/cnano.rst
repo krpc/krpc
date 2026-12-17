@@ -296,8 +296,10 @@ pointer for the result if it has one, then its arguments. It returns a :type:`kr
 
 A procedure that returns a string, bytes or a collection allocates memory for it on the heap.
 Initialize a string to ``NULL``, bytes to :macro:`KRPC_BYTES_NULL` and a collection to
-:macro:`KRPC_NULL_LIST`, :macro:`KRPC_NULL_SET` or :macro:`KRPC_NULL_DICTIONARY` before each
-call. Free it with :func:`krpc_free`, :macro:`KRPC_FREE_BYTES`, :macro:`KRPC_FREE_LIST`,
+:macro:`KRPC_NULL_LIST`, :macro:`KRPC_NULL_SET` or :macro:`KRPC_NULL_DICTIONARY` before the
+first call. A later call into the same variable reuses or frees the memory it holds. The values
+inside a collection or a nullable value are decoded anew, so free the strings and collections
+they hold before the next call. Free it with :func:`krpc_free`, :macro:`KRPC_FREE_BYTES`, :macro:`KRPC_FREE_LIST`,
 :macro:`KRPC_FREE_SET` or :macro:`KRPC_FREE_DICTIONARY` when you are done with it. Free the
 strings and collections a collection holds before freeing the collection. Free it after a failed
 call too, as a call that fails part way through decoding a collection leaves what it decoded.
@@ -723,7 +725,8 @@ Client API Reference
 
 .. type:: krpc_bytes_t
 
-   A byte array, with the fields ``size_t size`` and ``uint8_t * data``.
+   A byte array, with the fields ``size_t size``, ``uint8_t * data`` and ``size_t capacity``.
+   ``capacity`` is the size of your own buffer at ``data``, or 0 for data on the heap.
 
 .. macro:: KRPC_BYTES_NULL
 
@@ -731,16 +734,20 @@ Client API Reference
 
 .. macro:: KRPC_BYTES(name, size)
 
-   Declares a byte array *name*, backed by a local buffer of *size* bytes, for passing as an
-   argument.
+   Declares a byte array *name*, backed by a local buffer of *size* bytes. A procedure that
+   returns bytes into it sets ``size`` to the length of the value, or fails with
+   :macro:`KRPC_ERROR_BUFFER_TOO_SMALL` if the value does not fit. A call that fails to decode
+   the bytes leaves ``size`` at 0.
 
 .. macro:: KRPC_BYTES_FROM_BUFFER(buffer, size)
 
-   A byte array over an existing buffer, for passing as an argument.
+   A byte array over an existing buffer of *size* bytes, used as with :macro:`KRPC_BYTES`. For
+   a buffer a procedure returns into, *size* is greater than 0, as a ``capacity`` of 0 marks
+   bytes on the heap.
 
 .. macro:: KRPC_FREE_BYTES(b)
 
-   Frees the data of a byte array allocated on the heap, and empties it.
+   Empties a byte array, and frees its data when it is on the heap. A buffer of yours is kept.
 
 .. macro:: KRPC_NULL_LIST
 
@@ -792,10 +799,8 @@ Client API Reference
    Declared in ``krpc_cnano/functions.h``.
 
    :param connection: The connection.
-   :param result: The encoded value of the function, allocated on the heap. No bytes for a
-                  function with no value. Pass it empty, from :macro:`KRPC_BYTES_NULL` or
-                  :macro:`KRPC_FREE_BYTES`, as a null value or a shorter value leaves bytes it
-                  already holds in place.
+   :param result: The encoded value of the function. No bytes for a null value or a function
+                  with no value.
    :param isNull: Set to whether the value is null.
    :param function: The function to run.
    :param arguments: The encoded arguments, one per parameter, with ``has_value`` false for a

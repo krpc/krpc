@@ -131,13 +131,14 @@ static inline bool krpc_decode_callback_item_list_enum(
   typedef struct State { size_t capacity; krpc_list_enum_t * value; } State;
   State * state = (State*)(*arg);
   size_t i = state->value->size;
-  if (state->capacity > 0 && i == state->capacity) {
+  if (i == state->capacity) {
     krpc_enum_t * items = (krpc_enum_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_enum_t));
     if (items == NULL)
       KRPC_CALLBACK_FAIL(NO_MEMORY, "Out of memory for a list_enum");
     state->value->items = items;
     state->capacity += KRPC_ALLOC_BLOCK_SIZE;
   }
+  memset(&state->value->items[i], 0, sizeof(state->value->items[i]));
   state->value->size++;
   KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_enum(stream, &state->value->items[i]));
   return true;
@@ -146,7 +147,7 @@ static inline bool krpc_decode_callback_item_list_enum(
 static inline krpc_error_t krpc_decode_list_enum(
   pb_istream_t * stream, krpc_list_enum_t * value) {
   typedef struct State { size_t capacity; krpc_list_enum_t * value; } State;
-  State state = { 0, value };
+  State state = { value->size, value };
   value->size = 0;
   if (value->items == NULL) {
     value->items = (krpc_enum_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_enum_t));

@@ -150,13 +150,14 @@ replaces.
      - ``krpc_malloc``, once per call with a value
      - ``krpc_free_result`` in the stub, or ``krpc_invoke`` when the call fails
    * - A returned string
-     - ``krpc_malloc``, when the caller's pointer is ``NULL``
+     - ``krpc_malloc``, in place of the string of an earlier call
      - The caller, with ``krpc_free``
    * - Returned bytes
-     - ``krpc_malloc``, when the caller's ``size`` is 0
+     - ``krpc_malloc``, when the caller's ``capacity`` is 0, in place of earlier bytes
      - The caller, with ``KRPC_FREE_BYTES``
    * - A returned collection
-     - ``krpc_calloc``, grown by ``KRPC_ALLOC_BLOCK_SIZE`` items
+     - ``krpc_calloc``, grown by ``KRPC_ALLOC_BLOCK_SIZE`` items, or the collection of an
+       earlier call grown the same way
      - The caller, with ``KRPC_FREE_*``
    * - An argument
      - The caller, borrowed for the call
@@ -165,8 +166,16 @@ replaces.
      - ``krpc_calloc`` and ``krpc_malloc``
      - The caller, with ``krpc_free_procedure_call``
 
-The caller's variable selects the allocation, so the caller resets it before each call. A struct or
-tuple has no reset macro, so the caller zeroes it. ``KRPC_FREE_*`` frees one level.
+The caller initializes its variable before the first call, and a later call reuses it. A string and
+heap bytes carry no size, so a call frees them and allocates anew. It frees first. A heap that hands
+out the first free block that fits, as on AVR, then gives a value of the same length the same block,
+so polling a string does not fragment the heap. A collection's capacity is at
+least its size, and the decoder grows it from there. Each item, and the value of a nullable, is
+zeroed before it is decoded. A program frees the strings a collection holds without resetting
+them, so a nested value is never reused.
+
+Bytes carry a ``capacity``, as a buffer of the caller's cannot be reallocated. A struct or tuple
+has no reset macro, so the caller zeroes it. ``KRPC_FREE_*`` frees one level.
 
 A send encodes into its buffer with five bytes free in front, then writes the size prefix there,
 which avoids a sizing pass. A message that overflows is measured and encoded again, one buffer at a

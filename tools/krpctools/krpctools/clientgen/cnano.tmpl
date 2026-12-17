@@ -495,13 +495,15 @@ static inline bool krpc_decode_callback_item_{{ typ.name }}(
   typedef struct State { size_t capacity; {{ typ.ctype }} * value; } State;
   State * state = (State*)(*arg);
   size_t i = state->value->size;
-  if (state->capacity > 0 && i == state->capacity) {
+  if (i == state->capacity) {
     {{ typ.value_type.ctype }} * items = ({{ typ.value_type.ctype }}*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof({{ typ.value_type.ctype }}));
     if (items == NULL)
       KRPC_CALLBACK_FAIL(NO_MEMORY, "Out of memory for a {{ typ.name }}");
     state->value->items = items;
     state->capacity += KRPC_ALLOC_BLOCK_SIZE;
   }
+  {# An item from an earlier call may have been freed, so it is decoded anew #}
+  memset(&state->value->items[i], 0, sizeof(state->value->items[i]));
   state->value->size++;
   KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_{{ typ.value_type.name }}(stream, {{ typ.value_type.structgetptr }}state->value->items[i]));
   return true;
@@ -527,13 +529,15 @@ static inline bool krpc_decode_callback_entry_{{ typ.name }}(
   State * state = (State*)(*arg);
   {{ typ.ctype }} * value = state->value;
   size_t i = value->size;
-  if (state->capacity > 0 && i == state->capacity) {
+  if (i == state->capacity) {
     krpc_dictionary_entry_{{ typ.key_type.name }}_{{ typ.value_type.name }}_t * entries = (krpc_dictionary_entry_{{ typ.key_type.name }}_{{ typ.value_type.name }}_t*)krpc_recalloc(value->entries, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_dictionary_entry_{{ typ.key_type.name }}_{{ typ.value_type.name }}_t));
     if (entries == NULL)
       KRPC_CALLBACK_FAIL(NO_MEMORY, "Out of memory for a {{ typ.name }}");
     value->entries = entries;
     state->capacity += KRPC_ALLOC_BLOCK_SIZE;
   }
+  {# An entry from an earlier call may have been freed, so it is decoded anew #}
+  memset(&value->entries[i], 0, sizeof(value->entries[i]));
   value->size++;
   krpc_schema_DictionaryEntry message = krpc_schema_DictionaryEntry_init_default;
   message.key.funcs.decode = &krpc_decode_callback_key_{{ typ.name }};
@@ -577,7 +581,8 @@ static inline krpc_error_t krpc_decode_{{ typ.name }}(
 {% endif %}
 {% elif typ.kind in ('list', 'set') %}
   typedef struct State { size_t capacity; {{ typ.ctype }} * value; } State;
-  State state = { 0, value };
+  {# The items from an earlier call have a capacity of at least its size #}
+  State state = { value->size, value };
   value->size = 0;
   if (value->items == NULL) {
     value->items = ({{ typ.value_type.ctype }}*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof({{ typ.value_type.ctype }}));
@@ -598,7 +603,8 @@ static inline krpc_error_t krpc_decode_{{ typ.name }}(
   {% endif %}
 {% elif typ.kind == 'dictionary' %}
   typedef struct State { size_t capacity; {{ typ.ctype }} * value; } State;
-  State state = { 0, value };
+  {# The entries from an earlier call have a capacity of at least its size #}
+  State state = { value->size, value };
   value->size = 0;
   if (value->entries == NULL) {
     value->entries = (krpc_dictionary_entry_{{ typ.key_type.name }}_{{ typ.value_type.name }}_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_dictionary_entry_{{ typ.key_type.name }}_{{ typ.value_type.name }}_t));

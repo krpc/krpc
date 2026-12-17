@@ -156,11 +156,18 @@ krpc_error_t krpc_decode_string(pb_istream_t *stream, char **value) {
   uint32_t length;
   if (!pb_decode_varint32(stream, &length))
     KRPC_FAIL_STREAM(ENCODING, "Failed to decode length of string", stream);
-  if (!*value) *value = (char *)krpc_malloc(length + 1);
-  if (!*value) KRPC_FAIL(NO_MEMORY, "Out of memory for a string");
-  if (!pb_read(stream, (pb_byte_t *)(*value), length))
+  // A string from an earlier call is replaced, as its size is unknown. It is freed first, so
+  // that a first-fit allocator can give a value of the same length its block.
+  krpc_free(*value);
+  char *buffer = (char *)krpc_malloc(length + 1);
+  *value = buffer;
+  if (!buffer) KRPC_FAIL(NO_MEMORY, "Out of memory for a string");
+  if (!pb_read(stream, (pb_byte_t *)buffer, length)) {
+    // The variable holds an empty string after a failed read, as its bytes are partly unset
+    buffer[0] = 0;
     KRPC_FAIL_STREAM(ENCODING, "Failed to decode value of type string", stream);
-  *((*value) + length) = 0;
+  }
+  buffer[length] = 0;
   return KRPC_OK;
 }
 
@@ -168,25 +175,24 @@ krpc_error_t krpc_decode_bytes(pb_istream_t *stream, krpc_bytes_t *value) {
   uint32_t size;
   if (!pb_decode_varint32(stream, &size))
     KRPC_FAIL_STREAM(ENCODING, "Failed to decode length of krpc_bytes_t", stream);
-  pb_byte_t *buffer;
-  if (size == 0) {
-    // Special case for empty byte arrays
+  if (value->capacity > 0) {
+    // Bytes that fail to decode leave the buffer empty
     value->size = 0;
-    return KRPC_OK;
-  }
-  if (value->size > 0) {
-    // Use existing buffer
-    if (value->size < size) KRPC_FAIL(BUFFER_TOO_SMALL, "Not enough space for bytes in the buffer");
-    buffer = (pb_byte_t *)value->data;
+    if (size > value->capacity)
+      KRPC_FAIL(BUFFER_TOO_SMALL, "Not enough space for bytes in the buffer");
   } else {
-    // Allocate a new buffer
-    buffer = (pb_byte_t *)krpc_malloc(size);
-    if (!buffer) KRPC_FAIL(NO_MEMORY, "Failed to allocate a buffer for krpc_bytes_t");
-    value->size = size;
-    value->data = buffer;
+    // A heap block from an earlier call is replaced, and freed first as a string is
+    krpc_free(value->data);
+    value->data = NULL;
+    value->size = 0;
+    if (size > 0) {
+      value->data = (pb_byte_t *)krpc_malloc(size);
+      if (!value->data) KRPC_FAIL(NO_MEMORY, "Failed to allocate a buffer for krpc_bytes_t");
+    }
   }
-  if (!pb_read(stream, buffer, size))
+  if (!pb_read(stream, value->data, size))
     KRPC_FAIL_STREAM(ENCODING, "Failed to decode value of type krpc_bytes_t", stream);
+  value->size = size;
   return KRPC_OK;
 }
 
