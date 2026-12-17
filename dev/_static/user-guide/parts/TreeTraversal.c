@@ -27,11 +27,11 @@ int main() {
     krpc_SpaceCenter_Part_t part = stack[stackPtr].part;
     int depth = stack[stackPtr].depth;
     stackPtr--;  // Pop the stack
-    char* title = NULL;
+    krpc_string_t title = KRPC_STRING_NULL;
     krpc_SpaceCenter_Part_Title(conn, &title, part);
     for (int i = 0; i < depth; i++) printf(" ");
-    printf("%s\n", title);
-    krpc_free(title);
+    printf("%s\n", title.data);
+    krpc_free_string(&title);
 
     krpc_list_object_t children = KRPC_NULL_LIST;
     krpc_SpaceCenter_Part_Children(conn, &children, part);
@@ -42,7 +42,7 @@ int main() {
       stack[stackPtr].part = children.items[i];
       stack[stackPtr].depth = depth + 1;
     }
-    KRPC_FREE_LIST(children);
+    krpc_free_list_object(&children);
   }
 
   krpc_disconnect(conn);

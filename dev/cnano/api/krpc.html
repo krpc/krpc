@@ -2118,8 +2118,8 @@ The expressions build server side functions.</p>
 
 <span class="w">  </span><span class="n">krpc_KRPC_ServerStatus_t</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
 <span class="w">  </span><span class="n">krpc_KRPC_GetStatus</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">status</span><span class="p">);</span>
-<span class="w">  </span><span class="n">printf</span><span class="p">(</span><span class="s">"%s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">.</span><span class="n">version</span><span class="p">);</span>
-<span class="w">  </span><span class="n">krpc_free</span><span class="p">(</span><span class="n">status</span><span class="p">.</span><span class="n">version</span><span class="p">);</span>
+<span class="w">  </span><span class="n">printf</span><span class="p">(</span><span class="s">"%s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">.</span><span class="n">version</span><span class="p">.</span><span class="n">data</span><span class="p">);</span>
+<span class="w">  </span><span class="n">krpc_free_string</span><span class="p">(</span><span class="o">&amp;</span><span class="n">status</span><span class="p">.</span><span class="n">version</span><span class="p">);</span>
 <span class="w">  </span><span class="n">krpc_disconnect</span><span class="p">(</span><span class="n">conn</span><span class="p">);</span>
 <span class="p">}</span>
 </pre></div>

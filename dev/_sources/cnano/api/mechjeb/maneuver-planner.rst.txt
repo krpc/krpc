@@ -347,7 +347,7 @@ Operation
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_MechJeb_Operation_ErrorMessage(krpc_connection_t connection, char * * returnValue, krpc_MechJeb_Operation_t instance)
+   .. function:: krpc_error_t krpc_MechJeb_Operation_ErrorMessage(krpc_connection_t connection, krpc_string_t * returnValue, krpc_MechJeb_Operation_t instance)
 
       The warning or error from the last call to ``MakeNodes``, or an empty string.
 
@@ -385,7 +385,7 @@ TimedOperation
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_MechJeb_TimedOperation_ErrorMessage(krpc_connection_t connection, char * * returnValue, krpc_MechJeb_TimedOperation_t instance)
+   .. function:: krpc_error_t krpc_MechJeb_TimedOperation_ErrorMessage(krpc_connection_t connection, krpc_string_t * returnValue, krpc_MechJeb_TimedOperation_t instance)
 
       The warning or error from the last call to ``MakeNodes``, or an empty string.
 
@@ -472,7 +472,7 @@ OperationAdvancedTransfer
 
       :Game Scenes: Flight
 
-   .. function:: krpc_error_t krpc_MechJeb_OperationAdvancedTransfer_ErrorMessage(krpc_connection_t connection, char * * returnValue, krpc_MechJeb_OperationAdvancedTransfer_t instance)
+   .. function:: krpc_error_t krpc_MechJeb_OperationAdvancedTransfer_ErrorMessage(krpc_connection_t connection, krpc_string_t * returnValue, krpc_MechJeb_OperationAdvancedTransfer_t instance)
 
       The warning or error from the last call to ``MakeNodes``, or an empty string.
 
@@ -513,7 +513,7 @@ OperationApoapsis
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_MechJeb_OperationApoapsis_ErrorMessage(krpc_connection_t connection, char * * returnValue, krpc_MechJeb_OperationApoapsis_t instance)
+   .. function:: krpc_error_t krpc_MechJeb_OperationApoapsis_ErrorMessage(krpc_connection_t connection, krpc_string_t * returnValue, krpc_MechJeb_OperationApoapsis_t instance)
 
       The warning or error from the last call to ``MakeNodes``, or an empty string.
 
@@ -573,7 +573,7 @@ OperationCircularize
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_MechJeb_OperationCircularize_ErrorMessage(krpc_connection_t connection, char * * returnValue, krpc_MechJeb_OperationCircularize_t instance)
+   .. function:: krpc_error_t krpc_MechJeb_OperationCircularize_ErrorMessage(krpc_connection_t connection, krpc_string_t * returnValue, krpc_MechJeb_OperationCircularize_t instance)
 
       The warning or error from the last call to ``MakeNodes``, or an empty string.
 
@@ -629,7 +629,7 @@ OperationCourseCorrection
 
       :Game Scenes: Flight
 
-   .. function:: krpc_error_t krpc_MechJeb_OperationCourseCorrection_ErrorMessage(krpc_connection_t connection, char * * returnValue, krpc_MechJeb_OperationCourseCorrection_t instance)
+   .. function:: krpc_error_t krpc_MechJeb_OperationCourseCorrection_ErrorMessage(krpc_connection_t connection, krpc_string_t * returnValue, krpc_MechJeb_OperationCourseCorrection_t instance)
 
       The warning or error from the last call to ``MakeNodes``, or an empty string.
 
@@ -677,7 +677,7 @@ OperationEccentricity
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_MechJeb_OperationEccentricity_ErrorMessage(krpc_connection_t connection, char * * returnValue, krpc_MechJeb_OperationEccentricity_t instance)
+   .. function:: krpc_error_t krpc_MechJeb_OperationEccentricity_ErrorMessage(krpc_connection_t connection, krpc_string_t * returnValue, krpc_MechJeb_OperationEccentricity_t instance)
 
       The warning or error from the last call to ``MakeNodes``, or an empty string.
 
@@ -733,7 +733,7 @@ OperationEllipticize
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_MechJeb_OperationEllipticize_ErrorMessage(krpc_connection_t connection, char * * returnValue, krpc_MechJeb_OperationEllipticize_t instance)
+   .. function:: krpc_error_t krpc_MechJeb_OperationEllipticize_ErrorMessage(krpc_connection_t connection, krpc_string_t * returnValue, krpc_MechJeb_OperationEllipticize_t instance)
 
       The warning or error from the last call to ``MakeNodes``, or an empty string.
 
@@ -796,7 +796,7 @@ OperationInclination
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_MechJeb_OperationInclination_ErrorMessage(krpc_connection_t connection, char * * returnValue, krpc_MechJeb_OperationInclination_t instance)
+   .. function:: krpc_error_t krpc_MechJeb_OperationInclination_ErrorMessage(krpc_connection_t connection, krpc_string_t * returnValue, krpc_MechJeb_OperationInclination_t instance)
 
       The warning or error from the last call to ``MakeNodes``, or an empty string.
 
@@ -852,7 +852,7 @@ OperationInterplanetaryTransfer
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_MechJeb_OperationInterplanetaryTransfer_ErrorMessage(krpc_connection_t connection, char * * returnValue, krpc_MechJeb_OperationInterplanetaryTransfer_t instance)
+   .. function:: krpc_error_t krpc_MechJeb_OperationInterplanetaryTransfer_ErrorMessage(krpc_connection_t connection, krpc_string_t * returnValue, krpc_MechJeb_OperationInterplanetaryTransfer_t instance)
 
       The warning or error from the last call to ``MakeNodes``, or an empty string.
 
@@ -900,7 +900,7 @@ OperationKillRelVel
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_MechJeb_OperationKillRelVel_ErrorMessage(krpc_connection_t connection, char * * returnValue, krpc_MechJeb_OperationKillRelVel_t instance)
+   .. function:: krpc_error_t krpc_MechJeb_OperationKillRelVel_ErrorMessage(krpc_connection_t connection, krpc_string_t * returnValue, krpc_MechJeb_OperationKillRelVel_t instance)
 
       The warning or error from the last call to ``MakeNodes``, or an empty string.
 
@@ -949,7 +949,7 @@ OperationLambert
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_MechJeb_OperationLambert_ErrorMessage(krpc_connection_t connection, char * * returnValue, krpc_MechJeb_OperationLambert_t instance)
+   .. function:: krpc_error_t krpc_MechJeb_OperationLambert_ErrorMessage(krpc_connection_t connection, krpc_string_t * returnValue, krpc_MechJeb_OperationLambert_t instance)
 
       The warning or error from the last call to ``MakeNodes``, or an empty string.
 
@@ -1005,7 +1005,7 @@ OperationLan
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_MechJeb_OperationLan_ErrorMessage(krpc_connection_t connection, char * * returnValue, krpc_MechJeb_OperationLan_t instance)
+   .. function:: krpc_error_t krpc_MechJeb_OperationLan_ErrorMessage(krpc_connection_t connection, krpc_string_t * returnValue, krpc_MechJeb_OperationLan_t instance)
 
       The warning or error from the last call to ``MakeNodes``, or an empty string.
 
@@ -1067,7 +1067,7 @@ OperationLongitude
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_MechJeb_OperationLongitude_ErrorMessage(krpc_connection_t connection, char * * returnValue, krpc_MechJeb_OperationLongitude_t instance)
+   .. function:: krpc_error_t krpc_MechJeb_OperationLongitude_ErrorMessage(krpc_connection_t connection, krpc_string_t * returnValue, krpc_MechJeb_OperationLongitude_t instance)
 
       The warning or error from the last call to ``MakeNodes``, or an empty string.
 
@@ -1129,7 +1129,7 @@ OperationMoonReturn
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_MechJeb_OperationMoonReturn_ErrorMessage(krpc_connection_t connection, char * * returnValue, krpc_MechJeb_OperationMoonReturn_t instance)
+   .. function:: krpc_error_t krpc_MechJeb_OperationMoonReturn_ErrorMessage(krpc_connection_t connection, krpc_string_t * returnValue, krpc_MechJeb_OperationMoonReturn_t instance)
 
       The warning or error from the last call to ``MakeNodes``, or an empty string.
 
@@ -1177,7 +1177,7 @@ OperationPeriapsis
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_MechJeb_OperationPeriapsis_ErrorMessage(krpc_connection_t connection, char * * returnValue, krpc_MechJeb_OperationPeriapsis_t instance)
+   .. function:: krpc_error_t krpc_MechJeb_OperationPeriapsis_ErrorMessage(krpc_connection_t connection, krpc_string_t * returnValue, krpc_MechJeb_OperationPeriapsis_t instance)
 
       The warning or error from the last call to ``MakeNodes``, or an empty string.
 
@@ -1233,7 +1233,7 @@ OperationPlane
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_MechJeb_OperationPlane_ErrorMessage(krpc_connection_t connection, char * * returnValue, krpc_MechJeb_OperationPlane_t instance)
+   .. function:: krpc_error_t krpc_MechJeb_OperationPlane_ErrorMessage(krpc_connection_t connection, krpc_string_t * returnValue, krpc_MechJeb_OperationPlane_t instance)
 
       The warning or error from the last call to ``MakeNodes``, or an empty string.
 
@@ -1288,7 +1288,7 @@ OperationResonantOrbit
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_MechJeb_OperationResonantOrbit_ErrorMessage(krpc_connection_t connection, char * * returnValue, krpc_MechJeb_OperationResonantOrbit_t instance)
+   .. function:: krpc_error_t krpc_MechJeb_OperationResonantOrbit_ErrorMessage(krpc_connection_t connection, krpc_string_t * returnValue, krpc_MechJeb_OperationResonantOrbit_t instance)
 
       The warning or error from the last call to ``MakeNodes``, or an empty string.
 
@@ -1351,7 +1351,7 @@ OperationSemiMajor
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_MechJeb_OperationSemiMajor_ErrorMessage(krpc_connection_t connection, char * * returnValue, krpc_MechJeb_OperationSemiMajor_t instance)
+   .. function:: krpc_error_t krpc_MechJeb_OperationSemiMajor_ErrorMessage(krpc_connection_t connection, krpc_string_t * returnValue, krpc_MechJeb_OperationSemiMajor_t instance)
 
       The warning or error from the last call to ``MakeNodes``, or an empty string.
 
@@ -1413,7 +1413,7 @@ OperationTransfer
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_MechJeb_OperationTransfer_ErrorMessage(krpc_connection_t connection, char * * returnValue, krpc_MechJeb_OperationTransfer_t instance)
+   .. function:: krpc_error_t krpc_MechJeb_OperationTransfer_ErrorMessage(krpc_connection_t connection, krpc_string_t * returnValue, krpc_MechJeb_OperationTransfer_t instance)
 
       The warning or error from the last call to ``MakeNodes``, or an empty string.
 

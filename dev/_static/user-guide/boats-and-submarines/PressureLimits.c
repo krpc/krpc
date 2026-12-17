@@ -22,13 +22,13 @@ int main() {
     krpc_SpaceCenter_Part_DynamicPressure(conn, &dynamic_pressure, part);
     krpc_SpaceCenter_Part_MaxPressure(conn, &max_pressure, part);
     if (static_pressure + dynamic_pressure > max_pressure) {
-      char* title = NULL;
+      krpc_string_t title = KRPC_STRING_NULL;
       krpc_SpaceCenter_Part_Title(conn, &title, part);
-      printf("%s is over its pressure limit\n", title);
-      krpc_free(title);
+      printf("%s is over its pressure limit\n", title.data);
+      krpc_free_string(&title);
     }
   }
-  KRPC_FREE_LIST(all);
+  krpc_free_list_object(&all);
   // [/docs]
 
   krpc_disconnect(conn);

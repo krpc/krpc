@@ -38,7 +38,7 @@ Provides functionality to interact with Infernal Robotics Next.
 
 
 
-.. function:: krpc_error_t krpc_InfernalRobotics_ServoGroupWithName(krpc_connection_t connection, krpc_InfernalRobotics_ServoGroup_t * returnValue, krpc_SpaceCenter_Vessel_t vessel, const char * name)
+.. function:: krpc_error_t krpc_InfernalRobotics_ServoGroupWithName(krpc_connection_t connection, krpc_InfernalRobotics_ServoGroup_t * returnValue, krpc_SpaceCenter_Vessel_t vessel, krpc_string_t name)
 
    Returns the servo group in the given *vessel* with the given *name*,
    or ``nullptr`` if none exists. If multiple servo groups have the same name, only one of them is returned.
@@ -54,7 +54,7 @@ Provides functionality to interact with Infernal Robotics Next.
 
 
 
-.. function:: krpc_error_t krpc_InfernalRobotics_ServoWithName(krpc_connection_t connection, krpc_InfernalRobotics_Servo_t * returnValue, krpc_SpaceCenter_Vessel_t vessel, const char * name)
+.. function:: krpc_error_t krpc_InfernalRobotics_ServoWithName(krpc_connection_t connection, krpc_InfernalRobotics_Servo_t * returnValue, krpc_SpaceCenter_Vessel_t vessel, krpc_string_t name)
 
    Returns the servo in the given *vessel* with the given *name* or
    ``nullptr`` if none exists. If multiple servos have the same name, only one of them is returned.

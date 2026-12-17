@@ -13,7 +13,8 @@ int main() {
   krpc_SpaceCenter_Parts_t parts;
   krpc_SpaceCenter_Vessel_Parts(conn, &parts, vessel);
   krpc_list_object_t cameras = KRPC_NULL_LIST;
-  krpc_SpaceCenter_Parts_WithName(conn, &cameras, parts, "OnboardCamera");
+  krpc_SpaceCenter_Parts_WithName(conn, &cameras, parts,
+                                  KRPC_STR("OnboardCamera"));
 
   krpc_DockingCamera_Camera_t camera;
   krpc_DockingCamera_Camera(conn, &camera, cameras.items[0]);
@@ -24,7 +25,7 @@ int main() {
   FILE* file = fopen("camera.png", "wb");
   fwrite(image.data, 1, image.size, file);
   fclose(file);
-  KRPC_FREE_BYTES(image);
-  KRPC_FREE_LIST(cameras);
+  krpc_free_bytes(&image);
+  krpc_free_list_object(&cameras);
   krpc_disconnect(conn);
 }

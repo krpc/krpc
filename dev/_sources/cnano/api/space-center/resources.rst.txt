@@ -23,7 +23,7 @@ Resources
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Resources_WithResource(krpc_connection_t connection, krpc_list_object_t * returnValue, krpc_SpaceCenter_Resources_t instance, const char * name)
+   .. function:: krpc_error_t krpc_SpaceCenter_Resources_WithResource(krpc_connection_t connection, krpc_list_object_t * returnValue, krpc_SpaceCenter_Resources_t instance, krpc_string_t name)
 
       All the individual resources with the given name that can be stored.
 
@@ -39,7 +39,7 @@ Resources
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Resources_HasResource(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Resources_t instance, const char * name)
+   .. function:: krpc_error_t krpc_SpaceCenter_Resources_HasResource(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Resources_t instance, krpc_string_t name)
 
       Check whether the named resource can be stored.
 
@@ -49,7 +49,7 @@ Resources
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Resources_Amount(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Resources_t instance, const char * name)
+   .. function:: krpc_error_t krpc_SpaceCenter_Resources_Amount(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Resources_t instance, krpc_string_t name)
 
       Returns the amount of a resource that is currently stored.
 
@@ -59,7 +59,7 @@ Resources
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Resources_Max(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Resources_t instance, const char * name)
+   .. function:: krpc_error_t krpc_SpaceCenter_Resources_Max(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Resources_t instance, krpc_string_t name)
 
       Returns the amount of a resource that can be stored.
 
@@ -69,7 +69,7 @@ Resources
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Resources_Density(krpc_connection_t connection, float * returnValue, const char * name)
+   .. function:: krpc_error_t krpc_SpaceCenter_Resources_Density(krpc_connection_t connection, float * returnValue, krpc_string_t name)
 
       Returns the density of a resource, in :math:`\mathrm{kg/l}`.
 
@@ -79,7 +79,7 @@ Resources
 
       :Game Scenes: Flight, Editor Vab, Editor Sph
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Resources_FlowMode(krpc_connection_t connection, krpc_SpaceCenter_ResourceFlowMode_t * returnValue, const char * name)
+   .. function:: krpc_error_t krpc_SpaceCenter_Resources_FlowMode(krpc_connection_t connection, krpc_SpaceCenter_ResourceFlowMode_t * returnValue, krpc_string_t name)
 
       Returns the flow mode of a resource.
 
@@ -113,7 +113,7 @@ Resources
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Resource_Name(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_Resource_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_Resource_Name(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_Resource_t instance)
 
       The name of the resource.
 
@@ -166,7 +166,7 @@ Resources
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_SpaceCenter_ResourceTransfer_Start(krpc_connection_t connection, krpc_SpaceCenter_ResourceTransfer_t * returnValue, krpc_SpaceCenter_Part_t fromPart, krpc_SpaceCenter_Part_t toPart, const char * resource, float maxAmount)
+   .. function:: krpc_error_t krpc_SpaceCenter_ResourceTransfer_Start(krpc_connection_t connection, krpc_SpaceCenter_ResourceTransfer_t * returnValue, krpc_SpaceCenter_Part_t fromPart, krpc_SpaceCenter_Part_t toPart, krpc_string_t resource, float maxAmount)
 
       Start transferring a resource transfer between a pair of parts. The transfer will move
       at most *maxAmount* units of the resource, depending on how much of

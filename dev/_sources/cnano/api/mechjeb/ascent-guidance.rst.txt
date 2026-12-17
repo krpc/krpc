@@ -30,7 +30,7 @@ AscentGuidance
 
       :Game Scenes: Flight
 
-   .. function:: krpc_error_t krpc_MechJeb_AscentGuidance_Status(krpc_connection_t connection, char * * returnValue, krpc_MechJeb_AscentGuidance_t instance)
+   .. function:: krpc_error_t krpc_MechJeb_AscentGuidance_Status(krpc_connection_t connection, krpc_string_t * returnValue, krpc_MechJeb_AscentGuidance_t instance)
 
       The autopilot status, which depends on the selected ascent path.
 

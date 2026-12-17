@@ -59,7 +59,7 @@ Parts
          give it one either. Assign this property to choose the control point, which is
          equivalent to "Control From Here" in game.
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Parts_WithName(krpc_connection_t connection, krpc_list_object_t * returnValue, krpc_SpaceCenter_Parts_t instance, const char * name)
+   .. function:: krpc_error_t krpc_SpaceCenter_Parts_WithName(krpc_connection_t connection, krpc_list_object_t * returnValue, krpc_SpaceCenter_Parts_t instance, krpc_string_t name)
 
       A list of parts whose :func:`krpc_SpaceCenter_Part_Name` is *name*.
 
@@ -69,7 +69,7 @@ Parts
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Parts_WithTitle(krpc_connection_t connection, krpc_list_object_t * returnValue, krpc_SpaceCenter_Parts_t instance, const char * title)
+   .. function:: krpc_error_t krpc_SpaceCenter_Parts_WithTitle(krpc_connection_t connection, krpc_list_object_t * returnValue, krpc_SpaceCenter_Parts_t instance, krpc_string_t title)
 
       A list of all parts whose :func:`krpc_SpaceCenter_Part_Title` is *title*.
 
@@ -79,7 +79,7 @@ Parts
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Parts_WithTag(krpc_connection_t connection, krpc_list_object_t * returnValue, krpc_SpaceCenter_Parts_t instance, const char * tag)
+   .. function:: krpc_error_t krpc_SpaceCenter_Parts_WithTag(krpc_connection_t connection, krpc_list_object_t * returnValue, krpc_SpaceCenter_Parts_t instance, krpc_string_t tag)
 
       A list of all parts whose :func:`krpc_SpaceCenter_Part_Tag` is *tag*.
 
@@ -89,7 +89,7 @@ Parts
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Parts_WithModule(krpc_connection_t connection, krpc_list_object_t * returnValue, krpc_SpaceCenter_Parts_t instance, const char * moduleName)
+   .. function:: krpc_error_t krpc_SpaceCenter_Parts_WithModule(krpc_connection_t connection, krpc_list_object_t * returnValue, krpc_SpaceCenter_Parts_t instance, krpc_string_t moduleName)
 
       A list of all parts that contain a :type:`krpc_SpaceCenter_Module_t` whose
       :func:`krpc_SpaceCenter_Module_Name` is *moduleName*.
@@ -100,7 +100,7 @@ Parts
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Parts_ModulesWithName(krpc_connection_t connection, krpc_list_object_t * returnValue, krpc_SpaceCenter_Parts_t instance, const char * moduleName)
+   .. function:: krpc_error_t krpc_SpaceCenter_Parts_ModulesWithName(krpc_connection_t connection, krpc_list_object_t * returnValue, krpc_SpaceCenter_Parts_t instance, krpc_string_t moduleName)
 
       A list of modules (combined across all parts in the vessel) whose
       :func:`krpc_SpaceCenter_Module_Name` is *moduleName*.
@@ -300,7 +300,7 @@ Part
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Part_Name(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_Part_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_Part_Name(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_Part_t instance)
 
       Internal name of the part, as used in
       `part cfg files <https://wiki.kerbalspaceprogram.com/wiki/CFG_File_Documentation>`_.
@@ -308,7 +308,7 @@ Part
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Part_Title(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_Part_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_Part_Title(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_Part_t instance)
 
       Title of the part, as shown when the part is right clicked in-game. For example "Mk1-2 Command Pod".
 
@@ -324,8 +324,8 @@ Part
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Part_Tag(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_Part_t instance)
-   .. function:: krpc_error_t krpc_SpaceCenter_Part_set_Tag(krpc_connection_t connection, krpc_SpaceCenter_Part_t instance, const char * value)
+   .. function:: krpc_error_t krpc_SpaceCenter_Part_Tag(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_Part_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_Part_set_Tag(krpc_connection_t connection, krpc_SpaceCenter_Part_t instance, krpc_string_t value)
 
       The name tag for the part. Can be set to a custom string using the
       in-game user interface. Throws an exception if no name tag part module is installed.
@@ -337,8 +337,8 @@ Part
 
          KSPCommunityPartModules must be version 0.5 or later. It shares the name tag with kOS.
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Part_FlagURL(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_Part_t instance)
-   .. function:: krpc_error_t krpc_SpaceCenter_Part_set_FlagURL(krpc_connection_t connection, krpc_SpaceCenter_Part_t instance, const char * value)
+   .. function:: krpc_error_t krpc_SpaceCenter_Part_FlagURL(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_Part_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_Part_set_FlagURL(krpc_connection_t connection, krpc_SpaceCenter_Part_t instance, krpc_string_t value)
 
       The asset URL for the part's flag.
 
@@ -1442,7 +1442,7 @@ Module
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Module_Name(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_Module_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_Module_Name(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_Module_t instance)
 
       Name of the PartModule. For example, "ModuleEngines".
 
@@ -1508,14 +1508,14 @@ Module
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_PartField_Name(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_PartField_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_PartField_Name(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_PartField_t instance)
 
       The identifier of the field. This is stable and does not change between game versions,
       unlike :func:`krpc_SpaceCenter_PartField_GuiName`.
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_PartField_GuiName(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_PartField_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_PartField_GuiName(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_PartField_t instance)
 
       The name of the field, as displayed in the right-click menu of the part. This may be
       empty for fields that are not visible in the menu.
@@ -1535,8 +1535,8 @@ Module
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_PartField_Value(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_PartField_t instance)
-   .. function:: krpc_error_t krpc_SpaceCenter_PartField_set_Value(krpc_connection_t connection, krpc_SpaceCenter_PartField_t instance, const char * value)
+   .. function:: krpc_error_t krpc_SpaceCenter_PartField_Value(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_PartField_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_PartField_set_Value(krpc_connection_t connection, krpc_SpaceCenter_PartField_t instance, krpc_string_t value)
 
       The value of the field, as a string. This works for fields of any type, and returns the
       same string that is shown in the right-click menu of the part.
@@ -1668,14 +1668,14 @@ Module
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_PartEvent_Name(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_PartEvent_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_PartEvent_Name(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_PartEvent_t instance)
 
       The identifier of the event. This is stable and does not change between game versions,
       unlike :func:`krpc_SpaceCenter_PartEvent_GuiName`.
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_PartEvent_GuiName(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_PartEvent_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_PartEvent_GuiName(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_PartEvent_t instance)
 
       The name of the event, as displayed in the right-click menu of the part.
 
@@ -1718,14 +1718,14 @@ Module
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_PartAction_Name(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_PartAction_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_PartAction_Name(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_PartAction_t instance)
 
       The identifier of the action. This is stable and does not change between game versions,
       unlike :func:`krpc_SpaceCenter_PartAction_GuiName`.
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_PartAction_GuiName(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_PartAction_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_PartAction_GuiName(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_PartAction_t instance)
 
       The name of the action, as displayed in the in-game editor.
 
@@ -1755,7 +1755,7 @@ Config Node
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_SpaceCenter_ConfigNode_Name(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_ConfigNode_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_ConfigNode_Name(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_ConfigNode_t instance)
 
       The name of the configuration node. For example "MODULE".
 
@@ -1772,7 +1772,7 @@ Config Node
          If a name appears more than once, only the first value is included. Use
          :func:`krpc_SpaceCenter_ConfigNode_FindValues` to get all of the values with a given name.
 
-   .. function:: krpc_error_t krpc_SpaceCenter_ConfigNode_HasValue(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_ConfigNode_t instance, const char * name)
+   .. function:: krpc_error_t krpc_SpaceCenter_ConfigNode_HasValue(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_ConfigNode_t instance, krpc_string_t name)
 
       Returns ``true`` if the node has a value with the given name.
 
@@ -1782,7 +1782,7 @@ Config Node
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_ConfigNode_GetValue(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_ConfigNode_t instance, const char * name)
+   .. function:: krpc_error_t krpc_SpaceCenter_ConfigNode_GetValue(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_ConfigNode_t instance, krpc_string_t name)
 
       Returns the value with the given name. If there is more than one value with
       the given name, the first is returned. Throws an exception if there is no
@@ -1794,7 +1794,7 @@ Config Node
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_ConfigNode_FindValues(krpc_connection_t connection, krpc_list_string_t * returnValue, krpc_SpaceCenter_ConfigNode_t instance, const char * name)
+   .. function:: krpc_error_t krpc_SpaceCenter_ConfigNode_FindValues(krpc_connection_t connection, krpc_list_string_t * returnValue, krpc_SpaceCenter_ConfigNode_t instance, krpc_string_t name)
 
       Returns all of the values with the given name, as a list.
 
@@ -1810,7 +1810,7 @@ Config Node
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_ConfigNode_HasNode(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_ConfigNode_t instance, const char * name)
+   .. function:: krpc_error_t krpc_SpaceCenter_ConfigNode_HasNode(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_ConfigNode_t instance, krpc_string_t name)
 
       Returns ``true`` if the node has a child node with the given name.
 
@@ -1820,7 +1820,7 @@ Config Node
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_ConfigNode_GetNode(krpc_connection_t connection, krpc_SpaceCenter_ConfigNode_t * returnValue, krpc_SpaceCenter_ConfigNode_t instance, const char * name)
+   .. function:: krpc_error_t krpc_SpaceCenter_ConfigNode_GetNode(krpc_connection_t connection, krpc_SpaceCenter_ConfigNode_t * returnValue, krpc_SpaceCenter_ConfigNode_t instance, krpc_string_t name)
 
       Returns the child node with the given name. If there is more than one child
       node with the given name, the first is returned. Throws an exception if there
@@ -1832,7 +1832,7 @@ Config Node
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_ConfigNode_FindNodes(krpc_connection_t connection, krpc_list_object_t * returnValue, krpc_SpaceCenter_ConfigNode_t instance, const char * name)
+   .. function:: krpc_error_t krpc_SpaceCenter_ConfigNode_FindNodes(krpc_connection_t connection, krpc_list_object_t * returnValue, krpc_SpaceCenter_ConfigNode_t instance, krpc_string_t name)
 
       Returns all of the child nodes with the given name, as a list.
 
@@ -2042,7 +2042,7 @@ Antenna
    
       :Requires: |mod RealAntennas|
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Antenna_Band(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_Antenna_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_Antenna_Band(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_Antenna_t instance)
 
       The name of the radio frequency band the antenna uses, e.g. ``"S"``.
 
@@ -3057,8 +3057,8 @@ Engine
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Engine_Mode(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_Engine_t instance)
-   .. function:: krpc_error_t krpc_SpaceCenter_Engine_set_Mode(krpc_connection_t connection, krpc_SpaceCenter_Engine_t instance, const char * value)
+   .. function:: krpc_error_t krpc_SpaceCenter_Engine_Mode(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_Engine_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_Engine_set_Mode(krpc_connection_t connection, krpc_SpaceCenter_Engine_t instance, krpc_string_t value)
 
       The name of the current engine mode.
 
@@ -3326,7 +3326,7 @@ Engine
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Propellant_Name(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_Propellant_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_Propellant_Name(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_Propellant_t instance)
 
       The name of the propellant.
 
@@ -3413,14 +3413,14 @@ Experiment
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Experiment_Name(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_Experiment_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_Experiment_Name(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_Experiment_t instance)
 
       Internal name of the experiment, as used in
       `part cfg files <https://wiki.kerbalspaceprogram.com/wiki/CFG_File_Documentation>`_.
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Experiment_Title(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_Experiment_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_Experiment_Title(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_Experiment_t instance)
 
       Title of the experiment, as shown on the in-game UI.
       Throws an exception if the game has no definition of the experiment, as for the
@@ -3486,7 +3486,7 @@ Experiment
 
       :Game Scenes: Flight
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Experiment_Biome(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_Experiment_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_Experiment_Biome(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_Experiment_t instance)
 
       The name of the biome the experiment is currently in.
 
@@ -3553,7 +3553,7 @@ Experiment
       The service and structure ids of the structure, for :func:`krpc_KRPC_Type_StructTypeById`.
 
 
-   .. member:: char * id
+   .. member:: krpc_string_t id
 
       The identifier of the subject, e.g. ``crewReport@KerbinSrfLandedLaunchPad``.
 
@@ -3562,7 +3562,7 @@ Experiment
          The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
 
 
-   .. member:: char * title
+   .. member:: krpc_string_t title
 
       The title of the subject, as shown in the science archives.
 
@@ -4237,7 +4237,7 @@ Resource Converter
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_ResourceConverter_Name(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_ResourceConverter_t instance, int32_t index)
+   .. function:: krpc_error_t krpc_SpaceCenter_ResourceConverter_Name(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_ResourceConverter_t instance, int32_t index)
 
       The name of the specified converter.
 
@@ -4287,7 +4287,7 @@ Resource Converter
 
       :Game Scenes: Flight
 
-   .. function:: krpc_error_t krpc_SpaceCenter_ResourceConverter_StatusInfo(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_ResourceConverter_t instance, int32_t index)
+   .. function:: krpc_error_t krpc_SpaceCenter_ResourceConverter_StatusInfo(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_ResourceConverter_t instance, int32_t index)
 
       Status information for the specified converter.
       This is the full status message shown in the in-game UI.
@@ -4707,7 +4707,7 @@ Robotic Controller
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_RoboticController_AddAxis(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_RoboticController_t instance, krpc_SpaceCenter_Module_t module, const char * fieldName)
+   .. function:: krpc_error_t krpc_SpaceCenter_RoboticController_AddAxis(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_RoboticController_t instance, krpc_SpaceCenter_Module_t module, krpc_string_t fieldName)
 
       Add an axis to the controller.
 
@@ -4719,7 +4719,7 @@ Robotic Controller
       :returns: Returns ``true`` if the axis is added successfully.
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_RoboticController_AddKeyFrame(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_RoboticController_t instance, krpc_SpaceCenter_Module_t module, const char * fieldName, float time, float value)
+   .. function:: krpc_error_t krpc_SpaceCenter_RoboticController_AddKeyFrame(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_RoboticController_t instance, krpc_SpaceCenter_Module_t module, krpc_string_t fieldName, float time, float value)
 
       Add key frame value for controller axis.
 
@@ -4733,7 +4733,7 @@ Robotic Controller
       :returns: Returns ``true`` if the key frame is added successfully.
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_RoboticController_ClearAxis(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_RoboticController_t instance, krpc_SpaceCenter_Module_t module, const char * fieldName)
+   .. function:: krpc_error_t krpc_SpaceCenter_RoboticController_ClearAxis(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_RoboticController_t instance, krpc_SpaceCenter_Module_t module, krpc_string_t fieldName)
 
       Clear axis.
 
@@ -4767,7 +4767,7 @@ Robotic Controller
          The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
 
 
-   .. member:: char * field_name
+   .. member:: krpc_string_t field_name
 
       The name of the field the axis controls.
 
@@ -5616,7 +5616,7 @@ Sensor
 
       :Game Scenes: Flight
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Sensor_Value(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_Sensor_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_Sensor_Value(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_Sensor_t instance)
 
       The current value of the sensor.
 

@@ -2132,12 +2132,12 @@ whether SAS is on, and makes the screen’s NAV button show it:</p>
 <span class="w">  </span><span class="n">krpc_RasterPropMonitor_Monitor_Display</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">display</span><span class="p">,</span><span class="w"> </span><span class="n">monitor</span><span class="p">);</span>
 
 <span class="w">  </span><span class="c1">// Raster Prop Monitor formats the SAS variable, and keeps it up to date</span>
-<span class="w">  </span><span class="n">krpc_RasterPropMonitor_Display_set_Text</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="n">display</span><span class="p">,</span>
-<span class="w">                                          </span><span class="s">"SAS: {0:ON;OFF;OFF} $&amp;$ SAS"</span><span class="p">);</span>
+<span class="w">  </span><span class="n">krpc_RasterPropMonitor_Display_set_Text</span><span class="p">(</span>
+<span class="w">      </span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="n">display</span><span class="p">,</span><span class="w"> </span><span class="n">KRPC_STR</span><span class="p">(</span><span class="s">"SAS: {0:ON;OFF;OFF} $&amp;$ SAS"</span><span class="p">));</span>
 
 <span class="w">  </span><span class="c1">// A press of the NAV button shows the page</span>
-<span class="w">  </span><span class="n">krpc_RasterPropMonitor_Monitor_CaptureButton</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="n">monitor</span><span class="p">,</span><span class="w"> </span><span class="s">"buttonR1"</span><span class="p">,</span>
-<span class="w">                                               </span><span class="s">"krpc"</span><span class="p">);</span>
+<span class="w">  </span><span class="n">krpc_RasterPropMonitor_Monitor_CaptureButton</span><span class="p">(</span>
+<span class="w">      </span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="n">monitor</span><span class="p">,</span><span class="w"> </span><span class="n">KRPC_STR</span><span class="p">(</span><span class="s">"buttonR1"</span><span class="p">),</span><span class="w"> </span><span class="n">KRPC_STR</span><span class="p">(</span><span class="s">"krpc"</span><span class="p">));</span>
 <span class="p">}</span>
 </pre></div>
 </div>

@@ -17,7 +17,7 @@ Scanner
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_ScanSat_Scanner_Name(krpc_connection_t connection, char * * returnValue, krpc_ScanSat_Scanner_t instance)
+   .. function:: krpc_error_t krpc_ScanSat_Scanner_Name(krpc_connection_t connection, krpc_string_t * returnValue, krpc_ScanSat_Scanner_t instance)
 
       Name of the PartModule. For example, "ModuleEngines".
 

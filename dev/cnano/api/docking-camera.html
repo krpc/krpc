@@ -2122,7 +2122,8 @@ camera must be switched on:</p>
 <span class="w">  </span><span class="n">krpc_SpaceCenter_Parts_t</span><span class="w"> </span><span class="n">parts</span><span class="p">;</span>
 <span class="w">  </span><span class="n">krpc_SpaceCenter_Vessel_Parts</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">parts</span><span class="p">,</span><span class="w"> </span><span class="n">vessel</span><span class="p">);</span>
 <span class="w">  </span><span class="n">krpc_list_object_t</span><span class="w"> </span><span class="n">cameras</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KRPC_NULL_LIST</span><span class="p">;</span>
-<span class="w">  </span><span class="n">krpc_SpaceCenter_Parts_WithName</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">cameras</span><span class="p">,</span><span class="w"> </span><span class="n">parts</span><span class="p">,</span><span class="w"> </span><span class="s">"OnboardCamera"</span><span class="p">);</span>
+<span class="w">  </span><span class="n">krpc_SpaceCenter_Parts_WithName</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">cameras</span><span class="p">,</span><span class="w"> </span><span class="n">parts</span><span class="p">,</span>
+<span class="w">                                  </span><span class="n">KRPC_STR</span><span class="p">(</span><span class="s">"OnboardCamera"</span><span class="p">));</span>
 
 <span class="w">  </span><span class="n">krpc_DockingCamera_Camera_t</span><span class="w"> </span><span class="n">camera</span><span class="p">;</span>
 <span class="w">  </span><span class="n">krpc_DockingCamera_Camera</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">camera</span><span class="p">,</span><span class="w"> </span><span class="n">cameras</span><span class="p">.</span><span class="n">items</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span>
@@ -2133,8 +2134,8 @@ camera must be switched on:</p>
 <span class="w">  </span><span class="kt">FILE</span><span class="o">*</span><span class="w"> </span><span class="n">file</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fopen</span><span class="p">(</span><span class="s">"camera.png"</span><span class="p">,</span><span class="w"> </span><span class="s">"wb"</span><span class="p">);</span>
 <span class="w">  </span><span class="n">fwrite</span><span class="p">(</span><span class="n">image</span><span class="p">.</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">image</span><span class="p">.</span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="n">file</span><span class="p">);</span>
 <span class="w">  </span><span class="n">fclose</span><span class="p">(</span><span class="n">file</span><span class="p">);</span>
-<span class="w">  </span><span class="n">KRPC_FREE_BYTES</span><span class="p">(</span><span class="n">image</span><span class="p">);</span>
-<span class="w">  </span><span class="n">KRPC_FREE_LIST</span><span class="p">(</span><span class="n">cameras</span><span class="p">);</span>
+<span class="w">  </span><span class="n">krpc_free_bytes</span><span class="p">(</span><span class="o">&amp;</span><span class="n">image</span><span class="p">);</span>
+<span class="w">  </span><span class="n">krpc_free_list_object</span><span class="p">(</span><span class="o">&amp;</span><span class="n">cameras</span><span class="p">);</span>
 <span class="w">  </span><span class="n">krpc_disconnect</span><span class="p">(</span><span class="n">conn</span><span class="p">);</span>
 <span class="p">}</span>
 </pre></div>

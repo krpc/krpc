@@ -54,8 +54,8 @@ Text
          be built with its parts visible, inside a panel that is not, and shown all at
          once by making that panel visible.
 
-   .. function:: krpc_error_t krpc_UI_Text_Content(krpc_connection_t connection, char * * returnValue, krpc_UI_Text_t instance)
-   .. function:: krpc_error_t krpc_UI_Text_set_Content(krpc_connection_t connection, krpc_UI_Text_t instance, const char * value)
+   .. function:: krpc_error_t krpc_UI_Text_Content(krpc_connection_t connection, krpc_string_t * returnValue, krpc_UI_Text_t instance)
+   .. function:: krpc_error_t krpc_UI_Text_set_Content(krpc_connection_t connection, krpc_UI_Text_t instance, krpc_string_t value)
 
       The text string
 
@@ -70,8 +70,8 @@ Text
 
    
 
-   .. function:: krpc_error_t krpc_UI_Text_Font(krpc_connection_t connection, char * * returnValue, krpc_UI_Text_t instance)
-   .. function:: krpc_error_t krpc_UI_Text_set_Font(krpc_connection_t connection, krpc_UI_Text_t instance, const char * value)
+   .. function:: krpc_error_t krpc_UI_Text_Font(krpc_connection_t connection, krpc_string_t * returnValue, krpc_UI_Text_t instance)
+   .. function:: krpc_error_t krpc_UI_Text_set_Font(krpc_connection_t connection, krpc_UI_Text_t instance, krpc_string_t value)
 
       Name of the font
 

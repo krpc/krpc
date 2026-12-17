@@ -59,8 +59,8 @@ NavballMarker
 
          For a path drawn with more than one color, this is the color at its start.
 
-   .. function:: krpc_error_t krpc_Drawing_NavballMarker_Icon(krpc_connection_t connection, char * * returnValue, krpc_Drawing_NavballMarker_t instance)
-   .. function:: krpc_error_t krpc_Drawing_NavballMarker_set_Icon(krpc_connection_t connection, krpc_Drawing_NavballMarker_t instance, const char * value)
+   .. function:: krpc_error_t krpc_Drawing_NavballMarker_Icon(krpc_connection_t connection, krpc_string_t * returnValue, krpc_Drawing_NavballMarker_t instance)
+   .. function:: krpc_error_t krpc_Drawing_NavballMarker_set_Icon(krpc_connection_t connection, krpc_Drawing_NavballMarker_t instance, krpc_string_t value)
 
       The icon that the marker is drawn with.
       See :func:`krpc_Drawing_NavballMarker_AvailableIcons` for the icons that can be used.
@@ -91,8 +91,8 @@ NavballMarker
 
       :Game Scenes: Flight
 
-   .. function:: krpc_error_t krpc_Drawing_NavballMarker_Material(krpc_connection_t connection, char * * returnValue, krpc_Drawing_NavballMarker_t instance)
-   .. function:: krpc_error_t krpc_Drawing_NavballMarker_set_Material(krpc_connection_t connection, krpc_Drawing_NavballMarker_t instance, const char * value)
+   .. function:: krpc_error_t krpc_Drawing_NavballMarker_Material(krpc_connection_t connection, krpc_string_t * returnValue, krpc_Drawing_NavballMarker_t instance)
+   .. function:: krpc_error_t krpc_Drawing_NavballMarker_set_Material(krpc_connection_t connection, krpc_Drawing_NavballMarker_t instance, krpc_string_t value)
 
       The material used to render the object.
       Creates the material from a shader with the given name.

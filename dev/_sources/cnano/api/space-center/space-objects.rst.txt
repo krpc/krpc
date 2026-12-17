@@ -38,7 +38,7 @@ tracking:
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_SpaceObject_CometType(krpc_connection_t connection, char * * returnValue, bool * returnValueIsNull, krpc_SpaceCenter_SpaceObject_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_SpaceObject_CometType(krpc_connection_t connection, krpc_string_t * returnValue, bool * returnValueIsNull, krpc_SpaceCenter_SpaceObject_t instance)
 
       The comet's orbit type, e.g. ``"short"``, or ``nullptr`` for an asteroid.
 

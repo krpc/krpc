@@ -61,31 +61,31 @@ Contracts
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Contract_Type(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_Contract_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_Contract_Type(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_Contract_t instance)
 
       Type of the contract.
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Contract_Title(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_Contract_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_Contract_Title(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_Contract_t instance)
 
       Title of the contract.
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Contract_Description(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_Contract_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_Contract_Description(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_Contract_t instance)
 
       Description of the contract.
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Contract_Notes(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_Contract_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_Contract_Notes(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_Contract_t instance)
 
       Notes for the contract.
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Contract_Synopsis(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_Contract_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_Contract_Synopsis(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_Contract_t instance)
 
       Synopsis for the contract.
 
@@ -307,13 +307,13 @@ Contracts
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_SpaceCenter_ContractParameter_Title(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_ContractParameter_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_ContractParameter_Title(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_ContractParameter_t instance)
 
       Title of the parameter.
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_ContractParameter_Notes(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_ContractParameter_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_ContractParameter_Notes(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_ContractParameter_t instance)
 
       Notes for the parameter.
 

@@ -139,7 +139,7 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
 
 
 
-.. function:: krpc_error_t krpc_SpaceCenter_LaunchableVessels(krpc_connection_t connection, krpc_list_string_t * returnValue, const char * craftDirectory)
+.. function:: krpc_error_t krpc_SpaceCenter_LaunchableVessels(krpc_connection_t connection, krpc_list_string_t * returnValue, krpc_string_t craftDirectory)
 
    Returns a list of vessels from the given *craftDirectory*
    that can be launched.
@@ -153,7 +153,7 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
 
 
 
-.. function:: krpc_error_t krpc_SpaceCenter_LaunchVessel(krpc_connection_t connection, const char * craftDirectory, const char * name, const char * launchSite, const krpc_list_string_t * crew, bool recover, const char * flagUrl)
+.. function:: krpc_error_t krpc_SpaceCenter_LaunchVessel(krpc_connection_t connection, krpc_string_t craftDirectory, krpc_string_t name, krpc_string_t launchSite, const krpc_list_string_t * crew, bool recover, krpc_string_t flagUrl)
 
    Launch a vessel.
 
@@ -187,7 +187,7 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
 
 
 
-.. function:: krpc_error_t krpc_SpaceCenter_LaunchVesselFromVAB(krpc_connection_t connection, const char * name, bool recover)
+.. function:: krpc_error_t krpc_SpaceCenter_LaunchVesselFromVAB(krpc_connection_t connection, krpc_string_t name, bool recover)
 
    Launch a new vessel from the VAB onto the launchpad.
 
@@ -209,7 +209,7 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
 
 
 
-.. function:: krpc_error_t krpc_SpaceCenter_LaunchVesselFromSPH(krpc_connection_t connection, const char * name, bool recover)
+.. function:: krpc_error_t krpc_SpaceCenter_LaunchVesselFromSPH(krpc_connection_t connection, krpc_string_t name, bool recover)
 
    Launch a new vessel from the SPH onto the runway.
 
@@ -241,7 +241,7 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
 
 
 
-.. function:: krpc_error_t krpc_SpaceCenter_Save(krpc_connection_t connection, const char * name)
+.. function:: krpc_error_t krpc_SpaceCenter_Save(krpc_connection_t connection, krpc_string_t name)
 
    Save the game with a given name.
    This will create a save file called ``name.sfs`` in the folder of the
@@ -256,7 +256,7 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
 
 
 
-.. function:: krpc_error_t krpc_SpaceCenter_Load(krpc_connection_t connection, const char * name)
+.. function:: krpc_error_t krpc_SpaceCenter_Load(krpc_connection_t connection, krpc_string_t name)
 
    Load the game with the given name.
    This will create a load a save file called ``name.sfs`` from the folder of the
@@ -794,7 +794,7 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
 
 
 
-.. function:: krpc_error_t krpc_SpaceCenter_CreateKerbal(krpc_connection_t connection, const char * name, const char * job, bool male)
+.. function:: krpc_error_t krpc_SpaceCenter_CreateKerbal(krpc_connection_t connection, krpc_string_t name, krpc_string_t job, bool male)
 
    Creates a Kerbal.
 
@@ -809,7 +809,7 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
 
 
 
-.. function:: krpc_error_t krpc_SpaceCenter_GetKerbal(krpc_connection_t connection, krpc_SpaceCenter_CrewMember_t * returnValue, const char * name)
+.. function:: krpc_error_t krpc_SpaceCenter_GetKerbal(krpc_connection_t connection, krpc_SpaceCenter_CrewMember_t * returnValue, krpc_string_t name)
 
    Find a Kerbal by name.
 
@@ -832,7 +832,7 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
 
 
 
-.. function:: krpc_error_t krpc_SpaceCenter_Screenshot(krpc_connection_t connection, const char * filePath, int32_t scale)
+.. function:: krpc_error_t krpc_SpaceCenter_Screenshot(krpc_connection_t connection, krpc_string_t filePath, int32_t scale)
 
    Saves a screenshot.
 
@@ -1124,7 +1124,7 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
       The service and structure ids of the structure, for :func:`krpc_KRPC_Type_StructTypeById`.
 
 
-   .. member:: char * name
+   .. member:: krpc_string_t name
 
       The name of the launch site.
 

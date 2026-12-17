@@ -16,8 +16,8 @@ ServoGroup
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_InfernalRobotics_ServoGroup_Name(krpc_connection_t connection, char * * returnValue, krpc_InfernalRobotics_ServoGroup_t instance)
-   .. function:: krpc_error_t krpc_InfernalRobotics_ServoGroup_set_Name(krpc_connection_t connection, krpc_InfernalRobotics_ServoGroup_t instance, const char * value)
+   .. function:: krpc_error_t krpc_InfernalRobotics_ServoGroup_Name(krpc_connection_t connection, krpc_string_t * returnValue, krpc_InfernalRobotics_ServoGroup_t instance)
+   .. function:: krpc_error_t krpc_InfernalRobotics_ServoGroup_set_Name(krpc_connection_t connection, krpc_InfernalRobotics_ServoGroup_t instance, krpc_string_t value)
 
       The name of the group.
 
@@ -30,15 +30,15 @@ ServoGroup
          group by its name, so a rename destroys every object for the group, including the
          one the rename was made through. Obtain the group again under the new name.
 
-   .. function:: krpc_error_t krpc_InfernalRobotics_ServoGroup_ForwardKey(krpc_connection_t connection, char * * returnValue, krpc_InfernalRobotics_ServoGroup_t instance)
-   .. function:: krpc_error_t krpc_InfernalRobotics_ServoGroup_set_ForwardKey(krpc_connection_t connection, krpc_InfernalRobotics_ServoGroup_t instance, const char * value)
+   .. function:: krpc_error_t krpc_InfernalRobotics_ServoGroup_ForwardKey(krpc_connection_t connection, krpc_string_t * returnValue, krpc_InfernalRobotics_ServoGroup_t instance)
+   .. function:: krpc_error_t krpc_InfernalRobotics_ServoGroup_set_ForwardKey(krpc_connection_t connection, krpc_InfernalRobotics_ServoGroup_t instance, krpc_string_t value)
 
       The key assigned to be the "forward" key for the group.
 
       :Game Scenes: Flight
 
-   .. function:: krpc_error_t krpc_InfernalRobotics_ServoGroup_ReverseKey(krpc_connection_t connection, char * * returnValue, krpc_InfernalRobotics_ServoGroup_t instance)
-   .. function:: krpc_error_t krpc_InfernalRobotics_ServoGroup_set_ReverseKey(krpc_connection_t connection, krpc_InfernalRobotics_ServoGroup_t instance, const char * value)
+   .. function:: krpc_error_t krpc_InfernalRobotics_ServoGroup_ReverseKey(krpc_connection_t connection, krpc_string_t * returnValue, krpc_InfernalRobotics_ServoGroup_t instance)
+   .. function:: krpc_error_t krpc_InfernalRobotics_ServoGroup_set_ReverseKey(krpc_connection_t connection, krpc_InfernalRobotics_ServoGroup_t instance, krpc_string_t value)
 
       The key assigned to be the "reverse" key for the group.
 
@@ -105,7 +105,7 @@ ServoGroup
 
       :Game Scenes: Flight
 
-   .. function:: krpc_error_t krpc_InfernalRobotics_ServoGroup_ServoWithName(krpc_connection_t connection, krpc_InfernalRobotics_Servo_t * returnValue, krpc_InfernalRobotics_ServoGroup_t instance, const char * name)
+   .. function:: krpc_error_t krpc_InfernalRobotics_ServoGroup_ServoWithName(krpc_connection_t connection, krpc_InfernalRobotics_Servo_t * returnValue, krpc_InfernalRobotics_ServoGroup_t instance, krpc_string_t name)
 
       Returns the servo with the given *name* from this group,
       or ``nullptr`` if none exists.

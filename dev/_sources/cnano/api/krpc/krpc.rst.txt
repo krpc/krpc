@@ -19,7 +19,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
 
 
 
-.. function:: krpc_error_t krpc_KRPC_GetClientName(krpc_connection_t connection, char * * returnValue)
+.. function:: krpc_error_t krpc_KRPC_GetClientName(krpc_connection_t connection, krpc_string_t * returnValue)
 
    Returns the name of the current client.
    This is an empty string if the client has no name.
@@ -254,7 +254,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
          The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
 
 
-   .. member:: char * name
+   .. member:: krpc_string_t name
 
       The name of the client, or an empty string if it has no name.
 
@@ -263,7 +263,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
          The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
 
 
-   .. member:: char * address
+   .. member:: krpc_string_t address
 
       The address of the client.
 
@@ -284,7 +284,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
       The service and structure ids of the structure, for :func:`krpc_KRPC_Type_StructTypeById`.
 
 
-   .. member:: char * version
+   .. member:: krpc_string_t version
 
       The version of the server, or ``unknown``.
 
@@ -568,7 +568,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
       The service and structure ids of the structure, for :func:`krpc_KRPC_Type_StructTypeById`.
 
 
-   .. member:: char * name
+   .. member:: krpc_string_t name
 
       The name of the service.
 
@@ -640,7 +640,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
          The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
 
 
-   .. member:: char * documentation
+   .. member:: krpc_string_t documentation
 
       The documentation, as XML.
 
@@ -658,7 +658,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
          The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
 
 
-   .. member:: char * deprecated_reason
+   .. member:: krpc_string_t deprecated_reason
 
       The reason the service is deprecated, or an empty string.
 
@@ -679,7 +679,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
       The service and structure ids of the structure, for :func:`krpc_KRPC_Type_StructTypeById`.
 
 
-   .. member:: char * name
+   .. member:: krpc_string_t name
 
       The name of the member.
 
@@ -688,7 +688,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
          The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
 
 
-   .. member:: char * procedure
+   .. member:: krpc_string_t procedure
 
       The name of the procedure, which a call gives, such as ``Vessel_GetPosition``.
 
@@ -733,7 +733,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
          The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
 
 
-   .. member:: char * documentation
+   .. member:: krpc_string_t documentation
 
       The documentation, as XML.
 
@@ -751,7 +751,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
          The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
 
 
-   .. member:: char * deprecated_reason
+   .. member:: krpc_string_t deprecated_reason
 
       The reason the procedure is deprecated, or an empty string.
 
@@ -808,7 +808,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
       The service and structure ids of the structure, for :func:`krpc_KRPC_Type_StructTypeById`.
 
 
-   .. member:: char * name
+   .. member:: krpc_string_t name
 
       The name of the property.
 
@@ -826,7 +826,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
          The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
 
 
-   .. member:: char * documentation
+   .. member:: krpc_string_t documentation
 
       The documentation, as XML.
 
@@ -865,7 +865,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
       The service and structure ids of the structure, for :func:`krpc_KRPC_Type_StructTypeById`.
 
 
-   .. member:: char * procedure
+   .. member:: krpc_string_t procedure
 
       The name of the procedure, which a call gives, such as ``Vessel_get_Name``.
 
@@ -901,7 +901,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
          The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
 
 
-   .. member:: char * deprecated_reason
+   .. member:: krpc_string_t deprecated_reason
 
       The reason the accessor is deprecated, or an empty string.
 
@@ -949,7 +949,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
       The service and structure ids of the structure, for :func:`krpc_KRPC_Type_StructTypeById`.
 
 
-   .. member:: char * name
+   .. member:: krpc_string_t name
 
       The name of the parameter.
 
@@ -1006,7 +1006,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
       The service and structure ids of the structure, for :func:`krpc_KRPC_Type_StructTypeById`.
 
 
-   .. member:: char * name
+   .. member:: krpc_string_t name
 
       The name of the class.
 
@@ -1060,7 +1060,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
          The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
 
 
-   .. member:: char * documentation
+   .. member:: krpc_string_t documentation
 
       The documentation, as XML.
 
@@ -1078,7 +1078,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
          The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
 
 
-   .. member:: char * deprecated_reason
+   .. member:: krpc_string_t deprecated_reason
 
       The reason the class is deprecated, or an empty string.
 
@@ -1099,7 +1099,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
       The service and structure ids of the structure, for :func:`krpc_KRPC_Type_StructTypeById`.
 
 
-   .. member:: char * name
+   .. member:: krpc_string_t name
 
       The name of the enumeration.
 
@@ -1135,7 +1135,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
          The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
 
 
-   .. member:: char * documentation
+   .. member:: krpc_string_t documentation
 
       The documentation, as XML.
 
@@ -1153,7 +1153,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
          The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
 
 
-   .. member:: char * deprecated_reason
+   .. member:: krpc_string_t deprecated_reason
 
       The reason the enumeration is deprecated, or an empty string.
 
@@ -1174,7 +1174,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
       The service and structure ids of the structure, for :func:`krpc_KRPC_Type_StructTypeById`.
 
 
-   .. member:: char * name
+   .. member:: krpc_string_t name
 
       The name of the value.
 
@@ -1192,7 +1192,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
          The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
 
 
-   .. member:: char * documentation
+   .. member:: krpc_string_t documentation
 
       The documentation, as XML.
 
@@ -1210,7 +1210,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
          The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
 
 
-   .. member:: char * deprecated_reason
+   .. member:: krpc_string_t deprecated_reason
 
       The reason the value is deprecated, or an empty string.
 
@@ -1231,7 +1231,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
       The service and structure ids of the structure, for :func:`krpc_KRPC_Type_StructTypeById`.
 
 
-   .. member:: char * name
+   .. member:: krpc_string_t name
 
       The name of the structure.
 
@@ -1258,7 +1258,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
          The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
 
 
-   .. member:: char * documentation
+   .. member:: krpc_string_t documentation
 
       The documentation, as XML.
 
@@ -1276,7 +1276,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
          The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
 
 
-   .. member:: char * deprecated_reason
+   .. member:: krpc_string_t deprecated_reason
 
       The reason the structure is deprecated, or an empty string.
 
@@ -1297,7 +1297,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
       The service and structure ids of the structure, for :func:`krpc_KRPC_Type_StructTypeById`.
 
 
-   .. member:: char * name
+   .. member:: krpc_string_t name
 
       The name of the field.
 
@@ -1315,7 +1315,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
          The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
 
 
-   .. member:: char * documentation
+   .. member:: krpc_string_t documentation
 
       The documentation, as XML.
 
@@ -1333,7 +1333,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
          The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
 
 
-   .. member:: char * deprecated_reason
+   .. member:: krpc_string_t deprecated_reason
 
       The reason the field is deprecated, or an empty string.
 
@@ -1354,7 +1354,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
       The service and structure ids of the structure, for :func:`krpc_KRPC_Type_StructTypeById`.
 
 
-   .. member:: char * name
+   .. member:: krpc_string_t name
 
       The name of the exception.
 
@@ -1372,7 +1372,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
          The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
 
 
-   .. member:: char * mapped_type
+   .. member:: krpc_string_t mapped_type
 
       The name of the .NET exception the server sends as this one, or an empty string.
 
@@ -1381,7 +1381,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
          The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
 
 
-   .. member:: char * documentation
+   .. member:: krpc_string_t documentation
 
       The documentation, as XML.
 
@@ -1399,7 +1399,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
          The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
 
 
-   .. member:: char * deprecated_reason
+   .. member:: krpc_string_t deprecated_reason
 
       The reason the exception is deprecated, or an empty string.
 
@@ -1429,7 +1429,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
          The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
 
 
-   .. member:: char * service
+   .. member:: krpc_string_t service
 
       The service of a class, enumeration or structure, or an empty string.
 
@@ -1438,7 +1438,7 @@ Main kRPC service, used by clients to interact with basic server functionality.
          The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
 
 
-   .. member:: char * name
+   .. member:: krpc_string_t name
 
       The name of a class, enumeration or structure, or an empty string.
 

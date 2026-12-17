@@ -671,7 +671,8 @@ when the library keeps or prints messages. On AVR a kept sentence is a <code cla
 stays in flash.</p></li>
 <li><p><strong>A callback’s failure keeps its code.</strong> A nanopb callback returns only false, so it stores its
 code in <code class="docutils literal notranslate"><span class="pre">krpc_callback_error</span></code>. The function that ran nanopb returns that code in place of
-<code class="docutils literal notranslate"><span class="pre">KRPC_ERROR_ENCODING</span></code>. A null string argument thus returns <code class="docutils literal notranslate"><span class="pre">KRPC_ERROR_ARGUMENT</span></code>.</p></li>
+<code class="docutils literal notranslate"><span class="pre">KRPC_ERROR_ENCODING</span></code>. A string argument with a size and no data thus returns
+<code class="docutils literal notranslate"><span class="pre">KRPC_ERROR_ARGUMENT</span></code>.</p></li>
 <li><p><strong>A cause’s message comes first and the sentence goes in front of it.</strong> A transport or the
 server gives the cause’s message before the library knows the failure. <code class="docutils literal notranslate"><span class="pre">krpc_fail</span></code> then moves
 the message along to put the sentence and a colon in front, cutting what does not fit.</p></li>
@@ -711,9 +712,15 @@ that too. A request that fails to encode ends the session only once part of it h
 <p>A null result at a nullable type returns no error code, as null is a valid value and the code
 would trip <code class="docutils literal notranslate"><span class="pre">KRPC_CHECK</span></code>. At any other type it returns <code class="docutils literal notranslate"><span class="pre">KRPC_ERROR_ENCODING</span></code>, as an empty
 <code class="docutils literal notranslate"><span class="pre">Object</span></code> would decode as <code class="docutils literal notranslate"><span class="pre">KRPC_NULL</span></code>.</p>
+<p>A null result empties the variable, as a nested null does, so the variable never holds the value of
+an earlier call. The stub empties a string, bytes or composite value with its free function, and
+zeroes a scalar.</p>
 <p><code class="docutils literal notranslate"><span class="pre">KRPC_CHECK</span></code> and <code class="docutils literal notranslate"><span class="pre">KRPC_ALLOC_BLOCK_SIZE</span></code> are read when the program compiles the stubs.
 <code class="docutils literal notranslate"><span class="pre">KRPC_BUFFER_SIZE</span></code>, the detail level and <code class="docutils literal notranslate"><span class="pre">KRPC_CUSTOM_MEMORY_ALLOC</span></code> are read when the library
 compiles. <code class="docutils literal notranslate"><span class="pre">KRPC_ERROR_CHECK_FN</span></code> is read by both.</p>
+<p>A statement macro, such as <code class="docutils literal notranslate"><span class="pre">KRPC_CHECK</span></code>, expands to <code class="docutils literal notranslate"><span class="pre">do</span> <span class="pre">{</span> <span class="pre">...</span> <span class="pre">}</span> <span class="pre">while</span> <span class="pre">(0)</span></code>, so it works as the
+body of an <code class="docutils literal notranslate"><span class="pre">if</span></code> with an <code class="docutils literal notranslate"><span class="pre">else</span></code>. <code class="docutils literal notranslate"><span class="pre">KRPC_STRING</span></code> and <code class="docutils literal notranslate"><span class="pre">KRPC_BYTES</span></code> declare variables, so they
+leave the closing semicolon to the program.</p>
 </section>
 <section id="memory">
 <h2>Memory<a class="headerlink" href="#memory" title="Link to this heading">#</a></h2>
@@ -742,16 +749,17 @@ replaces.</p>
 <td><p><code class="docutils literal notranslate"><span class="pre">krpc_free_result</span></code> in the stub, or <code class="docutils literal notranslate"><span class="pre">krpc_invoke</span></code> when the call fails</p></td>
 </tr>
 <tr class="row-odd"><td><p>A returned string</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">krpc_malloc</span></code>, when the caller’s pointer is <code class="docutils literal notranslate"><span class="pre">NULL</span></code></p></td>
-<td><p>The caller, with <code class="docutils literal notranslate"><span class="pre">krpc_free</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">krpc_malloc</span></code>, when the value does not fit the block the variable holds</p></td>
+<td><p>The caller, with <code class="docutils literal notranslate"><span class="pre">krpc_free_string</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>Returned bytes</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">krpc_malloc</span></code>, when the caller’s <code class="docutils literal notranslate"><span class="pre">size</span></code> is 0</p></td>
-<td><p>The caller, with <code class="docutils literal notranslate"><span class="pre">KRPC_FREE_BYTES</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">krpc_malloc</span></code>, when the value does not fit the block the variable holds</p></td>
+<td><p>The caller, with <code class="docutils literal notranslate"><span class="pre">krpc_free_bytes</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>A returned collection</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">krpc_calloc</span></code>, grown by <code class="docutils literal notranslate"><span class="pre">KRPC_ALLOC_BLOCK_SIZE</span></code> items</p></td>
-<td><p>The caller, with <code class="docutils literal notranslate"><span class="pre">KRPC_FREE_*</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">krpc_recalloc</span></code>, grown by <code class="docutils literal notranslate"><span class="pre">KRPC_ALLOC_BLOCK_SIZE</span></code> items, when the items do not fit
+the array the variable holds</p></td>
+<td><p>The caller, with the generated <code class="docutils literal notranslate"><span class="pre">krpc_free_&lt;type&gt;</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>An argument</p></td>
 <td><p>The caller, borrowed for the call</p></td>
@@ -764,8 +772,31 @@ replaces.</p>
 </tbody>
 </table>
 </div>
-<p>The caller’s variable selects the allocation, so the caller resets it before each call. A struct or
-tuple has no reset macro, so the caller zeroes it. <code class="docutils literal notranslate"><span class="pre">KRPC_FREE_*</span></code> frees one level.</p>
+<p>The caller initializes its variable before the first call, and a later call reuses it. A string,
+bytes and a collection record the size of their block in <code class="docutils literal notranslate"><span class="pre">capacity</span></code>. A value that fits reuses
+the block, so polling a value of the same or a smaller size allocates nothing. A longer string or
+bytes replaces the block, which is freed first so that a first-fit heap, as on AVR, can reuse its
+space. A longer collection grows its array by <code class="docutils literal notranslate"><span class="pre">KRPC_ALLOC_BLOCK_SIZE</span></code> items at a time.</p>
+<p>A collection decodes each item into the item of the earlier call at its position, so the blocks
+the item holds are reused too. The decoder then frees the values of the earlier items past the
+new size, on a failure as well, so a shorter value leaks nothing. A slot past the earlier items is
+zeroed before an item is decoded into it, as an array of the caller’s can hold anything. A
+nullable value decodes a present value into the earlier one too, and empties it for a null. A
+dictionary entry omits an empty key or value, such as an empty list, so the decoder empties a key
+or value the entry did not carry.</p>
+<p>Each generated collection, tuple, structure and nullable type has a <code class="docutils literal notranslate"><span class="pre">krpc_free_&lt;type&gt;</span></code>, which
+frees the values it holds, as nanopb’s <code class="docutils literal notranslate"><span class="pre">pb_release</span></code> does. A free empties the value: a buffer
+of the caller’s is kept, and every other member is zeroed. The frees are functions, as a macro
+evaluates its argument more than once and cannot call itself.</p>
+<p>A string, bytes and a collection carry <code class="docutils literal notranslate"><span class="pre">owned</span></code>, which the library sets when it allocates the
+block. The library frees, replaces and grows only such a block. A block the library does not own,
+with a <code class="docutils literal notranslate"><span class="pre">capacity</span></code>, is a buffer of the caller’s, which cannot be reallocated. Borrowed data, as
+from <code class="docutils literal notranslate"><span class="pre">KRPC_STR</span></code>, and a zeroed or hand-built value are never freed. A call that returns into one
+allocates a block of its own. A separate type for arguments would not cover the strings inside a
+collection argument, as a collection type serves arguments and results alike.</p>
+<p>The rules for a block live in the library, in <code class="docutils literal notranslate"><span class="pre">krpc_release_block</span></code>, <code class="docutils literal notranslate"><span class="pre">krpc_grow_array</span></code> and
+<code class="docutils literal notranslate"><span class="pre">krpc_buffer_too_small</span></code>. The generated code for each collection type calls them, which keeps
+the code size of each type small on a microcontroller.</p>
 <p>A send encodes into its buffer with five bytes free in front, then writes the size prefix there,
 which avoids a sizing pass. A message that overflows is measured and encoded again, one buffer at a
 time. A receive asks the connection only for bytes of the current message, so a read never waits on
@@ -833,6 +864,29 @@ and a call skips a <code class="docutils literal notranslate"><span class="pre">
 share no base class with <code class="docutils literal notranslate"><span class="pre">begin</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">krpc_open_stream</span></code> takes a <code class="docutils literal notranslate"><span class="pre">Stream</span></code>, the base class of <code class="docutils literal notranslate"><span class="pre">HardwareSerial</span></code>, <code class="docutils literal notranslate"><span class="pre">SoftwareSerial</span></code>
 and USB ports.</p></li>
+</ul>
+</section>
+<section id="strings">
+<h2>Strings<a class="headerlink" href="#strings" title="Link to this heading">#</a></h2>
+<p>A string is a <code class="docutils literal notranslate"><span class="pre">krpc_string_t</span></code>, with the layout of <code class="docutils literal notranslate"><span class="pre">krpc_bytes_t</span></code>: a size, the data, a
+capacity and an owned flag. It is a type of its own, so the compiler rejects bytes passed as a
+string.</p>
+<ul class="simple">
+<li><p><strong>The size gives the length.</strong> An argument sends <code class="docutils literal notranslate"><span class="pre">size</span></code> bytes, so it can be a substring of a
+longer buffer and can hold a NUL character.</p></li>
+<li><p><strong>A returned string ends with a terminator.</strong> <code class="docutils literal notranslate"><span class="pre">data</span></code> then works with the C string functions,
+and a buffer holds one byte more than its longest string.</p></li>
+<li><p><strong>A failed decode or a null result leaves the string empty</strong>, as for bytes, so the variable never
+holds the value of an earlier call. A value too long for the buffer is an error, as a cut
+string would look whole. The error info gives the length the value needs, so the program can
+retry with a larger buffer. The variable stays empty, so a program that ignores the error never
+reads past the buffer.</p></li>
+<li><p><strong>A literal argument is checked.</strong> <code class="docutils literal notranslate"><span class="pre">KRPC_STR</span></code> takes the size from <code class="docutils literal notranslate"><span class="pre">sizeof</span></code>, which gives
+the length of a literal alone. The macro concatenates its argument with empty literals, so a
+pointer or an array fails to compile.</p></li>
+<li><p><strong>The library API stays C.</strong> A C++ program wraps a literal argument as C does. The hand-written
+functions, such as <code class="docutils literal notranslate"><span class="pre">krpc_connect</span></code> and <code class="docutils literal notranslate"><span class="pre">krpc_open_tcp</span></code>, keep <code class="docutils literal notranslate"><span class="pre">const</span> <span class="pre">char</span> <span class="pre">*</span></code>, as they pass
+a whole string to the platform.</p></li>
 </ul>
 </section>
 <section id="mapping-the-spec-to-c">
@@ -951,6 +1005,7 @@ error type, and a server error’s message starts with <code class="docutils lit
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ownership">Ownership</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#threads">Threads</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#transports">Transports</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#strings">Strings</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mapping-the-spec-to-c">Mapping the Spec to C</a></li>
 </ul>
   </nav></div>

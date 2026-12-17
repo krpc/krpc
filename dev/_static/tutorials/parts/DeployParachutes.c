@@ -18,7 +18,7 @@ int main() {
     krpc_SpaceCenter_Parachute_t parachute = parachutes.items[i];
     krpc_SpaceCenter_Parachute_Deploy(conn, parachute);
   }
-  KRPC_FREE_LIST(parachutes);
+  krpc_free_list_object(&parachutes);
 
   krpc_disconnect(conn);
 }

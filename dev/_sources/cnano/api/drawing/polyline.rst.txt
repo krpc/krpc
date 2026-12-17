@@ -115,8 +115,8 @@ Polyline
 
       :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
 
-   .. function:: krpc_error_t krpc_Drawing_Polyline_Label(krpc_connection_t connection, char * * returnValue, krpc_Drawing_Polyline_t instance)
-   .. function:: krpc_error_t krpc_Drawing_Polyline_set_Label(krpc_connection_t connection, krpc_Drawing_Polyline_t instance, const char * value)
+   .. function:: krpc_error_t krpc_Drawing_Polyline_Label(krpc_connection_t connection, krpc_string_t * returnValue, krpc_Drawing_Polyline_t instance)
+   .. function:: krpc_error_t krpc_Drawing_Polyline_set_Label(krpc_connection_t connection, krpc_Drawing_Polyline_t instance, krpc_string_t value)
 
       The text drawn halfway along the path, facing the camera. Empty for no label.
 
@@ -124,8 +124,8 @@ Polyline
 
       :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
 
-   .. function:: krpc_error_t krpc_Drawing_Polyline_Material(krpc_connection_t connection, char * * returnValue, krpc_Drawing_Polyline_t instance)
-   .. function:: krpc_error_t krpc_Drawing_Polyline_set_Material(krpc_connection_t connection, krpc_Drawing_Polyline_t instance, const char * value)
+   .. function:: krpc_error_t krpc_Drawing_Polyline_Material(krpc_connection_t connection, krpc_string_t * returnValue, krpc_Drawing_Polyline_t instance)
+   .. function:: krpc_error_t krpc_Drawing_Polyline_set_Material(krpc_connection_t connection, krpc_Drawing_Polyline_t instance, krpc_string_t value)
 
       The material used to render the object.
       Creates the material from a shader with the given name.

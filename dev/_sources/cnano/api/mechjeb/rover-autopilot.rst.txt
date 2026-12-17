@@ -215,8 +215,8 @@ RoverWaypoint
 
       :Game Scenes: Flight
 
-   .. function:: krpc_error_t krpc_MechJeb_RoverWaypoint_Name(krpc_connection_t connection, char * * returnValue, krpc_MechJeb_RoverWaypoint_t instance)
-   .. function:: krpc_error_t krpc_MechJeb_RoverWaypoint_set_Name(krpc_connection_t connection, krpc_MechJeb_RoverWaypoint_t instance, const char * value)
+   .. function:: krpc_error_t krpc_MechJeb_RoverWaypoint_Name(krpc_connection_t connection, krpc_string_t * returnValue, krpc_MechJeb_RoverWaypoint_t instance)
+   .. function:: krpc_error_t krpc_MechJeb_RoverWaypoint_set_Name(krpc_connection_t connection, krpc_MechJeb_RoverWaypoint_t instance, krpc_string_t value)
 
       The name of the waypoint.
 

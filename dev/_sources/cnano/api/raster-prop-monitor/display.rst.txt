@@ -21,14 +21,14 @@ Display
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_RasterPropMonitor_Display_Name(krpc_connection_t connection, char * * returnValue, bool * returnValueIsNull, krpc_RasterPropMonitor_Display_t instance)
+   .. function:: krpc_error_t krpc_RasterPropMonitor_Display_Name(krpc_connection_t connection, krpc_string_t * returnValue, bool * returnValueIsNull, krpc_RasterPropMonitor_Display_t instance)
 
       The name of the display, or ``nullptr`` for a monitor's own display.
 
       :Game Scenes: Flight
 
-   .. function:: krpc_error_t krpc_RasterPropMonitor_Display_Text(krpc_connection_t connection, char * * returnValue, krpc_RasterPropMonitor_Display_t instance)
-   .. function:: krpc_error_t krpc_RasterPropMonitor_Display_set_Text(krpc_connection_t connection, krpc_RasterPropMonitor_Display_t instance, const char * value)
+   .. function:: krpc_error_t krpc_RasterPropMonitor_Display_Text(krpc_connection_t connection, krpc_string_t * returnValue, krpc_RasterPropMonitor_Display_t instance)
+   .. function:: krpc_error_t krpc_RasterPropMonitor_Display_set_Text(krpc_connection_t connection, krpc_RasterPropMonitor_Display_t instance, krpc_string_t value)
 
       The text of the display, in Raster Prop Monitor's page format. It can hold
       markup, such as ``[#ff0000]`` for a color, and a line can format variables, as

@@ -88,8 +88,8 @@ Input Control
          handle of a slider. A control's label is tinted through the color of its
          text.
 
-   .. function:: krpc_error_t krpc_UI_InputControl_Tooltip(krpc_connection_t connection, char * * returnValue, krpc_UI_InputControl_t instance)
-   .. function:: krpc_error_t krpc_UI_InputControl_set_Tooltip(krpc_connection_t connection, krpc_UI_InputControl_t instance, const char * value)
+   .. function:: krpc_error_t krpc_UI_InputControl_Tooltip(krpc_connection_t connection, krpc_string_t * returnValue, krpc_UI_InputControl_t instance)
+   .. function:: krpc_error_t krpc_UI_InputControl_set_Tooltip(krpc_connection_t connection, krpc_UI_InputControl_t instance, krpc_string_t value)
 
       A short piece of text shown beside the pointer while it rests on the
       control. Empty, the default, shows nothing.

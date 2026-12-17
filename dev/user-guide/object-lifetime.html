@@ -596,10 +596,11 @@ can hold onto a part’s parachute across a quickload:</p>
 <span class="n">krpc_SpaceCenter_Parts_t</span><span class="w"> </span><span class="n">parts</span><span class="p">;</span>
 <span class="n">krpc_SpaceCenter_Vessel_Parts</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">parts</span><span class="p">,</span><span class="w"> </span><span class="n">vessel</span><span class="p">);</span>
 <span class="n">krpc_list_object_t</span><span class="w"> </span><span class="n">chutes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KRPC_NULL_LIST</span><span class="p">;</span>
-<span class="n">krpc_SpaceCenter_Parts_WithName</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">chutes</span><span class="p">,</span><span class="w"> </span><span class="n">parts</span><span class="p">,</span><span class="w"> </span><span class="s">"parachuteSingle"</span><span class="p">);</span>
+<span class="n">krpc_SpaceCenter_Parts_WithName</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">chutes</span><span class="p">,</span><span class="w"> </span><span class="n">parts</span><span class="p">,</span>
+<span class="w">                                </span><span class="n">KRPC_STR</span><span class="p">(</span><span class="s">"parachuteSingle"</span><span class="p">));</span>
 <span class="n">krpc_SpaceCenter_Parachute_t</span><span class="w"> </span><span class="n">parachute</span><span class="p">;</span>
 <span class="n">krpc_SpaceCenter_Part_Parachute</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">parachute</span><span class="p">,</span><span class="w"> </span><span class="n">chutes</span><span class="p">.</span><span class="n">items</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span>
-<span class="n">KRPC_FREE_LIST</span><span class="p">(</span><span class="n">chutes</span><span class="p">);</span>
+<span class="n">krpc_free_list_object</span><span class="p">(</span><span class="o">&amp;</span><span class="n">chutes</span><span class="p">);</span>
 <span class="n">krpc_SpaceCenter_Quickload</span><span class="p">(</span><span class="n">conn</span><span class="p">);</span>
 <span class="c1">// reads the parachute of the loaded game</span>
 <span class="n">krpc_SpaceCenter_ParachuteState_t</span><span class="w"> </span><span class="n">state</span><span class="p">;</span>

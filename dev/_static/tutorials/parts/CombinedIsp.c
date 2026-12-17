@@ -38,12 +38,12 @@ int main() {
     krpc_SpaceCenter_Engine_t engine = active_engines.items[i];
     krpc_SpaceCenter_Part_t part;
     krpc_SpaceCenter_Engine_Part(conn, &part, engine);
-    char* title = NULL;
+    krpc_string_t title = KRPC_STRING_NULL;
     int32_t stage;
     krpc_SpaceCenter_Part_Title(conn, &title, part);
     krpc_SpaceCenter_Part_Stage(conn, &stage, part);
-    printf("   %s in stage %ld\n", title, (long)stage);
-    krpc_free(title);
+    printf("   %s in stage %ld\n", title.data, (long)stage);
+    krpc_free_string(&title);
   }
 
   double thrust = 0;
@@ -60,8 +60,8 @@ int main() {
   double isp = thrust / fuel_consumption;
   printf("Combined Isp = %.0f seconds\n", isp);
 
-  KRPC_FREE_LIST(engines);
-  KRPC_FREE_LIST(active_engines);
+  krpc_free_list_object(&engines);
+  krpc_free(active_engines.items);
 
   krpc_disconnect(conn);
 }

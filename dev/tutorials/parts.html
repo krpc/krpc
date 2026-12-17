@@ -611,7 +611,7 @@ your Kerbals by deploying all the parachutes:</p>
 <span class="w">    </span><span class="n">krpc_SpaceCenter_Parachute_t</span><span class="w"> </span><span class="n">parachute</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">parachutes</span><span class="p">.</span><span class="n">items</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
 <span class="w">    </span><span class="n">krpc_SpaceCenter_Parachute_Deploy</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="n">parachute</span><span class="p">);</span>
 <span class="w">  </span><span class="p">}</span>
-<span class="w">  </span><span class="n">KRPC_FREE_LIST</span><span class="p">(</span><span class="n">parachutes</span><span class="p">);</span>
+<span class="w">  </span><span class="n">krpc_free_list_object</span><span class="p">(</span><span class="o">&amp;</span><span class="n">parachutes</span><span class="p">);</span>
 
 <span class="w">  </span><span class="n">krpc_disconnect</span><span class="p">(</span><span class="n">conn</span><span class="p">);</span>
 <span class="p">}</span>
@@ -752,7 +752,7 @@ lambda holds no loop, so C# and the other clients build the loop with the
 <span class="n">krpc_KRPC_Type_ClassTypeById</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">parachute_type</span><span class="p">,</span>
 <span class="w">                             </span><span class="n">KRPC_CLASS_SPACECENTER_PARACHUTE</span><span class="p">);</span>
 <span class="n">krpc_KRPC_Expression_t</span><span class="w"> </span><span class="n">parachute</span><span class="p">;</span>
-<span class="n">krpc_KRPC_Expression_Variable</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">parachute</span><span class="p">,</span><span class="w"> </span><span class="s">"parachute"</span><span class="p">,</span>
+<span class="n">krpc_KRPC_Expression_Variable</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">parachute</span><span class="p">,</span><span class="w"> </span><span class="n">KRPC_STR</span><span class="p">(</span><span class="s">"parachute"</span><span class="p">),</span>
 <span class="w">                              </span><span class="n">parachute_type</span><span class="p">);</span>
 
 <span class="n">krpc_schema_ProcedureCall</span><span class="w"> </span><span class="n">deploy_call</span><span class="p">;</span>
@@ -935,14 +935,14 @@ control the vessel from it:</p>
 
 <span class="w">  </span><span class="n">krpc_list_object_t</span><span class="w"> </span><span class="n">docking_port_parts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KRPC_NULL_LIST</span><span class="p">;</span>
 <span class="w">  </span><span class="n">krpc_SpaceCenter_Parts_WithTitle</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">docking_port_parts</span><span class="p">,</span><span class="w"> </span><span class="n">parts</span><span class="p">,</span>
-<span class="w">                                   </span><span class="s">"Clamp-O-Tron Docking Port"</span><span class="p">);</span>
+<span class="w">                                   </span><span class="n">KRPC_STR</span><span class="p">(</span><span class="s">"Clamp-O-Tron Docking Port"</span><span class="p">));</span>
 <span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">docking_port_parts</span><span class="p">.</span><span class="n">size</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">KRPC_FREE_LIST</span><span class="p">(</span><span class="n">docking_port_parts</span><span class="p">);</span>
+<span class="w">    </span><span class="n">krpc_free_list_object</span><span class="p">(</span><span class="o">&amp;</span><span class="n">docking_port_parts</span><span class="p">);</span>
 <span class="w">    </span><span class="n">krpc_disconnect</span><span class="p">(</span><span class="n">conn</span><span class="p">);</span>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="w">  </span><span class="n">krpc_object_t</span><span class="w"> </span><span class="n">part</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">docking_port_parts</span><span class="p">.</span><span class="n">items</span><span class="p">[</span><span class="mi">0</span><span class="p">];</span>
-<span class="w">  </span><span class="n">KRPC_FREE_LIST</span><span class="p">(</span><span class="n">docking_port_parts</span><span class="p">);</span>
+<span class="w">  </span><span class="n">krpc_free_list_object</span><span class="p">(</span><span class="o">&amp;</span><span class="n">docking_port_parts</span><span class="p">);</span>
 <span class="w">  </span><span class="n">krpc_SpaceCenter_Parts_set_Controlling</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="n">parts</span><span class="p">,</span><span class="w"> </span><span class="n">part</span><span class="p">);</span>
 
 <span class="w">  </span><span class="n">krpc_disconnect</span><span class="p">(</span><span class="n">conn</span><span class="p">);</span>
@@ -1159,12 +1159,12 @@ active and fueled engines on a rocket. See here for a description of the maths:
 <span class="w">    </span><span class="n">krpc_SpaceCenter_Engine_t</span><span class="w"> </span><span class="n">engine</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">active_engines</span><span class="p">.</span><span class="n">items</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
 <span class="w">    </span><span class="n">krpc_SpaceCenter_Part_t</span><span class="w"> </span><span class="n">part</span><span class="p">;</span>
 <span class="w">    </span><span class="n">krpc_SpaceCenter_Engine_Part</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">part</span><span class="p">,</span><span class="w"> </span><span class="n">engine</span><span class="p">);</span>
-<span class="w">    </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
+<span class="w">    </span><span class="n">krpc_string_t</span><span class="w"> </span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KRPC_STRING_NULL</span><span class="p">;</span>
 <span class="w">    </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">stage</span><span class="p">;</span>
 <span class="w">    </span><span class="n">krpc_SpaceCenter_Part_Title</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">title</span><span class="p">,</span><span class="w"> </span><span class="n">part</span><span class="p">);</span>
 <span class="w">    </span><span class="n">krpc_SpaceCenter_Part_Stage</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">stage</span><span class="p">,</span><span class="w"> </span><span class="n">part</span><span class="p">);</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"   %s in stage %ld</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">title</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">long</span><span class="p">)</span><span class="n">stage</span><span class="p">);</span>
-<span class="w">    </span><span class="n">krpc_free</span><span class="p">(</span><span class="n">title</span><span class="p">);</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"   %s in stage %ld</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">title</span><span class="p">.</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">long</span><span class="p">)</span><span class="n">stage</span><span class="p">);</span>
+<span class="w">    </span><span class="n">krpc_free_string</span><span class="p">(</span><span class="o">&amp;</span><span class="n">title</span><span class="p">);</span>
 <span class="w">  </span><span class="p">}</span>
 
 <span class="w">  </span><span class="kt">double</span><span class="w"> </span><span class="n">thrust</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
@@ -1181,8 +1181,8 @@ active and fueled engines on a rocket. See here for a description of the maths:
 <span class="w">  </span><span class="kt">double</span><span class="w"> </span><span class="n">isp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">thrust</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">fuel_consumption</span><span class="p">;</span>
 <span class="w">  </span><span class="n">printf</span><span class="p">(</span><span class="s">"Combined Isp = %.0f seconds</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">isp</span><span class="p">);</span>
 
-<span class="w">  </span><span class="n">KRPC_FREE_LIST</span><span class="p">(</span><span class="n">engines</span><span class="p">);</span>
-<span class="w">  </span><span class="n">KRPC_FREE_LIST</span><span class="p">(</span><span class="n">active_engines</span><span class="p">);</span>
+<span class="w">  </span><span class="n">krpc_free_list_object</span><span class="p">(</span><span class="o">&amp;</span><span class="n">engines</span><span class="p">);</span>
+<span class="w">  </span><span class="n">krpc_free</span><span class="p">(</span><span class="n">active_engines</span><span class="p">.</span><span class="n">items</span><span class="p">);</span>
 
 <span class="w">  </span><span class="n">krpc_disconnect</span><span class="p">(</span><span class="n">conn</span><span class="p">);</span>
 <span class="p">}</span>
@@ -1460,7 +1460,8 @@ function, and the other clients build it with the
 <span class="n">krpc_KRPC_Type_ClassTypeById</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">engine_type</span><span class="p">,</span>
 <span class="w">                             </span><span class="n">KRPC_CLASS_SPACECENTER_ENGINE</span><span class="p">);</span>
 <span class="n">krpc_KRPC_Expression_t</span><span class="w"> </span><span class="n">engine</span><span class="p">;</span>
-<span class="n">krpc_KRPC_Expression_Parameter</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">engine</span><span class="p">,</span><span class="w"> </span><span class="s">"engine"</span><span class="p">,</span><span class="w"> </span><span class="n">engine_type</span><span class="p">);</span>
+<span class="n">krpc_KRPC_Expression_Parameter</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">engine</span><span class="p">,</span><span class="w"> </span><span class="n">KRPC_STR</span><span class="p">(</span><span class="s">"engine"</span><span class="p">),</span>
+<span class="w">                               </span><span class="n">engine_type</span><span class="p">);</span>
 
 <span class="c1">// The active engines with fuel</span>
 <span class="n">krpc_KRPC_Expression_t</span><span class="w"> </span><span class="n">active</span><span class="p">,</span><span class="w"> </span><span class="n">has_fuel</span><span class="p">,</span><span class="w"> </span><span class="n">fueled</span><span class="p">,</span><span class="w"> </span><span class="n">is_fueled</span><span class="p">;</span>
@@ -1499,7 +1500,7 @@ function, and the other clients build it with the
 <span class="kt">float</span><span class="w"> </span><span class="n">combined_isp</span><span class="p">;</span>
 <span class="n">pb_istream_t</span><span class="w"> </span><span class="n">stream</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pb_istream_from_buffer</span><span class="p">(</span><span class="n">data</span><span class="p">.</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="p">.</span><span class="n">size</span><span class="p">);</span>
 <span class="n">krpc_decode_float</span><span class="p">(</span><span class="o">&amp;</span><span class="n">stream</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">combined_isp</span><span class="p">);</span>
-<span class="n">KRPC_FREE_BYTES</span><span class="p">(</span><span class="n">data</span><span class="p">);</span>
+<span class="n">krpc_free_bytes</span><span class="p">(</span><span class="o">&amp;</span><span class="n">data</span><span class="p">);</span>
 </pre></div>
 </div>
 </div><div aria-labelledby="tab-4-SmF2YQ==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-4-SmF2YQ==" name="SmF2YQ==" role="tabpanel" tabindex="0"><div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="n">Expression</span><span class="p">.</span><span class="na">Bound</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Expression</span><span class="p">.</span><span class="na">bind</span><span class="p">(</span><span class="n">connection</span><span class="p">);</span>

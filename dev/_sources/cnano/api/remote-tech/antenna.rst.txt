@@ -16,7 +16,7 @@ Antenna
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_RemoteTech_Antenna_Name(krpc_connection_t connection, char * * returnValue, krpc_RemoteTech_Antenna_t instance)
+   .. function:: krpc_error_t krpc_RemoteTech_Antenna_Name(krpc_connection_t connection, krpc_string_t * returnValue, krpc_RemoteTech_Antenna_t instance)
 
       Name of the PartModule. For example, "ModuleEngines".
 
@@ -96,8 +96,8 @@ Antenna
 
    
 
-   .. function:: krpc_error_t krpc_RemoteTech_Antenna_TargetGroundStation(krpc_connection_t connection, char * * returnValue, krpc_RemoteTech_Antenna_t instance)
-   .. function:: krpc_error_t krpc_RemoteTech_Antenna_set_TargetGroundStation(krpc_connection_t connection, krpc_RemoteTech_Antenna_t instance, const char * value)
+   .. function:: krpc_error_t krpc_RemoteTech_Antenna_TargetGroundStation(krpc_connection_t connection, krpc_string_t * returnValue, krpc_RemoteTech_Antenna_t instance)
+   .. function:: krpc_error_t krpc_RemoteTech_Antenna_set_TargetGroundStation(krpc_connection_t connection, krpc_RemoteTech_Antenna_t instance, krpc_string_t value)
 
       The ground station the antenna is targetting.
 

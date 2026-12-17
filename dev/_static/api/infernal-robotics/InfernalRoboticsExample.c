@@ -17,18 +17,19 @@ int main() {
   krpc_SpaceCenter_ActiveVessel(conn, &vessel);
 
   krpc_InfernalRobotics_ServoGroup_t group;
-  krpc_InfernalRobotics_ServoGroupWithName(conn, &group, vessel, "MyGroup");
+  krpc_InfernalRobotics_ServoGroupWithName(conn, &group, vessel,
+                                           KRPC_STR("MyGroup"));
   if (!group) printf("Group not found\n");
 
   krpc_list_object_t servos = KRPC_NULL_LIST;
   krpc_InfernalRobotics_ServoGroup_Servos(conn, &servos, group);
   for (size_t i = 0; i < servos.size; i++) {
     krpc_InfernalRobotics_Servo_t servo = servos.items[i];
-    char* name = NULL;
+    krpc_string_t name = KRPC_STRING_NULL;
     krpc_InfernalRobotics_Servo_Name(conn, &name, servo);
     float position;
     krpc_InfernalRobotics_Servo_Position(conn, &position, servo);
-    printf("%s %.2f\n", name, position);
+    printf("%s %.2f\n", name.data, position);
   }
 
   krpc_InfernalRobotics_ServoGroup_MoveRight(conn, group);

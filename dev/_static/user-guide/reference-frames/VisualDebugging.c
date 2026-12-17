@@ -31,6 +31,6 @@ int main() {
   krpc_Drawing_AddDirectionFromCom(conn, &line, &direction, ref_frame, 10,
                                    true);
   krpc_Drawing_Line_set_EndArrow(conn, line, true);
-  krpc_Drawing_Line_set_Label(conn, line, "Surface velocity");
+  krpc_Drawing_Line_set_Label(conn, line, KRPC_STR("Surface velocity"));
   while (true) sleep(1);
 }

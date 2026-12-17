@@ -55,7 +55,7 @@ This service provides the IVA screens, variables and external cameras of
 
 
 
-.. function:: krpc_error_t krpc_RasterPropMonitor_GlobalPersistentVariable(krpc_connection_t connection, double * returnValue, bool * returnValueIsNull, krpc_SpaceCenter_Vessel_t vessel, const char * name)
+.. function:: krpc_error_t krpc_RasterPropMonitor_GlobalPersistentVariable(krpc_connection_t connection, double * returnValue, bool * returnValueIsNull, krpc_SpaceCenter_Vessel_t vessel, krpc_string_t name)
 
    The value of a persistent variable of a vessel, or ``nullptr`` if it is not set.
    Throws an exception if the vessel has no Raster Prop Monitor computer.
@@ -71,7 +71,7 @@ This service provides the IVA screens, variables and external cameras of
 
 
 
-.. function:: krpc_error_t krpc_RasterPropMonitor_SetGlobalPersistentVariable(krpc_connection_t connection, krpc_SpaceCenter_Vessel_t vessel, const char * name, double value)
+.. function:: krpc_error_t krpc_RasterPropMonitor_SetGlobalPersistentVariable(krpc_connection_t connection, krpc_SpaceCenter_Vessel_t vessel, krpc_string_t name, double value)
 
    Set a persistent variable of a vessel. The props that show it update.
    Throws an exception if the vessel has no Raster Prop Monitor computer.
@@ -88,7 +88,7 @@ This service provides the IVA screens, variables and external cameras of
 
 
 
-.. function:: krpc_error_t krpc_RasterPropMonitor_RemoveGlobalPersistentVariable(krpc_connection_t connection, krpc_SpaceCenter_Vessel_t vessel, const char * name)
+.. function:: krpc_error_t krpc_RasterPropMonitor_RemoveGlobalPersistentVariable(krpc_connection_t connection, krpc_SpaceCenter_Vessel_t vessel, krpc_string_t name)
 
    Remove a persistent variable of a vessel. The props that show it update.
    Throws an exception if the vessel has no Raster Prop Monitor computer.
@@ -104,7 +104,7 @@ This service provides the IVA screens, variables and external cameras of
 
 
 
-.. function:: krpc_error_t krpc_RasterPropMonitor_GlobalPersistentVariableChanged(krpc_connection_t connection, uint64_t * returnValue, krpc_SpaceCenter_Vessel_t vessel, const char * name)
+.. function:: krpc_error_t krpc_RasterPropMonitor_GlobalPersistentVariableChanged(krpc_connection_t connection, uint64_t * returnValue, krpc_SpaceCenter_Vessel_t vessel, krpc_string_t name)
 
    An event that fires when :func:`krpc_RasterPropMonitor_GlobalPersistentVariable` changes.
    The event lasts until it is removed.
@@ -141,7 +141,7 @@ This service provides the IVA screens, variables and external cameras of
 
 
 
-.. function:: krpc_error_t krpc_RasterPropMonitor_Display(krpc_connection_t connection, krpc_RasterPropMonitor_Display_t * returnValue, krpc_SpaceCenter_Vessel_t vessel, const char * name)
+.. function:: krpc_error_t krpc_RasterPropMonitor_Display(krpc_connection_t connection, krpc_RasterPropMonitor_Display_t * returnValue, krpc_SpaceCenter_Vessel_t vessel, krpc_string_t name)
 
    The display of a vessel with the given name, which every page whose
    ``KRPCDisplay`` handler names it shows.

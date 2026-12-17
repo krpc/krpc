@@ -2208,7 +2208,7 @@ the error.</p></li>
 pointer to a function that takes a single parameter of type <a class="reference internal" href="#c.krpc_error_t" title="krpc_error_t"><code class="xref c c-type docutils literal notranslate"><span class="pre">krpc_error_t</span></code></a>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">KRPC_PRINT_ERRORS_TO_STDERR</span></code> prints a message describing each error to stderr.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">KRPC_ERROR_CODES_ONLY</span></code> keeps only the code of each error. By default the library also
-keeps the details of the last error, for <a class="reference internal" href="#c.krpc_get_error_info" title="krpc_get_error_info"><code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_get_error_info()</span></code></a>, in 16 bytes of RAM on
+keeps the details of the last error, for <a class="reference internal" href="#c.krpc_get_error_info" title="krpc_get_error_info"><code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_get_error_info()</span></code></a>, in 18 bytes of RAM on
 AVR.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">KRPC_ERROR_MESSAGES</span></code> also keeps the message of the last error, for
 <a class="reference internal" href="#c.krpc_get_error_message" title="krpc_get_error_message"><code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_get_error_message()</span></code></a>. It costs <code class="docutils literal notranslate"><span class="pre">KRPC_ERROR_MESSAGE_LENGTH</span></code> bytes of static
@@ -2267,8 +2267,8 @@ server, and prints its version:</p>
 <span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">krpc_connect</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="s">"My Example Program"</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">KRPC_OK</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 <span class="w">  </span><span class="n">krpc_KRPC_ServerStatus_t</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
 <span class="w">  </span><span class="n">krpc_KRPC_GetStatus</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">status</span><span class="p">);</span>
-<span class="w">  </span><span class="n">printf</span><span class="p">(</span><span class="s">"%s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">.</span><span class="n">version</span><span class="p">);</span>
-<span class="w">  </span><span class="n">krpc_free</span><span class="p">(</span><span class="n">status</span><span class="p">.</span><span class="n">version</span><span class="p">);</span>
+<span class="w">  </span><span class="n">printf</span><span class="p">(</span><span class="s">"%s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">.</span><span class="n">version</span><span class="p">.</span><span class="n">data</span><span class="p">);</span>
+<span class="w">  </span><span class="n">krpc_free_string</span><span class="p">(</span><span class="o">&amp;</span><span class="n">status</span><span class="p">.</span><span class="n">version</span><span class="p">);</span>
 <span class="w">  </span><span class="n">krpc_disconnect</span><span class="p">(</span><span class="n">conn</span><span class="p">);</span>
 <span class="p">}</span>
 </pre></div>
@@ -2338,8 +2338,8 @@ and port of the server. The following connects to a server with the default sett
 <span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">krpc_connect</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="s">"My Example Program"</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">KRPC_OK</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 <span class="w">  </span><span class="n">krpc_KRPC_ServerStatus_t</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
 <span class="w">  </span><span class="n">krpc_KRPC_GetStatus</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">status</span><span class="p">);</span>
-<span class="w">  </span><span class="n">printf</span><span class="p">(</span><span class="s">"%s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">.</span><span class="n">version</span><span class="p">);</span>
-<span class="w">  </span><span class="n">krpc_free</span><span class="p">(</span><span class="n">status</span><span class="p">.</span><span class="n">version</span><span class="p">);</span>
+<span class="w">  </span><span class="n">printf</span><span class="p">(</span><span class="s">"%s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">.</span><span class="n">version</span><span class="p">.</span><span class="n">data</span><span class="p">);</span>
+<span class="w">  </span><span class="n">krpc_free_string</span><span class="p">(</span><span class="o">&amp;</span><span class="n">status</span><span class="p">.</span><span class="n">version</span><span class="p">);</span>
 <span class="w">  </span><span class="n">krpc_disconnect</span><span class="p">(</span><span class="n">conn</span><span class="p">);</span>
 <span class="p">}</span>
 </pre></div>
@@ -2362,8 +2362,8 @@ and prints its version:</p>
 <span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">krpc_connect</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="s">"My Example Program"</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">KRPC_OK</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 <span class="w">  </span><span class="n">krpc_KRPC_ServerStatus_t</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
 <span class="w">  </span><span class="n">krpc_KRPC_GetStatus</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">status</span><span class="p">);</span>
-<span class="w">  </span><span class="n">printf</span><span class="p">(</span><span class="s">"%s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">.</span><span class="n">version</span><span class="p">);</span>
-<span class="w">  </span><span class="n">krpc_free</span><span class="p">(</span><span class="n">status</span><span class="p">.</span><span class="n">version</span><span class="p">);</span>
+<span class="w">  </span><span class="n">printf</span><span class="p">(</span><span class="s">"%s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">.</span><span class="n">version</span><span class="p">.</span><span class="n">data</span><span class="p">);</span>
+<span class="w">  </span><span class="n">krpc_free_string</span><span class="p">(</span><span class="o">&amp;</span><span class="n">status</span><span class="p">.</span><span class="n">version</span><span class="p">);</span>
 <span class="w">  </span><span class="n">krpc_disconnect</span><span class="p">(</span><span class="n">conn</span><span class="p">);</span>
 <span class="p">}</span>
 </pre></div>
@@ -2426,8 +2426,8 @@ The following connects over the program’s standard input and output:</p>
 <span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">krpc_connect</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="s">"My Example Program"</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">KRPC_OK</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 <span class="w">  </span><span class="n">krpc_KRPC_ServerStatus_t</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
 <span class="w">  </span><span class="n">krpc_KRPC_GetStatus</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">status</span><span class="p">);</span>
-<span class="w">  </span><span class="n">fprintf</span><span class="p">(</span><span class="n">stderr</span><span class="p">,</span><span class="w"> </span><span class="s">"%s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">.</span><span class="n">version</span><span class="p">);</span>
-<span class="w">  </span><span class="n">krpc_free</span><span class="p">(</span><span class="n">status</span><span class="p">.</span><span class="n">version</span><span class="p">);</span>
+<span class="w">  </span><span class="n">fprintf</span><span class="p">(</span><span class="n">stderr</span><span class="p">,</span><span class="w"> </span><span class="s">"%s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">.</span><span class="n">version</span><span class="p">.</span><span class="n">data</span><span class="p">);</span>
+<span class="w">  </span><span class="n">krpc_free_string</span><span class="p">(</span><span class="o">&amp;</span><span class="n">status</span><span class="p">.</span><span class="n">version</span><span class="p">);</span>
 <span class="w">  </span><span class="n">krpc_disconnect</span><span class="p">(</span><span class="n">conn</span><span class="p">);</span>
 <span class="p">}</span>
 </pre></div>
@@ -2457,7 +2457,7 @@ type <a class="reference internal" href="cnano/api/space-center/vessel.html#c.kr
 <span class="w">  </span><span class="n">krpc_SpaceCenter_Vessel_t</span><span class="w"> </span><span class="n">vessel</span><span class="p">;</span>
 <span class="w">  </span><span class="n">krpc_SpaceCenter_ActiveVessel</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">vessel</span><span class="p">);</span>
 
-<span class="w">  </span><span class="n">krpc_SpaceCenter_Vessel_set_Name</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="n">vessel</span><span class="p">,</span><span class="w"> </span><span class="s">"My Vessel"</span><span class="p">);</span>
+<span class="w">  </span><span class="n">krpc_SpaceCenter_Vessel_set_Name</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="n">vessel</span><span class="p">,</span><span class="w"> </span><span class="n">KRPC_STR</span><span class="p">(</span><span class="s">"My Vessel"</span><span class="p">));</span>
 
 <span class="w">  </span><span class="n">krpc_SpaceCenter_Flight_t</span><span class="w"> </span><span class="n">flight</span><span class="p">;</span>
 <span class="w">  </span><span class="n">krpc_SpaceCenter_Vessel_Flight</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">flight</span><span class="p">,</span><span class="w"> </span><span class="n">vessel</span><span class="p">,</span><span class="w"> </span><span class="n">KRPC_NULL</span><span class="p">);</span>
@@ -2471,13 +2471,8 @@ type <a class="reference internal" href="cnano/api/space-center/vessel.html#c.kr
 </div>
 <p>Each service has a header, such as <code class="docutils literal notranslate"><span class="pre">krpc_cnano/services/space_center.h</span></code> for the <a class="reference internal" href="cnano/api/space-center.html"><span class="doc">SpaceCenter</span></a> service. Each procedure is a function that takes the connection, then a
 pointer for the result if it has one, then its arguments. It returns a <a class="reference internal" href="#c.krpc_error_t" title="krpc_error_t"><code class="xref c c-type docutils literal notranslate"><span class="pre">krpc_error_t</span></code></a>.</p>
-<p>A procedure that returns a string, bytes or a collection allocates memory for it on the heap.
-Initialize a string to <code class="docutils literal notranslate"><span class="pre">NULL</span></code>, bytes to <a class="reference internal" href="#c.KRPC_BYTES_NULL" title="KRPC_BYTES_NULL"><code class="xref c c-macro docutils literal notranslate"><span class="pre">KRPC_BYTES_NULL</span></code></a> and a collection to
-<a class="reference internal" href="#c.KRPC_NULL_LIST" title="KRPC_NULL_LIST"><code class="xref c c-macro docutils literal notranslate"><span class="pre">KRPC_NULL_LIST</span></code></a>, <code class="xref c c-macro docutils literal notranslate"><span class="pre">KRPC_NULL_SET</span></code> or <code class="xref c c-macro docutils literal notranslate"><span class="pre">KRPC_NULL_DICTIONARY</span></code> before each
-call. Free it with <a class="reference internal" href="#c.krpc_free" title="krpc_free"><code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_free()</span></code></a>, <a class="reference internal" href="#c.KRPC_FREE_BYTES" title="KRPC_FREE_BYTES"><code class="xref c c-macro docutils literal notranslate"><span class="pre">KRPC_FREE_BYTES</span></code></a>, <a class="reference internal" href="#c.KRPC_FREE_LIST" title="KRPC_FREE_LIST"><code class="xref c c-macro docutils literal notranslate"><span class="pre">KRPC_FREE_LIST</span></code></a>,
-<code class="xref c c-macro docutils literal notranslate"><span class="pre">KRPC_FREE_SET</span></code> or <code class="xref c c-macro docutils literal notranslate"><span class="pre">KRPC_FREE_DICTIONARY</span></code> when you are done with it. Free the
-strings and collections a collection holds before freeing the collection. Free it after a failed
-call too, as a call that fails part way through decoding a collection leaves what it decoded.</p>
+<p>A procedure that returns a string, bytes or a collection can allocate memory for it, which you
+free as <a class="reference internal" href="#cnano-client-memory"><span class="std std-ref">Memory</span></a> describes.</p>
 </section>
 <section id="handling-errors">
 <h2>Handling Errors<a class="headerlink" href="#handling-errors" title="Link to this heading">#</a></h2>
@@ -2492,7 +2487,7 @@ for the exception the server throws when a save does not exist:</p>
 <span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">krpc_open_serial</span><span class="p">(</span><span class="o">&amp;</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="s">"COM0"</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">KRPC_OK</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 <span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">krpc_connect</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="s">"Errors example"</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">KRPC_OK</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 
-<span class="w">  </span><span class="n">krpc_error_t</span><span class="w"> </span><span class="n">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">krpc_SpaceCenter_Load</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="s">"missing"</span><span class="p">);</span>
+<span class="w">  </span><span class="n">krpc_error_t</span><span class="w"> </span><span class="n">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">krpc_SpaceCenter_Load</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="n">KRPC_STR</span><span class="p">(</span><span class="s">"missing"</span><span class="p">));</span>
 <span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">error</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">KRPC_ERROR_SERVER</span><span class="w"> </span><span class="o">&amp;&amp;</span>
 <span class="w">      </span><span class="n">KRPC_IS_EXCEPTION</span><span class="p">(</span><span class="n">KRPC_EXCEPTION_KRPC_ARGUMENTEXCEPTION</span><span class="p">))</span>
 <span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"No such save</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
@@ -2512,15 +2507,16 @@ the client’s protocol version.</p></li>
 <li><p><code class="xref c c-macro docutils literal notranslate"><span class="pre">KRPC_ERROR_SERVER</span></code>: the procedure failed on the server.</p></li>
 <li><p><code class="xref c c-macro docutils literal notranslate"><span class="pre">KRPC_ERROR_ENCODING</span></code>: an argument or a result failed to encode or decode.</p></li>
 <li><p><code class="xref c c-macro docutils literal notranslate"><span class="pre">KRPC_ERROR_ARGUMENT</span></code>: the library rejected an argument before sending anything, such
-as a null string.</p></li>
+as a string with a size and no data.</p></li>
 <li><p><code class="xref c c-macro docutils literal notranslate"><span class="pre">KRPC_ERROR_NO_MEMORY</span></code>: an allocation failed.</p></li>
-<li><p><code class="xref c c-macro docutils literal notranslate"><span class="pre">KRPC_ERROR_BUFFER_TOO_SMALL</span></code>: bytes did not fit in the buffer you passed.</p></li>
+<li><p><code class="xref c c-macro docutils literal notranslate"><span class="pre">KRPC_ERROR_BUFFER_TOO_SMALL</span></code>: a value did not fit in the buffer or array you passed.</p></li>
 </ul>
 <p><a class="reference internal" href="#c.krpc_get_error_info" title="krpc_get_error_info"><code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_get_error_info()</span></code></a> returns the details of the last error. A server error carries the
 ids of its service and exception. <a class="reference internal" href="#c.KRPC_IS_EXCEPTION" title="KRPC_IS_EXCEPTION"><code class="xref c c-macro docutils literal notranslate"><span class="pre">KRPC_IS_EXCEPTION</span></code></a> compares them with the
 <code class="docutils literal notranslate"><span class="pre">KRPC_EXCEPTION_</span></code> macro of an exception, such as
 <a class="reference internal" href="cnano/api/krpc/krpc.html#c.KRPC_EXCEPTION_KRPC_ARGUMENTEXCEPTION" title="KRPC_EXCEPTION_KRPC_ARGUMENTEXCEPTION"><code class="xref c c-macro docutils literal notranslate"><span class="pre">KRPC_EXCEPTION_KRPC_ARGUMENTEXCEPTION</span></code></a>. A refused connection carries the server’s status,
-and a connection the server ended carries its reason.</p>
+and a connection the server ended carries its reason. A value too long for its buffer carries the
+size it needs.</p>
 <p>With <code class="docutils literal notranslate"><span class="pre">KRPC_ERROR_MESSAGES</span></code> defined, <a class="reference internal" href="#c.krpc_get_error_message" title="krpc_get_error_message"><code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_get_error_message()</span></code></a> returns the message of the
 last error. A server error’s message names the exception, as in
 <code class="docutils literal notranslate"><span class="pre">KRPC.ArgumentException:</span> <span class="pre">Failed</span> <span class="pre">to</span> <span class="pre">load</span> <span class="pre">missing</span></code>.</p>
@@ -2530,15 +2526,112 @@ assertion or call a handler on each error from a procedure. The functions that o
 </section>
 <section id="values">
 <span id="cnano-client-values"></span><h2>Values<a class="headerlink" href="#values" title="Link to this heading">#</a></h2>
-<p>Procedures take and return C values, such as <code class="docutils literal notranslate"><span class="pre">int32_t</span></code>, <code class="docutils literal notranslate"><span class="pre">char</span> <span class="pre">*</span></code> and <a class="reference internal" href="#c.krpc_bytes_t" title="krpc_bytes_t"><code class="xref c c-type docutils literal notranslate"><span class="pre">krpc_bytes_t</span></code></a>. A
-collection is a generated <code class="docutils literal notranslate"><span class="pre">struct</span></code>, such as <code class="docutils literal notranslate"><span class="pre">krpc_list_string_t</span></code>. A null argument is <code class="docutils literal notranslate"><span class="pre">NULL</span></code>,
-and a result that can be null comes with a <code class="docutils literal notranslate"><span class="pre">bool</span></code> the call sets. The services also define their
-own types:</p>
+<p>Each type in the API maps to a C type:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Type in the API</p></th>
+<th class="head"><p>C type</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Number or boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int32_t</span></code>, <code class="docutils literal notranslate"><span class="pre">uint32_t</span></code>, <code class="docutils literal notranslate"><span class="pre">int64_t</span></code>, <code class="docutils literal notranslate"><span class="pre">uint64_t</span></code>, <code class="docutils literal notranslate"><span class="pre">float</span></code>, <code class="docutils literal notranslate"><span class="pre">double</span></code> or <code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>String</p></td>
+<td><p><a class="reference internal" href="#c.krpc_string_t" title="krpc_string_t"><code class="xref c c-type docutils literal notranslate"><span class="pre">krpc_string_t</span></code></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Bytes</p></td>
+<td><p><a class="reference internal" href="#c.krpc_bytes_t" title="krpc_bytes_t"><code class="xref c c-type docutils literal notranslate"><span class="pre">krpc_bytes_t</span></code></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>List, set, dictionary or tuple</p></td>
+<td><p>A generated <code class="docutils literal notranslate"><span class="pre">struct</span></code>, such as <code class="docutils literal notranslate"><span class="pre">krpc_list_string_t</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Class</p></td>
+<td><p>A remote object, described in <a class="reference internal" href="#cnano-client-remote-objects"><span class="std std-ref">Remote Objects</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Structure</p></td>
+<td><p>A generated <code class="docutils literal notranslate"><span class="pre">struct</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Enumeration</p></td>
+<td><p>A <code class="docutils literal notranslate"><span class="pre">typedef</span> <span class="pre">enum</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="strings">
+<h3>Strings<a class="headerlink" href="#strings" title="Link to this heading">#</a></h3>
+<p>A string is a <a class="reference internal" href="#c.krpc_string_t" title="krpc_string_t"><code class="xref c c-type docutils literal notranslate"><span class="pre">krpc_string_t</span></code></a>. It holds the length of the string in <code class="docutils literal notranslate"><span class="pre">size</span></code>, and the
+characters in <code class="docutils literal notranslate"><span class="pre">data</span></code>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">// Receive the vessel's name into a buffer on the stack</span>
+<span class="n">KRPC_STRING</span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="mi">32</span><span class="p">);</span>
+<span class="n">krpc_error_t</span><span class="w"> </span><span class="n">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">krpc_SpaceCenter_Vessel_Name</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">vessel</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">error</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">KRPC_OK</span><span class="p">)</span>
+<span class="w">  </span><span class="n">printf</span><span class="p">(</span><span class="s">"%s, %zu characters</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">.</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">.</span><span class="n">size</span><span class="p">);</span>
+<span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">error</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">KRPC_ERROR_BUFFER_TOO_SMALL</span><span class="p">)</span>
+<span class="w">  </span><span class="n">printf</span><span class="p">(</span><span class="s">"The name needs %zu characters</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span>
+<span class="w">         </span><span class="n">krpc_get_error_info</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">needed_size</span><span class="p">);</span>
+
+<span class="c1">// Rename the vessel to the first word of its name, without copying it</span>
+<span class="n">krpc_string_t</span><span class="w"> </span><span class="n">word</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="n">strcspn</span><span class="p">(</span><span class="n">name</span><span class="p">.</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="s">" "</span><span class="p">),</span><span class="w"> </span><span class="n">name</span><span class="p">.</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">};</span>
+<span class="n">krpc_SpaceCenter_Vessel_set_Name</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="n">vessel</span><span class="p">,</span><span class="w"> </span><span class="n">word</span><span class="p">);</span>
+
+<span class="c1">// Pass a literal</span>
+<span class="n">krpc_SpaceCenter_Vessel_set_Name</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="n">vessel</span><span class="p">,</span><span class="w"> </span><span class="n">KRPC_STR</span><span class="p">(</span><span class="s">"My Vessel"</span><span class="p">));</span>
+</pre></div>
+</div>
+<p>To pass a string as an argument:</p>
 <ul class="simple">
-<li><p>A class is a remote object, described below.</p></li>
-<li><p>A structure is a generated <code class="docutils literal notranslate"><span class="pre">struct</span></code>.</p></li>
-<li><p>An enumeration is a <code class="docutils literal notranslate"><span class="pre">typedef</span> <span class="pre">enum</span></code>.</p></li>
+<li><p><a class="reference internal" href="#c.KRPC_STR" title="KRPC_STR"><code class="xref c c-macro docutils literal notranslate"><span class="pre">KRPC_STR</span></code></a> makes a string from a literal.</p></li>
+<li><p><a class="reference internal" href="#c.krpc_string_from_cstr" title="krpc_string_from_cstr"><code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_string_from_cstr()</span></code></a> makes one from a null-terminated string.</p></li>
+<li><p>A string you fill in yourself can point into a longer string. The call sends only <code class="docutils literal notranslate"><span class="pre">size</span></code>
+characters.</p></li>
 </ul>
+<p>To receive a string from a procedure, declare it with <a class="reference internal" href="#c.KRPC_STRING" title="KRPC_STRING"><code class="xref c c-macro docutils literal notranslate"><span class="pre">KRPC_STRING</span></code></a>. The macro declares a
+buffer on the stack, and the procedure writes the string into it. The string ends with a
+terminator, so <code class="docutils literal notranslate"><span class="pre">data</span></code> works with <code class="docutils literal notranslate"><span class="pre">printf</span></code>.</p>
+<p>A string too long for the buffer fails with <code class="xref c c-macro docutils literal notranslate"><span class="pre">KRPC_ERROR_BUFFER_TOO_SMALL</span></code>, and the buffer
+is left empty. The <code class="docutils literal notranslate"><span class="pre">needed_size</span></code> of <a class="reference internal" href="#c.krpc_get_error_info" title="krpc_get_error_info"><code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_get_error_info()</span></code></a> gives the length the string
+needs. Without a buffer, a procedure puts the string on the heap, as <a class="reference internal" href="#cnano-client-memory"><span class="std std-ref">Memory</span></a>
+describes.</p>
+</section>
+<section id="bytes">
+<h3>Bytes<a class="headerlink" href="#bytes" title="Link to this heading">#</a></h3>
+<p>Bytes are a <a class="reference internal" href="#c.krpc_bytes_t" title="krpc_bytes_t"><code class="xref c c-type docutils literal notranslate"><span class="pre">krpc_bytes_t</span></code></a>, with the same fields as a string. <a class="reference internal" href="#c.KRPC_BYTES" title="KRPC_BYTES"><code class="xref c c-macro docutils literal notranslate"><span class="pre">KRPC_BYTES</span></code></a> declares
+a buffer for them. Returned bytes have no terminator.</p>
+</section>
+<section id="collections">
+<h3>Collections<a class="headerlink" href="#collections" title="Link to this heading">#</a></h3>
+<p>A list, set, dictionary or tuple is a generated <code class="docutils literal notranslate"><span class="pre">struct</span></code>, named for the types it holds. A list
+of strings is a <code class="docutils literal notranslate"><span class="pre">krpc_list_string_t</span></code>, with the number of items in <code class="docutils literal notranslate"><span class="pre">size</span></code> and the items in
+<code class="docutils literal notranslate"><span class="pre">items</span></code>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">names</span><span class="p">.</span><span class="n">size</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span>
+<span class="w">  </span><span class="n">printf</span><span class="p">(</span><span class="s">"%s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">names</span><span class="p">.</span><span class="n">items</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">data</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>A set has the same fields. A dictionary holds <code class="docutils literal notranslate"><span class="pre">entries</span></code>, each with a <code class="docutils literal notranslate"><span class="pre">key</span></code> and a <code class="docutils literal notranslate"><span class="pre">value</span></code>.
+A tuple has one member per item, named <code class="docutils literal notranslate"><span class="pre">e0</span></code>, <code class="docutils literal notranslate"><span class="pre">e1</span></code> and so on.</p>
+<p>To pass a list as an argument, set its size and items:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int32_t</span><span class="w"> </span><span class="n">values</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">};</span>
+<span class="n">krpc_list_int32_t</span><span class="w"> </span><span class="n">list</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="n">values</span><span class="p">};</span>
+</pre></div>
+</div>
+<p>The library reads the items and leaves your array alone.</p>
+<p>To receive a list into an array of yours, wrap the array with <a class="reference internal" href="#c.KRPC_LIST_FROM_BUFFER" title="KRPC_LIST_FROM_BUFFER"><code class="xref c c-macro docutils literal notranslate"><span class="pre">KRPC_LIST_FROM_BUFFER</span></code></a>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int32_t</span><span class="w"> </span><span class="n">array</span><span class="p">[</span><span class="mi">16</span><span class="p">];</span>
+<span class="n">krpc_list_int32_t</span><span class="w"> </span><span class="n">list</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KRPC_LIST_FROM_BUFFER</span><span class="p">(</span><span class="n">array</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>A list too long for the array fails with <code class="xref c c-macro docutils literal notranslate"><span class="pre">KRPC_ERROR_BUFFER_TOO_SMALL</span></code>, and the list is
+left empty. The <code class="docutils literal notranslate"><span class="pre">needed_size</span></code> of <a class="reference internal" href="#c.krpc_get_error_info" title="krpc_get_error_info"><code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_get_error_info()</span></code></a> gives the number of items the
+list needs. Strings inside the items still go on the heap. Without an array, a procedure puts the
+collection on the heap, as <a class="reference internal" href="#cnano-client-memory"><span class="std std-ref">Memory</span></a> describes.</p>
+</section>
+<section id="null-values">
+<h3>Null Values<a class="headerlink" href="#null-values" title="Link to this heading">#</a></h3>
+<p>Some arguments and results can be null. Pass <code class="docutils literal notranslate"><span class="pre">NULL</span></code> for a null argument. A result that can be
+null comes with a <code class="docutils literal notranslate"><span class="pre">bool</span></code> that the call sets to whether the result is null. A null result also
+empties the variable.</p>
+</section>
 <section id="flags-enumerations">
 <span id="cnano-client-flags"></span><h3>Flags Enumerations<a class="headerlink" href="#flags-enumerations" title="Link to this heading">#</a></h3>
 <p>A flags enumeration, such as <a class="reference internal" href="cnano/api/space-center/space-center.html#c.krpc_SpaceCenter_MapFilterType_t" title="krpc_SpaceCenter_MapFilterType_t"><code class="xref c c-type docutils literal notranslate"><span class="pre">krpc_SpaceCenter_MapFilterType_t</span></code></a>, holds any combination of
@@ -2560,8 +2653,49 @@ its values. You combine values with <code class="docutils literal notranslate"><
 </div>
 </section>
 </section>
+<section id="memory">
+<span id="cnano-client-memory"></span><h2>Memory<a class="headerlink" href="#memory" title="Link to this heading">#</a></h2>
+<p>A procedure allocates heap memory for a collection, string or bytes, unless you give it a
+buffer or array of yours. The following lists the craft saved in the VAB and the SPH, then frees
+the list:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">krpc_list_string_t</span><span class="w"> </span><span class="n">names</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KRPC_NULL_LIST</span><span class="p">;</span>
+<span class="n">krpc_SpaceCenter_LaunchableVessels</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">names</span><span class="p">,</span><span class="w"> </span><span class="n">KRPC_STR</span><span class="p">(</span><span class="s">"VAB"</span><span class="p">));</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">names</span><span class="p">.</span><span class="n">size</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span>
+<span class="w">  </span><span class="n">printf</span><span class="p">(</span><span class="s">"VAB: %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">names</span><span class="p">.</span><span class="n">items</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">data</span><span class="p">);</span>
+
+<span class="c1">// The second call reuses the list, and replaces the strings in it</span>
+<span class="n">krpc_SpaceCenter_LaunchableVessels</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">names</span><span class="p">,</span><span class="w"> </span><span class="n">KRPC_STR</span><span class="p">(</span><span class="s">"SPH"</span><span class="p">));</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">names</span><span class="p">.</span><span class="n">size</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span>
+<span class="w">  </span><span class="n">printf</span><span class="p">(</span><span class="s">"SPH: %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">names</span><span class="p">.</span><span class="n">items</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">data</span><span class="p">);</span>
+
+<span class="c1">// Free the list and the strings it holds</span>
+<span class="n">krpc_free_list_string</span><span class="p">(</span><span class="o">&amp;</span><span class="n">names</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>A variable that receives a value on the heap goes through three steps:</p>
+<ul class="simple">
+<li><p><strong>Before the first call</strong>, initialize it. Set a string to <a class="reference internal" href="#c.KRPC_STRING_NULL" title="KRPC_STRING_NULL"><code class="xref c c-macro docutils literal notranslate"><span class="pre">KRPC_STRING_NULL</span></code></a>, bytes to
+<a class="reference internal" href="#c.KRPC_BYTES_NULL" title="KRPC_BYTES_NULL"><code class="xref c c-macro docutils literal notranslate"><span class="pre">KRPC_BYTES_NULL</span></code></a>, and a collection to <a class="reference internal" href="#c.KRPC_NULL_LIST" title="KRPC_NULL_LIST"><code class="xref c c-macro docutils literal notranslate"><span class="pre">KRPC_NULL_LIST</span></code></a>, <code class="xref c c-macro docutils literal notranslate"><span class="pre">KRPC_NULL_SET</span></code>
+or <code class="xref c c-macro docutils literal notranslate"><span class="pre">KRPC_NULL_DICTIONARY</span></code>. Set a tuple or structure to zero.</p></li>
+<li><p><strong>Between calls</strong>, leave it as it is. Each call cleans up the value of the previous call, so
+you can call a procedure in a loop without freeing in between. A value that fits the memory of
+the previous value reuses it, down to the strings inside a collection, so a loop that polls a
+value allocates only when it grows.</p></li>
+<li><p><strong>When you are done</strong>, free it. <a class="reference internal" href="#c.krpc_free_string" title="krpc_free_string"><code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_free_string()</span></code></a> frees a string, and
+<a class="reference internal" href="#c.krpc_free_bytes" title="krpc_free_bytes"><code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_free_bytes()</span></code></a> frees bytes. Every other type has a free function named for it, such as
+<code class="docutils literal notranslate"><span class="pre">krpc_free_list_string</span></code> for a <code class="docutils literal notranslate"><span class="pre">krpc_list_string_t</span></code>. The function also frees the values
+inside the variable.</p></li>
+</ul>
+<p>Free the variable after a failed call too. A call that fails part way through a collection keeps
+the items it decoded.</p>
+<p>The library frees only memory it allocated. A buffer or array of yours keeps its data, as does a
+string from <a class="reference internal" href="#c.KRPC_STR" title="KRPC_STR"><code class="xref c c-macro docutils literal notranslate"><span class="pre">KRPC_STR</span></code></a> or <a class="reference internal" href="#c.krpc_string_from_cstr" title="krpc_string_from_cstr"><code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_string_from_cstr()</span></code></a>, and a list you build over your
+own array. The library allocates through
+<a class="reference internal" href="#c.krpc_malloc" title="krpc_malloc"><code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_malloc()</span></code></a>, which the <a class="reference internal" href="#cnano-client-compilation-options"><span class="std std-ref">compilation options</span></a> let
+you replace.</p>
+</section>
 <section id="remote-objects">
-<h2>Remote Objects<a class="headerlink" href="#remote-objects" title="Link to this heading">#</a></h2>
+<span id="cnano-client-remote-objects"></span><h2>Remote Objects<a class="headerlink" href="#remote-objects" title="Link to this heading">#</a></h2>
 <p>Many procedures return an object identifying something in the game, such as a vessel or a part.
 The object holds no copy of the game’s state. It is just a reference to it, an identifier of type
 <a class="reference internal" href="#c.krpc_object_t" title="krpc_object_t"><code class="xref c c-type docutils literal notranslate"><span class="pre">krpc_object_t</span></code></a>. Each call through it reads the game as it is now:</p>
@@ -2714,7 +2848,7 @@ altitude, speed and vertical speed together:</p>
 <span class="w">  </span><span class="n">krpc_tuple_double_double_double_t</span><span class="w"> </span><span class="n">value</span><span class="p">;</span>
 <span class="w">  </span><span class="n">pb_istream_t</span><span class="w"> </span><span class="n">stream</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pb_istream_from_buffer</span><span class="p">(</span><span class="n">data</span><span class="p">.</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="p">.</span><span class="n">size</span><span class="p">);</span>
 <span class="w">  </span><span class="n">krpc_decode_tuple_double_double_double</span><span class="p">(</span><span class="o">&amp;</span><span class="n">stream</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">value</span><span class="p">);</span>
-<span class="w">  </span><span class="n">KRPC_FREE_BYTES</span><span class="p">(</span><span class="n">data</span><span class="p">);</span>
+<span class="w">  </span><span class="n">krpc_free_bytes</span><span class="p">(</span><span class="o">&amp;</span><span class="n">data</span><span class="p">);</span>
 <span class="w">  </span><span class="n">printf</span><span class="p">(</span><span class="s">"Altitude: %.1f m, speed: %.1f m/s, vertical speed: %.1f m/s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span>
 <span class="w">         </span><span class="n">value</span><span class="p">.</span><span class="n">e0</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">.</span><span class="n">e1</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">.</span><span class="n">e2</span><span class="p">);</span>
 
@@ -2750,7 +2884,7 @@ first run, then passes it an argument:</p>
 <span class="w">  </span><span class="n">krpc_KRPC_Type_t</span><span class="w"> </span><span class="n">type</span><span class="p">;</span>
 <span class="w">  </span><span class="n">krpc_KRPC_Type_Double</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">type</span><span class="p">);</span>
 <span class="w">  </span><span class="n">krpc_KRPC_Expression_t</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">two</span><span class="p">,</span><span class="w"> </span><span class="n">body</span><span class="p">,</span><span class="w"> </span><span class="n">function</span><span class="p">;</span>
-<span class="w">  </span><span class="n">krpc_KRPC_Expression_Parameter</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">"x"</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="p">);</span>
+<span class="w">  </span><span class="n">krpc_KRPC_Expression_Parameter</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">KRPC_STR</span><span class="p">(</span><span class="s">"x"</span><span class="p">),</span><span class="w"> </span><span class="n">type</span><span class="p">);</span>
 <span class="w">  </span><span class="n">krpc_KRPC_Expression_ConstantDouble</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">two</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
 <span class="w">  </span><span class="n">krpc_KRPC_Expression_Multiply</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">body</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">two</span><span class="p">);</span>
 <span class="w">  </span><span class="n">krpc_list_object_t</span><span class="w"> </span><span class="n">parameters</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">x</span><span class="p">};</span>
@@ -2775,7 +2909,7 @@ first run, then passes it an argument:</p>
 <span class="w">  </span><span class="kt">double</span><span class="w"> </span><span class="n">value</span><span class="p">;</span>
 <span class="w">  </span><span class="n">pb_istream_t</span><span class="w"> </span><span class="n">input</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pb_istream_from_buffer</span><span class="p">(</span><span class="n">data</span><span class="p">.</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="p">.</span><span class="n">size</span><span class="p">);</span>
 <span class="w">  </span><span class="n">krpc_decode_double</span><span class="p">(</span><span class="o">&amp;</span><span class="n">input</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">value</span><span class="p">);</span>
-<span class="w">  </span><span class="n">KRPC_FREE_BYTES</span><span class="p">(</span><span class="n">data</span><span class="p">);</span>
+<span class="w">  </span><span class="n">krpc_free_bytes</span><span class="p">(</span><span class="o">&amp;</span><span class="n">data</span><span class="p">);</span>
 <span class="w">  </span><span class="n">printf</span><span class="p">(</span><span class="s">"Result: %.1f</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">);</span>
 
 <span class="w">  </span><span class="n">krpc_disconnect</span><span class="p">(</span><span class="n">conn</span><span class="p">);</span>
@@ -3042,6 +3176,8 @@ transport’s failure behind a connection error, else -1.</p></li>
 0. A server error with no exception has 0 for both.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">int16_t</span> <span class="pre">status</span></code>, the status of a <code class="docutils literal notranslate"><span class="pre">ConnectionResponse</span></code> other than <code class="docutils literal notranslate"><span class="pre">OK</span></code>, else -1.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">int16_t</span> <span class="pre">reason</span></code>, the <code class="docutils literal notranslate"><span class="pre">Disconnect</span></code> reason of a connection the server ended, else -1.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">size_t</span> <span class="pre">needed_size</span></code>, for <code class="xref c c-macro docutils literal notranslate"><span class="pre">KRPC_ERROR_BUFFER_TOO_SMALL</span></code>, the length a string or
+bytes value needs, or the number of items a collection needs, else 0.</p></li>
 </ul>
 <p>A status or reason the protocol does not define keeps its number.</p>
 </dd></dl>
@@ -3108,16 +3244,66 @@ Does nothing unless the library is built with <code class="docutils literal notr
 <dd><p>The null object.</p>
 </dd></dl>
 
+<dl class="c type">
+<dt class="sig sig-object c" id="c.krpc_string_t">
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_string_t</span></span></span><a class="headerlink" href="#c.krpc_string_t" title="Link to this definition">#</a><br /></dt>
+<dd><p>A string, with the fields <code class="docutils literal notranslate"><span class="pre">size_t</span> <span class="pre">size</span></code>, <code class="docutils literal notranslate"><span class="pre">char</span> <span class="pre">*</span> <span class="pre">data</span></code>, <code class="docutils literal notranslate"><span class="pre">size_t</span> <span class="pre">capacity</span></code> and
+<code class="docutils literal notranslate"><span class="pre">bool</span> <span class="pre">owned</span></code>. <code class="docutils literal notranslate"><span class="pre">size</span></code> is the length, without the terminator a procedure writes after a
+returned string. <code class="docutils literal notranslate"><span class="pre">capacity</span></code> is the size of the block at <code class="docutils literal notranslate"><span class="pre">data</span></code>, terminator included, or 0
+for none. <code class="docutils literal notranslate"><span class="pre">owned</span></code> is set when the library allocated the block on the heap. The library frees
+only such a block, and reuses it for a later string that fits.</p>
+</dd></dl>
+
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.KRPC_STRING_NULL">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_STRING_NULL</span></span></span><a class="headerlink" href="#c.KRPC_STRING_NULL" title="Link to this definition">#</a><br /></dt>
+<dd><p>An empty string. A procedure that returns a string into it allocates the string on the heap.</p>
+</dd></dl>
+
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.KRPC_STRING">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_STRING</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">name</span></span>, <span class="n"><span class="pre">length</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.KRPC_STRING" title="Link to this definition">#</a><br /></dt>
+<dd><p>Declares a string <em>name</em>, backed by a local buffer of <em>length</em> characters and a terminator. A
+procedure that returns a string into it fails with <code class="xref c c-macro docutils literal notranslate"><span class="pre">KRPC_ERROR_BUFFER_TOO_SMALL</span></code> if
+the value does not fit, and leaves the string empty. A call that fails to decode the string
+leaves it empty too.</p>
+</dd></dl>
+
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.KRPC_STRING_FROM_BUFFER">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_STRING_FROM_BUFFER</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">buffer</span></span>, <span class="n"><span class="pre">size</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.KRPC_STRING_FROM_BUFFER" title="Link to this definition">#</a><br /></dt>
+<dd><p>A string over an existing buffer of <em>size</em> bytes, terminator included, used as with
+<a class="reference internal" href="#c.KRPC_STRING" title="KRPC_STRING"><code class="xref c c-macro docutils literal notranslate"><span class="pre">KRPC_STRING</span></code></a>.</p>
+</dd></dl>
+
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.KRPC_STR">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_STR</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">literal</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.KRPC_STR" title="Link to this definition">#</a><br /></dt>
+<dd><p>A string argument from a string literal. Any other expression fails to compile.</p>
+</dd></dl>
+
 <dl class="c function">
-<dt class="sig sig-object c" id="c.krpc_free">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_free</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">ptr</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.krpc_free" title="Link to this definition">#</a><br /></dt>
-<dd><p>Frees memory allocated on the heap, such as a string a procedure returned.</p>
+<dt class="sig sig-object c" id="c.krpc_string_from_cstr">
+<a class="reference internal" href="#c.krpc_string_t" title="krpc_string_t"><span class="n"><span class="pre">krpc_string_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_string_from_cstr</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.krpc_string_from_cstr" title="Link to this definition">#</a><br /></dt>
+<dd><p>A string argument from a null-terminated string, which it borrows. A procedure that returns a
+string into it allocates the string on the heap, and leaves the borrowed string alone. A null
+pointer gives a string that fails with <code class="xref c c-macro docutils literal notranslate"><span class="pre">KRPC_ERROR_ARGUMENT</span></code> when passed.</p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.krpc_free_string">
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_free_string</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.krpc_string_t" title="krpc_string_t"><span class="n"><span class="pre">krpc_string_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.krpc_free_string" title="Link to this definition">#</a><br /></dt>
+<dd><p>Empties a string, and frees its data when the library allocated it. A buffer of yours is
+kept.</p>
 </dd></dl>
 
 <dl class="c type">
 <dt class="sig sig-object c" id="c.krpc_bytes_t">
 <span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_bytes_t</span></span></span><a class="headerlink" href="#c.krpc_bytes_t" title="Link to this definition">#</a><br /></dt>
-<dd><p>A byte array, with the fields <code class="docutils literal notranslate"><span class="pre">size_t</span> <span class="pre">size</span></code> and <code class="docutils literal notranslate"><span class="pre">uint8_t</span> <span class="pre">*</span> <span class="pre">data</span></code>.</p>
+<dd><p>A byte array, with the fields <code class="docutils literal notranslate"><span class="pre">size_t</span> <span class="pre">size</span></code>, <code class="docutils literal notranslate"><span class="pre">uint8_t</span> <span class="pre">*</span> <span class="pre">data</span></code>, <code class="docutils literal notranslate"><span class="pre">size_t</span> <span class="pre">capacity</span></code> and
+<code class="docutils literal notranslate"><span class="pre">bool</span> <span class="pre">owned</span></code>. <code class="docutils literal notranslate"><span class="pre">capacity</span></code> is the size of the block at <code class="docutils literal notranslate"><span class="pre">data</span></code>, or 0 for none. <code class="docutils literal notranslate"><span class="pre">owned</span></code>
+is set when the library allocated the block on the heap. The library frees only such a block,
+and reuses it for later bytes that fit.</p>
 </dd></dl>
 
 <dl class="c macro">
@@ -3129,20 +3315,23 @@ Does nothing unless the library is built with <code class="docutils literal notr
 <dl class="c macro">
 <dt class="sig sig-object c" id="c.KRPC_BYTES">
 <span class="sig-name descname"><span class="n"><span class="pre">KRPC_BYTES</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">name</span></span>, <span class="n"><span class="pre">size</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.KRPC_BYTES" title="Link to this definition">#</a><br /></dt>
-<dd><p>Declares a byte array <em>name</em>, backed by a local buffer of <em>size</em> bytes, for passing as an
-argument.</p>
+<dd><p>Declares a byte array <em>name</em>, backed by a local buffer of <em>size</em> bytes. A procedure that
+returns bytes into it sets <code class="docutils literal notranslate"><span class="pre">size</span></code> to the length of the value, or fails with
+<code class="xref c c-macro docutils literal notranslate"><span class="pre">KRPC_ERROR_BUFFER_TOO_SMALL</span></code> if the value does not fit. A call that fails leaves
+<code class="docutils literal notranslate"><span class="pre">size</span></code> at 0.</p>
 </dd></dl>
 
 <dl class="c macro">
 <dt class="sig sig-object c" id="c.KRPC_BYTES_FROM_BUFFER">
 <span class="sig-name descname"><span class="n"><span class="pre">KRPC_BYTES_FROM_BUFFER</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">buffer</span></span>, <span class="n"><span class="pre">size</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.KRPC_BYTES_FROM_BUFFER" title="Link to this definition">#</a><br /></dt>
-<dd><p>A byte array over an existing buffer, for passing as an argument.</p>
+<dd><p>A byte array over an existing buffer of <em>size</em> bytes, used as with <a class="reference internal" href="#c.KRPC_BYTES" title="KRPC_BYTES"><code class="xref c c-macro docutils literal notranslate"><span class="pre">KRPC_BYTES</span></code></a>.</p>
 </dd></dl>
 
-<dl class="c macro">
-<dt class="sig sig-object c" id="c.KRPC_FREE_BYTES">
-<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FREE_BYTES</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">b</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.KRPC_FREE_BYTES" title="Link to this definition">#</a><br /></dt>
-<dd><p>Frees the data of a byte array allocated on the heap, and empties it.</p>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.krpc_free_bytes">
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_free_bytes</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.krpc_bytes_t" title="krpc_bytes_t"><span class="n"><span class="pre">krpc_bytes_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.krpc_free_bytes" title="Link to this definition">#</a><br /></dt>
+<dd><p>Empties a byte array, and frees its data when the library allocated it. A buffer of yours is
+kept.</p>
 </dd></dl>
 
 <dl class="c macro">
@@ -3150,14 +3339,21 @@ argument.</p>
 <span class="sig-name descname"><span class="n"><span class="pre">KRPC_NULL_LIST</span></span></span><a class="headerlink" href="#c.KRPC_NULL_LIST" title="Link to this definition">#</a><br /></dt>
 <dd><p>An empty list. Initialize a list to it before a procedure returns into it.
 <code class="xref c c-macro docutils literal notranslate"><span class="pre">KRPC_NULL_SET</span></code> and <code class="xref c c-macro docutils literal notranslate"><span class="pre">KRPC_NULL_DICTIONARY</span></code> do the same for a set and a
-dictionary.</p>
+dictionary. Free a collection with the free function of its type, such as
+<code class="docutils literal notranslate"><span class="pre">krpc_free_list_string</span></code> for a <code class="docutils literal notranslate"><span class="pre">krpc_list_string_t</span></code>.</p>
+<p>A list has the fields <code class="docutils literal notranslate"><span class="pre">size_t</span> <span class="pre">size</span></code>, the items in <code class="docutils literal notranslate"><span class="pre">items</span></code>, <code class="docutils literal notranslate"><span class="pre">size_t</span> <span class="pre">capacity</span></code> and
+<code class="docutils literal notranslate"><span class="pre">bool</span> <span class="pre">owned</span></code>. A dictionary holds its entries in <code class="docutils literal notranslate"><span class="pre">entries</span></code>. <code class="docutils literal notranslate"><span class="pre">capacity</span></code> is the number of
+items the array at <code class="docutils literal notranslate"><span class="pre">items</span></code> holds, or 0 for none. <code class="docutils literal notranslate"><span class="pre">owned</span></code> is set when the library
+allocated the array on the heap. The library frees only such an array, and reuses it for a later
+collection that fits.</p>
 </dd></dl>
 
 <dl class="c macro">
-<dt class="sig sig-object c" id="c.KRPC_FREE_LIST">
-<span class="sig-name descname"><span class="n"><span class="pre">KRPC_FREE_LIST</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">l</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.KRPC_FREE_LIST" title="Link to this definition">#</a><br /></dt>
-<dd><p>Frees the items of a list, and empties it. The memory the items hold, such as strings, is not
-freed. <code class="xref c c-macro docutils literal notranslate"><span class="pre">KRPC_FREE_SET</span></code> and <code class="xref c c-macro docutils literal notranslate"><span class="pre">KRPC_FREE_DICTIONARY</span></code> do the same for a set and a
+<dt class="sig sig-object c" id="c.KRPC_LIST_FROM_BUFFER">
+<span class="sig-name descname"><span class="n"><span class="pre">KRPC_LIST_FROM_BUFFER</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">items</span></span>, <span class="n"><span class="pre">count</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.KRPC_LIST_FROM_BUFFER" title="Link to this definition">#</a><br /></dt>
+<dd><p>A list over an existing array of <em>count</em> items. A procedure that returns a list into it fails
+with <code class="xref c c-macro docutils literal notranslate"><span class="pre">KRPC_ERROR_BUFFER_TOO_SMALL</span></code> if the items do not fit, and leaves the list empty.
+<code class="docutils literal notranslate"><span class="pre">KRPC_SET_FROM_BUFFER</span></code> and <code class="docutils literal notranslate"><span class="pre">KRPC_DICTIONARY_FROM_BUFFER</span></code> do the same for a set and a
 dictionary.</p>
 </dd></dl>
 
@@ -3181,6 +3377,13 @@ decodes with these functions. Define <code class="docutils literal notranslate">
 <dd><p>Grows the array <em>ptr</em> from <em>num</em> to <em>num</em> + <em>inc</em> elements of <em>size</em> bytes, and zeroes the new
 elements. <em>inc</em> must be greater than zero. Returns <code class="docutils literal notranslate"><span class="pre">NULL</span></code> if the allocation fails, which
 leaves <em>ptr</em> as it was.</p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.krpc_free">
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">krpc_free</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">ptr</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.krpc_free" title="Link to this definition">#</a><br /></dt>
+<dd><p>Frees memory from <a class="reference internal" href="#c.krpc_malloc" title="krpc_malloc"><code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_malloc()</span></code></a>, <a class="reference internal" href="#c.krpc_calloc" title="krpc_calloc"><code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_calloc()</span></code></a> or <a class="reference internal" href="#c.krpc_recalloc" title="krpc_recalloc"><code class="xref c c-func docutils literal notranslate"><span class="pre">krpc_recalloc()</span></code></a>. Free a
+value a procedure returned with the free function of its type instead.</p>
 </dd></dl>
 
 <dl class="c function">
@@ -3214,10 +3417,8 @@ Declared in <code class="docutils literal notranslate"><span class="pre">krpc_cn
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>connection</strong> – The connection.</p></li>
-<li><p><strong>result</strong> – The encoded value of the function, allocated on the heap. No bytes for a
-function with no value. Pass it empty, from <a class="reference internal" href="#c.KRPC_BYTES_NULL" title="KRPC_BYTES_NULL"><code class="xref c c-macro docutils literal notranslate"><span class="pre">KRPC_BYTES_NULL</span></code></a> or
-<a class="reference internal" href="#c.KRPC_FREE_BYTES" title="KRPC_FREE_BYTES"><code class="xref c c-macro docutils literal notranslate"><span class="pre">KRPC_FREE_BYTES</span></code></a>, as a null value or a shorter value leaves bytes it
-already holds in place.</p></li>
+<li><p><strong>result</strong> – The encoded value of the function. No bytes for a null value or a function
+with no value.</p></li>
 <li><p><strong>isNull</strong> – Set to whether the value is null.</p></li>
 <li><p><strong>function</strong> – The function to run.</p></li>
 <li><p><strong>arguments</strong> – The encoded arguments, one per parameter, with <code class="docutils literal notranslate"><span class="pre">has_value</span></code> false for a
@@ -3341,9 +3542,14 @@ in. Free a call that failed to fill in too, and free a call before filling it in
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#calling-remote-procedures">Calling Remote Procedures</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#handling-errors">Handling Errors</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#values">Values</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#strings">Strings</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bytes">Bytes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#collections">Collections</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#null-values">Null Values</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#flags-enumerations">Flags Enumerations</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#memory">Memory</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#remote-objects">Remote Objects</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#calling-methods">Calling Methods</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#server-side-functions">Server Side Functions</a></li>

@@ -17,12 +17,12 @@ int main() {
     krpc_SpaceCenter_SpaceObject_Tracked(conn, &tracked, space_object);
     if (!tracked) {
       krpc_SpaceCenter_SpaceObject_StartTracking(conn, space_object);
-      char* name = NULL;
+      krpc_string_t name = KRPC_STRING_NULL;
       krpc_SpaceCenter_Vessel_Name(conn, &name, vessels.items[i]);
-      printf("Tracking %s\n", name);
-      krpc_free(name);
+      printf("Tracking %s\n", name.data);
+      krpc_free_string(&name);
     }
   }
-  KRPC_FREE_LIST(vessels);
+  krpc_free_list_object(&vessels);
   krpc_disconnect(conn);
 }

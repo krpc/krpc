@@ -9,7 +9,7 @@ int main() {
 
   krpc_KRPC_ServerStatus_t status = {0};
   krpc_KRPC_GetStatus(conn, &status);
-  printf("%s\n", status.version);
-  krpc_free(status.version);
+  printf("%s\n", status.version.data);
+  krpc_free_string(&status.version);
   krpc_disconnect(conn);
 }

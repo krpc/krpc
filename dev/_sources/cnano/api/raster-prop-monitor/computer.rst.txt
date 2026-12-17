@@ -22,7 +22,7 @@ Computer
 
       :Game Scenes: Flight
 
-   .. function:: krpc_error_t krpc_RasterPropMonitor_Computer_PersistentVariable(krpc_connection_t connection, double * returnValue, bool * returnValueIsNull, krpc_RasterPropMonitor_Computer_t instance, const char * name)
+   .. function:: krpc_error_t krpc_RasterPropMonitor_Computer_PersistentVariable(krpc_connection_t connection, double * returnValue, bool * returnValueIsNull, krpc_RasterPropMonitor_Computer_t instance, krpc_string_t name)
 
       The value of a persistent variable of the part, or else of the vessel, or
       ``nullptr`` if neither is set. Props read it as ``PERSISTENT_name``.
@@ -33,7 +33,7 @@ Computer
 
       :Game Scenes: Flight
 
-   .. function:: krpc_error_t krpc_RasterPropMonitor_Computer_SetPersistentVariable(krpc_connection_t connection, krpc_RasterPropMonitor_Computer_t instance, const char * name, double value)
+   .. function:: krpc_error_t krpc_RasterPropMonitor_Computer_SetPersistentVariable(krpc_connection_t connection, krpc_RasterPropMonitor_Computer_t instance, krpc_string_t name, double value)
 
       Set a persistent variable of the part. The props that show it update.
 
@@ -44,7 +44,7 @@ Computer
 
       :Game Scenes: Flight
 
-   .. function:: krpc_error_t krpc_RasterPropMonitor_Computer_RemovePersistentVariable(krpc_connection_t connection, krpc_RasterPropMonitor_Computer_t instance, const char * name)
+   .. function:: krpc_error_t krpc_RasterPropMonitor_Computer_RemovePersistentVariable(krpc_connection_t connection, krpc_RasterPropMonitor_Computer_t instance, krpc_string_t name)
 
       Remove a persistent variable of the part. The props that show it update.
 
@@ -54,7 +54,7 @@ Computer
 
       :Game Scenes: Flight
 
-   .. function:: krpc_error_t krpc_RasterPropMonitor_Computer_PersistentVariableChanged(krpc_connection_t connection, uint64_t * returnValue, krpc_RasterPropMonitor_Computer_t instance, const char * name)
+   .. function:: krpc_error_t krpc_RasterPropMonitor_Computer_PersistentVariableChanged(krpc_connection_t connection, uint64_t * returnValue, krpc_RasterPropMonitor_Computer_t instance, krpc_string_t name)
 
       An event that fires when :func:`krpc_RasterPropMonitor_Computer_PersistentVariable` changes, such as when a
       switch in the IVA sets it. The event lasts until it is removed.
@@ -67,7 +67,7 @@ Computer
 
       :Streamable: No
 
-   .. function:: krpc_error_t krpc_RasterPropMonitor_Computer_VariableType(krpc_connection_t connection, krpc_RasterPropMonitor_VariableType_t * returnValue, krpc_RasterPropMonitor_Computer_t instance, const char * name)
+   .. function:: krpc_error_t krpc_RasterPropMonitor_Computer_VariableType(krpc_connection_t connection, krpc_RasterPropMonitor_VariableType_t * returnValue, krpc_RasterPropMonitor_Computer_t instance, krpc_string_t name)
 
       The type of a variable's current value.
       Throws an exception if Raster Prop Monitor does not recognize the variable.
@@ -78,7 +78,7 @@ Computer
 
       :Game Scenes: Flight
 
-   .. function:: krpc_error_t krpc_RasterPropMonitor_Computer_NumberVariable(krpc_connection_t connection, double * returnValue, krpc_RasterPropMonitor_Computer_t instance, const char * name)
+   .. function:: krpc_error_t krpc_RasterPropMonitor_Computer_NumberVariable(krpc_connection_t connection, double * returnValue, krpc_RasterPropMonitor_Computer_t instance, krpc_string_t name)
 
       The value of a number variable. Raster Prop Monitor gives a boolean as 0 or 1.
       Throws an exception if Raster Prop Monitor does not recognize the variable, or
@@ -90,7 +90,7 @@ Computer
 
       :Game Scenes: Flight
 
-   .. function:: krpc_error_t krpc_RasterPropMonitor_Computer_StringVariable(krpc_connection_t connection, char * * returnValue, krpc_RasterPropMonitor_Computer_t instance, const char * name)
+   .. function:: krpc_error_t krpc_RasterPropMonitor_Computer_StringVariable(krpc_connection_t connection, krpc_string_t * returnValue, krpc_RasterPropMonitor_Computer_t instance, krpc_string_t name)
 
       The value of a variable as a string. A number gives its invariant culture string.
       Throws an exception if Raster Prop Monitor does not recognize the variable.
@@ -101,7 +101,7 @@ Computer
 
       :Game Scenes: Flight
 
-   .. function:: krpc_error_t krpc_RasterPropMonitor_Computer_FormatVariables(krpc_connection_t connection, char * * returnValue, krpc_RasterPropMonitor_Computer_t instance, const char * text)
+   .. function:: krpc_error_t krpc_RasterPropMonitor_Computer_FormatVariables(krpc_connection_t connection, krpc_string_t * returnValue, krpc_RasterPropMonitor_Computer_t instance, krpc_string_t text)
 
       Text with its variables formatted as a monitor page formats them, e.g.
       ``{0:SIP6.1}m $&$ ALTITUDE``. Each line takes its own variables.

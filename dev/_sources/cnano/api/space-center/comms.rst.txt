@@ -158,7 +158,7 @@ Communications
       The service and structure ids of the structure, for :func:`krpc_KRPC_Type_StructTypeById`.
 
 
-   .. member:: char * name
+   .. member:: krpc_string_t name
 
       Name of the communication node.
 

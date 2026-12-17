@@ -9,7 +9,7 @@ int main() {
   krpc_SpaceCenter_Vessel_t vessel;
   krpc_SpaceCenter_ActiveVessel(conn, &vessel);
 
-  krpc_SpaceCenter_Vessel_set_Name(conn, vessel, "My Vessel");
+  krpc_SpaceCenter_Vessel_set_Name(conn, vessel, KRPC_STR("My Vessel"));
 
   krpc_SpaceCenter_Flight_t flight;
   krpc_SpaceCenter_Vessel_Flight(conn, &flight, vessel, KRPC_NULL);

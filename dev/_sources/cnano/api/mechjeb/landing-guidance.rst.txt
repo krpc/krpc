@@ -25,7 +25,7 @@ LandingGuidance
 
       :Game Scenes: Flight
 
-   .. function:: krpc_error_t krpc_MechJeb_LandingGuidance_Status(krpc_connection_t connection, char * * returnValue, krpc_MechJeb_LandingGuidance_t instance)
+   .. function:: krpc_error_t krpc_MechJeb_LandingGuidance_Status(krpc_connection_t connection, krpc_string_t * returnValue, krpc_MechJeb_LandingGuidance_t instance)
 
       The status of the autopilot.
 
@@ -104,7 +104,7 @@ LandingGuidance
 
       :Game Scenes: Flight
 
-   .. function:: krpc_error_t krpc_MechJeb_LandingGuidance_GetTargetString(krpc_connection_t connection, char * * returnValue, krpc_MechJeb_LandingGuidance_t instance)
+   .. function:: krpc_error_t krpc_MechJeb_LandingGuidance_GetTargetString(krpc_connection_t connection, krpc_string_t * returnValue, krpc_MechJeb_LandingGuidance_t instance)
 
       The landing target as text.
 

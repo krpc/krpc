@@ -64,7 +64,7 @@ Container
 
    
 
-   .. function:: krpc_error_t krpc_UI_Container_AddText(krpc_connection_t connection, krpc_UI_Text_t * returnValue, krpc_UI_Container_t instance, const char * content, bool visible)
+   .. function:: krpc_error_t krpc_UI_Container_AddText(krpc_connection_t connection, krpc_UI_Text_t * returnValue, krpc_UI_Container_t instance, krpc_string_t content, bool visible)
 
       Add text to this object.
 
@@ -85,7 +85,7 @@ Container
 
    
 
-   .. function:: krpc_error_t krpc_UI_Container_AddButton(krpc_connection_t connection, krpc_UI_Button_t * returnValue, krpc_UI_Container_t instance, const char * content, bool visible)
+   .. function:: krpc_error_t krpc_UI_Container_AddButton(krpc_connection_t connection, krpc_UI_Button_t * returnValue, krpc_UI_Container_t instance, krpc_string_t content, bool visible)
 
       Add a button to this object.
 
@@ -96,7 +96,7 @@ Container
 
    
 
-   .. function:: krpc_error_t krpc_UI_Container_AddToggle(krpc_connection_t connection, krpc_UI_Toggle_t * returnValue, krpc_UI_Container_t instance, const char * content, bool visible)
+   .. function:: krpc_error_t krpc_UI_Container_AddToggle(krpc_connection_t connection, krpc_UI_Toggle_t * returnValue, krpc_UI_Container_t instance, krpc_string_t content, bool visible)
 
       Add a toggle to this object.
 

@@ -16,7 +16,7 @@ Camera
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_DockingCamera_Camera_Name(krpc_connection_t connection, char * * returnValue, krpc_DockingCamera_Camera_t instance)
+   .. function:: krpc_error_t krpc_DockingCamera_Camera_Name(krpc_connection_t connection, krpc_string_t * returnValue, krpc_DockingCamera_Camera_t instance)
 
       Name of the PartModule. For example, "ModuleEngines".
 

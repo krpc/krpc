@@ -750,7 +750,7 @@ Control
          The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
 
 
-   .. member:: char * name
+   .. member:: krpc_string_t name
 
       The human-readable name of the action, as shown in the action group editor.
 
@@ -759,7 +759,7 @@ Control
          The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
 
 
-   .. member:: char * id
+   .. member:: krpc_string_t id
 
       The non-localized identifier for the action.
 
