@@ -183,6 +183,12 @@ them, so a nested value is never reused.
 A string and bytes carry a ``capacity``, as a buffer of the caller's cannot be reallocated. A
 struct or tuple has no reset macro, so the caller zeroes it. ``KRPC_FREE_*`` frees one level.
 
+A string and bytes also carry ``owned``, which the library sets when it allocates ``data``. The
+library frees only such a block. Borrowed data, as from ``KRPC_STR``, and a zeroed or hand-built
+value are never freed. A call that returns into one allocates a block of its own. A separate type
+for arguments would not cover the strings inside a collection argument, as a collection type
+serves arguments and results alike.
+
 A send encodes into its buffer with five bytes free in front, then writes the size prefix there,
 which avoids a sizing pass. A message that overflows is measured and encoded again, one buffer at a
 time. A receive asks the connection only for bytes of the current message, so a read never waits on
@@ -252,8 +258,9 @@ connection. The platform decides at compile time which tables exist:
 Strings
 -------
 
-A string is a ``krpc_string_t``, with the layout of ``krpc_bytes_t``: a size, the data and a
-capacity. It is a type of its own, so the compiler rejects bytes passed as a string.
+A string is a ``krpc_string_t``, with the layout of ``krpc_bytes_t``: a size, the data, a
+capacity and an owned flag. It is a type of its own, so the compiler rejects bytes passed as a
+string.
 
 * **The size gives the length.** An argument sends ``size`` bytes, so it can be a substring of a
   longer buffer and can hold a NUL character.

@@ -130,14 +130,18 @@ KRPC_CONFORMANCE_SCALAR(Bool, bool, bool_)
 
 #undef KRPC_CONFORMANCE_SCALAR
 
+/** A heap copy of a string or bytes value, terminated, which the library owns */
+template <typename T>
+T heap_copy(const std::string& x) {
+  using item = std::remove_pointer_t<decltype(T::data)>;
+  T result{x.size(), static_cast<item*>(krpc_malloc(x.size() + 1)), 0, true};
+  std::memcpy(result.data, x.c_str(), x.size() + 1);
+  return result;
+}
+
 struct String {
   using type = krpc_string_t;
-  static type arg(const Value& value) {
-    const std::string& x = not_null(value).string();
-    type result{x.size(), static_cast<char*>(krpc_malloc(x.size() + 1)), 0};
-    std::memcpy(result.data, x.c_str(), x.size() + 1);
-    return result;
-  }
+  static type arg(const Value& value) { return heap_copy<type>(not_null(value).string()); }
   static Value result(const type& x) {
     Value value;
     value.set_string(std::string(x.data, x.size));
@@ -147,12 +151,7 @@ struct String {
 
 struct Bytes {
   using type = krpc_bytes_t;
-  static type arg(const Value& value) {
-    const std::string& x = not_null(value).bytes();
-    type result{x.size(), static_cast<uint8_t*>(krpc_malloc(x.size() + 1))};
-    std::memcpy(result.data, x.data(), x.size());
-    return result;
-  }
+  static type arg(const Value& value) { return heap_copy<type>(not_null(value).bytes()); }
   static Value result(const type& x) {
     Value value;
     value.set_bytes(std::string(reinterpret_cast<const char*>(x.data), x.size));

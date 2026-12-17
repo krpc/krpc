@@ -746,10 +746,11 @@ Client API Reference
 
 .. type:: krpc_string_t
 
-   A string, with the fields ``size_t size``, ``char * data`` and ``size_t capacity``. ``size``
-   is the length, without the terminator a procedure writes after a returned string.
-   ``capacity`` is the size of your own buffer at ``data``, terminator included, or 0 for a
-   string on the heap.
+   A string, with the fields ``size_t size``, ``char * data``, ``size_t capacity`` and
+   ``bool owned``. ``size`` is the length, without the terminator a procedure writes after a
+   returned string. ``capacity`` is the size of your own buffer at ``data``, terminator
+   included, or 0 for none. ``owned`` is set when the library allocated ``data`` on the heap.
+   The library frees only such data.
 
 .. macro:: KRPC_STRING_NULL
 
@@ -764,8 +765,7 @@ Client API Reference
 .. macro:: KRPC_STRING_FROM_BUFFER(buffer, size)
 
    A string over an existing buffer of *size* bytes, terminator included, used as with
-   :macro:`KRPC_STRING`. *size* is greater than 0, as a ``capacity`` of 0 marks a string on
-   the heap.
+   :macro:`KRPC_STRING`.
 
 .. macro:: KRPC_STR(literal)
 
@@ -773,18 +773,21 @@ Client API Reference
 
 .. function:: krpc_string_t krpc_string_from_cstr(const char * value)
 
-   A string argument from a null-terminated string. Do not return a string into it, as its
-   ``capacity`` of 0 marks a string on the heap, which the call frees. A null pointer gives a string
-   that fails with :macro:`KRPC_ERROR_ARGUMENT` when passed.
+   A string argument from a null-terminated string, which it borrows. A procedure that returns a
+   string into it allocates the string on the heap, and leaves the borrowed string alone. A null
+   pointer gives a string that fails with :macro:`KRPC_ERROR_ARGUMENT` when passed.
 
 .. macro:: KRPC_FREE_STRING(s)
 
-   Empties a string, and frees its data when it is on the heap. A buffer of yours is kept.
+   Empties a string, and frees its data when the library allocated it. A buffer of yours is
+   kept.
 
 .. type:: krpc_bytes_t
 
-   A byte array, with the fields ``size_t size``, ``uint8_t * data`` and ``size_t capacity``.
-   ``capacity`` is the size of your own buffer at ``data``, or 0 for data on the heap.
+   A byte array, with the fields ``size_t size``, ``uint8_t * data``, ``size_t capacity`` and
+   ``bool owned``. ``capacity`` is the size of your own buffer at ``data``, or 0 for none.
+   ``owned`` is set when the library allocated ``data`` on the heap. The library frees only
+   such data.
 
 .. macro:: KRPC_BYTES_NULL
 
@@ -799,13 +802,12 @@ Client API Reference
 
 .. macro:: KRPC_BYTES_FROM_BUFFER(buffer, size)
 
-   A byte array over an existing buffer of *size* bytes, used as with :macro:`KRPC_BYTES`. For
-   a buffer a procedure returns into, *size* is greater than 0, as a ``capacity`` of 0 marks
-   bytes on the heap.
+   A byte array over an existing buffer of *size* bytes, used as with :macro:`KRPC_BYTES`.
 
 .. macro:: KRPC_FREE_BYTES(b)
 
-   Empties a byte array, and frees its data when it is on the heap. A buffer of yours is kept.
+   Empties a byte array, and frees its data when the library allocated it. A buffer of yours is
+   kept.
 
 .. macro:: KRPC_NULL_LIST
 

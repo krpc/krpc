@@ -221,6 +221,47 @@ TEST_F(ResultsTest, StringIntoString) {
   EXPECT_EQ(0, live_blocks);
 }
 
+// A result into borrowed data gets a heap block of its own, and leaves the borrowed data alone
+TEST_F(ResultsTest, StringIntoBorrowed) {
+  char text[] = "old";
+  krpc_string_t result = krpc_string_from_cstr(text);
+  queue_result({2, 'h', 'i'});
+  ASSERT_EQ(KRPC_OK, krpc_TestService_Int32ToString(connection, &result, 1));
+  EXPECT_NE(text, result.data);
+  EXPECT_TRUE(result.owned);
+  EXPECT_STREQ("hi", result.data);
+  EXPECT_STREQ("old", text);
+  KRPC_FREE_STRING(result);
+  EXPECT_EQ(0, live_blocks);
+}
+
+// Freeing borrowed data empties the variable and frees nothing
+TEST_F(ResultsTest, FreeBorrowed) {
+  krpc_string_t text = KRPC_STR("abc");
+  KRPC_FREE_STRING(text);
+  EXPECT_EQ(nullptr, text.data);
+  EXPECT_EQ(0u, text.size);
+  uint8_t buffer[4] = {1, 2, 3, 4};
+  krpc_bytes_t bytes = {4, buffer};
+  KRPC_FREE_BYTES(bytes);
+  EXPECT_EQ(nullptr, bytes.data);
+  EXPECT_EQ(0u, bytes.size);
+}
+
+// A result into bytes built over a buffer without a capacity gets a heap block of its own
+TEST_F(ResultsTest, BytesIntoBorrowed) {
+  uint8_t buffer[4] = {9, 9, 9, 9};
+  krpc_bytes_t result = {4, buffer};
+  queue_result({2, 1, 2});
+  ASSERT_EQ(KRPC_OK, krpc_TestService_HexStringToBytes(connection, &result, KRPC_STR("")));
+  EXPECT_NE(buffer, result.data);
+  EXPECT_TRUE(result.owned);
+  EXPECT_EQ(2u, result.size);
+  EXPECT_EQ(9, buffer[0]);
+  KRPC_FREE_BYTES(result);
+  EXPECT_EQ(0, live_blocks);
+}
+
 // A string in a buffer of the caller's is terminated, and one too long for it fails and empties it
 TEST_F(ResultsTest, StringIntoBuffer) {
   KRPC_STRING(result, 3);
