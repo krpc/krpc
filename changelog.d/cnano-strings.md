@@ -17,3 +17,5 @@
   frees the values it holds (#1526)
 - Free the strings and collections a collection holds when a call decodes into it again (#1526)
 - Make `KRPC_CHECK` work as the body of an `if` with an `else` (#1526)
+- Add `needed_size` to `krpc_error_info_t`, the length a string or bytes needs when the value does
+  not fit in your buffer (#1526)

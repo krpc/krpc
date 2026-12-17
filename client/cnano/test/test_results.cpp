@@ -154,7 +154,7 @@ TEST_F(ResultsTest, ValueFailsToDecode) {
   expect_failure(KRPC_ERROR_ENCODING);
 }
 
-// Bytes too long for the buffer fail, and empty it
+// Bytes too long for the buffer fail and empty it, and the error gives the size the value needs
 TEST_F(ResultsTest, BufferTooSmall) {
   uint8_t data[2];
   krpc_bytes_t result = KRPC_BYTES_FROM_BUFFER(data, sizeof(data));
@@ -164,6 +164,7 @@ TEST_F(ResultsTest, BufferTooSmall) {
   EXPECT_EQ(KRPC_ERROR_BUFFER_TOO_SMALL,
             krpc_TestService_HexStringToBytes(connection, &result, KRPC_STR("010203")));
   EXPECT_EQ(0u, result.size);
+  EXPECT_EQ(3u, krpc_get_error_info()->needed_size);
   EXPECT_EQ(0, live_blocks);
 }
 
@@ -277,7 +278,8 @@ TEST_F(ResultsTest, BytesIntoBorrowed) {
   EXPECT_EQ(0, live_blocks);
 }
 
-// A string in a buffer of the caller's is terminated, and one too long for it fails and empties it
+// A string in a buffer of the caller's is terminated. One too long for it fails and empties it, and
+// the error gives the size the value needs.
 TEST_F(ResultsTest, StringIntoBuffer) {
   KRPC_STRING(result, 3);
   EXPECT_STREQ("", result.data);
@@ -288,6 +290,7 @@ TEST_F(ResultsTest, StringIntoBuffer) {
   queue_result({4, 'w', 'x', 'y', 'z'}, 2);
   EXPECT_EQ(KRPC_ERROR_BUFFER_TOO_SMALL, krpc_TestService_Int32ToString(connection, &result, 1));
   EXPECT_EQ(0u, result.size);
+  EXPECT_EQ(4u, krpc_get_error_info()->needed_size);
   EXPECT_STREQ("", result.data);
   EXPECT_EQ(krpc_buffer_result, result.data);
   EXPECT_EQ(0, live_blocks);

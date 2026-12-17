@@ -275,7 +275,9 @@ string.
   and a buffer holds one byte more than its longest string.
 * **A failed decode or a null result leaves the string empty**, as for bytes, so the variable never
   holds the value of an earlier call. A value too long for the buffer is an error, as a cut
-  string would look whole.
+  string would look whole. The error info gives the length the value needs, so the program can
+  retry with a larger buffer. The variable stays empty, so a program that ignores the error never
+  reads past the buffer.
 * **A literal argument is checked.** ``KRPC_STR`` takes the size from ``sizeof``, which gives
   the length of a literal alone. The macro concatenates its argument with empty literals, so a
   pointer or an array fails to compile.

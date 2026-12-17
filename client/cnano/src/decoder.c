@@ -178,8 +178,13 @@ static krpc_error_t krpc_decode_buffer(pb_istream_t *stream, pb_byte_t **data, s
   if (!pb_decode_varint32(stream, &length))
     KRPC_FAIL_STREAM(ENCODING, "Failed to decode the length of a value", stream);
   if (*data) {
-    if (length > capacity - terminated)
-      KRPC_FAIL(BUFFER_TOO_SMALL, "Not enough space for a value in the buffer");
+    if (length > capacity - terminated) {
+      krpc_error_t error = KRPC_FAILED(KRPC_ERROR_BUFFER_TOO_SMALL,
+                                       "Not enough space for a value in the buffer", KRPC_NO_CAUSE);
+      // The variable stays empty, and the error tells the caller the space the value needs
+      KRPC_SET_ERROR_DETAIL(needed_size, length);
+      return error;
+    }
   } else {
     // A length past the end of the stream fails at the read, so it gets no block of that size
     size_t available = length <= stream->bytes_left ? length : 0;

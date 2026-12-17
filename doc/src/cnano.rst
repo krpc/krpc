@@ -156,7 +156,7 @@ compiler's ``-D`` argument.
     pointer to a function that takes a single parameter of type :type:`krpc_error_t`.
   * ``KRPC_PRINT_ERRORS_TO_STDERR`` prints a message describing each error to stderr.
   * ``KRPC_ERROR_CODES_ONLY`` keeps only the code of each error. By default the library also
-    keeps the details of the last error, for :func:`krpc_get_error_info`, in 16 bytes of RAM on
+    keeps the details of the last error, for :func:`krpc_get_error_info`, in 18 bytes of RAM on
     AVR.
   * ``KRPC_ERROR_MESSAGES`` also keeps the message of the last error, for
     :func:`krpc_get_error_message`. It costs ``KRPC_ERROR_MESSAGE_LENGTH`` bytes of static
@@ -332,7 +332,8 @@ The code is the kind of error, and :func:`krpc_get_error` names it:
 ids of its service and exception. :macro:`KRPC_IS_EXCEPTION` compares them with the
 ``KRPC_EXCEPTION_`` macro of an exception, such as
 :macro:`KRPC_EXCEPTION_KRPC_ARGUMENTEXCEPTION`. A refused connection carries the server's status,
-and a connection the server ended carries its reason.
+and a connection the server ended carries its reason. A value too long for its buffer carries the
+length it needs.
 
 With ``KRPC_ERROR_MESSAGES`` defined, :func:`krpc_get_error_message` returns the message of the
 last error. A server error's message names the exception, as in
@@ -371,7 +372,8 @@ string:
    :dedent:
 
 A returned string ends with a terminator, so ``data`` works with ``printf``. A value too long
-for the buffer fails with :macro:`KRPC_ERROR_BUFFER_TOO_SMALL`, and leaves the buffer empty.
+for the buffer fails with :macro:`KRPC_ERROR_BUFFER_TOO_SMALL`, and leaves the buffer empty. The
+``needed_size`` of :func:`krpc_get_error_info` gives the length the value needs.
 :macro:`KRPC_STR` makes an argument from a literal, and :func:`krpc_string_from_cstr` from a
 null-terminated string.
 
@@ -691,6 +693,8 @@ Client API Reference
      0. A server error with no exception has 0 for both.
    * ``int16_t status``, the status of a ``ConnectionResponse`` other than ``OK``, else -1.
    * ``int16_t reason``, the ``Disconnect`` reason of a connection the server ended, else -1.
+   * ``size_t needed_size``, the length a string or bytes value needs, for
+     :macro:`KRPC_ERROR_BUFFER_TOO_SMALL`, else 0.
 
    A status or reason the protocol does not define keeps its number.
 
@@ -761,7 +765,8 @@ Client API Reference
 
    Declares a string *name*, backed by a local buffer of *length* characters and a terminator. A
    procedure that returns a string into it fails with :macro:`KRPC_ERROR_BUFFER_TOO_SMALL` if
-   the value does not fit. A call that fails to decode the string leaves it empty.
+   the value does not fit, and leaves the string empty. A call that fails to decode the string
+   leaves it empty too.
 
 .. macro:: KRPC_STRING_FROM_BUFFER(buffer, size)
 
@@ -798,8 +803,8 @@ Client API Reference
 
    Declares a byte array *name*, backed by a local buffer of *size* bytes. A procedure that
    returns bytes into it sets ``size`` to the length of the value, or fails with
-   :macro:`KRPC_ERROR_BUFFER_TOO_SMALL` if the value does not fit. A call that fails to decode
-   the bytes leaves ``size`` at 0.
+   :macro:`KRPC_ERROR_BUFFER_TOO_SMALL` if the value does not fit. A call that fails leaves
+   ``size`` at 0.
 
 .. macro:: KRPC_BYTES_FROM_BUFFER(buffer, size)
 
