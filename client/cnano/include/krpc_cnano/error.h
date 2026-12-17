@@ -127,41 +127,41 @@ void krpc_set_error_cause(const char* message);
 #ifndef KRPC_CHECK
 #if defined(KRPC_ERROR_CHECK_ASSERT)
 #define KRPC_CHECK(x)                                              \
-  {                                                                \
+  do {                                                             \
     krpc_error_t error = (x);                                      \
     if (error != KRPC_OK) {                                        \
       KRPC_PRINT_ERROR("kRPC error: %s\n", krpc_get_error(error)); \
       assert(error == KRPC_OK);                                    \
     }                                                              \
-  }
+  } while (0)
 #elif defined(KRPC_ERROR_CHECK_EXIT)
 #define KRPC_CHECK(x)                                              \
-  {                                                                \
+  do {                                                             \
     krpc_error_t error = (x);                                      \
     if (error != KRPC_OK) {                                        \
       KRPC_PRINT_ERROR("kRPC error: %s\n", krpc_get_error(error)); \
       exit((int)error);                                            \
     }                                                              \
-  }
+  } while (0)
 #elif defined(KRPC_ERROR_CHECK_FN)
 extern void (*krpc_error_handler)(krpc_error_t);
 #define KRPC_CHECK(x)                                              \
-  {                                                                \
+  do {                                                             \
     krpc_error_t error = (x);                                      \
     if (error != KRPC_OK) {                                        \
       KRPC_PRINT_ERROR("kRPC error: %s\n", krpc_get_error(error)); \
       (*(krpc_error_handler))(error);                              \
     }                                                              \
-  }
+  } while (0)
 #else  // KRPC_ERROR_CHECK_RETURN
 #define KRPC_CHECK(x)                                              \
-  {                                                                \
+  do {                                                             \
     krpc_error_t error = (x);                                      \
     if (error != KRPC_OK) {                                        \
       KRPC_PRINT_ERROR("kRPC error: %s\n", krpc_get_error(error)); \
       return error;                                                \
     }                                                              \
-  }
+  } while (0)
 #endif
 #endif  // KRPC_CHECK
 
@@ -255,50 +255,50 @@ void krpc_append_error_message(const char* str, size_t length);
 #define KRPC_PRINT_CAUSE(message) KRPC_PRINT_ERROR("kRPC error: %s\n", message)
 #endif
 #define KRPC_TRANSPORT_FAIL(error, message)         \
-  {                                                 \
+  do {                                              \
     KRPC_PRINT_CAUSE(message);                      \
     krpc_set_error_cause(KRPC_CAUSE_TEXT(message)); \
     return KRPC_ERROR_##error;                      \
-  }
+  } while (0)
 
 /* Runs the code x and returns an error if it fails. */
 #define KRPC_RETURN_ON_ERROR(x)                 \
-  {                                             \
+  do {                                          \
     krpc_error_t error;                         \
     if ((error = (x)) != KRPC_OK) return error; \
-  }
+  } while (0)
 
 /* Fail a nanopb callback with an error code and a message */
 #define KRPC_CALLBACK_FAIL(error, message)                                         \
-  {                                                                                \
+  do {                                                                             \
     krpc_callback_error = KRPC_FAILED(KRPC_ERROR_##error, message, KRPC_NO_CAUSE); \
     return false;                                                                  \
-  }
+  } while (0)
 
 /* Return an error from a nanopb callback function */
 #define KRPC_CALLBACK_RETURN_ERROR(msg)                      \
-  {                                                          \
+  do {                                                       \
     KRPC_PRINT_ERROR("kRPC error: %s (in callback)\n", msg); \
     return false;                                            \
-  }
+  } while (0)
 
 /* Return a stream error from a nanopb callback function */
 #define KRPC_CALLBACK_RETURN_STREAM_ERROR(msg, stream)                                 \
-  {                                                                                    \
+  do {                                                                                 \
     KRPC_PRINT_ERROR("kRPC error: %s, %s (in callback)\n", msg, PB_GET_ERROR(stream)); \
     return false;                                                                      \
-  }
+  } while (0)
 
 /* Return from a nanopb callback function if the given code returns an error, passing the error
  * on */
 #define KRPC_CALLBACK_RETURN_ON_ERROR(x)    \
-  {                                         \
+  do {                                      \
     krpc_error_t krpc_callback_ = (x);      \
     if (krpc_callback_ != KRPC_OK) {        \
       krpc_callback_error = krpc_callback_; \
       return false;                         \
     }                                       \
-  }
+  } while (0)
 
 #ifdef __cplusplus
 }  // extern "C"

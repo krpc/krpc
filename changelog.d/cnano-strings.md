@@ -16,3 +16,4 @@
   function per collection, tuple and structure type, such as `krpc_free_list_string`, which also
   frees the values it holds (#1526)
 - Free the strings and collections a collection holds when a call decodes into it again (#1526)
+- Make `KRPC_CHECK` work as the body of an `if` with an `else` (#1526)

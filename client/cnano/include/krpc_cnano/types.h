@@ -19,7 +19,7 @@ struct krpc_bytes_s {
 
 #define KRPC_BYTES(name, size)        \
   uint8_t krpc_buffer_##name[(size)]; \
-  krpc_bytes_t name = {(size), (krpc_buffer_##name), (size), false};
+  krpc_bytes_t name = {(size), (krpc_buffer_##name), (size), false}
 #define KRPC_BYTES_FROM_BUFFER(buffer, size) {(size), (buffer), (size), false}
 #define KRPC_BYTES_NULL {0, NULL, 0, false}
 // Empties bytes, and frees their data when the library allocated it
@@ -38,7 +38,7 @@ struct krpc_string_s {
 
 #define KRPC_STRING(name, length)              \
   char krpc_buffer_##name[(length) + 1] = {0}; \
-  krpc_string_t name = {0, (krpc_buffer_##name), (length) + 1, false};
+  krpc_string_t name = {0, (krpc_buffer_##name), (length) + 1, false}
 #define KRPC_STRING_FROM_BUFFER(buffer, size) {0, (buffer), (size), false}
 #define KRPC_STRING_NULL {0, NULL, 0, false}
 // Concatenating the argument with empty literals accepts a string literal only, as sizeof gives

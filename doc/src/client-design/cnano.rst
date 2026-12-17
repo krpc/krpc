@@ -131,6 +131,10 @@ zeroes a scalar.
 ``KRPC_BUFFER_SIZE``, the detail level and ``KRPC_CUSTOM_MEMORY_ALLOC`` are read when the library
 compiles. ``KRPC_ERROR_CHECK_FN`` is read by both.
 
+A statement macro, such as ``KRPC_CHECK``, expands to ``do { ... } while (0)``, so it works as the
+body of an ``if`` with an ``else``. ``KRPC_STRING`` and ``KRPC_BYTES`` declare variables, so they
+leave the closing semicolon to the program.
+
 Memory
 ------
 

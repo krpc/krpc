@@ -220,6 +220,22 @@ TEST_F(ResultsTest, StringIntoString) {
   EXPECT_EQ(0, live_blocks);
 }
 
+namespace {
+krpc_error_t check_in_if(bool fail) {
+  if (fail)
+    KRPC_CHECK(KRPC_ERROR_ARGUMENT);
+  else
+    KRPC_CHECK(KRPC_OK);
+  return KRPC_OK;
+}
+}  // namespace
+
+// A statement macro works as the body of an if with an else
+TEST(MacrosTest, CheckInIf) {
+  EXPECT_EQ(KRPC_OK, check_in_if(false));
+  EXPECT_EQ(KRPC_ERROR_ARGUMENT, check_in_if(true));
+}
+
 // A result into borrowed data gets a heap block of its own, and leaves the borrowed data alone
 TEST_F(ResultsTest, StringIntoBorrowed) {
   char text[] = "old";
