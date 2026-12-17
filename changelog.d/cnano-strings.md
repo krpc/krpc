@@ -17,5 +17,8 @@
   frees the values it holds (#1526)
 - Free the strings and collections a collection holds when a call decodes into it again (#1526)
 - Make `KRPC_CHECK` work as the body of an `if` with an `else` (#1526)
-- Add `needed_size` to `krpc_error_info_t`, the length a string or bytes needs when the value does
-  not fit in your buffer (#1526)
+- **Breaking:** Add `capacity` and `owned` fields to lists, sets and dictionaries. A collection
+  goes into an array of yours from `KRPC_LIST_FROM_BUFFER`, `KRPC_SET_FROM_BUFFER` or
+  `KRPC_DICTIONARY_FROM_BUFFER`, and the library frees only arrays it allocated (#1526)
+- Add `needed_size` to `krpc_error_info_t`, the size a value needs when it does not fit in your
+  buffer or array (#1526)

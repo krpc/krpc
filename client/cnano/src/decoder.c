@@ -152,47 +152,61 @@ krpc_error_t krpc_decode_object(pb_istream_t *stream, krpc_object_t *value) {
   return KRPC_OK;
 }
 
-// Empties a value. A heap block of the library's is freed, a buffer of the caller's is kept, and
-// borrowed data is let go.
-static void krpc_free_buffer(pb_byte_t **data, size_t *size, size_t *capacity, bool *owned,
-                             bool terminated) {
+void *krpc_release_block(void *data, size_t *capacity, bool *owned) {
   if (*owned) {
-    krpc_free(*data);
+    krpc_free(data);
     *capacity = 0;
   }
-  if (*capacity == 0)
+  *owned = false;
+  return *capacity == 0 ? NULL : data;
+}
+
+krpc_error_t krpc_grow_array(void **items, size_t *capacity, bool *owned, size_t item_size) {
+  void *grown = krpc_recalloc(*items, *capacity, KRPC_ALLOC_BLOCK_SIZE, item_size);
+  if (grown == NULL) KRPC_FAIL(NO_MEMORY, "Out of memory for a collection");
+  *items = grown;
+  *capacity += KRPC_ALLOC_BLOCK_SIZE;
+  *owned = true;
+  return KRPC_OK;
+}
+
+krpc_error_t krpc_buffer_too_small(size_t needed) {
+  krpc_error_t error = KRPC_FAILED(KRPC_ERROR_BUFFER_TOO_SMALL,
+                                   "Not enough space for a value in the buffer", KRPC_NO_CAUSE);
+  KRPC_SET_ERROR_DETAIL(needed_size, needed);
+  return error;
+}
+
+// Empties a value and keeps its block. A terminated value keeps a terminator in its block.
+static void krpc_empty_buffer(pb_byte_t **data, size_t *size, size_t capacity, bool terminated) {
+  if (capacity == 0)
     *data = NULL;
   else if (terminated)
     (*data)[0] = 0;
   *size = 0;
-  *owned = false;
+}
+
+static void krpc_free_buffer(pb_byte_t **data, size_t *size, size_t *capacity, bool *owned,
+                             bool terminated) {
+  *data = (pb_byte_t *)krpc_release_block(*data, capacity, owned);
+  krpc_empty_buffer(data, size, *capacity, terminated);
 }
 
 // Decodes a length-prefixed value into the block at data, when it fits, or else into a new heap
 // block. A terminated value has a terminator after it, and the block holds one.
 static krpc_error_t krpc_decode_buffer(pb_istream_t *stream, pb_byte_t **data, size_t *size,
                                        size_t *capacity, bool *owned, bool terminated) {
-  // The variable is emptied first, so a value that fails to decode leaves it empty. A block of
-  // the library's is kept, for a value that fits.
-  if (!*owned && *capacity == 0)
-    *data = NULL;
-  else if (terminated && *capacity > 0)
-    (*data)[0] = 0;
-  *size = 0;
+  // The variable is emptied first, so a value that fails to decode leaves it empty
+  krpc_empty_buffer(data, size, *capacity, terminated);
   uint32_t length;
   if (!pb_decode_varint32(stream, &length))
     KRPC_FAIL_STREAM(ENCODING, "Failed to decode the length of a value", stream);
   if ((size_t)length + terminated > *capacity) {
-    if (!*owned && *capacity > 0) {
-      krpc_error_t error = KRPC_FAILED(KRPC_ERROR_BUFFER_TOO_SMALL,
-                                       "Not enough space for a value in the buffer", KRPC_NO_CAUSE);
-      // The variable stays empty, and the error tells the caller the space the value needs
-      KRPC_SET_ERROR_DETAIL(needed_size, length);
-      return error;
-    }
+    // The variable stays empty, and the error tells the caller the space the value needs
+    if (!*owned && *capacity > 0) return krpc_buffer_too_small(length);
     // A block too small for the value is freed before the next is allocated, so that a first-fit
     // allocator can reuse its space
-    krpc_free_buffer(data, size, capacity, owned, terminated);
+    *data = (pb_byte_t *)krpc_release_block(*data, capacity, owned);
     // A length past the end of the stream fails at the read, so it gets no block of that size
     size_t available = length <= stream->bytes_left ? length : 0;
     if (available + terminated > 0) {

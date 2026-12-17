@@ -165,8 +165,8 @@ replaces.
      - ``krpc_malloc``, when the value does not fit the block the variable holds
      - The caller, with ``krpc_free_bytes``
    * - A returned collection
-     - ``krpc_calloc``, grown by ``KRPC_ALLOC_BLOCK_SIZE`` items, or the collection of an
-       earlier call grown the same way
+     - ``krpc_recalloc``, grown by ``KRPC_ALLOC_BLOCK_SIZE`` items, when the items do not fit
+       the array the variable holds
      - The caller, with the generated ``krpc_free_<type>``
    * - An argument
      - The caller, borrowed for the call
@@ -175,24 +175,30 @@ replaces.
      - ``krpc_calloc`` and ``krpc_malloc``
      - The caller, with ``krpc_free_procedure_call``
 
-The caller initializes its variable before the first call, and a later call reuses it. A string
-and bytes record the size of their block in ``capacity``. A value that fits reuses the block, so
-polling a value of the same or a shorter length allocates nothing. A longer value replaces the
-block, which is freed first so that a first-fit heap, as on AVR, can reuse its space. A collection's capacity is
-at least its size, and the decoder grows it from there. The decoder first frees the values the old
-items hold, so a shorter value leaks nothing. Items past the old size are zeroed by the allocation.
+The caller initializes its variable before the first call, and a later call reuses it. A string,
+bytes and a collection record the size of their block in ``capacity``. A value that fits reuses
+the block, so polling a string, bytes or a collection of scalars allocates nothing while the size
+holds. A longer string or bytes replaces the block, which is freed first so that a first-fit heap,
+as on AVR, can reuse its space. A longer collection grows its array by ``KRPC_ALLOC_BLOCK_SIZE``
+items at a time. The decoder first frees the values the old items hold, so a shorter value leaks
+nothing, and the strings inside the items are allocated again on each call. It zeroes each slot
+before it decodes an item into it, as an array of the caller's can hold anything.
 
 Each generated collection, tuple, structure and nullable type has a ``krpc_free_<type>``, which
 frees the values it holds, as nanopb's ``pb_release`` does. A free empties the value: a buffer
 of the caller's is kept, and every other member is zeroed. The frees are functions, as a macro
 evaluates its argument more than once and cannot call itself.
 
-A string and bytes carry ``owned``, which the library sets when it allocates ``data``. The
-library frees and replaces only such a block. A block the library does not own, with a
-``capacity``, is a buffer of the caller's, which cannot be reallocated. Borrowed data, as from
-``KRPC_STR``, and a zeroed or hand-built value are never freed. A call that returns into one
+A string, bytes and a collection carry ``owned``, which the library sets when it allocates the
+block. The library frees, replaces and grows only such a block. A block the library does not own,
+with a ``capacity``, is a buffer of the caller's, which cannot be reallocated. Borrowed data, as
+from ``KRPC_STR``, and a zeroed or hand-built value are never freed. A call that returns into one
 allocates a block of its own. A separate type for arguments would not cover the strings inside a
 collection argument, as a collection type serves arguments and results alike.
+
+The rules for a block live in the library, in ``krpc_release_block``, ``krpc_grow_array`` and
+``krpc_buffer_too_small``. The generated code for each collection type calls them, which keeps
+the code size of each type small on a microcontroller.
 
 A send encodes into its buffer with five bytes free in front, then writes the size prefix there,
 which avoids a sizing pass. A message that overflows is measured and encoded again, one buffer at a

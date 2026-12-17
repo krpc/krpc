@@ -75,7 +75,8 @@ typedef struct {
   int16_t status;
   /* The Disconnect reason of a connection the server ended, else -1 */
   int16_t reason;
-  /* The length a string or bytes value needs, for KRPC_ERROR_BUFFER_TOO_SMALL, else 0 */
+  /* For KRPC_ERROR_BUFFER_TOO_SMALL, the length a string or bytes value needs, or the number of
+   * items a collection needs, else 0 */
   size_t needed_size;
 } krpc_error_info_t;
 

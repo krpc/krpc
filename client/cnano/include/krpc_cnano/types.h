@@ -64,11 +64,14 @@ typedef uint64_t krpc_object_t;
 
 typedef int krpc_enum_t;
 
-#define KRPC_NULL_LIST {0, NULL}
+#define KRPC_NULL_LIST {0, NULL, 0, false}
+#define KRPC_LIST_FROM_BUFFER(items, count) {0, (items), (count), false}
 
-#define KRPC_NULL_SET {0, NULL}
+#define KRPC_NULL_SET {0, NULL, 0, false}
+#define KRPC_SET_FROM_BUFFER(items, count) {0, (items), (count), false}
 
-#define KRPC_NULL_DICTIONARY {0, NULL}
+#define KRPC_NULL_DICTIONARY {0, NULL, 0, false}
+#define KRPC_DICTIONARY_FROM_BUFFER(entries, count) {0, (entries), (count), false}
 
 #ifdef __cplusplus
 }  // extern "C"

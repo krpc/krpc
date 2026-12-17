@@ -5,6 +5,7 @@
 #include <services/test_service.h>
 
 #include <cstdint>
+#include <cstring>
 #include <functional>
 #include <string>
 #include <vector>
@@ -420,6 +421,98 @@ TEST_F(ResultsTest, DictionaryIntoShorterDictionary) {
   ASSERT_EQ(1u, result.size);
   EXPECT_STREQ("z", result.entries[0].key.data);
   krpc_free_dictionary_string_int32(&result);
+  EXPECT_EQ(0, live_blocks);
+}
+
+// A list from an earlier call keeps its array for a shorter value
+TEST_F(ResultsTest, ListReusesArray) {
+  krpc_list_int32_t argument = KRPC_NULL_LIST;
+  krpc_list_int32_t result = KRPC_NULL_LIST;
+  queue_result(five_item_list);
+  ASSERT_EQ(KRPC_OK, krpc_TestService_IncrementList(connection, &result, &argument));
+  EXPECT_TRUE(result.owned);
+  const size_t capacity = result.capacity;
+  EXPECT_LE(5u, capacity);
+  const int32_t* items = result.items;
+  queue_result(list_of(2), 2);
+  ASSERT_EQ(KRPC_OK, krpc_TestService_IncrementList(connection, &result, &argument));
+  EXPECT_EQ(items, result.items);
+  EXPECT_EQ(capacity, result.capacity);
+  EXPECT_EQ(2u, result.size);
+  EXPECT_EQ(1, live_blocks);
+  krpc_free_list_int32(&result);
+  EXPECT_EQ(0u, result.capacity);
+  EXPECT_EQ(0, live_blocks);
+}
+
+// A list goes into an array of the caller's, which a free empties and keeps
+TEST_F(ResultsTest, ListIntoArray) {
+  int32_t array[6] = {-1, -1, -1, -1, -1, -1};
+  krpc_list_int32_t argument = KRPC_NULL_LIST;
+  krpc_list_int32_t result = KRPC_LIST_FROM_BUFFER(array, 6);
+  queue_result(five_item_list);
+  ASSERT_EQ(KRPC_OK, krpc_TestService_IncrementList(connection, &result, &argument));
+  EXPECT_EQ(array, result.items);
+  ASSERT_EQ(5u, result.size);
+  for (size_t i = 0; i < result.size; i++) EXPECT_EQ(static_cast<int32_t>(i), array[i]);
+  EXPECT_EQ(0, live_blocks);
+  krpc_free_list_int32(&result);
+  EXPECT_EQ(array, result.items);
+  EXPECT_EQ(6u, result.capacity);
+  EXPECT_EQ(0u, result.size);
+}
+
+// A list too long for an array of the caller's fails and empties it, and the error gives the
+// number of items the value needs
+TEST_F(ResultsTest, ListArrayTooSmall) {
+  int32_t array[3];
+  krpc_list_int32_t argument = KRPC_NULL_LIST;
+  krpc_list_int32_t result = KRPC_LIST_FROM_BUFFER(array, 3);
+  queue_result(five_item_list);
+  EXPECT_EQ(KRPC_ERROR_BUFFER_TOO_SMALL,
+            krpc_TestService_IncrementList(connection, &result, &argument));
+  EXPECT_EQ(0u, result.size);
+  EXPECT_EQ(array, result.items);
+  EXPECT_EQ(5u, krpc_get_error_info()->needed_size);
+  EXPECT_EQ(0, live_blocks);
+}
+
+// A result into a list built over an array without a capacity gets an array of its own, and
+// leaves the borrowed array alone
+TEST_F(ResultsTest, ListIntoBorrowed) {
+  int32_t array[2] = {7, 8};
+  krpc_list_int32_t argument = KRPC_NULL_LIST;
+  krpc_list_int32_t result = {2, array, 0, false};
+  queue_result(five_item_list);
+  ASSERT_EQ(KRPC_OK, krpc_TestService_IncrementList(connection, &result, &argument));
+  EXPECT_NE(array, result.items);
+  EXPECT_TRUE(result.owned);
+  EXPECT_EQ(5u, result.size);
+  EXPECT_EQ(7, array[0]);
+  EXPECT_EQ(8, array[1]);
+  krpc_free_list_int32(&result);
+  EXPECT_EQ(0, live_blocks);
+  // Freeing a borrowed list frees nothing
+  krpc_list_int32_t borrowed = {2, array, 0, false};
+  krpc_free_list_int32(&borrowed);
+  EXPECT_EQ(nullptr, borrowed.items);
+  EXPECT_EQ(0u, borrowed.size);
+}
+
+// A dictionary goes into an array of the caller's, whose entries can hold anything before the call
+TEST_F(ResultsTest, DictionaryIntoArray) {
+  krpc_dictionary_entry_string_int32_t entries[5];
+  std::memset(static_cast<void*>(entries), 0xa5, sizeof(entries));
+  krpc_dictionary_string_int32_t argument = KRPC_NULL_DICTIONARY;
+  krpc_dictionary_string_int32_t result = KRPC_DICTIONARY_FROM_BUFFER(entries, 5);
+  queue_result(five_entry_dictionary);
+  ASSERT_EQ(KRPC_OK, krpc_TestService_IncrementDictionary(connection, &result, &argument));
+  EXPECT_EQ(entries, result.entries);
+  ASSERT_EQ(5u, result.size);
+  for (size_t i = 0; i < result.size; i++)
+    EXPECT_EQ(std::string(1, static_cast<char>('a' + i)), result.entries[i].key.data);
+  krpc_free_dictionary_string_int32(&result);
+  EXPECT_EQ(entries, result.entries);
   EXPECT_EQ(0, live_blocks);
 }
 

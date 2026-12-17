@@ -61,7 +61,7 @@ int main() {
   printf("Combined Isp = %.0f seconds\n", isp);
 
   krpc_free_list_object(&engines);
-  krpc_free_list_object(&active_engines);
+  krpc_free(active_engines.items);
 
   krpc_disconnect(conn);
 }

@@ -120,6 +120,8 @@ typedef struct krpc_list_enum_s krpc_list_enum_t;
 struct krpc_list_enum_s {
   size_t size;
   krpc_enum_t * items;
+  size_t capacity;
+  bool owned;
 };
 
 static inline krpc_error_t krpc_encode_list_enum(
@@ -141,6 +143,8 @@ typedef struct krpc_list_KRPC_ModRequirementInfo_s krpc_list_KRPC_ModRequirement
 struct krpc_list_KRPC_ModRequirementInfo_s {
   size_t size;
   krpc_KRPC_ModRequirementInfo_t * items;
+  size_t capacity;
+  bool owned;
 };
 
 static inline krpc_error_t krpc_encode_list_KRPC_ModRequirementInfo(
@@ -188,6 +192,8 @@ typedef struct krpc_list_string_s krpc_list_string_t;
 struct krpc_list_string_s {
   size_t size;
   krpc_string_t * items;
+  size_t capacity;
+  bool owned;
 };
 
 static inline krpc_error_t krpc_encode_list_string(
@@ -309,6 +315,8 @@ typedef struct krpc_list_KRPC_TypeInfo_s krpc_list_KRPC_TypeInfo_t;
 struct krpc_list_KRPC_TypeInfo_s {
   size_t size;
   krpc_KRPC_TypeInfo_t * items;
+  size_t capacity;
+  bool owned;
 };
 
 static inline krpc_error_t krpc_encode_list_KRPC_TypeInfo(
@@ -361,6 +369,8 @@ typedef struct krpc_dictionary_int32_object_s krpc_dictionary_int32_object_t;
 struct krpc_dictionary_int32_object_s {
   size_t size;
   krpc_dictionary_entry_int32_object_t * entries;
+  size_t capacity;
+  bool owned;
 };
 
 static inline krpc_error_t krpc_encode_dictionary_int32_object(
@@ -388,6 +398,8 @@ typedef struct krpc_dictionary_string_object_s krpc_dictionary_string_object_t;
 struct krpc_dictionary_string_object_s {
   size_t size;
   krpc_dictionary_entry_string_object_t * entries;
+  size_t capacity;
+  bool owned;
 };
 
 static inline krpc_error_t krpc_encode_dictionary_string_object(
@@ -409,6 +421,8 @@ typedef struct krpc_list_KRPC_ClassInfo_s krpc_list_KRPC_ClassInfo_t;
 struct krpc_list_KRPC_ClassInfo_s {
   size_t size;
   krpc_KRPC_ClassInfo_t * items;
+  size_t capacity;
+  bool owned;
 };
 
 static inline krpc_error_t krpc_encode_list_KRPC_ClassInfo(
@@ -430,6 +444,8 @@ typedef struct krpc_list_KRPC_ProcedureInfo_s krpc_list_KRPC_ProcedureInfo_t;
 struct krpc_list_KRPC_ProcedureInfo_s {
   size_t size;
   krpc_KRPC_ProcedureInfo_t * items;
+  size_t capacity;
+  bool owned;
 };
 
 static inline krpc_error_t krpc_encode_list_KRPC_ProcedureInfo(
@@ -451,6 +467,8 @@ typedef struct krpc_list_KRPC_PropertyInfo_s krpc_list_KRPC_PropertyInfo_t;
 struct krpc_list_KRPC_PropertyInfo_s {
   size_t size;
   krpc_KRPC_PropertyInfo_t * items;
+  size_t capacity;
+  bool owned;
 };
 
 static inline krpc_error_t krpc_encode_list_KRPC_PropertyInfo(
@@ -520,6 +538,8 @@ typedef struct krpc_list_KRPC_ParameterInfo_s krpc_list_KRPC_ParameterInfo_t;
 struct krpc_list_KRPC_ParameterInfo_s {
   size_t size;
   krpc_KRPC_ParameterInfo_t * items;
+  size_t capacity;
+  bool owned;
 };
 
 static inline krpc_error_t krpc_encode_list_KRPC_ParameterInfo(
@@ -639,6 +659,8 @@ typedef struct krpc_list_KRPC_ClientInfo_s krpc_list_KRPC_ClientInfo_t;
 struct krpc_list_KRPC_ClientInfo_s {
   size_t size;
   krpc_KRPC_ClientInfo_t * items;
+  size_t capacity;
+  bool owned;
 };
 
 static inline krpc_error_t krpc_encode_list_KRPC_ClientInfo(
@@ -681,6 +703,8 @@ typedef struct krpc_list_KRPC_EnumerationInfo_s krpc_list_KRPC_EnumerationInfo_t
 struct krpc_list_KRPC_EnumerationInfo_s {
   size_t size;
   krpc_KRPC_EnumerationInfo_t * items;
+  size_t capacity;
+  bool owned;
 };
 
 static inline krpc_error_t krpc_encode_list_KRPC_EnumerationInfo(
@@ -702,6 +726,8 @@ typedef struct krpc_list_KRPC_EnumerationValueInfo_s krpc_list_KRPC_EnumerationV
 struct krpc_list_KRPC_EnumerationValueInfo_s {
   size_t size;
   krpc_KRPC_EnumerationValueInfo_t * items;
+  size_t capacity;
+  bool owned;
 };
 
 static inline krpc_error_t krpc_encode_list_KRPC_EnumerationValueInfo(
@@ -771,6 +797,8 @@ typedef struct krpc_list_KRPC_ExceptionInfo_s krpc_list_KRPC_ExceptionInfo_t;
 struct krpc_list_KRPC_ExceptionInfo_s {
   size_t size;
   krpc_KRPC_ExceptionInfo_t * items;
+  size_t capacity;
+  bool owned;
 };
 
 static inline krpc_error_t krpc_encode_list_KRPC_ExceptionInfo(
@@ -816,6 +844,8 @@ typedef struct krpc_list_KRPC_ServiceInfo_s krpc_list_KRPC_ServiceInfo_t;
 struct krpc_list_KRPC_ServiceInfo_s {
   size_t size;
   krpc_KRPC_ServiceInfo_t * items;
+  size_t capacity;
+  bool owned;
 };
 
 static inline krpc_error_t krpc_encode_list_KRPC_ServiceInfo(
@@ -837,6 +867,8 @@ typedef struct krpc_list_KRPC_StructInfo_s krpc_list_KRPC_StructInfo_t;
 struct krpc_list_KRPC_StructInfo_s {
   size_t size;
   krpc_KRPC_StructInfo_t * items;
+  size_t capacity;
+  bool owned;
 };
 
 static inline krpc_error_t krpc_encode_list_KRPC_StructInfo(
@@ -887,6 +919,8 @@ typedef struct krpc_list_KRPC_StructFieldInfo_s krpc_list_KRPC_StructFieldInfo_t
 struct krpc_list_KRPC_StructFieldInfo_s {
   size_t size;
   krpc_KRPC_StructFieldInfo_t * items;
+  size_t capacity;
+  bool owned;
 };
 
 static inline krpc_error_t krpc_encode_list_KRPC_StructFieldInfo(
@@ -955,6 +989,8 @@ typedef struct krpc_list_object_s krpc_list_object_t;
 struct krpc_list_object_s {
   size_t size;
   krpc_object_t * items;
+  size_t capacity;
+  bool owned;
 };
 
 static inline krpc_error_t krpc_encode_list_object(
@@ -976,6 +1012,8 @@ typedef struct krpc_list_list_object_s krpc_list_list_object_t;
 struct krpc_list_list_object_s {
   size_t size;
   krpc_list_object_t * items;
+  size_t capacity;
+  bool owned;
 };
 
 static inline krpc_error_t krpc_encode_list_list_object(
@@ -1018,6 +1056,8 @@ typedef struct krpc_list_nullable_bytes_s krpc_list_nullable_bytes_t;
 struct krpc_list_nullable_bytes_s {
   size_t size;
   krpc_nullable_bytes_t * items;
+  size_t capacity;
+  bool owned;
 };
 
 static inline krpc_error_t krpc_encode_list_nullable_bytes(
@@ -1039,6 +1079,8 @@ typedef struct krpc_set_object_s krpc_set_object_t;
 struct krpc_set_object_s {
   size_t size;
   krpc_object_t * items;
+  size_t capacity;
+  bool owned;
 };
 
 static inline krpc_error_t krpc_encode_set_object(
@@ -5427,42 +5469,46 @@ static inline bool krpc_encode_callback_list_enum(
 
 static inline bool krpc_decode_callback_item_list_enum(
   pb_istream_t * stream, const pb_field_t * field, void ** arg) {
-  typedef struct State { size_t capacity; krpc_list_enum_t * value; } State;
+  typedef struct State { krpc_list_enum_t * value; size_t skipped; } State;
   State * state = (State*)(*arg);
-  size_t i = state->value->size;
-  if (i == state->capacity) {
-    krpc_enum_t * items = (krpc_enum_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_enum_t));
-    if (items == NULL)
-      KRPC_CALLBACK_FAIL(NO_MEMORY, "Out of memory for a list_enum");
-    state->value->items = items;
-    state->capacity += KRPC_ALLOC_BLOCK_SIZE;
+  krpc_list_enum_t * value = state->value;
+  size_t i = value->size;
+  if (i == value->capacity) {
+    if (!value->owned && value->capacity > 0) {
+      state->skipped++;
+      return pb_read(stream, NULL, stream->bytes_left);
+    }
+    void * array = value->items;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_grow_array(&array, &value->capacity, &value->owned, sizeof(value->items[0])));
+    value->items = (krpc_enum_t*)array;
   }
-  state->value->size++;
-  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_enum(stream, &state->value->items[i]));
+  memset(&value->items[i], 0, sizeof(value->items[i]));
+  value->size++;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_enum(stream, &value->items[i]));
   return true;
 }
 
 static inline void krpc_free_list_enum(krpc_list_enum_t * value) {
-  krpc_free((void*)value->items);
-  value->items = NULL;
+  value->items = (krpc_enum_t*)krpc_release_block(value->items, &value->capacity, &value->owned);
   value->size = 0;
 }
 
 static inline krpc_error_t krpc_decode_list_enum(
   pb_istream_t * stream, krpc_list_enum_t * value) {
-  typedef struct State { size_t capacity; krpc_list_enum_t * value; } State;
-  State state = { value->size, value };
+  typedef struct State { krpc_list_enum_t * value; size_t skipped; } State;
+  State state = { value, 0 };
   value->size = 0;
-  if (value->items == NULL) {
-    value->items = (krpc_enum_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_enum_t));
-    if (value->items == NULL)
-      KRPC_FAIL(NO_MEMORY, "Out of memory for a list_enum");
-    state.capacity = KRPC_ALLOC_BLOCK_SIZE;
-  }
+  if (value->capacity == 0)
+    value->items = NULL;
   krpc_schema_List message = krpc_schema_List_init_default;
   message.items.funcs.decode = &krpc_decode_callback_item_list_enum;
   message.items.arg = &state;
   KRPC_RETURN_ON_ERROR(krpc_decode_message_List(stream, &message));
+  if (state.skipped > 0) {
+    size_t needed = value->capacity + state.skipped;
+    krpc_free_list_enum(value);
+    return krpc_buffer_too_small(needed);
+  }
   return KRPC_OK;
 }
 
@@ -5519,18 +5565,22 @@ static inline bool krpc_encode_callback_list_KRPC_ModRequirementInfo(
 
 static inline bool krpc_decode_callback_item_list_KRPC_ModRequirementInfo(
   pb_istream_t * stream, const pb_field_t * field, void ** arg) {
-  typedef struct State { size_t capacity; krpc_list_KRPC_ModRequirementInfo_t * value; } State;
+  typedef struct State { krpc_list_KRPC_ModRequirementInfo_t * value; size_t skipped; } State;
   State * state = (State*)(*arg);
-  size_t i = state->value->size;
-  if (i == state->capacity) {
-    krpc_KRPC_ModRequirementInfo_t * items = (krpc_KRPC_ModRequirementInfo_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_ModRequirementInfo_t));
-    if (items == NULL)
-      KRPC_CALLBACK_FAIL(NO_MEMORY, "Out of memory for a list_KRPC_ModRequirementInfo");
-    state->value->items = items;
-    state->capacity += KRPC_ALLOC_BLOCK_SIZE;
+  krpc_list_KRPC_ModRequirementInfo_t * value = state->value;
+  size_t i = value->size;
+  if (i == value->capacity) {
+    if (!value->owned && value->capacity > 0) {
+      state->skipped++;
+      return pb_read(stream, NULL, stream->bytes_left);
+    }
+    void * array = value->items;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_grow_array(&array, &value->capacity, &value->owned, sizeof(value->items[0])));
+    value->items = (krpc_KRPC_ModRequirementInfo_t*)array;
   }
-  state->value->size++;
-  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_ModRequirementInfo(stream, &state->value->items[i]));
+  memset(&value->items[i], 0, sizeof(value->items[i]));
+  value->size++;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_ModRequirementInfo(stream, &value->items[i]));
   return true;
 }
 
@@ -5538,29 +5588,29 @@ static inline void krpc_free_list_KRPC_ModRequirementInfo(krpc_list_KRPC_ModRequ
   size_t i = 0;
   for (; i < value->size; i++)
     krpc_free_KRPC_ModRequirementInfo(&value->items[i]);
-  krpc_free((void*)value->items);
-  value->items = NULL;
+  value->items = (krpc_KRPC_ModRequirementInfo_t*)krpc_release_block(value->items, &value->capacity, &value->owned);
   value->size = 0;
 }
 
 static inline krpc_error_t krpc_decode_list_KRPC_ModRequirementInfo(
   pb_istream_t * stream, krpc_list_KRPC_ModRequirementInfo_t * value) {
-  typedef struct State { size_t capacity; krpc_list_KRPC_ModRequirementInfo_t * value; } State;
-  State state = { value->size, value };
+  typedef struct State { krpc_list_KRPC_ModRequirementInfo_t * value; size_t skipped; } State;
+  State state = { value, 0 };
   size_t i = 0;
   for (; i < value->size; i++)
     krpc_free_KRPC_ModRequirementInfo(&value->items[i]);
   value->size = 0;
-  if (value->items == NULL) {
-    value->items = (krpc_KRPC_ModRequirementInfo_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_ModRequirementInfo_t));
-    if (value->items == NULL)
-      KRPC_FAIL(NO_MEMORY, "Out of memory for a list_KRPC_ModRequirementInfo");
-    state.capacity = KRPC_ALLOC_BLOCK_SIZE;
-  }
+  if (value->capacity == 0)
+    value->items = NULL;
   krpc_schema_List message = krpc_schema_List_init_default;
   message.items.funcs.decode = &krpc_decode_callback_item_list_KRPC_ModRequirementInfo;
   message.items.arg = &state;
   KRPC_RETURN_ON_ERROR(krpc_decode_message_List(stream, &message));
+  if (state.skipped > 0) {
+    size_t needed = value->capacity + state.skipped;
+    krpc_free_list_KRPC_ModRequirementInfo(value);
+    return krpc_buffer_too_small(needed);
+  }
   return KRPC_OK;
 }
 
@@ -5793,18 +5843,22 @@ static inline bool krpc_encode_callback_list_string(
 
 static inline bool krpc_decode_callback_item_list_string(
   pb_istream_t * stream, const pb_field_t * field, void ** arg) {
-  typedef struct State { size_t capacity; krpc_list_string_t * value; } State;
+  typedef struct State { krpc_list_string_t * value; size_t skipped; } State;
   State * state = (State*)(*arg);
-  size_t i = state->value->size;
-  if (i == state->capacity) {
-    krpc_string_t * items = (krpc_string_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_string_t));
-    if (items == NULL)
-      KRPC_CALLBACK_FAIL(NO_MEMORY, "Out of memory for a list_string");
-    state->value->items = items;
-    state->capacity += KRPC_ALLOC_BLOCK_SIZE;
+  krpc_list_string_t * value = state->value;
+  size_t i = value->size;
+  if (i == value->capacity) {
+    if (!value->owned && value->capacity > 0) {
+      state->skipped++;
+      return pb_read(stream, NULL, stream->bytes_left);
+    }
+    void * array = value->items;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_grow_array(&array, &value->capacity, &value->owned, sizeof(value->items[0])));
+    value->items = (krpc_string_t*)array;
   }
-  state->value->size++;
-  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_string(stream, &state->value->items[i]));
+  memset(&value->items[i], 0, sizeof(value->items[i]));
+  value->size++;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_string(stream, &value->items[i]));
   return true;
 }
 
@@ -5812,29 +5866,29 @@ static inline void krpc_free_list_string(krpc_list_string_t * value) {
   size_t i = 0;
   for (; i < value->size; i++)
     krpc_free_string(&value->items[i]);
-  krpc_free((void*)value->items);
-  value->items = NULL;
+  value->items = (krpc_string_t*)krpc_release_block(value->items, &value->capacity, &value->owned);
   value->size = 0;
 }
 
 static inline krpc_error_t krpc_decode_list_string(
   pb_istream_t * stream, krpc_list_string_t * value) {
-  typedef struct State { size_t capacity; krpc_list_string_t * value; } State;
-  State state = { value->size, value };
+  typedef struct State { krpc_list_string_t * value; size_t skipped; } State;
+  State state = { value, 0 };
   size_t i = 0;
   for (; i < value->size; i++)
     krpc_free_string(&value->items[i]);
   value->size = 0;
-  if (value->items == NULL) {
-    value->items = (krpc_string_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_string_t));
-    if (value->items == NULL)
-      KRPC_FAIL(NO_MEMORY, "Out of memory for a list_string");
-    state.capacity = KRPC_ALLOC_BLOCK_SIZE;
-  }
+  if (value->capacity == 0)
+    value->items = NULL;
   krpc_schema_List message = krpc_schema_List_init_default;
   message.items.funcs.decode = &krpc_decode_callback_item_list_string;
   message.items.arg = &state;
   KRPC_RETURN_ON_ERROR(krpc_decode_message_List(stream, &message));
+  if (state.skipped > 0) {
+    size_t needed = value->capacity + state.skipped;
+    krpc_free_list_string(value);
+    return krpc_buffer_too_small(needed);
+  }
   return KRPC_OK;
 }
 
@@ -6543,18 +6597,22 @@ static inline bool krpc_encode_callback_list_KRPC_TypeInfo(
 
 static inline bool krpc_decode_callback_item_list_KRPC_TypeInfo(
   pb_istream_t * stream, const pb_field_t * field, void ** arg) {
-  typedef struct State { size_t capacity; krpc_list_KRPC_TypeInfo_t * value; } State;
+  typedef struct State { krpc_list_KRPC_TypeInfo_t * value; size_t skipped; } State;
   State * state = (State*)(*arg);
-  size_t i = state->value->size;
-  if (i == state->capacity) {
-    krpc_KRPC_TypeInfo_t * items = (krpc_KRPC_TypeInfo_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_TypeInfo_t));
-    if (items == NULL)
-      KRPC_CALLBACK_FAIL(NO_MEMORY, "Out of memory for a list_KRPC_TypeInfo");
-    state->value->items = items;
-    state->capacity += KRPC_ALLOC_BLOCK_SIZE;
+  krpc_list_KRPC_TypeInfo_t * value = state->value;
+  size_t i = value->size;
+  if (i == value->capacity) {
+    if (!value->owned && value->capacity > 0) {
+      state->skipped++;
+      return pb_read(stream, NULL, stream->bytes_left);
+    }
+    void * array = value->items;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_grow_array(&array, &value->capacity, &value->owned, sizeof(value->items[0])));
+    value->items = (krpc_KRPC_TypeInfo_t*)array;
   }
-  state->value->size++;
-  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_TypeInfo(stream, &state->value->items[i]));
+  memset(&value->items[i], 0, sizeof(value->items[i]));
+  value->size++;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_TypeInfo(stream, &value->items[i]));
   return true;
 }
 
@@ -6562,29 +6620,29 @@ static inline void krpc_free_list_KRPC_TypeInfo(krpc_list_KRPC_TypeInfo_t * valu
   size_t i = 0;
   for (; i < value->size; i++)
     krpc_free_KRPC_TypeInfo(&value->items[i]);
-  krpc_free((void*)value->items);
-  value->items = NULL;
+  value->items = (krpc_KRPC_TypeInfo_t*)krpc_release_block(value->items, &value->capacity, &value->owned);
   value->size = 0;
 }
 
 static inline krpc_error_t krpc_decode_list_KRPC_TypeInfo(
   pb_istream_t * stream, krpc_list_KRPC_TypeInfo_t * value) {
-  typedef struct State { size_t capacity; krpc_list_KRPC_TypeInfo_t * value; } State;
-  State state = { value->size, value };
+  typedef struct State { krpc_list_KRPC_TypeInfo_t * value; size_t skipped; } State;
+  State state = { value, 0 };
   size_t i = 0;
   for (; i < value->size; i++)
     krpc_free_KRPC_TypeInfo(&value->items[i]);
   value->size = 0;
-  if (value->items == NULL) {
-    value->items = (krpc_KRPC_TypeInfo_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_TypeInfo_t));
-    if (value->items == NULL)
-      KRPC_FAIL(NO_MEMORY, "Out of memory for a list_KRPC_TypeInfo");
-    state.capacity = KRPC_ALLOC_BLOCK_SIZE;
-  }
+  if (value->capacity == 0)
+    value->items = NULL;
   krpc_schema_List message = krpc_schema_List_init_default;
   message.items.funcs.decode = &krpc_decode_callback_item_list_KRPC_TypeInfo;
   message.items.arg = &state;
   KRPC_RETURN_ON_ERROR(krpc_decode_message_List(stream, &message));
+  if (state.skipped > 0) {
+    size_t needed = value->capacity + state.skipped;
+    krpc_free_list_KRPC_TypeInfo(value);
+    return krpc_buffer_too_small(needed);
+  }
   return KRPC_OK;
 }
 
@@ -6849,17 +6907,20 @@ static inline bool krpc_decode_callback_value_dictionary_int32_object(
 
 static inline bool krpc_decode_callback_entry_dictionary_int32_object(
   pb_istream_t * stream, const pb_field_t * field, void ** arg) {
-  typedef struct State { size_t capacity; krpc_dictionary_int32_object_t * value; } State;
+  typedef struct State { krpc_dictionary_int32_object_t * value; size_t skipped; } State;
   State * state = (State*)(*arg);
   krpc_dictionary_int32_object_t * value = state->value;
   size_t i = value->size;
-  if (i == state->capacity) {
-    krpc_dictionary_entry_int32_object_t * entries = (krpc_dictionary_entry_int32_object_t*)krpc_recalloc(value->entries, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_dictionary_entry_int32_object_t));
-    if (entries == NULL)
-      KRPC_CALLBACK_FAIL(NO_MEMORY, "Out of memory for a dictionary_int32_object");
-    value->entries = entries;
-    state->capacity += KRPC_ALLOC_BLOCK_SIZE;
+  if (i == value->capacity) {
+    if (!value->owned && value->capacity > 0) {
+      state->skipped++;
+      return pb_read(stream, NULL, stream->bytes_left);
+    }
+    void * array = value->entries;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_grow_array(&array, &value->capacity, &value->owned, sizeof(value->entries[0])));
+    value->entries = (krpc_dictionary_entry_int32_object_t*)array;
   }
+  memset(&value->entries[i], 0, sizeof(value->entries[i]));
   value->size++;
   krpc_schema_DictionaryEntry message = krpc_schema_DictionaryEntry_init_default;
   message.key.funcs.decode = &krpc_decode_callback_key_dictionary_int32_object;
@@ -6871,26 +6932,26 @@ static inline bool krpc_decode_callback_entry_dictionary_int32_object(
 }
 
 static inline void krpc_free_dictionary_int32_object(krpc_dictionary_int32_object_t * value) {
-  krpc_free(value->entries);
-  value->entries = NULL;
+  value->entries = (krpc_dictionary_entry_int32_object_t*)krpc_release_block(value->entries, &value->capacity, &value->owned);
   value->size = 0;
 }
 
 static inline krpc_error_t krpc_decode_dictionary_int32_object(
   pb_istream_t * stream, krpc_dictionary_int32_object_t * value) {
-  typedef struct State { size_t capacity; krpc_dictionary_int32_object_t * value; } State;
-  State state = { value->size, value };
+  typedef struct State { krpc_dictionary_int32_object_t * value; size_t skipped; } State;
+  State state = { value, 0 };
   value->size = 0;
-  if (value->entries == NULL) {
-    value->entries = (krpc_dictionary_entry_int32_object_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_dictionary_entry_int32_object_t));
-    if (value->entries == NULL)
-      KRPC_FAIL(NO_MEMORY, "Out of memory for a dictionary_int32_object");
-    state.capacity = KRPC_ALLOC_BLOCK_SIZE;
-  }
+  if (value->capacity == 0)
+    value->entries = NULL;
   krpc_schema_Dictionary message = krpc_schema_Dictionary_init_default;
   message.entries.funcs.decode = &krpc_decode_callback_entry_dictionary_int32_object;
   message.entries.arg = &state;
   KRPC_RETURN_ON_ERROR(krpc_decode_message_Dictionary(stream, &message));
+  if (state.skipped > 0) {
+    size_t needed = value->capacity + state.skipped;
+    krpc_free_dictionary_int32_object(value);
+    return krpc_buffer_too_small(needed);
+  }
   return KRPC_OK;
 }
 
@@ -6992,17 +7053,20 @@ static inline bool krpc_decode_callback_value_dictionary_string_object(
 
 static inline bool krpc_decode_callback_entry_dictionary_string_object(
   pb_istream_t * stream, const pb_field_t * field, void ** arg) {
-  typedef struct State { size_t capacity; krpc_dictionary_string_object_t * value; } State;
+  typedef struct State { krpc_dictionary_string_object_t * value; size_t skipped; } State;
   State * state = (State*)(*arg);
   krpc_dictionary_string_object_t * value = state->value;
   size_t i = value->size;
-  if (i == state->capacity) {
-    krpc_dictionary_entry_string_object_t * entries = (krpc_dictionary_entry_string_object_t*)krpc_recalloc(value->entries, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_dictionary_entry_string_object_t));
-    if (entries == NULL)
-      KRPC_CALLBACK_FAIL(NO_MEMORY, "Out of memory for a dictionary_string_object");
-    value->entries = entries;
-    state->capacity += KRPC_ALLOC_BLOCK_SIZE;
+  if (i == value->capacity) {
+    if (!value->owned && value->capacity > 0) {
+      state->skipped++;
+      return pb_read(stream, NULL, stream->bytes_left);
+    }
+    void * array = value->entries;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_grow_array(&array, &value->capacity, &value->owned, sizeof(value->entries[0])));
+    value->entries = (krpc_dictionary_entry_string_object_t*)array;
   }
+  memset(&value->entries[i], 0, sizeof(value->entries[i]));
   value->size++;
   krpc_schema_DictionaryEntry message = krpc_schema_DictionaryEntry_init_default;
   message.key.funcs.decode = &krpc_decode_callback_key_dictionary_string_object;
@@ -7018,30 +7082,30 @@ static inline void krpc_free_dictionary_string_object(krpc_dictionary_string_obj
   for (; i < value->size; i++) {
     krpc_free_string(&value->entries[i].key);
   }
-  krpc_free(value->entries);
-  value->entries = NULL;
+  value->entries = (krpc_dictionary_entry_string_object_t*)krpc_release_block(value->entries, &value->capacity, &value->owned);
   value->size = 0;
 }
 
 static inline krpc_error_t krpc_decode_dictionary_string_object(
   pb_istream_t * stream, krpc_dictionary_string_object_t * value) {
-  typedef struct State { size_t capacity; krpc_dictionary_string_object_t * value; } State;
-  State state = { value->size, value };
+  typedef struct State { krpc_dictionary_string_object_t * value; size_t skipped; } State;
+  State state = { value, 0 };
   size_t i = 0;
   for (; i < value->size; i++) {
     krpc_free_string(&value->entries[i].key);
   }
   value->size = 0;
-  if (value->entries == NULL) {
-    value->entries = (krpc_dictionary_entry_string_object_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_dictionary_entry_string_object_t));
-    if (value->entries == NULL)
-      KRPC_FAIL(NO_MEMORY, "Out of memory for a dictionary_string_object");
-    state.capacity = KRPC_ALLOC_BLOCK_SIZE;
-  }
+  if (value->capacity == 0)
+    value->entries = NULL;
   krpc_schema_Dictionary message = krpc_schema_Dictionary_init_default;
   message.entries.funcs.decode = &krpc_decode_callback_entry_dictionary_string_object;
   message.entries.arg = &state;
   KRPC_RETURN_ON_ERROR(krpc_decode_message_Dictionary(stream, &message));
+  if (state.skipped > 0) {
+    size_t needed = value->capacity + state.skipped;
+    krpc_free_dictionary_string_object(value);
+    return krpc_buffer_too_small(needed);
+  }
   return KRPC_OK;
 }
 
@@ -7098,18 +7162,22 @@ static inline bool krpc_encode_callback_list_KRPC_ClassInfo(
 
 static inline bool krpc_decode_callback_item_list_KRPC_ClassInfo(
   pb_istream_t * stream, const pb_field_t * field, void ** arg) {
-  typedef struct State { size_t capacity; krpc_list_KRPC_ClassInfo_t * value; } State;
+  typedef struct State { krpc_list_KRPC_ClassInfo_t * value; size_t skipped; } State;
   State * state = (State*)(*arg);
-  size_t i = state->value->size;
-  if (i == state->capacity) {
-    krpc_KRPC_ClassInfo_t * items = (krpc_KRPC_ClassInfo_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_ClassInfo_t));
-    if (items == NULL)
-      KRPC_CALLBACK_FAIL(NO_MEMORY, "Out of memory for a list_KRPC_ClassInfo");
-    state->value->items = items;
-    state->capacity += KRPC_ALLOC_BLOCK_SIZE;
+  krpc_list_KRPC_ClassInfo_t * value = state->value;
+  size_t i = value->size;
+  if (i == value->capacity) {
+    if (!value->owned && value->capacity > 0) {
+      state->skipped++;
+      return pb_read(stream, NULL, stream->bytes_left);
+    }
+    void * array = value->items;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_grow_array(&array, &value->capacity, &value->owned, sizeof(value->items[0])));
+    value->items = (krpc_KRPC_ClassInfo_t*)array;
   }
-  state->value->size++;
-  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_ClassInfo(stream, &state->value->items[i]));
+  memset(&value->items[i], 0, sizeof(value->items[i]));
+  value->size++;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_ClassInfo(stream, &value->items[i]));
   return true;
 }
 
@@ -7117,29 +7185,29 @@ static inline void krpc_free_list_KRPC_ClassInfo(krpc_list_KRPC_ClassInfo_t * va
   size_t i = 0;
   for (; i < value->size; i++)
     krpc_free_KRPC_ClassInfo(&value->items[i]);
-  krpc_free((void*)value->items);
-  value->items = NULL;
+  value->items = (krpc_KRPC_ClassInfo_t*)krpc_release_block(value->items, &value->capacity, &value->owned);
   value->size = 0;
 }
 
 static inline krpc_error_t krpc_decode_list_KRPC_ClassInfo(
   pb_istream_t * stream, krpc_list_KRPC_ClassInfo_t * value) {
-  typedef struct State { size_t capacity; krpc_list_KRPC_ClassInfo_t * value; } State;
-  State state = { value->size, value };
+  typedef struct State { krpc_list_KRPC_ClassInfo_t * value; size_t skipped; } State;
+  State state = { value, 0 };
   size_t i = 0;
   for (; i < value->size; i++)
     krpc_free_KRPC_ClassInfo(&value->items[i]);
   value->size = 0;
-  if (value->items == NULL) {
-    value->items = (krpc_KRPC_ClassInfo_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_ClassInfo_t));
-    if (value->items == NULL)
-      KRPC_FAIL(NO_MEMORY, "Out of memory for a list_KRPC_ClassInfo");
-    state.capacity = KRPC_ALLOC_BLOCK_SIZE;
-  }
+  if (value->capacity == 0)
+    value->items = NULL;
   krpc_schema_List message = krpc_schema_List_init_default;
   message.items.funcs.decode = &krpc_decode_callback_item_list_KRPC_ClassInfo;
   message.items.arg = &state;
   KRPC_RETURN_ON_ERROR(krpc_decode_message_List(stream, &message));
+  if (state.skipped > 0) {
+    size_t needed = value->capacity + state.skipped;
+    krpc_free_list_KRPC_ClassInfo(value);
+    return krpc_buffer_too_small(needed);
+  }
   return KRPC_OK;
 }
 
@@ -7196,18 +7264,22 @@ static inline bool krpc_encode_callback_list_KRPC_ProcedureInfo(
 
 static inline bool krpc_decode_callback_item_list_KRPC_ProcedureInfo(
   pb_istream_t * stream, const pb_field_t * field, void ** arg) {
-  typedef struct State { size_t capacity; krpc_list_KRPC_ProcedureInfo_t * value; } State;
+  typedef struct State { krpc_list_KRPC_ProcedureInfo_t * value; size_t skipped; } State;
   State * state = (State*)(*arg);
-  size_t i = state->value->size;
-  if (i == state->capacity) {
-    krpc_KRPC_ProcedureInfo_t * items = (krpc_KRPC_ProcedureInfo_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_ProcedureInfo_t));
-    if (items == NULL)
-      KRPC_CALLBACK_FAIL(NO_MEMORY, "Out of memory for a list_KRPC_ProcedureInfo");
-    state->value->items = items;
-    state->capacity += KRPC_ALLOC_BLOCK_SIZE;
+  krpc_list_KRPC_ProcedureInfo_t * value = state->value;
+  size_t i = value->size;
+  if (i == value->capacity) {
+    if (!value->owned && value->capacity > 0) {
+      state->skipped++;
+      return pb_read(stream, NULL, stream->bytes_left);
+    }
+    void * array = value->items;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_grow_array(&array, &value->capacity, &value->owned, sizeof(value->items[0])));
+    value->items = (krpc_KRPC_ProcedureInfo_t*)array;
   }
-  state->value->size++;
-  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_ProcedureInfo(stream, &state->value->items[i]));
+  memset(&value->items[i], 0, sizeof(value->items[i]));
+  value->size++;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_ProcedureInfo(stream, &value->items[i]));
   return true;
 }
 
@@ -7215,29 +7287,29 @@ static inline void krpc_free_list_KRPC_ProcedureInfo(krpc_list_KRPC_ProcedureInf
   size_t i = 0;
   for (; i < value->size; i++)
     krpc_free_KRPC_ProcedureInfo(&value->items[i]);
-  krpc_free((void*)value->items);
-  value->items = NULL;
+  value->items = (krpc_KRPC_ProcedureInfo_t*)krpc_release_block(value->items, &value->capacity, &value->owned);
   value->size = 0;
 }
 
 static inline krpc_error_t krpc_decode_list_KRPC_ProcedureInfo(
   pb_istream_t * stream, krpc_list_KRPC_ProcedureInfo_t * value) {
-  typedef struct State { size_t capacity; krpc_list_KRPC_ProcedureInfo_t * value; } State;
-  State state = { value->size, value };
+  typedef struct State { krpc_list_KRPC_ProcedureInfo_t * value; size_t skipped; } State;
+  State state = { value, 0 };
   size_t i = 0;
   for (; i < value->size; i++)
     krpc_free_KRPC_ProcedureInfo(&value->items[i]);
   value->size = 0;
-  if (value->items == NULL) {
-    value->items = (krpc_KRPC_ProcedureInfo_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_ProcedureInfo_t));
-    if (value->items == NULL)
-      KRPC_FAIL(NO_MEMORY, "Out of memory for a list_KRPC_ProcedureInfo");
-    state.capacity = KRPC_ALLOC_BLOCK_SIZE;
-  }
+  if (value->capacity == 0)
+    value->items = NULL;
   krpc_schema_List message = krpc_schema_List_init_default;
   message.items.funcs.decode = &krpc_decode_callback_item_list_KRPC_ProcedureInfo;
   message.items.arg = &state;
   KRPC_RETURN_ON_ERROR(krpc_decode_message_List(stream, &message));
+  if (state.skipped > 0) {
+    size_t needed = value->capacity + state.skipped;
+    krpc_free_list_KRPC_ProcedureInfo(value);
+    return krpc_buffer_too_small(needed);
+  }
   return KRPC_OK;
 }
 
@@ -7294,18 +7366,22 @@ static inline bool krpc_encode_callback_list_KRPC_PropertyInfo(
 
 static inline bool krpc_decode_callback_item_list_KRPC_PropertyInfo(
   pb_istream_t * stream, const pb_field_t * field, void ** arg) {
-  typedef struct State { size_t capacity; krpc_list_KRPC_PropertyInfo_t * value; } State;
+  typedef struct State { krpc_list_KRPC_PropertyInfo_t * value; size_t skipped; } State;
   State * state = (State*)(*arg);
-  size_t i = state->value->size;
-  if (i == state->capacity) {
-    krpc_KRPC_PropertyInfo_t * items = (krpc_KRPC_PropertyInfo_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_PropertyInfo_t));
-    if (items == NULL)
-      KRPC_CALLBACK_FAIL(NO_MEMORY, "Out of memory for a list_KRPC_PropertyInfo");
-    state->value->items = items;
-    state->capacity += KRPC_ALLOC_BLOCK_SIZE;
+  krpc_list_KRPC_PropertyInfo_t * value = state->value;
+  size_t i = value->size;
+  if (i == value->capacity) {
+    if (!value->owned && value->capacity > 0) {
+      state->skipped++;
+      return pb_read(stream, NULL, stream->bytes_left);
+    }
+    void * array = value->items;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_grow_array(&array, &value->capacity, &value->owned, sizeof(value->items[0])));
+    value->items = (krpc_KRPC_PropertyInfo_t*)array;
   }
-  state->value->size++;
-  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_PropertyInfo(stream, &state->value->items[i]));
+  memset(&value->items[i], 0, sizeof(value->items[i]));
+  value->size++;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_PropertyInfo(stream, &value->items[i]));
   return true;
 }
 
@@ -7313,29 +7389,29 @@ static inline void krpc_free_list_KRPC_PropertyInfo(krpc_list_KRPC_PropertyInfo_
   size_t i = 0;
   for (; i < value->size; i++)
     krpc_free_KRPC_PropertyInfo(&value->items[i]);
-  krpc_free((void*)value->items);
-  value->items = NULL;
+  value->items = (krpc_KRPC_PropertyInfo_t*)krpc_release_block(value->items, &value->capacity, &value->owned);
   value->size = 0;
 }
 
 static inline krpc_error_t krpc_decode_list_KRPC_PropertyInfo(
   pb_istream_t * stream, krpc_list_KRPC_PropertyInfo_t * value) {
-  typedef struct State { size_t capacity; krpc_list_KRPC_PropertyInfo_t * value; } State;
-  State state = { value->size, value };
+  typedef struct State { krpc_list_KRPC_PropertyInfo_t * value; size_t skipped; } State;
+  State state = { value, 0 };
   size_t i = 0;
   for (; i < value->size; i++)
     krpc_free_KRPC_PropertyInfo(&value->items[i]);
   value->size = 0;
-  if (value->items == NULL) {
-    value->items = (krpc_KRPC_PropertyInfo_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_PropertyInfo_t));
-    if (value->items == NULL)
-      KRPC_FAIL(NO_MEMORY, "Out of memory for a list_KRPC_PropertyInfo");
-    state.capacity = KRPC_ALLOC_BLOCK_SIZE;
-  }
+  if (value->capacity == 0)
+    value->items = NULL;
   krpc_schema_List message = krpc_schema_List_init_default;
   message.items.funcs.decode = &krpc_decode_callback_item_list_KRPC_PropertyInfo;
   message.items.arg = &state;
   KRPC_RETURN_ON_ERROR(krpc_decode_message_List(stream, &message));
+  if (state.skipped > 0) {
+    size_t needed = value->capacity + state.skipped;
+    krpc_free_list_KRPC_PropertyInfo(value);
+    return krpc_buffer_too_small(needed);
+  }
   return KRPC_OK;
 }
 
@@ -7639,18 +7715,22 @@ static inline bool krpc_encode_callback_list_KRPC_ParameterInfo(
 
 static inline bool krpc_decode_callback_item_list_KRPC_ParameterInfo(
   pb_istream_t * stream, const pb_field_t * field, void ** arg) {
-  typedef struct State { size_t capacity; krpc_list_KRPC_ParameterInfo_t * value; } State;
+  typedef struct State { krpc_list_KRPC_ParameterInfo_t * value; size_t skipped; } State;
   State * state = (State*)(*arg);
-  size_t i = state->value->size;
-  if (i == state->capacity) {
-    krpc_KRPC_ParameterInfo_t * items = (krpc_KRPC_ParameterInfo_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_ParameterInfo_t));
-    if (items == NULL)
-      KRPC_CALLBACK_FAIL(NO_MEMORY, "Out of memory for a list_KRPC_ParameterInfo");
-    state->value->items = items;
-    state->capacity += KRPC_ALLOC_BLOCK_SIZE;
+  krpc_list_KRPC_ParameterInfo_t * value = state->value;
+  size_t i = value->size;
+  if (i == value->capacity) {
+    if (!value->owned && value->capacity > 0) {
+      state->skipped++;
+      return pb_read(stream, NULL, stream->bytes_left);
+    }
+    void * array = value->items;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_grow_array(&array, &value->capacity, &value->owned, sizeof(value->items[0])));
+    value->items = (krpc_KRPC_ParameterInfo_t*)array;
   }
-  state->value->size++;
-  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_ParameterInfo(stream, &state->value->items[i]));
+  memset(&value->items[i], 0, sizeof(value->items[i]));
+  value->size++;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_ParameterInfo(stream, &value->items[i]));
   return true;
 }
 
@@ -7658,29 +7738,29 @@ static inline void krpc_free_list_KRPC_ParameterInfo(krpc_list_KRPC_ParameterInf
   size_t i = 0;
   for (; i < value->size; i++)
     krpc_free_KRPC_ParameterInfo(&value->items[i]);
-  krpc_free((void*)value->items);
-  value->items = NULL;
+  value->items = (krpc_KRPC_ParameterInfo_t*)krpc_release_block(value->items, &value->capacity, &value->owned);
   value->size = 0;
 }
 
 static inline krpc_error_t krpc_decode_list_KRPC_ParameterInfo(
   pb_istream_t * stream, krpc_list_KRPC_ParameterInfo_t * value) {
-  typedef struct State { size_t capacity; krpc_list_KRPC_ParameterInfo_t * value; } State;
-  State state = { value->size, value };
+  typedef struct State { krpc_list_KRPC_ParameterInfo_t * value; size_t skipped; } State;
+  State state = { value, 0 };
   size_t i = 0;
   for (; i < value->size; i++)
     krpc_free_KRPC_ParameterInfo(&value->items[i]);
   value->size = 0;
-  if (value->items == NULL) {
-    value->items = (krpc_KRPC_ParameterInfo_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_ParameterInfo_t));
-    if (value->items == NULL)
-      KRPC_FAIL(NO_MEMORY, "Out of memory for a list_KRPC_ParameterInfo");
-    state.capacity = KRPC_ALLOC_BLOCK_SIZE;
-  }
+  if (value->capacity == 0)
+    value->items = NULL;
   krpc_schema_List message = krpc_schema_List_init_default;
   message.items.funcs.decode = &krpc_decode_callback_item_list_KRPC_ParameterInfo;
   message.items.arg = &state;
   KRPC_RETURN_ON_ERROR(krpc_decode_message_List(stream, &message));
+  if (state.skipped > 0) {
+    size_t needed = value->capacity + state.skipped;
+    krpc_free_list_KRPC_ParameterInfo(value);
+    return krpc_buffer_too_small(needed);
+  }
   return KRPC_OK;
 }
 
@@ -8310,18 +8390,22 @@ static inline bool krpc_encode_callback_list_KRPC_ClientInfo(
 
 static inline bool krpc_decode_callback_item_list_KRPC_ClientInfo(
   pb_istream_t * stream, const pb_field_t * field, void ** arg) {
-  typedef struct State { size_t capacity; krpc_list_KRPC_ClientInfo_t * value; } State;
+  typedef struct State { krpc_list_KRPC_ClientInfo_t * value; size_t skipped; } State;
   State * state = (State*)(*arg);
-  size_t i = state->value->size;
-  if (i == state->capacity) {
-    krpc_KRPC_ClientInfo_t * items = (krpc_KRPC_ClientInfo_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_ClientInfo_t));
-    if (items == NULL)
-      KRPC_CALLBACK_FAIL(NO_MEMORY, "Out of memory for a list_KRPC_ClientInfo");
-    state->value->items = items;
-    state->capacity += KRPC_ALLOC_BLOCK_SIZE;
+  krpc_list_KRPC_ClientInfo_t * value = state->value;
+  size_t i = value->size;
+  if (i == value->capacity) {
+    if (!value->owned && value->capacity > 0) {
+      state->skipped++;
+      return pb_read(stream, NULL, stream->bytes_left);
+    }
+    void * array = value->items;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_grow_array(&array, &value->capacity, &value->owned, sizeof(value->items[0])));
+    value->items = (krpc_KRPC_ClientInfo_t*)array;
   }
-  state->value->size++;
-  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_ClientInfo(stream, &state->value->items[i]));
+  memset(&value->items[i], 0, sizeof(value->items[i]));
+  value->size++;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_ClientInfo(stream, &value->items[i]));
   return true;
 }
 
@@ -8329,29 +8413,29 @@ static inline void krpc_free_list_KRPC_ClientInfo(krpc_list_KRPC_ClientInfo_t * 
   size_t i = 0;
   for (; i < value->size; i++)
     krpc_free_KRPC_ClientInfo(&value->items[i]);
-  krpc_free((void*)value->items);
-  value->items = NULL;
+  value->items = (krpc_KRPC_ClientInfo_t*)krpc_release_block(value->items, &value->capacity, &value->owned);
   value->size = 0;
 }
 
 static inline krpc_error_t krpc_decode_list_KRPC_ClientInfo(
   pb_istream_t * stream, krpc_list_KRPC_ClientInfo_t * value) {
-  typedef struct State { size_t capacity; krpc_list_KRPC_ClientInfo_t * value; } State;
-  State state = { value->size, value };
+  typedef struct State { krpc_list_KRPC_ClientInfo_t * value; size_t skipped; } State;
+  State state = { value, 0 };
   size_t i = 0;
   for (; i < value->size; i++)
     krpc_free_KRPC_ClientInfo(&value->items[i]);
   value->size = 0;
-  if (value->items == NULL) {
-    value->items = (krpc_KRPC_ClientInfo_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_ClientInfo_t));
-    if (value->items == NULL)
-      KRPC_FAIL(NO_MEMORY, "Out of memory for a list_KRPC_ClientInfo");
-    state.capacity = KRPC_ALLOC_BLOCK_SIZE;
-  }
+  if (value->capacity == 0)
+    value->items = NULL;
   krpc_schema_List message = krpc_schema_List_init_default;
   message.items.funcs.decode = &krpc_decode_callback_item_list_KRPC_ClientInfo;
   message.items.arg = &state;
   KRPC_RETURN_ON_ERROR(krpc_decode_message_List(stream, &message));
+  if (state.skipped > 0) {
+    size_t needed = value->capacity + state.skipped;
+    krpc_free_list_KRPC_ClientInfo(value);
+    return krpc_buffer_too_small(needed);
+  }
   return KRPC_OK;
 }
 
@@ -8519,18 +8603,22 @@ static inline bool krpc_encode_callback_list_KRPC_EnumerationInfo(
 
 static inline bool krpc_decode_callback_item_list_KRPC_EnumerationInfo(
   pb_istream_t * stream, const pb_field_t * field, void ** arg) {
-  typedef struct State { size_t capacity; krpc_list_KRPC_EnumerationInfo_t * value; } State;
+  typedef struct State { krpc_list_KRPC_EnumerationInfo_t * value; size_t skipped; } State;
   State * state = (State*)(*arg);
-  size_t i = state->value->size;
-  if (i == state->capacity) {
-    krpc_KRPC_EnumerationInfo_t * items = (krpc_KRPC_EnumerationInfo_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_EnumerationInfo_t));
-    if (items == NULL)
-      KRPC_CALLBACK_FAIL(NO_MEMORY, "Out of memory for a list_KRPC_EnumerationInfo");
-    state->value->items = items;
-    state->capacity += KRPC_ALLOC_BLOCK_SIZE;
+  krpc_list_KRPC_EnumerationInfo_t * value = state->value;
+  size_t i = value->size;
+  if (i == value->capacity) {
+    if (!value->owned && value->capacity > 0) {
+      state->skipped++;
+      return pb_read(stream, NULL, stream->bytes_left);
+    }
+    void * array = value->items;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_grow_array(&array, &value->capacity, &value->owned, sizeof(value->items[0])));
+    value->items = (krpc_KRPC_EnumerationInfo_t*)array;
   }
-  state->value->size++;
-  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_EnumerationInfo(stream, &state->value->items[i]));
+  memset(&value->items[i], 0, sizeof(value->items[i]));
+  value->size++;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_EnumerationInfo(stream, &value->items[i]));
   return true;
 }
 
@@ -8538,29 +8626,29 @@ static inline void krpc_free_list_KRPC_EnumerationInfo(krpc_list_KRPC_Enumeratio
   size_t i = 0;
   for (; i < value->size; i++)
     krpc_free_KRPC_EnumerationInfo(&value->items[i]);
-  krpc_free((void*)value->items);
-  value->items = NULL;
+  value->items = (krpc_KRPC_EnumerationInfo_t*)krpc_release_block(value->items, &value->capacity, &value->owned);
   value->size = 0;
 }
 
 static inline krpc_error_t krpc_decode_list_KRPC_EnumerationInfo(
   pb_istream_t * stream, krpc_list_KRPC_EnumerationInfo_t * value) {
-  typedef struct State { size_t capacity; krpc_list_KRPC_EnumerationInfo_t * value; } State;
-  State state = { value->size, value };
+  typedef struct State { krpc_list_KRPC_EnumerationInfo_t * value; size_t skipped; } State;
+  State state = { value, 0 };
   size_t i = 0;
   for (; i < value->size; i++)
     krpc_free_KRPC_EnumerationInfo(&value->items[i]);
   value->size = 0;
-  if (value->items == NULL) {
-    value->items = (krpc_KRPC_EnumerationInfo_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_EnumerationInfo_t));
-    if (value->items == NULL)
-      KRPC_FAIL(NO_MEMORY, "Out of memory for a list_KRPC_EnumerationInfo");
-    state.capacity = KRPC_ALLOC_BLOCK_SIZE;
-  }
+  if (value->capacity == 0)
+    value->items = NULL;
   krpc_schema_List message = krpc_schema_List_init_default;
   message.items.funcs.decode = &krpc_decode_callback_item_list_KRPC_EnumerationInfo;
   message.items.arg = &state;
   KRPC_RETURN_ON_ERROR(krpc_decode_message_List(stream, &message));
+  if (state.skipped > 0) {
+    size_t needed = value->capacity + state.skipped;
+    krpc_free_list_KRPC_EnumerationInfo(value);
+    return krpc_buffer_too_small(needed);
+  }
   return KRPC_OK;
 }
 
@@ -8617,18 +8705,22 @@ static inline bool krpc_encode_callback_list_KRPC_EnumerationValueInfo(
 
 static inline bool krpc_decode_callback_item_list_KRPC_EnumerationValueInfo(
   pb_istream_t * stream, const pb_field_t * field, void ** arg) {
-  typedef struct State { size_t capacity; krpc_list_KRPC_EnumerationValueInfo_t * value; } State;
+  typedef struct State { krpc_list_KRPC_EnumerationValueInfo_t * value; size_t skipped; } State;
   State * state = (State*)(*arg);
-  size_t i = state->value->size;
-  if (i == state->capacity) {
-    krpc_KRPC_EnumerationValueInfo_t * items = (krpc_KRPC_EnumerationValueInfo_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_EnumerationValueInfo_t));
-    if (items == NULL)
-      KRPC_CALLBACK_FAIL(NO_MEMORY, "Out of memory for a list_KRPC_EnumerationValueInfo");
-    state->value->items = items;
-    state->capacity += KRPC_ALLOC_BLOCK_SIZE;
+  krpc_list_KRPC_EnumerationValueInfo_t * value = state->value;
+  size_t i = value->size;
+  if (i == value->capacity) {
+    if (!value->owned && value->capacity > 0) {
+      state->skipped++;
+      return pb_read(stream, NULL, stream->bytes_left);
+    }
+    void * array = value->items;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_grow_array(&array, &value->capacity, &value->owned, sizeof(value->items[0])));
+    value->items = (krpc_KRPC_EnumerationValueInfo_t*)array;
   }
-  state->value->size++;
-  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_EnumerationValueInfo(stream, &state->value->items[i]));
+  memset(&value->items[i], 0, sizeof(value->items[i]));
+  value->size++;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_EnumerationValueInfo(stream, &value->items[i]));
   return true;
 }
 
@@ -8636,29 +8728,29 @@ static inline void krpc_free_list_KRPC_EnumerationValueInfo(krpc_list_KRPC_Enume
   size_t i = 0;
   for (; i < value->size; i++)
     krpc_free_KRPC_EnumerationValueInfo(&value->items[i]);
-  krpc_free((void*)value->items);
-  value->items = NULL;
+  value->items = (krpc_KRPC_EnumerationValueInfo_t*)krpc_release_block(value->items, &value->capacity, &value->owned);
   value->size = 0;
 }
 
 static inline krpc_error_t krpc_decode_list_KRPC_EnumerationValueInfo(
   pb_istream_t * stream, krpc_list_KRPC_EnumerationValueInfo_t * value) {
-  typedef struct State { size_t capacity; krpc_list_KRPC_EnumerationValueInfo_t * value; } State;
-  State state = { value->size, value };
+  typedef struct State { krpc_list_KRPC_EnumerationValueInfo_t * value; size_t skipped; } State;
+  State state = { value, 0 };
   size_t i = 0;
   for (; i < value->size; i++)
     krpc_free_KRPC_EnumerationValueInfo(&value->items[i]);
   value->size = 0;
-  if (value->items == NULL) {
-    value->items = (krpc_KRPC_EnumerationValueInfo_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_EnumerationValueInfo_t));
-    if (value->items == NULL)
-      KRPC_FAIL(NO_MEMORY, "Out of memory for a list_KRPC_EnumerationValueInfo");
-    state.capacity = KRPC_ALLOC_BLOCK_SIZE;
-  }
+  if (value->capacity == 0)
+    value->items = NULL;
   krpc_schema_List message = krpc_schema_List_init_default;
   message.items.funcs.decode = &krpc_decode_callback_item_list_KRPC_EnumerationValueInfo;
   message.items.arg = &state;
   KRPC_RETURN_ON_ERROR(krpc_decode_message_List(stream, &message));
+  if (state.skipped > 0) {
+    size_t needed = value->capacity + state.skipped;
+    krpc_free_list_KRPC_EnumerationValueInfo(value);
+    return krpc_buffer_too_small(needed);
+  }
   return KRPC_OK;
 }
 
@@ -9015,18 +9107,22 @@ static inline bool krpc_encode_callback_list_KRPC_ExceptionInfo(
 
 static inline bool krpc_decode_callback_item_list_KRPC_ExceptionInfo(
   pb_istream_t * stream, const pb_field_t * field, void ** arg) {
-  typedef struct State { size_t capacity; krpc_list_KRPC_ExceptionInfo_t * value; } State;
+  typedef struct State { krpc_list_KRPC_ExceptionInfo_t * value; size_t skipped; } State;
   State * state = (State*)(*arg);
-  size_t i = state->value->size;
-  if (i == state->capacity) {
-    krpc_KRPC_ExceptionInfo_t * items = (krpc_KRPC_ExceptionInfo_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_ExceptionInfo_t));
-    if (items == NULL)
-      KRPC_CALLBACK_FAIL(NO_MEMORY, "Out of memory for a list_KRPC_ExceptionInfo");
-    state->value->items = items;
-    state->capacity += KRPC_ALLOC_BLOCK_SIZE;
+  krpc_list_KRPC_ExceptionInfo_t * value = state->value;
+  size_t i = value->size;
+  if (i == value->capacity) {
+    if (!value->owned && value->capacity > 0) {
+      state->skipped++;
+      return pb_read(stream, NULL, stream->bytes_left);
+    }
+    void * array = value->items;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_grow_array(&array, &value->capacity, &value->owned, sizeof(value->items[0])));
+    value->items = (krpc_KRPC_ExceptionInfo_t*)array;
   }
-  state->value->size++;
-  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_ExceptionInfo(stream, &state->value->items[i]));
+  memset(&value->items[i], 0, sizeof(value->items[i]));
+  value->size++;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_ExceptionInfo(stream, &value->items[i]));
   return true;
 }
 
@@ -9034,29 +9130,29 @@ static inline void krpc_free_list_KRPC_ExceptionInfo(krpc_list_KRPC_ExceptionInf
   size_t i = 0;
   for (; i < value->size; i++)
     krpc_free_KRPC_ExceptionInfo(&value->items[i]);
-  krpc_free((void*)value->items);
-  value->items = NULL;
+  value->items = (krpc_KRPC_ExceptionInfo_t*)krpc_release_block(value->items, &value->capacity, &value->owned);
   value->size = 0;
 }
 
 static inline krpc_error_t krpc_decode_list_KRPC_ExceptionInfo(
   pb_istream_t * stream, krpc_list_KRPC_ExceptionInfo_t * value) {
-  typedef struct State { size_t capacity; krpc_list_KRPC_ExceptionInfo_t * value; } State;
-  State state = { value->size, value };
+  typedef struct State { krpc_list_KRPC_ExceptionInfo_t * value; size_t skipped; } State;
+  State state = { value, 0 };
   size_t i = 0;
   for (; i < value->size; i++)
     krpc_free_KRPC_ExceptionInfo(&value->items[i]);
   value->size = 0;
-  if (value->items == NULL) {
-    value->items = (krpc_KRPC_ExceptionInfo_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_ExceptionInfo_t));
-    if (value->items == NULL)
-      KRPC_FAIL(NO_MEMORY, "Out of memory for a list_KRPC_ExceptionInfo");
-    state.capacity = KRPC_ALLOC_BLOCK_SIZE;
-  }
+  if (value->capacity == 0)
+    value->items = NULL;
   krpc_schema_List message = krpc_schema_List_init_default;
   message.items.funcs.decode = &krpc_decode_callback_item_list_KRPC_ExceptionInfo;
   message.items.arg = &state;
   KRPC_RETURN_ON_ERROR(krpc_decode_message_List(stream, &message));
+  if (state.skipped > 0) {
+    size_t needed = value->capacity + state.skipped;
+    krpc_free_list_KRPC_ExceptionInfo(value);
+    return krpc_buffer_too_small(needed);
+  }
   return KRPC_OK;
 }
 
@@ -9263,18 +9359,22 @@ static inline bool krpc_encode_callback_list_KRPC_ServiceInfo(
 
 static inline bool krpc_decode_callback_item_list_KRPC_ServiceInfo(
   pb_istream_t * stream, const pb_field_t * field, void ** arg) {
-  typedef struct State { size_t capacity; krpc_list_KRPC_ServiceInfo_t * value; } State;
+  typedef struct State { krpc_list_KRPC_ServiceInfo_t * value; size_t skipped; } State;
   State * state = (State*)(*arg);
-  size_t i = state->value->size;
-  if (i == state->capacity) {
-    krpc_KRPC_ServiceInfo_t * items = (krpc_KRPC_ServiceInfo_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_ServiceInfo_t));
-    if (items == NULL)
-      KRPC_CALLBACK_FAIL(NO_MEMORY, "Out of memory for a list_KRPC_ServiceInfo");
-    state->value->items = items;
-    state->capacity += KRPC_ALLOC_BLOCK_SIZE;
+  krpc_list_KRPC_ServiceInfo_t * value = state->value;
+  size_t i = value->size;
+  if (i == value->capacity) {
+    if (!value->owned && value->capacity > 0) {
+      state->skipped++;
+      return pb_read(stream, NULL, stream->bytes_left);
+    }
+    void * array = value->items;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_grow_array(&array, &value->capacity, &value->owned, sizeof(value->items[0])));
+    value->items = (krpc_KRPC_ServiceInfo_t*)array;
   }
-  state->value->size++;
-  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_ServiceInfo(stream, &state->value->items[i]));
+  memset(&value->items[i], 0, sizeof(value->items[i]));
+  value->size++;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_ServiceInfo(stream, &value->items[i]));
   return true;
 }
 
@@ -9282,29 +9382,29 @@ static inline void krpc_free_list_KRPC_ServiceInfo(krpc_list_KRPC_ServiceInfo_t 
   size_t i = 0;
   for (; i < value->size; i++)
     krpc_free_KRPC_ServiceInfo(&value->items[i]);
-  krpc_free((void*)value->items);
-  value->items = NULL;
+  value->items = (krpc_KRPC_ServiceInfo_t*)krpc_release_block(value->items, &value->capacity, &value->owned);
   value->size = 0;
 }
 
 static inline krpc_error_t krpc_decode_list_KRPC_ServiceInfo(
   pb_istream_t * stream, krpc_list_KRPC_ServiceInfo_t * value) {
-  typedef struct State { size_t capacity; krpc_list_KRPC_ServiceInfo_t * value; } State;
-  State state = { value->size, value };
+  typedef struct State { krpc_list_KRPC_ServiceInfo_t * value; size_t skipped; } State;
+  State state = { value, 0 };
   size_t i = 0;
   for (; i < value->size; i++)
     krpc_free_KRPC_ServiceInfo(&value->items[i]);
   value->size = 0;
-  if (value->items == NULL) {
-    value->items = (krpc_KRPC_ServiceInfo_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_ServiceInfo_t));
-    if (value->items == NULL)
-      KRPC_FAIL(NO_MEMORY, "Out of memory for a list_KRPC_ServiceInfo");
-    state.capacity = KRPC_ALLOC_BLOCK_SIZE;
-  }
+  if (value->capacity == 0)
+    value->items = NULL;
   krpc_schema_List message = krpc_schema_List_init_default;
   message.items.funcs.decode = &krpc_decode_callback_item_list_KRPC_ServiceInfo;
   message.items.arg = &state;
   KRPC_RETURN_ON_ERROR(krpc_decode_message_List(stream, &message));
+  if (state.skipped > 0) {
+    size_t needed = value->capacity + state.skipped;
+    krpc_free_list_KRPC_ServiceInfo(value);
+    return krpc_buffer_too_small(needed);
+  }
   return KRPC_OK;
 }
 
@@ -9361,18 +9461,22 @@ static inline bool krpc_encode_callback_list_KRPC_StructInfo(
 
 static inline bool krpc_decode_callback_item_list_KRPC_StructInfo(
   pb_istream_t * stream, const pb_field_t * field, void ** arg) {
-  typedef struct State { size_t capacity; krpc_list_KRPC_StructInfo_t * value; } State;
+  typedef struct State { krpc_list_KRPC_StructInfo_t * value; size_t skipped; } State;
   State * state = (State*)(*arg);
-  size_t i = state->value->size;
-  if (i == state->capacity) {
-    krpc_KRPC_StructInfo_t * items = (krpc_KRPC_StructInfo_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_StructInfo_t));
-    if (items == NULL)
-      KRPC_CALLBACK_FAIL(NO_MEMORY, "Out of memory for a list_KRPC_StructInfo");
-    state->value->items = items;
-    state->capacity += KRPC_ALLOC_BLOCK_SIZE;
+  krpc_list_KRPC_StructInfo_t * value = state->value;
+  size_t i = value->size;
+  if (i == value->capacity) {
+    if (!value->owned && value->capacity > 0) {
+      state->skipped++;
+      return pb_read(stream, NULL, stream->bytes_left);
+    }
+    void * array = value->items;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_grow_array(&array, &value->capacity, &value->owned, sizeof(value->items[0])));
+    value->items = (krpc_KRPC_StructInfo_t*)array;
   }
-  state->value->size++;
-  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_StructInfo(stream, &state->value->items[i]));
+  memset(&value->items[i], 0, sizeof(value->items[i]));
+  value->size++;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_StructInfo(stream, &value->items[i]));
   return true;
 }
 
@@ -9380,29 +9484,29 @@ static inline void krpc_free_list_KRPC_StructInfo(krpc_list_KRPC_StructInfo_t * 
   size_t i = 0;
   for (; i < value->size; i++)
     krpc_free_KRPC_StructInfo(&value->items[i]);
-  krpc_free((void*)value->items);
-  value->items = NULL;
+  value->items = (krpc_KRPC_StructInfo_t*)krpc_release_block(value->items, &value->capacity, &value->owned);
   value->size = 0;
 }
 
 static inline krpc_error_t krpc_decode_list_KRPC_StructInfo(
   pb_istream_t * stream, krpc_list_KRPC_StructInfo_t * value) {
-  typedef struct State { size_t capacity; krpc_list_KRPC_StructInfo_t * value; } State;
-  State state = { value->size, value };
+  typedef struct State { krpc_list_KRPC_StructInfo_t * value; size_t skipped; } State;
+  State state = { value, 0 };
   size_t i = 0;
   for (; i < value->size; i++)
     krpc_free_KRPC_StructInfo(&value->items[i]);
   value->size = 0;
-  if (value->items == NULL) {
-    value->items = (krpc_KRPC_StructInfo_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_StructInfo_t));
-    if (value->items == NULL)
-      KRPC_FAIL(NO_MEMORY, "Out of memory for a list_KRPC_StructInfo");
-    state.capacity = KRPC_ALLOC_BLOCK_SIZE;
-  }
+  if (value->capacity == 0)
+    value->items = NULL;
   krpc_schema_List message = krpc_schema_List_init_default;
   message.items.funcs.decode = &krpc_decode_callback_item_list_KRPC_StructInfo;
   message.items.arg = &state;
   KRPC_RETURN_ON_ERROR(krpc_decode_message_List(stream, &message));
+  if (state.skipped > 0) {
+    size_t needed = value->capacity + state.skipped;
+    krpc_free_list_KRPC_StructInfo(value);
+    return krpc_buffer_too_small(needed);
+  }
   return KRPC_OK;
 }
 
@@ -9674,18 +9778,22 @@ static inline bool krpc_encode_callback_list_KRPC_StructFieldInfo(
 
 static inline bool krpc_decode_callback_item_list_KRPC_StructFieldInfo(
   pb_istream_t * stream, const pb_field_t * field, void ** arg) {
-  typedef struct State { size_t capacity; krpc_list_KRPC_StructFieldInfo_t * value; } State;
+  typedef struct State { krpc_list_KRPC_StructFieldInfo_t * value; size_t skipped; } State;
   State * state = (State*)(*arg);
-  size_t i = state->value->size;
-  if (i == state->capacity) {
-    krpc_KRPC_StructFieldInfo_t * items = (krpc_KRPC_StructFieldInfo_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_StructFieldInfo_t));
-    if (items == NULL)
-      KRPC_CALLBACK_FAIL(NO_MEMORY, "Out of memory for a list_KRPC_StructFieldInfo");
-    state->value->items = items;
-    state->capacity += KRPC_ALLOC_BLOCK_SIZE;
+  krpc_list_KRPC_StructFieldInfo_t * value = state->value;
+  size_t i = value->size;
+  if (i == value->capacity) {
+    if (!value->owned && value->capacity > 0) {
+      state->skipped++;
+      return pb_read(stream, NULL, stream->bytes_left);
+    }
+    void * array = value->items;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_grow_array(&array, &value->capacity, &value->owned, sizeof(value->items[0])));
+    value->items = (krpc_KRPC_StructFieldInfo_t*)array;
   }
-  state->value->size++;
-  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_StructFieldInfo(stream, &state->value->items[i]));
+  memset(&value->items[i], 0, sizeof(value->items[i]));
+  value->size++;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_KRPC_StructFieldInfo(stream, &value->items[i]));
   return true;
 }
 
@@ -9693,29 +9801,29 @@ static inline void krpc_free_list_KRPC_StructFieldInfo(krpc_list_KRPC_StructFiel
   size_t i = 0;
   for (; i < value->size; i++)
     krpc_free_KRPC_StructFieldInfo(&value->items[i]);
-  krpc_free((void*)value->items);
-  value->items = NULL;
+  value->items = (krpc_KRPC_StructFieldInfo_t*)krpc_release_block(value->items, &value->capacity, &value->owned);
   value->size = 0;
 }
 
 static inline krpc_error_t krpc_decode_list_KRPC_StructFieldInfo(
   pb_istream_t * stream, krpc_list_KRPC_StructFieldInfo_t * value) {
-  typedef struct State { size_t capacity; krpc_list_KRPC_StructFieldInfo_t * value; } State;
-  State state = { value->size, value };
+  typedef struct State { krpc_list_KRPC_StructFieldInfo_t * value; size_t skipped; } State;
+  State state = { value, 0 };
   size_t i = 0;
   for (; i < value->size; i++)
     krpc_free_KRPC_StructFieldInfo(&value->items[i]);
   value->size = 0;
-  if (value->items == NULL) {
-    value->items = (krpc_KRPC_StructFieldInfo_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_KRPC_StructFieldInfo_t));
-    if (value->items == NULL)
-      KRPC_FAIL(NO_MEMORY, "Out of memory for a list_KRPC_StructFieldInfo");
-    state.capacity = KRPC_ALLOC_BLOCK_SIZE;
-  }
+  if (value->capacity == 0)
+    value->items = NULL;
   krpc_schema_List message = krpc_schema_List_init_default;
   message.items.funcs.decode = &krpc_decode_callback_item_list_KRPC_StructFieldInfo;
   message.items.arg = &state;
   KRPC_RETURN_ON_ERROR(krpc_decode_message_List(stream, &message));
+  if (state.skipped > 0) {
+    size_t needed = value->capacity + state.skipped;
+    krpc_free_list_KRPC_StructFieldInfo(value);
+    return krpc_buffer_too_small(needed);
+  }
   return KRPC_OK;
 }
 
@@ -10059,42 +10167,46 @@ static inline bool krpc_encode_callback_list_object(
 
 static inline bool krpc_decode_callback_item_list_object(
   pb_istream_t * stream, const pb_field_t * field, void ** arg) {
-  typedef struct State { size_t capacity; krpc_list_object_t * value; } State;
+  typedef struct State { krpc_list_object_t * value; size_t skipped; } State;
   State * state = (State*)(*arg);
-  size_t i = state->value->size;
-  if (i == state->capacity) {
-    krpc_object_t * items = (krpc_object_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_object_t));
-    if (items == NULL)
-      KRPC_CALLBACK_FAIL(NO_MEMORY, "Out of memory for a list_object");
-    state->value->items = items;
-    state->capacity += KRPC_ALLOC_BLOCK_SIZE;
+  krpc_list_object_t * value = state->value;
+  size_t i = value->size;
+  if (i == value->capacity) {
+    if (!value->owned && value->capacity > 0) {
+      state->skipped++;
+      return pb_read(stream, NULL, stream->bytes_left);
+    }
+    void * array = value->items;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_grow_array(&array, &value->capacity, &value->owned, sizeof(value->items[0])));
+    value->items = (krpc_object_t*)array;
   }
-  state->value->size++;
-  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_object(stream, &state->value->items[i]));
+  memset(&value->items[i], 0, sizeof(value->items[i]));
+  value->size++;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_object(stream, &value->items[i]));
   return true;
 }
 
 static inline void krpc_free_list_object(krpc_list_object_t * value) {
-  krpc_free((void*)value->items);
-  value->items = NULL;
+  value->items = (krpc_object_t*)krpc_release_block(value->items, &value->capacity, &value->owned);
   value->size = 0;
 }
 
 static inline krpc_error_t krpc_decode_list_object(
   pb_istream_t * stream, krpc_list_object_t * value) {
-  typedef struct State { size_t capacity; krpc_list_object_t * value; } State;
-  State state = { value->size, value };
+  typedef struct State { krpc_list_object_t * value; size_t skipped; } State;
+  State state = { value, 0 };
   value->size = 0;
-  if (value->items == NULL) {
-    value->items = (krpc_object_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_object_t));
-    if (value->items == NULL)
-      KRPC_FAIL(NO_MEMORY, "Out of memory for a list_object");
-    state.capacity = KRPC_ALLOC_BLOCK_SIZE;
-  }
+  if (value->capacity == 0)
+    value->items = NULL;
   krpc_schema_List message = krpc_schema_List_init_default;
   message.items.funcs.decode = &krpc_decode_callback_item_list_object;
   message.items.arg = &state;
   KRPC_RETURN_ON_ERROR(krpc_decode_message_List(stream, &message));
+  if (state.skipped > 0) {
+    size_t needed = value->capacity + state.skipped;
+    krpc_free_list_object(value);
+    return krpc_buffer_too_small(needed);
+  }
   return KRPC_OK;
 }
 
@@ -10151,18 +10263,22 @@ static inline bool krpc_encode_callback_list_list_object(
 
 static inline bool krpc_decode_callback_item_list_list_object(
   pb_istream_t * stream, const pb_field_t * field, void ** arg) {
-  typedef struct State { size_t capacity; krpc_list_list_object_t * value; } State;
+  typedef struct State { krpc_list_list_object_t * value; size_t skipped; } State;
   State * state = (State*)(*arg);
-  size_t i = state->value->size;
-  if (i == state->capacity) {
-    krpc_list_object_t * items = (krpc_list_object_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_list_object_t));
-    if (items == NULL)
-      KRPC_CALLBACK_FAIL(NO_MEMORY, "Out of memory for a list_list_object");
-    state->value->items = items;
-    state->capacity += KRPC_ALLOC_BLOCK_SIZE;
+  krpc_list_list_object_t * value = state->value;
+  size_t i = value->size;
+  if (i == value->capacity) {
+    if (!value->owned && value->capacity > 0) {
+      state->skipped++;
+      return pb_read(stream, NULL, stream->bytes_left);
+    }
+    void * array = value->items;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_grow_array(&array, &value->capacity, &value->owned, sizeof(value->items[0])));
+    value->items = (krpc_list_object_t*)array;
   }
-  state->value->size++;
-  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_list_object(stream, &state->value->items[i]));
+  memset(&value->items[i], 0, sizeof(value->items[i]));
+  value->size++;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_list_object(stream, &value->items[i]));
   return true;
 }
 
@@ -10170,29 +10286,29 @@ static inline void krpc_free_list_list_object(krpc_list_list_object_t * value) {
   size_t i = 0;
   for (; i < value->size; i++)
     krpc_free_list_object(&value->items[i]);
-  krpc_free((void*)value->items);
-  value->items = NULL;
+  value->items = (krpc_list_object_t*)krpc_release_block(value->items, &value->capacity, &value->owned);
   value->size = 0;
 }
 
 static inline krpc_error_t krpc_decode_list_list_object(
   pb_istream_t * stream, krpc_list_list_object_t * value) {
-  typedef struct State { size_t capacity; krpc_list_list_object_t * value; } State;
-  State state = { value->size, value };
+  typedef struct State { krpc_list_list_object_t * value; size_t skipped; } State;
+  State state = { value, 0 };
   size_t i = 0;
   for (; i < value->size; i++)
     krpc_free_list_object(&value->items[i]);
   value->size = 0;
-  if (value->items == NULL) {
-    value->items = (krpc_list_object_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_list_object_t));
-    if (value->items == NULL)
-      KRPC_FAIL(NO_MEMORY, "Out of memory for a list_list_object");
-    state.capacity = KRPC_ALLOC_BLOCK_SIZE;
-  }
+  if (value->capacity == 0)
+    value->items = NULL;
   krpc_schema_List message = krpc_schema_List_init_default;
   message.items.funcs.decode = &krpc_decode_callback_item_list_list_object;
   message.items.arg = &state;
   KRPC_RETURN_ON_ERROR(krpc_decode_message_List(stream, &message));
+  if (state.skipped > 0) {
+    size_t needed = value->capacity + state.skipped;
+    krpc_free_list_list_object(value);
+    return krpc_buffer_too_small(needed);
+  }
   return KRPC_OK;
 }
 
@@ -10307,18 +10423,22 @@ static inline bool krpc_encode_callback_list_nullable_bytes(
 
 static inline bool krpc_decode_callback_item_list_nullable_bytes(
   pb_istream_t * stream, const pb_field_t * field, void ** arg) {
-  typedef struct State { size_t capacity; krpc_list_nullable_bytes_t * value; } State;
+  typedef struct State { krpc_list_nullable_bytes_t * value; size_t skipped; } State;
   State * state = (State*)(*arg);
-  size_t i = state->value->size;
-  if (i == state->capacity) {
-    krpc_nullable_bytes_t * items = (krpc_nullable_bytes_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_nullable_bytes_t));
-    if (items == NULL)
-      KRPC_CALLBACK_FAIL(NO_MEMORY, "Out of memory for a list_nullable_bytes");
-    state->value->items = items;
-    state->capacity += KRPC_ALLOC_BLOCK_SIZE;
+  krpc_list_nullable_bytes_t * value = state->value;
+  size_t i = value->size;
+  if (i == value->capacity) {
+    if (!value->owned && value->capacity > 0) {
+      state->skipped++;
+      return pb_read(stream, NULL, stream->bytes_left);
+    }
+    void * array = value->items;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_grow_array(&array, &value->capacity, &value->owned, sizeof(value->items[0])));
+    value->items = (krpc_nullable_bytes_t*)array;
   }
-  state->value->size++;
-  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_nullable_bytes(stream, &state->value->items[i]));
+  memset(&value->items[i], 0, sizeof(value->items[i]));
+  value->size++;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_nullable_bytes(stream, &value->items[i]));
   return true;
 }
 
@@ -10326,29 +10446,29 @@ static inline void krpc_free_list_nullable_bytes(krpc_list_nullable_bytes_t * va
   size_t i = 0;
   for (; i < value->size; i++)
     krpc_free_nullable_bytes(&value->items[i]);
-  krpc_free((void*)value->items);
-  value->items = NULL;
+  value->items = (krpc_nullable_bytes_t*)krpc_release_block(value->items, &value->capacity, &value->owned);
   value->size = 0;
 }
 
 static inline krpc_error_t krpc_decode_list_nullable_bytes(
   pb_istream_t * stream, krpc_list_nullable_bytes_t * value) {
-  typedef struct State { size_t capacity; krpc_list_nullable_bytes_t * value; } State;
-  State state = { value->size, value };
+  typedef struct State { krpc_list_nullable_bytes_t * value; size_t skipped; } State;
+  State state = { value, 0 };
   size_t i = 0;
   for (; i < value->size; i++)
     krpc_free_nullable_bytes(&value->items[i]);
   value->size = 0;
-  if (value->items == NULL) {
-    value->items = (krpc_nullable_bytes_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_nullable_bytes_t));
-    if (value->items == NULL)
-      KRPC_FAIL(NO_MEMORY, "Out of memory for a list_nullable_bytes");
-    state.capacity = KRPC_ALLOC_BLOCK_SIZE;
-  }
+  if (value->capacity == 0)
+    value->items = NULL;
   krpc_schema_List message = krpc_schema_List_init_default;
   message.items.funcs.decode = &krpc_decode_callback_item_list_nullable_bytes;
   message.items.arg = &state;
   KRPC_RETURN_ON_ERROR(krpc_decode_message_List(stream, &message));
+  if (state.skipped > 0) {
+    size_t needed = value->capacity + state.skipped;
+    krpc_free_list_nullable_bytes(value);
+    return krpc_buffer_too_small(needed);
+  }
   return KRPC_OK;
 }
 
@@ -10405,42 +10525,46 @@ static inline bool krpc_encode_callback_set_object(
 
 static inline bool krpc_decode_callback_item_set_object(
   pb_istream_t * stream, const pb_field_t * field, void ** arg) {
-  typedef struct State { size_t capacity; krpc_set_object_t * value; } State;
+  typedef struct State { krpc_set_object_t * value; size_t skipped; } State;
   State * state = (State*)(*arg);
-  size_t i = state->value->size;
-  if (i == state->capacity) {
-    krpc_object_t * items = (krpc_object_t*)krpc_recalloc(state->value->items, state->capacity, KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_object_t));
-    if (items == NULL)
-      KRPC_CALLBACK_FAIL(NO_MEMORY, "Out of memory for a set_object");
-    state->value->items = items;
-    state->capacity += KRPC_ALLOC_BLOCK_SIZE;
+  krpc_set_object_t * value = state->value;
+  size_t i = value->size;
+  if (i == value->capacity) {
+    if (!value->owned && value->capacity > 0) {
+      state->skipped++;
+      return pb_read(stream, NULL, stream->bytes_left);
+    }
+    void * array = value->items;
+    KRPC_CALLBACK_RETURN_ON_ERROR(krpc_grow_array(&array, &value->capacity, &value->owned, sizeof(value->items[0])));
+    value->items = (krpc_object_t*)array;
   }
-  state->value->size++;
-  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_object(stream, &state->value->items[i]));
+  memset(&value->items[i], 0, sizeof(value->items[i]));
+  value->size++;
+  KRPC_CALLBACK_RETURN_ON_ERROR(krpc_decode_object(stream, &value->items[i]));
   return true;
 }
 
 static inline void krpc_free_set_object(krpc_set_object_t * value) {
-  krpc_free((void*)value->items);
-  value->items = NULL;
+  value->items = (krpc_object_t*)krpc_release_block(value->items, &value->capacity, &value->owned);
   value->size = 0;
 }
 
 static inline krpc_error_t krpc_decode_set_object(
   pb_istream_t * stream, krpc_set_object_t * value) {
-  typedef struct State { size_t capacity; krpc_set_object_t * value; } State;
-  State state = { value->size, value };
+  typedef struct State { krpc_set_object_t * value; size_t skipped; } State;
+  State state = { value, 0 };
   value->size = 0;
-  if (value->items == NULL) {
-    value->items = (krpc_object_t*)krpc_calloc(KRPC_ALLOC_BLOCK_SIZE, sizeof(krpc_object_t));
-    if (value->items == NULL)
-      KRPC_FAIL(NO_MEMORY, "Out of memory for a set_object");
-    state.capacity = KRPC_ALLOC_BLOCK_SIZE;
-  }
+  if (value->capacity == 0)
+    value->items = NULL;
   krpc_schema_Set message = krpc_schema_Set_init_default;
   message.items.funcs.decode = &krpc_decode_callback_item_set_object;
   message.items.arg = &state;
   KRPC_RETURN_ON_ERROR(krpc_decode_message_Set(stream, &message));
+  if (state.skipped > 0) {
+    size_t needed = value->capacity + state.skipped;
+    krpc_free_set_object(value);
+    return krpc_buffer_too_small(needed);
+  }
   return KRPC_OK;
 }
 

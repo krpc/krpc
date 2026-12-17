@@ -229,6 +229,8 @@ struct List {
     type result{};
     result.size = static_cast<size_t>(items.size());
     result.items = static_cast<item_type*>(krpc_calloc(result.size + 1, sizeof(item_type)));
+    result.capacity = result.size + 1;
+    result.owned = true;
     for (size_t i = 0; i < result.size; i++)
       result.items[i] = Tag::arg(items.Get(static_cast<int>(i)));
     return result;
@@ -264,6 +266,8 @@ struct Dictionary {
     type result{};
     result.size = static_cast<size_t>(entries.size());
     result.entries = static_cast<entry_type*>(krpc_calloc(result.size + 1, sizeof(entry_type)));
+    result.capacity = result.size + 1;
+    result.owned = true;
     for (size_t i = 0; i < result.size; i++) {
       const auto& entry = entries.Get(static_cast<int>(i));
       result.entries[i].key = Key::arg(entry.key());

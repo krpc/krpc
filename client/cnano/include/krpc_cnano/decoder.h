@@ -70,6 +70,16 @@ krpc_error_t krpc_decode_message_DictionaryEntry(pb_istream_t* stream,
                                                  krpc_schema_DictionaryEntry* value);
 // [[[end]]]
 
+/* Lets go of the block of a string, bytes or collection. A heap block of the library's is freed,
+   and borrowed data is let go. Returns the block a buffer of the caller's keeps, or NULL. */
+void* krpc_release_block(void* data, size_t* capacity, bool* owned);
+
+/* Grows a collection's array on the heap by KRPC_ALLOC_BLOCK_SIZE items. */
+krpc_error_t krpc_grow_array(void** items, size_t* capacity, bool* owned, size_t item_size);
+
+/* Fails with KRPC_ERROR_BUFFER_TOO_SMALL, giving the size the value needs in the error info. */
+krpc_error_t krpc_buffer_too_small(size_t needed);
+
 #ifdef __cplusplus
 }  // extern "C"
 #endif
