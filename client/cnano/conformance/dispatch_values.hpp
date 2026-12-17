@@ -134,7 +134,7 @@ KRPC_CONFORMANCE_SCALAR(Bool, bool, bool_)
 template <typename T>
 T heap_copy(const std::string& x) {
   using item = std::remove_pointer_t<decltype(T::data)>;
-  T result{x.size(), static_cast<item*>(krpc_malloc(x.size() + 1)), 0, true};
+  T result{x.size(), static_cast<item*>(krpc_malloc(x.size() + 1)), x.size() + 1, true};
   std::memcpy(result.data, x.c_str(), x.size() + 1);
   return result;
 }

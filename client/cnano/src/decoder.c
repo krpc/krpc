@@ -152,13 +152,15 @@ krpc_error_t krpc_decode_object(pb_istream_t *stream, krpc_object_t *value) {
   return KRPC_OK;
 }
 
-// Empties a value. The data is freed when the library owns it, a caller's buffer is kept, and
+// Empties a value. A heap block of the library's is freed, a buffer of the caller's is kept, and
 // borrowed data is let go.
-static void krpc_free_buffer(pb_byte_t **data, size_t *size, size_t capacity, bool *owned,
+static void krpc_free_buffer(pb_byte_t **data, size_t *size, size_t *capacity, bool *owned,
                              bool terminated) {
-  bool callers = capacity > 0 && !*owned;
-  if (*owned) krpc_free(*data);
-  if (!callers)
+  if (*owned) {
+    krpc_free(*data);
+    *capacity = 0;
+  }
+  if (*capacity == 0)
     *data = NULL;
   else if (terminated)
     (*data)[0] = 0;
@@ -166,31 +168,37 @@ static void krpc_free_buffer(pb_byte_t **data, size_t *size, size_t capacity, bo
   *owned = false;
 }
 
-// Decodes a length-prefixed value into a caller's buffer, when capacity is above 0, or else into
-// a new heap block. A terminated value has a terminator after it, and the buffer holds one.
+// Decodes a length-prefixed value into the block at data, when it fits, or else into a new heap
+// block. A terminated value has a terminator after it, and the block holds one.
 static krpc_error_t krpc_decode_buffer(pb_istream_t *stream, pb_byte_t **data, size_t *size,
-                                       size_t capacity, bool *owned, bool terminated) {
-  // The variable is emptied first, so a value that fails to decode leaves it empty. A heap block
-  // is freed before the next is allocated, so that a first-fit allocator can give a value of the
-  // same length its block.
-  krpc_free_buffer(data, size, capacity, owned, terminated);
+                                       size_t *capacity, bool *owned, bool terminated) {
+  // The variable is emptied first, so a value that fails to decode leaves it empty. A block of
+  // the library's is kept, for a value that fits.
+  if (!*owned && *capacity == 0)
+    *data = NULL;
+  else if (terminated && *capacity > 0)
+    (*data)[0] = 0;
+  *size = 0;
   uint32_t length;
   if (!pb_decode_varint32(stream, &length))
     KRPC_FAIL_STREAM(ENCODING, "Failed to decode the length of a value", stream);
-  if (*data) {
-    if (length > capacity - terminated) {
+  if ((size_t)length + terminated > *capacity) {
+    if (!*owned && *capacity > 0) {
       krpc_error_t error = KRPC_FAILED(KRPC_ERROR_BUFFER_TOO_SMALL,
                                        "Not enough space for a value in the buffer", KRPC_NO_CAUSE);
       // The variable stays empty, and the error tells the caller the space the value needs
       KRPC_SET_ERROR_DETAIL(needed_size, length);
       return error;
     }
-  } else {
+    // A block too small for the value is freed before the next is allocated, so that a first-fit
+    // allocator can reuse its space
+    krpc_free_buffer(data, size, capacity, owned, terminated);
     // A length past the end of the stream fails at the read, so it gets no block of that size
     size_t available = length <= stream->bytes_left ? length : 0;
     if (available + terminated > 0) {
       *data = (pb_byte_t *)krpc_malloc(available + terminated);
       if (!*data) KRPC_FAIL(NO_MEMORY, "Out of memory for a value");
+      *capacity = available + terminated;
       *owned = true;
     }
   }
@@ -205,24 +213,24 @@ static krpc_error_t krpc_decode_buffer(pb_istream_t *stream, pb_byte_t **data, s
 
 void krpc_free_string(krpc_string_t *value) {
   pb_byte_t *data = (pb_byte_t *)value->data;
-  krpc_free_buffer(&data, &value->size, value->capacity, &value->owned, true);
+  krpc_free_buffer(&data, &value->size, &value->capacity, &value->owned, true);
   value->data = (char *)data;
 }
 
 void krpc_free_bytes(krpc_bytes_t *value) {
-  krpc_free_buffer(&value->data, &value->size, value->capacity, &value->owned, false);
+  krpc_free_buffer(&value->data, &value->size, &value->capacity, &value->owned, false);
 }
 
 krpc_error_t krpc_decode_string(pb_istream_t *stream, krpc_string_t *value) {
   pb_byte_t *data = (pb_byte_t *)value->data;
   krpc_error_t error =
-      krpc_decode_buffer(stream, &data, &value->size, value->capacity, &value->owned, true);
+      krpc_decode_buffer(stream, &data, &value->size, &value->capacity, &value->owned, true);
   value->data = (char *)data;
   return error;
 }
 
 krpc_error_t krpc_decode_bytes(pb_istream_t *stream, krpc_bytes_t *value) {
-  return krpc_decode_buffer(stream, &value->data, &value->size, value->capacity, &value->owned,
+  return krpc_decode_buffer(stream, &value->data, &value->size, &value->capacity, &value->owned,
                             false);
 }
 

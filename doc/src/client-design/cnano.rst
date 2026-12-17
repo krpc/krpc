@@ -159,11 +159,10 @@ replaces.
      - ``krpc_malloc``, once per call with a value
      - ``krpc_free_result`` in the stub, or ``krpc_invoke`` when the call fails
    * - A returned string
-     - ``krpc_malloc``, when the caller's ``capacity`` is 0, in place of the string of an
-       earlier call
+     - ``krpc_malloc``, when the value does not fit the block the variable holds
      - The caller, with ``krpc_free_string``
    * - Returned bytes
-     - ``krpc_malloc``, when the caller's ``capacity`` is 0, in place of earlier bytes
+     - ``krpc_malloc``, when the value does not fit the block the variable holds
      - The caller, with ``krpc_free_bytes``
    * - A returned collection
      - ``krpc_calloc``, grown by ``KRPC_ALLOC_BLOCK_SIZE`` items, or the collection of an
@@ -176,10 +175,10 @@ replaces.
      - ``krpc_calloc`` and ``krpc_malloc``
      - The caller, with ``krpc_free_procedure_call``
 
-The caller initializes its variable before the first call, and a later call reuses it. A heap
-string and heap bytes carry no block size, so a call frees them and allocates anew. It frees first.
-A heap that hands out the first free block that fits, as on AVR, then gives a value of the same
-length the same block, so polling a string does not fragment the heap. A collection's capacity is
+The caller initializes its variable before the first call, and a later call reuses it. A string
+and bytes record the size of their block in ``capacity``. A value that fits reuses the block, so
+polling a value of the same or a shorter length allocates nothing. A longer value replaces the
+block, which is freed first so that a first-fit heap, as on AVR, can reuse its space. A collection's capacity is
 at least its size, and the decoder grows it from there. The decoder first frees the values the old
 items hold, so a shorter value leaks nothing. Items past the old size are zeroed by the allocation.
 
@@ -188,13 +187,12 @@ frees the values it holds, as nanopb's ``pb_release`` does. A free empties the v
 of the caller's is kept, and every other member is zeroed. The frees are functions, as a macro
 evaluates its argument more than once and cannot call itself.
 
-A string and bytes carry a ``capacity``, as a buffer of the caller's cannot be reallocated.
-
-A string and bytes also carry ``owned``, which the library sets when it allocates ``data``. The
-library frees only such a block. Borrowed data, as from ``KRPC_STR``, and a zeroed or hand-built
-value are never freed. A call that returns into one allocates a block of its own. A separate type
-for arguments would not cover the strings inside a collection argument, as a collection type
-serves arguments and results alike.
+A string and bytes carry ``owned``, which the library sets when it allocates ``data``. The
+library frees and replaces only such a block. A block the library does not own, with a
+``capacity``, is a buffer of the caller's, which cannot be reallocated. Borrowed data, as from
+``KRPC_STR``, and a zeroed or hand-built value are never freed. A call that returns into one
+allocates a block of its own. A separate type for arguments would not cover the strings inside a
+collection argument, as a collection type serves arguments and results alike.
 
 A send encodes into its buffer with five bytes free in front, then writes the size prefix there,
 which avoids a sizing pass. A message that overflows is measured and encoded again, one buffer at a

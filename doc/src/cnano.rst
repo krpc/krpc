@@ -823,9 +823,9 @@ Client API Reference
 
    A string, with the fields ``size_t size``, ``char * data``, ``size_t capacity`` and
    ``bool owned``. ``size`` is the length, without the terminator a procedure writes after a
-   returned string. ``capacity`` is the size of your own buffer at ``data``, terminator
-   included, or 0 for none. ``owned`` is set when the library allocated ``data`` on the heap.
-   The library frees only such data.
+   returned string. ``capacity`` is the size of the block at ``data``, terminator included, or 0
+   for none. ``owned`` is set when the library allocated the block on the heap. The library frees
+   only such a block, and reuses it for a later string that fits.
 
 .. macro:: KRPC_STRING_NULL
 
@@ -861,9 +861,9 @@ Client API Reference
 .. type:: krpc_bytes_t
 
    A byte array, with the fields ``size_t size``, ``uint8_t * data``, ``size_t capacity`` and
-   ``bool owned``. ``capacity`` is the size of your own buffer at ``data``, or 0 for none.
-   ``owned`` is set when the library allocated ``data`` on the heap. The library frees only
-   such data.
+   ``bool owned``. ``capacity`` is the size of the block at ``data``, or 0 for none. ``owned``
+   is set when the library allocated the block on the heap. The library frees only such a block,
+   and reuses it for later bytes that fit.
 
 .. macro:: KRPC_BYTES_NULL
 

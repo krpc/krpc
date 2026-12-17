@@ -11,7 +11,7 @@ typedef struct krpc_bytes_s krpc_bytes_t;
 struct krpc_bytes_s {
   size_t size;
   uint8_t* data;
-  // The size of the caller's buffer at data, or 0 for none
+  // The size of the block at data, or 0 for none
   size_t capacity;
   // Whether data is a heap block the library allocated, and frees
   bool owned;
@@ -30,7 +30,7 @@ struct krpc_string_s {
   // The length of the value, not counting the terminator after it
   size_t size;
   char* data;
-  // The size of the caller's buffer at data, terminator included, or 0 for none
+  // The size of the block at data, terminator included, or 0 for none
   size_t capacity;
   // Whether data is a heap block the library allocated, and frees
   bool owned;

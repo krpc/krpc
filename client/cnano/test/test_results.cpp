@@ -206,7 +206,41 @@ TEST_F(ResultsTest, RunFunctionFailsToDecode) {
   EXPECT_EQ(0, live_blocks);
 }
 
-// A heap string from an earlier call is replaced, whatever its length
+// A heap string from an earlier call keeps its block for a value that fits
+TEST_F(ResultsTest, StringReusesBlock) {
+  krpc_string_t result = KRPC_STRING_NULL;
+  queue_result({5, 'h', 'e', 'l', 'l', 'o'});
+  ASSERT_EQ(KRPC_OK, krpc_TestService_Int32ToString(connection, &result, 1));
+  EXPECT_EQ(6u, result.capacity);
+  const char* block = result.data;
+  queue_result({2, 'h', 'i'}, 2);
+  ASSERT_EQ(KRPC_OK, krpc_TestService_Int32ToString(connection, &result, 1));
+  EXPECT_EQ(block, result.data);
+  EXPECT_EQ(6u, result.capacity);
+  EXPECT_STREQ("hi", result.data);
+  EXPECT_EQ(1, live_blocks);
+  krpc_free_string(&result);
+  EXPECT_EQ(0u, result.capacity);
+  EXPECT_EQ(0, live_blocks);
+}
+
+// Heap bytes from an earlier call keep their block for a value that fits
+TEST_F(ResultsTest, BytesReuseBlock) {
+  krpc_bytes_t result = KRPC_BYTES_NULL;
+  queue_result({3, 1, 2, 3});
+  ASSERT_EQ(KRPC_OK, krpc_TestService_HexStringToBytes(connection, &result, KRPC_STR("010203")));
+  const uint8_t* block = result.data;
+  queue_result({1, 4}, 2);
+  ASSERT_EQ(KRPC_OK, krpc_TestService_HexStringToBytes(connection, &result, KRPC_STR("04")));
+  EXPECT_EQ(block, result.data);
+  EXPECT_EQ(3u, result.capacity);
+  EXPECT_EQ(1u, result.size);
+  EXPECT_EQ(1, live_blocks);
+  krpc_free_bytes(&result);
+  EXPECT_EQ(0, live_blocks);
+}
+
+// A heap string from an earlier call is replaced by a longer value
 TEST_F(ResultsTest, StringIntoString) {
   krpc_string_t result = KRPC_STRING_NULL;
   queue_result({2, 'h', 'i'});
@@ -413,7 +447,8 @@ TEST_F(ResultsTest, FreeBytesInBuffer) {
   EXPECT_EQ(0, live_blocks);
 }
 
-// Bytes on the heap from an earlier call are replaced, and an empty value frees them
+// Bytes on the heap from an earlier call are replaced by a longer value, and keep their block for
+// an empty one
 TEST_F(ResultsTest, BytesIntoBytes) {
   krpc_bytes_t result = KRPC_BYTES_NULL;
   queue_result({3, 1, 2, 3});
@@ -423,9 +458,12 @@ TEST_F(ResultsTest, BytesIntoBytes) {
   ASSERT_EQ(KRPC_OK, krpc_TestService_HexStringToBytes(connection, &result, KRPC_STR("")));
   EXPECT_TRUE(guards_intact());
   EXPECT_EQ(longer, bytes(result.data, result.data + result.size));
+  const uint8_t* block = result.data;
   queue_result({0}, 3);
   ASSERT_EQ(KRPC_OK, krpc_TestService_HexStringToBytes(connection, &result, KRPC_STR("")));
   EXPECT_EQ(0u, result.size);
+  EXPECT_EQ(block, result.data);
+  krpc_free_bytes(&result);
   EXPECT_EQ(nullptr, result.data);
   EXPECT_EQ(0, live_blocks);
 }
