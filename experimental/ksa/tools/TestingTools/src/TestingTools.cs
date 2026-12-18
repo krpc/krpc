@@ -47,6 +47,21 @@ namespace KRPC.KSA.Testing
         }
 
         /// <summary>
+        /// Give a vehicle a mission plan of a day in low orbit, with a return.
+        /// </summary>
+        /// <param name="vehicle">The vehicle.</param>
+        [KRPCProcedure]
+        public static void AddMission (KRPC.KSA.Services.Vehicle vehicle)
+        {
+            var plan = new VehicleMissionPlan {
+                Destination = VehicleMissionDestination.LowOrbit,
+                Trip = VehicleMissionTrip.Return
+            };
+            VehicleMissionSteps.WriteQuickPlan (plan);
+            vehicle.InternalVehicle.Parts.VehicleMission = plan;
+        }
+
+        /// <summary>
         /// The number of objects in the server's object store.
         /// </summary>
         [KRPCProperty]

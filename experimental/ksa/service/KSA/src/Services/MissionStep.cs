@@ -1,4 +1,5 @@
 using System;
+using KRPC.KSA.Utils;
 using KRPC.Service.Attributes;
 using KRPC.Utils;
 using KSA;
@@ -239,6 +240,75 @@ namespace KRPC.KSA.Services
         {
             _ = Step;
             VehicleMissionSteps.RemoveStep (mission.Plan, Index);
+        }
+
+        VehicleMissionStepNeed Need {
+            get {
+                _ = Step;
+                var steps = mission.DeltaVResult.Result.Steps;
+                return Index < steps.Count ? steps [Index] :
+                    new VehicleMissionStepNeed (VehicleMissionDeltaVStatus.UnknownBody, double.NaN, double.NaN, double.NaN, double.NaN);
+            }
+        }
+
+        /// <summary>
+        /// The delta-V the step needs, in <unit>m/s</unit>. Not a number if a body of the
+        /// plan, up to this step, is not in the current star system.
+        /// </summary>
+        /// <remarks>
+        /// Setting it fixes the step's delta-V in place of the game's figure. See
+        /// <see cref="ResetDeltaV"/>. Throws an exception if the value is negative.
+        /// </remarks>
+        [KRPCProperty]
+        public float DeltaV {
+            get { return (float)Need.DeltaV; }
+            set {
+                Mission.CheckNotNegative (value, "delta-V");
+                Edit (Step, step => step.DeltaV = value);
+            }
+        }
+
+        /// <summary>
+        /// Set the delta-V of the step back to the game's figure.
+        /// </summary>
+        [KRPCMethod]
+        public void ResetDeltaV ()
+        {
+            Edit (Step, step => step.DeltaV = null);
+        }
+
+        /// <summary>
+        /// How the delta-V of the step was found.
+        /// </summary>
+        [KRPCProperty]
+        public MissionDeltaVStatus DeltaVStatus {
+            get { return (MissionDeltaVStatus)Need.Status; }
+        }
+
+        /// <summary>
+        /// The delta-V of the step with the margin, in <unit>m/s</unit>. See
+        /// <see cref="Mission.DeltaVMargin"/>.
+        /// </summary>
+        [KRPCProperty]
+        public float DeltaVWithMargin {
+            get { return (float)Need.WithMargin; }
+        }
+
+        /// <summary>
+        /// The delta-V of the step beyond what the stages have left, in <unit>m/s</unit>.
+        /// </summary>
+        [KRPCProperty]
+        public float DeltaVShort {
+            get { return (float)Need.Short; }
+        }
+
+        /// <summary>
+        /// The thrust to weight ratio of the stage that flies a launch or a powered landing.
+        /// Zero if the vehicle has no engines for it, and not a number for other steps.
+        /// </summary>
+        [KRPCProperty]
+        public float TWR {
+            get { return (float)Need.Twr; }
         }
     }
 }

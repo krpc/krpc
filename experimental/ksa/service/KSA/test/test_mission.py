@@ -310,7 +310,93 @@ class TestMissionSteps(ksatest.TestCase):
         self.assertFalse(mission.planned_from_here)
         self.assertAlmostEqual(self.vehicle.launch_time, mission.start_ut, delta=1)
 
+    def test_no_engines(self):
+        launch = self.mission.steps[0]
+        self.assertEqual(self.ksa.MissionDeltaVStatus.no_engines, launch.delta_v_status)
+        self.assertGreater(launch.delta_v, 0)
+        self.assertEqual(0, launch.twr)
+        self.assertEqual(0, self.mission.delta_v_carried)
+        self.assertEqual({}, self.mission.stage_delta_v)
+        self.assertAlmostEqual(
+            self.mission.delta_v, self.mission.delta_v_short, delta=1
+        )
+
     def test_correct_automatically(self):
         self.assertFalse(self.mission.correct_automatically)
         self.mission.correct_automatically = True
         self.assertTrue(self.mission.correct_automatically)
+
+
+class TestMissionDeltaV(ksatest.TestCase):
+    """Plans a day in low orbit for the rocket on the launch pad."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.load_save()
+        cls.vehicle = cls.ksa.active_vehicle
+        cls.conn.testing_tools.add_mission(cls.vehicle)
+        cls.mission = cls.vehicle.mission
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.load_save()
+
+    def test_steps(self):
+        status = self.ksa.MissionDeltaVStatus
+        launch, stay, land = self.mission.steps
+        self.assertEqual(status.worked, launch.delta_v_status)
+        # A launch from Earth into low orbit
+        self.assertGreater(launch.delta_v, 8000)
+        self.assertLess(launch.delta_v, 11000)
+        margin = 1 + self.mission.delta_v_margin
+        self.assertAlmostEqual(
+            launch.delta_v * margin, launch.delta_v_with_margin, delta=1
+        )
+        self.assertGreater(launch.twr, 0)
+        self.assertEqual(status.no_burn, stay.delta_v_status)
+        self.assertEqual(0, stay.delta_v)
+        self.assertTrue(math.isnan(stay.twr))
+        self.assertEqual(status.aerobraked, land.delta_v_status)
+        self.assertEqual(0, land.delta_v)
+
+    def test_totals(self):
+        steps = self.mission.steps
+        self.assertAlmostEqual(0.1, self.mission.delta_v_margin, places=6)
+        self.assertAlmostEqual(
+            sum(step.delta_v_with_margin for step in steps),
+            self.mission.delta_v,
+            delta=1,
+        )
+        self.assertAlmostEqual(
+            sum(step.delta_v_short for step in steps),
+            self.mission.delta_v_short,
+            delta=1,
+        )
+        self.assertGreater(self.mission.delta_v_carried, 0)
+
+    def test_stages(self):
+        delivered = self.mission.stage_delta_v
+        vacuum = self.mission.stage_vacuum_delta_v
+        self.assertTrue(vacuum)
+        self.assertEqual(set(vacuum), set(delivered))
+        sequences = {part.sequence for part in self.vehicle.parts}
+        self.assertLessEqual(set(vacuum), sequences)
+        self.assertAlmostEqual(
+            self.mission.delta_v_carried, sum(delivered.values()), delta=1
+        )
+        # The launch fires in air, where the engines deliver less
+        self.assertLess(sum(delivered.values()), sum(vacuum.values()))
+
+    def test_set_delta_v(self):
+        launch = self.mission.steps[0]
+        try:
+            launch.delta_v = 1000
+            self.assertEqual(self.ksa.MissionDeltaVStatus.typed, launch.delta_v_status)
+            self.assertAlmostEqual(1000, launch.delta_v, delta=1e-3)
+            self.assertTrue(self.mission.edited)
+            with self.assertRaises(ValueError):
+                launch.delta_v = -1
+        finally:
+            launch.reset_delta_v()
+        self.assertEqual(self.ksa.MissionDeltaVStatus.worked, launch.delta_v_status)

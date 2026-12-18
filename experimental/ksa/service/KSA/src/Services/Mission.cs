@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using KRPC.KSA.Utils;
 using KRPC.Service.Attributes;
 using KRPC.Utils;
 using KSA;
@@ -516,6 +517,79 @@ namespace KRPC.KSA.Services
             if (gameKind == VehicleMissionStepKind.Transfer || !VehicleMissionSteps.KindsAt (situation).Contains (gameKind))
                 throw new InvalidOperationException ("The plan cannot take a " + kind + " step there");
             return new MissionStep (this, VehicleMissionSteps.InsertStep (plan, home, index, gameKind));
+        }
+
+        internal MissionDeltaV DeltaVResult {
+            get { return MissionDeltaV.Compute (vehicle.InternalVehicle, Plan, Home); }
+        }
+
+        /// <summary>
+        /// The delta-V the mission needs, with the margin, in <unit>m/s</unit>.
+        /// </summary>
+        /// <remarks>
+        /// Each step is worked out as the game's mission planner does, with the thrust and
+        /// exhaust speed of the stages in air for launches and landings. Steps done, and steps
+        /// with planned burns, count as the planner counts them in flight.
+        /// </remarks>
+        [KRPCProperty]
+        public float DeltaV {
+            get { return (float)DeltaVResult.Result.Needed; }
+        }
+
+        /// <summary>
+        /// The delta-V the vehicle's stages carry for the mission, in <unit>m/s</unit>.
+        /// </summary>
+        [KRPCProperty]
+        public float DeltaVCarried {
+            get { return (float)DeltaVResult.Result.Carried; }
+        }
+
+        /// <summary>
+        /// The delta-V the mission needs beyond what the stages carry, in <unit>m/s</unit>.
+        /// Zero when the stages carry enough.
+        /// </summary>
+        [KRPCProperty]
+        public float DeltaVShort {
+            get { return (float)DeltaVResult.Result.Short; }
+        }
+
+        /// <summary>
+        /// The margin added to the delta-V of each step, as a fraction, e.g. 0.1 for ten
+        /// percent. The game's settings set it.
+        /// </summary>
+        [KRPCProperty]
+        public float DeltaVMargin {
+            get { return (float)(MissionDeltaV.MarginScale - 1); }
+        }
+
+        /// <summary>
+        /// The delta-V each stage delivers on the mission, in <unit>m/s</unit>, keyed by the
+        /// stage's sequence number.
+        /// </summary>
+        /// <remarks>
+        /// A stage that fires in air delivers less than in vacuum. See
+        /// <see cref="StageVacuumDeltaV"/> and <see cref="Part.Sequence"/>.
+        /// </remarks>
+        [KRPCProperty]
+        public IDictionary<int, float> StageDeltaV {
+            get {
+                var deltaV = DeltaVResult;
+                var delivered = deltaV.Result.Delivered;
+                var stages = deltaV.Stages;
+                var result = new Dictionary<int, float> ();
+                for (int i = 0; i < stages.Length && i < delivered.Length; i++)
+                    result [stages [i].Number] = (float)delivered [i];
+                return result;
+            }
+        }
+
+        /// <summary>
+        /// The delta-V of each stage in vacuum, in <unit>m/s</unit>, keyed by the stage's
+        /// sequence number.
+        /// </summary>
+        [KRPCProperty]
+        public IDictionary<int, float> StageVacuumDeltaV {
+            get { return DeltaVResult.Stages.ToDictionary (stage => stage.Number, stage => (float)stage.DeltaV); }
         }
     }
 }
