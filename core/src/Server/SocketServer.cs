@@ -76,10 +76,10 @@ namespace KRPC.Server
             stopping = false;
             listenerFailed = false;
             try {
+                // The listener stays blocking. On .NET for Unix, the sockets a non-blocking
+                // listener accepts run each blocking read through the runtime's async engine,
+                // which adds about 4 us to a round trip.
                 listener = Listen ();
-                // A client that resets between the poll and the accept leaves no connection to
-                // accept, and a blocked accept would miss a stop
-                listener.Blocking = false;
             } catch (SocketException exn) {
                 throw StartFailed ("socket error '" + exn.SocketErrorCode + "': " + exn.Message);
             } catch (IOException exn) {
@@ -174,16 +174,9 @@ namespace KRPC.Server
                 while (!stopping) {
                     if (!listener.Poll (ListenPollMicroseconds, SelectMode.SelectRead))
                         continue;
-                    Socket socket;
-                    try {
-                        socket = listener.Accept ();
-                    } catch (SocketException e) when (e.SocketErrorCode == SocketError.WouldBlock) {
-                        continue;
-                    }
+                    var socket = listener.Accept ();
                     SocketClient client;
                     try {
-                        // On macOS an accepted socket inherits the listener's non-blocking mode
-                        socket.Blocking = true;
                         client = Accepted (socket);
                     } catch (Exception e) {
                         // A client that fails to set up, such as one that resets as it
