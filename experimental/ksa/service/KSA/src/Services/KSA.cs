@@ -132,6 +132,82 @@ namespace KRPC.KSA.Services
         }
 
         /// <summary>
+        /// Whether a probe needs a signal to a ground station for full control, the game's
+        /// Require Signal rule.
+        /// </summary>
+        /// <remarks>
+        /// Clients control a vehicle whatever its signal. See <see cref="Vehicle.Comms"/>.
+        /// </remarks>
+        [KRPCProperty]
+        public static bool SignalRequired {
+            get { return Universe.Rules.RequireSignal; }
+            set { Universe.Rules.RequireSignal = value; }
+        }
+
+        /// <summary>
+        /// The factor the comms rules scale the range of every antenna by.
+        /// </summary>
+        /// <remarks>
+        /// Throws an exception if the factor is not a positive number.
+        /// </remarks>
+        [KRPCProperty]
+        public static float CommsRangeScale {
+            get { return Universe.Rules.Comms.RangeScale; }
+            set { Universe.Rules.Comms.RangeScale = CheckScale (value); }
+        }
+
+        /// <summary>
+        /// The factor the comms rules scale the range of links to ground stations by.
+        /// </summary>
+        /// <remarks>
+        /// Throws an exception if the factor is not a positive number.
+        /// </remarks>
+        [KRPCProperty]
+        public static float GroundStationRangeScale {
+            get { return Universe.Rules.Comms.GroundStationScale; }
+            set { Universe.Rules.Comms.GroundStationScale = CheckScale (value); }
+        }
+
+        static float CheckScale (float value)
+        {
+            if (!(value > 0) || !float.IsFinite (value))
+                throw new ArgumentOutOfRangeException (nameof (value), "The factor is not a positive number");
+            return value;
+        }
+
+        /// <summary>
+        /// Whether bodies block signals, a comms rule.
+        /// </summary>
+        [KRPCProperty]
+        public static bool CommsLineOfSight {
+            get { return Universe.Rules.Comms.LineOfSight; }
+            set { Universe.Rules.Comms.LineOfSight = value; }
+        }
+
+        /// <summary>
+        /// Whether an antenna draws power while it relays the signal of other vehicles, a comms
+        /// rule.
+        /// </summary>
+        [KRPCProperty]
+        public static bool CommsRelayPower {
+            get { return Universe.Rules.Comms.RelayPower; }
+            set { Universe.Rules.Comms.RelayPower = value; }
+        }
+
+        /// <summary>
+        /// What the player can still do with a probe that loses its signal, a comms rule.
+        /// </summary>
+        [KRPCProperty]
+        public static SignalLossControl SignalLossControl {
+            get { return (SignalLossControl)Universe.Rules.Comms.LossLeaves; }
+            set {
+                if (!Enum.IsDefined (value))
+                    throw new ArgumentOutOfRangeException (nameof (value));
+                Universe.Rules.Comms.LossLeaves = (global::KSA.SignalLossControl)value;
+            }
+        }
+
+        /// <summary>
         /// The simulation speed, as a multiple of real time. Zero when paused.
         /// </summary>
         /// <remarks>

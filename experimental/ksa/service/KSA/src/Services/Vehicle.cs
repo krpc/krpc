@@ -362,6 +362,27 @@ namespace KRPC.KSA.Services
         }
 
         /// <summary>
+        /// How much of the vehicle the player controls.
+        /// </summary>
+        /// <remarks>
+        /// A probe without signal loses control while <see cref="KSA.SignalRequired"/> is true,
+        /// down to <see cref="KSA.SignalLossControl"/>. Clients control a vehicle whatever its
+        /// authority.
+        /// </remarks>
+        [KRPCProperty]
+        public ControlAuthority ControlAuthority {
+            get { return (ControlAuthority)InternalVehicle.Authority; }
+        }
+
+        /// <summary>
+        /// The vehicle's signal to a ground station.
+        /// </summary>
+        [KRPCProperty]
+        public Comms Comms {
+            get { return new Comms (InternalVehicle); }
+        }
+
+        /// <summary>
         /// The mission planned for the vehicle, or <c>null</c> if it has none.
         /// </summary>
         [KRPCProperty (Nullable = true)]
@@ -540,6 +561,14 @@ namespace KRPC.KSA.Services
         [KRPCProperty]
         public IList<Generator> Generators {
             get { return Parts.SelectMany (part => part.Generators).ToList (); }
+        }
+
+        /// <summary>
+        /// The vehicle's antennas.
+        /// </summary>
+        [KRPCProperty]
+        public IList<Antenna> Antennas {
+            get { return Parts.SelectMany (part => part.Antennas).ToList (); }
         }
 
         /// <summary>

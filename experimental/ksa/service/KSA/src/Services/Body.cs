@@ -431,6 +431,19 @@ namespace KRPC.KSA.Services
         }
 
         /// <summary>
+        /// The names of the ground stations on the body.
+        /// </summary>
+        [KRPCProperty]
+        public IList<string> GroundStations {
+            get {
+                if (InternalBody is not Celestial celestial)
+                    return new List<string> ();
+                return celestial.BodyTemplate.Locations.Where (location => location.GroundStation != null)
+                    .Select (location => location.Key).ToList ();
+            }
+        }
+
+        /// <summary>
         /// The reference frame fixed to the body, with its origin at the body's center. The
         /// z axis points to the north pole, the x axis to latitude and longitude zero, and the
         /// y axis to latitude zero and longitude 90 degrees east. The frame rotates with the

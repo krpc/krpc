@@ -190,6 +190,18 @@ namespace KRPC.KSA.Services
         }
 
         /// <summary>
+        /// Whether the burn was planned or last changed while the vehicle had a signal. The
+        /// game flies an uploaded burn without signal.
+        /// </summary>
+        /// <remarks>
+        /// A burn a client adds or changes keeps this setting.
+        /// </remarks>
+        [KRPCProperty]
+        public bool Uploaded {
+            get { return InternalBurn.Uploaded; }
+        }
+
+        /// <summary>
         /// The universal time at which to start the burn, in seconds. Not a number for a burn
         /// other than the next one, and until the flight computer has timed it.
         /// </summary>
