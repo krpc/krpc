@@ -54,26 +54,26 @@ namespace KRPC.KSA.Services
 
         // Scratch space for the game's forecasts and zone missions
         static readonly List<LifeSupportForecast> forecasts = new List<LifeSupportForecast> ();
-        static readonly List<ZoneMission> missions = new List<ZoneMission> ();
+        static readonly List<ZoneVehicleMission> missions = new List<ZoneVehicleMission> ();
 
         // The zone's mission, as the life support window computes it, or null if the window
         // shows none
-        internal static ZoneMission? Compute (HabitatZone zone)
+        internal static ZoneVehicleMission? Compute (HabitatZone zone)
         {
             if (!Universe.Rules.LifeSupport)
                 return null;
             var vehicle = zone.Vehicle;
             var tree = vehicle.InternalVehicle.Parts;
-            if (tree.Mission == null)
+            if (tree.VehicleMission == null)
                 return null;
             var legs = new Mission (vehicle).RemainingLegs;
-            if (legs.Status != MissionLegsStatus.Planned || legs.Total <= UniverseTime.Zero)
+            if (legs.Status != VehicleMissionLegsStatus.Planned || legs.Total <= UniverseTime.Zero)
                 return null;
             var zones = tree.EnsureHabitatZones ();
             forecasts.Clear ();
             global::KSA.LifeSupport.ComputeZoneForecasts (
                 tree, tree.Moles.States, null, false, global::KSA.LifeSupport.GetFlightAir (tree), forecasts);
-            global::KSA.MissionSupplies.Compute (tree, zones, forecasts, in legs, missions);
+            VehicleMissionSupplies.Compute (tree, zones, forecasts, in legs, missions);
             var internalZone = zone.InternalZone;
             for (var i = 0; i < zones.Length && i < missions.Count; i++) {
                 if (ReferenceEquals (zones [i], internalZone))
@@ -82,7 +82,7 @@ namespace KRPC.KSA.Services
             return null;
         }
 
-        ZoneMission ZoneMission {
+        ZoneVehicleMission ZoneMission {
             get { return Compute (zone) ?? throw new InvalidOperationException ("The vehicle has no mission to check"); }
         }
 

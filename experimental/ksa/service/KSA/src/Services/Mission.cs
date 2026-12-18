@@ -39,7 +39,7 @@ namespace KRPC.KSA.Services
                 var state = vehicle.GameObjectState;
                 if (state != GameObjectState.Live)
                     return state;
-                return vehicle.InternalVehicle.Parts.Mission == null ? GameObjectState.Destroyed : GameObjectState.Live;
+                return vehicle.InternalVehicle.Parts.VehicleMission == null ? GameObjectState.Destroyed : GameObjectState.Live;
             }
         }
 
@@ -51,22 +51,22 @@ namespace KRPC.KSA.Services
             return vehicle.GetHashCode ();
         }
 
-        MissionPlan Plan {
+        VehicleMissionPlan Plan {
             get {
-                return vehicle.InternalVehicle.Parts.Mission ??
+                return vehicle.InternalVehicle.Parts.VehicleMission ??
                     throw new Service.KRPC.ObjectDestroyedException ("The vehicle no longer has a mission");
             }
         }
 
         // The legs as planned
-        internal MissionLegs PlannedLegs {
-            get { return MissionPicker.ComputeLegs (Plan); }
+        internal VehicleMissionLegs PlannedLegs {
+            get { return VehicleMissionPicker.ComputeLegs (Plan); }
         }
 
         // The legs left, as the life support window's "as planned" timing counts them
-        internal MissionLegs RemainingLegs {
+        internal VehicleMissionLegs RemainingLegs {
             get {
-                return MissionProgress.AsPlanned (
+                return VehicleMissionProgress.AsPlanned (
                     PlannedLegs, Universe.GetElapsedTime (), vehicle.InternalVehicle.LaunchGameTime, Plan);
             }
         }
@@ -89,9 +89,9 @@ namespace KRPC.KSA.Services
                 var plan = Plan;
                 var system = Universe.CurrentSystem;
                 switch (plan.Destination) {
-                case global::KSA.MissionDestination.LowOrbit:
+                case VehicleMissionDestination.LowOrbit:
                     return system?.HomeBody == null ? null : new Body (system.HomeBody);
-                case global::KSA.MissionDestination.Body:
+                case VehicleMissionDestination.Body:
                     if (system != null && system.All.TryGet (plan.BodyId, out Astronomical body) && body is IParentBody parent)
                         return new Body (parent);
                     return null;
@@ -155,7 +155,7 @@ namespace KRPC.KSA.Services
         /// </remarks>
         [KRPCProperty]
         public bool Feasible {
-            get { return PlannedLegs.Status == MissionLegsStatus.Planned; }
+            get { return PlannedLegs.Status == VehicleMissionLegsStatus.Planned; }
         }
 
         /// <summary>

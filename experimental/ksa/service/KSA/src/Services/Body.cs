@@ -414,7 +414,7 @@ namespace KRPC.KSA.Services
         /// </summary>
         [KRPCProperty]
         public IList<Body> Satellites {
-            get { return InternalBody.Children.OfType<IParentBody> ().Select (body => new Body (body)).ToList (); }
+            get { return InternalBody.Children.AsSpan ().ToArray ().OfType<IParentBody> ().Select (body => new Body (body)).ToList (); }
         }
 
         /// <summary>
@@ -556,8 +556,8 @@ namespace KRPC.KSA.Services
             var biomes = celestial.BodyTemplate.BiomesReference;
             if (biomes == null)
                 return null;
-            var ids = celestial.SampleBiomeIdMap (directionCcf);
-            var weights = celestial.SampleBiomeControlMap (directionCcf);
+            var ids = celestial.Terrain.SampleBiomeIdMap (directionCcf);
+            var weights = celestial.Terrain.SampleBiomeControlMap (directionCcf);
             var id = ids.R;
             var weight = weights.R;
             if (weights.G > weight) {

@@ -362,7 +362,7 @@ namespace KRPC.KSA.Services
         /// </summary>
         [KRPCProperty (Nullable = true)]
         public Mission Mission {
-            get { return InternalVehicle.Parts.Mission == null ? null : new Mission (this); }
+            get { return InternalVehicle.Parts.VehicleMission == null ? null : new Mission (this); }
         }
 
         /// <summary>
