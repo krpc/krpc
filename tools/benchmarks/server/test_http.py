@@ -15,7 +15,7 @@ from tools.benchmarks.server.harness import RESULTS, SUITE, BenchmarkTestCase
 from tools.benchmarks.server.test_reference_craft import CRAFT_DIRECTORY
 
 # The port of the test game's HTTP server, in krpctools/game/ksp/settings.cfg
-HTTP_PORT = 50003
+HTTP_PORT = 50002
 
 VALUES = list(range(run_python.LIST_VALUES))
 

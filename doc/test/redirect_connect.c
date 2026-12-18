@@ -4,7 +4,7 @@
    load this library into each example with LD_PRELOAD. It wraps connect:
 
    - A TCP/IP connection to 127.0.0.1 on the TCP/IP, WebSockets or HTTP port (50000, 50001 or
-     50003), as IPv4 or as an IPv4-mapped IPv6 address, goes to the address in
+     50002), as IPv4 or as an IPv4-mapped IPv6 address, goes to the address in
      KRPC_TEST_ADDRESS, on the same port.
    - A local socket connection to the path in KRPC_TEST_LOCALSOCKET_FROM goes to the path in
      KRPC_TEST_LOCALSOCKET_TO. */
@@ -22,7 +22,7 @@
 typedef int (*connect_function)(int, const struct sockaddr *, socklen_t);
 
 static int is_server_port(in_port_t port) {
-  return ntohs(port) == 50000 || ntohs(port) == 50001 || ntohs(port) == 50003;
+  return ntohs(port) == 50000 || ntohs(port) == 50001 || ntohs(port) == 50002;
 }
 
 int connect(int fd, const struct sockaddr *address, socklen_t length) {

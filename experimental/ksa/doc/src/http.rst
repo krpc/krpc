@@ -9,16 +9,16 @@ from curl, a web page or any language that sends HTTP requests:
 
 .. code-block:: bash
 
-   curl http://127.0.0.1:50003/ksa/active-vehicle
+   curl http://127.0.0.1:50002/ksa/active-vehicle
    # {"value": {"id": 1, "class": "KSA.Vehicle"}}
 
-   curl http://127.0.0.1:50003/ksa/vehicle/1/name
+   curl http://127.0.0.1:50002/ksa/vehicle/1/name
    # {"value": "Rocket"}
 
-   curl http://127.0.0.1:50003/ksa/vehicle/1/control
+   curl http://127.0.0.1:50002/ksa/vehicle/1/control
    # {"value": {"id": 2, "class": "KSA.Control"}}
 
-   curl -X PUT http://127.0.0.1:50003/ksa/control/2/throttle \
+   curl -X PUT http://127.0.0.1:50002/ksa/control/2/throttle \
        -H 'Content-Type: application/json' -d '{"value": 0.5}'
    # {}
 
@@ -32,13 +32,18 @@ Each request is one call. Streams, events and server side functions are not supp
 Configuring the Server
 ----------------------
 
-The game has an HTTP server on port 50003 by default. Settings saved by kRPC for KSA before 0.4.0
+The game has an HTTP server on port 50002 by default. Settings saved by kRPC for KSA before 0.4.0
 have no HTTP server. To add it in the server window:
 
 1. Open the server window from **Mods > kRPC** in the game's menu bar at the top.
 2. Click **Add server**, which opens the new server for editing.
-3. Set **Protocol** to **JSON over HTTP**, and the **Port**, by default 50003. Click **Save**.
+3. Set **Protocol** to **JSON over HTTP**, and the **Port**, by default 50002. Click **Save**.
 4. Click **Start** on the new server.
+
+.. note::
+
+   Servers saved by kRPC for KSA before 0.4.0 keep their ports, by default 50002 for gRPC and 50003
+   for HTTP. Give the two servers different ports to run both.
 
 HTTP requests ignore the **Auto-accept new clients** setting, and always run.
 
@@ -98,7 +103,7 @@ by the parameter names:
 
 .. code-block:: bash
 
-   curl -X POST http://127.0.0.1:50003/ksa/launch-vehicle \
+   curl -X POST http://127.0.0.1:50002/ksa/launch-vehicle \
      -H 'Content-Type: application/json' \
      -d '{"name": "Rocket", "site": "CCSFS LC-39A"}'
 
@@ -195,7 +200,7 @@ path, with the types of its parameters and results:
 
 .. code-block:: bash
 
-   curl -o krpc.json http://127.0.0.1:50003/openapi.json
+   curl -o krpc.json http://127.0.0.1:50002/openapi.json
 
 The document covers the services of the server it comes from. Its server URL is the address it
 was fetched from, so tools send their calls there.
@@ -235,7 +240,7 @@ For example, this runs Swagger UI on ``localhost:8080``, to browse the paths and
 .. code-block:: bash
 
    docker run -p 8080:8080 \
-     -e URL=http://127.0.0.1:50003/openapi.json swaggerapi/swagger-ui
+     -e URL=http://127.0.0.1:50002/openapi.json swaggerapi/swagger-ui
 
 Its page calls the server once **Origins** holds ``http://localhost:8080``.
 

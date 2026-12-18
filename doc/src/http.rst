@@ -12,21 +12,21 @@ page or any language that sends HTTP requests:
 
 .. code-block:: bash
 
-   curl http://127.0.0.1:50003/space-center/active-vessel
+   curl http://127.0.0.1:50002/space-center/active-vessel
    # {"value": {"id": 1, "class": "SpaceCenter.Vessel"}}
 
-   curl http://127.0.0.1:50003/space-center/vessel/1/name
+   curl http://127.0.0.1:50002/space-center/vessel/1/name
    # {"value": "Kerbal X"}
 
-   curl http://127.0.0.1:50003/space-center/vessel/1/control
+   curl http://127.0.0.1:50002/space-center/vessel/1/control
    # {"value": {"id": 2, "class": "SpaceCenter.Control"}}
 
-   curl -X PUT http://127.0.0.1:50003/space-center/control/2/throttle \
+   curl -X PUT http://127.0.0.1:50002/space-center/control/2/throttle \
        -H 'Content-Type: application/json' -d '{"value": 0.5}'
    # {}
 
    curl -X POST \
-       http://127.0.0.1:50003/space-center/control/2/activate-next-stage
+       http://127.0.0.1:50002/space-center/control/2/activate-next-stage
    # {"value": [{"id": 3, "class": "SpaceCenter.Vessel"},
    #            {"id": 4, "class": "SpaceCenter.Vessel"}]}
 
@@ -35,9 +35,9 @@ Each request is one call. Streams, events and server side functions are not supp
 Connecting to the Server
 ------------------------
 
-The game has a "JSON over HTTP" server on address ``127.0.0.1`` and port ``50003`` by default.
+The game has a "JSON over HTTP" server on address ``127.0.0.1`` and port ``50002`` by default.
 Settings saved by a kRPC release before 0.9 have no HTTP server, so add a server in the server
-window, with *JSON over HTTP* as its protocol.
+window, with *JSON over HTTP* as its protocol. An HTTP server added in 0.8 keeps port ``50003``.
 
 HTTP requests ignore the *Auto-accept new clients* setting, and always run.
 
@@ -115,7 +115,7 @@ by the parameter names:
 
 .. code-block:: sh
 
-   curl -X POST http://127.0.0.1:50003/space-center/launch-vessel \
+   curl -X POST http://127.0.0.1:50002/space-center/launch-vessel \
      -H 'Content-Type: application/json' \
      -d '{"craft_directory": "VAB", "name": "Kerbal X",
           "launch_site": "LaunchPad"}'
@@ -216,7 +216,7 @@ path, with the types of its parameters and results:
 
 .. code-block:: sh
 
-   curl -o krpc.json http://127.0.0.1:50003/openapi.json
+   curl -o krpc.json http://127.0.0.1:50002/openapi.json
 
 The document covers the services of the server it comes from, including those of the mods
 installed in the game. Its server URL is the address it was fetched from, so tools send their
@@ -258,7 +258,7 @@ For example, this runs Swagger UI on ``localhost:8080``, to browse the paths and
 .. code-block:: sh
 
    docker run -p 8080:8080 \
-     -e URL=http://127.0.0.1:50003/openapi.json swaggerapi/swagger-ui
+     -e URL=http://127.0.0.1:50002/openapi.json swaggerapi/swagger-ui
 
 Its page calls the server once *Origins* holds ``http://localhost:8080``.
 

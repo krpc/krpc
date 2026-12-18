@@ -133,7 +133,7 @@ namespace KRPC.Test
                     SettingsText (new KRPC.Server.SerialIO.Protocol (), new Dictionary<string, string> {
                         { "serialio_port", "COM1" }, { "serialio_flow_control", "RequestToSend" } }));
                 Assert.AreEqual (
-                    "protocol = JSONOverHTTP, address = http://127.0.0.1:50003, http_allowed_origins = " +
+                    "protocol = JSONOverHTTP, address = http://127.0.0.1:50002, http_allowed_origins = " +
                     SharedSettingsText,
                     SettingsText (new KRPC.Server.HTTP.Protocol ()));
                 Assert.AreEqual (

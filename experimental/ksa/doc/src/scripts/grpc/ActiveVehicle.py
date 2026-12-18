@@ -4,7 +4,7 @@ import grpc
 import KSA_pb2 as ksa
 import KSA_pb2_grpc
 
-channel = grpc.insecure_channel("127.0.0.1:50002")
+channel = grpc.insecure_channel("127.0.0.1:50003")
 # The server shows this name in its list of clients
 metadata = (("krpc-client-name", "Example"),)
 

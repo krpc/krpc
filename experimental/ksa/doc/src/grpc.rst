@@ -16,7 +16,7 @@ The gRPC server is not enabled by default. To add it in the server window:
 
 1. Open the server window from **Mods > kRPC** in the game's menu bar at the top.
 2. Click **Add server**, which opens the new server for editing.
-3. Set **Protocol** to **gRPC**, and the **Port**, by default 50002. Click **Save**.
+3. Set **Protocol** to **gRPC**, and the **Port**, by default 50003. Click **Save**.
 4. Click **Start** on the new server.
 
 The server auto-accepts a new client as the other servers do. With **Auto-accept new clients** turned

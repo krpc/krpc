@@ -32,7 +32,7 @@ To install the mod by hand:
 4. Launch the game through StarMap.
 
 The servers start once the game loads a system. They listen on ``127.0.0.1``, with TCP/IP on
-port 50000, WebSockets on port 50001 and HTTP on port 50003, and accept every connection.
+port 50000, WebSockets on port 50001 and HTTP on port 50002, and accept every connection.
 
 Problems
 ^^^^^^^^

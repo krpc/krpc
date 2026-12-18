@@ -23,7 +23,7 @@ class Error(Exception):
 class Client:
     """Calls procedures over one keep-alive connection to the server."""
 
-    def __init__(self, host: str = "127.0.0.1", port: int = 50003) -> None:
+    def __init__(self, host: str = "127.0.0.1", port: int = 50002) -> None:
         self.connection = http.client.HTTPConnection(host, port, timeout=30)
 
     def close(self) -> None:
