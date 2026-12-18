@@ -6,7 +6,7 @@ using KSA;
 namespace KRPC.KSA.Services
 {
     /// <summary>
-    /// The mission planned for a vehicle in the editor's life support window. Obtained from
+    /// The mission planned for a vehicle in the game's mission planner. Obtained from
     /// <see cref="Vehicle.Mission"/>.
     /// </summary>
     /// <remarks>
@@ -66,14 +66,20 @@ namespace KRPC.KSA.Services
         // The legs left, as the life support window's "as planned" timing counts them
         internal VehicleMissionLegs RemainingLegs {
             get {
+                var plan = Plan;
                 return VehicleMissionProgress.AsPlanned (
-                    PlannedLegs, Universe.GetElapsedTime (), vehicle.InternalVehicle.LaunchGameTime, Plan);
+                    PlannedLegs, Universe.GetElapsedTime (), plan.FindStartTime (vehicle.InternalVehicle.LaunchGameTime), plan);
             }
         }
 
         /// <summary>
         /// Where the mission goes.
         /// </summary>
+        /// <remarks>
+        /// The destination, <see cref="Arrival"/> and <see cref="Trip"/> are the inputs of the
+        /// game's quick plan, which writes the mission's steps. A plan whose steps the player
+        /// edited can differ from them.
+        /// </remarks>
         [KRPCProperty]
         public MissionDestination Destination {
             get { return (MissionDestination)Plan.Destination; }
@@ -81,7 +87,7 @@ namespace KRPC.KSA.Services
 
         /// <summary>
         /// The body the mission goes to, or <c>null</c> if it has no destination. For a low
-        /// orbit, this is the home body.
+        /// orbit, this is the body the mission starts from.
         /// </summary>
         [KRPCProperty (Nullable = true)]
         public Body Body {
@@ -90,7 +96,11 @@ namespace KRPC.KSA.Services
                 var system = Universe.CurrentSystem;
                 switch (plan.Destination) {
                 case VehicleMissionDestination.LowOrbit:
-                    return system?.HomeBody == null ? null : new Body (system.HomeBody);
+                    var home = VehicleMissionSteps.FindHome (plan) ?? system?.HomeBody;
+                    if (home == null)
+                        return null;
+                    var start = VehicleMissionSteps.FindStartBody (plan, home, VehicleMissionSteps.FindInSystem);
+                    return start == null ? null : new Body (start);
                 case VehicleMissionDestination.Body:
                     if (system != null && system.All.TryGet (plan.BodyId, out Astronomical body) && body is IParentBody parent)
                         return new Body (parent);
@@ -135,11 +145,11 @@ namespace KRPC.KSA.Services
         }
 
         /// <summary>
-        /// The time planned at the destination, in seconds.
+        /// The time planned at each destination, in seconds.
         /// </summary>
         /// <remarks>
         /// The game rounds a stay before a return up to the next transfer window home. See
-        /// <see cref="StayTime"/>.
+        /// <see cref="StayTime"/>. A stay step can set its own length.
         /// </remarks>
         [KRPCProperty]
         public float Stay {
@@ -203,8 +213,9 @@ namespace KRPC.KSA.Services
         /// The time left in the mission, in seconds.
         /// </summary>
         /// <remarks>
-        /// Each leg is timed as planned, counted from the vehicle's launch, until the vehicle
-        /// arrives, leaves or returns home. The real times are used from then on.
+        /// Each leg is timed as planned, counted from the start of the plan, until the vehicle
+        /// arrives, leaves or returns home. The real times are used from then on. A plan starts
+        /// at the vehicle's launch, or where the player last planned it from in flight.
         /// </remarks>
         [KRPCProperty]
         public float TimeLeft {
@@ -235,11 +246,12 @@ namespace KRPC.KSA.Services
         }
 
         /// <summary>
-        /// The universal time the vehicle landed or splashed down at home, in seconds. Not a
-        /// number until it has.
+        /// The universal time the vehicle landed or splashed down at the end of its trip home,
+        /// in seconds. Not a number until it has.
         /// </summary>
         /// <remarks>
-        /// The game records the return for a return trip to another body.
+        /// The game records the return for a return trip to another body. The trip home ends at
+        /// the body the mission returns to, by default the body it launched from.
         /// </remarks>
         [KRPCProperty]
         public double ReturnUT {
