@@ -532,6 +532,32 @@ namespace KRPC.KSA.Services
         }
 
         /// <summary>
+        /// The destinations the vehicle is at, the most specific first.
+        /// </summary>
+        /// <remarks>
+        /// The game checks a vehicle's destinations every few seconds.
+        /// </remarks>
+        [KRPCProperty]
+        public IList<Destination> Destinations {
+            get {
+                var system = Universe.CurrentSystem;
+                var ids = new List<string> ();
+                system?.Arrivals.GetArrived (InternalVehicle, ids);
+                var destinations = new List<global::KSA.Destination> ();
+                DestinationHistory.HereNow (ids, destinations);
+                return destinations.Select (destination => new Destination (destination.Id)).ToList ();
+            }
+        }
+
+        /// <summary>
+        /// The destinations the vehicle visited first, the latest first.
+        /// </summary>
+        [KRPCProperty]
+        public IList<Destination> Firsts {
+            get { return Destination.FirstsOf (InternalVehicle.Id); }
+        }
+
+        /// <summary>
         /// The transfer of propellant between the vehicle's tanks, or of charge between its
         /// batteries.
         /// </summary>

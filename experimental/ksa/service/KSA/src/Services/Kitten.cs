@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using KRPC.KSA.Utils;
 using KRPC.Service;
 using KRPC.Service.Attributes;
@@ -581,6 +583,28 @@ namespace KRPC.KSA.Services
 
         Seat SeatOrThrow {
             get { return Seat ?? throw new InvalidOperationException ("The kitten is neither in a seat nor on EVA"); }
+        }
+
+        /// <summary>
+        /// The destinations the kitten has visited.
+        /// </summary>
+        [KRPCProperty]
+        public IList<Destination> Firsts {
+            get { return Entry.FirstVisits.Select (visit => new Destination (visit.Destination)).ToList (); }
+        }
+
+        /// <summary>
+        /// The universal time the kitten first visited a destination, in seconds. Not a number
+        /// if it has not visited it.
+        /// </summary>
+        /// <param name="destination">The destination.</param>
+        [KRPCMethod]
+        public double FirstVisitUT (Destination destination)
+        {
+            if (destination == null)
+                throw new ArgumentNullException (nameof (destination));
+            var visit = Entry.FirstVisits.FirstOrDefault (v => v.Destination == destination.Id);
+            return visit?.Time ?? double.NaN;
         }
     }
 }
