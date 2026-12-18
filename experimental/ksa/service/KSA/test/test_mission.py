@@ -400,3 +400,67 @@ class TestMissionDeltaV(ksatest.TestCase):
         finally:
             launch.reset_delta_v()
         self.assertEqual(self.ksa.MissionDeltaVStatus.worked, launch.delta_v_status)
+
+
+class TestMissionBurns(ksatest.TestCase):
+    """Plans a day in low orbit for Gemini 7, from its orbit."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.load_save()
+        cls.vehicle = cls.find_vehicle("Gemini7")
+        cls.conn.testing_tools.add_mission(cls.vehicle)
+        cls.mission = cls.vehicle.mission
+        cls.mission.plan_from_here()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.load_save()
+
+    def tearDown(self):
+        self.mission.discard_burns()
+        self.mission.remove_burns()
+
+    def mission_burns(self):
+        return [burn for burn in self.vehicle.burns if burn.mission_step is not None]
+
+    def test_steps(self):
+        kind = self.ksa.MissionStepKind
+        self.assertTrue(self.mission.planned_from_here)
+        self.assertEqual([kind.stay, kind.land], [s.kind for s in self.mission.steps])
+
+    def test_create_burns(self):
+        status = self.mission.plan_burns()
+        self.assertIn(
+            status,
+            (
+                self.ksa.MissionBurnPlanStatus.complete,
+                self.ksa.MissionBurnPlanStatus.stopped_at_land,
+                self.ksa.MissionBurnPlanStatus.stopped_at_aerobrake,
+            ),
+        )
+        count = self.mission.planned_burn_count
+        self.assertGreater(count, 0)
+        self.mission.create_burns()
+        self.assertEqual(0, self.mission.planned_burn_count)
+        burns = self.mission_burns()
+        self.assertEqual(count, len(burns))
+        steps = self.mission.steps
+        for burn in burns:
+            self.assertIn(burn.mission_step, steps)
+        self.mission.remove_burns()
+        self.assertEqual([], self.mission_burns())
+
+    def test_discard_burns(self):
+        self.mission.plan_burns()
+        self.mission.discard_burns()
+        self.assertEqual(0, self.mission.planned_burn_count)
+        with self.assertRaises(RuntimeError):
+            self.mission.create_burns()
+
+    def test_on_ground(self):
+        rocket = self.find_vehicle("Rocket")
+        self.conn.testing_tools.add_mission(rocket)
+        with self.assertRaises(RuntimeError):
+            rocket.mission.plan_burns()

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using KRPC.KSA.Utils;
+using KRPC.Service;
 using KRPC.Service.Attributes;
 using KRPC.Utils;
 using KSA;
@@ -590,6 +591,123 @@ namespace KRPC.KSA.Services
         [KRPCProperty]
         public IDictionary<int, float> StageVacuumDeltaV {
             get { return DeltaVResult.Stages.ToDictionary (stage => stage.Number, stage => (float)stage.DeltaV); }
+        }
+
+        /// <summary>
+        /// Plan the burns of the steps ahead, as the game's mission planner does. Completes
+        /// once the planner has finished, and returns how far it got.
+        /// </summary>
+        /// <remarks>
+        /// The planner stops at the next landing or aerobrake. The burns it plans are held as a
+        /// preview, until <see cref="CreateBurns"/> adds them to the vehicle. The game holds one
+        /// preview for every vehicle, so planning discards the preview of another vehicle, and
+        /// the mission planner window shares it. Throws an exception if the vehicle is on the
+        /// ground, has not done its launch step, or has no steps ahead.
+        /// </remarks>
+        [KRPCMethod]
+        public Operation<MissionBurnPlanStatus> PlanBurns ()
+        {
+            var internalVehicle = vehicle.InternalVehicle;
+            var plan = Plan;
+            var home = Home;
+            plan.EnsureSteps (home);
+            switch (VehicleMissionFlight.FindGate (internalVehicle, plan)) {
+            case VehicleMissionBurnsGate.NoSteps:
+                throw new InvalidOperationException ("The mission has no steps");
+            case VehicleMissionBurnsGate.Finished:
+                throw new InvalidOperationException ("The vehicle has done every step");
+            case VehicleMissionBurnsGate.OnGround:
+                throw new InvalidOperationException ("The vehicle is on the ground");
+            case VehicleMissionBurnsGate.LaunchFirst:
+                throw new InvalidOperationException ("The vehicle has not done its launch step");
+            }
+            switch (VehicleMissionFlight.StartPlanning (internalVehicle, plan, home, null)) {
+            case VehicleMissionPlanningStart.NothingToPlan:
+                throw new InvalidOperationException ("The mission has no burns to plan");
+            case VehicleMissionPlanningStart.UnknownBody:
+                throw new InvalidOperationException ("A body of the mission is not in the current star system");
+            }
+            var planning = VehicleMissionFlight.Planning;
+            return Operation.Of<MissionBurnPlanStatus> (
+                Waits.Returning (WaitForPlanning (planning), () => (MissionBurnPlanStatus)planning.Result.Status));
+        }
+
+        // The planner runs on the thread pool, and sets its result when done or cancelled
+        static IEnumerable<Step> WaitForPlanning (VehicleMissionBurnPlanning planning)
+        {
+            while (planning.Result == null)
+                yield return Step.Next;
+        }
+
+        VehicleMissionBurnPlanning Planning {
+            get {
+                var planning = VehicleMissionFlight.Planning;
+                return planning != null && planning.Vehicle == vehicle.InternalVehicle ? planning : null;
+            }
+        }
+
+        /// <summary>
+        /// The number of burns in the preview of <see cref="PlanBurns"/>.
+        /// </summary>
+        /// <remarks>
+        /// Zero while the burns are being planned, and when the vehicle has no preview.
+        /// </remarks>
+        [KRPCProperty]
+        public int PlannedBurnCount {
+            get { return Planning?.Result?.Burns.Count ?? 0; }
+        }
+
+        /// <summary>
+        /// Add the burns of the preview of <see cref="PlanBurns"/> to the vehicle, in place of
+        /// the burns created for the mission before. Completes once the vehicle has them.
+        /// </summary>
+        /// <remarks>
+        /// Throws an exception if the vehicle has no preview with burns, or if the vehicle's
+        /// path has changed or a burn time has passed since the burns were planned. See
+        /// <see cref="Burn.MissionStep"/>.
+        /// </remarks>
+        [KRPCMethod]
+        public Operation CreateBurns ()
+        {
+            var planning = Planning ?? throw new InvalidOperationException ("The vehicle has no burns planned");
+            var result = planning.Result ?? throw new InvalidOperationException ("The burns are still being planned");
+            if (result.Burns.Count == 0)
+                throw new InvalidOperationException ("The planner found no burns");
+            switch (VehicleMissionFlight.CheckPreview (planning)) {
+            case VehicleMissionPreviewState.PathChanged:
+                throw new InvalidOperationException ("The vehicle's path has changed since the burns were planned");
+            case VehicleMissionPreviewState.BurnPassed:
+                throw new InvalidOperationException ("A planned burn has passed");
+            }
+            VehicleMissionFlight.CreateBurns ();
+            var internalVehicle = vehicle.InternalVehicle;
+            var count = result.Burns.Count;
+            // The old burns can match the new count until the queued edits apply, at the
+            // start of the next frame
+            return Operation.Of (new [] { Step.Next }.Concat (
+                Waits.Until (() => VehicleMissionFlight.CountPlannerBurns (internalVehicle) == count)));
+        }
+
+        /// <summary>
+        /// Discard the preview of <see cref="PlanBurns"/>, and stop the planner if it is running.
+        /// </summary>
+        [KRPCMethod]
+        public void DiscardBurns ()
+        {
+            if (Planning != null)
+                VehicleMissionFlight.Discard ();
+        }
+
+        /// <summary>
+        /// Remove the vehicle's burns created for the mission, and stop the game correcting
+        /// them. Completes once the vehicle no longer has them.
+        /// </summary>
+        [KRPCMethod]
+        public Operation RemoveBurns ()
+        {
+            var internalVehicle = vehicle.InternalVehicle;
+            VehicleMissionFlight.DeletePlannerBurns (internalVehicle);
+            return Operation.Of (Waits.Until (() => VehicleMissionFlight.CountPlannerBurns (internalVehicle) == 0));
         }
     }
 }
