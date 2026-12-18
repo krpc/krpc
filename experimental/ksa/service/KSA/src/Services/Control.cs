@@ -251,6 +251,7 @@ namespace KRPC.KSA.Services
             var inputs = (ManualControlInputs)manualControlInputs.GetValue (v);
             setter (ref inputs);
             manualControlInputs.SetValue (v, inputs);
+            ClientControl.Set (v);
         }
     }
 }

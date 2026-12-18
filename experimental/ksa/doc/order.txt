@@ -123,6 +123,7 @@ KSA.ControlState.ProbeCoreOff
 KSA.ControlState.ProbeCoreFailed
 KSA.ControlState.ProbeCoreStormStandby
 KSA.ControlState.ProbeCoreRebooting
+KSA.ControlState.NoSignal
 KSA.Sequence
 KSA.Sequence.Number
 KSA.Sequence.Activated

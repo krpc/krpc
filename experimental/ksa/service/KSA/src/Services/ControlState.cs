@@ -45,6 +45,10 @@ namespace KRPC.KSA.Services
         /// <summary>
         /// The probe core is rebooting after a radiation upset.
         /// </summary>
-        ProbeCoreRebooting
+        ProbeCoreRebooting,
+        /// <summary>
+        /// The probe has no signal, and no crew that can fly it. Clients still control it.
+        /// </summary>
+        NoSignal
     }
 }

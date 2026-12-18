@@ -88,6 +88,7 @@ namespace KRPC.KSA
                 return;
             core = mod.Core;
             core.Prompts.View = new PromptPopup.View ();
+            core.OnClientDisconnected += (s, e) => Utils.ClientControl.Release (e.Client);
 
             CallContext.GameScene = GameScene.None;
             CallContext.IsPaused = Universe.IsPaused;
@@ -109,6 +110,12 @@ namespace KRPC.KSA
             TryPatch ("Universe.DeserializeSave", new [] { "KRPC.GameStateLoads" }, () =>
                 harmony.Patch (Required (typeof (Universe), nameof (Universe.DeserializeSave)),
                     postfix: Hook (nameof (AfterSaveLoaded))));
+
+            // Without signal, the game shuts a probe's engines and auto-pilot down each update.
+            // Clients control a vehicle regardless of its signal
+            TryPatch ("Vehicle.HoldWithoutSignal", "clients lose control of a vehicle without signal", () =>
+                harmony.Patch (Required (typeof (Vehicle), "HoldWithoutSignal"),
+                    prefix: Hook (nameof (BeforeHoldWithoutSignal))));
 
             // The game resets its gizmos at the start of each frame, and renders them after
             // its pre-render step. Text is drawn over the overlay, which needs no patch
@@ -288,6 +295,16 @@ namespace KRPC.KSA
                 instance.core?.GameLoaded ();
             } catch (Exception e) {
                 Logger.WriteLine ("Save load hook failed: " + e, Logger.Severity.Error);
+            }
+        }
+
+        static bool BeforeHoldWithoutSignal (Vehicle __instance)
+        {
+            try {
+                return !Utils.ClientControl.IsSet (__instance);
+            } catch (Exception e) {
+                Logger.WriteLine ("Signal hold hook failed: " + e, Logger.Severity.Error);
+                return true;
             }
         }
 

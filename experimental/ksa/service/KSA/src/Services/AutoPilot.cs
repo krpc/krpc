@@ -70,6 +70,7 @@ namespace KRPC.KSA.Services
                 var computer = Computer;
                 if (KfsPrototype.Enabled && vehicle.KfsHost?.Computer.UnderKfsControl == true)
                     throw new InvalidOperationException ("A kFS program controls the vehicle");
+                ClientControl.Set (vehicle);
                 return computer;
             }
         }

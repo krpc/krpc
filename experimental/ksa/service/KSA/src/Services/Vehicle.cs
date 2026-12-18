@@ -349,9 +349,13 @@ namespace KRPC.KSA.Services
         }
 
         /// <summary>
-        /// Whether the vehicle can be flown. A vehicle needs a control module, and a crewed
-        /// vehicle with every kitten incapacitated also needs a probe core.
+        /// Whether the player can fly the vehicle. A vehicle needs a control module, and a
+        /// crewed vehicle with every kitten incapacitated also needs a probe core.
         /// </summary>
+        /// <remarks>
+        /// A probe also needs a signal while the game requires one. A client controls a vehicle
+        /// without signal until it disconnects. See <see cref="ControlState"/>.
+        /// </remarks>
         [KRPCProperty]
         public bool Controllable {
             get { return InternalVehicle.IsControllable; }
@@ -429,6 +433,9 @@ namespace KRPC.KSA.Services
                     return ControlState.ProbeCoreStormStandby;
                 case VehicleControl.ProbeCoreRebooting:
                     return ControlState.ProbeCoreRebooting;
+                // A control module that works, held by the signal rule
+                case VehicleControl.Controllable:
+                    return ControlState.NoSignal;
                 default:
                     return ControlState.Controllable;
                 }
