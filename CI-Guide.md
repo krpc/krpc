@@ -143,7 +143,8 @@ assignee each time. GitHub's own email for a failed scheduled run goes to the la
 change the schedule, which is the merge queue's bot.
 
 GitHub cancels a macOS job it finds no runner for, after up to half an hour, and the run fails.
-A run whose only failures are such jobs posts nothing, and the next day's run repeats them.
+GitHub gives such a run the result `abandoned`. A run whose only failures are such jobs counts as
+a pass, and closes the issue.
 
 ### Linux
 

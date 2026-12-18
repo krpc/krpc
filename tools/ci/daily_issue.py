@@ -3,11 +3,12 @@
 A failed daily run opens an issue assigned to the maintainer, and each later
 failed run comments on it. The first daily run that passes closes it. GitHub
 emails the assignee for each of these. A run whose only failures are jobs
-GitHub found no runner for, as happens to macOS jobs, posts nothing.
+GitHub found no runner for, as happens to macOS jobs, counts as a pass.
 
 Usage: daily_issue.py --repo OWNER/NAME --run ID --sha SHA --result RESULT
 
-RESULT is the result of the daily run's ci job: success, failure or cancelled.
+RESULT is the result of the daily run's ci job, such as success, failure,
+cancelled or abandoned. GitHub gives abandoned when it found no runner for a job.
 """
 
 import argparse
@@ -128,13 +129,16 @@ def job_note(job: Job) -> str:
 def report(repo: str, run_id: str, sha: str, result: str, api: Gh = gh) -> str:
     """Open, comment on or close the issue for a daily run's result."""
     number = open_issue(repo, api)
-    if result == "success":
+    jobs = [] if result == "success" else failed_jobs(repo, run_id, api)
+    # A job with no runner says nothing of the code, so its run counts as a pass
+    if result == "success" or (jobs and all(job.no_runner for job in jobs)):
         if number is None:
             return "passed, no open issue"
+        body = run_line(repo, run_id, sha, "passed")
+        if jobs:
+            body += " Jobs GitHub found no runner for did not run."
         path = f"repos/{repo}/issues/{number}"
-        gh_create(
-            f"{path}/comments", {"body": run_line(repo, run_id, sha, "passed")}, api=api
-        )
+        gh_create(f"{path}/comments", {"body": body}, api=api)
         api(
             "api",
             "-X",
@@ -145,10 +149,6 @@ def report(repo: str, run_id: str, sha: str, result: str, api: Gh = gh) -> str:
             stdin=json.dumps({"state": "closed", "state_reason": "completed"}),
         )
         return f"passed, closed #{number}"
-    jobs = failed_jobs(repo, run_id, api)
-    # A job with no runner says nothing of the code, and the next run repeats it
-    if jobs and all(job.no_runner for job in jobs):
-        return "failed for want of runners only, posted nothing"
     body = run_line(repo, run_id, sha, "failed") + "\n\n" + job_lines(jobs)
     if number is not None:
         gh_create(f"repos/{repo}/issues/{number}/comments", {"body": body}, api=api)
@@ -175,9 +175,7 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--repo", required=True)
     parser.add_argument("--run", required=True)
     parser.add_argument("--sha", required=True)
-    parser.add_argument(
-        "--result", required=True, choices=["success", "failure", "cancelled"]
-    )
+    parser.add_argument("--result", required=True)
     args = parser.parse_args(argv)
     print(report(args.repo, args.run, args.sha, args.result))
     return 0
