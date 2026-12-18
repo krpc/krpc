@@ -1094,6 +1094,7 @@
 <li><p>Raise <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> from <code class="docutils literal notranslate"><span class="pre">wait_for_stream_update</span></code> for a negative or NaN timeout (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1525">#1525</a>)</p></li>
 </ul>
 </li>
+<li><p>Fix <code class="docutils literal notranslate"><span class="pre">Stream.wait</span></code> returning instead of raising, in a thread that has already read the error that ended the stream (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1528">#1528</a>)</p></li>
 </ul>
 </section>
 <section id="rust-client">

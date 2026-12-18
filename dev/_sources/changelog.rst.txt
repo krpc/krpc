@@ -545,6 +545,7 @@ Python client
   * Raise ``ValueError`` for a connect timeout that is not positive (:issue:`1525`)
   * Raise ``ValueError`` from ``wait_for_stream_update`` for a negative or NaN timeout (:issue:`1525`)
 
+* Fix ``Stream.wait`` returning instead of raising, in a thread that has already read the error that ended the stream (:issue:`1528`)
 
 
 Rust client
