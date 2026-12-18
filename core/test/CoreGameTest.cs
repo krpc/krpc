@@ -41,7 +41,7 @@ namespace KRPC.Test
         {
             var core = NewCore ();
             Assert.AreSame (core, Core.Instance);
-            Assert.AreEqual (2, core.Servers.Count);
+            Assert.AreEqual (3, core.Servers.Count);
             Assert.IsFalse (core.InGame);
             Assert.IsFalse (core.AnyRunning);
         }
@@ -62,7 +62,7 @@ namespace KRPC.Test
             format.Next = null;
             core.RetrySettings ();
             Assert.IsNull (core.Settings.ReadError);
-            Assert.AreEqual (2, core.Servers.Count);
+            Assert.AreEqual (3, core.Servers.Count);
         }
 
         [Test]
@@ -76,7 +76,7 @@ namespace KRPC.Test
                 core = new Core (settings);
                 core.UseDefaultSettings ();
             }
-            Assert.AreEqual (2, core.Servers.Count);
+            Assert.AreEqual (3, core.Servers.Count);
         }
     }
 }

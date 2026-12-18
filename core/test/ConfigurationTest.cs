@@ -89,7 +89,7 @@ namespace KRPC.Test
         public void DefaultServers ()
         {
             var servers = Configuration.DefaultServers ();
-            Assert.AreEqual (2, servers.Count);
+            Assert.AreEqual (3, servers.Count);
             Assert.AreEqual ("ProtocolBuffersOverTCP", servers [0].Protocol);
             Assert.AreEqual ("127.0.0.1", servers [0].Settings ["tcpip_address"]);
             Assert.AreEqual ("50000", servers [0].Settings ["tcpip_port"]);
@@ -97,7 +97,10 @@ namespace KRPC.Test
             Assert.AreEqual ("127.0.0.1", servers [1].Settings ["ws_address"]);
             Assert.AreEqual ("50001", servers [1].Settings ["ws_port"]);
             Assert.AreEqual ("localhost", servers [1].Settings ["ws_allowed_origins"]);
-            Assert.AreNotEqual (servers [0].Id, servers [1].Id);
+            Assert.AreEqual ("JSONOverHTTP", servers [2].Protocol);
+            Assert.AreEqual ("127.0.0.1", servers [2].Settings ["http_address"]);
+            Assert.AreEqual ("50002", servers [2].Settings ["http_port"]);
+            Assert.AreEqual (3, servers.Select (x => x.Id).Distinct ().Count ());
         }
 
         [Test]
@@ -109,7 +112,7 @@ namespace KRPC.Test
                 Configuration.Protocols.Select (x => x.Id));
             Assert.AreEqual ("50000", new KRPC.Server.TCP.Protocol ().Defaults () ["tcpip_port"]);
             Assert.AreEqual ("50001", new KRPC.Server.WebSockets.Protocol ().Defaults () ["ws_port"]);
-            Assert.AreEqual ("50003", new KRPC.Server.HTTP.Protocol ().Defaults () ["http_port"]);
+            Assert.AreEqual ("50002", new KRPC.Server.HTTP.Protocol ().Defaults () ["http_port"]);
             Assert.AreEqual (LocalSocketServer.DefaultPath (), new KRPC.Server.LocalSocket.Protocol ().Defaults () ["localsocket_path"]);
             Assert.AreEqual ("9600", new KRPC.Server.SerialIO.Protocol ().Defaults () ["serialio_baud_rate"]);
             Assert.IsNull (new KRPC.Server.TCP.Protocol ().AllowedOriginsKey);
@@ -252,10 +255,10 @@ namespace KRPC.Test
             var config = new Configuration.Server (new KRPC.Server.HTTP.Protocol ());
             Assert.AreEqual ("HTTP Server", config.Name);
             Assert.AreEqual ("127.0.0.1", config.Settings ["http_address"]);
-            Assert.AreEqual ("50003", config.Settings ["http_port"]);
+            Assert.AreEqual ("50002", config.Settings ["http_port"]);
             var server = config.Create ();
             Assert.IsInstanceOf<KRPC.Server.HTTP.Server> (server.InnerServer);
-            Assert.AreEqual ("http://127.0.0.1:50003", server.Address);
+            Assert.AreEqual ("http://127.0.0.1:50002", server.Address);
             Assert.IsTrue (((KRPC.Server.HTTP.Server)server.InnerServer).AllowedOrigins.None);
         }
 

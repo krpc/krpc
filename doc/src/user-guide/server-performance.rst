@@ -33,7 +33,7 @@ wait is executed in the next step.
 Choosing a Preset
 -----------------
 
-.. figure:: /images/getting-started/server-window-advanced.png
+.. figure:: /images/getting-started/settings-window.png
    :align: right
 
    The settings window.

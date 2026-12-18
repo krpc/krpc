@@ -10,7 +10,7 @@ from krpc_http import Client, Error
 from openapi_spec_validator import validate
 from python.runfiles import runfiles
 
-PORT = int(os.environ.get("KRPC_TEST_HTTP_PORT", "50003"))
+PORT = int(os.environ.get("KRPC_TEST_HTTP_PORT", "50002"))
 SERVICE = "/test-service"
 
 

@@ -23,9 +23,9 @@ namespace KRPC.KSA
         GrpcLoadContext context;
 
         /// <summary>
-        /// The protocol, on port 50002 by default.
+        /// The protocol, on port 50003 by default.
         /// </summary>
-        public GrpcProtocol () : base ("grpc_", 50002)
+        public GrpcProtocol () : base ("grpc_", 50003)
         {
         }
 

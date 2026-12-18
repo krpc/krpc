@@ -6,7 +6,7 @@ import grpc
 import KSA_pb2 as ksa
 import KSA_pb2_grpc as rpc
 
-channel = grpc.insecure_channel("127.0.0.1:50002")
+channel = grpc.insecure_channel("127.0.0.1:50003")
 service = rpc.KSAServiceStub(channel)
 vehicles = rpc.VehicleServiceStub(channel)
 auto_pilots = rpc.AutoPilotServiceStub(channel)

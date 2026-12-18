@@ -25,7 +25,7 @@ namespace KRPC.Test.Server.HTTP
             stream = new TestStream (input, output);
             var byteServer = new Mock<IServer<IByteStream>> ();
             byteServer.Setup (x => x.Running).Returns (true);
-            byteServer.Setup (x => x.Address).Returns ("localhost:50003");
+            byteServer.Setup (x => x.Address).Returns ("localhost:50002");
             server = new KRPC.Server.HTTP.Server (byteServer.Object, new AllowedOrigins ("http://allowed.example"));
             server.Start ();
             byteServer.Raise (m => m.OnClientConnected += null, new ClientConnectedEventArgs<IByteStream> (new TestClient (stream)));

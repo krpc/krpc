@@ -9,7 +9,7 @@ import ksatest
 import StdLib_pb2 as stdlib_pb
 import StdLib_pb2_grpc
 
-ADDRESS = "127.0.0.1:50002"
+ADDRESS = "127.0.0.1:50003"
 
 
 def open_channel(name):

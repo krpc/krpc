@@ -20,10 +20,10 @@ namespace KRPC.Server.HTTP
         public const string ProtocolId = "JSONOverHTTP";
 
         /// <summary>
-        /// The protocol, on port 50003 by default. It allows no other origins, as it allows
+        /// The protocol, on port 50002 by default. It allows no other origins, as it allows
         /// the pages it serves itself.
         /// </summary>
-        public Protocol () : base (SettingsPrefix, 50003, string.Empty)
+        public Protocol () : base (SettingsPrefix, 50002, string.Empty)
         {
         }
 
