@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using KRPC.Service.Attributes;
 using KRPC.Utils;
 using KSA;
@@ -51,11 +53,51 @@ namespace KRPC.KSA.Services
             return vehicle.GetHashCode ();
         }
 
-        VehicleMissionPlan Plan {
+        internal VehicleMissionPlan Plan {
             get {
                 return vehicle.InternalVehicle.Parts.VehicleMission ??
                     throw new Service.KRPC.ObjectDestroyedException ("The vehicle no longer has a mission");
             }
+        }
+
+        IParentBody Home {
+            get {
+                return VehicleMissionSteps.FindHome (Plan) ??
+                    throw new InvalidOperationException ("No star system is loaded");
+            }
+        }
+
+        // The time of each step, as planned
+        internal VehicleMissionStepTime[] StepTimes {
+            get {
+                var plan = Plan;
+                var home = Home;
+                plan.EnsureSteps (home);
+                var times = new VehicleMissionStepTime [plan.Steps.Count];
+                VehicleMissionTiming.Compute (plan, home, VehicleMissionSteps.FindInSystem, times);
+                return times;
+            }
+        }
+
+        internal static void CheckNotNegative (double value, string quantity)
+        {
+            if (!(value >= 0) || double.IsInfinity (value))
+                throw new ArgumentOutOfRangeException (nameof (value), "The " + quantity + " is not a positive number");
+        }
+
+        static void CheckEnum<T> (T value) where T : struct, Enum
+        {
+            if (!Enum.IsDefined (value))
+                throw new ArgumentOutOfRangeException (nameof (value));
+        }
+
+        // Rewrite the steps from the quick plan, as the game's mission picker does
+        void WriteQuickPlan (Action<VehicleMissionPlan> change)
+        {
+            var plan = Plan;
+            plan.Custom = false;
+            change (plan);
+            VehicleMissionSteps.WriteQuickPlan (plan);
         }
 
         // The legs as planned
@@ -77,18 +119,26 @@ namespace KRPC.KSA.Services
         /// </summary>
         /// <remarks>
         /// The destination, <see cref="Arrival"/> and <see cref="Trip"/> are the inputs of the
-        /// game's quick plan, which writes the mission's steps. A plan whose steps the player
-        /// edited can differ from them.
+        /// game's quick plan, which writes the mission's steps. Setting one of them rewrites the
+        /// steps, and clears <see cref="Custom"/> and <see cref="Edited"/>. A plan whose steps
+        /// were edited can differ from them.
         /// </remarks>
         [KRPCProperty]
         public MissionDestination Destination {
             get { return (MissionDestination)Plan.Destination; }
+            set {
+                CheckEnum (value);
+                WriteQuickPlan (plan => plan.Destination = (VehicleMissionDestination)value);
+            }
         }
 
         /// <summary>
         /// The body the mission goes to, or <c>null</c> if it has no destination. For a low
         /// orbit, this is the body the mission starts from.
         /// </summary>
+        /// <remarks>
+        /// Setting a body sets <see cref="Destination"/> to the body, and rewrites the steps.
+        /// </remarks>
         [KRPCProperty (Nullable = true)]
         public Body Body {
             get {
@@ -109,6 +159,14 @@ namespace KRPC.KSA.Services
                     return null;
                 }
             }
+            set {
+                if (value == null)
+                    throw new ArgumentNullException (nameof (value));
+                WriteQuickPlan (plan => {
+                    plan.Destination = VehicleMissionDestination.Body;
+                    plan.BodyId = value.InternalBody.Id;
+                });
+            }
         }
 
         /// <summary>
@@ -117,6 +175,10 @@ namespace KRPC.KSA.Services
         [KRPCProperty]
         public MissionArrival Arrival {
             get { return (MissionArrival)Plan.Arrival; }
+            set {
+                CheckEnum (value);
+                WriteQuickPlan (plan => plan.Arrival = (VehicleMissionArrival)value);
+            }
         }
 
         /// <summary>
@@ -125,15 +187,32 @@ namespace KRPC.KSA.Services
         [KRPCProperty]
         public MissionTrip Trip {
             get { return (MissionTrip)Plan.Trip; }
+            set {
+                CheckEnum (value);
+                WriteQuickPlan (plan => plan.Trip = (VehicleMissionTrip)value);
+            }
         }
 
         /// <summary>
         /// Whether the mission has a length set by the player, in place of legs timed from
         /// its destination. See <see cref="CustomLength"/>.
         /// </summary>
+        /// <remarks>
+        /// Setting it rewrites the steps. A mission made custom keeps its planned length.
+        /// </remarks>
         [KRPCProperty]
         public bool Custom {
             get { return Plan.Custom; }
+            set {
+                var legs = PlannedLegs;
+                WriteQuickPlan (plan => {
+                    if (value && legs.Status == VehicleMissionLegsStatus.Planned)
+                        plan.CustomLength = legs.Total;
+                    else if (value && plan.CustomLength <= UniverseTime.Zero)
+                        plan.CustomLength = new UniverseTime (VehicleMissionPlan.DEFAULT_STAY_SECONDS);
+                    plan.Custom = value;
+                });
+            }
         }
 
         /// <summary>
@@ -142,6 +221,10 @@ namespace KRPC.KSA.Services
         [KRPCProperty]
         public float CustomLength {
             get { return (float)Plan.CustomLength.Seconds (); }
+            set {
+                CheckNotNegative (value, "length");
+                Plan.CustomLength = new UniverseTime (value);
+            }
         }
 
         /// <summary>
@@ -154,6 +237,10 @@ namespace KRPC.KSA.Services
         [KRPCProperty]
         public float Stay {
             get { return (float)Plan.Stay.Seconds (); }
+            set {
+                CheckNotNegative (value, "length");
+                Plan.Stay = new UniverseTime (value);
+            }
         }
 
         /// <summary>
@@ -256,6 +343,179 @@ namespace KRPC.KSA.Services
         [KRPCProperty]
         public double ReturnUT {
             get { return Plan.ReturnedAt?.Seconds () ?? double.NaN; }
+        }
+
+        /// <summary>
+        /// The steps of the mission.
+        /// </summary>
+        [KRPCProperty]
+        public IList<MissionStep> Steps {
+            get {
+                var plan = Plan;
+                plan.EnsureSteps (Home);
+                return Enumerable.Range (0, plan.Steps.Count).Select (index => new MissionStep (this, index)).ToList ();
+            }
+        }
+
+        /// <summary>
+        /// The first step the vehicle has not done, or <c>null</c> if it has done them all.
+        /// </summary>
+        [KRPCProperty (Nullable = true)]
+        public MissionStep CurrentStep {
+            get {
+                var plan = Plan;
+                plan.EnsureSteps (Home);
+                var index = VehicleMissionProgress.FindCurrentStep (plan);
+                return index < 0 ? null : new MissionStep (this, index);
+            }
+        }
+
+        /// <summary>
+        /// Whether the steps were edited since the quick plan wrote them.
+        /// </summary>
+        [KRPCProperty]
+        public bool Edited {
+            get { return Plan.Edited; }
+        }
+
+        /// <summary>
+        /// Whether the game corrects the planned burns of the mission as the vehicle flies.
+        /// </summary>
+        [KRPCProperty]
+        public bool CorrectAutomatically {
+            get { return Plan.CorrectAutomatically; }
+            set { Plan.CorrectAutomatically = value; }
+        }
+
+        /// <summary>
+        /// The body the mission returns to, by default the body it launched from.
+        /// </summary>
+        /// <remarks>
+        /// Setting it rewrites the trip home. Throws an exception if the body is not in the
+        /// current star system.
+        /// </remarks>
+        [KRPCProperty]
+        public Body ReturnTo {
+            get { return new Body (VehicleMissionSteps.FindReturn (Plan, Home, VehicleMissionSteps.FindInSystem)); }
+            set {
+                if (value == null)
+                    throw new ArgumentNullException (nameof (value));
+                var plan = Plan;
+                var home = Home;
+                var id = value.InternalBody.Id;
+                var change = VehicleMissionSteps.SetReturnTo (plan, home, id, VehicleMissionSteps.FindInSystem);
+                if (change == VehicleMissionReturnChange.UnknownBody)
+                    throw new ArgumentException ("The body is not in the current star system");
+                // The game leaves the plan as it is when the trip home starts at the body, which
+                // keeps a return elsewhere set before
+                if (change == VehicleMissionReturnChange.AlreadyThere) {
+                    plan.ReturnTo = id == home.Id ? string.Empty : id;
+                    if (!plan.Edited)
+                        VehicleMissionSteps.WriteQuickPlan (plan, home);
+                }
+            }
+        }
+
+        /// <summary>
+        /// The universal time the plan starts, in seconds. This is the vehicle's launch, or the
+        /// time of <see cref="PlanFromHere"/>.
+        /// </summary>
+        [KRPCProperty]
+        public double StartUT {
+            get { return Plan.FindStartTime (vehicle.InternalVehicle.LaunchGameTime).Seconds (); }
+        }
+
+        /// <summary>
+        /// Whether the plan starts from where the vehicle was at <see cref="StartUT"/>, rather
+        /// than from its launch.
+        /// </summary>
+        [KRPCProperty]
+        public bool PlannedFromHere {
+            get { return Plan.Start != null; }
+        }
+
+        /// <summary>
+        /// Start the plan from where the vehicle is now, and rewrite its steps from the quick
+        /// plan.
+        /// </summary>
+        /// <remarks>
+        /// Clears <see cref="ArrivalUT"/>, <see cref="DepartureUT"/> and <see cref="ReturnUT"/>.
+        /// Throws an exception if the vehicle is leaving its body, or is in a suborbital flight.
+        /// </remarks>
+        [KRPCMethod]
+        public void PlanFromHere ()
+        {
+            var fix = VehicleMissionStarts.ReadFix (vehicle.InternalVehicle, Universe.GetElapsedTime ());
+            var snapshot = VehicleMissionStarts.Classify (in fix);
+            if (snapshot.Status == VehicleMissionSnapshotStatus.Leaving)
+                throw new InvalidOperationException ("The vehicle is leaving its body");
+            if (snapshot.Status == VehicleMissionSnapshotStatus.NotInOrbit)
+                throw new InvalidOperationException ("The vehicle is not in orbit");
+            VehicleMissionStarts.PlanFromHere (Plan, VehicleMissionStarts.ToStart (in fix, snapshot.Situation), Home);
+        }
+
+        /// <summary>
+        /// Start the plan from the vehicle's launch, and rewrite its steps from the quick plan.
+        /// </summary>
+        [KRPCMethod]
+        public void PlanFromLaunch ()
+        {
+            VehicleMissionStarts.PlanFromLaunch (Plan, Home);
+        }
+
+        int IndexOf (MissionStep after)
+        {
+            if (after == null)
+                return -1;
+            if (!after.Equals (new MissionStep (this, after.Index)) || after.GameObjectState != GameObjectState.Live)
+                throw new ArgumentException ("The step is not a step of the mission");
+            return after.Index;
+        }
+
+        /// <summary>
+        /// Add a visit to a body: a transfer to it and the steps of the arrival.
+        /// </summary>
+        /// <returns>The last step of the visit.</returns>
+        /// <param name="body">The body.</param>
+        /// <param name="arrival">What the visit does at the body.</param>
+        /// <param name="after">The step to add the visit after, or <c>null</c> for before the
+        /// trip home.</param>
+        [KRPCMethod]
+        public MissionStep AddDestination (Body body, MissionArrival arrival, MissionStep after = null)
+        {
+            if (body == null)
+                throw new ArgumentNullException (nameof (body));
+            CheckEnum (arrival);
+            var index = VehicleMissionSteps.InsertDestination (
+                Plan, Home, body.InternalBody.Id, (VehicleMissionArrival)arrival, IndexOf (after));
+            return new MissionStep (this, index);
+        }
+
+        /// <summary>
+        /// Add a step at the body the plan is at.
+        /// </summary>
+        /// <returns>The new step.</returns>
+        /// <param name="kind">The kind of step.</param>
+        /// <param name="after">The step to add it after, or <c>null</c> for the end of the
+        /// plan.</param>
+        /// <remarks>
+        /// Throws an exception if the plan cannot take the kind of step at that place, such as
+        /// a landing during a flyby. Use <see cref="AddDestination"/> for a transfer to a body.
+        /// </remarks>
+        [KRPCMethod]
+        public MissionStep AddStep (MissionStepKind kind, MissionStep after = null)
+        {
+            CheckEnum (kind);
+            var plan = Plan;
+            var home = Home;
+            plan.EnsureSteps (home);
+            var gameKind = (VehicleMissionStepKind)kind;
+            var index = IndexOf (after);
+            var at = VehicleMissionSteps.FindInsertAt (plan.Steps, index, gameKind);
+            var situation = VehicleMissionSteps.FindPlaceAt (plan, home, at).Situation;
+            if (gameKind == VehicleMissionStepKind.Transfer || !VehicleMissionSteps.KindsAt (situation).Contains (gameKind))
+                throw new InvalidOperationException ("The plan cannot take a " + kind + " step there");
+            return new MissionStep (this, VehicleMissionSteps.InsertStep (plan, home, index, gameKind));
         }
     }
 }
