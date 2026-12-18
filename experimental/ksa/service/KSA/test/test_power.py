@@ -219,7 +219,8 @@ class TestProbeCore(ksatest.TestCase):
         name = cls.conn.testing_tools.register_vehicle(str(VEHICLES / "ProbeCoreTest"))
         cls.vehicle = cls.ksa.launch_vehicle(name, SITE)
         cls.part = cls.vehicle.root_part
-        cls.core = cls.part.power_consumers[0]
+        # The probe core lists its antenna relay before its own consumer
+        cls.core = next(c for c in cls.part.power_consumers if c.has_power_switch)
 
     @classmethod
     def tearDownClass(cls):
@@ -300,7 +301,8 @@ class TestProbeCoreUnpowered(ksatest.TestCase):
         name = cls.conn.testing_tools.register_vehicle(str(VEHICLES / "ProbeCoreTest"))
         cls.vehicle = cls.ksa.launch_vehicle(name, SITE)
         cls.part = cls.vehicle.root_part
-        cls.core = cls.part.power_consumers[0]
+        # The probe core lists its antenna relay before its own consumer
+        cls.core = next(c for c in cls.part.power_consumers if c.has_power_switch)
         forecast = cls.part.power_forecast
         ut = cls.ksa.ut + forecast.time_left + 60
         # The game stops the warp for its low power alerts
