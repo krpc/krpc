@@ -231,13 +231,16 @@ namespace KRPC
         }
 
         /// <summary>
-        /// The servers of a new configuration: a TCP/IP server and a WebSockets server, each
-        /// on the loopback address and its protocol's default port. A protocol that is not
-        /// registered is left out.
+        /// The servers of a new configuration: a TCP/IP server, a WebSockets server and an HTTP
+        /// server, each on the loopback address and its protocol's default port. A protocol that
+        /// is not registered is left out.
         /// </summary>
         public static IList<Server> DefaultServers ()
         {
-            return new [] { KRPC.Server.TCP.Protocol.ProtocolId, KRPC.Server.WebSockets.Protocol.ProtocolId }
+            return new [] {
+                KRPC.Server.TCP.Protocol.ProtocolId, KRPC.Server.WebSockets.Protocol.ProtocolId,
+                KRPC.Server.HTTP.Protocol.ProtocolId
+            }
                 .Select (GetProtocol).Where (x => x != null).Select (x => new Server (x)).ToList ();
         }
 

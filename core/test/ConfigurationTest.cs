@@ -89,7 +89,7 @@ namespace KRPC.Test
         public void DefaultServers ()
         {
             var servers = Configuration.DefaultServers ();
-            Assert.AreEqual (2, servers.Count);
+            Assert.AreEqual (3, servers.Count);
             Assert.AreEqual ("ProtocolBuffersOverTCP", servers [0].Protocol);
             Assert.AreEqual ("127.0.0.1", servers [0].Settings ["tcpip_address"]);
             Assert.AreEqual ("50000", servers [0].Settings ["tcpip_port"]);
@@ -97,7 +97,10 @@ namespace KRPC.Test
             Assert.AreEqual ("127.0.0.1", servers [1].Settings ["ws_address"]);
             Assert.AreEqual ("50001", servers [1].Settings ["ws_port"]);
             Assert.AreEqual ("localhost", servers [1].Settings ["ws_allowed_origins"]);
-            Assert.AreNotEqual (servers [0].Id, servers [1].Id);
+            Assert.AreEqual ("JSONOverHTTP", servers [2].Protocol);
+            Assert.AreEqual ("127.0.0.1", servers [2].Settings ["http_address"]);
+            Assert.AreEqual ("50003", servers [2].Settings ["http_port"]);
+            Assert.AreEqual (3, servers.Select (x => x.Id).Distinct ().Count ());
         }
 
         [Test]

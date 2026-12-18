@@ -32,7 +32,8 @@ Each request is one call. Streams, events and server side functions are not supp
 Configuring the Server
 ----------------------
 
-The HTTP server is not enabled by default. To add it in the server window:
+The game has an HTTP server on port 50003 by default. Settings saved by kRPC for KSA before 0.4.0
+have no HTTP server. To add it in the server window:
 
 1. Open the server window from **Mods > kRPC** in the game's menu bar at the top.
 2. Click **Add server**, which opens the new server for editing.

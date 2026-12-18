@@ -71,9 +71,9 @@ namespace KRPC.Test.Settings
             store.Load ();
             CollectionAssert.Contains (messages, "No settings file at " + path + ", creating one with the defaults");
             Assert.IsTrue (config.MainWindowVisible);
-            Assert.AreEqual (new [] { "TCP/IP Server", "WebSockets Server" }, config.Servers.Select (x => x.Name).ToArray ());
+            Assert.AreEqual (new [] { "TCP/IP Server", "WebSockets Server", "HTTP Server" }, config.Servers.Select (x => x.Name).ToArray ());
             Assert.IsTrue (System.IO.File.Exists (path));
-            Assert.AreEqual (2, format.Saved.Tables ["servers"].Count);
+            Assert.AreEqual (3, format.Saved.Tables ["servers"].Count);
         }
 
         [Test]
@@ -81,7 +81,7 @@ namespace KRPC.Test.Settings
         {
             System.IO.File.WriteAllText (path, "  \n");
             store.Load ();
-            Assert.AreEqual (2, config.Servers.Count);
+            Assert.AreEqual (3, config.Servers.Count);
             Assert.IsFalse (System.IO.File.Exists (path + ".bak"));
         }
 
@@ -91,7 +91,7 @@ namespace KRPC.Test.Settings
             System.IO.File.WriteAllText (path, "settings");
             format.Next = null;
             store.Load ();
-            Assert.AreEqual (2, config.Servers.Count);
+            Assert.AreEqual (3, config.Servers.Count);
             Assert.AreEqual ("settings", System.IO.File.ReadAllText (path + ".bak"));
         }
 
@@ -234,7 +234,7 @@ namespace KRPC.Test.Settings
             }
             store.UseDefaults ();
             Assert.IsNull (store.SettingsFile.ReadError);
-            Assert.AreEqual (2, config.Servers.Count);
+            Assert.AreEqual (3, config.Servers.Count);
             Assert.IsNotNull (format.Saved);
         }
     }

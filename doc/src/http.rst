@@ -35,8 +35,9 @@ Each request is one call. Streams, events and server side functions are not supp
 Connecting to the Server
 ------------------------
 
-Add a server in the server window, and select *JSON over HTTP* as its protocol. It listens on
-address ``127.0.0.1`` and port ``50003`` by default.
+The game has a "JSON over HTTP" server on address ``127.0.0.1`` and port ``50003`` by default.
+Settings saved by a kRPC release before 0.9 have no HTTP server, so add a server in the server
+window, with *JSON over HTTP* as its protocol.
 
 HTTP requests ignore the *Auto-accept new clients* setting, and always run.
 

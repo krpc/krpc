@@ -87,7 +87,7 @@ namespace KRPC.Test.UI
         [Test]
         public void RowsFollowTheSettings ()
         {
-            Assert.AreEqual (new [] { "TCP/IP Server", "WebSockets Server" }, window.Rows.Select (x => x.Name).ToArray ());
+            Assert.AreEqual (new [] { "TCP/IP Server", "WebSockets Server", "HTTP Server" }, window.Rows.Select (x => x.Name).ToArray ());
             Assert.AreEqual ("Start all servers", window.StartAllText);
             var row = window.Rows [0];
             Assert.AreEqual (ServerStatus.Stopped, row.Status);
@@ -101,9 +101,9 @@ namespace KRPC.Test.UI
         {
             window.AddServer ();
             window.Update ();
-            Assert.AreEqual (3, window.Rows.Count);
-            Assert.IsTrue (window.Rows [2].Expanded);
-            Assert.IsTrue (window.Rows [2].Editing);
+            Assert.AreEqual (4, window.Rows.Count);
+            Assert.IsTrue (window.Rows [3].Expanded);
+            Assert.IsTrue (window.Rows [3].Editing);
         }
 
         [Test]
@@ -111,10 +111,10 @@ namespace KRPC.Test.UI
         {
             window.AddServer ();
             window.Update ();
-            var id = window.Rows [2].Id;
-            window.Rows [2].Cancel ();
+            var id = window.Rows [3].Id;
+            window.Rows [3].Cancel ();
             window.Update ();
-            Assert.AreEqual (2, window.Rows.Count);
+            Assert.AreEqual (3, window.Rows.Count);
             Assert.IsFalse (core.Servers.Any (x => x.Id == id));
             Assert.IsFalse (core.Settings.Configuration.Servers.Any (x => x.Id == id));
         }
@@ -124,25 +124,25 @@ namespace KRPC.Test.UI
         {
             window.AddServer ();
             window.Update ();
-            var row = window.Rows [2];
+            var row = window.Rows [3];
             row.EditOrSave ();
             row.EditOrSave ();
             row.Cancel ();
             window.Update ();
-            Assert.AreEqual (3, window.Rows.Count);
+            Assert.AreEqual (4, window.Rows.Count);
         }
 
         [Test]
         public void MoveServerReordersAndSaves ()
         {
             window.AddServer ();
-            window.Rows [2].Edit.Name = "Third";
-            window.Rows [2].EditOrSave ();
-            window.MoveServer (2, 0);
-            Assert.AreEqual (new [] { "Third", "TCP/IP Server", "WebSockets Server" }, window.Rows.Select (x => x.Name).ToArray ());
+            window.Rows [3].Edit.Name = "Third";
+            window.Rows [3].EditOrSave ();
+            window.MoveServer (3, 0);
+            Assert.AreEqual (new [] { "Third", "TCP/IP Server", "WebSockets Server", "HTTP Server" }, window.Rows.Select (x => x.Name).ToArray ());
             window.MoveServer (0, 1);
-            Assert.AreEqual (new [] { "TCP/IP Server", "Third", "WebSockets Server" }, window.Rows.Select (x => x.Name).ToArray ());
-            Assert.AreEqual (new [] { "TCP/IP Server", "Third", "WebSockets Server" },
+            Assert.AreEqual (new [] { "TCP/IP Server", "Third", "WebSockets Server", "HTTP Server" }, window.Rows.Select (x => x.Name).ToArray ());
+            Assert.AreEqual (new [] { "TCP/IP Server", "Third", "WebSockets Server", "HTTP Server" },
                 format.Saved.Tables ["servers"].Select (x => x.Values ["name"]).ToArray ());
         }
 
@@ -152,7 +152,7 @@ namespace KRPC.Test.UI
             var id = window.Rows [0].Id;
             window.Rows [0].Remove ();
             window.Update ();
-            Assert.AreEqual (1, window.Rows.Count);
+            Assert.AreEqual (2, window.Rows.Count);
             Assert.IsFalse (core.Servers.Any (x => x.Id == id));
         }
 
@@ -209,7 +209,7 @@ namespace KRPC.Test.UI
             Assert.IsTrue (row.EditSaveEnabled);
             row.Cancel ();
             Assert.IsFalse (row.Editing);
-            Assert.AreEqual (2, window.Rows.Count);
+            Assert.AreEqual (3, window.Rows.Count);
         }
 
         [Test]

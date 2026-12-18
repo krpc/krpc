@@ -22,9 +22,10 @@ Installation
    Copy the ``GameData`` folder from the zip into your KSP folder. You can also install kRPC with
    `CKAN <https://github.com/KSP-CKAN/CKAN>`_.
 
-2. Start KSP and load a save. The server window appears, with two servers: "TCP/IP Server" on
-   port 50000, and "WebSockets Server" on port 50001 for the JavaScript client. The servers start
-   when the game loads, and the light next to each turns green:
+2. Start KSP and load a save. The server window appears, with three servers: "TCP/IP Server" on
+   port 50000, "WebSockets Server" on port 50001 for the JavaScript client, and "HTTP Server" on
+   port 50003 for :doc:`HTTP requests </http>`. The servers start when the game loads, and the
+   light next to each turns green:
 
    .. image:: /images/getting-started/server-window.png
 
