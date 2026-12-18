@@ -23,6 +23,8 @@ Server
   * Keep a server in ``settings.cfg`` whose protocol is not available, where it became a TCP/IP server (:issue:`1431`)
   * Add an API for a mod to add a transport, as a protocol the server window offers (:issue:`1433`)
   * Keep the connection prompt open when a server other than its client's stops (:issue:`1452`)
+  * :breaking:`Breaking` Change the default port of an HTTP server from 50003 to 50002. A saved server keeps its port (:issue:`1534`)
+  * Start a new install with an HTTP server on port 50002, besides the TCP/IP and WebSockets servers (:issue:`1534`)
   * :breaking:`Breaking` Replace the ``logLevel`` setting in ``settings.cfg`` with ``debugLogging``, which the "Debug logging" option sets
   * Fix a server whose id in ``settings.cfg`` is not valid stopping the settings from loading
   * Leave out a server with no protocol in ``settings.cfg``, with a warning in the log

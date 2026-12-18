@@ -2097,21 +2097,21 @@
 <a class="reference internal" href="#http-client-reference"><span class="std std-ref">Service API Reference</span></a> gives the path of each procedure.</p>
 <p>Each procedure has a URL, with arguments and results in JSON. You can call it from curl, a web
 page or any language that sends HTTP requests:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>http://127.0.0.1:50003/space-center/active-vessel
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>http://127.0.0.1:50002/space-center/active-vessel
 <span class="c1"># {"value": {"id": 1, "class": "SpaceCenter.Vessel"}}</span>
 
-curl<span class="w"> </span>http://127.0.0.1:50003/space-center/vessel/1/name
+curl<span class="w"> </span>http://127.0.0.1:50002/space-center/vessel/1/name
 <span class="c1"># {"value": "Kerbal X"}</span>
 
-curl<span class="w"> </span>http://127.0.0.1:50003/space-center/vessel/1/control
+curl<span class="w"> </span>http://127.0.0.1:50002/space-center/vessel/1/control
 <span class="c1"># {"value": {"id": 2, "class": "SpaceCenter.Control"}}</span>
 
-curl<span class="w"> </span>-X<span class="w"> </span>PUT<span class="w"> </span>http://127.0.0.1:50003/space-center/control/2/throttle<span class="w"> </span><span class="se">\</span>
+curl<span class="w"> </span>-X<span class="w"> </span>PUT<span class="w"> </span>http://127.0.0.1:50002/space-center/control/2/throttle<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span>-d<span class="w"> </span><span class="s1">'{"value": 0.5}'</span>
 <span class="c1"># {}</span>
 
 curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>http://127.0.0.1:50003/space-center/control/2/activate-next-stage
+<span class="w">    </span>http://127.0.0.1:50002/space-center/control/2/activate-next-stage
 <span class="c1"># {"value": [{"id": 3, "class": "SpaceCenter.Vessel"},</span>
 <span class="c1">#            {"id": 4, "class": "SpaceCenter.Vessel"}]}</span>
 </pre></div>
@@ -2119,8 +2119,9 @@ curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </spa
 <p>Each request is one call. Streams, events and server side functions are not supported over HTTP.</p>
 <section id="connecting-to-the-server">
 <h2>Connecting to the Server<a class="headerlink" href="#connecting-to-the-server" title="Link to this heading">#</a></h2>
-<p>Add a server in the server window, and select <em>JSON over HTTP</em> as its protocol. It listens on
-address <code class="docutils literal notranslate"><span class="pre">127.0.0.1</span></code> and port <code class="docutils literal notranslate"><span class="pre">50003</span></code> by default.</p>
+<p>The game has a “JSON over HTTP” server on address <code class="docutils literal notranslate"><span class="pre">127.0.0.1</span></code> and port <code class="docutils literal notranslate"><span class="pre">50002</span></code> by default.
+Settings saved by a kRPC release before 0.9 have no HTTP server, so add a server in the server
+window, with <em>JSON over HTTP</em> as its protocol. An HTTP server added in 0.8 keeps port <code class="docutils literal notranslate"><span class="pre">50003</span></code>.</p>
 <p>HTTP requests ignore the <em>Auto-accept new clients</em> setting, and always run.</p>
 <p>The server runs the calls one at a time, in the order the requests arrive. An HTTP/1.1
 connection stays open for further requests unless a request sends <code class="docutils literal notranslate"><span class="pre">Connection:</span> <span class="pre">close</span></code>.</p>
@@ -2193,7 +2194,7 @@ GET /space-center/deployable-part/&lt;id&gt;/deployed
 <p>A <code class="docutils literal notranslate"><span class="pre">GET</span></code> request reads a property, and has no body. A <code class="docutils literal notranslate"><span class="pre">PUT</span></code> request sets the property to the
 <code class="docutils literal notranslate"><span class="pre">value</span></code> in its body. A <code class="docutils literal notranslate"><span class="pre">POST</span></code> request passes the procedure’s arguments as a JSON object, keyed
 by the parameter names:</p>
-<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://127.0.0.1:50003/space-center/launch-vessel<span class="w"> </span><span class="se">\</span>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://127.0.0.1:50002/space-center/launch-vessel<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"craft_directory": "VAB", "name": "Kerbal X",</span>
 <span class="s1">       "launch_site": "LaunchPad"}'</span>
@@ -2313,7 +2314,7 @@ expected, and a class has a path for each member it inherits.</p></td>
 <span id="http-openapi"></span><h2>OpenAPI<a class="headerlink" href="#openapi" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/openapi.json</span></code> returns an <a class="reference external" href="https://www.openapis.org">OpenAPI</a> 3.0 document describing every
 path, with the types of its parameters and results:</p>
-<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-o<span class="w"> </span>krpc.json<span class="w"> </span>http://127.0.0.1:50003/openapi.json
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-o<span class="w"> </span>krpc.json<span class="w"> </span>http://127.0.0.1:50002/openapi.json
 </pre></div>
 </div>
 <p>The document covers the services of the server it comes from, including those of the mods
@@ -2347,7 +2348,7 @@ tools send no <code class="docutils literal notranslate"><span class="pre">Origi
 name of the machine running the game. See <a class="reference internal" href="communication-protocols/http.html#http-security"><span class="std std-ref">Security</span></a> for more details.</p>
 <p>For example, this runs Swagger UI on <code class="docutils literal notranslate"><span class="pre">localhost:8080</span></code>, to browse the paths and try out calls:</p>
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>run<span class="w"> </span>-p<span class="w"> </span><span class="m">8080</span>:8080<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-e<span class="w"> </span><span class="nv">URL</span><span class="o">=</span>http://127.0.0.1:50003/openapi.json<span class="w"> </span>swaggerapi/swagger-ui
+<span class="w">  </span>-e<span class="w"> </span><span class="nv">URL</span><span class="o">=</span>http://127.0.0.1:50002/openapi.json<span class="w"> </span>swaggerapi/swagger-ui
 </pre></div>
 </div>
 <p>Its page calls the server once <em>Origins</em> holds <code class="docutils literal notranslate"><span class="pre">http://localhost:8080</span></code>.</p>

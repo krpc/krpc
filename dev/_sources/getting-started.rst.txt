@@ -22,9 +22,10 @@ Installation
    Copy the ``GameData`` folder from the zip into your KSP folder. You can also install kRPC with
    `CKAN <https://github.com/KSP-CKAN/CKAN>`_.
 
-2. Start KSP and load a save. The server window appears, with two servers: "TCP/IP Server" on
-   port 50000, and "WebSockets Server" on port 50001 for the JavaScript client. The servers start
-   when the game loads, and the light next to each turns green:
+2. Start KSP and load a save. The server window appears, with three servers: "TCP/IP Server" on
+   port 50000, "WebSockets Server" on port 50001 for the JavaScript client, and "HTTP Server" on
+   port 50002 for :doc:`HTTP requests </http>`. The servers start when the game loads, and the
+   light next to each turns green:
 
    .. image:: /images/getting-started/server-window.png
 
@@ -51,7 +52,7 @@ or "Cancel" to drop them:
    from the same machine only. To accept connections over a network, select one of the machine's
    addresses, "Any" for all of them, or "Manual" to type one in. A typed address can be IPv4 or
    IPv6, such as ``::`` for any IPv6 address.
-3. **Port**: The TCP port, 50000 by default for TCP/IP, 50001 for WebSockets and 50003 for HTTP.
+3. **Port**: The TCP port, 50000 by default for TCP/IP, 50001 for WebSockets and 50002 for HTTP.
    Change it only if another program uses that port.
 4. **Origins**: For WebSockets and HTTP, the web pages on other sites that may connect. See
    :ref:`communication-protocol-websockets-origins` and :doc:`the HTTP guide </http>`.
