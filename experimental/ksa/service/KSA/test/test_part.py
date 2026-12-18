@@ -195,6 +195,9 @@ class TestPart(ksatest.TestCase):
                 # The mode holds with the part window closed
                 ksatest.wait_until(lambda end=self.ksa.ut + 1: self.ksa.ut > end)
                 self.assertEqual(mode, tank.transfer_mode)
+                transfer = self.vehicle.resource_transfer
+                sides = transfer.from_tanks + transfer.to_tanks
+                self.assertEqual([tank], sides)
         finally:
             tank.transfer_mode = self.ksa.TankTransferMode.none
         self.assertEqual(self.ksa.TankTransferMode.none, tank.transfer_mode)

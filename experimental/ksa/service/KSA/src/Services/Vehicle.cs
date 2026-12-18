@@ -532,6 +532,15 @@ namespace KRPC.KSA.Services
         }
 
         /// <summary>
+        /// The transfer of propellant between the vehicle's tanks, or of charge between its
+        /// batteries.
+        /// </summary>
+        [KRPCProperty]
+        public ResourceTransfer ResourceTransfer {
+            get { return new ResourceTransfer (InternalVehicle); }
+        }
+
+        /// <summary>
         /// The vehicle's fuel links.
         /// </summary>
         [KRPCProperty]

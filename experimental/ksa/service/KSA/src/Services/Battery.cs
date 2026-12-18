@@ -19,6 +19,13 @@ namespace KRPC.KSA.Services
             this.module = module;
         }
 
+        internal global::KSA.Battery InternalBattery {
+            get {
+                _ = Part.InternalPart;
+                return module;
+            }
+        }
+
         /// <summary>
         /// Returns true if the objects are equal.
         /// </summary>

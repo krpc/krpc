@@ -50,7 +50,7 @@ namespace KRPC.KSA.Services
         [KRPCProperty]
         public Part Part { get; }
 
-        global::KSA.Tank InternalTank {
+        internal global::KSA.Tank InternalTank {
             get {
                 _ = Part.InternalPart;
                 return tank;
@@ -96,7 +96,7 @@ namespace KRPC.KSA.Services
         /// <remarks>
         /// Propellant flows from tanks transferring out to tanks of the same vehicle transferring
         /// in, and the transfer draws battery power. Setting a direction starts the vehicle's
-        /// transfer, as the part window's buttons do.
+        /// transfer, as the part window's buttons do. See <see cref="Vehicle.ResourceTransfer"/>.
         /// </remarks>
         [KRPCProperty]
         public TankTransferMode TransferMode {
