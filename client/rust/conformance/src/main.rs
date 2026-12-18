@@ -197,13 +197,15 @@ fn spawn_task(name: String) -> (Task, tokio::task::JoinHandle<()>) {
             let (cancel_tx, cancel_rx) = oneshot::channel();
             *task_cancel.lock().unwrap() = Some(cancel_tx);
             let id = command.id;
+            // Cancel first, as the held response can arrive before the task is polled
             let mut reply = tokio::select! {
-                reply = run(command) => reply,
+                biased;
                 _ = cancel_rx => testee::Reply {
                     id,
                     result: Some(reply::Result::Error(to_error(&TError::Interrupt))),
                     ..Default::default()
                 },
+                reply = run(command) => reply,
             };
             task_cancel.lock().unwrap().take();
             reply.task = name.clone();
