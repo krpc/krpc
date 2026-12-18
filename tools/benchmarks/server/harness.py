@@ -63,10 +63,10 @@ class BenchmarkTestCase(TestCase):
     def measure_call(self, name, call):
         """Measure what the server pays for a remote procedure call.
 
-        ``call`` is a ``KRPC.ProcedureCall``, built with ``Connection.get_call``, so any procedure
-        of any service can be measured from here. There is no empty case to subtract: the loop
-        overhead is single-digit nanoseconds against a call that costs hundreds, and there is
-        no delegate shape to match it against.
+        ``call`` is a call built with ``Connection.get_call``, so any procedure of any service
+        can be measured from here. There is no empty case to subtract: the loop overhead is
+        single-digit nanoseconds against a call that costs hundreds, and there is no delegate
+        shape to match it against.
         """
         benchmark = self.connect().benchmark
         return self._measure(

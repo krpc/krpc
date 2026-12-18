@@ -28,9 +28,9 @@ namespace KRPC.Benchmarks
         /// <param name="call">The procedure call to make. Any procedure of any service.</param>
         /// <param name="iterations">Number of times to make the call.</param>
         [KRPCProcedure]
-        public static IDictionary<string, double> Call (ProcedureCall call, uint iterations)
+        public static IDictionary<string, double> Call (Call call, uint iterations)
         {
-            return Dispatch.MeasureCall (call, iterations);
+            return Dispatch.MeasureCall (call.Message, iterations);
         }
 
         /// <summary>
@@ -41,9 +41,9 @@ namespace KRPC.Benchmarks
         /// <param name="step">The step, from <see cref="CallSteps"/>.</param>
         /// <param name="iterations">Number of times to run the step.</param>
         [KRPCProcedure]
-        public static IDictionary<string, double> CallStep (ProcedureCall call, string step, uint iterations)
+        public static IDictionary<string, double> CallStep (Call call, string step, uint iterations)
         {
-            return Steps.Measure (call, step, iterations);
+            return Steps.Measure (call.Message, step, iterations);
         }
 
         /// <summary>
@@ -62,9 +62,9 @@ namespace KRPC.Benchmarks
         /// <param name="call">The procedure call to stream. Any procedure of any service.</param>
         /// <param name="iterations">Number of times to update the stream.</param>
         [KRPCProcedure]
-        public static IDictionary<string, double> StreamUpdate (ProcedureCall call, uint iterations)
+        public static IDictionary<string, double> StreamUpdate (Call call, uint iterations)
         {
-            return StreamUpdates.Measure (call, iterations);
+            return StreamUpdates.Measure (call.Message, iterations);
         }
 
         /// <summary>
