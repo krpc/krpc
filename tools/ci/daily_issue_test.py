@@ -135,7 +135,7 @@ class ReportTest(unittest.TestCase):
         self.assertIn("actions/runs/2", fields["body"])
         self.assertIn("windows-test-tools", fields["body"])
 
-    def test_jobs_without_runners_alone_post_nothing(self):
+    def test_jobs_without_runners_alone_close_the_open_issue(self):
         api = FakeApi(
             [issue(5, MARKER + "\nfailed")],
             [
@@ -143,9 +143,24 @@ class ReportTest(unittest.TestCase):
                 job("ci / all-checks-passed", "failure"),
             ],
         )
+        self.assertEqual(report(REPO, "2", SHA, "abandoned", api), "passed, closed #5")
+        [(path, fields)] = api.posts
+        self.assertEqual(path, "repos/krpc/krpc/issues/5/comments")
+        self.assertIn("no runner", fields["body"])
         self.assertEqual(
-            report(REPO, "2", SHA, "failure", api),
-            "failed for want of runners only, posted nothing",
+            api.patches,
+            [
+                (
+                    "repos/krpc/krpc/issues/5",
+                    {"state": "closed", "state_reason": "completed"},
+                )
+            ],
+        )
+
+    def test_jobs_without_runners_alone_open_no_issue(self):
+        api = FakeApi([], [no_runner("ci / macos-test-core")])
+        self.assertEqual(
+            report(REPO, "2", SHA, "abandoned", api), "passed, no open issue"
         )
         self.assertEqual((api.posts, api.patches), ([], []))
 
@@ -184,9 +199,9 @@ class ReportTest(unittest.TestCase):
 
 
 class MainTest(unittest.TestCase):
-    def test_rejects_an_unknown_result(self):
+    def test_requires_a_result(self):
         with self.assertRaises(SystemExit):
-            main(["--repo", REPO, "--run", "1", "--sha", SHA, "--result", "skipped"])
+            main(["--repo", REPO, "--run", "1", "--sha", SHA])
 
 
 if __name__ == "__main__":
