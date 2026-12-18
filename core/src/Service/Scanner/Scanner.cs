@@ -526,8 +526,12 @@ namespace KRPC.Service.Scanner
                         foreach (var derivedCls in derived)
                             subclasses [derivedCls.UnderlyingType] = ServiceSignature.ExtensionAvailability (procedure.Kind, method, derivedCls);
                     }
-                    if (subclasses.Values.Any (x => x.GameScene != procedure.GameScene || x.RequiredMods != procedure.RequiredMods))
-                        procedure.SubclassAvailability = subclasses;
+                    if (!subclasses.Values.Any (x => x.GameScene != procedure.GameScene || x.RequiredMods != procedure.RequiredMods))
+                        continue;
+                    // The class's own entry, so an object of the class takes one lookup and not
+                    // a walk of its base types
+                    subclasses [cls.UnderlyingType] = procedure.Availability;
+                    procedure.SubclassAvailability = subclasses;
                 }
             }
         }

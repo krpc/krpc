@@ -87,7 +87,8 @@ namespace KRPC.Test.Service
                 signatures ["TestServiceMod"].Procedures ["TestModDerivedClass_BaseMethod"].Availability,
                 subclasses [typeof(TestModDerivedClass)]);
             Assert.IsNotNull (subclasses [typeof(TestModDerivedClass)].RequiredMods);
-            Assert.AreEqual (3, subclasses.Count);
+            Assert.AreSame (service.Procedures ["TestBaseClass3_BaseMethod"].Availability, subclasses [typeof(TestBaseClass3)]);
+            Assert.AreEqual (4, subclasses.Count);
             Assert.IsNull (service.Procedures ["TestDerivedClass3_BaseMethod"].SubclassAvailability);
             Assert.IsNull (service.Procedures ["TestDerivedClass3_VirtualMethod"].SubclassAvailability);
         }
