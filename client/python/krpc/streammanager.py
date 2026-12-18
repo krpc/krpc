@@ -196,17 +196,21 @@ class StreamImpl:
 
     def raise_if_ended(self) -> None:
         """Raises the error that ended the stream, if it has ended. A thread holding the
-        condition reads the ending once it is announced. The traceback is reset, so
-        raising it again does not grow it."""
+        condition reads the ending once it is announced, or once it has read it without
+        the condition held. The traceback is reset, so raising it again does not grow
+        it."""
         ending = self._ending
         if ending is None:
             return
         if (
             ending is not self._announced_ending
+            and not getattr(self._seen, "ending", False)
             and not self._manager.closed
             and self._condition._is_owned()  # pyright: ignore[reportAttributeAccessIssue]
         ):
             return
+        # A thread that has read the ending keeps reading it once it holds the condition
+        self._seen.ending = True
         raise ending.with_traceback(None)
 
     @property
