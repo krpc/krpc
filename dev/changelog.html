@@ -527,264 +527,218 @@
                   
   <section id="changelog">
 <h1>Changelog<a class="headerlink" href="#changelog" title="Link to this heading">#</a></h1>
-<section id="v0-9-0-unreleased">
-<h2>v0.9.0 - unreleased<a class="headerlink" href="#v0-9-0-unreleased" title="Link to this heading">#</a></h2>
+<section id="v0-9-0">
+<h2>v0.9.0<a class="headerlink" href="#v0-9-0" title="Link to this heading">#</a></h2>
 <section id="server">
 <h3>Server<a class="headerlink" href="#server" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Servers and settings</p>
 <ul>
-<li><p>Ask in the server window whether to retry or use the defaults when <code class="docutils literal notranslate"><span class="pre">settings.cfg</span></code> cannot be read, such as while a sync tool holds it open, where the server failed to start (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1398">#1398</a>)</p></li>
-<li><p>Show a failed save of the settings in the server window (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1398">#1398</a>)</p></li>
-<li><p><span class="changelog-marker breaking">Breaking</span> Return status 409 from a JSON over HTTP server for a call the game state does not allow, and 404 for an object that no longer exists, where both were 500 (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1429">#1429</a>)</p></li>
-<li><p>Keep a server in <code class="docutils literal notranslate"><span class="pre">settings.cfg</span></code> whose protocol is not available, where it became a TCP/IP server (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1431">#1431</a>)</p></li>
-<li><p>Add an API for a mod to add a transport, as a protocol the server window offers (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1433">#1433</a>)</p></li>
-<li><p>Keep the connection prompt open when a server other than its client’s stops (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1452">#1452</a>)</p></li>
-<li><p><span class="changelog-marker breaking">Breaking</span> Change the default port of an HTTP server from 50003 to 50002. A saved server keeps its port (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1534">#1534</a>)</p></li>
 <li><p>Start a new install with an HTTP server on port 50002, besides the TCP/IP and WebSockets servers (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1534">#1534</a>)</p></li>
-<li><p><span class="changelog-marker breaking">Breaking</span> Replace the <code class="docutils literal notranslate"><span class="pre">logLevel</span></code> setting in <code class="docutils literal notranslate"><span class="pre">settings.cfg</span></code> with <code class="docutils literal notranslate"><span class="pre">debugLogging</span></code>, which the “Debug logging” option sets</p></li>
-<li><p>Fix a server whose id in <code class="docutils literal notranslate"><span class="pre">settings.cfg</span></code> is not valid stopping the settings from loading</p></li>
-<li><p>Leave out a server with no protocol in <code class="docutils literal notranslate"><span class="pre">settings.cfg</span></code>, with a warning in the log</p></li>
-<li><p>Name a server with no name in <code class="docutils literal notranslate"><span class="pre">settings.cfg</span></code> “Server N”</p></li>
-<li><p>Use the default for a setting in <code class="docutils literal notranslate"><span class="pre">settings.cfg</span></code> that is not valid, with a warning in the log</p></li>
-<li><p>Start the servers when a game starts, a save loads or a flight reverts, and leave a server stopped by hand stopped across scene changes</p></li>
-<li><p>Keep a server’s start error in the server window across scene changes</p></li>
-<li><p>Accept an IPv6 address for a TCP/IP, WebSockets or HTTP server</p></li>
-</ul>
-</li>
-<li><p>Server windows</p>
-<ul>
-<li><p>Fix the address showing “Manual” after a server’s protocol changes (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1398">#1398</a>)</p></li>
-<li><p>Show a server whose protocol is not available, or that failed to create, to be removed (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1431">#1431</a>)</p></li>
-<li><p>Show the error from starting a server under it, including on auto-start (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1431">#1431</a>)</p></li>
-<li><p>Show the kRPC Problems window when the game is not KSP 1.12.5, the version kRPC is built and tested for</p></li>
-<li><p>Disable only the service that throws an unexpected exception as the services load, in place of disabling kRPC</p></li>
-<li><p>Remove the Problems window’s “Hide” button when kRPC is disabled</p></li>
-</ul>
-</li>
-<li><p>Writing services</p>
-<ul>
-<li><p>Add <code class="docutils literal notranslate"><span class="pre">Category</span></code> to <code class="docutils literal notranslate"><span class="pre">KRPCException</span></code>, which sets the HTTP status code for the exception (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1429">#1429</a>)</p></li>
-<li><p><span class="changelog-marker breaking">Breaking</span> Move <code class="docutils literal notranslate"><span class="pre">ModAPI</span></code>, <code class="docutils literal notranslate"><span class="pre">ModBinder</span></code>, <code class="docutils literal notranslate"><span class="pre">MemberBinder</span></code> and the other mod integration types from the <code class="docutils literal notranslate"><span class="pre">KRPC.Utils</span></code> namespace to <code class="docutils literal notranslate"><span class="pre">KRPC.Mods</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1439">#1439</a>)</p></li>
-<li><p><span class="changelog-marker breaking">Breaking</span> Report an error for a <code class="docutils literal notranslate"><span class="pre">KRPCRequiresMod</span></code> that no availability check reads, such as one on a method without <code class="docutils literal notranslate"><span class="pre">KRPCMethod</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
-<li><p><span class="changelog-marker breaking">Breaking</span> Write a procedure that takes several ticks as an <code class="docutils literal notranslate"><span class="pre">Operation</span></code>, an iterator of steps the server runs, in place of throwing <code class="docutils literal notranslate"><span class="pre">YieldException</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1468">#1468</a>)</p></li>
-<li><p>Write a property getter that takes several ticks as an <code class="docutils literal notranslate"><span class="pre">Operation&lt;T&gt;</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1468">#1468</a>)</p></li>
-<li><p>Add <code class="docutils literal notranslate"><span class="pre">KRPCPropertySetter</span></code>, for a property setter that takes several ticks (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1468">#1468</a>)</p></li>
-<li><p>Run the <code class="docutils literal notranslate"><span class="pre">finally</span></code> blocks of an operation when its client disconnects (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1468">#1468</a>)</p></li>
-<li><p><span class="changelog-marker breaking">Breaking</span> Return <code class="docutils literal notranslate"><span class="pre">KRPC.Service.Event</span></code> from a procedure that returns an event, in place of <code class="docutils literal notranslate"><span class="pre">Event.Message</span></code>, which is removed (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1485">#1485</a>)</p></li>
-<li><p>Add <code class="docutils literal notranslate"><span class="pre">KRPC.Service.Call</span></code>, the parameter type of a call a client passes, such as the argument of <code class="docutils literal notranslate"><span class="pre">KRPC.Expression.Call</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1485">#1485</a>)</p></li>
-<li><p>Allow a structure to contain itself through a list, as a tree does (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1487">#1487</a>)</p></li>
-<li><p><span class="changelog-marker breaking">Breaking</span> Reject a procedure or structure field that takes or returns a type from <code class="docutils literal notranslate"><span class="pre">KRPC.Service.Messages</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1489">#1489</a>)</p></li>
-<li><p>Add <code class="docutils literal notranslate"><span class="pre">GetterGameScene</span></code> and <code class="docutils literal notranslate"><span class="pre">SetterGameScene</span></code> to <code class="docutils literal notranslate"><span class="pre">KRPCProperty</span></code>, for an accessor available in other game scenes than its property (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1496">#1496</a>)</p></li>
-<li><p>Allow <code class="docutils literal notranslate"><span class="pre">KRPCRequiresMod</span></code> on a property accessor and on a <code class="docutils literal notranslate"><span class="pre">KRPCPropertySetter</span></code> method (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1496">#1496</a>)</p></li>
-<li><p><span class="changelog-marker breaking">Breaking</span> Refuse <code class="docutils literal notranslate"><span class="pre">KRPCNullable</span></code> on a property accessor, and an extension property whose getter and setter differ in nullability (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1496">#1496</a>)</p></li>
-<li><p>Take the reason for a property accessor’s deprecation from its own <code class="docutils literal notranslate"><span class="pre">Obsolete</span></code>, in place of the property’s (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1496">#1496</a>)</p></li>
-</ul>
-</li>
-<li><p>HTTP and WebSockets</p>
-<ul>
-<li><p>Refuse a WebSockets upgrade request whose header is over 16 KiB (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1440">#1440</a>)</p></li>
-<li><p>Parse a WebSockets upgrade request with the HTTP server’s rules (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1440">#1440</a>)</p></li>
-<li><p>Give the reason for a refused WebSockets upgrade in the body of the response (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1440">#1440</a>)</p></li>
-<li><p>Refuse a request whose header field name is not a token, such as one holding whitespace (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1440">#1440</a>)</p></li>
-<li><p>Close an HTTP connection only when its <code class="docutils literal notranslate"><span class="pre">Connection</span></code> field holds the <code class="docutils literal notranslate"><span class="pre">close</span></code> token (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1440">#1440</a>)</p></li>
-<li><p>Refuse a repeated set element, flags name or dictionary key in an HTTP call (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1440">#1440</a>)</p></li>
-<li><p>Send <code class="docutils literal notranslate"><span class="pre">100</span> <span class="pre">Continue</span></code> for an <code class="docutils literal notranslate"><span class="pre">Expect</span></code> field that lists <code class="docutils literal notranslate"><span class="pre">100-continue</span></code> among other values (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1440">#1440</a>)</p></li>
-<li><p>Answer a WebSockets close frame with a one-byte payload with status 1002 (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1440">#1440</a>)</p></li>
-<li><p>Refuse a WebSockets text message at its first frame, with status 1003 (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1440">#1440</a>)</p></li>
-<li><p>Read a large WebSockets frame that arrives in many pieces without re-reading it each time (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1440">#1440</a>)</p></li>
-<li><p><span class="changelog-marker breaking">Breaking</span> Return an object from the HTTP gateway as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;,</span> <span class="pre">&quot;class&quot;}</span></code>, so a program reads the object’s id from <code class="docutils literal notranslate"><span class="pre">id</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
-</ul>
-</li>
-<li><p>Refuse a connection request over 64 KiB (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1441">#1441</a>)</p></li>
-<li><p>Show “Any client” in the server window for a TCP/IP server on address 0.0.0.0 (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1441">#1441</a>)</p></li>
-<li><p>Keep accepting clients after a client resets as it connects (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1441">#1441</a>)</p></li>
-<li><p>Stop a server whose listener fails, in place of showing it running (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1441">#1441</a>)</p></li>
-<li><p>Report a local socket path in a directory the game cannot write as a server start error (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1441">#1441</a>)</p></li>
-<li><p>Run the requests a client sends just before it closes its connection (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1441">#1441</a>)</p></li>
-<li><p>Refuse to create a serial server with an invalid setting, in place of falling back to a default (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1441">#1441</a>)</p></li>
-<li><p>Build the server and services with compiler optimizations, which released builds left off (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1442">#1442</a>)</p></li>
-<li><p>Accept a service declared inside a class that is not a service (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1445">#1445</a>)</p></li>
-<li><p>Name an enumeration, in place of a class, in the error for an enumeration that names its service from inside a service (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1445">#1445</a>)</p></li>
-<li><p>Refuse a parameter or return type from <code class="docutils literal notranslate"><span class="pre">KRPC.Service.Messages</span></code> that the server cannot send (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1445">#1445</a>)</p></li>
-<li><p>Refuse a tuple of more than seven items as a parameter or return type (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1445">#1445</a>)</p></li>
-<li><p>Leave out a procedure whose <code class="docutils literal notranslate"><span class="pre">KRPCDefaultValue</span></code> cannot be created, in place of failing to load every service (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1445">#1445</a>)</p></li>
-<li><p>Resolve a documentation reference to a procedure that shares its name with another method, in place of failing to load every service (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1445">#1445</a>)</p></li>
-<li><p>Report CDATA in the documentation of a member as an error in that member, in place of failing to load every service (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1445">#1445</a>)</p></li>
-<li><p>Fail only the call that throws an exception type left out of its service, in place of the whole request (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1445">#1445</a>)</p></li>
-<li><p>Fail only the call that throws after waiting for a later update, in place of the whole request (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1445">#1445</a>)</p></li>
-<li><p>Leave out every copy of a class declared more than once in a service, also when one copy has an invalid <code class="docutils literal notranslate"><span class="pre">KRPCProcedureId</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1445">#1445</a>)</p></li>
-<li><p>Fix the error message of an event whose nullable boolean function evaluates to null (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1447">#1447</a>)</p></li>
-<li><p>Refuse a stream rate that is negative or not a number (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1447">#1447</a>)</p></li>
-<li><p>Fix the calls of an update running a second time after sending a response fails (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1448">#1448</a>)</p></li>
-<li><p>Stop reloading <code class="docutils literal notranslate"><span class="pre">settings.cfg</span></code> when a window is shown, hidden or moved (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1451">#1451</a>)</p></li>
-<li><p>Keep a server’s saved settings when its edited settings fail to create a server, and show the error under it (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1451">#1451</a>)</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Change the default port of an HTTP server from 50003 to 50002. A saved server keeps its port (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1534">#1534</a>)</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Replace the <code class="docutils literal notranslate"><span class="pre">logLevel</span></code> setting in <code class="docutils literal notranslate"><span class="pre">settings.cfg</span></code> with <code class="docutils literal notranslate"><span class="pre">debugLogging</span></code>, which the “Debug logging” option sets (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1454">#1454</a>)</p></li>
+<li><p>Start the servers when a game starts, a save loads or a flight reverts, and leave a server stopped by hand stopped across scene changes (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1454">#1454</a>)</p></li>
+<li><p>Accept an IPv6 address for a TCP/IP, WebSockets or HTTP server (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1454">#1454</a>)</p></li>
+<li><p>Ask whether to retry or use the defaults when <code class="docutils literal notranslate"><span class="pre">settings.cfg</span></code> cannot be read, such as while a sync tool holds it open, where the server failed to start (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1398">#1398</a>)</p></li>
+<li><p>Load the rest of <code class="docutils literal notranslate"><span class="pre">settings.cfg</span></code> when a setting or a server in it is not valid, with a warning in the log (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1454">#1454</a>)</p></li>
+<li><p>Keep a server in <code class="docutils literal notranslate"><span class="pre">settings.cfg</span></code> whose protocol is not available, where it became a TCP/IP server (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1431">#1431</a>)</p></li>
+<li><p>Keep a server’s saved settings when its edited settings fail to create a server (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1451">#1451</a>)</p></li>
 <li><p>Keep a <code class="docutils literal notranslate"><span class="pre">%</span></code> in a server setting as written, in place of reading <code class="docutils literal notranslate"><span class="pre">%2F</span></code> back as <code class="docutils literal notranslate"><span class="pre">/</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1451">#1451</a>)</p></li>
-<li><p>Keep the info window and the client activity lights updating when the system clock goes back (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1451">#1451</a>)</p></li>
-<li><p>Mod</p>
+<li><p>Refuse to create a serial server with an invalid setting, in place of falling back to a default (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1441">#1441</a>)</p></li>
+<li><p>Stop reloading <code class="docutils literal notranslate"><span class="pre">settings.cfg</span></code> when a window is shown, hidden or moved (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1451">#1451</a>)</p></li>
+</ul>
+</li>
+<li><p>Windows</p>
 <ul>
-<li><p>Fit the height of the kRPC windows to their content (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1456">#1456</a>)</p></li>
-<li><p>Wrap error text in the kRPC windows (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1456">#1456</a>)</p></li>
-<li><p>Show the prompts to accept or disconnect a client as kRPC windows, in front of the others (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1456">#1456</a>)</p></li>
-<li><p>Stop the game’s camera moving or zooming while the mouse is over a kRPC window (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1456">#1456</a>)</p></li>
-<li><p>Add a border to the kRPC windows (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1456">#1456</a>)</p></li>
-<li><p>Show the game’s pause menu, settings and dialogs in front of the kRPC windows (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1456">#1456</a>)</p></li>
-<li><p>Bring a kRPC window in front of the others when clicked (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1456">#1456</a>)</p></li>
-<li><p>Hide the kRPC windows with the rest of the game’s interface (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1456">#1456</a>)</p></li>
-<li><p>Stop the keys typed in a kRPC text field from controlling the vessel (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1456">#1456</a>)</p></li>
+<li><p>Show the game’s pause menu, settings and dialogs in front of the kRPC windows, and hide the windows with the rest of the game’s interface (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1456">#1456</a>)</p></li>
+<li><p>Stop the mouse over a kRPC window from moving the game’s camera, and the keys typed in its text fields from controlling the vessel (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1456">#1456</a>)</p></li>
+<li><p>Show the prompts to accept or disconnect a client as kRPC windows (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1456">#1456</a>)</p></li>
+<li><p>Show a connection prompt again after a scene change, and keep it open when a server other than its client’s stops (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1452">#1452</a>, <a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1454">#1454</a>)</p></li>
+<li><p>Fit the windows to their content, wrap error text, add a border, and bring a window to the front when clicked (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1456">#1456</a>)</p></li>
 </ul>
 </li>
 <li><p>Server window</p>
 <ul>
-<li><p>Open the window at the top left of the screen, below the game’s clock (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1456">#1456</a>)</p></li>
-<li><p>Reorder the servers by dragging their header rows (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1456">#1456</a>)</p></li>
-<li><p>Show the start, edit and remove buttons of a server only while it is expanded (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1456">#1456</a>)</p></li>
-<li><p>Rename “Start server” and “Stop server” to “Start all servers” and “Stop all servers”, and disable the button while there are no servers (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1456">#1456</a>)</p></li>
-<li><p>Move the “Start all servers” button beside “Add server”, below the servers (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1456">#1456</a>)</p></li>
-<li><p>Indent the details and buttons of an expanded server (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1456">#1456</a>)</p></li>
 <li><p>Move the advanced settings to their own window, which the “Settings” button opens (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1456">#1456</a>)</p></li>
-<li><p>Replace the “Show info” and “Show problems” toggles with “Info” and “Problems” buttons, which show or hide their windows (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1456">#1456</a>)</p></li>
-<li><p>Edit a server’s name in its edit form (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1456">#1456</a>)</p></li>
-<li><p>Replace the button that disconnects a client with a cross, as on the window’s close button (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1456">#1456</a>)</p></li>
-<li><p>Size the fields of the edit form and the settings to their widest drop-down or number field (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1456">#1456</a>)</p></li>
-<li><p>Add a “Cancel” button to the edit form</p></li>
-<li><p>Type a manual address in its own row</p></li>
-<li><p>Open a new server’s edit form when you add it, and remove the server if you cancel the form</p></li>
-<li><p>Expand a server’s row when you edit it</p></li>
-<li><p>Clear a server’s errors when you edit it</p></li>
-<li><p>Keep the open edits and the errors across scene changes</p></li>
-<li><p>Show the error of a setting that is not valid under its field as you type, and disable “Save” until it is fixed</p></li>
-<li><p>Accept only digits in a number setting</p></li>
-<li><p>Rename “Pause the server when the game pauses” to “Pause the server with the game”</p></li>
-<li><p>Show a connection prompt that is still open again after a scene change</p></li>
-<li><p>Close the prompt to disconnect a client once the client leaves</p></li>
-<li><p>Show errors in red</p></li>
+<li><p>Open the info and problems windows with the “Info” and “Problems” buttons, in place of the “Show info” and “Show problems” toggles (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1456">#1456</a>)</p></li>
+<li><p>Reorder the servers by dragging their header rows (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1456">#1456</a>)</p></li>
+<li><p>Edit a server’s name in its edit form, and add a “Cancel” button to the form (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1454">#1454</a>, <a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1456">#1456</a>)</p></li>
+<li><p>Open a new server’s edit form when you add it (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1454">#1454</a>)</p></li>
+<li><p>Show the error of a setting that is not valid as you type, and disable “Save” until it is fixed (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1454">#1454</a>)</p></li>
+<li><p>Show the error from starting or editing a server under it, and a failed save of the settings (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1398">#1398</a>, <a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1431">#1431</a>, <a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1451">#1451</a>, <a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1454">#1454</a>)</p></li>
+<li><p>Show a server whose protocol is not available, or that failed to create, to be removed (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1431">#1431</a>)</p></li>
+<li><p>Rename “Start server” and “Stop server” to “Start all servers” and “Stop all servers”, and move the button beside “Add server”, below the servers (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1456">#1456</a>)</p></li>
+<li><p>Show the start, edit and remove buttons of a server only while it is expanded (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1456">#1456</a>)</p></li>
+<li><p>Show “Any client” for a TCP/IP server on address 0.0.0.0 (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1441">#1441</a>)</p></li>
+<li><p>Fix the address showing “Manual” after a server’s protocol changes (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1398">#1398</a>)</p></li>
 </ul>
 </li>
-<li><p>Settings window</p>
+<li><p>Settings, info and problems windows</p>
 <ul>
-<li><p>Open to the right of the server window and the other open kRPC windows (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1456">#1456</a>)</p></li>
-<li><p>Toggle a setting with a click anywhere on its row (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1456">#1456</a>)</p></li>
-<li><p>Rename the “Auto-start server” setting to “Auto-start servers”, and “Preset” to “Performance preset” (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1456">#1456</a>)</p></li>
+<li><p>Rename “Auto-start server” to “Auto-start servers”, “Preset” to “Performance preset”, and “Pause the server when the game pauses” to “Pause the server with the game” (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1454">#1454</a>, <a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1456">#1456</a>)</p></li>
 <li><p>Edit the settings a performance preset sets only after choosing “Custom” (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1456">#1456</a>)</p></li>
-<li><p>List the performance presets as “Balanced”, “Calls first” and “Game first” (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1456">#1456</a>)</p></li>
+<li><p>Fix a huge read or write rate in the info window after a server is removed (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1454">#1454</a>)</p></li>
+<li><p>Keep the info window and the client activity lights updating when the system clock goes back (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1451">#1451</a>)</p></li>
+<li><p>Scroll the list of problems once it fills half the screen (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1456">#1456</a>)</p></li>
+<li><p>Show the problems window when the game is not KSP 1.12.5, the version kRPC is built and tested for (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1454">#1454</a>)</p></li>
 </ul>
 </li>
-<li><p>Info window</p>
+<li><p>Performance</p>
 <ul>
-<li><p>Open to the right of the server window and the other open kRPC windows, at the width of the server window (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1456">#1456</a>)</p></li>
-<li><p>Fix a huge read or write rate after a server is removed</p></li>
-<li><p>Show “1 MB” in place of “1024 KB”</p></li>
-</ul>
-</li>
-<li><p>Problems window</p>
-<ul>
-<li><p>Open wider, at the height of the problems, with a list that scrolls once it fills half the screen (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1456">#1456</a>)</p></li>
-<li><p>Move the buttons to the right (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1456">#1456</a>)</p></li>
-</ul>
-</li>
-<li><p>Class inheritance</p>
-<ul>
-<li><p>Report the base of a <code class="docutils literal notranslate"><span class="pre">KRPCClass</span></code> that derives from another <code class="docutils literal notranslate"><span class="pre">KRPCClass</span></code>, in the new <code class="docutils literal notranslate"><span class="pre">base</span></code> field of the <code class="docutils literal notranslate"><span class="pre">Class</span></code> message (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
-<li><p>Take the game scenes and required mods a class does not set from its base classes and services (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
-<li><p>Report an error for a member that overrides, hides or shares its name with a member of its base class (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
-<li><p>Report an error for a generic <code class="docutils literal notranslate"><span class="pre">KRPCClass</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
-<li><p>Report an error for an extension member that shares its name with a member of a base or derived class (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
-<li><p>Report an error for a class whose base is in a service that derives classes from the class’s own service (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
-</ul>
-</li>
-<li><p>Server side functions</p>
-<ul>
-<li><p>Add <code class="docutils literal notranslate"><span class="pre">Expression.IsInstance</span></code>, which tests whether an object is an object of a class (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
-<li><p>Check an <code class="docutils literal notranslate"><span class="pre">Expression.Cast</span></code> of an object to a derived class when the function runs (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
-<li><p>Let a function wait for a procedure that takes several ticks, such as <code class="docutils literal notranslate"><span class="pre">WarpTo</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1470">#1470</a>)</p></li>
-<li><p>Add <code class="docutils literal notranslate"><span class="pre">Expression.WaitTicks</span></code> and <code class="docutils literal notranslate"><span class="pre">Expression.WaitUntil</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1470">#1470</a>)</p></li>
-<li><p><span class="changelog-marker breaking">Breaking</span> Throw <code class="docutils literal notranslate"><span class="pre">KRPC.UnsupportedSceneException</span></code> for a call outside its game scenes, which a function can now catch by name (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1508">#1508</a>)</p></li>
+<li><p>Build the server and services with compiler optimizations, which released builds left off (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1442">#1442</a>)</p></li>
 </ul>
 </li>
 <li><p>Protocol</p>
 <ul>
 <li><p><span class="changelog-marker breaking">Breaking</span> Move to protocol version 3, which a client of an earlier version fails to connect with (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
 <li><p>Send each object as an <code class="docutils literal notranslate"><span class="pre">Object</span></code> message, which names the object’s own class when it is not the declared class (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Remove the <code class="docutils literal notranslate"><span class="pre">STREAM</span></code> and <code class="docutils literal notranslate"><span class="pre">SERVICES</span></code> type codes, and add <code class="docutils literal notranslate"><span class="pre">Event</span></code> and <code class="docutils literal notranslate"><span class="pre">ProcedureCall</span></code> to <code class="docutils literal notranslate"><span class="pre">KRPC.TypeCode</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1488">#1488</a>, <a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1489">#1489</a>)</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Return a stream id from <code class="docutils literal notranslate"><span class="pre">KRPC.AddStream</span></code> and <code class="docutils literal notranslate"><span class="pre">KRPC.AddFunctionStream</span></code> as a <code class="docutils literal notranslate"><span class="pre">uint64</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1489">#1489</a>)</p></li>
 </ul>
 </li>
-<li><p><code class="docutils literal notranslate"><span class="pre">KRPC.Utils.Equatable</span></code> objects of different runtime types are never equal (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1460">#1460</a>)</p></li>
-<li><p>Streams and events</p>
+<li><p>Service definitions</p>
 <ul>
-<li><p>Advance a stream of a call that takes several ticks in every update, whatever the stream’s rate (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1468">#1468</a>)</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Add <code class="docutils literal notranslate"><span class="pre">KRPC.Services</span></code>, which returns the service definitions as structures, and make <code class="docutils literal notranslate"><span class="pre">KRPC.GetServices</span></code> internal, returning the bytes of a <code class="docutils literal notranslate"><span class="pre">Services</span></code> message (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1488">#1488</a>, <a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1489">#1489</a>)</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Group the members of each service in the <code class="docutils literal notranslate"><span class="pre">Services</span></code> message into procedures, properties and the members of each class, and give a class’s base as a <code class="docutils literal notranslate"><span class="pre">Type</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>, <a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1489">#1489</a>)</p></li>
+<li><p>Report a procedure that may take more than one game update, the mods a procedure requires, and whether a stream can call it, as <code class="docutils literal notranslate"><span class="pre">MultiTick</span></code>, <code class="docutils literal notranslate"><span class="pre">RequiredMods</span></code> and <code class="docutils literal notranslate"><span class="pre">NotStreamable</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1472">#1472</a>, <a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1474">#1474</a>, <a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1495">#1495</a>)</p></li>
 </ul>
 </li>
-<li><p>Report a procedure that may take more than one game update, as <code class="docutils literal notranslate"><span class="pre">MultiTick</span></code> in <code class="docutils literal notranslate"><span class="pre">KRPC.Services</span></code> and in the service definitions (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1472">#1472</a>)</p></li>
-<li><p>Report the mods a procedure requires, as <code class="docutils literal notranslate"><span class="pre">RequiredMods</span></code> in <code class="docutils literal notranslate"><span class="pre">KRPC.Services</span></code> and in the service definitions (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1474">#1474</a>)</p></li>
-<li><p><span class="changelog-marker breaking">Breaking</span> Add <code class="docutils literal notranslate"><span class="pre">KRPC.Services</span></code>, which returns the service definitions as structures, and make <code class="docutils literal notranslate"><span class="pre">KRPC.GetServices</span></code> internal (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1488">#1488</a>)</p></li>
-<li><p>Add <code class="docutils literal notranslate"><span class="pre">Event</span></code> and <code class="docutils literal notranslate"><span class="pre">ProcedureCall</span></code> to <code class="docutils literal notranslate"><span class="pre">KRPC.TypeCode</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1488">#1488</a>)</p></li>
-<li><p><span class="changelog-marker breaking">Breaking</span> Group the members of each service in the <code class="docutils literal notranslate"><span class="pre">Services</span></code> message into procedures, properties and the members of each class, and give a class’s base as a <code class="docutils literal notranslate"><span class="pre">Type</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1489">#1489</a>)</p></li>
-<li><p><span class="changelog-marker breaking">Breaking</span> Return the service definitions from <code class="docutils literal notranslate"><span class="pre">KRPC.GetServices</span></code> as the bytes of a <code class="docutils literal notranslate"><span class="pre">Services</span></code> message, and a stream id from <code class="docutils literal notranslate"><span class="pre">KRPC.AddStream</span></code> and <code class="docutils literal notranslate"><span class="pre">KRPC.AddFunctionStream</span></code> as a <code class="docutils literal notranslate"><span class="pre">uint64</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1489">#1489</a>)</p></li>
-<li><p><span class="changelog-marker breaking">Breaking</span> Remove the <code class="docutils literal notranslate"><span class="pre">STREAM</span></code> and <code class="docutils literal notranslate"><span class="pre">SERVICES</span></code> type codes (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1489">#1489</a>)</p></li>
-<li><p><span class="changelog-marker deprecated">Deprecated</span> Rename the <code class="docutils literal notranslate"><span class="pre">RequiresMod</span></code> attribute to <code class="docutils literal notranslate"><span class="pre">KRPCRequiresMod</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1494">#1494</a>)</p></li>
-<li><p>Add the <code class="docutils literal notranslate"><span class="pre">KRPCNotStreamable</span></code> attribute, which marks a procedure, method or property that a stream cannot call (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1495">#1495</a>)</p></li>
-<li><p>Report whether a stream can call a procedure, as <code class="docutils literal notranslate"><span class="pre">NotStreamable</span></code> in <code class="docutils literal notranslate"><span class="pre">KRPC.Services</span></code> and in the service definitions (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1495">#1495</a>)</p></li>
+<li><p>Connections</p>
+<ul>
+<li><p>Run the requests a client sends just before it closes its connection (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1441">#1441</a>)</p></li>
+<li><p>Refuse a connection request over 64 KiB (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1441">#1441</a>)</p></li>
+<li><p>Keep accepting clients after a client resets as it connects (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1441">#1441</a>)</p></li>
+<li><p>Stop a server whose listener fails, in place of showing it running (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1441">#1441</a>)</p></li>
+<li><p>Report a local socket path in a directory the game cannot write as a server start error (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1441">#1441</a>)</p></li>
+</ul>
+</li>
+<li><p>HTTP and WebSockets</p>
+<ul>
+<li><p><span class="changelog-marker breaking">Breaking</span> Return status 409 from a JSON over HTTP server for a call the game state does not allow, and 404 for an object that no longer exists, where both were 500 (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1429">#1429</a>)</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Return an object from a JSON over HTTP server as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;,</span> <span class="pre">&quot;class&quot;}</span></code>, so a program reads the object’s id from <code class="docutils literal notranslate"><span class="pre">id</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
+<li><p>Refuse a repeated set element, flags name or dictionary key in an HTTP call (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1440">#1440</a>)</p></li>
+<li><p>Refuse a request whose header field name is not a token, such as one holding whitespace (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1440">#1440</a>)</p></li>
+<li><p>Close an HTTP connection only when its <code class="docutils literal notranslate"><span class="pre">Connection</span></code> field holds the <code class="docutils literal notranslate"><span class="pre">close</span></code> token, and send <code class="docutils literal notranslate"><span class="pre">100</span> <span class="pre">Continue</span></code> for an <code class="docutils literal notranslate"><span class="pre">Expect</span></code> field that lists it among other values (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1440">#1440</a>)</p></li>
+<li><p>Parse a WebSockets upgrade request with the HTTP server’s rules, refuse one whose header is over 16 KiB, and give the reason for a refusal in the body of the response (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1440">#1440</a>)</p></li>
+<li><p>Refuse a WebSockets text message at its first frame, with status 1003, and a close frame with a one-byte payload, with status 1002 (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1440">#1440</a>)</p></li>
+<li><p>Read a large WebSockets frame that arrives in many pieces without re-reading it each time (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1440">#1440</a>)</p></li>
+</ul>
+</li>
+<li><p>Calls and streams</p>
+<ul>
+<li><p>Fail only the call that throws an exception type left out of its service, or throws after waiting for a later update, in place of the whole request (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1445">#1445</a>)</p></li>
+<li><p>Fix the calls of an update running a second time after sending a response fails (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1448">#1448</a>)</p></li>
+<li><p>Advance a stream of a call that takes several ticks in every update, whatever the stream’s rate (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1468">#1468</a>)</p></li>
+<li><p>Refuse a stream rate that is negative or not a number (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1447">#1447</a>)</p></li>
 <li><p>Fix rate limiting of a stream whose rate was once set close to zero (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1514">#1514</a>)</p></li>
-<li><p>Fix the error for a null value in a server side function, such as a null condition, which said its type does not allow null (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1523">#1523</a>)</p></li>
+</ul>
+</li>
+<li><p>Server side functions</p>
+<ul>
+<li><p>Let a function wait for a procedure that takes several ticks, such as <code class="docutils literal notranslate"><span class="pre">WarpTo</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1470">#1470</a>)</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">Expression.WaitTicks</span></code> and <code class="docutils literal notranslate"><span class="pre">Expression.WaitUntil</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1470">#1470</a>)</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">Expression.IsInstance</span></code>, which tests whether an object is an object of a class (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
+<li><p>Check an <code class="docutils literal notranslate"><span class="pre">Expression.Cast</span></code> of an object to a derived class when the function runs (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Throw <code class="docutils literal notranslate"><span class="pre">KRPC.UnsupportedSceneException</span></code> for a call outside its game scenes, which a function can now catch by name (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1508">#1508</a>)</p></li>
+<li><p>Fix the errors for a null value in a function, and for an event whose nullable boolean function evaluates to null (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1447">#1447</a>, <a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1523">#1523</a>)</p></li>
+</ul>
+</li>
+<li><p>Writing services</p>
+<ul>
+<li><p>Support class inheritance, where a <code class="docutils literal notranslate"><span class="pre">KRPCClass</span></code> derives from another <code class="docutils literal notranslate"><span class="pre">KRPCClass</span></code> and takes the game scenes and required mods it does not set from its base classes and services (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
+<li><p>Report an error for a generic <code class="docutils literal notranslate"><span class="pre">KRPCClass</span></code>, a member that overrides, hides or shares its name with a member of a base class, and a base class whose service derives classes from the class’s own service (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Write a procedure that takes several ticks as an <code class="docutils literal notranslate"><span class="pre">Operation</span></code>, an iterator of steps the server runs, in place of throwing <code class="docutils literal notranslate"><span class="pre">YieldException</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1468">#1468</a>)</p></li>
+<li><p>Write a property getter that takes several ticks as an <code class="docutils literal notranslate"><span class="pre">Operation&lt;T&gt;</span></code>, and a setter with <code class="docutils literal notranslate"><span class="pre">KRPCPropertySetter</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1468">#1468</a>)</p></li>
+<li><p>Run the <code class="docutils literal notranslate"><span class="pre">finally</span></code> blocks of an operation when its client disconnects (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1468">#1468</a>)</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Return <code class="docutils literal notranslate"><span class="pre">KRPC.Service.Event</span></code> from a procedure that returns an event, in place of <code class="docutils literal notranslate"><span class="pre">Event.Message</span></code>, and take a call from a client as a <code class="docutils literal notranslate"><span class="pre">KRPC.Service.Call</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1485">#1485</a>)</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Reject a procedure or structure field that takes or returns a type from <code class="docutils literal notranslate"><span class="pre">KRPC.Service.Messages</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1489">#1489</a>)</p></li>
+<li><p>Allow a structure to contain itself through a list, as a tree does (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1487">#1487</a>)</p></li>
+<li><p>Add the <code class="docutils literal notranslate"><span class="pre">KRPCNotStreamable</span></code> attribute, which marks a procedure, method or property that a stream cannot call (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1495">#1495</a>)</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">Category</span></code> to <code class="docutils literal notranslate"><span class="pre">KRPCException</span></code>, which sets the HTTP status code for the exception (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1429">#1429</a>)</p></li>
+<li><p>Add an API for a mod to add a transport, as a protocol the server window offers (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1433">#1433</a>)</p></li>
+<li><p>Accept a service declared inside a class that is not a service (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1445">#1445</a>)</p></li>
+<li><p>Refuse a tuple of more than seven items as a parameter or return type (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1445">#1445</a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">KRPC.Utils.Equatable</span></code> objects of different runtime types are never equal (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1460">#1460</a>)</p></li>
+</ul>
+</li>
+<li><p>Service attributes</p>
+<ul>
+<li><p><span class="changelog-marker deprecated">Deprecated</span> Rename the <code class="docutils literal notranslate"><span class="pre">RequiresMod</span></code> attribute to <code class="docutils literal notranslate"><span class="pre">KRPCRequiresMod</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1494">#1494</a>)</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Report an error for a <code class="docutils literal notranslate"><span class="pre">KRPCRequiresMod</span></code> that no availability check reads, such as one on a method without <code class="docutils literal notranslate"><span class="pre">KRPCMethod</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Move <code class="docutils literal notranslate"><span class="pre">ModAPI</span></code>, <code class="docutils literal notranslate"><span class="pre">ModBinder</span></code>, <code class="docutils literal notranslate"><span class="pre">MemberBinder</span></code> and the other mod integration types from the <code class="docutils literal notranslate"><span class="pre">KRPC.Utils</span></code> namespace to <code class="docutils literal notranslate"><span class="pre">KRPC.Mods</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1439">#1439</a>)</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">GetterGameScene</span></code> and <code class="docutils literal notranslate"><span class="pre">SetterGameScene</span></code> to <code class="docutils literal notranslate"><span class="pre">KRPCProperty</span></code>, for an accessor available in other game scenes than its property (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1496">#1496</a>)</p></li>
+<li><p>Allow <code class="docutils literal notranslate"><span class="pre">KRPCRequiresMod</span></code> on a property accessor, and take the reason for an accessor’s deprecation from its own <code class="docutils literal notranslate"><span class="pre">Obsolete</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1496">#1496</a>)</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Refuse <code class="docutils literal notranslate"><span class="pre">KRPCNullable</span></code> on a property accessor, and an extension property whose getter and setter differ in nullability (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1496">#1496</a>)</p></li>
+</ul>
+</li>
+<li><p>Service errors</p>
+<ul>
+<li><p>Disable only the service that throws an unexpected exception as the services load, in place of disabling kRPC (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1454">#1454</a>)</p></li>
+<li><p>Leave out only the member with a <code class="docutils literal notranslate"><span class="pre">KRPCDefaultValue</span></code> that cannot be created or CDATA in its documentation, in place of failing to load every service (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1445">#1445</a>)</p></li>
+<li><p>Resolve a documentation reference to a procedure that shares its name with another method, in place of failing to load every service (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1445">#1445</a>)</p></li>
+<li><p>Leave out every copy of a class declared more than once in a service, also when one copy has an invalid <code class="docutils literal notranslate"><span class="pre">KRPCProcedureId</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1445">#1445</a>)</p></li>
+<li><p>Name an enumeration, in place of a class, in the error for an enumeration that names its service from inside a service (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1445">#1445</a>)</p></li>
+</ul>
+</li>
 </ul>
 </section>
 <section id="spacecenter-service">
 <h3>SpaceCenter service<a class="headerlink" href="#spacecenter-service" title="Link to this heading">#</a></h3>
 <ul class="simple">
+<li><p>Auto-pilot and control</p>
+<ul>
+<li><p>Fix <code class="docutils literal notranslate"><span class="pre">Control.Throttle</span></code> being undone by MechJeb with “Module disabling does not kill throttle” enabled (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1475">#1475</a>)</p></li>
+<li><p>Restyle the auto-pilot info window to match the server windows, with the vessel’s name at the top and most sections collapsed at first (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1456">#1456</a>)</p></li>
+<li><p>Show the game’s pause menu, settings and dialogs in front of the info window (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1456">#1456</a>)</p></li>
+</ul>
+</li>
 <li><p>Parts</p>
 <ul>
-<li><p>Fix <code class="docutils literal notranslate"><span class="pre">Thruster.InitialThrustPosition</span></code> and <code class="docutils literal notranslate"><span class="pre">InitialThrustDirection</span></code> throwing on a thruster with no gimbal (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1436">#1436</a>)</p></li>
+<li><p>Support the part classes in the editor, for settings such as a servo’s target angle (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1499">#1499</a>)</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Limit <code class="docutils literal notranslate"><span class="pre">Part.BoiloffRate</span></code>, and <code class="docutils literal notranslate"><span class="pre">Wheel.Grounded</span></code>, <code class="docutils literal notranslate"><span class="pre">MotorState</span></code>, <code class="docutils literal notranslate"><span class="pre">MotorOutput</span></code>, <code class="docutils literal notranslate"><span class="pre">Broken</span></code>, <code class="docutils literal notranslate"><span class="pre">Stress</span></code>, <code class="docutils literal notranslate"><span class="pre">StressPercentage</span></code>, <code class="docutils literal notranslate"><span class="pre">Deflection</span></code> and <code class="docutils literal notranslate"><span class="pre">Slip</span></code>, to flight (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1499">#1499</a>)</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">RCS.ThrustersOverride</span></code> and <code class="docutils literal notranslate"><span class="pre">Thruster.ThrustLevel</span></code>, which set the thrust of each thruster of an RCS block and need the Harmony mod, and <code class="docutils literal notranslate"><span class="pre">SpaceCenter.HarmonyAvailable</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1506">#1506</a>)</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">RCS.MinThrustLevel</span></code>, the level at or below which a thruster does not fire (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1506">#1506</a>)</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Report <code class="docutils literal notranslate"><span class="pre">Radiator.Deployed</span></code>, <code class="docutils literal notranslate"><span class="pre">SolarPanel.Deployed</span></code>, <code class="docutils literal notranslate"><span class="pre">Control.Radiators</span></code> and <code class="docutils literal notranslate"><span class="pre">Control.SolarPanels</span></code> as false until the parts are fully deployed (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1461">#1461</a>)</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">Leg.Grounded</span></code> and <code class="docutils literal notranslate"><span class="pre">Leg.HasSuspension</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1461">#1461</a>)</p></li>
+<li><p><span class="changelog-marker deprecated">Deprecated</span> <code class="docutils literal notranslate"><span class="pre">Leg.IsGrounded</span></code>, superseded by <code class="docutils literal notranslate"><span class="pre">Leg.Grounded</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1461">#1461</a>)</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Remove <code class="docutils literal notranslate"><span class="pre">Part.AddForce</span></code> and <code class="docutils literal notranslate"><span class="pre">Part.InstantaneousForce</span></code>. Use <code class="docutils literal notranslate"><span class="pre">Debug.AddForce</span></code> and <code class="docutils literal notranslate"><span class="pre">Debug.InstantaneousForce</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1502">#1502</a>)</p></li>
+<li><p>Stop a client removing a force that another client added (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1507">#1507</a>)</p></li>
+<li><p>Throw when setting a <code class="docutils literal notranslate"><span class="pre">PartField</span></code> in flight that the part menu changes only in the editor, such as a B9PartSwitch subtype (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1436">#1436</a>)</p></li>
 <li><p>Make <code class="docutils literal notranslate"><span class="pre">Experiment.Title</span></code> throw a clear error for an experiment with no definition, such as a Breaking Ground scanning arm (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1436">#1436</a>)</p></li>
-<li><p>Fix the velocity of a part’s reference frames throwing in the editor (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1436">#1436</a>)</p></li>
 <li><p>Update the right-click menu slider when setting <code class="docutils literal notranslate"><span class="pre">ControlSurface.AuthorityLimiter</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1436">#1436</a>)</p></li>
 <li><p>Run the docking port’s own handler when setting <code class="docutils literal notranslate"><span class="pre">DockingPort.RotationLocked</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1436">#1436</a>)</p></li>
-<li><p>Fix <code class="docutils literal notranslate"><span class="pre">Fairing.Jettisoned</span></code> reading true for a ProceduralFairings fairing with its decoupler option off (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1436">#1436</a>)</p></li>
-<li><p>Throw when setting a <code class="docutils literal notranslate"><span class="pre">PartField</span></code> in flight that the part menu changes only in the editor, such as a B9PartSwitch subtype (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1436">#1436</a>)</p></li>
-<li><p>Make <code class="docutils literal notranslate"><span class="pre">Fairing.Jettison</span></code> throw for a ProceduralFairings fairing with its decoupler option off (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1449">#1449</a>)</p></li>
+<li><p>Fix <code class="docutils literal notranslate"><span class="pre">Engine.Mode</span></code> and <code class="docutils literal notranslate"><span class="pre">Engine.AutoModeSwitch</span></code> returning the old value straight after they are set (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1497">#1497</a>)</p></li>
+<li><p>Fix <code class="docutils literal notranslate"><span class="pre">Engine.MaxThrustAt</span></code> for an air-breathing engine, and the velocity of a part’s reference frames, throwing in the editor (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1436">#1436</a>, <a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1497">#1497</a>)</p></li>
+<li><p>Fix <code class="docutils literal notranslate"><span class="pre">Thruster.InitialThrustPosition</span></code> and <code class="docutils literal notranslate"><span class="pre">InitialThrustDirection</span></code> throwing on a thruster with no gimbal (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1436">#1436</a>)</p></li>
+<li><p>Fix <code class="docutils literal notranslate"><span class="pre">Part.Config</span></code> and <code class="docutils literal notranslate"><span class="pre">Module.Config</span></code> failing when there is no configuration, as they return <code class="docutils literal notranslate"><span class="pre">null</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1497">#1497</a>)</p></li>
+</ul>
+</li>
+<li><p>Base classes</p>
+<ul>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">Module&lt;T&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">NamedModule&lt;TNames&gt;</span></code> for a mod’s part module classes, which <code class="docutils literal notranslate"><span class="pre">Part.modules</span></code> returns (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1460">#1460</a>)</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">DeployablePart</span></code> for antennas, landing legs, radiators, solar panels and wheels, and <code class="docutils literal notranslate"><span class="pre">Undercarriage</span></code> for landing legs and wheels (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1461">#1461</a>)</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">RoboticServo</span></code> and <code class="docutils literal notranslate"><span class="pre">RoboticPositionServo</span></code> for the robotic hinges, pistons, rotation servos and rotors (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1461">#1461</a>)</p></li>
 </ul>
 </li>
 <li><p>Vessels and crew</p>
 <ul>
 <li><p>Add <code class="docutils literal notranslate"><span class="pre">SpaceCenter.SpaceObjects</span></code>, the asteroids and comets in the game, and <code class="docutils literal notranslate"><span class="pre">Vessel.SpaceObject</span></code>, with their kind, size class and comet type (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1455">#1455</a>)</p></li>
 <li><p>Start and stop tracking an asteroid or comet, and read its signal strength and time to signal loss (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1455">#1455</a>)</p></li>
-</ul>
-</li>
-<li><p>Auto-pilot</p>
-<ul>
-<li><p>Show the vessel’s name at the top of the auto-pilot info window, in place of its title (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1456">#1456</a>)</p></li>
-<li><p>Collapse the sections of the info window other than the target and the attitude error, at first (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1456">#1456</a>)</p></li>
-<li><p>Restyle the info window to match the server windows (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1456">#1456</a>)</p></li>
-<li><p>Show the game’s pause menu, settings and dialogs in front of the info window (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1456">#1456</a>)</p></li>
-</ul>
-</li>
-<li><p>Add the base classes <code class="docutils literal notranslate"><span class="pre">Module&lt;T&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">NamedModule&lt;TNames&gt;</span></code> for a mod’s part module classes, which <code class="docutils literal notranslate"><span class="pre">Part.modules</span></code> returns (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1460">#1460</a>)</p></li>
-<li><p>Add the base classes <code class="docutils literal notranslate"><span class="pre">RoboticServo</span></code> and <code class="docutils literal notranslate"><span class="pre">RoboticPositionServo</span></code> for the robotic hinges, pistons, rotation servos and rotors (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1461">#1461</a>)</p></li>
-<li><p>Add the base class <code class="docutils literal notranslate"><span class="pre">DeployablePart</span></code> for antennas, landing legs, radiators, solar panels and wheels (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1461">#1461</a>)</p></li>
-<li><p><span class="changelog-marker breaking">Breaking</span> Report <code class="docutils literal notranslate"><span class="pre">Radiator.Deployed</span></code>, <code class="docutils literal notranslate"><span class="pre">SolarPanel.Deployed</span></code>, <code class="docutils literal notranslate"><span class="pre">Control.Radiators</span></code> and <code class="docutils literal notranslate"><span class="pre">Control.SolarPanels</span></code> as false until the parts are fully deployed (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1461">#1461</a>)</p></li>
-<li><p>Add the base class <code class="docutils literal notranslate"><span class="pre">Undercarriage</span></code> for landing legs and wheels (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1461">#1461</a>)</p></li>
-<li><p>Add <code class="docutils literal notranslate"><span class="pre">Leg.Grounded</span></code> and <code class="docutils literal notranslate"><span class="pre">Leg.HasSuspension</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1461">#1461</a>)</p></li>
-<li><p><span class="changelog-marker deprecated">Deprecated</span> <code class="docutils literal notranslate"><span class="pre">Leg.IsGrounded</span></code>, superseded by <code class="docutils literal notranslate"><span class="pre">Leg.Grounded</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1461">#1461</a>)</p></li>
-<li><p>Stop the time warp of <code class="docutils literal notranslate"><span class="pre">WarpTo</span></code> when its client disconnects (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1468">#1468</a>)</p></li>
-<li><p><span class="changelog-marker breaking">Breaking</span> Fail with a timeout error when a kerbal does not board, leave the vessel or let go of a ladder in time, or the camera does not switch to IVA (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1468">#1468</a>)</p></li>
-<li><p>Fix <code class="docutils literal notranslate"><span class="pre">Control.Throttle</span></code> being undone by MechJeb with “Module disabling does not kill throttle” enabled (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1475">#1475</a>)</p></li>
-<li><p><span class="changelog-marker breaking">Breaking</span> Make <code class="docutils literal notranslate"><span class="pre">SpaceCenter.LaunchVessel</span></code>, <code class="docutils literal notranslate"><span class="pre">LaunchVesselFromVAB</span></code>, <code class="docutils literal notranslate"><span class="pre">LaunchVesselFromSPH</span></code>, <code class="docutils literal notranslate"><span class="pre">Load</span></code>, <code class="docutils literal notranslate"><span class="pre">Quickload</span></code> and <code class="docutils literal notranslate"><span class="pre">RevertToLaunch</span></code> not streamable (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1495">#1495</a>)</p></li>
-<li><p><span class="changelog-marker breaking">Breaking</span> Make <code class="docutils literal notranslate"><span class="pre">Editor.LoadVessel</span></code> and <code class="docutils literal notranslate"><span class="pre">Editor.LaunchVessel</span></code> not streamable (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1495">#1495</a>)</p></li>
-<li><p>Fix <code class="docutils literal notranslate"><span class="pre">Engine.Mode</span></code> and <code class="docutils literal notranslate"><span class="pre">Engine.AutoModeSwitch</span></code> returning the old value straight after they are set (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1497">#1497</a>)</p></li>
-<li><p>Fix <code class="docutils literal notranslate"><span class="pre">Engine.MaxThrustAt</span></code> throwing for an air-breathing engine in the editor (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1497">#1497</a>)</p></li>
-<li><p>Fix <code class="docutils literal notranslate"><span class="pre">Part.Config</span></code> and <code class="docutils literal notranslate"><span class="pre">Module.Config</span></code> failing when there is no configuration, as they return <code class="docutils literal notranslate"><span class="pre">null</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1497">#1497</a>)</p></li>
-<li><p>Support the part classes in the editor, for settings such as a servo’s target angle (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1499">#1499</a>)</p></li>
-<li><p><span class="changelog-marker breaking">Breaking</span> Limit <code class="docutils literal notranslate"><span class="pre">Wheel.Grounded</span></code>, <code class="docutils literal notranslate"><span class="pre">MotorState</span></code>, <code class="docutils literal notranslate"><span class="pre">MotorOutput</span></code>, <code class="docutils literal notranslate"><span class="pre">Broken</span></code>, <code class="docutils literal notranslate"><span class="pre">Stress</span></code>, <code class="docutils literal notranslate"><span class="pre">StressPercentage</span></code>, <code class="docutils literal notranslate"><span class="pre">Deflection</span></code> and <code class="docutils literal notranslate"><span class="pre">Slip</span></code> to flight (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1499">#1499</a>)</p></li>
-<li><p><span class="changelog-marker breaking">Breaking</span> Limit <code class="docutils literal notranslate"><span class="pre">Part.BoiloffRate</span></code> to flight (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1499">#1499</a>)</p></li>
-<li><p>Fix <code class="docutils literal notranslate"><span class="pre">Engine.ThrustReversed</span></code> and <code class="docutils literal notranslate"><span class="pre">ToggleThrustReversal</span></code> also reversing the symmetry counterparts of a KerbalActuators propeller (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1501">#1501</a>)</p></li>
 <li><p><span class="changelog-marker breaking">Breaking</span> Remove <code class="docutils literal notranslate"><span class="pre">Orbit.OrbitalSpeed</span></code>, <code class="docutils literal notranslate"><span class="pre">Orbit.OrbitalSpeedAt</span></code> and <code class="docutils literal notranslate"><span class="pre">Orbit.OrbitalEnergy</span></code>. Use <code class="docutils literal notranslate"><span class="pre">Orbit.Speed</span></code>, <code class="docutils literal notranslate"><span class="pre">Orbit.SpeedAt</span></code> and <code class="docutils literal notranslate"><span class="pre">Orbit.SpecificEnergy</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1502">#1502</a>)</p></li>
-<li><p><span class="changelog-marker breaking">Breaking</span> Remove <code class="docutils literal notranslate"><span class="pre">Part.AddForce</span></code> and <code class="docutils literal notranslate"><span class="pre">Part.InstantaneousForce</span></code>. Use <code class="docutils literal notranslate"><span class="pre">Debug.AddForce</span></code> and <code class="docutils literal notranslate"><span class="pre">Debug.InstantaneousForce</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1502">#1502</a>)</p></li>
-<li><p>Add <code class="docutils literal notranslate"><span class="pre">RCS.ThrustersOverride</span></code> and <code class="docutils literal notranslate"><span class="pre">Thruster.ThrustLevel</span></code>, which set the thrust of each thruster of an RCS block and need the Harmony mod (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1506">#1506</a>)</p></li>
-<li><p>Add <code class="docutils literal notranslate"><span class="pre">RCS.MinThrustLevel</span></code>, the level at or below which a thruster does not fire (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1506">#1506</a>)</p></li>
-<li><p>Add <code class="docutils literal notranslate"><span class="pre">SpaceCenter.HarmonyAvailable</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1506">#1506</a>)</p></li>
-<li><p>Stop a client removing a force that another client added (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1507">#1507</a>)</p></li>
-<li><p>Crew</p>
+<li><p>Make <code class="docutils literal notranslate"><span class="pre">CrewMember.EVA</span></code> throw at once with the reason when the game fails to spawn the kerbal (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1454">#1454</a>)</p></li>
+</ul>
+</li>
+<li><p>Game</p>
 <ul>
-<li><p>Make <code class="docutils literal notranslate"><span class="pre">CrewMember.EVA</span></code> throw at once with the reason when the game fails to spawn the kerbal</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Fail with a timeout error when a kerbal does not board, leave the vessel or let go of a ladder in time, or the camera does not switch to IVA (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1468">#1468</a>)</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Make the procedures that load a game or launch a vessel, such as <code class="docutils literal notranslate"><span class="pre">SpaceCenter.Load</span></code>, <code class="docutils literal notranslate"><span class="pre">SpaceCenter.LaunchVessel</span></code> and <code class="docutils literal notranslate"><span class="pre">Editor.LoadVessel</span></code>, not streamable (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1495">#1495</a>)</p></li>
+<li><p>Stop the time warp of <code class="docutils literal notranslate"><span class="pre">WarpTo</span></code> when its client disconnects (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1468">#1468</a>)</p></li>
+</ul>
+</li>
+<li><p>Mods</p>
+<ul>
+<li><p>Fix <code class="docutils literal notranslate"><span class="pre">Fairing.Jettisoned</span></code> reading true for a ProceduralFairings fairing with its decoupler option off, and make <code class="docutils literal notranslate"><span class="pre">Fairing.Jettison</span></code> throw for one (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1436">#1436</a>, <a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1449">#1449</a>)</p></li>
+<li><p>Fix <code class="docutils literal notranslate"><span class="pre">Engine.ThrustReversed</span></code> and <code class="docutils literal notranslate"><span class="pre">ToggleThrustReversal</span></code> also reversing the symmetry counterparts of a KerbalActuators propeller (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1501">#1501</a>)</p></li>
 </ul>
 </li>
 </ul>
@@ -870,89 +824,107 @@
 <section id="c-nano-client">
 <h3>C-nano client<a class="headerlink" href="#c-nano-client" title="Link to this heading">#</a></h3>
 <ul class="simple">
-<li><p>Build the library optimized, as a Release build, when CMake is given no build type (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1442">#1442</a>)</p></li>
+<li><p>Connections</p>
+<ul>
 <li><p><span class="changelog-marker breaking">Breaking</span> Use protocol version 3, so the client fails to connect to an earlier server (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
-<li><p><span class="changelog-marker breaking">Breaking</span> Regenerate the headers of other services, which send an object as an <code class="docutils literal notranslate"><span class="pre">Object</span></code> message (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
-<li><p>Fix a build error with <code class="docutils literal notranslate"><span class="pre">KRPC_ERROR_CHECK_ASSERT</span></code> or <code class="docutils literal notranslate"><span class="pre">KRPC_ERROR_CHECK_EXIT</span></code> defined and no include of <code class="docutils literal notranslate"><span class="pre">assert.h</span></code> or <code class="docutils literal notranslate"><span class="pre">stdlib.h</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1514">#1514</a>)</p></li>
-<li><p>Fix calls over a serial port failing on Linux and macOS when a signal interrupts them (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1516">#1516</a>)</p></li>
-<li><p>Fix a crash when an allocation for a returned string or collection fails, which now returns <code class="docutils literal notranslate"><span class="pre">KRPC_ERROR_NO_MEMORY</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1517">#1517</a>)</p></li>
-<li><p>Fix a memory leak when a call fails after its result arrives, such as with <code class="docutils literal notranslate"><span class="pre">KRPC_ERROR_BUFFER_TOO_SMALL</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1517">#1517</a>)</p></li>
-<li><p>Fix the build with both <code class="docutils literal notranslate"><span class="pre">KRPC_PRINT_ERRORS_TO_STDERR</span></code> and <code class="docutils literal notranslate"><span class="pre">PB_NO_ERRMSG</span></code> defined (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1519">#1519</a>)</p></li>
 <li><p>Fix the connection ending when an event that a call returned fires (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1523">#1523</a>)</p></li>
 <li><p>Fix a crash in <code class="docutils literal notranslate"><span class="pre">krpc_connect</span></code> given a null name, which now connects with no name (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1523">#1523</a>)</p></li>
 <li><p>Fix <code class="docutils literal notranslate"><span class="pre">krpc_disconnect</span></code> closing a connection a second time, after a failed <code class="docutils literal notranslate"><span class="pre">krpc_connect</span></code> or an earlier <code class="docutils literal notranslate"><span class="pre">krpc_disconnect</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1523">#1523</a>)</p></li>
-<li><p>Fix a heap overflow when a call decodes into a string, bytes or collection from an earlier call (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1526">#1526</a>)</p></li>
-<li><p>Empty the variable on a null result, freeing the values it holds (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1526">#1526</a>)</p></li>
-<li><p>Set the <code class="docutils literal notranslate"><span class="pre">size</span></code> of returned bytes to the length of the value, or to 0 when the value fails to decode (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1526">#1526</a>)</p></li>
-<li><p><span class="changelog-marker breaking">Breaking</span> Add <code class="docutils literal notranslate"><span class="pre">capacity</span></code> and <code class="docutils literal notranslate"><span class="pre">owned</span></code> fields to <code class="docutils literal notranslate"><span class="pre">krpc_bytes_t</span></code>. Bytes go into a buffer of yours from <code class="docutils literal notranslate"><span class="pre">KRPC_BYTES</span></code> or <code class="docutils literal notranslate"><span class="pre">KRPC_BYTES_FROM_BUFFER</span></code>, and the library frees only data it allocated (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1526">#1526</a>)</p></li>
-<li><p><span class="changelog-marker breaking">Breaking</span> Pass and return strings as <code class="docutils literal notranslate"><span class="pre">krpc_string_t</span></code>, which carries its length and can hold a result in a buffer of the caller’s (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1526">#1526</a>)</p>
-<ul>
-<li><p>Wrap a literal argument in <code class="docutils literal notranslate"><span class="pre">KRPC_STR</span></code>, and a <code class="docutils literal notranslate"><span class="pre">char</span> <span class="pre">*</span></code> in <code class="docutils literal notranslate"><span class="pre">krpc_string_from_cstr</span></code></p></li>
-<li><p>Initialize a result to <code class="docutils literal notranslate"><span class="pre">KRPC_STRING_NULL</span></code>, or declare a buffer with <code class="docutils literal notranslate"><span class="pre">KRPC_STRING</span></code></p></li>
-<li><p>Read a result from its <code class="docutils literal notranslate"><span class="pre">data</span></code> field, and free it with <code class="docutils literal notranslate"><span class="pre">krpc_free_string</span></code></p></li>
+<li><p>Fix calls over a serial port failing on Linux and macOS when a signal interrupts them (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1516">#1516</a>)</p></li>
 </ul>
 </li>
+<li><p>Strings, bytes and collections</p>
+<ul>
+<li><p><span class="changelog-marker breaking">Breaking</span> Pass and return strings as <code class="docutils literal notranslate"><span class="pre">krpc_string_t</span></code>, which carries its length. Wrap a literal argument in <code class="docutils literal notranslate"><span class="pre">KRPC_STR</span></code>, and a <code class="docutils literal notranslate"><span class="pre">char</span> <span class="pre">*</span></code> in <code class="docutils literal notranslate"><span class="pre">krpc_string_from_cstr</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1526">#1526</a>)</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Initialize a string result to <code class="docutils literal notranslate"><span class="pre">KRPC_STRING_NULL</span></code>, read it from its <code class="docutils literal notranslate"><span class="pre">data</span></code> field, and free it with <code class="docutils literal notranslate"><span class="pre">krpc_free_string</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1526">#1526</a>)</p></li>
 <li><p><span class="changelog-marker breaking">Breaking</span> Replace the <code class="docutils literal notranslate"><span class="pre">KRPC_FREE_*</span></code> macros with <code class="docutils literal notranslate"><span class="pre">krpc_free_string</span></code>, <code class="docutils literal notranslate"><span class="pre">krpc_free_bytes</span></code> and a free function per collection, tuple and structure type, such as <code class="docutils literal notranslate"><span class="pre">krpc_free_list_string</span></code>, which also frees the values it holds (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1526">#1526</a>)</p></li>
-<li><p>Reuse the memory of a variable when a call decodes into it again, including the strings and collections inside a collection (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1526">#1526</a>)</p></li>
-<li><p>Make <code class="docutils literal notranslate"><span class="pre">KRPC_CHECK</span></code> work as the body of an <code class="docutils literal notranslate"><span class="pre">if</span></code> with an <code class="docutils literal notranslate"><span class="pre">else</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1526">#1526</a>)</p></li>
-<li><p><span class="changelog-marker breaking">Breaking</span> Add <code class="docutils literal notranslate"><span class="pre">capacity</span></code> and <code class="docutils literal notranslate"><span class="pre">owned</span></code> fields to lists, sets and dictionaries. A collection goes into an array of yours from <code class="docutils literal notranslate"><span class="pre">KRPC_LIST_FROM_BUFFER</span></code>, <code class="docutils literal notranslate"><span class="pre">KRPC_SET_FROM_BUFFER</span></code> or <code class="docutils literal notranslate"><span class="pre">KRPC_DICTIONARY_FROM_BUFFER</span></code>, and the library frees only arrays it allocated (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1526">#1526</a>)</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Add <code class="docutils literal notranslate"><span class="pre">capacity</span></code> and <code class="docutils literal notranslate"><span class="pre">owned</span></code> fields to <code class="docutils literal notranslate"><span class="pre">krpc_bytes_t</span></code>, lists, sets and dictionaries. The library frees only data it allocated (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1526">#1526</a>)</p></li>
+<li><p>Return a string, bytes or a collection in a buffer or array of yours, such as from <code class="docutils literal notranslate"><span class="pre">KRPC_STRING</span></code>, <code class="docutils literal notranslate"><span class="pre">KRPC_BYTES</span></code> or <code class="docutils literal notranslate"><span class="pre">KRPC_LIST_FROM_BUFFER</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1526">#1526</a>)</p></li>
 <li><p>Add <code class="docutils literal notranslate"><span class="pre">needed_size</span></code> to <code class="docutils literal notranslate"><span class="pre">krpc_error_info_t</span></code>, the size a value needs when it does not fit in your buffer or array (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1526">#1526</a>)</p></li>
+<li><p>Reuse the memory of a variable when a call decodes into it again, including the strings and collections inside a collection (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1526">#1526</a>)</p></li>
+<li><p>Empty the variable on a null result, and set the <code class="docutils literal notranslate"><span class="pre">size</span></code> of returned bytes to the length of the value, or to 0 when it fails to decode (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1526">#1526</a>)</p></li>
+<li><p>Fix a heap overflow when a call decodes into a string, bytes or collection from an earlier call (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1526">#1526</a>)</p></li>
+<li><p>Fix a crash when an allocation for a returned string or collection fails, which now returns <code class="docutils literal notranslate"><span class="pre">KRPC_ERROR_NO_MEMORY</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1517">#1517</a>)</p></li>
+<li><p>Fix a memory leak when a call fails after its result arrives, such as with <code class="docutils literal notranslate"><span class="pre">KRPC_ERROR_BUFFER_TOO_SMALL</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1517">#1517</a>)</p></li>
+</ul>
+</li>
+<li><p>Services</p>
+<ul>
+<li><p><span class="changelog-marker breaking">Breaking</span> Regenerate the headers of other services, which send an object as an <code class="docutils literal notranslate"><span class="pre">Object</span></code> message (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
+</ul>
+</li>
+<li><p>Building</p>
+<ul>
+<li><p>Build the library optimized, as a Release build, when CMake is given no build type (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1442">#1442</a>)</p></li>
+<li><p>Make <code class="docutils literal notranslate"><span class="pre">KRPC_CHECK</span></code> work as the body of an <code class="docutils literal notranslate"><span class="pre">if</span></code> with an <code class="docutils literal notranslate"><span class="pre">else</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1526">#1526</a>)</p></li>
+<li><p>Fix the build with <code class="docutils literal notranslate"><span class="pre">KRPC_ERROR_CHECK_ASSERT</span></code> or <code class="docutils literal notranslate"><span class="pre">KRPC_ERROR_CHECK_EXIT</span></code> defined and no include of <code class="docutils literal notranslate"><span class="pre">assert.h</span></code> or <code class="docutils literal notranslate"><span class="pre">stdlib.h</span></code>, and with both <code class="docutils literal notranslate"><span class="pre">KRPC_PRINT_ERRORS_TO_STDERR</span></code> and <code class="docutils literal notranslate"><span class="pre">PB_NO_ERRMSG</span></code> defined (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1514">#1514</a>, <a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1519">#1519</a>)</p></li>
+</ul>
+</li>
 </ul>
 </section>
 <section id="c-client">
 <h3>C# client<a class="headerlink" href="#c-client" title="Link to this heading">#</a></h3>
 <ul class="simple">
-<li><p>Build the client with compiler optimizations, which released builds left off (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1442">#1442</a>)</p></li>
-<li><p>Keep a stream’s rate unchanged when setting it fails (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1447">#1447</a>)</p></li>
-<li><p>Derive each class from its base class, which carries the members it inherits (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
-<li><p><span class="changelog-marker breaking">Breaking</span> Use protocol version 3, so the client fails to connect to an earlier server (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
-<li><p>Give an object returned as its base class its own class (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
-<li><p>Compile <code class="docutils literal notranslate"><span class="pre">is</span></code> and <code class="docutils literal notranslate"><span class="pre">as</span></code> of an object and a class in server side functions (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
-<li><p>Compile a cast of an object to a derived class in server side functions, which the server checks (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
-<li><p>Streams and events</p>
-<ul>
-<li><p>Add <code class="docutils literal notranslate"><span class="pre">Connection.GetSetCall</span></code>, the call of a property setter, such as <code class="docutils literal notranslate"><span class="pre">GetSetCall</span> <span class="pre">(()</span> <span class="pre">=&gt;</span> <span class="pre">control.Pitch,</span> <span class="pre">0.1f)</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1465">#1465</a>)</p></li>
-<li><p>Name a property with <code class="docutils literal notranslate"><span class="pre">nameof</span></code> in <code class="docutils literal notranslate"><span class="pre">AddStream</span></code>, <code class="docutils literal notranslate"><span class="pre">AddEvent</span></code>, <code class="docutils literal notranslate"><span class="pre">GetCall</span></code> and <code class="docutils literal notranslate"><span class="pre">GetSetCall</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1465">#1465</a>)</p></li>
-<li><p>Take a lambda reading the property in <code class="docutils literal notranslate"><span class="pre">GetSetCallTemplate</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1465">#1465</a>)</p></li>
-<li><p>Add <code class="docutils literal notranslate"><span class="pre">Connection.AddSetStream</span></code>, to stream a property setter (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1479">#1479</a>)</p></li>
-</ul>
-</li>
-<li><p>Server side functions</p>
-<ul>
-<li><p>Add <code class="docutils literal notranslate"><span class="pre">Function.WaitTicks</span></code> and <code class="docutils literal notranslate"><span class="pre">Function.WaitUntil</span></code>, for a function to wait on the server (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1470">#1470</a>)</p></li>
-<li><p><span class="changelog-marker breaking">Breaking</span> Return a <code class="docutils literal notranslate"><span class="pre">Call</span></code> from <code class="docutils literal notranslate"><span class="pre">Connection.GetCall</span></code> and <code class="docutils literal notranslate"><span class="pre">GetSetCall</span></code>, and a <code class="docutils literal notranslate"><span class="pre">CallTemplate</span></code> from <code class="docutils literal notranslate"><span class="pre">GetCallTemplate</span></code> and <code class="docutils literal notranslate"><span class="pre">GetSetCallTemplate</span></code>, in place of the <code class="docutils literal notranslate"><span class="pre">ProcedureCall</span></code> message (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1486">#1486</a>)</p></li>
-<li><p><span class="changelog-marker breaking">Breaking</span> Take a <code class="docutils literal notranslate"><span class="pre">Procedure</span></code>, which <code class="docutils literal notranslate"><span class="pre">Call</span></code> and <code class="docutils literal notranslate"><span class="pre">CallTemplate</span></code> derive, in <code class="docutils literal notranslate"><span class="pre">KRPC.Expression.Call</span></code> and <code class="docutils literal notranslate"><span class="pre">CallWithArguments</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1486">#1486</a>)</p></li>
-</ul>
-</li>
 <li><p>Connections</p>
 <ul>
+<li><p><span class="changelog-marker breaking">Breaking</span> Use protocol version 3, so the client fails to connect to an earlier server (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
 <li><p><span class="changelog-marker breaking">Breaking</span> Give <code class="docutils literal notranslate"><span class="pre">ConnectionException.Status</span></code> and <code class="docutils literal notranslate"><span class="pre">Reason</span></code> the client’s own <code class="docutils literal notranslate"><span class="pre">ConnectionStatus</span></code> and <code class="docutils literal notranslate"><span class="pre">DisconnectReason</span></code> enumerations (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1484">#1484</a>)</p></li>
 <li><p><span class="changelog-marker breaking">Breaking</span> Take the connect timeout as a <code class="docutils literal notranslate"><span class="pre">TimeSpan?</span></code>, with null or <code class="docutils literal notranslate"><span class="pre">Timeout.InfiniteTimeSpan</span></code> for no timeout. A zero timeout throws <code class="docutils literal notranslate"><span class="pre">ArgumentOutOfRangeException</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1525">#1525</a>)</p></li>
+<li><p>Close the socket when a connection fails (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1509">#1509</a>)</p></li>
 </ul>
 </li>
 <li><p>Services and types</p>
 <ul>
+<li><p>Derive each class from its base class, which carries the members it inherits (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
+<li><p>Give an object returned as its base class its own class (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Throw a class of the <code class="docutils literal notranslate"><span class="pre">KRPC</span></code> service for a standard error, derived from the .NET exception. A file using both <code class="docutils literal notranslate"><span class="pre">System</span></code> and <code class="docutils literal notranslate"><span class="pre">KRPC.Client.Services.KRPC</span></code> qualifies the names they share (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1524">#1524</a>)</p></li>
 <li><p>Hide the API that generated code calls, such as <code class="docutils literal notranslate"><span class="pre">Connection.Invoke</span></code>, <code class="docutils literal notranslate"><span class="pre">Encoder</span></code> and <code class="docutils literal notranslate"><span class="pre">Decoder</span></code>, from IntelliSense (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1484">#1484</a>)</p></li>
+<li><p>Build the client with compiler optimizations, which released builds left off (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1442">#1442</a>)</p></li>
 </ul>
 </li>
+<li><p>Streams and events</p>
+<ul>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">Connection.GetSetCall</span></code>, the call of a property setter, such as <code class="docutils literal notranslate"><span class="pre">GetSetCall</span> <span class="pre">(()</span> <span class="pre">=&gt;</span> <span class="pre">control.Pitch,</span> <span class="pre">0.1f)</span></code>, and <code class="docutils literal notranslate"><span class="pre">Connection.AddSetStream</span></code>, to stream one (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1465">#1465</a>, <a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1479">#1479</a>)</p></li>
+<li><p>Name a property with <code class="docutils literal notranslate"><span class="pre">nameof</span></code> in <code class="docutils literal notranslate"><span class="pre">AddStream</span></code>, <code class="docutils literal notranslate"><span class="pre">AddEvent</span></code>, <code class="docutils literal notranslate"><span class="pre">GetCall</span></code> and <code class="docutils literal notranslate"><span class="pre">GetSetCall</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1465">#1465</a>)</p></li>
+<li><p>Keep a stream’s rate unchanged when setting it fails (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1447">#1447</a>)</p></li>
 <li><p>Fix a stream value that arrives during a callback’s first call being dropped when the stream ends soon after (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1503">#1503</a>)</p></li>
 <li><p>Fix a wait on a stream skipping a value when values arrive quickly (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1503">#1503</a>)</p></li>
-<li><p>Close the socket when a connection fails (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1509">#1509</a>)</p></li>
-<li><p><span class="changelog-marker breaking">Breaking</span> Throw a class of the <code class="docutils literal notranslate"><span class="pre">KRPC</span></code> service for a standard error, derived from the .NET exception. A file using both <code class="docutils literal notranslate"><span class="pre">System</span></code> and <code class="docutils literal notranslate"><span class="pre">KRPC.Client.Services.KRPC</span></code> qualifies the names they share (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1524">#1524</a>)</p></li>
+</ul>
+</li>
+<li><p>Server side functions</p>
+<ul>
+<li><p><span class="changelog-marker breaking">Breaking</span> Return a <code class="docutils literal notranslate"><span class="pre">Call</span></code> from <code class="docutils literal notranslate"><span class="pre">Connection.GetCall</span></code>, and a <code class="docutils literal notranslate"><span class="pre">CallTemplate</span></code> from <code class="docutils literal notranslate"><span class="pre">GetCallTemplate</span></code> and <code class="docutils literal notranslate"><span class="pre">GetSetCallTemplate</span></code>, in place of the <code class="docutils literal notranslate"><span class="pre">ProcedureCall</span></code> message (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1486">#1486</a>)</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Take a <code class="docutils literal notranslate"><span class="pre">Procedure</span></code>, which <code class="docutils literal notranslate"><span class="pre">Call</span></code> and <code class="docutils literal notranslate"><span class="pre">CallTemplate</span></code> derive, in <code class="docutils literal notranslate"><span class="pre">KRPC.Expression.Call</span></code> and <code class="docutils literal notranslate"><span class="pre">CallWithArguments</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1486">#1486</a>)</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">Function.WaitTicks</span></code> and <code class="docutils literal notranslate"><span class="pre">Function.WaitUntil</span></code>, for a function to wait on the server (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1470">#1470</a>)</p></li>
+<li><p>Compile <code class="docutils literal notranslate"><span class="pre">is</span></code> and <code class="docutils literal notranslate"><span class="pre">as</span></code> of an object and a class, and a cast of an object to a derived class, which the server checks (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
+<li><p>Take a lambda reading the property in <code class="docutils literal notranslate"><span class="pre">GetSetCallTemplate</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1465">#1465</a>)</p></li>
+</ul>
+</li>
 </ul>
 </section>
 <section id="id1">
 <h3>C++ client<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
 <ul class="simple">
-<li><p>Fix the build with <code class="docutils literal notranslate"><span class="pre">KRPC_FETCH_PROTOBUF</span></code> failing with <code class="docutils literal notranslate"><span class="pre">utf8_validity.h:</span> <span class="pre">No</span> <span class="pre">such</span> <span class="pre">file</span> <span class="pre">or</span> <span class="pre">directory</span></code> when protobuf is not installed (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1396">#1396</a>)</p></li>
-<li><p>Build the library optimized, as a Release build, when CMake is given no build type (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1442">#1442</a>)</p></li>
-<li><p>Keep a stream’s rate unchanged when setting it fails (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1447">#1447</a>)</p></li>
-<li><p>Derive each class from its base class, which carries the members it inherits (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
+<li><p>Connections</p>
+<ul>
 <li><p><span class="changelog-marker breaking">Breaking</span> Use protocol version 3, so the client fails to connect to an earlier server (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Take the <code class="docutils literal notranslate"><span class="pre">connect</span></code> timeouts as <code class="docutils literal notranslate"><span class="pre">std::optional</span></code>, with <code class="docutils literal notranslate"><span class="pre">std::nullopt</span></code> for no timeout. A zero timeout throws <code class="docutils literal notranslate"><span class="pre">std::invalid_argument</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1525">#1525</a>)</p></li>
+</ul>
+</li>
+<li><p>Services and types</p>
+<ul>
+<li><p>Derive each class from its base class, which carries the members it inherits (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
 <li><p>Keep the own class of an object returned as its base class, which <code class="docutils literal notranslate"><span class="pre">krpc::is_a</span></code> tests and <code class="docutils literal notranslate"><span class="pre">krpc::cast</span></code> converts to (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Throw a class of the <code class="docutils literal notranslate"><span class="pre">KRPC</span></code> service for a standard error, derived from the standard exception, in place of the standard exception itself (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1524">#1524</a>)</p></li>
+</ul>
+</li>
 <li><p>Streams and events</p>
 <ul>
 <li><p><span class="changelog-marker breaking">Breaking</span> Replace the <code class="docutils literal notranslate"><span class="pre">_stream</span></code> function of each member with <code class="docutils literal notranslate"><span class="pre">stream()</span></code> on the <code class="docutils literal notranslate"><span class="pre">krpc::Call&lt;T&gt;</span></code> its <code class="docutils literal notranslate"><span class="pre">_call</span></code> function returns (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1464">#1464</a>)</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Wait indefinitely by default in <code class="docutils literal notranslate"><span class="pre">Connection::wait_for_stream_update</span></code>, and throw <code class="docutils literal notranslate"><span class="pre">std::invalid_argument</span></code> for a negative or NaN timeout (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1525">#1525</a>)</p></li>
+<li><p>Keep a stream’s rate unchanged when setting it fails (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1447">#1447</a>)</p></li>
+<li><p>Fix a stream value that arrives during a callback’s first call being dropped when the stream ends soon after (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1503">#1503</a>)</p></li>
+<li><p>Fix a wait on a stream skipping a value when values arrive quickly (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1503">#1503</a>)</p></li>
 </ul>
 </li>
 <li><p>Server side functions</p>
@@ -961,13 +933,10 @@
 <li><p><span class="changelog-marker breaking">Breaking</span> Take a <code class="docutils literal notranslate"><span class="pre">Procedure</span></code>, which <code class="docutils literal notranslate"><span class="pre">Call&lt;T&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">CallTemplate</span></code> derive, in <code class="docutils literal notranslate"><span class="pre">KRPC::Expression::call</span></code> and <code class="docutils literal notranslate"><span class="pre">call_with_arguments</span></code>. <code class="docutils literal notranslate"><span class="pre">Call&lt;T&gt;</span></code> no longer converts to the message (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1486">#1486</a>)</p></li>
 </ul>
 </li>
-<li><p>Fix a stream value that arrives during a callback’s first call being dropped when the stream ends soon after (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1503">#1503</a>)</p></li>
-<li><p>Fix a wait on a stream skipping a value when values arrive quickly (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1503">#1503</a>)</p></li>
-<li><p><span class="changelog-marker breaking">Breaking</span> Throw a class of the <code class="docutils literal notranslate"><span class="pre">KRPC</span></code> service for a standard error, derived from the standard exception, in place of the standard exception itself (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1524">#1524</a>)</p></li>
-<li><p>Connections</p>
+<li><p>Building</p>
 <ul>
-<li><p><span class="changelog-marker breaking">Breaking</span> Take the <code class="docutils literal notranslate"><span class="pre">connect</span></code> timeouts as <code class="docutils literal notranslate"><span class="pre">std::optional</span></code>, with <code class="docutils literal notranslate"><span class="pre">std::nullopt</span></code> for no timeout. A zero timeout throws <code class="docutils literal notranslate"><span class="pre">std::invalid_argument</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1525">#1525</a>)</p></li>
-<li><p><span class="changelog-marker breaking">Breaking</span> Wait indefinitely by default in <code class="docutils literal notranslate"><span class="pre">Connection::wait_for_stream_update</span></code>, and throw <code class="docutils literal notranslate"><span class="pre">std::invalid_argument</span></code> for a negative or NaN timeout (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1525">#1525</a>)</p></li>
+<li><p>Build the library optimized, as a Release build, when CMake is given no build type (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1442">#1442</a>)</p></li>
+<li><p>Fix the build with <code class="docutils literal notranslate"><span class="pre">KRPC_FETCH_PROTOBUF</span></code> failing with <code class="docutils literal notranslate"><span class="pre">utf8_validity.h:</span> <span class="pre">No</span> <span class="pre">such</span> <span class="pre">file</span> <span class="pre">or</span> <span class="pre">directory</span></code> when protobuf is not installed (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1396">#1396</a>)</p></li>
 </ul>
 </li>
 </ul>
@@ -987,15 +956,28 @@
 <section id="java-client">
 <h3>Java client<a class="headerlink" href="#java-client" title="Link to this heading">#</a></h3>
 <ul class="simple">
-<li><p>Derive each class from its base class, which carries the members it inherits (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
+<li><p>Connections</p>
+<ul>
 <li><p><span class="changelog-marker breaking">Breaking</span> Use protocol version 3, so the client fails to connect to an earlier server (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Give <code class="docutils literal notranslate"><span class="pre">ConnectionException.getStatus</span></code> and <code class="docutils literal notranslate"><span class="pre">getReason</span></code> the client’s own <code class="docutils literal notranslate"><span class="pre">ConnectionStatus</span></code> and <code class="docutils literal notranslate"><span class="pre">DisconnectReason</span></code> enumerations (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1484">#1484</a>)</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Take <code class="docutils literal notranslate"><span class="pre">null</span></code> for no timeout in <code class="docutils literal notranslate"><span class="pre">Connection.newInstance</span></code> and <code class="docutils literal notranslate"><span class="pre">newLocalInstance</span></code>. A zero timeout throws <code class="docutils literal notranslate"><span class="pre">IllegalArgumentException</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1525">#1525</a>)</p></li>
+</ul>
+</li>
+<li><p>Services and types</p>
+<ul>
+<li><p>Derive each class from its base class, which carries the members it inherits (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
 <li><p>Give an object returned as its base class its own class (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
 <li><p>Compare an object of a class and an object of its base class with the same id as equal (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
 <li><p>Derive the <code class="docutils literal notranslate"><span class="pre">Bound</span></code> of a class from the <code class="docutils literal notranslate"><span class="pre">Bound</span></code> of its nearest base class with static methods (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
-<li><p>Connections</p>
+<li><p>Throw a class of the <code class="docutils literal notranslate"><span class="pre">KRPC</span></code> service for a standard error, extending the Java exception (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1524">#1524</a>)</p></li>
+</ul>
+</li>
+<li><p>Streams and events</p>
 <ul>
-<li><p><span class="changelog-marker breaking">Breaking</span> Give <code class="docutils literal notranslate"><span class="pre">ConnectionException.getStatus</span></code> and <code class="docutils literal notranslate"><span class="pre">getReason</span></code> the client’s own <code class="docutils literal notranslate"><span class="pre">ConnectionStatus</span></code> and <code class="docutils literal notranslate"><span class="pre">DisconnectReason</span></code> enumerations (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1484">#1484</a>)</p></li>
-<li><p><span class="changelog-marker breaking">Breaking</span> Take <code class="docutils literal notranslate"><span class="pre">null</span></code> for no timeout in <code class="docutils literal notranslate"><span class="pre">Connection.newInstance</span></code> and <code class="docutils literal notranslate"><span class="pre">newLocalInstance</span></code>. A zero timeout throws <code class="docutils literal notranslate"><span class="pre">IllegalArgumentException</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1525">#1525</a>)</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Stop accepting the connection as the first argument to <code class="docutils literal notranslate"><span class="pre">addStream</span></code> and <code class="docutils literal notranslate"><span class="pre">getCall</span></code> for a static method (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1502">#1502</a>)</p></li>
+<li><p>Fix the hash code of equal streams on two connections differing (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1523">#1523</a>)</p></li>
+<li><p>Fix a stream value that arrives during a callback’s first call being dropped when the stream ends soon after (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1503">#1503</a>)</p></li>
+<li><p>Fix a wait on a stream skipping a value when values arrive quickly (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1503">#1503</a>)</p></li>
 </ul>
 </li>
 <li><p>Server side functions</p>
@@ -1004,99 +986,118 @@
 <li><p><span class="changelog-marker breaking">Breaking</span> Take a <code class="docutils literal notranslate"><span class="pre">Procedure</span></code>, which <code class="docutils literal notranslate"><span class="pre">Call</span></code> and <code class="docutils literal notranslate"><span class="pre">CallTemplate</span></code> extend, in <code class="docutils literal notranslate"><span class="pre">KRPC.Expression.call</span></code> and <code class="docutils literal notranslate"><span class="pre">callWithArguments</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1486">#1486</a>)</p></li>
 </ul>
 </li>
-<li><p><span class="changelog-marker breaking">Breaking</span> Stop accepting the connection as the first argument to <code class="docutils literal notranslate"><span class="pre">addStream</span></code> and <code class="docutils literal notranslate"><span class="pre">getCall</span></code> for a static method (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1502">#1502</a>)</p></li>
-<li><p>Fix a stream value that arrives during a callback’s first call being dropped when the stream ends soon after (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1503">#1503</a>)</p></li>
-<li><p>Fix a wait on a stream skipping a value when values arrive quickly (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1503">#1503</a>)</p></li>
-<li><p>Fix the hash code of equal streams on two connections differing (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1523">#1523</a>)</p></li>
-<li><p>Throw a class of the <code class="docutils literal notranslate"><span class="pre">KRPC</span></code> service for a standard error, extending the Java exception (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1524">#1524</a>)</p></li>
 </ul>
 </section>
 <section id="javascript-client">
 <h3>JavaScript client<a class="headerlink" href="#javascript-client" title="Link to this heading">#</a></h3>
 <ul class="simple">
-<li><p>Suffix a member named after a member of <code class="docutils literal notranslate"><span class="pre">Object</span></code>, such as <code class="docutils literal notranslate"><span class="pre">toString</span></code>, with an underscore (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1413">#1413</a>)</p></li>
-<li><p>Suffix a static method named <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">length</span></code> or <code class="docutils literal notranslate"><span class="pre">prototype</span></code> with an underscore (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1413">#1413</a>)</p></li>
-<li><p>Suffix a type named <code class="docutils literal notranslate"><span class="pre">Service</span></code>, <code class="docutils literal notranslate"><span class="pre">Server</span></code> or <code class="docutils literal notranslate"><span class="pre">ClientService</span></code> with an underscore (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1413">#1413</a>)</p></li>
-<li><p>Suffix a service named as a member of the connection, such as <code class="docutils literal notranslate"><span class="pre">Close</span></code>, with an underscore, as <code class="docutils literal notranslate"><span class="pre">conn.close_</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1413">#1413</a>)</p></li>
-<li><p>Derive each class from its base class, which carries the members it inherits (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
-<li><p><span class="changelog-marker breaking">Breaking</span> Use protocol version 3, so the client fails to connect to an earlier server (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
-<li><p>Give an object returned as its base class its own class (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
-<li><p>Compile <code class="docutils literal notranslate"><span class="pre">instanceof</span></code> of an object and a class in server side functions, narrowing the object where the test is true (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
-<li><p>Compare objects of a class and its base class in server side functions (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
-<li><p>Server side functions</p>
+<li><p>Connections</p>
 <ul>
-<li><p>Add <code class="docutils literal notranslate"><span class="pre">waitTicks</span></code> and <code class="docutils literal notranslate"><span class="pre">waitUntil</span></code>, for a function to wait on the server (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1470">#1470</a>)</p></li>
-<li><p><span class="changelog-marker breaking">Breaking</span> Return a <code class="docutils literal notranslate"><span class="pre">Call</span></code> from <code class="docutils literal notranslate"><span class="pre">Connection.getCall</span></code>, and a <code class="docutils literal notranslate"><span class="pre">CallTemplate</span></code> from <code class="docutils literal notranslate"><span class="pre">getCallTemplate</span></code>, in place of the <code class="docutils literal notranslate"><span class="pre">ProcedureCall</span></code> message (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1486">#1486</a>)</p></li>
-<li><p><span class="changelog-marker breaking">Breaking</span> Take a <code class="docutils literal notranslate"><span class="pre">Procedure</span></code>, which <code class="docutils literal notranslate"><span class="pre">Call</span></code> and <code class="docutils literal notranslate"><span class="pre">CallTemplate</span></code> extend, in <code class="docutils literal notranslate"><span class="pre">KRPC.Expression.call</span></code> and <code class="docutils literal notranslate"><span class="pre">callWithArguments</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1486">#1486</a>)</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Use protocol version 3, so the client fails to connect to an earlier server (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
+<li><p>Raise <code class="docutils literal notranslate"><span class="pre">ConnectionError</span></code> when the service definitions do not parse (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1489">#1489</a>)</p></li>
 </ul>
 </li>
+<li><p>Services and types</p>
+<ul>
+<li><p>Derive each class from its base class, which carries the members it inherits (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
+<li><p>Give an object returned as its base class its own class (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
 <li><p><span class="changelog-marker breaking">Breaking</span> Stop exporting the <code class="docutils literal notranslate"><span class="pre">schema</span></code> protobuf types (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1488">#1488</a>)</p></li>
-<li><p>Raise <code class="docutils literal notranslate"><span class="pre">ConnectionError</span></code> when the service definitions do not parse (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1489">#1489</a>)</p></li>
+<li><p>Suffix a member named after a member of <code class="docutils literal notranslate"><span class="pre">Object</span></code>, such as <code class="docutils literal notranslate"><span class="pre">toString</span></code>, and a static method named <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">length</span></code> or <code class="docutils literal notranslate"><span class="pre">prototype</span></code>, with an underscore (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1413">#1413</a>)</p></li>
+<li><p>Suffix a type named <code class="docutils literal notranslate"><span class="pre">Service</span></code>, <code class="docutils literal notranslate"><span class="pre">Server</span></code> or <code class="docutils literal notranslate"><span class="pre">ClientService</span></code> with an underscore (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1413">#1413</a>)</p></li>
+<li><p>Suffix a service named as a member of the connection, such as <code class="docutils literal notranslate"><span class="pre">Close</span></code>, with an underscore, as <code class="docutils literal notranslate"><span class="pre">conn.close_</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1413">#1413</a>)</p></li>
+</ul>
+</li>
+<li><p>Server side functions</p>
+<ul>
+<li><p><span class="changelog-marker breaking">Breaking</span> Return a <code class="docutils literal notranslate"><span class="pre">Call</span></code> from <code class="docutils literal notranslate"><span class="pre">Connection.getCall</span></code>, and a <code class="docutils literal notranslate"><span class="pre">CallTemplate</span></code> from <code class="docutils literal notranslate"><span class="pre">getCallTemplate</span></code>, in place of the <code class="docutils literal notranslate"><span class="pre">ProcedureCall</span></code> message (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1486">#1486</a>)</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Take a <code class="docutils literal notranslate"><span class="pre">Procedure</span></code>, which <code class="docutils literal notranslate"><span class="pre">Call</span></code> and <code class="docutils literal notranslate"><span class="pre">CallTemplate</span></code> extend, in <code class="docutils literal notranslate"><span class="pre">KRPC.Expression.call</span></code> and <code class="docutils literal notranslate"><span class="pre">callWithArguments</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1486">#1486</a>)</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">waitTicks</span></code> and <code class="docutils literal notranslate"><span class="pre">waitUntil</span></code>, for a function to wait on the server (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1470">#1470</a>)</p></li>
+<li><p>Compile <code class="docutils literal notranslate"><span class="pre">instanceof</span></code> of an object and a class, narrowing the object where the test is true (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
+<li><p>Compare objects of a class and its base class (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
+</ul>
+</li>
 </ul>
 </section>
 <section id="lua-client">
 <h3>Lua client<a class="headerlink" href="#lua-client" title="Link to this heading">#</a></h3>
 <ul class="simple">
+<li><p>Connections</p>
+<ul>
+<li><p><span class="changelog-marker breaking">Breaking</span> Use protocol version 3, so the client fails to connect to an earlier server (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
+<li><p>Close a connection held in a to-be-closed variable, on Lua 5.4 (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1523">#1523</a>)</p></li>
+<li><p>Fix the connection ending when an event that a call returned fires (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1523">#1523</a>)</p></li>
+</ul>
+</li>
+<li><p>Services and types</p>
+<ul>
+<li><p>Derive each class from its base class, which carries the members it inherits (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
+<li><p>Give an object returned as its base class its own class (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
+<li><p>Raise an error when assigning to a property that has no setter, which stored the value in the client (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1523">#1523</a>)</p></li>
 <li><p>Suffix a member named <code class="docutils literal notranslate"><span class="pre">is_a</span></code> or <code class="docutils literal notranslate"><span class="pre">class_of</span></code> with an underscore (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1413">#1413</a>)</p></li>
 <li><p>Suffix a service named as a member of the connection, such as <code class="docutils literal notranslate"><span class="pre">Close</span></code>, with an underscore, as <code class="docutils literal notranslate"><span class="pre">conn.close_</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1413">#1413</a>)</p></li>
-<li><p>Leave the client’s tests out of the package (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1443">#1443</a>)</p></li>
-<li><p>Derive each class from its base class, which carries the members it inherits (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
-<li><p><span class="changelog-marker breaking">Breaking</span> Use protocol version 3, so the client fails to connect to an earlier server (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
-<li><p>Give an object returned as its base class its own class (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
+</ul>
+</li>
 <li><p>Server side functions</p>
 <ul>
 <li><p><span class="changelog-marker breaking">Breaking</span> Return a <code class="docutils literal notranslate"><span class="pre">krpc.Call</span></code> from <code class="docutils literal notranslate"><span class="pre">Connection:get_call</span></code>, and a <code class="docutils literal notranslate"><span class="pre">krpc.CallTemplate</span></code> from <code class="docutils literal notranslate"><span class="pre">get_call_template</span></code>, in place of the <code class="docutils literal notranslate"><span class="pre">ProcedureCall</span></code> message table (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1486">#1486</a>)</p></li>
 <li><p><span class="changelog-marker breaking">Breaking</span> Take a <code class="docutils literal notranslate"><span class="pre">krpc.Procedure</span></code>, which <code class="docutils literal notranslate"><span class="pre">Call</span></code> and <code class="docutils literal notranslate"><span class="pre">CallTemplate</span></code> derive from, in <code class="docutils literal notranslate"><span class="pre">KRPC.Expression.call</span></code> and <code class="docutils literal notranslate"><span class="pre">call_with_arguments</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1486">#1486</a>)</p></li>
 </ul>
 </li>
+<li><p>Packaging</p>
+<ul>
 <li><p><span class="changelog-marker breaking">Breaking</span> Remove <code class="docutils literal notranslate"><span class="pre">krpc.platform.sleep</span></code>. Use luasocket’s <code class="docutils literal notranslate"><span class="pre">socket.sleep</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1502">#1502</a>)</p></li>
-<li><p>Fix the connection ending when an event that a call returned fires (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1523">#1523</a>)</p></li>
-<li><p>Raise an error when assigning to a property that has no setter, which stored the value in the client (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1523">#1523</a>)</p></li>
-<li><p>Close a connection held in a to-be-closed variable, on Lua 5.4 (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1523">#1523</a>)</p></li>
+<li><p>Leave the client’s tests out of the package (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1443">#1443</a>)</p></li>
+</ul>
+</li>
 </ul>
 </section>
 <section id="python-client">
 <h3>Python client<a class="headerlink" href="#python-client" title="Link to this heading">#</a></h3>
 <ul class="simple">
-<li><p>Fix a procedure with a parameter named <code class="docutils literal notranslate"><span class="pre">cls</span></code>, <code class="docutils literal notranslate"><span class="pre">invoke</span></code>, <code class="docutils literal notranslate"><span class="pre">paramTypes</span></code> or <code class="docutils literal notranslate"><span class="pre">returnType</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1413">#1413</a>)</p></li>
-<li><p>Fix an enumeration value named <code class="docutils literal notranslate"><span class="pre">mro</span></code>, which now takes a trailing underscore (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1413">#1413</a>)</p></li>
-<li><p>Suffix a service named as a keyword or a member of the connection, such as <code class="docutils literal notranslate"><span class="pre">Close</span></code>, with an underscore, as <code class="docutils literal notranslate"><span class="pre">conn.close_</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1413">#1413</a>)</p></li>
-<li><p>Suffix a type named as a keyword, such as <code class="docutils literal notranslate"><span class="pre">None</span></code>, or as the connection type of its module, such as <code class="docutils literal notranslate"><span class="pre">SpaceCenterConnection</span></code>, with an underscore (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1413">#1413</a>)</p></li>
-<li><p>Leave the client’s tests out of the package (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1443">#1443</a>)</p></li>
-<li><p>Keep a stream’s rate unchanged when setting it fails (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1447">#1447</a>)</p></li>
-<li><p>Derive each class from its base class, which carries the members it inherits (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
-<li><p><span class="changelog-marker breaking">Breaking</span> Use protocol version 3, so the client fails to connect to an earlier server (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
-<li><p>Give an object returned as its base class its own class (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
-<li><p>Compile <code class="docutils literal notranslate"><span class="pre">isinstance</span></code> of an object and a class in server side functions, narrowing the object where the test is true (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
-<li><p>Accept an object where its base class is expected in server side functions (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
-<li><p>Streams and events</p>
-<ul>
-<li><p>Stream a property or method through a lambda of the one call, such as <code class="docutils literal notranslate"><span class="pre">lambda:</span> <span class="pre">flight.mean_altitude</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1465">#1465</a>)</p></li>
-<li><p>Stream or get the call of a property setter through a <code class="docutils literal notranslate"><span class="pre">def</span></code> whose body is one assignment to the property, passing the value after it (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1465">#1465</a>)</p></li>
-<li><p>Take a lambda of one call in <code class="docutils literal notranslate"><span class="pre">get_call</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1465">#1465</a>)</p></li>
-</ul>
-</li>
-<li><p>Compile class patterns in a <code class="docutils literal notranslate"><span class="pre">match</span></code> in server side functions, such as <code class="docutils literal notranslate"><span class="pre">case</span> <span class="pre">Circle():</span></code>, narrowing the subject in the case (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1466">#1466</a>)</p></li>
-<li><p>Server side functions</p>
-<ul>
-<li><p>Add <code class="docutils literal notranslate"><span class="pre">krpc.wait_ticks</span></code> and <code class="docutils literal notranslate"><span class="pre">krpc.wait_until</span></code>, for a function to wait on the server (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1470">#1470</a>)</p></li>
-<li><p><span class="changelog-marker breaking">Breaking</span> Return a <code class="docutils literal notranslate"><span class="pre">Call</span></code> from <code class="docutils literal notranslate"><span class="pre">Connection.get_call</span></code>, and a <code class="docutils literal notranslate"><span class="pre">CallTemplate</span></code> from <code class="docutils literal notranslate"><span class="pre">get_call_template</span></code>, in place of the <code class="docutils literal notranslate"><span class="pre">ProcedureCall</span></code> message (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1486">#1486</a>)</p></li>
-<li><p><span class="changelog-marker breaking">Breaking</span> Take a <code class="docutils literal notranslate"><span class="pre">Procedure</span></code>, which <code class="docutils literal notranslate"><span class="pre">Call</span></code> and <code class="docutils literal notranslate"><span class="pre">CallTemplate</span></code> derive from, in <code class="docutils literal notranslate"><span class="pre">KRPC.Expression.call</span></code> and <code class="docutils literal notranslate"><span class="pre">call_with_arguments</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1486">#1486</a>)</p></li>
-</ul>
-</li>
-<li><p><span class="changelog-marker breaking">Breaking</span> Remove <code class="docutils literal notranslate"><span class="pre">Connection.stream</span></code>. Use <code class="docutils literal notranslate"><span class="pre">add_stream</span></code> in a <code class="docutils literal notranslate"><span class="pre">with</span></code> statement (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1502">#1502</a>)</p></li>
-<li><p>Fix a stream value that arrives during a callback’s first call being dropped when the stream ends soon after (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1503">#1503</a>)</p></li>
-<li><p>Fix closing a connection on macOS hanging while streams are open (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1503">#1503</a>)</p></li>
-<li><p>Fix a wait on a stream skipping a value when values arrive quickly (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1503">#1503</a>)</p></li>
-<li><p>Fix streams stopping with no error when a message with a malformed size follows a response (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1512">#1512</a>)</p></li>
-<li><p>Raise <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> when ordering a remote object against another type, in place of <code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1514">#1514</a>)</p></li>
 <li><p>Connections</p>
 <ul>
+<li><p><span class="changelog-marker breaking">Breaking</span> Use protocol version 3, so the client fails to connect to an earlier server (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
 <li><p>Raise <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> for a connect timeout that is not positive (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1525">#1525</a>)</p></li>
-<li><p>Raise <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> from <code class="docutils literal notranslate"><span class="pre">wait_for_stream_update</span></code> for a negative or NaN timeout (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1525">#1525</a>)</p></li>
+<li><p>Fix closing a connection on macOS hanging while streams are open (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1503">#1503</a>)</p></li>
 </ul>
 </li>
+<li><p>Services and types</p>
+<ul>
+<li><p>Derive each class from its base class, which carries the members it inherits (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
+<li><p>Give an object returned as its base class its own class (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
+<li><p>Suffix a service named as a member of the connection, such as <code class="docutils literal notranslate"><span class="pre">Close</span></code>, with an underscore, as <code class="docutils literal notranslate"><span class="pre">conn.close_</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1413">#1413</a>)</p></li>
+<li><p>Suffix a type named as a keyword, such as <code class="docutils literal notranslate"><span class="pre">None</span></code>, or as the connection type of its module, such as <code class="docutils literal notranslate"><span class="pre">SpaceCenterConnection</span></code>, and an enumeration value named <code class="docutils literal notranslate"><span class="pre">mro</span></code>, with an underscore (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1413">#1413</a>)</p></li>
+<li><p>Fix a procedure with a parameter named <code class="docutils literal notranslate"><span class="pre">cls</span></code>, <code class="docutils literal notranslate"><span class="pre">invoke</span></code>, <code class="docutils literal notranslate"><span class="pre">paramTypes</span></code> or <code class="docutils literal notranslate"><span class="pre">returnType</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1413">#1413</a>)</p></li>
+<li><p>Raise <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> when ordering a remote object against another type, in place of <code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1514">#1514</a>)</p></li>
+</ul>
+</li>
+<li><p>Streams and events</p>
+<ul>
+<li><p><span class="changelog-marker breaking">Breaking</span> Remove <code class="docutils literal notranslate"><span class="pre">Connection.stream</span></code>. Use <code class="docutils literal notranslate"><span class="pre">add_stream</span></code> in a <code class="docutils literal notranslate"><span class="pre">with</span></code> statement (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1502">#1502</a>)</p></li>
+<li><p>Stream a property or method, or get its call, through a lambda of the one call, such as <code class="docutils literal notranslate"><span class="pre">lambda:</span> <span class="pre">flight.mean_altitude</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1465">#1465</a>)</p></li>
+<li><p>Stream or get the call of a property setter through a <code class="docutils literal notranslate"><span class="pre">def</span></code> whose body is one assignment to the property, passing the value after it (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1465">#1465</a>)</p></li>
+<li><p>Raise <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> from <code class="docutils literal notranslate"><span class="pre">wait_for_stream_update</span></code> for a negative or NaN timeout (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1525">#1525</a>)</p></li>
+<li><p>Keep a stream’s rate unchanged when setting it fails (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1447">#1447</a>)</p></li>
+<li><p>Fix a stream value that arrives during a callback’s first call being dropped when the stream ends soon after (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1503">#1503</a>)</p></li>
+<li><p>Fix a wait on a stream skipping a value when values arrive quickly (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1503">#1503</a>)</p></li>
+<li><p>Fix streams stopping with no error when a message with a malformed size follows a response (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1512">#1512</a>)</p></li>
 <li><p>Fix <code class="docutils literal notranslate"><span class="pre">Stream.wait</span></code> returning instead of raising, in a thread that has already read the error that ended the stream (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1528">#1528</a>)</p></li>
+</ul>
+</li>
+<li><p>Server side functions</p>
+<ul>
+<li><p><span class="changelog-marker breaking">Breaking</span> Return a <code class="docutils literal notranslate"><span class="pre">Call</span></code> from <code class="docutils literal notranslate"><span class="pre">Connection.get_call</span></code>, and a <code class="docutils literal notranslate"><span class="pre">CallTemplate</span></code> from <code class="docutils literal notranslate"><span class="pre">get_call_template</span></code>, in place of the <code class="docutils literal notranslate"><span class="pre">ProcedureCall</span></code> message (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1486">#1486</a>)</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Take a <code class="docutils literal notranslate"><span class="pre">Procedure</span></code>, which <code class="docutils literal notranslate"><span class="pre">Call</span></code> and <code class="docutils literal notranslate"><span class="pre">CallTemplate</span></code> derive from, in <code class="docutils literal notranslate"><span class="pre">KRPC.Expression.call</span></code> and <code class="docutils literal notranslate"><span class="pre">call_with_arguments</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1486">#1486</a>)</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">krpc.wait_ticks</span></code> and <code class="docutils literal notranslate"><span class="pre">krpc.wait_until</span></code>, for a function to wait on the server (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1470">#1470</a>)</p></li>
+<li><p>Compile <code class="docutils literal notranslate"><span class="pre">isinstance</span></code> of an object and a class, and class patterns in a <code class="docutils literal notranslate"><span class="pre">match</span></code>, such as <code class="docutils literal notranslate"><span class="pre">case</span> <span class="pre">Circle():</span></code>, narrowing the object where the test is true (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>, <a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1466">#1466</a>)</p></li>
+<li><p>Accept an object where its base class is expected (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
+</ul>
+</li>
+<li><p>Packaging</p>
+<ul>
+<li><p>Leave the client’s tests out of the package (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1443">#1443</a>)</p></li>
+</ul>
+</li>
 </ul>
 </section>
 <section id="rust-client">
@@ -1117,57 +1118,45 @@
 <ul class="simple">
 <li><p>Client generation</p>
 <ul>
+<li><p>Generate Go and Rust stubs with <code class="docutils literal notranslate"><span class="pre">krpc-clientgen</span> <span class="pre">go</span></code> and <code class="docutils literal notranslate"><span class="pre">krpc-clientgen</span> <span class="pre">rust</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1504">#1504</a>, <a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1505">#1505</a>)</p></li>
+<li><p><span class="changelog-marker breaking">Breaking</span> Remove the <code class="docutils literal notranslate"><span class="pre">--ksp</span></code> option of <code class="docutils literal notranslate"><span class="pre">krpc-clientgen</span></code>. Use <code class="docutils literal notranslate"><span class="pre">--reference-dir</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1502">#1502</a>)</p></li>
+<li><p>Report an error for a class whose base class is missing from the definitions (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">java-class-index</span></code>, for the class index a jar of generated Java services needs (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
+<li><p>Mark each deprecated property accessor with its own reason, in place of the getter’s (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1496">#1496</a>)</p></li>
+<li><p>Fix generated code for a service that declares a name the code uses, such as a class named <code class="docutils literal notranslate"><span class="pre">Object</span></code> or <code class="docutils literal notranslate"><span class="pre">String</span></code>, or a parameter named <code class="docutils literal notranslate"><span class="pre">self</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1413">#1413</a>)</p></li>
+<li><p>Suffix a name that clashes with the generated code with an underscore, such as a member <code class="docutils literal notranslate"><span class="pre">hashCode</span></code> in Java, a type <code class="docutils literal notranslate"><span class="pre">Service</span></code> in C# and JavaScript, or a class <code class="docutils literal notranslate"><span class="pre">Bound</span></code> with static methods (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1413">#1413</a>)</p></li>
+<li><p>Separate the service with a double underscore in a C-nano enumeration value macro whose service is named as a prefix of the library, such as <code class="docutils literal notranslate"><span class="pre">KRPC_ERROR__&lt;ENUM&gt;_&lt;VALUE&gt;</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1413">#1413</a>)</p></li>
+<li><p>Fix the C++ code for a member named as the <code class="docutils literal notranslate"><span class="pre">_call</span></code> or <code class="docutils literal notranslate"><span class="pre">_call_template</span></code> function of another member, which becomes <code class="docutils literal notranslate"><span class="pre">foo__call</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1414">#1414</a>)</p></li>
 <li><p>Fix the TypeScript generated for a procedure with a parameter named <code class="docutils literal notranslate"><span class="pre">options</span></code> and an optional parameter, which did not type-check (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1399">#1399</a>)</p></li>
-<li><p>Fix the generated C++ code for a member named as the <code class="docutils literal notranslate"><span class="pre">_stream</span></code>, <code class="docutils literal notranslate"><span class="pre">_call</span></code> or <code class="docutils literal notranslate"><span class="pre">_call_template</span></code> function of another member, which becomes <code class="docutils literal notranslate"><span class="pre">foo__stream</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1414">#1414</a>)</p></li>
 <li><p>Write a whole-number <code class="docutils literal notranslate"><span class="pre">float</span></code> default as <code class="docutils literal notranslate"><span class="pre">10.0</span></code> in place of <code class="docutils literal notranslate"><span class="pre">1e+01</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1426">#1426</a>)</p></li>
-<li><p>Generate the Rust client’s stubs with <code class="docutils literal notranslate"><span class="pre">krpc-clientgen</span> <span class="pre">rust</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1505">#1505</a>)</p></li>
 </ul>
 </li>
-<li><p>Fix generated client code for a service that declares a name the code uses, such as a class named <code class="docutils literal notranslate"><span class="pre">Object</span></code> or <code class="docutils literal notranslate"><span class="pre">String</span></code>, or a parameter named <code class="docutils literal notranslate"><span class="pre">self</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1413">#1413</a>)</p></li>
-<li><p>Suffix a member or parameter named as a base class method or a name the generated code declares, such as <code class="docutils literal notranslate"><span class="pre">hashCode</span></code> in Java or <code class="docutils literal notranslate"><span class="pre">Bind</span></code> in C#, with an underscore (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1413">#1413</a>)</p></li>
-<li><p>Suffix a type named as a declaration of the generated code, such as <code class="docutils literal notranslate"><span class="pre">Service</span></code> in C# and JavaScript, with an underscore (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1413">#1413</a>)</p></li>
-<li><p>Suffix the C# accessor of a service named as a member of the connection, such as <code class="docutils literal notranslate"><span class="pre">Dispose</span></code>, with an underscore (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1413">#1413</a>)</p></li>
-<li><p>Fix C++, C# and Java code for a class named <code class="docutils literal notranslate"><span class="pre">Bound</span></code> with static methods, which takes a trailing underscore (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1413">#1413</a>)</p></li>
-<li><p>Separate the service with a double underscore in a C-nano enumeration value macro whose service is named as a prefix of the library, such as <code class="docutils literal notranslate"><span class="pre">KRPC_ERROR__&lt;ENUM&gt;_&lt;VALUE&gt;</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1413">#1413</a>)</p></li>
-<li><p>Testing against a live game</p>
+<li><p>Documentation generation</p>
+<ul>
+<li><p>Add the <code class="docutils literal notranslate"><span class="pre">go</span></code> and <code class="docutils literal notranslate"><span class="pre">rust</span></code> languages to <code class="docutils literal notranslate"><span class="pre">krpc-docgen</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1504">#1504</a>, <a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1505">#1505</a>)</p></li>
+<li><p>Name the base of each class, and list the members it inherits, with links to their entries on the base class (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
+<li><p>Mark a procedure that may take more than one game update as Multi-Tick, and the members a stream cannot call (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1472">#1472</a>, <a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1495">#1495</a>)</p></li>
+<li><p>List the mods a member requires (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1474">#1474</a>)</p></li>
+<li><p>Show a property’s deprecation and mods for each accessor when they differ, in place of the getter’s alone (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1496">#1496</a>)</p></li>
+<li><p>List the game scenes of a C# member only when they are restricted, as for the other languages (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1473">#1473</a>)</p></li>
+</ul>
+</li>
+<li><p>Service definitions</p>
+<ul>
+<li><p><span class="changelog-marker breaking">Breaking</span> Write the service definitions as the HTTP server’s JSON form of <code class="docutils literal notranslate"><span class="pre">KRPC.Services</span></code>, which <code class="docutils literal notranslate"><span class="pre">krpc-clientgen</span></code> and <code class="docutils literal notranslate"><span class="pre">krpc-docgen</span></code> read (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1488">#1488</a>)</p></li>
+</ul>
+</li>
+<li><p>Testing</p>
 <ul>
 <li><p>Add <code class="docutils literal notranslate"><span class="pre">-n</span></code> to the pytest plugin, which runs the tests on several games at once on Linux (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1427">#1427</a>)</p></li>
 <li><p>Install low graphics settings and a small window with the game, unless <code class="docutils literal notranslate"><span class="pre">--keep-game-settings</span></code> is given (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1427">#1427</a>)</p></li>
-</ul>
-</li>
-<li><p>Leave the tools’ tests out of the package (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1443">#1443</a>)</p></li>
-<li><p>Testing</p>
-<ul>
-<li><p>Add <code class="docutils literal notranslate"><span class="pre">Enum.member</span></code> to the testee protocol, which names an enumeration value by its member (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1450">#1450</a>)</p></li>
 <li><p>Launch the game before a test class whose <code class="docutils literal notranslate"><span class="pre">setUpClass</span></code> it inherits from a mixin (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1463">#1463</a>)</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">Enum.member</span></code> to the testee protocol, which names an enumeration value by its member (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1450">#1450</a>)</p></li>
 </ul>
 </li>
-<li><p>List the members a class inherits in docgen, one line per base class with links to their entries on the base class (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
-<li><p>Report an error in clientgen for a class whose base class is missing from the definitions (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
-<li><p>Add <code class="docutils literal notranslate"><span class="pre">java-class-index</span></code> to clientgen, for the class index a jar of generated Java services needs (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
-<li><p>Mark inherited members on the C-nano and HTTP API pages (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
-<li><p>Name the base of each class on the API pages (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1459">#1459</a>)</p></li>
-<li><p>Mark a procedure that may take more than one game update as Multi-Tick in the docs <code class="docutils literal notranslate"><span class="pre">docgen</span></code> generates (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1472">#1472</a>)</p></li>
-<li><p>List the game scenes of a C# member in the docs <code class="docutils literal notranslate"><span class="pre">docgen</span></code> generates only when they are restricted, as for the other languages (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1473">#1473</a>)</p></li>
-<li><p>List the mods a member requires in the docs <code class="docutils literal notranslate"><span class="pre">docgen</span></code> generates (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1474">#1474</a>)</p></li>
-<li><p><span class="changelog-marker breaking">Breaking</span> Write the service definitions as the HTTP server’s JSON form of <code class="docutils literal notranslate"><span class="pre">KRPC.Services</span></code>, which <code class="docutils literal notranslate"><span class="pre">krpc-clientgen</span></code> and <code class="docutils literal notranslate"><span class="pre">krpc-docgen</span></code> read (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1488">#1488</a>)</p></li>
-<li><p>Mark the members a stream cannot call in the docs <code class="docutils literal notranslate"><span class="pre">docgen</span></code> generates (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1495">#1495</a>)</p></li>
-<li><p>docgen</p>
+<li><p>Packaging</p>
 <ul>
-<li><p>Show a property’s deprecation and mods for each accessor when they differ, in place of the getter’s alone (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1496">#1496</a>)</p></li>
-</ul>
-</li>
-<li><p>clientgen</p>
-<ul>
-<li><p>Mark each deprecated property accessor with its own reason, in place of the getter’s (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1496">#1496</a>)</p></li>
-</ul>
-</li>
-<li><p><span class="changelog-marker breaking">Breaking</span> Remove the <code class="docutils literal notranslate"><span class="pre">--ksp</span></code> option of <code class="docutils literal notranslate"><span class="pre">krpc-clientgen</span></code>. Use <code class="docutils literal notranslate"><span class="pre">--reference-dir</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1502">#1502</a>)</p></li>
-<li><p>Generate Go stubs with <code class="docutils literal notranslate"><span class="pre">krpc-clientgen</span> <span class="pre">go</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1504">#1504</a>)</p></li>
-<li><p>Generate API documentation for the Go client with <code class="docutils literal notranslate"><span class="pre">krpc-docgen</span> <span class="pre">go</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1504">#1504</a>)</p></li>
-<li><p>Documentation generation</p>
-<ul>
-<li><p>Add the <code class="docutils literal notranslate"><span class="pre">rust</span></code> language to <code class="docutils literal notranslate"><span class="pre">krpc-docgen</span></code> (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1505">#1505</a>)</p></li>
+<li><p>Leave the tools’ tests out of the package (<a class="extlink-issue reference external" href="https://github.com/krpc/krpc/issues/1443">#1443</a>)</p></li>
 </ul>
 </li>
 </ul>
@@ -4840,7 +4829,7 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-9-0-unreleased">v0.9.0 - unreleased</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v0-9-0">v0.9.0</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#server">Server</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#spacecenter-service">SpaceCenter service</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#drawing-service">Drawing service</a></li>
