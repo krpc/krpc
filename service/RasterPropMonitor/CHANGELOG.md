@@ -1,4 +1,5 @@
 ## [v0.9.0]
+
 - Release the button of `PressButton` and `PressPageButton` when the client disconnects during
   the call (#1468)
 

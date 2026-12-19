@@ -1,4 +1,5 @@
 ## [v0.9.0]
+
 - **Breaking:** Fail with a timeout error when Kerbal Engineer Redux does not simulate the
   vessel in time (#1468)
 

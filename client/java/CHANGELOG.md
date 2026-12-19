@@ -1,30 +1,36 @@
 ## [v0.9.0]
-- Derive each class from its base class, which carries the members it inherits (#1459)
-- **Breaking:** Use protocol version 3, so the client fails to connect to an earlier server (#1459)
-- Give an object returned as its base class its own class (#1459)
-- Compare an object of a class and an object of its base class with the same id as equal (#1459)
-- Derive the `Bound` of a class from the `Bound` of its nearest base class with static methods (#1459)
 
 - Connections
+  - **Breaking:** Use protocol version 3, so the client fails to connect to an earlier server
+    (#1459)
   - **Breaking:** Give `ConnectionException.getStatus` and `getReason` the client's own
     `ConnectionStatus` and `DisconnectReason` enumerations (#1484)
   - **Breaking:** Take `null` for no timeout in `Connection.newInstance` and
     `newLocalInstance`. A zero timeout throws `IllegalArgumentException` (#1525)
+
+- Services and types
+  - Derive each class from its base class, which carries the members it inherits (#1459)
+  - Give an object returned as its base class its own class (#1459)
+  - Compare an object of a class and an object of its base class with the same id as equal
+    (#1459)
+  - Derive the `Bound` of a class from the `Bound` of its nearest base class with static
+    methods (#1459)
+  - Throw a class of the `KRPC` service for a standard error, extending the Java exception
+    (#1524)
+
+- Streams and events
+  - **Breaking:** Stop accepting the connection as the first argument to `addStream` and
+    `getCall` for a static method (#1502)
+  - Fix the hash code of equal streams on two connections differing (#1523)
+  - Fix a stream value that arrives during a callback's first call being dropped when the
+    stream ends soon after (#1503)
+  - Fix a wait on a stream skipping a value when values arrive quickly (#1503)
 
 - Server side functions
   - **Breaking:** Return a `Call` from `Connection.getCall`, and a `CallTemplate` from
     `getCallTemplate`, in place of the `ProcedureCall` message (#1486)
   - **Breaking:** Take a `Procedure`, which `Call` and `CallTemplate` extend, in
     `KRPC.Expression.call` and `callWithArguments` (#1486)
-
-- **Breaking:** Stop accepting the connection as the first argument to `addStream` and `getCall`
-  for a static method (#1502)
-- Fix a stream value that arrives during a callback's first call being dropped when the stream
-  ends soon after (#1503)
-- Fix a wait on a stream skipping a value when values arrive quickly (#1503)
-- Fix the hash code of equal streams on two connections differing (#1523)
-- Throw a class of the `KRPC` service for a standard error, extending the Java exception
-  (#1524)
 
 ## [v0.8.0]
 

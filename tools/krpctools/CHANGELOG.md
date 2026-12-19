@@ -1,65 +1,53 @@
 ## [v0.9.0]
+
 - Client generation
+  - Generate Go and Rust stubs with `krpc-clientgen go` and `krpc-clientgen rust` (#1504,
+    #1505)
+  - **Breaking:** Remove the `--ksp` option of `krpc-clientgen`. Use `--reference-dir` (#1502)
+  - Report an error for a class whose base class is missing from the definitions (#1459)
+  - Add `java-class-index`, for the class index a jar of generated Java services needs (#1459)
+  - Mark each deprecated property accessor with its own reason, in place of the getter's
+    (#1496)
+  - Fix generated code for a service that declares a name the code uses, such as a class named
+    `Object` or `String`, or a parameter named `self` (#1413)
+  - Suffix a name that clashes with the generated code with an underscore, such as a member
+    `hashCode` in Java, a type `Service` in C# and JavaScript, or a class `Bound` with static
+    methods (#1413)
+  - Separate the service with a double underscore in a C-nano enumeration value macro whose
+    service is named as a prefix of the library, such as `KRPC_ERROR__<ENUM>_<VALUE>` (#1413)
+  - Fix the C++ code for a member named as the `_call` or `_call_template` function of another
+    member, which becomes `foo__call` (#1414)
   - Fix the TypeScript generated for a procedure with a parameter named `options` and an
     optional parameter, which did not type-check (#1399)
-  - Fix the generated C++ code for a member named as the `_stream`, `_call` or `_call_template`
-    function of another member, which becomes `foo__stream` (#1414)
   - Write a whole-number `float` default as `10.0` in place of `1e+01` (#1426)
-  - Generate the Rust client's stubs with `krpc-clientgen rust` (#1505)
 
-- Fix generated client code for a service that declares a name the code uses, such as a class named
-  `Object` or `String`, or a parameter named `self` (#1413)
-- Suffix a member or parameter named as a base class method or a name the generated code declares,
-  such as `hashCode` in Java or `Bind` in C#, with an underscore (#1413)
-- Suffix a type named as a declaration of the generated code, such as `Service` in C# and
-  JavaScript, with an underscore (#1413)
-- Suffix the C# accessor of a service named as a member of the connection, such as `Dispose`, with
-  an underscore (#1413)
-- Fix C++, C# and Java code for a class named `Bound` with static methods, which takes a trailing
-  underscore (#1413)
-- Separate the service with a double underscore in a C-nano enumeration value macro whose service is
-  named as a prefix of the library, such as `KRPC_ERROR__<ENUM>_<VALUE>` (#1413)
+- Documentation generation
+  - Add the `go` and `rust` languages to `krpc-docgen` (#1504, #1505)
+  - Name the base of each class, and list the members it inherits, with links to their entries
+    on the base class (#1459)
+  - Mark a procedure that may take more than one game update as Multi-Tick, and the members a
+    stream cannot call (#1472, #1495)
+  - List the mods a member requires (#1474)
+  - Show a property's deprecation and mods for each accessor when they differ, in place of the
+    getter's alone (#1496)
+  - List the game scenes of a C# member only when they are restricted, as for the other
+    languages (#1473)
 
-- Testing against a live game
+- Service definitions
+  - **Breaking:** Write the service definitions as the HTTP server's JSON form of
+    `KRPC.Services`, which `krpc-clientgen` and `krpc-docgen` read (#1488)
+
+- Testing
   - Add `-n` to the pytest plugin, which runs the tests on several games at once on Linux
     (#1427)
   - Install low graphics settings and a small window with the game, unless
     `--keep-game-settings` is given (#1427)
-
-- Leave the tools' tests out of the package (#1443)
-
-- Testing
-  - Add `Enum.member` to the testee protocol, which names an enumeration value by its member (#1450)
   - Launch the game before a test class whose `setUpClass` it inherits from a mixin (#1463)
+  - Add `Enum.member` to the testee protocol, which names an enumeration value by its member
+    (#1450)
 
-- List the members a class inherits in docgen, one line per base class with links to their entries
-  on the base class (#1459)
-- Report an error in clientgen for a class whose base class is missing from the definitions (#1459)
-- Add `java-class-index` to clientgen, for the class index a jar of generated Java services needs (#1459)
-- Mark inherited members on the C-nano and HTTP API pages (#1459)
-- Name the base of each class on the API pages (#1459)
-- Mark a procedure that may take more than one game update as Multi-Tick in the docs `docgen`
-  generates (#1472)
-- List the game scenes of a C# member in the docs `docgen` generates only when they are
-  restricted, as for the other languages (#1473)
-- List the mods a member requires in the docs `docgen` generates (#1474)
-- **Breaking:** Write the service definitions as the HTTP server's JSON form of `KRPC.Services`,
-  which `krpc-clientgen` and `krpc-docgen` read (#1488)
-- Mark the members a stream cannot call in the docs `docgen` generates (#1495)
-
-- docgen
-  - Show a property's deprecation and mods for each accessor when they differ, in place of the
-    getter's alone (#1496)
-
-- clientgen
-  - Mark each deprecated property accessor with its own reason, in place of the getter's (#1496)
-
-- **Breaking:** Remove the `--ksp` option of `krpc-clientgen`. Use `--reference-dir` (#1502)
-- Generate Go stubs with `krpc-clientgen go` (#1504)
-- Generate API documentation for the Go client with `krpc-docgen go` (#1504)
-
-- Documentation generation
-  - Add the `rust` language to `krpc-docgen` (#1505)
+- Packaging
+  - Leave the tools' tests out of the package (#1443)
 
 ## [v0.8.0]
 

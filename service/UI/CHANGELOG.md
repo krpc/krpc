@@ -1,4 +1,5 @@
 ## [v0.9.0]
+
 - Add the base classes `Object`, `Control` and `Container` (#1461)
 - **Breaking:** Add classes named `Object` and `Container`, which C# or Java code importing the
   whole service must qualify where another `Object` or `Container` is in scope (#1461)

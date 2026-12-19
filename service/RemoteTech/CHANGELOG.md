@@ -1,4 +1,5 @@
 ## [v0.9.0]
+
 - Derive `Antenna` from `SpaceCenter.Module`, and return an antenna module from
   `SpaceCenter.Part.modules` as an `Antenna` (#1461)
 - **Breaking:** Limit `Antenna.HasConnection` and `Antenna.TargetVessel` to flight (#1501)

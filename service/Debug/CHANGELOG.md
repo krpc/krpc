@@ -1,4 +1,5 @@
 ## [v0.9.0]
+
 - Fix `SetCircularOrbit` and `SetOrbit` never returning when called just after a launch (#1427)
 - Add `SpawnAsteroid` and `SpawnComet`, which spawn an untracked asteroid or comet on a given
   orbit (#1455)

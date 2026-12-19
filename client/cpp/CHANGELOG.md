@@ -1,16 +1,27 @@
 ## [v0.9.0]
-- Fix the build with `KRPC_FETCH_PROTOBUF` failing with `utf8_validity.h: No such file or
-  directory` when protobuf is not installed (#1396)
-- Build the library optimized, as a Release build, when CMake is given no build type (#1442)
-- Keep a stream's rate unchanged when setting it fails (#1447)
-- Derive each class from its base class, which carries the members it inherits (#1459)
-- **Breaking:** Use protocol version 3, so the client fails to connect to an earlier server (#1459)
-- Keep the own class of an object returned as its base class, which `krpc::is_a` tests and
-  `krpc::cast` converts to (#1459)
+
+- Connections
+  - **Breaking:** Use protocol version 3, so the client fails to connect to an earlier server
+    (#1459)
+  - **Breaking:** Take the `connect` timeouts as `std::optional`, with `std::nullopt` for no
+    timeout. A zero timeout throws `std::invalid_argument` (#1525)
+
+- Services and types
+  - Derive each class from its base class, which carries the members it inherits (#1459)
+  - Keep the own class of an object returned as its base class, which `krpc::is_a` tests and
+    `krpc::cast` converts to (#1459)
+  - **Breaking:** Throw a class of the `KRPC` service for a standard error, derived from the
+    standard exception, in place of the standard exception itself (#1524)
 
 - Streams and events
   - **Breaking:** Replace the `_stream` function of each member with `stream()` on the
     `krpc::Call<T>` its `_call` function returns (#1464)
+  - **Breaking:** Wait indefinitely by default in `Connection::wait_for_stream_update`, and
+    throw `std::invalid_argument` for a negative or NaN timeout (#1525)
+  - Keep a stream's rate unchanged when setting it fails (#1447)
+  - Fix a stream value that arrives during a callback's first call being dropped when the
+    stream ends soon after (#1503)
+  - Fix a wait on a stream skipping a value when values arrive quickly (#1503)
 
 - Server side functions
   - **Breaking:** Return a `CallTemplate` from the `_call_template` functions, in place of the
@@ -19,17 +30,10 @@
     `KRPC::Expression::call` and `call_with_arguments`. `Call<T>` no longer converts to the
     message (#1486)
 
-- Fix a stream value that arrives during a callback's first call being dropped when the stream
-  ends soon after (#1503)
-- Fix a wait on a stream skipping a value when values arrive quickly (#1503)
-- **Breaking:** Throw a class of the `KRPC` service for a standard error, derived from the
-  standard exception, in place of the standard exception itself (#1524)
-
-- Connections
-  - **Breaking:** Take the `connect` timeouts as `std::optional`, with `std::nullopt` for no
-    timeout. A zero timeout throws `std::invalid_argument` (#1525)
-  - **Breaking:** Wait indefinitely by default in `Connection::wait_for_stream_update`, and throw
-    `std::invalid_argument` for a negative or NaN timeout (#1525)
+- Building
+  - Build the library optimized, as a Release build, when CMake is given no build type (#1442)
+  - Fix the build with `KRPC_FETCH_PROTOBUF` failing with
+    `utf8_validity.h: No such file or directory` when protobuf is not installed (#1396)
 
 ## [v0.8.0]
 

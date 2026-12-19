@@ -1,4 +1,5 @@
 ## [v0.9.0]
+
 - Derive `Scanner` from `SpaceCenter.Module`, and return a scanner module from
   `SpaceCenter.Part.modules` as a `Scanner` (#1461)
 - Make `Scanner` and `ScanSat.Scanner` available in the editor, except `Scanner.Active` and

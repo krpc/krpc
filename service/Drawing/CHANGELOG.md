@@ -1,4 +1,5 @@
 ## [v0.9.0]
+
 - Add the base classes `Drawable`, `Path`, `FramedPath`, `SphereShape` and `Marker` (#1461)
 - **Breaking:** Add a class named `Path`, which C# code importing both `System.IO` and the service
   must qualify (#1461)

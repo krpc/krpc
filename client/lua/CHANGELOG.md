@@ -1,11 +1,19 @@
 ## [v0.9.0]
-- Suffix a member named `is_a` or `class_of` with an underscore (#1413)
-- Suffix a service named as a member of the connection, such as `Close`, with an underscore, as
-  `conn.close_` (#1413)
-- Leave the client's tests out of the package (#1443)
-- Derive each class from its base class, which carries the members it inherits (#1459)
-- **Breaking:** Use protocol version 3, so the client fails to connect to an earlier server (#1459)
-- Give an object returned as its base class its own class (#1459)
+
+- Connections
+  - **Breaking:** Use protocol version 3, so the client fails to connect to an earlier server
+    (#1459)
+  - Close a connection held in a to-be-closed variable, on Lua 5.4 (#1523)
+  - Fix the connection ending when an event that a call returned fires (#1523)
+
+- Services and types
+  - Derive each class from its base class, which carries the members it inherits (#1459)
+  - Give an object returned as its base class its own class (#1459)
+  - Raise an error when assigning to a property that has no setter, which stored the value in
+    the client (#1523)
+  - Suffix a member named `is_a` or `class_of` with an underscore (#1413)
+  - Suffix a service named as a member of the connection, such as `Close`, with an underscore,
+    as `conn.close_` (#1413)
 
 - Server side functions
   - **Breaking:** Return a `krpc.Call` from `Connection:get_call`, and a `krpc.CallTemplate`
@@ -13,10 +21,9 @@
   - **Breaking:** Take a `krpc.Procedure`, which `Call` and `CallTemplate` derive from, in
     `KRPC.Expression.call` and `call_with_arguments` (#1486)
 
-- **Breaking:** Remove `krpc.platform.sleep`. Use luasocket's `socket.sleep` (#1502)
-- Fix the connection ending when an event that a call returned fires (#1523)
-- Raise an error when assigning to a property that has no setter, which stored the value in the client (#1523)
-- Close a connection held in a to-be-closed variable, on Lua 5.4 (#1523)
+- Packaging
+  - **Breaking:** Remove `krpc.platform.sleep`. Use luasocket's `socket.sleep` (#1502)
+  - Leave the client's tests out of the package (#1443)
 
 ## [v0.8.0]
 
