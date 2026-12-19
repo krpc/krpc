@@ -1,3 +1,47 @@
+## [v0.9.0]
+
+- Connections
+  - **Breaking:** Use protocol version 3, so the client fails to connect to an earlier server
+    (#1459)
+  - **Breaking:** Give `ConnectionException.Status` and `Reason` the client's own
+    `ConnectionStatus` and `DisconnectReason` enumerations (#1484)
+  - **Breaking:** Take the connect timeout as a `TimeSpan?`, with null or
+    `Timeout.InfiniteTimeSpan` for no timeout. A zero timeout throws
+    `ArgumentOutOfRangeException` (#1525)
+  - Close the socket when a connection fails (#1509)
+
+- Services and types
+  - Derive each class from its base class, which carries the members it inherits (#1459)
+  - Give an object returned as its base class its own class (#1459)
+  - **Breaking:** Throw a class of the `KRPC` service for a standard error, derived from the
+    .NET exception. A file using both `System` and `KRPC.Client.Services.KRPC` qualifies the
+    names they share (#1524)
+  - Hide the API that generated code calls, such as `Connection.Invoke`, `Encoder` and
+    `Decoder`, from IntelliSense (#1484)
+  - Build the client with compiler optimizations, which released builds left off (#1442)
+
+- Streams and events
+  - Add `Connection.GetSetCall`, the call of a property setter, such as
+    `GetSetCall (() => control.Pitch, 0.1f)`, and `Connection.AddSetStream`, to stream one
+    (#1465, #1479)
+  - Name a property with `nameof` in `AddStream`, `AddEvent`, `GetCall` and `GetSetCall`
+    (#1465)
+  - Keep a stream's rate unchanged when setting it fails (#1447)
+  - Fix a stream value that arrives during a callback's first call being dropped when the
+    stream ends soon after (#1503)
+  - Fix a wait on a stream skipping a value when values arrive quickly (#1503)
+
+- Server side functions
+  - **Breaking:** Return a `Call` from `Connection.GetCall`, and a `CallTemplate` from
+    `GetCallTemplate` and `GetSetCallTemplate`, in place of the `ProcedureCall` message (#1486)
+  - **Breaking:** Take a `Procedure`, which `Call` and `CallTemplate` derive, in
+    `KRPC.Expression.Call` and `CallWithArguments` (#1486)
+  - Add `Function.WaitTicks` and `Function.WaitUntil`, for a function to wait on the server
+    (#1470)
+  - Compile `is` and `as` of an object and a class, and a cast of an object to a derived class,
+    which the server checks (#1459)
+  - Take a lambda reading the property in `GetSetCallTemplate` (#1465)
+
 ## [v0.8.0]
 
 - Connections

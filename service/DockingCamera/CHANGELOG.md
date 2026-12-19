@@ -1,3 +1,9 @@
+## [v0.9.0]
+
+- Derive `Camera` from `SpaceCenter.Module`, and return a camera module from
+  `SpaceCenter.Part.modules` as a `Camera` (#1461)
+- **Breaking:** Limit `Camera.Image` to flight (#1501)
+
 ## [v0.8.0]
 
 - **Breaking:** Support the public Docking Camera (KURS) 1.3.9 release, in place of an

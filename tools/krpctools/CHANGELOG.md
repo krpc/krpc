@@ -1,3 +1,54 @@
+## [v0.9.0]
+
+- Client generation
+  - Generate Go and Rust stubs with `krpc-clientgen go` and `krpc-clientgen rust` (#1504,
+    #1505)
+  - **Breaking:** Remove the `--ksp` option of `krpc-clientgen`. Use `--reference-dir` (#1502)
+  - Report an error for a class whose base class is missing from the definitions (#1459)
+  - Add `java-class-index`, for the class index a jar of generated Java services needs (#1459)
+  - Mark each deprecated property accessor with its own reason, in place of the getter's
+    (#1496)
+  - Fix generated code for a service that declares a name the code uses, such as a class named
+    `Object` or `String`, or a parameter named `self` (#1413)
+  - Suffix a name that clashes with the generated code with an underscore, such as a member
+    `hashCode` in Java, a type `Service` in C# and JavaScript, or a class `Bound` with static
+    methods (#1413)
+  - Separate the service with a double underscore in a C-nano enumeration value macro whose
+    service is named as a prefix of the library, such as `KRPC_ERROR__<ENUM>_<VALUE>` (#1413)
+  - Fix the C++ code for a member named as the `_call` or `_call_template` function of another
+    member, which becomes `foo__call` (#1414)
+  - Fix the TypeScript generated for a procedure with a parameter named `options` and an
+    optional parameter, which did not type-check (#1399)
+  - Write a whole-number `float` default as `10.0` in place of `1e+01` (#1426)
+
+- Documentation generation
+  - Add the `go` and `rust` languages to `krpc-docgen` (#1504, #1505)
+  - Name the base of each class, and list the members it inherits, with links to their entries
+    on the base class (#1459)
+  - Mark a procedure that may take more than one game update as Multi-Tick, and the members a
+    stream cannot call (#1472, #1495)
+  - List the mods a member requires (#1474)
+  - Show a property's deprecation and mods for each accessor when they differ, in place of the
+    getter's alone (#1496)
+  - List the game scenes of a C# member only when they are restricted, as for the other
+    languages (#1473)
+
+- Service definitions
+  - **Breaking:** Write the service definitions as the HTTP server's JSON form of
+    `KRPC.Services`, which `krpc-clientgen` and `krpc-docgen` read (#1488)
+
+- Testing
+  - Add `-n` to the pytest plugin, which runs the tests on several games at once on Linux
+    (#1427)
+  - Install low graphics settings and a small window with the game, unless
+    `--keep-game-settings` is given (#1427)
+  - Launch the game before a test class whose `setUpClass` it inherits from a mixin (#1463)
+  - Add `Enum.member` to the testee protocol, which names an enumeration value by its member
+    (#1450)
+
+- Packaging
+  - Leave the tools' tests out of the package (#1443)
+
 ## [v0.8.0]
 
 - Packaging

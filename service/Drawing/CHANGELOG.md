@@ -1,3 +1,11 @@
+## [v0.9.0]
+
+- Add the base classes `Drawable`, `Path`, `FramedPath`, `SphereShape` and `Marker` (#1461)
+- **Breaking:** Add a class named `Path`, which C# code importing both `System.IO` and the service
+  must qualify (#1461)
+- Throw an exception when setting the color of a removed map marker, as for the other drawing
+  objects (#1461)
+
 ## [v0.7.0]
 
 - **Breaking:** Return and set colors as a `StdLib.ColorRGB` structure, in place of a tuple (#1148)

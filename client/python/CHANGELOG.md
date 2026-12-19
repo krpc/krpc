@@ -1,3 +1,53 @@
+## [v0.9.0]
+
+- Connections
+  - **Breaking:** Use protocol version 3, so the client fails to connect to an earlier server
+    (#1459)
+  - Raise `ValueError` for a connect timeout that is not positive (#1525)
+  - Fix closing a connection on macOS hanging while streams are open (#1503)
+
+- Services and types
+  - Derive each class from its base class, which carries the members it inherits (#1459)
+  - Give an object returned as its base class its own class (#1459)
+  - Suffix a service named as a member of the connection, such as `Close`, with an underscore,
+    as `conn.close_` (#1413)
+  - Suffix a type named as a keyword, such as `None`, or as the connection type of its module,
+    such as `SpaceCenterConnection`, and an enumeration value named `mro`, with an underscore
+    (#1413)
+  - Fix a procedure with a parameter named `cls`, `invoke`, `paramTypes` or `returnType`
+    (#1413)
+  - Raise `TypeError` when ordering a remote object against another type, in place of
+    `NotImplementedError` (#1514)
+
+- Streams and events
+  - **Breaking:** Remove `Connection.stream`. Use `add_stream` in a `with` statement (#1502)
+  - Stream a property or method, or get its call, through a lambda of the one call, such as
+    `lambda: flight.mean_altitude` (#1465)
+  - Stream or get the call of a property setter through a `def` whose body is one assignment to
+    the property, passing the value after it (#1465)
+  - Raise `ValueError` from `wait_for_stream_update` for a negative or NaN timeout (#1525)
+  - Keep a stream's rate unchanged when setting it fails (#1447)
+  - Fix a stream value that arrives during a callback's first call being dropped when the
+    stream ends soon after (#1503)
+  - Fix a wait on a stream skipping a value when values arrive quickly (#1503)
+  - Fix streams stopping with no error when a message with a malformed size follows a response
+    (#1512)
+  - Fix `Stream.wait` returning instead of raising, in a thread that has already read the error
+    that ended the stream (#1528)
+
+- Server side functions
+  - **Breaking:** Return a `Call` from `Connection.get_call`, and a `CallTemplate` from
+    `get_call_template`, in place of the `ProcedureCall` message (#1486)
+  - **Breaking:** Take a `Procedure`, which `Call` and `CallTemplate` derive from, in
+    `KRPC.Expression.call` and `call_with_arguments` (#1486)
+  - Add `krpc.wait_ticks` and `krpc.wait_until`, for a function to wait on the server (#1470)
+  - Compile `isinstance` of an object and a class, and class patterns in a `match`, such as
+    `case Circle():`, narrowing the object where the test is true (#1459, #1466)
+  - Accept an object where its base class is expected (#1459)
+
+- Packaging
+  - Leave the client's tests out of the package (#1443)
+
 ## [v0.8.0]
 
 - Connections

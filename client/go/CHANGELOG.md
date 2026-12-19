@@ -1,4 +1,4 @@
-## [v0.9.0] - unreleased
+## [v0.9.0]
 
 - Add a Go client, which connects over TCP/IP or a local socket, with a package of stubs for each
   service (#1504)

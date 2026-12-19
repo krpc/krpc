@@ -1,3 +1,75 @@
+## [v0.9.0]
+
+- Auto-pilot and control
+  - Fix `Control.Throttle` being undone by MechJeb with "Module disabling does not kill
+    throttle" enabled (#1475)
+  - Restyle the auto-pilot info window to match the server windows, with the vessel's name at
+    the top and most sections collapsed at first (#1456)
+  - Show the game's pause menu, settings and dialogs in front of the info window (#1456)
+
+- Parts
+  - Support the part classes in the editor, for settings such as a servo's target angle (#1499)
+  - **Breaking:** Limit `Part.BoiloffRate`, and `Wheel.Grounded`, `MotorState`, `MotorOutput`,
+    `Broken`, `Stress`, `StressPercentage`, `Deflection` and `Slip`, to flight (#1499)
+  - Add `RCS.ThrustersOverride` and `Thruster.ThrustLevel`, which set the thrust of each
+    thruster of an RCS block and need the Harmony mod, and `SpaceCenter.HarmonyAvailable`
+    (#1506)
+  - Add `RCS.MinThrustLevel`, the level at or below which a thruster does not fire (#1506)
+  - **Breaking:** Report `Radiator.Deployed`, `SolarPanel.Deployed`, `Control.Radiators` and
+    `Control.SolarPanels` as false until the parts are fully deployed (#1461)
+  - Add `Leg.Grounded` and `Leg.HasSuspension` (#1461)
+  - **Deprecated:** `Leg.IsGrounded`, superseded by `Leg.Grounded` (#1461)
+  - **Breaking:** Remove `Part.AddForce` and `Part.InstantaneousForce`. Use `Debug.AddForce`
+    and `Debug.InstantaneousForce` (#1502)
+  - Stop a client removing a force that another client added (#1507)
+  - Throw when setting a `PartField` in flight that the part menu changes only in the editor,
+    such as a B9PartSwitch subtype (#1436)
+  - Make `Experiment.Title` throw a clear error for an experiment with no definition, such as a
+    Breaking Ground scanning arm (#1436)
+  - Update the right-click menu slider when setting `ControlSurface.AuthorityLimiter` (#1436)
+  - Run the docking port's own handler when setting `DockingPort.RotationLocked` (#1436)
+  - Fix `Engine.Mode` and `Engine.AutoModeSwitch` returning the old value straight after they
+    are set (#1497)
+  - Fix `Engine.MaxThrustAt` for an air-breathing engine, and the velocity of a part's
+    reference frames, throwing in the editor (#1436, #1497)
+  - Fix `Thruster.InitialThrustPosition` and `InitialThrustDirection` throwing on a thruster
+    with no gimbal (#1436)
+  - Fix `Part.Config` and `Module.Config` failing when there is no configuration, as they
+    return `null` (#1497)
+
+- Base classes
+  - Add `Module<T>` and `NamedModule<TNames>` for a mod's part module classes, which
+    `Part.modules` returns (#1460)
+  - Add `DeployablePart` for antennas, landing legs, radiators, solar panels and wheels, and
+    `Undercarriage` for landing legs and wheels (#1461)
+  - Add `RoboticServo` and `RoboticPositionServo` for the robotic hinges, pistons, rotation
+    servos and rotors (#1461)
+
+- Vessels and crew
+  - Add `SpaceCenter.SpaceObjects`, the asteroids and comets in the game, and
+    `Vessel.SpaceObject`, with their kind, size class and comet type (#1455)
+  - Start and stop tracking an asteroid or comet, and read its signal strength and time to
+    signal loss (#1455)
+  - **Breaking:** Remove `Orbit.OrbitalSpeed`, `Orbit.OrbitalSpeedAt` and
+    `Orbit.OrbitalEnergy`. Use `Orbit.Speed`, `Orbit.SpeedAt` and `Orbit.SpecificEnergy`
+    (#1502)
+  - Make `CrewMember.EVA` throw at once with the reason when the game fails to spawn the kerbal
+    (#1454)
+
+- Game
+  - **Breaking:** Fail with a timeout error when a kerbal does not board, leave the vessel or
+    let go of a ladder in time, or the camera does not switch to IVA (#1468)
+  - **Breaking:** Make the procedures that load a game or launch a vessel, such as
+    `SpaceCenter.Load`, `SpaceCenter.LaunchVessel` and `Editor.LoadVessel`, not streamable
+    (#1495)
+  - Stop the time warp of `WarpTo` when its client disconnects (#1468)
+
+- Mods
+  - Fix `Fairing.Jettisoned` reading true for a ProceduralFairings fairing with its decoupler
+    option off, and make `Fairing.Jettison` throw for one (#1436, #1449)
+  - Fix `Engine.ThrustReversed` and `ToggleThrustReversal` also reversing the symmetry
+    counterparts of a KerbalActuators propeller (#1501)
+
 ## [v0.8.0]
 
 - Auto-pilot

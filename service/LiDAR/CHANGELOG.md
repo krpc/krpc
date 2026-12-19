@@ -1,3 +1,8 @@
+## [v0.9.0]
+
+- **Breaking:** Remove the `LIDAR` service. Use `SpaceCenter.RaycastDistance`, and delete
+  `GameData/kRPC/KRPC.LiDAR.dll` from an install upgraded by hand (#1502)
+
 ## [v0.8.0]
 
 - **Deprecated:** The `LIDAR` service, superseded by `SpaceCenter.RaycastDistance` (#1233)
