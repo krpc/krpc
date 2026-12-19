@@ -1,0 +1,241 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::mech_jeb
+
+RoverAutopilot
+==============
+
+
+.. rust:struct:: RoverAutopilot
+
+   The Rover Autopilot window, which drives a rover at a heading and speed, or along its
+   waypoints.
+
+   .. rust:fn:: control_heading(&self) -> krpc::Result<bool>
+              set_control_heading(&self, value: bool) -> krpc::Result<()>
+
+      Whether the autopilot holds :rust:fn:`~krpc::mech_jeb::RoverAutopilot::heading`.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: heading(&self) -> krpc::Result<f64>
+              set_heading(&self, value: f64) -> krpc::Result<()>
+
+      The heading to hold, in degrees.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :rust:fn:`~krpc::mech_jeb::RoverAutopilot::control_heading`.
+
+   .. rust:fn:: heading_error(&self) -> krpc::Result<f64>
+
+      The difference between the vessel's heading and the heading to hold, in degrees.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: control_speed(&self) -> krpc::Result<bool>
+              set_control_speed(&self, value: bool) -> krpc::Result<()>
+
+      Whether the autopilot holds :rust:fn:`~krpc::mech_jeb::RoverAutopilot::speed`.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: speed(&self) -> krpc::Result<f64>
+              set_speed(&self, value: f64) -> krpc::Result<()>
+
+      The speed to hold, in :math:`\mathrm{m/s}`.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :rust:fn:`~krpc::mech_jeb::RoverAutopilot::control_speed`.
+
+   .. rust:fn:: speed_error(&self) -> krpc::Result<f64>
+
+      The difference between the vessel's speed and the speed to hold, in :math:`\mathrm{m/s}`.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: target_speed(&self) -> krpc::Result<f64>
+
+      The speed the autopilot drives at now, in :math:`\mathrm{m/s}`.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: stability_control(&self) -> krpc::Result<bool>
+              set_stability_control(&self, value: bool) -> krpc::Result<()>
+
+      Whether the autopilot keeps the rover upright.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: brake_on_eject(&self) -> krpc::Result<bool>
+              set_brake_on_eject(&self, value: bool) -> krpc::Result<()>
+
+      Whether to brake when the crew leaves the rover.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: brake_on_energy_depletion(&self) -> krpc::Result<bool>
+              set_brake_on_energy_depletion(&self, value: bool) -> krpc::Result<()>
+
+      Whether to brake when the rover runs out of electric charge.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: warp_to_daylight(&self) -> krpc::Result<bool>
+              set_warp_to_daylight(&self, value: bool) -> krpc::Result<()>
+
+      Whether to warp time to daylight after braking for a lack of electric charge.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :rust:fn:`~krpc::mech_jeb::RoverAutopilot::brake_on_energy_depletion`.
+
+   .. rust:fn:: waypoints(&self) -> krpc::Result<Vec<RoverWaypoint>>
+
+      The waypoints, in the order the rover drives to them.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: waypoint_index(&self) -> krpc::Result<i32>
+
+      The index of the waypoint the autopilot drives to, or -1 if there is none.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: loop_waypoints(&self) -> krpc::Result<bool>
+              set_loop_waypoints(&self, value: bool) -> krpc::Result<()>
+
+      Whether to return to the first waypoint after the last one.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: add_waypoint(&self, latitude: f64, longitude: f64) -> krpc::Result<RoverWaypoint>
+
+      Add a waypoint at a position on the surface of the body the vessel is at.
+
+      :param latitude: The latitude, in degrees.
+      :param longitude: The longitude, in degrees.
+      :returns: The waypoint.
+      :Game Scenes: Flight
+
+   .. rust:fn:: clear_waypoints(&self) -> krpc::Result<()>
+
+      Remove all the waypoints.
+
+      :Game Scenes: Flight
+
+   .. rust:fn:: add_target(&self) -> krpc::Result<RoverWaypoint>
+
+      Add a waypoint at the target. Throws an exception if the target is not a vessel or a
+      position on the surface.
+
+      :returns: The waypoint.
+      :Game Scenes: Flight
+
+   .. rust:fn:: drive_to_target(&self) -> krpc::Result<()>
+
+      Replace the waypoints with the target, and drive to it. Throws an exception if the
+      target is not a vessel or a position on the surface.
+
+      :Game Scenes: Flight
+
+   .. rust:fn:: drive(&self) -> krpc::Result<()>
+
+      Drive along the waypoints. Throws an exception if there are none.
+
+      :Game Scenes: Flight
+
+   .. rust:fn:: stop(&self) -> krpc::Result<()>
+
+      Stop driving along the waypoints.
+
+      :Game Scenes: Flight
+
+
+
+RoverWaypoint
+-------------
+
+
+.. rust:struct:: RoverWaypoint
+
+   A waypoint of the :rust:struct:`~krpc::mech_jeb::RoverAutopilot`, as the Waypoints window shows it.
+
+   .. note::
+
+      The object is destroyed once the waypoints are cleared or replaced, as by
+      :rust:fn:`~krpc::mech_jeb::RoverAutopilot::clear_waypoints` and :rust:fn:`~krpc::mech_jeb::RoverAutopilot::drive_to_target`.
+
+   .. rust:fn:: latitude(&self) -> krpc::Result<f64>
+              set_latitude(&self, value: f64) -> krpc::Result<()>
+
+      The latitude of the waypoint, in degrees. Throws an exception when set if the waypoint
+      is at a vessel.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: longitude(&self) -> krpc::Result<f64>
+              set_longitude(&self, value: f64) -> krpc::Result<()>
+
+      The longitude of the waypoint, in degrees. Throws an exception when set if the waypoint
+      is at a vessel.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: radius(&self) -> krpc::Result<f32>
+              set_radius(&self, value: f32) -> krpc::Result<()>
+
+      The distance from the waypoint at which the rover has reached it, in meters.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: name(&self) -> krpc::Result<String>
+              set_name(&self, value: &str) -> krpc::Result<()>
+
+      The name of the waypoint.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: min_speed(&self) -> krpc::Result<f32>
+              set_min_speed(&self, value: f32) -> krpc::Result<()>
+
+      The lowest speed on the way to the waypoint, in :math:`\mathrm{m/s}`, or 0 for no limit.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: max_speed(&self) -> krpc::Result<f32>
+              set_max_speed(&self, value: f32) -> krpc::Result<()>
+
+      The highest speed on the way to the waypoint, in :math:`\mathrm{m/s}`, or 0 for no limit.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight

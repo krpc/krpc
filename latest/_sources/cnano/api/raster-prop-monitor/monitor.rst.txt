@@ -27,7 +27,7 @@ Monitor
 
       :Game Scenes: Flight
 
-   .. function:: krpc_error_t krpc_RasterPropMonitor_Monitor_PropName(krpc_connection_t connection, char * * returnValue, krpc_RasterPropMonitor_Monitor_t instance)
+   .. function:: krpc_error_t krpc_RasterPropMonitor_Monitor_PropName(krpc_connection_t connection, krpc_string_t * returnValue, krpc_RasterPropMonitor_Monitor_t instance)
 
       The name of the prop, e.g. ``RasterPropMonitorBasicMFD``.
 
@@ -39,8 +39,8 @@ Monitor
 
       :Game Scenes: Flight
 
-   .. function:: krpc_error_t krpc_RasterPropMonitor_Monitor_ActivePage(krpc_connection_t connection, char * * returnValue, krpc_RasterPropMonitor_Monitor_t instance)
-   .. function:: krpc_error_t krpc_RasterPropMonitor_Monitor_set_ActivePage(krpc_connection_t connection, krpc_RasterPropMonitor_Monitor_t instance, const char * value)
+   .. function:: krpc_error_t krpc_RasterPropMonitor_Monitor_ActivePage(krpc_connection_t connection, krpc_string_t * returnValue, krpc_RasterPropMonitor_Monitor_t instance)
+   .. function:: krpc_error_t krpc_RasterPropMonitor_Monitor_set_ActivePage(krpc_connection_t connection, krpc_RasterPropMonitor_Monitor_t instance, krpc_string_t value)
 
       Returns the name of the page the monitor shows, and sets it as a press of the page's
       button does. Raster Prop Monitor can refuse the switch, or redirect it to another
@@ -73,6 +73,8 @@ Monitor
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. function:: krpc_error_t krpc_RasterPropMonitor_Monitor_PageButtons(krpc_connection_t connection, krpc_list_string_t * returnValue, krpc_RasterPropMonitor_Monitor_t instance)
 
       The names of the prop's buttons that select the monitor's pages, e.g.
@@ -80,7 +82,7 @@ Monitor
 
       :Game Scenes: Flight
 
-   .. function:: krpc_error_t krpc_RasterPropMonitor_Monitor_PressPageButton(krpc_connection_t connection, krpc_RasterPropMonitor_Monitor_t instance, const char * name)
+   .. function:: krpc_error_t krpc_RasterPropMonitor_Monitor_PressPageButton(krpc_connection_t connection, krpc_RasterPropMonitor_Monitor_t instance, krpc_string_t name)
 
       Press and release a page button, as the player does. The release is on the next
       frame. A captured button shows the page the script chose.
@@ -92,7 +94,9 @@ Monitor
 
       :Game Scenes: Flight
 
-   .. function:: krpc_error_t krpc_RasterPropMonitor_Monitor_CaptureButton(krpc_connection_t connection, krpc_RasterPropMonitor_Monitor_t instance, const char * name, const char * page)
+      :Multi-Tick: May take more than one game update to complete.
+
+   .. function:: krpc_error_t krpc_RasterPropMonitor_Monitor_CaptureButton(krpc_connection_t connection, krpc_RasterPropMonitor_Monitor_t instance, krpc_string_t name, krpc_string_t page)
 
       Take a page button from Raster Prop Monitor. A press of the button then shows the
       given page, such as the ``krpc`` page of the monitor's own display, in place of
@@ -108,7 +112,7 @@ Monitor
 
       :Game Scenes: Flight
 
-   .. function:: krpc_error_t krpc_RasterPropMonitor_Monitor_ReleaseCapture(krpc_connection_t connection, krpc_RasterPropMonitor_Monitor_t instance, const char * name)
+   .. function:: krpc_error_t krpc_RasterPropMonitor_Monitor_ReleaseCapture(krpc_connection_t connection, krpc_RasterPropMonitor_Monitor_t instance, krpc_string_t name)
 
       Give a captured page button back to Raster Prop Monitor.
 
@@ -118,7 +122,7 @@ Monitor
 
       :Game Scenes: Flight
 
-   .. function:: krpc_error_t krpc_RasterPropMonitor_Monitor_CapturedButtonPressed(krpc_connection_t connection, uint64_t * returnValue, krpc_RasterPropMonitor_Monitor_t instance, const char * name)
+   .. function:: krpc_error_t krpc_RasterPropMonitor_Monitor_CapturedButtonPressed(krpc_connection_t connection, uint64_t * returnValue, krpc_RasterPropMonitor_Monitor_t instance, krpc_string_t name)
 
       An event that fires when the player presses a captured page button.
       The event lasts until it is removed.
@@ -128,6 +132,8 @@ Monitor
        * **name** -- The name of the button.
 
       :Game Scenes: Flight
+
+      :Streamable: No
 
    .. function:: krpc_error_t krpc_RasterPropMonitor_Monitor_Display(krpc_connection_t connection, krpc_RasterPropMonitor_Display_t * returnValue, krpc_RasterPropMonitor_Monitor_t instance)
 
@@ -178,7 +184,7 @@ Monitor
 
       :Game Scenes: Flight
 
-   .. function:: krpc_error_t krpc_RasterPropMonitor_Monitor_Text(krpc_connection_t connection, char * * returnValue, krpc_RasterPropMonitor_Monitor_t instance)
+   .. function:: krpc_error_t krpc_RasterPropMonitor_Monitor_Text(krpc_connection_t connection, krpc_string_t * returnValue, krpc_RasterPropMonitor_Monitor_t instance)
 
       The text of the active page, as the screen shows it: one line per screen line,
       holding the characters Raster Prop Monitor draws. The tags it draws nothing for,
@@ -186,7 +192,7 @@ Monitor
 
       :Game Scenes: Flight
 
-   .. function:: krpc_error_t krpc_RasterPropMonitor_Monitor_RawText(krpc_connection_t connection, char * * returnValue, krpc_RasterPropMonitor_Monitor_t instance)
+   .. function:: krpc_error_t krpc_RasterPropMonitor_Monitor_RawText(krpc_connection_t connection, krpc_string_t * returnValue, krpc_RasterPropMonitor_Monitor_t instance)
 
       The text of the active page with its variables formatted, and Raster Prop
       Monitor's markup kept: colors ``[#rrggbb]`` and ``[#rrggbbaa]``, nudges

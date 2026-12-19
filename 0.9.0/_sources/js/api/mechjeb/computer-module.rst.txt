@@ -1,0 +1,23 @@
+.. default-domain:: js
+.. highlight:: js
+.. module:: MechJeb
+   :no-index:
+
+ComputerModule
+==============
+
+
+.. class:: ComputerModule
+
+   The base class of the MechJeb modules that a client can enable and disable.
+
+   | Derived classes: :class:`MechJeb.AircraftAutopilot`, :class:`MechJeb.AscentGuidance`, :class:`MechJeb.Autostaging`, :class:`MechJeb.DockingAutopilot`, :class:`MechJeb.LandingGuidance`, :class:`MechJeb.RendezvousAutopilot`
+
+   .. method:: getEnabled()
+               setEnabled(value)
+
+      Whether the module is enabled.
+
+      :Property: Can be read or written
+      :rtype: ``boolean``
+      :Game Scenes: Flight

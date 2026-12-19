@@ -11,17 +11,19 @@ Scanner
    A SCANsat scanner on a part. Obtained by calling :func:`scanner` or
    :func:`scanners`.
 
-   .. function:: SpaceCenter::Part part()
+   | Base class: :class:`SpaceCenter::Module`
 
-      The part containing this scanner.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
+
+      * From :class:`SpaceCenter::Module`: :func:`name <SpaceCenter::Module::name>`, :func:`part <SpaceCenter::Module::part>`, :func:`config <SpaceCenter::Module::config>`, :func:`field_list <SpaceCenter::Module::field_list>`, :func:`event_list <SpaceCenter::Module::event_list>`, :func:`action_list <SpaceCenter::Module::action_list>`
 
    .. function:: ScanType scan_types()
 
       The scan types of the scanner.
 
-      :Game Scenes: Flight
+   
 
    .. function:: bool active()
    .. function:: void set_active(bool value)
@@ -41,32 +43,32 @@ Scanner
 
       The field of view of the scanner at its best altitude, in degrees.
 
-      :Game Scenes: Flight
+   
 
    .. function:: float min_altitude()
 
       The lowest altitude the scanner scans at, in meters.
 
-      :Game Scenes: Flight
+   
 
    .. function:: float best_altitude()
 
       The lowest altitude for the full field of view, in meters.
 
-      :Game Scenes: Flight
+   
 
    .. function:: float max_altitude()
 
       The highest altitude the scanner scans at, in meters.
 
-      :Game Scenes: Flight
+   
 
    .. function:: bool requires_light()
 
       Whether the scanner only scans in daylight, when :func:`daylight_check`
       is on.
 
-      :Game Scenes: Flight
+   
 
    .. function:: ScannerState state()
 

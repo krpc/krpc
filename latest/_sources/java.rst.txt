@@ -59,8 +59,8 @@ server, and connect with the matching method.
 .. note::
 
    A server with "Auto-accept new clients" turned off answers only once the player approves the
-   connection in game. The connection fails after 5 seconds by default. Pass a longer
-   ``handshakeTimeout``, such as ``Duration.ofMinutes(5)``, to give the player time to approve it.
+   connection in game. The connection fails after 5 seconds by default. Pass a
+   ``handshakeTimeout`` of ``null`` to wait indefinitely for the player.
 
 Over TCP/IP
 ^^^^^^^^^^^
@@ -135,9 +135,9 @@ error from loading a save that does not exist:
 
 The exception you catch depends on the error:
 
-* A standard error, such as an invalid argument, throws the matching Java exception. The example
-  catches :type:`~java.lang.IllegalArgumentException`, as a missing save is a
-  :type:`~krpc.client.services.KRPC.ArgumentException` on the server.
+* A standard error, such as an invalid argument, throws a class of the ``KRPC`` service extending
+  the matching Java exception. The example catches :type:`~java.lang.IllegalArgumentException`, as
+  a missing save throws :type:`~krpc.client.services.KRPC.ArgumentException`.
 * An error particular to a service throws a class of that service, such as
   :type:`~krpc.client.services.KRPC.ObjectDestroyedException`, derived from
   :type:`~krpc.client.ServerException`.
@@ -146,7 +146,7 @@ The exception you catch depends on the error:
   :type:`~krpc.client.ConnectionException`.
 
 Every exception is unchecked. Every exception of the client's own derives
-:type:`~krpc.client.RemoteException`, and a standard Java exception does not.
+:type:`~krpc.client.RemoteException`, and the class of a standard error does not.
 
 .. _java-client-values:
 
@@ -199,6 +199,18 @@ A vessel far from the active vessel is *unloaded*, and the game keeps no parts f
 itself reads normally, but a call on one of its parts throws
 :type:`~krpc.client.services.KRPC.ObjectNotLoadedException`. The part works again once the vessel
 comes back into range.
+
+A class can derive from a base class. ``SolarPanel`` and ``Antenna`` derive from
+``DeployablePart``, the base of the part modules that deploy, so a list can hold both:
+
+.. literalinclude:: /scripts/java/ClassHierarchy.java
+   :language: java
+   :start-after: [docs]
+   :end-before: [/docs]
+   :dedent:
+
+An object has the members of the bases of its class, and can be passed where a base class is
+expected. An object held as its base class keeps its own class.
 
 .. seealso:: :doc:`/user-guide/object-lifetime` describes how each kind of object behaves in more
              detail.
@@ -337,7 +349,7 @@ and the client sends it to the server. The following reads the vessel's altitude
 
 .. literalinclude:: /scripts/java/RunFunction.java
 
-:meth:`~Connection.getCall` turns a call into a message, and the static methods of
+:meth:`~Connection.getCall` turns a call into a :type:`~krpc.client.Call`, and the static methods of
 :type:`~krpc.client.services.KRPC.Expression` build the function from it.
 :meth:`~Connection.getCallTemplate` names a procedure through its class, with no object or
 arguments, for ``Expression.callWithArguments`` to supply each argument, as in
@@ -348,17 +360,18 @@ shows how to build larger functions.
 Running a Function
 ^^^^^^^^^^^^^^^^^^
 
-:meth:`~Connection.run` runs a function once, and returns its value. The server runs the whole
-function within one physics tick, so every value it reads comes from the same moment in the game. In
-the example, the altitude and the speed are consistent with each other, which two separate calls
-cannot guarantee.
+:meth:`~Connection.run` runs a function once, and returns its value. The server runs the function in
+one game update, so every value it reads comes from the same moment in the game. A function that
+:std:ref:`waits <server-side-functions-waits>` spans several updates. In the example, the altitude
+and the speed are consistent with each other, which two separate calls cannot guarantee.
 
 Streaming a Function
 ^^^^^^^^^^^^^^^^^^^^
 
 Pass a function to :meth:`~Connection.addStream` to stream its value. The server evaluates the
-function on each update, within one physics tick. The following streams the vessel's altitude in
-kilometers:
+function once per game update. A function that :std:ref:`waits <server-side-functions-waits>` spans
+several updates, and the stream keeps its last value during a run. The following streams the
+vessel's altitude in kilometers:
 
 .. literalinclude:: /scripts/java/FunctionStream.java
 
@@ -368,8 +381,10 @@ The stream's type parameter must hold the function's value. Otherwise assigning 
 A function stream ends on an exception its function throws, just like an :std:ref:`ordinary stream
 <java-client-stream-endings>`. Unlike an ordinary stream, it also ends on
 :type:`~krpc.client.services.KRPC.ObjectNotLoadedException`, thrown while the game loads or when a
-vessel unloads. The server cannot pause a function partway through, and running it again would
-repeat its effects. To keep a function running through a load, catch the exception in the function:
+vessel unloads, and on :type:`~krpc.client.services.KRPC.UnsupportedSceneException`, thrown by a
+call the current game scene does not support. The server cannot pause a function partway through,
+and running it again would repeat its effects. To keep a function running through a load, catch the
+exception in the function:
 
 .. literalinclude:: /scripts/java/NotLoadedStream.java
    :language: java
@@ -506,18 +521,20 @@ Client API Reference
                              :type:`~java.net.InetAddress`. Defaults to ``127.0.0.1``.
       :param int port: The port of the server. Defaults to 50000.
       :param java.time.Duration timeout: How long to wait for the connection to open. Defaults to
-                                         zero, which waits indefinitely. Without a timeout, a
+                                         ``null``, which waits indefinitely. Without a timeout, a
                                          network that drops the connection attempt leaves the
                                          client waiting.
       :param java.time.Duration handshakeTimeout: How long to wait for the server to accept the
-                                                  connection. Defaults to 5 seconds.
+                                                  connection. Defaults to 5 seconds. ``null``
+                                                  waits indefinitely, such as for a server that
+                                                  asks the player to approve each connection.
       :param java.time.Duration stallTimeout: How long a message from the server can go without a
                                               new byte, once it has started to arrive, before the
-                                              connection fails. Defaults to 30 seconds.
+                                              connection fails. Defaults to 30 seconds. ``null``
+                                              waits indefinitely.
 
       Throws a :type:`ConnectionException` if the connection fails or the server refuses it, and
-      an :type:`~java.lang.IllegalArgumentException` for a negative timeout, or a handshake or
-      stall timeout of zero.
+      an :type:`~java.lang.IllegalArgumentException` for a timeout that is not positive.
 
    .. method:: static Connection newLocalInstance()
    .. method:: static Connection newLocalInstance(String name)
@@ -565,11 +582,6 @@ Client API Reference
       Throws an :type:`~java.lang.IllegalArgumentException` if the class has no method of that
       name taking the arguments.
 
-      .. note::
-
-         Passing the connection first, for a static method, is deprecated. The call runs on this
-         connection, whichever connection is passed.
-
    .. method:: <T> Stream<T> addStream(KRPC.Expression function)
 
       Creates a stream from a server side function, evaluated on each update, and returns a
@@ -582,11 +594,11 @@ Client API Reference
 
    .. method:: <T> T run(KRPC.Expression function, Object... args)
 
-      Runs a server side function within a single physics tick, and returns its value. The value is
-      ``null`` for a function with no value, and for a null value. The arguments are passed to the
-      function's parameters, with a number widened as Java widens it. An ``int`` or a ``long``
-      passes to an unsigned parameter of its width bit for bit, as the client holds unsigned values
-      in signed types.
+      Runs a server side function in one game update, and returns its value. A function that waits
+      spans several updates. The value is ``null`` for a function with no value, and for a null
+      value. The arguments are passed to the function's parameters, with a number widened as Java
+      widens it. An ``int`` or a ``long`` passes to an unsigned parameter of its width bit for bit,
+      as the client holds unsigned values in signed types.
 
       Throws an :type:`~java.lang.IllegalArgumentException` if the number of arguments differs from
       the number of parameters, or if a parameter cannot take its argument.
@@ -604,20 +616,20 @@ Client API Reference
       Throws an :type:`~java.lang.IllegalArgumentException` if the function does not evaluate to a
       boolean value, or has parameters.
 
-   .. method:: krpc.schema.KRPC.ProcedureCall getCall(RemoteObject instance, String method, Object... args)
-   .. method:: krpc.schema.KRPC.ProcedureCall getCall(Class<?> clazz, String method, Object... args)
+   .. method:: Call getCall(RemoteObject instance, String method, Object... args)
+   .. method:: Call getCall(Class<?> clazz, String method, Object... args)
 
       Converts a call to a method of a remote object, or of a class as for
-      :meth:`~Connection.addStream`, into a procedure call message. The message is for a server
-      side function built with the expression API. See :std:ref:`server-side-functions-api`.
+      :meth:`~Connection.addStream`, into a :type:`Call`, for a server side function built with
+      the expression API. See :std:ref:`server-side-functions-api`.
 
       Throws an :type:`~java.lang.IllegalArgumentException` if there is no method of that name
       taking the arguments.
 
-   .. method:: krpc.schema.KRPC.ProcedureCall getCallTemplate(Class<?> clazz, String method)
+   .. method:: CallTemplate getCallTemplate(Class<?> clazz, String method)
 
-      The call template of a member, a procedure call message that names the procedure and
-      carries no arguments, for ``Expression.callWithArguments`` to supply each one. The member is
+      The call template of a member, a :type:`CallTemplate` that names the procedure and carries
+      no arguments, for ``Expression.callWithArguments`` to supply each one. The member is
       named through its class or service, with no instance, by the name of its method, such as
       ``getCallTemplate(SpaceCenter.Engine.class, "getHasFuel")``. A property's setter is named
       ``set<Name>``.
@@ -761,6 +773,20 @@ Client API Reference
 
       The stream the event is made from.
 
+.. type:: abstract class Procedure
+
+   A call of a remote procedure, as a :type:`Call` or a :type:`CallTemplate`, which
+   ``Expression.call`` and ``Expression.callWithArguments`` take.
+
+.. type:: final class Call extends Procedure
+
+   A call of a remote procedure with its arguments, returned by :meth:`Connection.getCall`.
+
+.. type:: final class CallTemplate extends Procedure
+
+   A call of a remote procedure with no arguments, returned by
+   :meth:`Connection.getCallTemplate`.
+
 .. type:: abstract class RemoteObject
 
    The base class of remote objects. Two remote objects are equal, and have the same
@@ -781,14 +807,24 @@ Client API Reference
 
    Thrown when connecting fails, and by each call once the connection has closed or failed.
 
-   .. method:: ConnectionResponse.Status getStatus()
+   .. method:: ConnectionStatus getStatus()
 
       The status the server refused the connection with, such as ``DENIED``, or ``null``.
 
-   .. method:: Disconnect.Reason getReason()
+   .. method:: DisconnectReason getReason()
 
       The reason the server gave for ending the connection, such as ``SERVER_STOPPED``, or
       ``null``.
+
+.. type:: public enum ConnectionStatus
+
+   The status of the server's response to a connection request: ``OK``,
+   ``MALFORMED_MESSAGE``, ``TIMEOUT``, ``WRONG_PROTOCOL_VERSION`` or ``DENIED``.
+
+.. type:: public enum DisconnectReason
+
+   The reason the server gave when it ended a connection: ``CLOSED``, ``SERVER_STOPPED``,
+   ``REMOVED``, ``MALFORMED_MESSAGE``, ``PROTOCOL_ERROR`` or ``TIMEOUT``.
 
 .. type:: class ServerException extends RemoteException
 

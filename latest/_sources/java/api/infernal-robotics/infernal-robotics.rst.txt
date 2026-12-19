@@ -48,3 +48,9 @@ Service
       :param SpaceCenter.Vessel vessel: Vessel to check.
       :param String name: Name of the servo to find.
       :Game Scenes: Flight
+
+   .. method:: Servo servo(SpaceCenter.Part part)
+
+      The servo on the given *part*, or ``null`` if it has none.
+
+      :param SpaceCenter.Part part: The part.

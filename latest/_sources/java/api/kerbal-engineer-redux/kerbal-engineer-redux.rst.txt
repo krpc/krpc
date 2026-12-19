@@ -33,6 +33,8 @@ Service
       :param SpaceCenter.Vessel vessel: The active vessel.
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. method:: SuicideBurn suicideBurn(SpaceCenter.Vessel vessel)
 
       The suicide burn that stops the vessel at the terrain, or ``null`` if its orbit
@@ -42,6 +44,8 @@ Service
       :param SpaceCenter.Vessel vessel: The active vessel.
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. method:: java.util.List<Stage> stages(SpaceCenter.Vessel vessel)
 
       The stages of the vessel, lowest stage number first. Throws an exception if the
@@ -50,6 +54,7 @@ Service
       :param SpaceCenter.Vessel vessel: The active vessel.
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -80,6 +85,8 @@ Service
       :param SpaceCenter.Vessel vessel: The active vessel.
       :param double deltaV: The delta-v, in :math:`\mathrm{m/s}`.
       :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
 
    .. method:: Rendezvous rendezvous(SpaceCenter.Vessel vessel)
 

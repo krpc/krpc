@@ -12,13 +12,13 @@ Scanner
    A SCANsat scanner on a part. Obtained by calling :func:`ScanSat.scanner` or
    :func:`ScanSat.scanners`.
 
-   .. method:: getPart()
+   | Base class: :class:`SpaceCenter.Module`
 
-      The part containing this scanner.
+   .. container:: inherited-members
 
-      :Property: Read-only, cannot be set
-      :rtype: :class:`SpaceCenter.Part`
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
+
+      * From :class:`SpaceCenter.Module`: :meth:`getName <SpaceCenter.Module.getName>`, :meth:`getPart <SpaceCenter.Module.getPart>`, :meth:`getConfig <SpaceCenter.Module.getConfig>`, :meth:`getFieldList <SpaceCenter.Module.getFieldList>`, :meth:`getEventList <SpaceCenter.Module.getEventList>`, :meth:`getActionList <SpaceCenter.Module.getActionList>`
 
    .. method:: getScanTypes()
 
@@ -26,7 +26,7 @@ Scanner
 
       :Property: Read-only, cannot be set
       :rtype: :class:`ScanSat.ScanType`
-      :Game Scenes: Flight
+   
 
    .. method:: getActive()
                setActive(value)
@@ -50,7 +50,7 @@ Scanner
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight
+   
 
    .. method:: getMinAltitude()
 
@@ -58,7 +58,7 @@ Scanner
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight
+   
 
    .. method:: getBestAltitude()
 
@@ -66,7 +66,7 @@ Scanner
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight
+   
 
    .. method:: getMaxAltitude()
 
@@ -74,7 +74,7 @@ Scanner
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight
+   
 
    .. method:: getRequiresLight()
 
@@ -83,7 +83,7 @@ Scanner
 
       :Property: Read-only, cannot be set
       :rtype: ``boolean``
-      :Game Scenes: Flight
+   
 
    .. method:: getState()
 

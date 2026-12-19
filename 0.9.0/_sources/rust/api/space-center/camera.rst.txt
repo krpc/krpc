@@ -1,0 +1,218 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::space_center
+
+Camera
+======
+
+
+.. rust:struct:: Camera
+
+   Controls the game's camera.
+   Obtained by calling :rust:fn:`~krpc::space_center::SpaceCenter::camera`.
+
+   .. rust:fn:: mode(&self) -> krpc::Result<CameraMode>
+              set_mode(&self, value: CameraMode) -> krpc::Result<()>
+
+      The current mode of the camera.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+      :Multi-Tick: Setting it may take more than one game update to complete.
+
+      .. note::
+
+         Setting the mode to :rust:variant:`~krpc::space_center::CameraMode::Iva` throws an exception if the
+         active vessel has no crew, or none of its crew can be viewed in an interior.
+
+   .. rust:fn:: next_camera(&self) -> krpc::Result<()>
+
+      Switch to the next available camera.
+      In flight, this moves to the next flight camera mode. In IVA, it moves the
+      view to the next crew member in the active vessel.
+
+      :Game Scenes: Flight
+
+   .. rust:fn:: previous_camera(&self) -> krpc::Result<()>
+
+      Switch to the previous available camera.
+      In flight, this moves to the previous flight camera mode. In IVA, it moves
+      the view to the previous crew member in the active vessel.
+
+      :Game Scenes: Flight
+
+   .. rust:fn:: pitch(&self) -> krpc::Result<f32>
+              set_pitch(&self, value: f32) -> krpc::Result<()>
+
+      The pitch of the camera, in degrees.
+      A value between :rust:fn:`~krpc::space_center::Camera::min_pitch` and :rust:fn:`~krpc::space_center::Camera::max_pitch`
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: heading(&self) -> krpc::Result<f32>
+              set_heading(&self, value: f32) -> krpc::Result<()>
+
+      The heading of the camera, in degrees.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: distance(&self) -> krpc::Result<f32>
+              set_distance(&self, value: f32) -> krpc::Result<()>
+
+      The distance from the camera to the subject, in meters.
+      A value between :rust:fn:`~krpc::space_center::Camera::min_distance` and :rust:fn:`~krpc::space_center::Camera::max_distance`.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: fov(&self) -> krpc::Result<f32>
+              set_fov(&self, value: f32) -> krpc::Result<()>
+
+      The Field of View of the camera, in degrees.
+      A value between :rust:fn:`~krpc::space_center::Camera::min_fov` and :rust:fn:`~krpc::space_center::Camera::max_fov`.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: min_pitch(&self) -> krpc::Result<f32>
+
+      The minimum pitch of the camera.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: max_pitch(&self) -> krpc::Result<f32>
+
+      The maximum pitch of the camera.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: min_distance(&self) -> krpc::Result<f32>
+
+      Minimum distance from the camera to the subject, in meters.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: max_distance(&self) -> krpc::Result<f32>
+
+      Maximum distance from the camera to the subject, in meters.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: min_fov(&self) -> krpc::Result<f32>
+
+      The minimum field of view the camera in degrees.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: max_fov(&self) -> krpc::Result<f32>
+
+      The maximum field of view the camera in degrees.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: default_distance(&self) -> krpc::Result<f32>
+
+      Default distance from the camera to the subject, in meters.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: default_fov(&self) -> krpc::Result<f32>
+
+      The default field of view the camera in degrees.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: focussed_body(&self) -> krpc::Result<Option<CelestialBody>>
+              set_focussed_body(&self, value: Option<&CelestialBody>) -> krpc::Result<()>
+
+      In map mode, the celestial body that the camera is focussed on.
+      Returns ``None`` if the camera is not focussed on a celestial body.
+      Throws :rust:struct:`~krpc::krpc::InvalidOperationError` if the camera is not in map mode.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: focussed_vessel(&self) -> krpc::Result<Option<Vessel>>
+              set_focussed_vessel(&self, value: Option<&Vessel>) -> krpc::Result<()>
+
+      In map mode, the vessel that the camera is focussed on.
+      Returns ``None`` if the camera is not focussed on a vessel.
+      Throws :rust:struct:`~krpc::krpc::InvalidOperationError` if the camera is not in map mode.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: focussed_node(&self) -> krpc::Result<Option<Node>>
+              set_focussed_node(&self, value: Option<&Node>) -> krpc::Result<()>
+
+      In map mode, the maneuver node that the camera is focussed on.
+      Returns ``None`` if the camera is not focussed on a maneuver node.
+      Throws :rust:struct:`~krpc::krpc::InvalidOperationError` if the camera is not in map mode.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: focussed_crew_member(&self) -> krpc::Result<Option<CrewMember>>
+              set_focussed_crew_member(&self, value: Option<&CrewMember>) -> krpc::Result<()>
+
+      In IVA mode, the crew member whose view the camera is showing.
+      Returns ``None`` if no crew member is in view.
+      Throws :rust:struct:`~krpc::krpc::InvalidOperationError` if the camera is not in IVA mode.
+      Setting this moves the view to the given crew member, switching the camera to
+      IVA mode if it is not already. The crew member must be in the active vessel,
+      and in a part whose interior the game has placed them in.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+
+.. rust:enum:: CameraMode
+
+   See :rust:fn:`~krpc::space_center::Camera::mode`.
+
+
+   .. rust:variant:: Automatic
+
+      The camera is showing the active vessel, in "auto" mode.
+
+
+   .. rust:variant:: Free
+
+      The camera is showing the active vessel, in "free" mode.
+
+
+   .. rust:variant:: Chase
+
+      The camera is showing the active vessel, in "chase" mode.
+
+
+   .. rust:variant:: Locked
+
+      The camera is showing the active vessel, in "locked" mode.
+
+
+   .. rust:variant:: Orbital
+
+      The camera is showing the active vessel, in "orbital" mode.
+
+
+   .. rust:variant:: Iva
+
+      The Intra-Vehicular Activity view is being shown.
+
+
+   .. rust:variant:: Map
+
+      The map view is being shown.

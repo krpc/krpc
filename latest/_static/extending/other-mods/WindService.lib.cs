@@ -1,7 +1,7 @@
 using System;
+using KRPC.Mods;
 using KRPC.Service;
 using KRPC.Service.Attributes;
-using KRPC.Utils;
 
 namespace Extending
 {
@@ -30,7 +30,7 @@ namespace Extending
     }
 
     [KRPCService (GameScene = GameScene.Flight)]
-    [RequiresMod (typeof (WindAPI))]
+    [KRPCRequiresMod (typeof (WindAPI))]
     public static class Wind
     {
         [KRPCProperty (GameScene = GameScene.All)]

@@ -361,6 +361,68 @@ TimeSelector
 Operations
 ----------
 
+Operation
+^^^^^^^^^
+
+
+.. class:: Operation
+
+   The base class of the operations of the maneuver planner.
+
+   | Derived classes: :class:`OperationAdvancedTransfer`, :class:`OperationCourseCorrection`, :class:`OperationInterplanetaryTransfer`, :class:`OperationMoonReturn`, :class:`TimedOperation`
+
+   .. attribute:: error_message
+
+      The warning or error from the last call to ``MakeNodes``, or an empty string.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: str
+      :Game Scenes: Flight
+
+   .. method:: make_nodes()
+
+      Make the maneuver nodes of the operation. Throws an :class:`OperationException`
+      if the operation cannot make them.
+
+      :returns: The maneuver nodes.
+      :rtype: list(:class:`SpaceCenter.Node`)
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
+         left in ``ErrorMessage``.
+
+
+
+TimedOperation
+^^^^^^^^^^^^^^
+
+
+.. class:: TimedOperation
+
+   The base class of the operations of the maneuver planner that happen at a selected time.
+
+   | Base class: :class:`Operation`
+   | Derived classes: :class:`OperationApoapsis`, :class:`OperationCircularize`, :class:`OperationEccentricity`, :class:`OperationEllipticize`, :class:`OperationInclination`, :class:`OperationKillRelVel`, :class:`OperationLambert`, :class:`OperationLan`, :class:`OperationLongitude`, :class:`OperationPeriapsis`, :class:`OperationPlane`, :class:`OperationResonantOrbit`, :class:`OperationSemiMajor`, :class:`OperationTransfer`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Operation`: :attr:`~Operation.error_message`, :meth:`~Operation.make_nodes`
+
+   .. attribute:: time_selector
+
+      The time of the maneuver.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: :class:`TimeSelector`
+      :Game Scenes: Flight
+
+
+
 OperationAdvancedTransfer
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -375,6 +437,14 @@ OperationAdvancedTransfer
       MechJeb searches for the departure in the background. The first call to
       ``MakeNodes`` starts the search, and throws an :class:`OperationException`
       until it finishes. See :attr:`OperationAdvancedTransfer.searching`.
+
+   | Base class: :class:`Operation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Operation`: :attr:`~Operation.error_message`, :meth:`~Operation.make_nodes`
 
    .. attribute:: max_arrival_time
 
@@ -416,29 +486,6 @@ OperationAdvancedTransfer
       :rtype: int
       :Game Scenes: Flight
 
-   .. attribute:: error_message
-
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
-
-      :Attribute: Read-only, cannot be set
-      :rtype: str
-      :Game Scenes: Flight
-
-   .. method:: make_nodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :rtype: list(:class:`SpaceCenter.Node`)
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
-
 
 
 OperationApoapsis
@@ -449,28 +496,14 @@ OperationApoapsis
 
    Change the apoapsis.
 
-   .. attribute:: error_message
+   | Base class: :class:`TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
-      :rtype: str
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. method:: make_nodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :rtype: list(:class:`SpaceCenter.Node`)
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :class:`TimedOperation`: :attr:`~TimedOperation.time_selector`
+      * From :class:`Operation`: :attr:`~Operation.error_message`, :meth:`~Operation.make_nodes`
 
    .. attribute:: new_apoapsis
 
@@ -478,14 +511,6 @@ OperationApoapsis
 
       :Attribute: Can be read or written
       :rtype: float
-      :Game Scenes: Flight
-
-   .. attribute:: time_selector
-
-      The time of the maneuver.
-
-      :Attribute: Read-only, cannot be set
-      :rtype: :class:`TimeSelector`
       :Game Scenes: Flight
 
 
@@ -502,36 +527,14 @@ OperationCircularize
 
       To raise the periapsis to the apoapsis, set the time to :attr:`TimeReference.apoapsis`, and to lower the apoapsis to the periapsis, set it to :attr:`TimeReference.periapsis`. These are the cheapest.
 
-   .. attribute:: error_message
+   | Base class: :class:`TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
-      :rtype: str
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. method:: make_nodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :rtype: list(:class:`SpaceCenter.Node`)
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
-
-   .. attribute:: time_selector
-
-      The time of the maneuver.
-
-      :Attribute: Read-only, cannot be set
-      :rtype: :class:`TimeSelector`
-      :Game Scenes: Flight
+      * From :class:`TimedOperation`: :attr:`~TimedOperation.time_selector`
+      * From :class:`Operation`: :attr:`~Operation.error_message`, :meth:`~Operation.make_nodes`
 
 
 
@@ -543,20 +546,20 @@ OperationCourseCorrection
 
    Fine tune the closest approach to the target.
 
+   | Base class: :class:`Operation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Operation`: :attr:`~Operation.error_message`, :meth:`~Operation.make_nodes`
+
    .. attribute:: final_periapsis_altitude
 
       The periapsis altitude at a target body, in meters.
 
       :Attribute: Can be read or written
       :rtype: float
-      :Game Scenes: Flight
-
-   .. attribute:: error_message
-
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
-
-      :Attribute: Read-only, cannot be set
-      :rtype: str
       :Game Scenes: Flight
 
    .. attribute:: intercept_distance
@@ -566,21 +569,6 @@ OperationCourseCorrection
       :Attribute: Can be read or written
       :rtype: float
       :Game Scenes: Flight
-
-   .. method:: make_nodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :rtype: list(:class:`SpaceCenter.Node`)
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
 
 
 
@@ -592,28 +580,14 @@ OperationEccentricity
 
    Change the eccentricity.
 
-   .. attribute:: error_message
+   | Base class: :class:`TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
-      :rtype: str
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. method:: make_nodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :rtype: list(:class:`SpaceCenter.Node`)
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :class:`TimedOperation`: :attr:`~TimedOperation.time_selector`
+      * From :class:`Operation`: :attr:`~Operation.error_message`, :meth:`~Operation.make_nodes`
 
    .. attribute:: new_eccentricity
 
@@ -621,14 +595,6 @@ OperationEccentricity
 
       :Attribute: Can be read or written
       :rtype: float
-      :Game Scenes: Flight
-
-   .. attribute:: time_selector
-
-      The time of the maneuver.
-
-      :Attribute: Read-only, cannot be set
-      :rtype: :class:`TimeSelector`
       :Game Scenes: Flight
 
 
@@ -641,28 +607,14 @@ OperationEllipticize
 
    Change both the periapsis and the apoapsis.
 
-   .. attribute:: error_message
+   | Base class: :class:`TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
-      :rtype: str
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. method:: make_nodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :rtype: list(:class:`SpaceCenter.Node`)
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :class:`TimedOperation`: :attr:`~TimedOperation.time_selector`
+      * From :class:`Operation`: :attr:`~Operation.error_message`, :meth:`~Operation.make_nodes`
 
    .. attribute:: new_apoapsis
 
@@ -680,14 +632,6 @@ OperationEllipticize
       :rtype: float
       :Game Scenes: Flight
 
-   .. attribute:: time_selector
-
-      The time of the maneuver.
-
-      :Attribute: Read-only, cannot be set
-      :rtype: :class:`TimeSelector`
-      :Game Scenes: Flight
-
 
 
 OperationInclination
@@ -698,28 +642,14 @@ OperationInclination
 
    Change the inclination.
 
-   .. attribute:: error_message
+   | Base class: :class:`TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
-      :rtype: str
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. method:: make_nodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :rtype: list(:class:`SpaceCenter.Node`)
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :class:`TimedOperation`: :attr:`~TimedOperation.time_selector`
+      * From :class:`Operation`: :attr:`~Operation.error_message`, :meth:`~Operation.make_nodes`
 
    .. attribute:: new_inclination
 
@@ -727,14 +657,6 @@ OperationInclination
 
       :Attribute: Can be read or written
       :rtype: float
-      :Game Scenes: Flight
-
-   .. attribute:: time_selector
-
-      The time of the maneuver.
-
-      :Attribute: Read-only, cannot be set
-      :rtype: :class:`TimeSelector`
       :Game Scenes: Flight
 
 
@@ -747,28 +669,13 @@ OperationInterplanetaryTransfer
 
    Transfer to another planet.
 
-   .. attribute:: error_message
+   | Base class: :class:`Operation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
-      :rtype: str
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. method:: make_nodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :rtype: list(:class:`SpaceCenter.Node`)
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :class:`Operation`: :attr:`~Operation.error_message`, :meth:`~Operation.make_nodes`
 
    .. attribute:: wait_for_phase_angle
 
@@ -788,36 +695,14 @@ OperationKillRelVel
 
    Match velocities with the target.
 
-   .. attribute:: error_message
+   | Base class: :class:`TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
-      :rtype: str
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. method:: make_nodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :rtype: list(:class:`SpaceCenter.Node`)
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
-
-   .. attribute:: time_selector
-
-      The time of the maneuver.
-
-      :Attribute: Read-only, cannot be set
-      :rtype: :class:`TimeSelector`
-      :Game Scenes: Flight
+      * From :class:`TimedOperation`: :attr:`~TimedOperation.time_selector`
+      * From :class:`Operation`: :attr:`~Operation.error_message`, :meth:`~Operation.make_nodes`
 
 
 
@@ -829,13 +714,14 @@ OperationLambert
 
    Intercept the target at a chosen time.
 
-   .. attribute:: error_message
+   | Base class: :class:`TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
-      :rtype: str
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
+
+      * From :class:`TimedOperation`: :attr:`~TimedOperation.time_selector`
+      * From :class:`Operation`: :attr:`~Operation.error_message`, :meth:`~Operation.make_nodes`
 
    .. attribute:: intercept_interval
 
@@ -843,29 +729,6 @@ OperationLambert
 
       :Attribute: Can be read or written
       :rtype: float
-      :Game Scenes: Flight
-
-   .. method:: make_nodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :rtype: list(:class:`SpaceCenter.Node`)
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
-
-   .. attribute:: time_selector
-
-      The time of the maneuver.
-
-      :Attribute: Read-only, cannot be set
-      :rtype: :class:`TimeSelector`
       :Game Scenes: Flight
 
 
@@ -878,28 +741,14 @@ OperationLan
 
    Change the longitude of the ascending node.
 
-   .. attribute:: error_message
+   | Base class: :class:`TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
-      :rtype: str
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. method:: make_nodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :rtype: list(:class:`SpaceCenter.Node`)
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :class:`TimedOperation`: :attr:`~TimedOperation.time_selector`
+      * From :class:`Operation`: :attr:`~Operation.error_message`, :meth:`~Operation.make_nodes`
 
    .. attribute:: new_lan
 
@@ -915,14 +764,6 @@ OperationLan
          MechJeb holds this value in the target controller of each vessel, as the longitude of
          the position target. Setting it also moves the position target.
 
-   .. attribute:: time_selector
-
-      The time of the maneuver.
-
-      :Attribute: Read-only, cannot be set
-      :rtype: :class:`TimeSelector`
-      :Game Scenes: Flight
-
 
 
 OperationLongitude
@@ -933,28 +774,14 @@ OperationLongitude
 
    Change the surface longitude of the apsis.
 
-   .. attribute:: error_message
+   | Base class: :class:`TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
-      :rtype: str
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. method:: make_nodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :rtype: list(:class:`SpaceCenter.Node`)
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :class:`TimedOperation`: :attr:`~TimedOperation.time_selector`
+      * From :class:`Operation`: :attr:`~Operation.error_message`, :meth:`~Operation.make_nodes`
 
    .. attribute:: new_surface_longitude
 
@@ -970,14 +797,6 @@ OperationLongitude
          MechJeb holds this value in the target controller of each vessel, as the longitude of
          the position target. Setting it also moves the position target.
 
-   .. attribute:: time_selector
-
-      The time of the maneuver.
-
-      :Attribute: Read-only, cannot be set
-      :rtype: :class:`TimeSelector`
-      :Game Scenes: Flight
-
 
 
 OperationMoonReturn
@@ -988,28 +807,13 @@ OperationMoonReturn
 
    Return from a moon to the body it orbits.
 
-   .. attribute:: error_message
+   | Base class: :class:`Operation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
-      :rtype: str
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. method:: make_nodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :rtype: list(:class:`SpaceCenter.Node`)
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :class:`Operation`: :attr:`~Operation.error_message`, :meth:`~Operation.make_nodes`
 
    .. attribute:: moon_return_altitude
 
@@ -1029,28 +833,14 @@ OperationPeriapsis
 
    Change the periapsis.
 
-   .. attribute:: error_message
+   | Base class: :class:`TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
-      :rtype: str
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. method:: make_nodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :rtype: list(:class:`SpaceCenter.Node`)
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :class:`TimedOperation`: :attr:`~TimedOperation.time_selector`
+      * From :class:`Operation`: :attr:`~Operation.error_message`, :meth:`~Operation.make_nodes`
 
    .. attribute:: new_periapsis
 
@@ -1058,14 +848,6 @@ OperationPeriapsis
 
       :Attribute: Can be read or written
       :rtype: float
-      :Game Scenes: Flight
-
-   .. attribute:: time_selector
-
-      The time of the maneuver.
-
-      :Attribute: Read-only, cannot be set
-      :rtype: :class:`TimeSelector`
       :Game Scenes: Flight
 
 
@@ -1078,36 +860,14 @@ OperationPlane
 
    Match planes with the target.
 
-   .. attribute:: error_message
+   | Base class: :class:`TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
-      :rtype: str
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. method:: make_nodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :rtype: list(:class:`SpaceCenter.Node`)
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
-
-   .. attribute:: time_selector
-
-      The time of the maneuver.
-
-      :Attribute: Read-only, cannot be set
-      :rtype: :class:`TimeSelector`
-      :Game Scenes: Flight
+      * From :class:`TimedOperation`: :attr:`~TimedOperation.time_selector`
+      * From :class:`Operation`: :attr:`~Operation.error_message`, :meth:`~Operation.make_nodes`
 
 
 
@@ -1125,28 +885,14 @@ OperationResonantOrbit
       denominator to their number. A numerator one less than the denominator is the cheapest,
       though not the fastest. The two numbers must have no common factor.
 
-   .. attribute:: error_message
+   | Base class: :class:`TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
-      :rtype: str
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. method:: make_nodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :rtype: list(:class:`SpaceCenter.Node`)
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :class:`TimedOperation`: :attr:`~TimedOperation.time_selector`
+      * From :class:`Operation`: :attr:`~Operation.error_message`, :meth:`~Operation.make_nodes`
 
    .. attribute:: resonance_denominator
 
@@ -1164,14 +910,6 @@ OperationResonantOrbit
       :rtype: int
       :Game Scenes: Flight
 
-   .. attribute:: time_selector
-
-      The time of the maneuver.
-
-      :Attribute: Read-only, cannot be set
-      :rtype: :class:`TimeSelector`
-      :Game Scenes: Flight
-
 
 
 OperationSemiMajor
@@ -1182,28 +920,14 @@ OperationSemiMajor
 
    Change the semi-major axis.
 
-   .. attribute:: error_message
+   | Base class: :class:`TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
-      :rtype: str
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. method:: make_nodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :rtype: list(:class:`SpaceCenter.Node`)
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :class:`TimedOperation`: :attr:`~TimedOperation.time_selector`
+      * From :class:`Operation`: :attr:`~Operation.error_message`, :meth:`~Operation.make_nodes`
 
    .. attribute:: new_semi_major_axis
 
@@ -1211,14 +935,6 @@ OperationSemiMajor
 
       :Attribute: Can be read or written
       :rtype: float
-      :Game Scenes: Flight
-
-   .. attribute:: time_selector
-
-      The time of the maneuver.
-
-      :Attribute: Read-only, cannot be set
-      :rtype: :class:`TimeSelector`
       :Game Scenes: Flight
 
 
@@ -1237,28 +953,14 @@ OperationTransfer
       Despite the name, the transfer is often uni-impulsive. It happens at the selected time,
       or at the optimum time.
 
-   .. attribute:: error_message
+   | Base class: :class:`TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
-      :rtype: str
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. method:: make_nodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :rtype: list(:class:`SpaceCenter.Node`)
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :class:`TimedOperation`: :attr:`~TimedOperation.time_selector`
+      * From :class:`Operation`: :attr:`~Operation.error_message`, :meth:`~Operation.make_nodes`
 
    .. attribute:: capture
 
@@ -1309,12 +1011,4 @@ OperationTransfer
 
       :Attribute: Can be read or written
       :rtype: bool
-      :Game Scenes: Flight
-
-   .. attribute:: time_selector
-
-      The time of the maneuver.
-
-      :Attribute: Read-only, cannot be set
-      :rtype: :class:`TimeSelector`
       :Game Scenes: Flight

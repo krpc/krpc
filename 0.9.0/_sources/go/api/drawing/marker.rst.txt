@@ -1,0 +1,40 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: drawing
+   :no-index:
+
+Marker
+======
+
+
+.. go:type:: Marker
+
+   The base class of map markers and navball markers.
+
+   | Base class: :go:type:`~drawing.Drawable`
+   | Derived classes: :go:type:`~drawing.MapMarker`, :go:type:`~drawing.NavballMarker`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~drawing.Drawable`: :go:meth:`Visible <drawing.Drawable.Visible>`, :go:meth:`SetVisible <drawing.Drawable.SetVisible>`, :go:meth:`Color <drawing.Drawable.Color>`, :go:meth:`SetColor <drawing.Drawable.SetColor>`, :go:meth:`Material <drawing.Drawable.Material>`, :go:meth:`SetMaterial <drawing.Drawable.SetMaterial>`, :go:meth:`Remove <drawing.Drawable.Remove>`
+
+   .. go:method:: ReferenceFrame(ctx context.Context) (spacecenter.ReferenceFrame, error)
+                  SetReferenceFrame(ctx context.Context, value spacecenter.ReferenceFrame) error
+
+      The reference frame that the position or direction of the marker is in.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~spacecenter.ReferenceFrame`
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. go:method:: Image(ctx context.Context) (Image, error)
+                  SetImage(ctx context.Context, value Image) error
+
+      The image that the marker is drawn with in place of its icon, or null to draw the
+      icon.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~drawing.Image`
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph

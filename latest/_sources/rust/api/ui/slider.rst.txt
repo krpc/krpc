@@ -1,0 +1,48 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::ui
+
+Slider
+======
+
+
+.. rust:struct:: Slider
+
+   A control for choosing a number by dragging a handle along a track.
+   Added to a :rust:struct:`~krpc::ui::Canvas` or a :rust:struct:`~krpc::ui::Panel`.
+
+   | Base class: :rust:struct:`~krpc::ui::InputControl`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::ui::InputControl`: :rust:fn:`changed <krpc::ui::InputControl::changed>`, :rust:fn:`set_changed <krpc::ui::InputControl::set_changed>`
+      * From :rust:struct:`~krpc::ui::Control`: :rust:fn:`interactable <krpc::ui::Control::interactable>`, :rust:fn:`set_interactable <krpc::ui::Control::set_interactable>`, :rust:fn:`color <krpc::ui::Control::color>`, :rust:fn:`set_color <krpc::ui::Control::set_color>`, :rust:fn:`tooltip <krpc::ui::Control::tooltip>`, :rust:fn:`set_tooltip <krpc::ui::Control::set_tooltip>`
+      * From :rust:struct:`~krpc::ui::Object`: :rust:fn:`rect_transform <krpc::ui::Object::rect_transform>`, :rust:fn:`layout_element <krpc::ui::Object::layout_element>`, :rust:fn:`visible <krpc::ui::Object::visible>`, :rust:fn:`set_visible <krpc::ui::Object::set_visible>`, :rust:fn:`remove <krpc::ui::Object::remove>`
+
+   .. rust:fn:: value(&self) -> krpc::Result<f32>
+              set_value(&self, value: f32) -> krpc::Result<()>
+
+      The value of the slider, between :rust:fn:`~krpc::ui::Slider::min` and :rust:fn:`~krpc::ui::Slider::max`.
+      Setting a value outside the range is refused.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: min(&self) -> krpc::Result<f32>
+              set_min(&self, value: f32) -> krpc::Result<()>
+
+      The value at the low end of the slider, which is its left hand end, or the
+      bottom of a vertical slider. Must not be greater than :rust:fn:`~krpc::ui::Slider::max`.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: max(&self) -> krpc::Result<f32>
+              set_max(&self, value: f32) -> krpc::Result<()>
+
+      The value at the high end of the slider, which is its right hand end, or the
+      top of a vertical slider. Must not be less than :rust:fn:`~krpc::ui::Slider::min`.
+
+      :Property: Can be read or written

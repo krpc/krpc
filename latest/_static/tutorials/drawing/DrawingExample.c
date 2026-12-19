@@ -24,7 +24,7 @@ int main() {
   krpc_SpaceCenter_Bodies(conn, &bodies);
   krpc_SpaceCenter_CelestialBody_t kerbin;
   for (size_t i = 0; i < bodies.size; i++)
-    if (!strcmp(bodies.entries[i].key, "Kerbin"))
+    if (!strcmp(bodies.entries[i].key.data, "Kerbin"))
       kerbin = bodies.entries[i].value;
   krpc_SpaceCenter_ReferenceFrame_t kerbin_ref;
   krpc_SpaceCenter_CelestialBody_ReferenceFrame(conn, &kerbin_ref, kerbin);
@@ -43,15 +43,15 @@ int main() {
   krpc_StdLib_ColorRGB_t green = {0, 1, 0};
   krpc_Drawing_OrbitPath_set_Color(conn, path, &green);
   krpc_Drawing_OrbitPath_set_Dashed(conn, path, true);
-  krpc_Drawing_OrbitPath_set_Label(conn, path, "Target orbit");
+  krpc_Drawing_OrbitPath_set_Label(conn, path, KRPC_STR("Target orbit"));
 
   // Mark the north pole in the map view, with the game's flag icon
   krpc_tuple_double_double_double_t site;
   krpc_SpaceCenter_CelestialBody_SurfacePosition(conn, &site, kerbin, 90, 0,
                                                  kerbin_ref);
   krpc_Drawing_AddMapMarker(conn, NULL, &site, kerbin_ref,
-                            KRPC_DRAWING_MAPMARKERICON_FLAG, "North pole",
-                            true);
+                            KRPC_DRAWING_MAPMARKERICON_FLAG,
+                            KRPC_STR("North pole"), true);
 
   // Draw a yellow arrow from the vessel, pointing prograde
   krpc_SpaceCenter_ReferenceFrame_t orbital_ref;
@@ -72,7 +72,7 @@ int main() {
     krpc_SpaceCenter_Orbit_Speed(conn, &speed, vessel_orbit);
     char label[32];
     snprintf(label, sizeof(label), "%d m/s", (int)speed);
-    krpc_Drawing_Line_set_Label(conn, arrow, label);
+    krpc_Drawing_Line_set_Label(conn, arrow, krpc_string_from_cstr(label));
     sleep(1);
   }
 }

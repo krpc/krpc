@@ -11,14 +11,13 @@ AircraftAutopilot
 
    The Aircraft Autopilot window, which holds a heading, altitude, vertical speed, roll and speed.
 
-   .. method:: getEnabled()
-               setEnabled(value)
+   | Base class: :class:`MechJeb.ComputerModule`
 
-      Whether the module is enabled.
+   .. container:: inherited-members
 
-      :Property: Can be read or written
-      :rtype: ``boolean``
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
+
+      * From :class:`MechJeb.ComputerModule`: :meth:`getEnabled <MechJeb.ComputerModule.getEnabled>`, :meth:`setEnabled <MechJeb.ComputerModule.setEnabled>`
 
    .. method:: getAltitudeHoldEnabled()
                setAltitudeHoldEnabled(value)

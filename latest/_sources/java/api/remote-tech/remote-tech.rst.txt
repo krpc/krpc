@@ -36,3 +36,4 @@ Service
       Get a communications object, representing the communication capability of a particular vessel.
 
       :param SpaceCenter.Vessel vessel:
+      :Game Scenes: Space Center, Flight, Tracking Station

@@ -53,13 +53,13 @@ Autostaging
 
    The autostaging settings, which the Utilities and Ascent Settings windows show.
 
-   .. attribute:: enabled
+   | Base class: :class:`ComputerModule`
 
-      Whether the module is enabled.
+   .. container:: inherited-members
 
-      :Attribute: Can be read or written
-      :rtype: bool
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
+
+      * From :class:`ComputerModule`: :attr:`~ComputerModule.enabled`
 
    .. attribute:: autostaging_once
 

@@ -194,7 +194,7 @@ assembled and run.
 
          The object is given by its object identifier.
 
-   .. function:: static Expression call(krpc::Connection& connection, krpc::schema::ProcedureCall call)
+   .. function:: static Expression call(krpc::Connection& connection, krpc::Procedure call)
 
       An RPC call.
 
@@ -211,7 +211,7 @@ assembled and run.
          evaluated for its effects, as a statement in a :func:`Expression::block`. A collection the
          procedure returns is copied, as a client would receive it.
 
-   .. function:: static Expression call_with_arguments(krpc::Connection& connection, krpc::schema::ProcedureCall call, std::map<int32_t, Expression> args)
+   .. function:: static Expression call_with_arguments(krpc::Connection& connection, krpc::Procedure call, std::map<int32_t, Expression> args)
 
       An RPC call, with its arguments computed by expressions.
 
@@ -536,7 +536,26 @@ assembled and run.
 
       .. note::
 
-         A tuple or collection is cast element by element.
+         A tuple or collection is cast element by element, and each object in it to its own
+         class or a base class. A single object cast to a class derived from its class throws
+         an exception when the function runs, unless it is an object of that class or of a class
+         derived from it.
+
+   .. function:: static Expression is_instance(krpc::Connection& connection, Expression value, Type type)
+
+      Whether a value is an object of a class, or of a class derived from it.
+
+      :Parameters:
+
+       * **value** -- The value.
+       * **type** -- The class.
+
+   
+
+      .. note::
+
+         A null value is not. Throws an exception if the value is not an object, or if no object
+         of its class can be an object of the given class.
 
    .. function:: static Expression parameter(krpc::Connection& connection, std::string name, Type type)
 
@@ -634,6 +653,7 @@ assembled and run.
 
       :returns: A state variable.
    
+      :Streamable: No
 
       .. note::
 
@@ -785,6 +805,37 @@ assembled and run.
 
 
    
+
+   .. function:: static Expression wait_ticks(krpc::Connection& connection, Expression ticks)
+
+      A statement that waits for the given number of ticks.
+
+      :Parameters:
+
+       * **ticks** -- The number of ticks, an integer.
+
+   
+
+      .. note::
+
+         A paused update does not count. Throws an exception if the number of ticks is
+         negative.
+
+   .. function:: static Expression wait_until(krpc::Connection& connection, Expression condition, Expression timeout_ticks)
+
+      A statement that waits until a condition holds.
+
+      :Parameters:
+
+       * **condition** -- The boolean condition, evaluated at once and then in each update. It cannot itself wait.
+       * **timeout_ticks** -- The number of ticks to wait before failing, an integer, or 0 for no timeout.
+
+   
+
+      .. note::
+
+         The timeout is evaluated once, when the wait starts. Throws an exception if the
+         condition has not held within the timeout.
 
    .. function:: static Expression throw_(krpc::Connection& connection, std::string service, std::string name, Expression message)
 
@@ -2149,6 +2200,16 @@ assembled and run.
    .. enumerator:: struct_
 
       A structure defined by a service.
+
+
+   .. enumerator:: event
+
+      An event.
+
+
+   .. enumerator:: procedure_call
+
+      A call of a procedure.
 
 
    .. enumerator:: tuple

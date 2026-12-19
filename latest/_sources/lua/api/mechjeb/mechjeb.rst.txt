@@ -134,6 +134,22 @@ This service provides functionality to interact with MechJeb 2.
 
 
 
+.. attribute:: stage_stats: MechJeb.StageStats
+
+   The delta-v, burn time, thrust and mass of the vessel's stages.
+
+   :Attribute: Read-only, cannot be set
+
+   :Multi-Tick: May take more than one game update to complete.
+
+   .. note::
+
+      Waits for a simulation that starts after the call, so the result includes any change
+      made before it, such as staging. MechJeb starts a simulation at most every 0.1 seconds.
+
+
+
+
 .. attribute:: target_controller: MechJeb.TargetController
 
    The target controller, which holds MechJeb's target.
@@ -157,13 +173,3 @@ This service provides functionality to interact with MechJeb 2.
    The Utilities window.
 
    :Attribute: Read-only, cannot be set
-
-
-
-
-
-.. class:: MJServiceException
-
-   A general error in the service.
-
-   Raised as a :class:`krpc.ServerError` whose ``service`` and ``name`` are ``'MechJeb'`` and ``'MJServiceException'``.

@@ -71,7 +71,7 @@ TargetController
 
       :Game Scenes: Flight
 
-   .. function:: krpc_error_t krpc_MechJeb_TargetController_SetDirectionTarget(krpc_connection_t connection, krpc_MechJeb_TargetController_t instance, const char * name)
+   .. function:: krpc_error_t krpc_MechJeb_TargetController_SetDirectionTarget(krpc_connection_t connection, krpc_MechJeb_TargetController_t instance, krpc_string_t name)
 
       Set the target to a direction.
 

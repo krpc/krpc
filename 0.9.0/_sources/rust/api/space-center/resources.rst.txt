@@ -1,0 +1,234 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::space_center
+
+Resources
+=========
+
+
+.. rust:struct:: Resources
+
+   Represents the collection of resources stored in a vessel, stage or part.
+   Created by calling :rust:fn:`~krpc::space_center::Vessel::resources`,
+   :rust:fn:`~krpc::space_center::Stage::resources`, :rust:fn:`~krpc::space_center::EditorVessel::resources`
+   or :rust:fn:`~krpc::space_center::Part::resources`.
+
+   .. rust:fn:: all(&self) -> krpc::Result<Vec<Resource>>
+
+      All the individual resources that can be stored.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+   .. rust:fn:: with_resource(&self, name: &str) -> krpc::Result<Vec<Resource>>
+
+      All the individual resources with the given name that can be stored.
+
+      :param name:
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+   .. rust:fn:: names(&self) -> krpc::Result<Vec<String>>
+
+      A list of resource names that can be stored.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+   .. rust:fn:: has_resource(&self, name: &str) -> krpc::Result<bool>
+
+      Check whether the named resource can be stored.
+
+      :param name: The name of the resource.
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+   .. rust:fn:: amount(&self, name: &str) -> krpc::Result<f32>
+
+      Returns the amount of a resource that is currently stored.
+
+      :param name: The name of the resource.
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+   .. rust:fn:: max(&self, name: &str) -> krpc::Result<f32>
+
+      Returns the amount of a resource that can be stored.
+
+      :param name: The name of the resource.
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+   .. rust:fn:: density(connection: &krpc::Connection, name: &str) -> krpc::Result<f32>
+
+      Returns the density of a resource, in :math:`\mathrm{kg/l}`.
+
+      :param name: The name of the resource.
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+   .. rust:fn:: flow_mode(connection: &krpc::Connection, name: &str) -> krpc::Result<ResourceFlowMode>
+
+      Returns the flow mode of a resource.
+
+      :param name: The name of the resource.
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+   .. rust:fn:: enabled(&self) -> krpc::Result<bool>
+              set_enabled(&self, value: bool) -> krpc::Result<()>
+
+      Whether use of all the resources are enabled.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+
+      .. note::
+
+         This is ``true`` if all of the resources are enabled.
+         If any of the resources are not enabled, this is ``false``.
+
+
+
+.. rust:struct:: Resource
+
+   An individual resource stored within a part.
+   Created using methods in the :rust:struct:`~krpc::space_center::Resources` class.
+
+   .. rust:fn:: name(&self) -> krpc::Result<String>
+
+      The name of the resource.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+   .. rust:fn:: part(&self) -> krpc::Result<Part>
+
+      The part containing the resource.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+   .. rust:fn:: amount(&self) -> krpc::Result<f32>
+
+      The amount of the resource that is currently stored in the part.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+   .. rust:fn:: max(&self) -> krpc::Result<f32>
+
+      The total amount of the resource that can be stored in the part.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+   .. rust:fn:: density(&self) -> krpc::Result<f32>
+
+      The density of the resource, in :math:`\mathrm{kg/l}`.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+   .. rust:fn:: flow_mode(&self) -> krpc::Result<ResourceFlowMode>
+
+      The flow mode of the resource.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+   .. rust:fn:: enabled(&self) -> krpc::Result<bool>
+              set_enabled(&self, value: bool) -> krpc::Result<()>
+
+      Whether use of this resource is enabled.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+
+
+.. rust:struct:: ResourceTransfer
+
+   Transfer resources between parts.
+
+   .. rust:fn:: start(connection: &krpc::Connection, from_part: &Part, to_part: &Part, resource: &str, max_amount: f32) -> krpc::Result<ResourceTransfer>
+
+      Start transferring a resource transfer between a pair of parts. The transfer will move
+      at most *max_amount* units of the resource, depending on how much of
+      the resource is available in the source part and how much storage is available in the
+      destination part.
+      Use :rust:fn:`~krpc::space_center::ResourceTransfer::complete` to check if the transfer is complete.
+      Use :rust:fn:`~krpc::space_center::ResourceTransfer::amount` to see how much of the resource has been transferred.
+
+      :param from_part: The part to transfer to.
+      :param to_part: The part to transfer from.
+      :param resource: The name of the resource to transfer.
+      :param max_amount: The maximum amount of resource to transfer.
+   
+
+      .. note::
+
+         Use :rust:fn:`~krpc::space_center::ResourceTransfer::cancel` to stop the transfer before it finishes; a canceled
+         transfer is marked as complete. Use :rust:fn:`~krpc::space_center::ResourceTransfer::remove` to release the memory
+         the server holds for a transfer that is done with. A transfer is stopped and
+         removed if the client that started it disconnects, or if the flight it runs in
+         is left.
+
+   .. rust:fn:: cancel(&self) -> krpc::Result<()>
+
+      Cancel the transfer. No more of the resource is moved and
+      :rust:fn:`~krpc::space_center::ResourceTransfer::complete` becomes true.
+
+   
+
+   .. rust:fn:: remove(&self) -> krpc::Result<()>
+
+      Remove the transfer, releasing the memory the server holds for it. The
+      transfer is canceled if it has not finished.
+
+   
+
+      .. note::
+
+         Any further use of this object throws an exception. A transfer that is left is
+         held until the parts it runs between are gone, the flight it runs in is left,
+         or the client that started it disconnects, whichever comes first; the first of
+         those may be the rest of the flight away.
+
+   .. rust:fn:: amount(&self) -> krpc::Result<f32>
+
+      The amount of the resource that has been transferred.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: complete(&self) -> krpc::Result<bool>
+
+      Whether the transfer has completed. Also becomes true if the transfer is
+      canceled by calling :rust:fn:`~krpc::space_center::ResourceTransfer::cancel`.
+
+      :Property: Read-only, cannot be set
+   
+
+
+
+.. rust:enum:: ResourceFlowMode
+
+   The way in which a resource flows between parts. See :rust:fn:`~krpc::space_center::Resources::flow_mode`.
+
+
+   .. rust:variant:: Vessel
+
+      The resource flows to any part in the vessel. For example, electric charge.
+
+
+   .. rust:variant:: Stage
+
+      The resource flows from parts in the first stage, followed by the second,
+      and so on. For example, mono-propellant.
+
+
+   .. rust:variant:: Adjacent
+
+      The resource flows between adjacent parts within the vessel. For example,
+      liquid fuel or oxidizer.
+
+
+   .. rust:variant:: None
+
+      The resource does not flow. For example, solid fuel.

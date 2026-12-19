@@ -45,11 +45,13 @@ Autostaging
 
    The autostaging settings, which the Utilities and Ascent Settings windows show.
 
-   .. attribute:: enabled: boolean
+   | Base class: :class:`MechJeb.ComputerModule`
 
-      Whether the module is enabled.
+   .. container:: inherited-members
 
-      :Attribute: Can be read or written
+      .. rubric:: Inherited Members
+
+      * From :class:`MechJeb.ComputerModule`: :attr:`enabled <MechJeb.ComputerModule.enabled>`
 
    .. attribute:: autostaging_once: boolean
 

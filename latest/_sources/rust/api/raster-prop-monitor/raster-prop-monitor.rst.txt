@@ -1,0 +1,111 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::raster_prop_monitor
+
+Service
+=======
+
+
+.. rust:struct:: RasterPropMonitor
+
+   This service provides the IVA screens, variables and external cameras of
+   `Raster Prop Monitor <https://github.com/FirstPersonKSP/RasterPropMonitor>`_.
+
+   Made with ``RasterPropMonitor::new(&conn)``. A member also has a ``_call`` form, for
+   :ref:`async code <rust-client-async>` and :ref:`streams <rust-client-streams>`, and a
+   ``_call_template`` form for :ref:`server side functions <rust-client-functions>`.
+
+   .. note::
+
+      A persistent variable is a number a script and the props share: a prop shows it, and a
+      switch or numeric input sets it. Raster Prop Monitor updates the variables that depend
+      on the vessel only for the active vessel.
+
+   .. rust:fn:: available(&self) -> krpc::Result<bool>
+
+      Whether Raster Prop Monitor is installed.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: computer(&self, part: &krpc::space_center::Part) -> krpc::Result<Computer>
+
+      The computer of a part.
+      Throws an exception if the part has no Raster Prop Monitor computer.
+
+      :param part: The part.
+      :Game Scenes: Flight
+
+   .. rust:fn:: computers(&self, vessel: &krpc::space_center::Vessel) -> krpc::Result<Vec<Computer>>
+
+      The computers of the parts of a vessel.
+
+      :param vessel: The vessel.
+      :Game Scenes: Flight
+
+   .. rust:fn:: global_persistent_variable(&self, vessel: &krpc::space_center::Vessel, name: &str) -> krpc::Result<Option<f64>>
+
+      The value of a persistent variable of a vessel, or ``None`` if it is not set.
+      Throws an exception if the vessel has no Raster Prop Monitor computer.
+
+      :param vessel: The vessel.
+      :param name: The name of the variable, without the ``PERSISTENT_`` prefix.
+      :Game Scenes: Flight
+
+   .. rust:fn:: set_global_persistent_variable(&self, vessel: &krpc::space_center::Vessel, name: &str, value: f64) -> krpc::Result<()>
+
+      Set a persistent variable of a vessel. The props that show it update.
+      Throws an exception if the vessel has no Raster Prop Monitor computer.
+
+      :param vessel: The vessel.
+      :param name: The name of the variable, without the ``PERSISTENT_`` prefix.
+      :param value: The value.
+      :Game Scenes: Flight
+
+   .. rust:fn:: remove_global_persistent_variable(&self, vessel: &krpc::space_center::Vessel, name: &str) -> krpc::Result<()>
+
+      Remove a persistent variable of a vessel. The props that show it update.
+      Throws an exception if the vessel has no Raster Prop Monitor computer.
+
+      :param vessel: The vessel.
+      :param name: The name of the variable, without the ``PERSISTENT_`` prefix.
+      :Game Scenes: Flight
+
+   .. rust:fn:: global_persistent_variable_changed(&self, vessel: &krpc::space_center::Vessel, name: &str) -> krpc::Result<krpc::Event>
+
+      An event that fires when :rust:fn:`~krpc::raster_prop_monitor::RasterPropMonitor::global_persistent_variable` changes.
+      The event lasts until it is removed.
+      Throws an exception if the vessel has no Raster Prop Monitor computer.
+
+      :param vessel: The vessel.
+      :param name: The name of the variable, without the ``PERSISTENT_`` prefix.
+      :Game Scenes: Flight
+
+   .. rust:fn:: monitors(&self, vessel: &krpc::space_center::Vessel) -> krpc::Result<Vec<Monitor>>
+
+      The monitors in the IVAs of a vessel's parts.
+      Throws an exception if the vessel is not the active vessel.
+
+      :param vessel: The active vessel.
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         KSP builds IVAs only for the active vessel.
+
+   .. rust:fn:: display(&self, vessel: &krpc::space_center::Vessel, name: &str) -> krpc::Result<Display>
+
+      The display of a vessel with the given name, which every page whose
+      ``KRPCDisplay`` handler names it shows.
+
+      :param vessel: The vessel.
+      :param name: The name of the display.
+      :Game Scenes: Flight
+
+   .. rust:fn:: cameras(&self, vessel: &krpc::space_center::Vessel) -> krpc::Result<Vec<ExternalCamera>>
+
+      The external cameras on a vessel's parts.
+
+      :param vessel: The vessel.
+      :Game Scenes: Flight

@@ -1,0 +1,179 @@
+.. default-domain:: cs
+.. highlight:: csharp
+.. namespace:: KRPC.Client.Services.UI
+
+Text
+====
+
+
+.. class:: Text
+
+   A text label.
+   Added to a :type:`Canvas` or a :type:`Panel`.
+
+   | Base class: :type:`Object`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :type:`Object`: :prop:`RectTransform <Object.RectTransform>`, :prop:`LayoutElement <Object.LayoutElement>`, :prop:`Visible <Object.Visible>`, :meth:`Remove <Object.Remove>`
+
+   .. property:: string Content { get; set; }
+
+      The text string
+
+   
+
+   .. property:: bool WordWrap { get; set; }
+
+      Whether the text wraps onto further lines when it is wider than the space it
+      has. Text that does not wrap carries on past the edge, and its preferred size
+      is that of a single line, so a changing value leaves a layout in place.
+
+   
+
+   .. property:: string Font { get; set; }
+
+      Name of the font
+
+   
+
+      .. note::
+
+         Empty if the game provided no font to draw the text with, in which case it is
+         not drawn. See :prop:`Text.AvailableFonts` for the names that can be set.
+
+   .. property:: System.Collections.Generic.IList<string> AvailableFonts { get; }
+
+      A list of all available fonts.
+
+   
+
+   .. property:: int Size { get; set; }
+
+      Font size.
+
+   
+
+   .. property:: FontStyle Style { get; set; }
+
+      Font style.
+
+   
+
+   .. property:: StdLib.ColorRGBA Color { get; set; }
+
+      The color the text is drawn in.
+
+   
+
+   .. property:: TextAnchor Alignment { get; set; }
+
+      Alignment.
+
+   
+
+   .. property:: float LineSpacing { get; set; }
+
+      Line spacing.
+
+   
+
+
+
+.. enum:: FontStyle
+
+   Font style.
+
+
+   .. enumerator:: Normal
+
+      Normal.
+
+
+   .. enumerator:: Bold
+
+      Bold.
+
+
+   .. enumerator:: Italic
+
+      Italic.
+
+
+   .. enumerator:: BoldAndItalic
+
+      Bold and italic.
+
+
+
+.. enum:: TextAlignment
+
+   Text alignment.
+
+
+   .. enumerator:: Left
+
+      Left aligned.
+
+
+   .. enumerator:: Right
+
+      Right aligned.
+
+
+   .. enumerator:: Center
+
+      Center aligned.
+
+
+
+.. enum:: TextAnchor
+
+   Text alignment.
+
+
+   .. enumerator:: LowerCenter
+
+      Lower center.
+
+
+   .. enumerator:: LowerLeft
+
+      Lower left.
+
+
+   .. enumerator:: LowerRight
+
+      Lower right.
+
+
+   .. enumerator:: MiddleCenter
+
+      Middle center.
+
+
+   .. enumerator:: MiddleLeft
+
+      Middle left.
+
+
+   .. enumerator:: MiddleRight
+
+      Middle right.
+
+
+   .. enumerator:: UpperCenter
+
+      Upper center.
+
+
+   .. enumerator:: UpperLeft
+
+      Upper left.
+
+
+   .. enumerator:: UpperRight
+
+      Upper right.

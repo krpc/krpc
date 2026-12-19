@@ -23,8 +23,23 @@ Each stream is separate. Streaming the same call twice runs it twice, and two cl
 a stream.
 
 The first value of a new stream arrives in the tick the stream is created, just after the response
-that creates it. A call that takes several ticks to finish, such as ``SpaceCenter.WarpTo``, gives
-its stream no value until it finishes.
+that creates it. A call that takes several ticks to finish, such as the delta-v of a stage just
+after staging, gives its stream a value once it finishes. The stream then makes the call again. A
+stream of a call that acts on the game, such as ``SpaceCenter.WarpTo``, repeats the action.
+
+.. _streams-what-can-be-streamed:
+
+What Can Be Streamed
+--------------------
+
+A stream can call a procedure, a method or a property. The API reference marks each one that a
+stream cannot call as *Streamable: No*. These are the calls whose repeats would break the game,
+such as :meth:`KRPC.hold_tick` and :meth:`SpaceCenter.load`, and the procedures that return an
+event, as each run would create another event.
+
+Adding a stream of one of these fails with an error. A :ref:`server side function
+<server-side-functions>` can call them, so a stream of a function, or an event, can run them on
+every tick.
 
 Limiting the Rate
 -----------------
@@ -78,6 +93,22 @@ it on every tick. This example updates a stream ten times a second:
 
       .. literalinclude:: /scripts/user-guide/streams-and-events/StreamRate.js
          :language: javascript
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/user-guide/streams-and-events/StreamRate.go
+         :language: go
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/user-guide/streams-and-events/StreamRate.rs
+         :language: rust
          :start-after: [docs]
          :end-before: [/docs]
          :dedent:
@@ -156,6 +187,22 @@ for a moment only, which a loop of calls can miss. This example waits for the ve
          :end-before: [/docs]
          :dedent:
 
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/user-guide/streams-and-events/Event.go
+         :language: go
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/user-guide/streams-and-events/Event.rs
+         :language: rust
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
 An event fires when its condition becomes true. It fires again each time the condition becomes
 true after being false, so a condition that stays true fires once. On the server, an event is a
 stream with a boolean value, and it is updated and removed in the same way.
@@ -188,4 +235,4 @@ server sends their updates once the hold ends, so waiting for a stream or an eve
 waits until the hold times out.
 
 While the game is paused, the server keeps running calls and updating streams. The *Pause the
-server when the game pauses* setting stops both until the game resumes.
+server with the game* setting stops both until the game resumes.

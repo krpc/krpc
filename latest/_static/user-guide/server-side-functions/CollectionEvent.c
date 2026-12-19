@@ -19,7 +19,8 @@ int main() {
   krpc_KRPC_Type_ClassTypeById(conn, &engine_type,
                                KRPC_CLASS_SPACECENTER_ENGINE);
   krpc_KRPC_Expression_t engine;
-  krpc_KRPC_Expression_Parameter(conn, &engine, "engine", engine_type);
+  krpc_KRPC_Expression_Parameter(conn, &engine, KRPC_STR("engine"),
+                                 engine_type);
 
   krpc_schema_ProcedureCall has_fuel;
   krpc_SpaceCenter_Engine_HasFuel_call_template(&has_fuel);
@@ -47,7 +48,7 @@ int main() {
   bool any_out_of_fuel;
   pb_istream_t stream = pb_istream_from_buffer(data.data, data.size);
   krpc_decode_bool(&stream, &any_out_of_fuel);
-  KRPC_FREE_BYTES(data);
+  krpc_free_bytes(&data);
   if (any_out_of_fuel) printf("An engine has run out of fuel\n");
 
   krpc_disconnect(conn);

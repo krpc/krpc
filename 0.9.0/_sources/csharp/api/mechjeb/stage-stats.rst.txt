@@ -1,0 +1,117 @@
+.. default-domain:: cs
+.. highlight:: csharp
+.. namespace:: KRPC.Client.Services.MechJeb
+
+StageStats
+==========
+
+
+.. struct:: StageStats
+
+   The stages of the vessel, from MechJeb's fuel flow simulation.
+
+   .. note::
+
+      Each list is in ascending stage order, so the last segment is the next to burn. The two
+      lists can split a stage differently.
+
+   .. function:: StageStats(double ut, System.Collections.Generic.IList<StageSegment> vacuum, System.Collections.Generic.IList<StageSegment> atmosphere)
+
+      Construct a StageStats from the values of its fields.
+
+
+   .. property:: double UT { get; }
+
+      The universal time the simulation started at, in seconds.
+
+   .. property:: System.Collections.Generic.IList<StageSegment> Vacuum { get; }
+
+      The segments in a vacuum.
+
+   .. property:: System.Collections.Generic.IList<StageSegment> Atmosphere { get; }
+
+      The segments in the atmosphere that MechJeb's delta-v window sets, by default that
+      at the vessel's altitude.
+
+
+StageSegment
+------------
+
+
+.. struct:: StageSegment
+
+   A segment of a stage, over which the same engines burn.
+
+   .. note::
+
+      MechJeb splits a stage where its thrust changes, such as when some of its engines run
+      out of fuel.
+
+   .. function:: StageSegment(int stage, double startTime, double burnTime, double deltaV, double specificImpulse, double thrust, double spoolUpTime, double startMass, double endMass, double stagedMass, double rcsStartDeltaV, double rcsEndDeltaV, double rcsSpecificImpulse, double rcsThrust, double rcsBurnTime, double rcsPropellantMass)
+
+      Construct a StageSegment from the values of its fields.
+
+
+   .. property:: int Stage { get; }
+
+      The number of the stage the segment is part of.
+
+   .. property:: double StartTime { get; }
+
+      The total burn time of the segments before this one, in seconds.
+
+   .. property:: double BurnTime { get; }
+
+      The burn time of the segment at full throttle, in seconds.
+
+   .. property:: double DeltaV { get; }
+
+      The delta-v of the segment, in :math:`\mathrm{m/s}`.
+
+   .. property:: double SpecificImpulse { get; }
+
+      The specific impulse of the segment, in seconds.
+
+   .. property:: double Thrust { get; }
+
+      The thrust of the segment at full throttle, in Newtons.
+
+   .. property:: double SpoolUpTime { get; }
+
+      The time the engines take to reach full thrust, in seconds.
+
+   .. property:: double StartMass { get; }
+
+      The mass of the vessel at the start of the segment, in kilograms.
+
+   .. property:: double EndMass { get; }
+
+      The mass of the vessel at the end of the segment, in kilograms.
+
+   .. property:: double StagedMass { get; }
+
+      The mass the vessel drops just before the segment, in kilograms.
+
+   .. property:: double RCSStartDeltaV { get; }
+
+      The RCS delta-v at the start of the segment, in :math:`\mathrm{m/s}`.
+
+   .. property:: double RCSEndDeltaV { get; }
+
+      The RCS delta-v at the end of the segment, in :math:`\mathrm{m/s}`.
+
+   .. property:: double RCSSpecificImpulse { get; }
+
+      The specific impulse of the RCS thrusters, in seconds.
+
+   .. property:: double RCSThrust { get; }
+
+      The thrust of the RCS thrusters, in Newtons.
+
+   .. property:: double RCSBurnTime { get; }
+
+      The burn time of the RCS thrusters, in seconds.
+
+   .. property:: double RCSPropellantMass { get; }
+
+      The mass of the propellant available to the RCS thrusters, in kilograms.

@@ -66,6 +66,8 @@ Display
 
       :Game Scenes: Flight
 
+      :Streamable: No
+
    .. function:: krpc::Event button_released(int32_t id)
 
       An event that fires when a monitor showing the display has a button released.
@@ -76,3 +78,5 @@ Display
        * **id** -- The button's index in :func:`Monitor::buttons`.
 
       :Game Scenes: Flight
+
+      :Streamable: No

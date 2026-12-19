@@ -1,0 +1,53 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::scan_sat
+
+Map
+===
+
+
+.. rust:enum:: MapType
+
+   The type of a map. See :rust:fn:`~krpc::scan_sat::ScanSat::map`.
+
+
+   .. rust:variant:: Altimetry
+
+      Terrain height, from the altimetry scans.
+
+
+   .. rust:variant:: Slope
+
+      Terrain slope, from the altimetry scans.
+
+
+   .. rust:variant:: Biome
+
+      Biomes, from the biome scan, over the terrain height.
+
+
+   .. rust:variant:: Visual
+
+      The surface as seen from orbit, from the visual scans.
+
+
+
+
+.. rust:enum:: MapProjection
+
+   The projection of a map. See :rust:fn:`~krpc::scan_sat::ScanSat::map`.
+
+
+   .. rust:variant:: Rectangular
+
+      Equirectangular: longitude and latitude map linearly to the horizontal and vertical.
+
+
+   .. rust:variant:: KavrayskiyVii
+
+      Kavrayskiy VII, a compromise projection with less distortion at the poles.
+
+
+   .. rust:variant:: Polar
+
+      Two polar views side by side, the southern hemisphere on the left.

@@ -1,0 +1,191 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::drawing
+
+MapMarker
+=========
+
+
+.. rust:struct:: MapMarker
+
+   A marker drawn in the map view, with one of the game's own map icons. Created using
+   :rust:fn:`~krpc::drawing::Drawing::add_map_marker`.
+
+   | Base class: :rust:struct:`~krpc::drawing::Marker`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::drawing::Marker`: :rust:fn:`reference_frame <krpc::drawing::Marker::reference_frame>`, :rust:fn:`set_reference_frame <krpc::drawing::Marker::set_reference_frame>`, :rust:fn:`image <krpc::drawing::Marker::image>`, :rust:fn:`set_image <krpc::drawing::Marker::set_image>`
+      * From :rust:struct:`~krpc::drawing::Drawable`: :rust:fn:`visible <krpc::drawing::Drawable::visible>`, :rust:fn:`set_visible <krpc::drawing::Drawable::set_visible>`, :rust:fn:`color <krpc::drawing::Drawable::color>`, :rust:fn:`set_color <krpc::drawing::Drawable::set_color>`, :rust:fn:`material <krpc::drawing::Drawable::material>`, :rust:fn:`set_material <krpc::drawing::Drawable::set_material>`, :rust:fn:`remove <krpc::drawing::Drawable::remove>`
+
+   .. rust:fn:: position(&self) -> krpc::Result<[f64; 3]>
+              set_position(&self, value: [f64; 3]) -> krpc::Result<()>
+
+      Position of the marker.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight, Tracking Station
+
+   .. rust:fn:: icon(&self) -> krpc::Result<MapMarkerIcon>
+              set_icon(&self, value: MapMarkerIcon) -> krpc::Result<()>
+
+      The icon that the marker is drawn with.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight, Tracking Station
+
+   .. rust:fn:: caption(&self) -> krpc::Result<String>
+              set_caption(&self, value: &str) -> krpc::Result<()>
+
+      The caption shown when the mouse is over the marker.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight, Tracking Station
+
+
+
+.. rust:enum:: MapMarkerIcon
+
+   The icon a :rust:struct:`~krpc::drawing::MapMarker` is drawn with, from the game's own map icons.
+
+
+   .. rust:variant:: Generic
+
+      A plain marker.
+
+
+   .. rust:variant:: CelestialBody
+
+      A celestial body.
+
+
+   .. rust:variant:: Apoapsis
+
+      An apoapsis.
+
+
+   .. rust:variant:: Periapsis
+
+      A periapsis.
+
+
+   .. rust:variant:: AscendingNode
+
+      An ascending node.
+
+
+   .. rust:variant:: DescendingNode
+
+      A descending node.
+
+
+   .. rust:variant:: ManeuverNode
+
+      A maneuver node.
+
+
+   .. rust:variant:: Encounter
+
+      An encounter with a sphere of influence.
+
+
+   .. rust:variant:: Escape
+
+      An escape from a sphere of influence.
+
+
+   .. rust:variant:: Impact
+
+      An impact with the surface.
+
+
+   .. rust:variant:: CloseApproach
+
+      A closest approach to a target.
+
+
+   .. rust:variant:: Intersect
+
+      An intersection with the orbit of a target.
+
+
+   .. rust:variant:: Ship
+
+      A ship.
+
+
+   .. rust:variant:: Probe
+
+      A probe.
+
+
+   .. rust:variant:: Relay
+
+      A relay.
+
+
+   .. rust:variant:: Station
+
+      A station.
+
+
+   .. rust:variant:: Base
+
+      A base.
+
+
+   .. rust:variant:: Lander
+
+      A lander.
+
+
+   .. rust:variant:: Rover
+
+      A rover.
+
+
+   .. rust:variant:: Plane
+
+      A plane.
+
+
+   .. rust:variant:: Eva
+
+      A kerbal on EVA.
+
+
+   .. rust:variant:: Flag
+
+      A flag.
+
+
+   .. rust:variant:: Debris
+
+      Debris.
+
+
+   .. rust:variant:: SpaceObject
+
+      An asteroid or comet.
+
+
+   .. rust:variant:: DeployedScience
+
+      Deployed science equipment.
+
+
+   .. rust:variant:: LaunchSite
+
+      A launch site.
+
+
+   .. rust:variant:: Runway
+
+      A runway.
+
+
+   .. rust:variant:: Ksc
+
+      The Kerbal Space Center.

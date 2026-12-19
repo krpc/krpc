@@ -1,10 +1,10 @@
 import java.util.Arrays;
+import krpc.client.Call;
 import krpc.client.Connection;
 import krpc.client.services.KRPC.Expression;
 import krpc.client.services.SpaceCenter;
 import krpc.client.services.SpaceCenter.Flight;
 import krpc.client.services.SpaceCenter.Vessel;
-import krpc.schema.KRPC.ProcedureCall;
 import org.javatuples.Pair;
 
 public class RunFunction {
@@ -14,11 +14,11 @@ public class RunFunction {
       Flight flight =
           vessel.flight(vessel.getOrbit().getBody().getReferenceFrame());
 
-      // Get the remote procedure calls as message objects,
+      // Get the remote procedure calls,
       // so they can be passed to the server
-      ProcedureCall meanAltitude =
+      Call meanAltitude =
           connection.getCall(flight, "getMeanAltitude");
-      ProcedureCall speed = connection.getCall(flight, "getSpeed");
+      Call speed = connection.getCall(flight, "getSpeed");
 
       // Build a function that reads the altitude and the speed
       Expression.Bound e = Expression.bind(connection);

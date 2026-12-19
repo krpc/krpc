@@ -1,0 +1,181 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: spacecenter
+   :no-index:
+
+Node
+====
+
+
+.. go:type:: Node
+
+   Represents a maneuver node. Can be created using :go:meth:`~spacecenter.Control.AddNode`.
+
+   .. go:method:: Prograde(ctx context.Context) (float64, error)
+                  SetPrograde(ctx context.Context, value float64) error
+
+      The magnitude of the maneuver nodes delta-v in the prograde direction,
+      in :math:`\mathrm{m/s}`.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: Normal(ctx context.Context) (float64, error)
+                  SetNormal(ctx context.Context, value float64) error
+
+      The magnitude of the maneuver nodes delta-v in the normal direction,
+      in :math:`\mathrm{m/s}`.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: Radial(ctx context.Context) (float64, error)
+                  SetRadial(ctx context.Context, value float64) error
+
+      The magnitude of the maneuver nodes delta-v in the radial direction,
+      in :math:`\mathrm{m/s}`.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: DeltaV(ctx context.Context) (float64, error)
+                  SetDeltaV(ctx context.Context, value float64) error
+
+      The delta-v of the maneuver node, in :math:`\mathrm{m/s}`.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Does not change when executing the maneuver node. See :go:meth:`~spacecenter.Node.RemainingDeltaV`.
+
+   .. go:method:: RemainingDeltaV(ctx context.Context) (float64, error)
+
+      Gets the remaining delta-v of the maneuver node, in :math:`\mathrm{m/s}`. Changes as the
+      node is executed. This is equivalent to the delta-v reported in-game.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: BurnVector(ctx context.Context, opts ...NodeBurnVectorOption) ([3]float64, error)
+
+      Returns the burn vector for the maneuver node.
+
+      :param referenceFrame: The reference frame that the returned vector is in. Defaults to :go:meth:`~spacecenter.Vessel.OrbitalReferenceFrame`. Pass it with ``WithReferenceFrame``. Defaults to ``nil``.
+      :returns: A vector whose direction is the direction of the maneuver node burn, and magnitude is the delta-v of the burn in :math:`\mathrm{m/s}`.
+      :rtype: ``[3]float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Does not change when executing the maneuver node. See :go:meth:`~spacecenter.Node.RemainingBurnVector`.
+
+   .. go:method:: RemainingBurnVector(ctx context.Context, opts ...NodeRemainingBurnVectorOption) ([3]float64, error)
+
+      Returns the remaining burn vector for the maneuver node.
+
+      :param referenceFrame: The reference frame that the returned vector is in. Defaults to :go:meth:`~spacecenter.Vessel.OrbitalReferenceFrame`. Pass it with ``WithReferenceFrame``. Defaults to ``nil``.
+      :returns: A vector whose direction is the direction of the maneuver node burn, and magnitude is the delta-v of the burn in :math:`\mathrm{m/s}`.
+      :rtype: ``[3]float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Changes as the maneuver node is executed. See :go:meth:`~spacecenter.Node.BurnVector`.
+
+   .. go:method:: UT(ctx context.Context) (float64, error)
+                  SetUT(ctx context.Context, value float64) error
+
+      The universal time at which the maneuver will occur, in seconds.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: TimeTo(ctx context.Context) (float64, error)
+
+      The time until the maneuver node will be encountered, in seconds.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: Orbit(ctx context.Context) (Orbit, error)
+
+      The orbit that results from executing the maneuver node.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.Orbit`
+      :Game Scenes: Flight
+
+   .. go:method:: Remove(ctx context.Context) error
+
+      Removes the maneuver node.
+
+      :Game Scenes: Flight
+
+   .. go:method:: ReferenceFrame(ctx context.Context) (ReferenceFrame, error)
+
+      The reference frame that is fixed relative to the maneuver node's burn.
+
+      * The origin is at the position of the maneuver node.
+      * The y-axis points in the direction of the burn.
+      * The x-axis and z-axis point in arbitrary but fixed directions.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.ReferenceFrame`
+      :Game Scenes: Flight
+
+   .. go:method:: OrbitalReferenceFrame(ctx context.Context) (ReferenceFrame, error)
+
+      The reference frame that is fixed relative to the maneuver node, and
+      orientated with the orbital prograde/normal/radial directions of the
+      original orbit at the maneuver node's position.
+
+      * The origin is at the position of the maneuver node.
+      * The x-axis points in the orbital anti-radial direction of the original
+        orbit, at the position of the maneuver node.
+      * The y-axis points in the orbital prograde direction of the original
+        orbit, at the position of the maneuver node.
+      * The z-axis points in the orbital normal direction of the original orbit,
+        at the position of the maneuver node.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.ReferenceFrame`
+      :Game Scenes: Flight
+
+   .. go:method:: Position(ctx context.Context, referenceFrame ReferenceFrame) ([3]float64, error)
+
+      The position vector of the maneuver node in the given reference frame.
+
+      :param referenceFrame: The reference frame that the returned position vector is in.
+      :returns: The position as a vector.
+      :rtype: ``[3]float64``
+      :Game Scenes: Flight
+
+   .. go:method:: Rotation(ctx context.Context, referenceFrame ReferenceFrame) ([4]float64, error)
+
+      The rotation of the maneuver nodes burn.
+
+      :param referenceFrame: The reference frame that the returned rotation is in.
+      :returns: The rotation as a quaternion of the form ``(x, y, z, w)``.
+      :rtype: ``[4]float64``
+      :Game Scenes: Flight
+
+   .. go:method:: Direction(ctx context.Context, referenceFrame ReferenceFrame) ([3]float64, error)
+
+      The direction of the maneuver nodes burn.
+
+      :param referenceFrame: The reference frame that the returned direction is in.
+      :returns: The direction as a unit vector.
+      :rtype: ``[3]float64``
+      :Game Scenes: Flight

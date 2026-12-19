@@ -20,7 +20,7 @@ int main() {
   auto engine =
       e.parameter("engine", t.class_type("SpaceCenter", "Engine"));
   // A property of the engine parameter
-  auto get = [&](const krpc::schema::ProcedureCall& property) {
+  auto get = [&](const krpc::CallTemplate& property) {
     return e.call_with_arguments(property,
                                  std::map<int32_t, Expr>({{0, engine}}));
   };

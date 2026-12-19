@@ -167,7 +167,7 @@ Control
       Returns whether all landing legs on the vessel are deployed,
       and sets the deployment state of all landing legs.
       Does not include wheels (for example landing gear).
-      See :func:`krpc_SpaceCenter_Leg_Deployed`.
+      See :func:`krpc_SpaceCenter_DeployablePart_Deployed`.
 
       :Game Scenes: Flight
 
@@ -177,7 +177,7 @@ Control
       Returns whether all wheels on the vessel are deployed,
       and sets the deployment state of all wheels.
       Does not include landing legs.
-      See :func:`krpc_SpaceCenter_Wheel_Deployed`.
+      See :func:`krpc_SpaceCenter_DeployablePart_Deployed`.
 
       :Game Scenes: Flight
 
@@ -206,7 +206,7 @@ Control
 
       Returns whether all antennas on the vessel are deployed,
       and sets the deployment state of all antennas.
-      See :func:`krpc_SpaceCenter_Antenna_Deployed`.
+      See :func:`krpc_SpaceCenter_DeployablePart_Deployed`.
 
       :Game Scenes: Flight
 
@@ -243,7 +243,7 @@ Control
 
       Returns whether all radiators on the vessel are deployed,
       and sets the deployment state of all radiators.
-      See :func:`krpc_SpaceCenter_Radiator_Deployed`.
+      See :func:`krpc_SpaceCenter_DeployablePart_Deployed`.
 
       :Game Scenes: Flight
 
@@ -270,7 +270,7 @@ Control
 
       Returns whether all solar panels on the vessel are deployed,
       and sets the deployment state of all solar panels.
-      See :func:`krpc_SpaceCenter_SolarPanel_Deployed`.
+      See :func:`krpc_SpaceCenter_DeployablePart_Deployed`.
 
       :Game Scenes: Flight
 
@@ -416,7 +416,8 @@ Control
       .. note::
 
          Precision mode weakens the RCS thrust that the control inputs produce. A block
-         driven by :func:`krpc_SpaceCenter_RCS_InputOverride` is exempt.
+         driven by :func:`krpc_SpaceCenter_RCS_InputOverride` or
+         :func:`krpc_SpaceCenter_RCS_ThrustersOverride` is exempt.
 
    .. function:: krpc_error_t krpc_SpaceCenter_Control_Forward(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Control_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_Control_set_Forward(krpc_connection_t connection, krpc_SpaceCenter_Control_t instance, float value)
@@ -551,6 +552,7 @@ Control
       :returns: A list of vessel objects that are jettisoned from the active vessel.
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -667,6 +669,7 @@ Control
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -708,6 +711,7 @@ Control
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -746,7 +750,7 @@ Control
          The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
 
 
-   .. member:: char * name
+   .. member:: krpc_string_t name
 
       The human-readable name of the action, as shown in the action group editor.
 
@@ -755,7 +759,7 @@ Control
          The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
 
 
-   .. member:: char * id
+   .. member:: krpc_string_t id
 
       The non-localized identifier for the action.
 

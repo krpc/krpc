@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Time Warp &#8212; kRPC v0.8.0 documentation</title>
+    <title>Time Warp &#8212; kRPC v0.9.0 documentation</title>
   
   
   
@@ -33,7 +33,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/lua.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=a5c4661c" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=ba67256c" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7abfd983" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=486e5634"></script>
+    <script src="../_static/documentation_options.js?v=39bb1c6d"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
@@ -50,14 +50,14 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://krpc.github.io/krpc/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.8.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.9.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../_static/external-links.js?v=e8892020"></script>
     <script src="../_static/build-info.js?v=19ceb065"></script>
-    <link rel="canonical" href="https://krpc.github.io/krpc/0.8.0/user-guide/time-warp.html" />
+    <link rel="canonical" href="https://krpc.github.io/krpc/0.9.0/user-guide/time-warp.html" />
     <link rel="icon" href="../_static/logo-mark.svg"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.8.0" />
+  <meta name="docsearch:version" content="0.9.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -563,7 +563,7 @@ to use both from a script.</p>
 <p><code class="docutils literal notranslate"><span class="pre">SpaceCenter.WarpTo</span></code> warps until a universal time, then stops. This example warps to ten seconds
 before the vessel reaches apoapsis:</p>
 <div class="sphinx-tabs docutils container">
-<div aria-label="Tabbed content" role="tablist"><button aria-controls="panel-0-UHl0aG9u" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-0-UHl0aG9u" name="UHl0aG9u" role="tab" tabindex="0">Python</button><button aria-controls="panel-0-QyM=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-QyM=" name="QyM=" role="tab" tabindex="-1">C#</button><button aria-controls="panel-0-Qysr" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-Qysr" name="Qysr" role="tab" tabindex="-1">C++</button><button aria-controls="panel-0-Qw==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-Qw==" name="Qw==" role="tab" tabindex="-1">C</button><button aria-controls="panel-0-SmF2YQ==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-SmF2YQ==" name="SmF2YQ==" role="tab" tabindex="-1">Java</button><button aria-controls="panel-0-THVh" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-THVh" name="THVh" role="tab" tabindex="-1">Lua</button><button aria-controls="panel-0-SmF2YVNjcmlwdA==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-SmF2YVNjcmlwdA==" name="SmF2YVNjcmlwdA==" role="tab" tabindex="-1">JavaScript</button></div><div aria-labelledby="tab-0-UHl0aG9u" class="sphinx-tabs-panel group-tab" id="panel-0-UHl0aG9u" name="UHl0aG9u" role="tabpanel" tabindex="0"><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">apoapsis_ut</span> <span class="o">=</span> <span class="n">space_center</span><span class="o">.</span><span class="n">ut</span> <span class="o">+</span> <span class="n">vessel</span><span class="o">.</span><span class="n">orbit</span><span class="o">.</span><span class="n">time_to_apoapsis</span>
+<div aria-label="Tabbed content" role="tablist"><button aria-controls="panel-0-UHl0aG9u" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-0-UHl0aG9u" name="UHl0aG9u" role="tab" tabindex="0">Python</button><button aria-controls="panel-0-QyM=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-QyM=" name="QyM=" role="tab" tabindex="-1">C#</button><button aria-controls="panel-0-Qysr" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-Qysr" name="Qysr" role="tab" tabindex="-1">C++</button><button aria-controls="panel-0-Qw==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-Qw==" name="Qw==" role="tab" tabindex="-1">C</button><button aria-controls="panel-0-SmF2YQ==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-SmF2YQ==" name="SmF2YQ==" role="tab" tabindex="-1">Java</button><button aria-controls="panel-0-THVh" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-THVh" name="THVh" role="tab" tabindex="-1">Lua</button><button aria-controls="panel-0-SmF2YVNjcmlwdA==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-SmF2YVNjcmlwdA==" name="SmF2YVNjcmlwdA==" role="tab" tabindex="-1">JavaScript</button><button aria-controls="panel-0-R28=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-R28=" name="R28=" role="tab" tabindex="-1">Go</button><button aria-controls="panel-0-UnVzdA==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-UnVzdA==" name="UnVzdA==" role="tab" tabindex="-1">Rust</button></div><div aria-labelledby="tab-0-UHl0aG9u" class="sphinx-tabs-panel group-tab" id="panel-0-UHl0aG9u" name="UHl0aG9u" role="tabpanel" tabindex="0"><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">apoapsis_ut</span> <span class="o">=</span> <span class="n">space_center</span><span class="o">.</span><span class="n">ut</span> <span class="o">+</span> <span class="n">vessel</span><span class="o">.</span><span class="n">orbit</span><span class="o">.</span><span class="n">time_to_apoapsis</span>
 <span class="n">space_center</span><span class="o">.</span><span class="n">warp_to</span><span class="p">(</span><span class="n">apoapsis_ut</span> <span class="o">-</span> <span class="mi">10</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -599,6 +599,19 @@ before the vessel reaches apoapsis:</p>
 <span class="k">await</span><span class="w"> </span><span class="nx">spaceCenter</span><span class="p">.</span><span class="nx">warpTo</span><span class="p">(</span><span class="nx">apoapsisUT</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">10</span><span class="p">);</span>
 </pre></div>
 </div>
+</div><div aria-labelledby="tab-0-R28=" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-R28=" name="R28=" role="tabpanel" tabindex="0"><div class="highlight-go notranslate"><div class="highlight"><pre><span></span><span class="nx">ut</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">must</span><span class="p">(</span><span class="nx">sc</span><span class="p">.</span><span class="nx">UT</span><span class="p">(</span><span class="nx">ctx</span><span class="p">))</span>
+<span class="nx">orbit</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">must</span><span class="p">(</span><span class="nx">vessel</span><span class="p">.</span><span class="nx">Orbit</span><span class="p">(</span><span class="nx">ctx</span><span class="p">))</span>
+<span class="nx">timeToApoapsis</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">must</span><span class="p">(</span><span class="nx">orbit</span><span class="p">.</span><span class="nx">TimeToApoapsis</span><span class="p">(</span><span class="nx">ctx</span><span class="p">))</span>
+<span class="nx">check</span><span class="p">(</span><span class="nx">sc</span><span class="p">.</span><span class="nx">WarpTo</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">ut</span><span class="o">+</span><span class="nx">timeToApoapsis</span><span class="o">-</span><span class="mi">10</span><span class="p">,</span>
+<span class="w">	</span><span class="nx">spacecenter</span><span class="p">.</span><span class="nx">WithMaxRailsRate</span><span class="p">(</span><span class="mi">100000</span><span class="p">),</span>
+<span class="w">	</span><span class="nx">spacecenter</span><span class="p">.</span><span class="nx">WithMaxPhysicsRate</span><span class="p">(</span><span class="mi">2</span><span class="p">)))</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-0-UnVzdA==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-UnVzdA==" name="UnVzdA==" role="tabpanel" tabindex="0"><div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="kd">let</span><span class="w"> </span><span class="n">ut</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sc</span><span class="p">.</span><span class="n">ut</span><span class="p">()</span><span class="o">?</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">time_to_apoapsis</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">vessel</span><span class="p">.</span><span class="n">orbit</span><span class="p">()</span><span class="o">?</span><span class="p">.</span><span class="n">time_to_apoapsis</span><span class="p">()</span><span class="o">?</span><span class="p">;</span>
+<span class="n">sc</span><span class="p">.</span><span class="n">warp_to</span><span class="p">(</span><span class="n">ut</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">time_to_apoapsis</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">10.0</span><span class="p">,</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="mf">100000.0</span><span class="p">),</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="mf">2.0</span><span class="p">))</span><span class="o">?</span><span class="p">;</span>
+</pre></div>
+</div>
 </div></div>
 <p>The call returns once the time is reached. It uses rails warp when the game allows it, and physics
 warp otherwise, such as in an atmosphere. It slows the warp as the time approaches, and arrives close
@@ -607,7 +620,8 @@ a burn.</p>
 <p>Its two optional arguments cap the rate: <code class="docutils literal notranslate"><span class="pre">maxRailsRate</span></code> for rails warp, 100,000 by default, and
 <code class="docutils literal notranslate"><span class="pre">maxPhysicsRate</span></code> for physics warp, 2 by default.</p>
 <p><code class="docutils literal notranslate"><span class="pre">WarpTo</span></code> takes many physics ticks, so it ends any <a class="reference internal" href="control-loops.html#holding-a-tick"><span class="std std-ref">hold on the tick</span></a> that your client has. It raises an exception if the game scene
-changes during the warp. A <a class="reference internal" href="server-side-functions.html#server-side-functions"><span class="std std-ref">server side function</span></a> cannot call it.</p>
+changes during the warp. A <a class="reference internal" href="server-side-functions.html#server-side-functions-waits"><span class="std std-ref">server side function</span></a> that calls it
+waits for the warp to finish.</p>
 </section>
 <section id="warp-factors">
 <h2>Warp Factors<a class="headerlink" href="#warp-factors" title="Link to this heading">#</a></h2>
@@ -616,7 +630,7 @@ changes during the warp. A <a class="reference internal" href="server-side-funct
 <code class="docutils literal notranslate"><span class="pre">SpaceCenter.PhysicsWarpFactor</span></code> sets physics warp, from 0 to 3. Zero stops warping. This
 example prints the highest rails warp factor the game allows now, then sets rails warp to 3:</p>
 <div class="sphinx-tabs docutils container">
-<div aria-label="Tabbed content" role="tablist"><button aria-controls="panel-1-UHl0aG9u" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-1-UHl0aG9u" name="UHl0aG9u" role="tab" tabindex="0">Python</button><button aria-controls="panel-1-QyM=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-1-QyM=" name="QyM=" role="tab" tabindex="-1">C#</button><button aria-controls="panel-1-Qysr" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-1-Qysr" name="Qysr" role="tab" tabindex="-1">C++</button><button aria-controls="panel-1-Qw==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-1-Qw==" name="Qw==" role="tab" tabindex="-1">C</button><button aria-controls="panel-1-SmF2YQ==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-1-SmF2YQ==" name="SmF2YQ==" role="tab" tabindex="-1">Java</button><button aria-controls="panel-1-THVh" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-1-THVh" name="THVh" role="tab" tabindex="-1">Lua</button><button aria-controls="panel-1-SmF2YVNjcmlwdA==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-1-SmF2YVNjcmlwdA==" name="SmF2YVNjcmlwdA==" role="tab" tabindex="-1">JavaScript</button></div><div aria-labelledby="tab-1-UHl0aG9u" class="sphinx-tabs-panel group-tab" id="panel-1-UHl0aG9u" name="UHl0aG9u" role="tabpanel" tabindex="0"><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">space_center</span><span class="o">.</span><span class="n">maximum_rails_warp_factor</span><span class="p">)</span>
+<div aria-label="Tabbed content" role="tablist"><button aria-controls="panel-1-UHl0aG9u" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-1-UHl0aG9u" name="UHl0aG9u" role="tab" tabindex="0">Python</button><button aria-controls="panel-1-QyM=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-1-QyM=" name="QyM=" role="tab" tabindex="-1">C#</button><button aria-controls="panel-1-Qysr" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-1-Qysr" name="Qysr" role="tab" tabindex="-1">C++</button><button aria-controls="panel-1-Qw==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-1-Qw==" name="Qw==" role="tab" tabindex="-1">C</button><button aria-controls="panel-1-SmF2YQ==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-1-SmF2YQ==" name="SmF2YQ==" role="tab" tabindex="-1">Java</button><button aria-controls="panel-1-THVh" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-1-THVh" name="THVh" role="tab" tabindex="-1">Lua</button><button aria-controls="panel-1-SmF2YVNjcmlwdA==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-1-SmF2YVNjcmlwdA==" name="SmF2YVNjcmlwdA==" role="tab" tabindex="-1">JavaScript</button><button aria-controls="panel-1-R28=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-1-R28=" name="R28=" role="tab" tabindex="-1">Go</button><button aria-controls="panel-1-UnVzdA==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-1-UnVzdA==" name="UnVzdA==" role="tab" tabindex="-1">Rust</button></div><div aria-labelledby="tab-1-UHl0aG9u" class="sphinx-tabs-panel group-tab" id="panel-1-UHl0aG9u" name="UHl0aG9u" role="tabpanel" tabindex="0"><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">space_center</span><span class="o">.</span><span class="n">maximum_rails_warp_factor</span><span class="p">)</span>
 <span class="n">space_center</span><span class="o">.</span><span class="n">rails_warp_factor</span> <span class="o">=</span> <span class="mi">3</span>
 </pre></div>
 </div>
@@ -644,6 +658,16 @@ example prints the highest rails warp factor the game allows now, then sets rail
 </div>
 </div><div aria-labelledby="tab-1-SmF2YVNjcmlwdA==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-1-SmF2YVNjcmlwdA==" name="SmF2YVNjcmlwdA==" role="tabpanel" tabindex="0"><div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">spaceCenter</span><span class="p">.</span><span class="nx">getMaximumRailsWarpFactor</span><span class="p">());</span>
 <span class="k">await</span><span class="w"> </span><span class="nx">spaceCenter</span><span class="p">.</span><span class="nx">setRailsWarpFactor</span><span class="p">(</span><span class="mf">3</span><span class="p">);</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-1-R28=" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-1-R28=" name="R28=" role="tabpanel" tabindex="0"><div class="highlight-go notranslate"><div class="highlight"><pre><span></span><span class="nx">factor</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">must</span><span class="p">(</span><span class="nx">sc</span><span class="p">.</span><span class="nx">MaximumRailsWarpFactor</span><span class="p">(</span><span class="nx">ctx</span><span class="p">))</span>
+<span class="nx">fmt</span><span class="p">.</span><span class="nx">Println</span><span class="p">(</span><span class="nx">factor</span><span class="p">)</span>
+<span class="nx">check</span><span class="p">(</span><span class="nx">sc</span><span class="p">.</span><span class="nx">SetRailsWarpFactor</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">))</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-1-UnVzdA==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-1-UnVzdA==" name="UnVzdA==" role="tabpanel" tabindex="0"><div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="kd">let</span><span class="w"> </span><span class="n">factor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sc</span><span class="p">.</span><span class="n">maximum_rails_warp_factor</span><span class="p">()</span><span class="o">?</span><span class="p">;</span>
+<span class="fm">println!</span><span class="p">(</span><span class="s">"{factor}"</span><span class="p">);</span>
+<span class="n">sc</span><span class="p">.</span><span class="n">set_rails_warp_factor</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
 </pre></div>
 </div>
 </div></div>

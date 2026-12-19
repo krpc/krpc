@@ -1,0 +1,28 @@
+.. default-domain:: lua
+.. highlight:: lua
+.. currentmodule:: Drawing
+
+FramedPath
+==========
+
+
+.. class:: FramedPath
+
+   The base class of arcs, circles, lines, polygons and polylines, whose points are positions
+   in a reference frame.
+
+   | Base class: :class:`Drawing.Path`
+   | Derived classes: :class:`Drawing.Arc`, :class:`Drawing.Circle`, :class:`Drawing.Line`, :class:`Drawing.Polygon`, :class:`Drawing.Polyline`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Drawing.Path`: :attr:`colors <Drawing.Path.colors>`, :attr:`thickness <Drawing.Path.thickness>`, :attr:`start_arrow <Drawing.Path.start_arrow>`, :attr:`end_arrow <Drawing.Path.end_arrow>`, :attr:`arrow_size <Drawing.Path.arrow_size>`, :attr:`dashed <Drawing.Path.dashed>`, :attr:`label <Drawing.Path.label>`
+      * From :class:`Drawing.Drawable`: :attr:`visible <Drawing.Drawable.visible>`, :attr:`color <Drawing.Drawable.color>`, :attr:`material <Drawing.Drawable.material>`, :meth:`remove <Drawing.Drawable.remove>`
+
+   .. attribute:: reference_frame: SpaceCenter.ReferenceFrame
+
+      The reference frame for the positions of the object.
+
+      :Attribute: Can be read or written

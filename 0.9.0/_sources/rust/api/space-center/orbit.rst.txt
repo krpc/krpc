@@ -1,0 +1,589 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::space_center
+
+Orbit
+=====
+
+
+.. rust:struct:: Orbit
+
+   Describes an orbit. For example, the orbit of a vessel, obtained by calling
+   :rust:fn:`~krpc::space_center::Vessel::orbit`, or a celestial body, obtained by calling
+   :rust:fn:`~krpc::space_center::CelestialBody::orbit`.
+
+   .. rust:fn:: create_from_position_and_velocity(connection: &krpc::Connection, body: &CelestialBody, position: [f64; 3], velocity: [f64; 3], ut: f64, reference_frame: Option<Option<&ReferenceFrame>>) -> krpc::Result<Orbit>
+
+      Create the orbit that passes through a given position at a given velocity.
+      The orbit coasts freely under the gravity of the body being orbited, so it
+      describes where an object left to fall from that position and velocity would
+      be at any later time.
+
+      :param body: The celestial body being orbited.
+      :param position: The position, as a position vector.
+      :param velocity: The velocity, as a vector pointing in the direction of travel, whose magnitude is the speed in :math:`\mathrm{m/s}`.
+      :param ut: The universal time, in seconds, at which the object is at *position* traveling at *velocity*.
+      :param reference_frame: The reference frame that *position* and *velocity* are in. Defaults to :rust:fn:`~krpc::space_center::CelestialBody::non_rotating_reference_frame` of *body*. Defaults to null, which ``None`` passes.
+   
+
+      .. note::
+
+         The orbit is a single conic around *body*. It never changes
+         sphere of influence, so :rust:fn:`~krpc::space_center::Orbit::next_orbit` is ``None``, and no
+         atmosphere slows it. A vessel held on rails follows its own orbit exactly,
+         while one inside the physics bubble is simulated and drifts from it a little.
+
+         :rust:fn:`~krpc::space_center::Orbit::radius`, :rust:fn:`~krpc::space_center::Orbit::speed`, :rust:fn:`~krpc::space_center::Orbit::position`,
+         :rust:fn:`~krpc::space_center::Orbit::velocity` and the like describe the orbit at
+         *ut* and stay there. Use :rust:fn:`~krpc::space_center::Orbit::radius_at`,
+         :rust:fn:`~krpc::space_center::Orbit::speed_at`, :rust:fn:`~krpc::space_center::Orbit::position_at`, :rust:fn:`~krpc::space_center::Orbit::velocity_at` and
+         :rust:fn:`~krpc::space_center::Orbit::true_anomaly_at_ut` for another time, and
+         :rust:fn:`~krpc::space_center::Orbit::reference_frame` and :rust:fn:`~krpc::space_center::Orbit::orbital_reference_frame` to follow
+         the orbit as time passes.
+
+         The orbit is held until :rust:fn:`~krpc::space_center::Orbit::remove` is called on it or the client
+         that created it disconnects. Remove each one created by a script that creates
+         them repeatedly, for example once per update.
+
+   .. rust:fn:: create_from_orbital_elements(connection: &krpc::Connection, body: &CelestialBody, semi_major_axis: f64, eccentricity: f64, inclination: f64, longitude_of_ascending_node: f64, argument_of_periapsis: f64, mean_anomaly_at_epoch: f64, epoch: f64) -> krpc::Result<Orbit>
+
+      Create the orbit with the given
+      `orbital elements <https://en.wikipedia.org/wiki/Orbital_elements>`_
+      around a given body. The orbit coasts freely under the gravity of that body,
+      so it describes where an object on it would be at any time.
+
+      :param body: The celestial body being orbited.
+      :param semi_major_axis: The semi-major axis of the orbit, in meters. Positive for an ellipse and negative for a hyperbola.
+      :param eccentricity: The eccentricity of the orbit. Below one for an ellipse and above one for a hyperbola.
+      :param inclination: The inclination of the orbit, in radians.
+      :param longitude_of_ascending_node: The longitude of the ascending node, in radians.
+      :param argument_of_periapsis: The argument of periapsis, in radians.
+      :param mean_anomaly_at_epoch: The mean anomaly at *epoch*, in radians.
+      :param epoch: The universal time, in seconds, that *mean_anomaly_at_epoch* is measured at.
+   
+
+      .. note::
+
+         The orbit is a single conic around *body*. It never changes
+         sphere of influence, so :rust:fn:`~krpc::space_center::Orbit::next_orbit` is ``None``, and no
+         atmosphere slows it.
+
+         The angles are measured against the reference plane and direction that
+         :rust:fn:`~krpc::space_center::Orbit::inclination`, :rust:fn:`~krpc::space_center::Orbit::longitude_of_ascending_node` and
+         :rust:fn:`~krpc::space_center::Orbit::argument_of_periapsis` report them against.
+         :rust:fn:`~krpc::space_center::Orbit::reference_plane_normal` and :rust:fn:`~krpc::space_center::Orbit::reference_plane_direction`
+         give these as vectors in a reference frame.
+
+         :rust:fn:`~krpc::space_center::Orbit::radius`, :rust:fn:`~krpc::space_center::Orbit::speed`, :rust:fn:`~krpc::space_center::Orbit::position`,
+         :rust:fn:`~krpc::space_center::Orbit::velocity` and the like describe the orbit at
+         *epoch* and stay there. Use :rust:fn:`~krpc::space_center::Orbit::radius_at`,
+         :rust:fn:`~krpc::space_center::Orbit::speed_at`, :rust:fn:`~krpc::space_center::Orbit::position_at`, :rust:fn:`~krpc::space_center::Orbit::velocity_at` and
+         :rust:fn:`~krpc::space_center::Orbit::true_anomaly_at_ut` for another time, and
+         :rust:fn:`~krpc::space_center::Orbit::reference_frame` and :rust:fn:`~krpc::space_center::Orbit::orbital_reference_frame` to follow
+         the orbit as time passes.
+
+         The orbit is held until :rust:fn:`~krpc::space_center::Orbit::remove` is called on it or the client
+         that created it disconnects. Remove each one created by a script that creates
+         them repeatedly, for example once per update.
+
+   .. rust:fn:: remove(&self) -> krpc::Result<()>
+
+      Remove the orbit, releasing the memory the server holds for it.
+
+   
+
+      .. note::
+
+         Only an orbit created by :rust:fn:`~krpc::space_center::Orbit::create_from_position_and_velocity` or
+         :rust:fn:`~krpc::space_center::Orbit::create_from_orbital_elements` can be removed. Every other orbit
+         belongs to something in the game, and the server holds one of each.
+
+         Any further use of this object throws an exception, as does use of a
+         reference frame defined against it. An orbit belongs to the client that
+         created it, and is removed when that client disconnects.
+
+   .. rust:fn:: body(&self) -> krpc::Result<CelestialBody>
+
+      The celestial body (e.g. planet or moon) around which the object is orbiting.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: reference_frame(&self) -> krpc::Result<ReferenceFrame>
+
+      The reference frame that moves along the orbit, and is orientated in a fixed
+      direction.
+
+      * The origin is at the point the orbit has reached at the
+        current time.
+      * The axes do not rotate. They point in the same fixed
+        directions as those of
+        :rust:fn:`~krpc::space_center::CelestialBody::non_rotating_reference_frame` of
+        :rust:fn:`~krpc::space_center::Orbit::body`.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         For the orbit of a vessel, the origin is the point the vessel's orbit has
+         reached rather than the vessel's own center of mass. The two are a few meters
+         apart, as a vessel inside the physics bubble is simulated rather than being
+         held on its orbit.
+
+   .. rust:fn:: orbital_reference_frame(&self) -> krpc::Result<ReferenceFrame>
+
+      The reference frame that moves along the orbit, and is orientated with its
+      prograde/normal/radial directions.
+
+      * The origin is at the point the orbit has reached at the
+        current time.
+      * The axes rotate with the orbital prograde/normal/radial
+        directions.
+      * The x-axis points in the orbital anti-radial direction.
+      * The y-axis points in the orbital prograde direction.
+      * The z-axis points in the orbital normal direction.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         For the orbit of a vessel, the origin is the point the vessel's orbit has
+         reached rather than the vessel's own center of mass, which is what
+         :rust:fn:`~krpc::space_center::Vessel::orbital_reference_frame` is centered on.
+
+   .. rust:fn:: apoapsis(&self) -> krpc::Result<f64>
+
+      Gets the apoapsis of the orbit, in meters, from the center of mass
+      of the body being orbited.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         For the apoapsis altitude reported on the in-game map view,
+         use :rust:fn:`~krpc::space_center::Orbit::apoapsis_altitude`.
+
+   .. rust:fn:: periapsis(&self) -> krpc::Result<f64>
+
+      The periapsis of the orbit, in meters, from the center of mass
+      of the body being orbited.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         For the periapsis altitude reported on the in-game map view,
+         use :rust:fn:`~krpc::space_center::Orbit::periapsis_altitude`.
+
+   .. rust:fn:: apoapsis_altitude(&self) -> krpc::Result<f64>
+
+      The apoapsis of the orbit, in meters, above the sea level of the body being orbited.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         This is equal to :rust:fn:`~krpc::space_center::Orbit::apoapsis` minus the equatorial radius of the body.
+
+   .. rust:fn:: periapsis_altitude(&self) -> krpc::Result<f64>
+
+      The periapsis of the orbit, in meters, above the sea level of the body being orbited.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         This is equal to :rust:fn:`~krpc::space_center::Orbit::periapsis` minus the equatorial radius of the body.
+
+   .. rust:fn:: semi_major_axis(&self) -> krpc::Result<f64>
+
+      The semi-major axis of the orbit, in meters.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: semi_minor_axis(&self) -> krpc::Result<f64>
+
+      The semi-minor axis of the orbit, in meters.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: semi_latus_rectum(&self) -> krpc::Result<f64>
+
+      The semi-latus rectum of the orbit, in meters.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: radius(&self) -> krpc::Result<f64>
+
+      The current radius of the orbit, in meters. This is the distance between the center
+      of mass of the object in orbit, and the center of mass of the body around which it
+      is orbiting.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         This value will change over time if the orbit is elliptical.
+
+   .. rust:fn:: altitude(&self) -> krpc::Result<f64>
+
+      The current altitude of the object, in meters above the sea level of the body
+      being orbited.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         This is equal to :rust:fn:`~krpc::space_center::Orbit::radius` minus the equatorial radius of the body.
+
+   .. rust:fn:: radius_at(&self, ut: f64) -> krpc::Result<f64>
+
+      The orbital radius at the given time, in meters.
+
+      :param ut: The universal time to measure the radius at.
+   
+
+   .. rust:fn:: radius_at_true_anomaly(&self, true_anomaly: f64) -> krpc::Result<f64>
+
+      The orbital radius at the point in the orbit given by the true anomaly.
+
+      :param true_anomaly: The true anomaly.
+   
+
+   .. rust:fn:: position(&self, reference_frame: Option<Option<&ReferenceFrame>>) -> krpc::Result<[f64; 3]>
+
+      The position the orbit has reached at the current time, in the given reference
+      frame.
+
+      :param reference_frame: The reference frame that the returned position vector is in. Defaults to :rust:fn:`~krpc::space_center::CelestialBody::non_rotating_reference_frame` of :rust:fn:`~krpc::space_center::Orbit::body`. Defaults to null, which ``None`` passes.
+      :returns: The position as a vector.
+   
+
+   .. rust:fn:: position_at(&self, ut: f64, reference_frame: Option<Option<&ReferenceFrame>>) -> krpc::Result<[f64; 3]>
+
+      The position at a given time, in the specified reference frame.
+
+      :param ut: The universal time to measure the position at.
+      :param reference_frame: The reference frame that the returned position vector is in. Defaults to :rust:fn:`~krpc::space_center::CelestialBody::non_rotating_reference_frame` of :rust:fn:`~krpc::space_center::Orbit::body`. Defaults to null, which ``None`` passes.
+      :returns: The position as a vector.
+   
+
+   .. rust:fn:: position_at_true_anomaly(&self, true_anomaly: f64, reference_frame: Option<Option<&ReferenceFrame>>) -> krpc::Result<[f64; 3]>
+
+      The position at the point in the orbit given by the true anomaly, in the specified
+      reference frame.
+
+      :param true_anomaly: The true anomaly.
+      :param reference_frame: The reference frame that the returned position vector is in. Defaults to :rust:fn:`~krpc::space_center::CelestialBody::non_rotating_reference_frame` of :rust:fn:`~krpc::space_center::Orbit::body`. Defaults to null, which ``None`` passes.
+      :returns: The position as a vector.
+   
+
+   .. rust:fn:: velocity(&self, reference_frame: Option<Option<&ReferenceFrame>>) -> krpc::Result<[f64; 3]>
+
+      The velocity the orbit has reached at the current time, in the given reference
+      frame.
+
+      :param reference_frame: The reference frame that the returned velocity vector is in. Defaults to :rust:fn:`~krpc::space_center::CelestialBody::non_rotating_reference_frame` of :rust:fn:`~krpc::space_center::Orbit::body`. Defaults to null, which ``None`` passes.
+      :returns: The velocity as a vector. The vector points in the direction of travel, and its magnitude is the speed in :math:`\mathrm{m/s}`.
+   
+
+   .. rust:fn:: velocity_at(&self, ut: f64, reference_frame: Option<Option<&ReferenceFrame>>) -> krpc::Result<[f64; 3]>
+
+      The velocity at a given time, in the specified reference frame.
+
+      :param ut: The universal time to measure the velocity at.
+      :param reference_frame: The reference frame that the returned velocity vector is in. Defaults to :rust:fn:`~krpc::space_center::CelestialBody::non_rotating_reference_frame` of :rust:fn:`~krpc::space_center::Orbit::body`. Defaults to null, which ``None`` passes.
+      :returns: The velocity as a vector. The vector points in the direction of travel, and its magnitude is the speed in :math:`\mathrm{m/s}`.
+   
+
+   .. rust:fn:: velocity_at_true_anomaly(&self, true_anomaly: f64, reference_frame: Option<Option<&ReferenceFrame>>) -> krpc::Result<[f64; 3]>
+
+      The velocity at the point in the orbit given by the true anomaly, in the specified
+      reference frame.
+
+      :param true_anomaly: The true anomaly.
+      :param reference_frame: The reference frame that the returned velocity vector is in. Defaults to :rust:fn:`~krpc::space_center::CelestialBody::non_rotating_reference_frame` of :rust:fn:`~krpc::space_center::Orbit::body`. Defaults to null, which ``None`` passes.
+      :returns: The velocity as a vector. The vector points in the direction of travel, and its magnitude is the speed in :math:`\mathrm{m/s}`.
+   
+
+   .. rust:fn:: speed(&self) -> krpc::Result<f64>
+
+      The current orbital speed of the object in :math:`\mathrm{m/s}`.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         This value will change over time if the orbit is elliptical.
+
+   .. rust:fn:: speed_at(&self, ut: f64) -> krpc::Result<f64>
+
+      The orbital speed at the given time, in :math:`\mathrm{m/s}`.
+
+      :param ut: The universal time to measure the speed at.
+   
+
+   .. rust:fn:: speed_at_radius(&self, radius: f64) -> krpc::Result<f64>
+
+      The orbital speed at the given orbital radius, in :math:`\mathrm{m/s}`.
+
+      :param radius: The orbital radius in meters.
+   
+
+      .. note::
+
+         This is the vis-viva speed. A radius the orbit never reaches is accepted. On
+         an ellipse the speed is ``NaN`` above twice the semi-major axis.
+
+   .. rust:fn:: speed_at_true_anomaly(&self, true_anomaly: f64) -> krpc::Result<f64>
+
+      The orbital speed at the point in the orbit given by the true anomaly, in
+      :math:`\mathrm{m/s}`.
+
+      :param true_anomaly: The true anomaly.
+   
+
+   .. rust:fn:: specific_energy(&self) -> krpc::Result<f64>
+
+      The specific orbital energy, in :math:`\mathrm{J/kg}`.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         This is the sum of the orbit's specific kinetic and potential energy,
+         :math:`v^{2}/2 - \mu/r`, where :math:`v` is the orbital speed,
+         :math:`\mu` the gravitational parameter of the body and :math:`r` the
+         orbital radius. It is negative for a bound (elliptical) orbit.
+
+   .. rust:fn:: specific_angular_momentum(&self) -> krpc::Result<f64>
+
+      The specific relative angular momentum, in :math:`\mathrm{m^{2}/s}`.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: period(&self) -> krpc::Result<f64>
+
+      The orbital period, in seconds.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: mean_motion(&self) -> krpc::Result<f64>
+
+      The mean motion, in :math:`\mathrm{rad/s}`.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: time_to_apoapsis(&self) -> krpc::Result<f64>
+
+      The time until the object reaches apoapsis, in seconds.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: time_to_periapsis(&self) -> krpc::Result<f64>
+
+      The time until the object reaches periapsis, in seconds.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: eccentricity(&self) -> krpc::Result<f64>
+
+      The `eccentricity <https://en.wikipedia.org/wiki/Orbital_eccentricity>`_
+      of the orbit.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: inclination(&self) -> krpc::Result<f64>
+
+      The `inclination <https://en.wikipedia.org/wiki/Orbital_inclination>`_
+      of the orbit,
+      in radians.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: longitude_of_ascending_node(&self) -> krpc::Result<f64>
+
+      The `longitude of the ascending node <https://en.wikipedia.org/wiki/Longitude_of_the_ascending_node>`_, in radians.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         For a near-equatorial orbit, the ascending node is ill-defined and
+         this value may vary erratically over time.
+
+   .. rust:fn:: argument_of_periapsis(&self) -> krpc::Result<f64>
+
+      The `argument of periapsis <https://en.wikipedia.org/wiki/Argument_of_periapsis>`_, in radians.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         For a near-circular orbit, the periapsis is ill-defined and
+         this value may vary erratically over time.
+
+   .. rust:fn:: mean_anomaly_at_epoch(&self) -> krpc::Result<f64>
+
+      The `mean anomaly at epoch <https://en.wikipedia.org/wiki/Mean_anomaly>`_.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: epoch(&self) -> krpc::Result<f64>
+
+      The universal time, in seconds, at which the
+      `mean anomaly at epoch <https://en.wikipedia.org/wiki/Mean_anomaly>`_
+      is measured.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: mean_anomaly(&self) -> krpc::Result<f64>
+
+      The `mean anomaly <https://en.wikipedia.org/wiki/Mean_anomaly>`_.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: mean_anomaly_at_ut(&self, ut: f64) -> krpc::Result<f64>
+
+      The mean anomaly at the given time.
+
+      :param ut: The universal time in seconds.
+   
+
+   .. rust:fn:: eccentric_anomaly(&self) -> krpc::Result<f64>
+
+      The `eccentric anomaly <https://en.wikipedia.org/wiki/Eccentric_anomaly>`_.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: eccentric_anomaly_at_ut(&self, ut: f64) -> krpc::Result<f64>
+
+      The eccentric anomaly at the given universal time.
+
+      :param ut: The universal time, in seconds.
+   
+
+   .. rust:fn:: true_anomaly(&self) -> krpc::Result<f64>
+
+      The `true anomaly <https://en.wikipedia.org/wiki/True_anomaly>`_.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: true_anomaly_at_ut(&self, ut: f64) -> krpc::Result<f64>
+
+      The true anomaly at the given time.
+
+      :param ut: The universal time in seconds.
+   
+
+   .. rust:fn:: true_anomaly_at_radius(&self, radius: f64) -> krpc::Result<f64>
+
+      The true anomaly at the given orbital radius.
+
+      :param radius: The orbital radius in meters.
+   
+
+   .. rust:fn:: ut_at_true_anomaly(&self, true_anomaly: f64) -> krpc::Result<f64>
+
+      The universal time, in seconds, corresponding to the given true anomaly.
+
+      :param true_anomaly: True anomaly.
+   
+
+   .. rust:fn:: true_anomaly_at_an(&self, target: &Orbit) -> krpc::Result<f64>
+
+      The true anomaly of the ascending node with the given target orbit.
+
+      :param target: Target orbit.
+   
+
+   .. rust:fn:: true_anomaly_at_dn(&self, target: &Orbit) -> krpc::Result<f64>
+
+      The true anomaly of the descending node with the given target orbit.
+
+      :param target: Target orbit.
+   
+
+   .. rust:fn:: reference_plane_normal(connection: &krpc::Connection, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      The direction that is normal to the orbits reference plane,
+      in the given reference frame.
+      The reference plane is the plane from which the orbits inclination is measured.
+
+      :param reference_frame: The reference frame that the returned direction is in.
+      :returns: The direction as a unit vector.
+   
+
+   .. rust:fn:: reference_plane_direction(connection: &krpc::Connection, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      The direction from which the orbits longitude of ascending node is measured,
+      in the given reference frame.
+
+      :param reference_frame: The reference frame that the returned direction is in.
+      :returns: The direction as a unit vector.
+   
+
+   .. rust:fn:: relative_inclination(&self, target: &Orbit) -> krpc::Result<f64>
+
+      Relative inclination of this orbit and the target orbit, in radians.
+
+      :param target: Target orbit.
+   
+
+   .. rust:fn:: time_to_soi_change(&self) -> krpc::Result<f64>
+
+      The time until the object changes sphere of influence, in seconds. Returns ``NaN``
+      if the object is not going to change sphere of influence.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: next_orbit(&self) -> krpc::Result<Option<Orbit>>
+
+      If the object is going to change sphere of influence in the future, returns the new
+      orbit after the change. Otherwise returns ``None``.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: next_closest_approach(&self, target: &Orbit) -> krpc::Result<ClosestApproach>
+
+      The next closest approach to a target orbit.
+
+      :param target: Target orbit.
+   
+
+   .. rust:fn:: closest_approaches(&self, target: &Orbit, orbits: i32) -> krpc::Result<Vec<ClosestApproach>>
+
+      A list of the closest approaches to a target orbit, one for each of the next
+      *orbits* orbital periods.
+
+      :param target: Target orbit.
+      :param orbits: The number of future orbits to search.

@@ -19,7 +19,7 @@ int main() {
   auto t = KType::bind(conn);
   auto part = e.parameter("part", t.class_type("SpaceCenter", "Part"));
   // A property of the part parameter
-  auto get = [&](const krpc::schema::ProcedureCall& property) {
+  auto get = [&](const krpc::CallTemplate& property) {
     return e.call_with_arguments(property,
                                  std::map<int32_t, Expr>({{0, part}}));
   };

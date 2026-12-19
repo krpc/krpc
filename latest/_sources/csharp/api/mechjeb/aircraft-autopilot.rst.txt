@@ -10,11 +10,13 @@ AircraftAutopilot
 
    The Aircraft Autopilot window, which holds a heading, altitude, vertical speed, roll and speed.
 
-   .. property:: bool Enabled { get; set; }
+   | Base class: :type:`ComputerModule`
 
-      Whether the module is enabled.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
+
+      * From :type:`ComputerModule`: :prop:`Enabled <ComputerModule.Enabled>`
 
    .. property:: bool AltitudeHoldEnabled { get; set; }
 

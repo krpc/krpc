@@ -1,0 +1,30 @@
+.. default-domain:: go
+.. highlight:: go
+
+Kerbal Engineer Redux
+=====================
+
+Provides functionality to interact with the `Kerbal Engineer Redux`_ mod.
+|Kerbal Engineer Redux tested|
+
+.. toctree::
+   :includehidden:
+   :maxdepth: 1
+
+   kerbal-engineer-redux/kerbal-engineer-redux
+   kerbal-engineer-redux/impact
+   kerbal-engineer-redux/suicide-burn
+   kerbal-engineer-redux/stage
+   kerbal-engineer-redux/burn-time
+   kerbal-engineer-redux/rendezvous
+
+Example
+-------
+
+The following example prints the delta-v and thrust-to-weight ratio of each stage of the active
+vessel, from the current stage onward, then the time to burn 500 m/s:
+
+.. literalinclude:: /scripts/api/kerbal-engineer-redux/KerbalEngineerReduxExample.go
+   :end-before: // The value of a call, exiting on an error
+
+.. include:: /mods.inc

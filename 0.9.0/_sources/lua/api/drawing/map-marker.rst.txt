@@ -1,0 +1,185 @@
+.. default-domain:: lua
+.. highlight:: lua
+.. currentmodule:: Drawing
+
+MapMarker
+=========
+
+
+.. class:: MapMarker
+
+   A marker drawn in the map view, with one of the game's own map icons. Created using
+   :meth:`Drawing.add_map_marker`.
+
+   | Base class: :class:`Drawing.Marker`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Drawing.Marker`: :attr:`reference_frame <Drawing.Marker.reference_frame>`, :attr:`image <Drawing.Marker.image>`
+      * From :class:`Drawing.Drawable`: :attr:`visible <Drawing.Drawable.visible>`, :attr:`color <Drawing.Drawable.color>`, :attr:`material <Drawing.Drawable.material>`, :meth:`remove <Drawing.Drawable.remove>`
+
+   .. attribute:: position: Tuple
+
+      Position of the marker.
+
+      :Attribute: Can be read or written
+
+   .. attribute:: icon: Drawing.MapMarkerIcon
+
+      The icon that the marker is drawn with.
+
+      :Attribute: Can be read or written
+
+   .. attribute:: caption: string
+
+      The caption shown when the mouse is over the marker.
+
+      :Attribute: Can be read or written
+
+
+
+.. class:: MapMarkerIcon
+
+   The icon a :class:`Drawing.MapMarker` is drawn with, from the game's own map icons.
+
+
+   .. data:: generic
+
+      A plain marker.
+
+
+   .. data:: celestial_body
+
+      A celestial body.
+
+
+   .. data:: apoapsis
+
+      An apoapsis.
+
+
+   .. data:: periapsis
+
+      A periapsis.
+
+
+   .. data:: ascending_node
+
+      An ascending node.
+
+
+   .. data:: descending_node
+
+      A descending node.
+
+
+   .. data:: maneuver_node
+
+      A maneuver node.
+
+
+   .. data:: encounter
+
+      An encounter with a sphere of influence.
+
+
+   .. data:: escape
+
+      An escape from a sphere of influence.
+
+
+   .. data:: impact
+
+      An impact with the surface.
+
+
+   .. data:: close_approach
+
+      A closest approach to a target.
+
+
+   .. data:: intersect
+
+      An intersection with the orbit of a target.
+
+
+   .. data:: ship
+
+      A ship.
+
+
+   .. data:: probe
+
+      A probe.
+
+
+   .. data:: relay
+
+      A relay.
+
+
+   .. data:: station
+
+      A station.
+
+
+   .. data:: base
+
+      A base.
+
+
+   .. data:: lander
+
+      A lander.
+
+
+   .. data:: rover
+
+      A rover.
+
+
+   .. data:: plane
+
+      A plane.
+
+
+   .. data:: eva
+
+      A kerbal on EVA.
+
+
+   .. data:: flag
+
+      A flag.
+
+
+   .. data:: debris
+
+      Debris.
+
+
+   .. data:: space_object
+
+      An asteroid or comet.
+
+
+   .. data:: deployed_science
+
+      Deployed science equipment.
+
+
+   .. data:: launch_site
+
+      A launch site.
+
+
+   .. data:: runway
+
+      A runway.
+
+
+   .. data:: ksc
+
+      The Kerbal Space Center.

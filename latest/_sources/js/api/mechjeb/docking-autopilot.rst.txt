@@ -11,14 +11,13 @@ DockingAutopilot
 
    The docking autopilot, which docks with the target docking port.
 
-   .. method:: getEnabled()
-               setEnabled(value)
+   | Base class: :class:`MechJeb.ComputerModule`
 
-      Whether the module is enabled.
+   .. container:: inherited-members
 
-      :Property: Can be read or written
-      :rtype: ``boolean``
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
+
+      * From :class:`MechJeb.ComputerModule`: :meth:`getEnabled <MechJeb.ComputerModule.getEnabled>`, :meth:`setEnabled <MechJeb.ComputerModule.setEnabled>`
 
    .. method:: getStatus()
 

@@ -81,6 +81,12 @@ Closing the Connection
 
 .. literalinclude:: /scripts/lua/Connecting3.lua
 
+On Lua 5.4, a to-be-closed variable closes the connection when it goes out of scope:
+
+.. code-block:: lua
+
+   local conn <close> = krpc.connect('My Example Program')
+
 A connection you do not close stays open until the garbage collector collects it, or your program
 exits.
 
@@ -197,6 +203,28 @@ A vessel far from the active vessel is *unloaded*, and the game keeps no parts f
 itself reads normally, but a call on one of its parts raises an error naming
 :class:`KRPC.ObjectNotLoadedException`. The part works again once the vessel comes back into range.
 
+A class can derive from a base class. ``SolarPanel`` and ``Antenna`` derive from
+``DeployablePart``, the base of the part modules that deploy, so a list can hold both:
+
+.. code-block:: lua
+
+   local deployables = {}
+   for _, panel in ipairs(vessel.parts.solar_panels) do
+     table.insert(deployables, panel)
+   end
+   for _, antenna in ipairs(vessel.parts.antennas) do
+     table.insert(deployables, antenna)
+   end
+   for _, deployable in ipairs(deployables) do
+     print(deployable.deployed)  -- Declared by DeployablePart
+     if conn.space_center.SolarPanel:class_of(deployable) then
+       print(deployable.energy_flow)
+     end
+   end
+
+An object has the members of the bases of its class, and can be passed where a base class is
+expected. An object held as its base class keeps its own class.
+
 .. seealso:: :doc:`/user-guide/object-lifetime` describes how each kind of object behaves in more
              detail.
 
@@ -220,7 +248,7 @@ altitude and speed together:
 
 .. literalinclude:: /scripts/lua/RunFunction.lua
 
-:meth:`~krpc.Connection.get_call` returns the call a procedure makes, as a message for
+:meth:`~krpc.Connection.get_call` returns the call a procedure makes, as a :class:`~krpc.Call` for
 :meth:`~KRPC.Expression.call` to embed in the function. A property is read through its getter,
 such as ``flight.get_speed``, with the object as the first argument.
 :meth:`~krpc.Connection.get_call_template` names a procedure through its class, with no object or
@@ -231,10 +259,10 @@ arguments, for :meth:`~KRPC.Expression.call_with_arguments` to supply each argum
 Running a Function
 ^^^^^^^^^^^^^^^^^^
 
-:meth:`~krpc.Connection.run` runs a function once, and returns its value. The server runs the whole
-function within one physics tick, so every value it reads comes from the same moment in the game.
-In the example, the altitude and the speed are consistent with each other, which two separate calls
-cannot guarantee.
+:meth:`~krpc.Connection.run` runs a function once, and returns its value. The server runs the
+function in one game update, so every value it reads comes from the same moment in the game. A
+function that :ref:`waits <server-side-functions-waits>` spans several updates. In the example, the
+altitude and the speed are consistent with each other, which two separate calls cannot guarantee.
 
 A function takes arguments through its parameters. The following compiles a function ahead of its
 first run, then passes it an argument:
@@ -363,19 +391,19 @@ Client API Reference
 
       Closes the connection. Closing a connection that is already closed does nothing.
 
-   .. method:: get_call(procedure: function, ...): table
+   .. method:: get_call(procedure: function, ...): krpc.Call
 
       The call a procedure of a service or a class makes with the given arguments, as a
-      ``KRPC.ProcedureCall`` message for :meth:`~KRPC.Expression.call`. A property is read
+      :class:`Call` for :meth:`~KRPC.Expression.call`. A property is read
       through its getter, ``get_<name>``, and set through its setter, ``set_<name>``, each with
       the object or the service as the first argument.
 
       Raises an error if a service's property is not given the service.
 
-   .. method:: get_call_template(procedure: function): table
+   .. method:: get_call_template(procedure: function): krpc.CallTemplate
 
-      The call template of a procedure of a service or a class, a ``KRPC.ProcedureCall`` message
-      that names the procedure and carries no arguments, for
+      The call template of a procedure of a service or a class, a :class:`CallTemplate` that
+      names the procedure and carries no arguments, for
       :meth:`~KRPC.Expression.call_with_arguments` to supply each one. The procedure is reached
       through its class or service, such as ``conn.space_center.Engine.get_has_fuel``. The
       procedure itself, passed where a call is expected, is converted to its call template.
@@ -387,8 +415,9 @@ Client API Reference
 
    .. method:: run(func: KRPC.Expression, ...): any
 
-      Runs a server side function within a single physics tick, and returns its value. The
-      arguments are passed to the function's parameters, with ``nil`` or :data:`Types.none
+      Runs a server side function in one game update, and returns its value. A function that waits
+      spans several updates. The arguments are passed to the function's parameters, with ``nil`` or
+      :data:`Types.none
       <krpc.Types.none>` for a null. Returns ``nil`` for a function with no value, and for a null
       value.
 
@@ -399,6 +428,21 @@ Client API Reference
 
       The :mod:`KRPC` service, providing the server's basic functionality. Each of the server's
       other services is a field too, such as ``space_center``.
+
+.. class:: Procedure
+
+   A call of a remote procedure, as a :class:`Call` or a :class:`CallTemplate`, which
+   :meth:`~KRPC.Expression.call` and :meth:`~KRPC.Expression.call_with_arguments` take.
+
+.. class:: Call
+
+   A call of a remote procedure with its arguments, returned by :meth:`Connection.get_call`.
+   Derives from :class:`Procedure`.
+
+.. class:: CallTemplate
+
+   A call of a remote procedure with no arguments, returned by
+   :meth:`Connection.get_call_template`. Derives from :class:`Procedure`.
 
 .. data:: Types.none
 

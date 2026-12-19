@@ -1,0 +1,113 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: kerbalalarmclock
+   :no-index:
+
+AlarmType
+=========
+
+
+.. go:type:: AlarmType int32
+
+   The type of an alarm.
+
+
+.. go:const:: AlarmTypeRaw
+
+   An alarm for a specific date/time or a specific period in the future.
+
+
+.. go:const:: AlarmTypeManeuver
+
+   An alarm based on the next maneuver node on the current ships flight path.
+   This node will be stored and can be restored when you come back to the ship.
+
+
+.. go:const:: AlarmTypeManeuverAuto
+
+   See :go:const:`~kerbalalarmclock.AlarmTypeManeuver`.
+
+
+.. go:const:: AlarmTypeApoapsis
+
+   An alarm for furthest part of the orbit from the planet.
+
+
+.. go:const:: AlarmTypePeriapsis
+
+   An alarm for nearest part of the orbit from the planet.
+
+
+.. go:const:: AlarmTypeAscendingNode
+
+   Ascending node for the targeted object, or equatorial ascending node.
+
+
+.. go:const:: AlarmTypeDescendingNode
+
+   Descending node for the targeted object, or equatorial descending node.
+
+
+.. go:const:: AlarmTypeClosest
+
+   An alarm based on the closest approach of this vessel to the targeted
+   vessel, some number of orbits into the future.
+
+
+.. go:const:: AlarmTypeContract
+
+   An alarm based on the expiry or deadline of contracts in career modes.
+
+
+.. go:const:: AlarmTypeContractAuto
+
+   See :go:const:`~kerbalalarmclock.AlarmTypeContract`.
+
+
+.. go:const:: AlarmTypeCrew
+
+   An alarm that is attached to a crew member.
+
+
+.. go:const:: AlarmTypeDistance
+
+   An alarm that is triggered when a selected target comes within a chosen distance.
+
+
+.. go:const:: AlarmTypeEarthTime
+
+   An alarm based on the time in the "Earth" alternative Universe (aka the Real World).
+
+
+.. go:const:: AlarmTypeLaunchRendevous
+
+   An alarm that fires as your landed craft passes under the orbit of your target.
+
+
+.. go:const:: AlarmTypeSOIChange
+
+   An alarm manually based on when the next SOI point is on the flight path
+   or set to continually monitor the active flight path and add alarms as it
+   detects SOI changes.
+
+
+.. go:const:: AlarmTypeSOIChangeAuto
+
+   See :go:const:`~kerbalalarmclock.AlarmTypeSOIChange`.
+
+
+.. go:const:: AlarmTypeTransfer
+
+   An alarm based on Interplanetary Transfer Phase Angles, i.e. when should
+   I launch to planet X? Based on Kosmo Not's post and used in Olex's
+   Calculator.
+
+
+.. go:const:: AlarmTypeTransferModelled
+
+   See :go:const:`~kerbalalarmclock.AlarmTypeTransfer`.
+
+
+.. go:const:: AlarmTypeScienceLab
+
+   An alarm for when a science lab has finished processing data.

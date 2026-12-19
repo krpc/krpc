@@ -1,0 +1,54 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::kerbal_alarm_clock
+
+Service
+=======
+
+
+.. rust:struct:: KerbalAlarmClock
+
+   Provides functionality to interact with Kerbal Alarm Clock.
+
+   Made with ``KerbalAlarmClock::new(&conn)``. A member also has a ``_call`` form, for
+   :ref:`async code <rust-client-async>` and :ref:`streams <rust-client-streams>`, and a
+   ``_call_template`` form for :ref:`server side functions <rust-client-functions>`.
+
+   .. rust:fn:: available(&self) -> krpc::Result<bool>
+
+      Whether Kerbal Alarm Clock is available.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: alarms(&self) -> krpc::Result<Vec<Alarm>>
+
+      A list of all the alarms.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Space Center, Flight, Tracking Station, Editor Vab, Editor Sph, Astronaut Complex, Mission Control, Research And Development, Administration
+
+   .. rust:fn:: alarm_with_name(&self, name: &str) -> krpc::Result<Option<Alarm>>
+
+      Get the alarm with the given *name*, or ``None``
+      if no alarms have that name. If more than one alarm has the name,
+      only returns one of them.
+
+      :param name: Name of the alarm to search for.
+      :Game Scenes: Space Center, Flight, Tracking Station, Editor Vab, Editor Sph, Astronaut Complex, Mission Control, Research And Development, Administration
+
+   .. rust:fn:: alarms_with_type(&self, type_: AlarmType) -> krpc::Result<Vec<Alarm>>
+
+      Get a list of alarms of the specified *type_*.
+
+      :param type_: Type of alarm to return.
+      :Game Scenes: Space Center, Flight, Tracking Station, Editor Vab, Editor Sph, Astronaut Complex, Mission Control, Research And Development, Administration
+
+   .. rust:fn:: create_alarm(&self, type_: AlarmType, name: &str, ut: f64) -> krpc::Result<Alarm>
+
+      Create a new alarm and return it.
+
+      :param type_: Type of the new alarm.
+      :param name: Name of the new alarm.
+      :param ut: Time at which the new alarm should trigger.
+      :Game Scenes: Space Center, Flight, Tracking Station, Editor Vab, Editor Sph, Astronaut Complex, Mission Control, Research And Development, Administration

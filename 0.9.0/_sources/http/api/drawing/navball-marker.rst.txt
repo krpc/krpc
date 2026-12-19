@@ -1,0 +1,251 @@
+.. default-domain:: http
+.. highlight:: json
+
+
+NavballMarker
+=============
+
+
+.. _http-Drawing.NavballMarker:
+
+.. rubric:: NavballMarker
+
+A marker drawn on the navball. Created using :http:post:`/drawing/add-navball-marker`.
+
+.. note::
+
+   A visible marker is still hidden while it is on the far side of the navball.
+
+
+| Base class: :ref:`Marker <http-Drawing.Marker>`
+
+A ``NavballMarker`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
+
+
+.. http:get:: /drawing/navball-marker/(id)/direction
+
+   Direction that the marker is drawn at.
+
+
+   :param id: The identifier of the :ref:`NavballMarker <http-Drawing.NavballMarker>` object.
+
+   :resjson tuple<double, double, double> value:
+
+.. http:put:: /drawing/navball-marker/(id)/direction
+
+   Direction that the marker is drawn at.
+
+
+   :param id: The identifier of the :ref:`NavballMarker <http-Drawing.NavballMarker>` object.
+
+   :reqjson tuple<double, double, double> value: The new value.
+
+
+
+
+.. http:get:: /drawing/navball-marker/(id)/reference-frame
+
+   The reference frame that the position or direction of the marker is in.
+
+   Inherited from :ref:`Marker <http-Drawing.Marker>`.
+
+
+   :param id: The identifier of the :ref:`NavballMarker <http-Drawing.NavballMarker>` object.
+
+   :resjson SpaceCenter.ReferenceFrame value:
+
+.. http:put:: /drawing/navball-marker/(id)/reference-frame
+
+   The reference frame that the position or direction of the marker is in.
+
+   Inherited from :ref:`Marker <http-Drawing.Marker>`.
+
+
+   :param id: The identifier of the :ref:`NavballMarker <http-Drawing.NavballMarker>` object.
+
+   :reqjson SpaceCenter.ReferenceFrame value: The new value.
+
+
+
+
+.. http:get:: /drawing/navball-marker/(id)/visible
+
+   Whether the object is visible.
+
+   Inherited from :ref:`Drawable <http-Drawing.Drawable>`.
+
+
+   :param id: The identifier of the :ref:`NavballMarker <http-Drawing.NavballMarker>` object.
+
+   :resjson bool value:
+
+.. http:put:: /drawing/navball-marker/(id)/visible
+
+   Whether the object is visible.
+
+   Inherited from :ref:`Drawable <http-Drawing.Drawable>`.
+
+
+   :param id: The identifier of the :ref:`NavballMarker <http-Drawing.NavballMarker>` object.
+
+   :reqjson bool value: The new value.
+
+
+
+
+.. http:get:: /drawing/navball-marker/(id)/color
+
+   The color of the object.
+
+   Inherited from :ref:`Drawable <http-Drawing.Drawable>`.
+
+   .. note::
+
+      For a path drawn with more than one color, this is the color at its start.
+
+
+   :param id: The identifier of the :ref:`NavballMarker <http-Drawing.NavballMarker>` object.
+
+   :resjson StdLib.ColorRGB value:
+
+.. http:put:: /drawing/navball-marker/(id)/color
+
+   The color of the object.
+
+   Inherited from :ref:`Drawable <http-Drawing.Drawable>`.
+
+   .. note::
+
+      For a path drawn with more than one color, this is the color at its start.
+
+
+   :param id: The identifier of the :ref:`NavballMarker <http-Drawing.NavballMarker>` object.
+
+   :reqjson StdLib.ColorRGB value: The new value.
+
+
+
+
+.. http:get:: /drawing/navball-marker/(id)/icon
+
+   The icon that the marker is drawn with.
+   See :http:post:`/drawing/navball-marker/available-icons` for the icons that can be used.
+
+
+   :param id: The identifier of the :ref:`NavballMarker <http-Drawing.NavballMarker>` object.
+
+   :resjson string value:
+
+.. http:put:: /drawing/navball-marker/(id)/icon
+
+   The icon that the marker is drawn with.
+   See :http:post:`/drawing/navball-marker/available-icons` for the icons that can be used.
+
+
+   :param id: The identifier of the :ref:`NavballMarker <http-Drawing.NavballMarker>` object.
+
+   :reqjson string value: The new value.
+
+
+
+
+.. http:get:: /drawing/navball-marker/(id)/image
+
+   The image that the marker is drawn with in place of its icon, or null to draw the
+   icon.
+
+   Inherited from :ref:`Marker <http-Drawing.Marker>`.
+
+
+   :param id: The identifier of the :ref:`NavballMarker <http-Drawing.NavballMarker>` object.
+
+   :resjson Drawing.Image? value:
+
+.. http:put:: /drawing/navball-marker/(id)/image
+
+   The image that the marker is drawn with in place of its icon, or null to draw the
+   icon.
+
+   Inherited from :ref:`Marker <http-Drawing.Marker>`.
+
+
+   :param id: The identifier of the :ref:`NavballMarker <http-Drawing.NavballMarker>` object.
+
+   :reqjson Drawing.Image? value: The new value.
+
+
+
+
+.. http:post:: /drawing/navball-marker/available-icons
+
+   A list of all available icons, taken from "GameData/Squad/Contracts/Icons/".
+
+
+   :resjson list<string> value:
+
+
+
+
+
+.. http:get:: /drawing/navball-marker/(id)/size
+
+   Size of the marker, relative to the size of the navball's own markers.
+
+
+   :param id: The identifier of the :ref:`NavballMarker <http-Drawing.NavballMarker>` object.
+
+   :resjson float value:
+
+.. http:put:: /drawing/navball-marker/(id)/size
+
+   Size of the marker, relative to the size of the navball's own markers.
+
+
+   :param id: The identifier of the :ref:`NavballMarker <http-Drawing.NavballMarker>` object.
+
+   :reqjson float value: The new value.
+
+
+
+
+.. http:get:: /drawing/navball-marker/(id)/material
+
+   The material used to render the object.
+   Creates the material from a shader with the given name.
+   Throws an exception if the object is a marker, which the game draws with its own
+   material.
+
+   Inherited from :ref:`Drawable <http-Drawing.Drawable>`.
+
+
+   :param id: The identifier of the :ref:`NavballMarker <http-Drawing.NavballMarker>` object.
+
+   :resjson string value:
+
+.. http:put:: /drawing/navball-marker/(id)/material
+
+   The material used to render the object.
+   Creates the material from a shader with the given name.
+   Throws an exception if the object is a marker, which the game draws with its own
+   material.
+
+   Inherited from :ref:`Drawable <http-Drawing.Drawable>`.
+
+
+   :param id: The identifier of the :ref:`NavballMarker <http-Drawing.NavballMarker>` object.
+
+   :reqjson string value: The new value.
+
+
+
+
+.. http:post:: /drawing/navball-marker/(id)/remove
+
+   Remove the object.
+
+   Inherited from :ref:`Drawable <http-Drawing.Drawable>`.
+
+
+   :param id: The identifier of the :ref:`NavballMarker <http-Drawing.NavballMarker>` object.

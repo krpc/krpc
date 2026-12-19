@@ -20,8 +20,9 @@ Obtained by calling :http:post:`/space-center/vessel/(id)/flight`.
    To get orbital information, such as the apoapsis or inclination, see :ref:`Orbit <http-SpaceCenter.Orbit>`.
 
 
-A ``Flight`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Flight`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/flight/(id)/g-force
@@ -903,14 +904,11 @@ an object takes it as ``(id)``.
 
    The vessels Reynolds number.
 
-   .. note::
-
-      Requires Ferram Aerospace Research.
-
 
    :param id: The identifier of the :ref:`Flight <http-SpaceCenter.Flight>` object.
 
    :resjson float value:
+   :Requires: |mod FAR|
 
 
 
@@ -1010,14 +1008,11 @@ an object takes it as ``(id)``.
    The current amount of stall, between 0 and 1. A value greater than 0.005 indicates
    a minor stall and a value greater than 0.5 indicates a large-scale stall.
 
-   .. note::
-
-      Requires Ferram Aerospace Research.
-
 
    :param id: The identifier of the :ref:`Flight <http-SpaceCenter.Flight>` object.
 
    :resjson float value:
+   :Requires: |mod FAR|
 
 
 
@@ -1027,14 +1022,11 @@ an object takes it as ``(id)``.
    The coefficient of drag. This is the amount of drag produced by the vessel.
    It depends on air speed, air density and wing area.
 
-   .. note::
-
-      Requires Ferram Aerospace Research.
-
 
    :param id: The identifier of the :ref:`Flight <http-SpaceCenter.Flight>` object.
 
    :resjson float value:
+   :Requires: |mod FAR|
 
 
 
@@ -1044,14 +1036,11 @@ an object takes it as ``(id)``.
    The coefficient of lift. This is the amount of lift produced by the vessel, and
    depends on air speed, air density and wing area.
 
-   .. note::
-
-      Requires Ferram Aerospace Research.
-
 
    :param id: The identifier of the :ref:`Flight <http-SpaceCenter.Flight>` object.
 
    :resjson float value:
+   :Requires: |mod FAR|
 
 
 
@@ -1060,14 +1049,11 @@ an object takes it as ``(id)``.
 
    The `ballistic coefficient <https://en.wikipedia.org/wiki/Ballistic_coefficient>`_.
 
-   .. note::
-
-      Requires Ferram Aerospace Research.
-
 
    :param id: The identifier of the :ref:`Flight <http-SpaceCenter.Flight>` object.
 
    :resjson float value:
+   :Requires: |mod FAR|
 
 
 
@@ -1079,14 +1065,11 @@ an object takes it as ``(id)``.
    efficient vessel. This value is the number of Newtons of fuel that are burned,
    per hour, to produce one newton of thrust.
 
-   .. note::
-
-      Requires Ferram Aerospace Research.
-
 
    :param id: The identifier of the :ref:`Flight <http-SpaceCenter.Flight>` object.
 
    :resjson float value:
+   :Requires: |mod FAR|
 
 
 
@@ -1101,9 +1084,13 @@ A force and a torque that act together.
 Passed and returned as an object with these fields:
 
 
-``force`` (tuple<double, double, double>)
+``force`` (``tuple<double, double, double>``)
    The force, in Newtons.
 
 
-``torque`` (tuple<double, double, double>)
+``torque`` (``tuple<double, double, double>``)
    The torque, in :math:`\mathrm{N \cdot m}`.
+
+
+
+.. include:: /mods.inc

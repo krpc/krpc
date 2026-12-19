@@ -1,0 +1,47 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::ui
+
+Dropdown
+========
+
+
+.. rust:struct:: Dropdown
+
+   A control for choosing one of a list of options, which are shown when it is clicked.
+   Added to a :rust:struct:`~krpc::ui::Canvas` or a :rust:struct:`~krpc::ui::Panel`.
+
+   | Base class: :rust:struct:`~krpc::ui::InputControl`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::ui::InputControl`: :rust:fn:`changed <krpc::ui::InputControl::changed>`, :rust:fn:`set_changed <krpc::ui::InputControl::set_changed>`
+      * From :rust:struct:`~krpc::ui::Control`: :rust:fn:`interactable <krpc::ui::Control::interactable>`, :rust:fn:`set_interactable <krpc::ui::Control::set_interactable>`, :rust:fn:`color <krpc::ui::Control::color>`, :rust:fn:`set_color <krpc::ui::Control::set_color>`, :rust:fn:`tooltip <krpc::ui::Control::tooltip>`, :rust:fn:`set_tooltip <krpc::ui::Control::set_tooltip>`
+      * From :rust:struct:`~krpc::ui::Object`: :rust:fn:`rect_transform <krpc::ui::Object::rect_transform>`, :rust:fn:`layout_element <krpc::ui::Object::layout_element>`, :rust:fn:`visible <krpc::ui::Object::visible>`, :rust:fn:`set_visible <krpc::ui::Object::set_visible>`, :rust:fn:`remove <krpc::ui::Object::remove>`
+
+   .. rust:fn:: options(&self) -> krpc::Result<Vec<String>>
+              set_options(&self, value: &[String]) -> krpc::Result<()>
+
+      The options that the dropdown offers.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         Setting the options resets the selection to the first of them, or to nothing
+         when the list is empty.
+
+   .. rust:fn:: selected_index(&self) -> krpc::Result<i32>
+              set_selected_index(&self, value: i32) -> krpc::Result<()>
+
+      The position in :rust:fn:`~krpc::ui::Dropdown::options` of the option that is chosen.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         Zero while the dropdown has no options, as there is nothing to choose.

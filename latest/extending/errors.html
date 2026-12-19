@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Errors and Warnings &#8212; kRPC v0.8.0 documentation</title>
+    <title>Errors and Warnings &#8212; kRPC v0.9.0 documentation</title>
   
   
   
@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/lua.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=ba67256c" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7abfd983" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=486e5634"></script>
+    <script src="../_static/documentation_options.js?v=39bb1c6d"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
@@ -48,14 +48,14 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://krpc.github.io/krpc/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.8.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.9.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../_static/external-links.js?v=e8892020"></script>
     <script src="../_static/build-info.js?v=19ceb065"></script>
-    <link rel="canonical" href="https://krpc.github.io/krpc/0.8.0/extending/errors.html" />
+    <link rel="canonical" href="https://krpc.github.io/krpc/0.9.0/extending/errors.html" />
     <link rel="icon" href="../_static/logo-mark.svg"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.8.0" />
+  <meta name="docsearch:version" content="0.9.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -485,6 +485,7 @@
 <li class="toctree-l2"><a class="reference internal" href="clientgen.html">Generating Service Code for Static Clients</a></li>
 <li class="toctree-l2"><a class="reference internal" href="docgen.html">API Reference Pages</a></li>
 <li class="toctree-l2"><a class="reference internal" href="testing.html">In-Game Tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="transports.html">Transports</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../communication-protocols.html">Communication Protocols</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -504,6 +505,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../client-design/java.html">Java Client Design</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../client-design/lua.html">Lua Client Design</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../client-design/js.html">JavaScript Client Design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../client-design/go.html">Go Client Design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../client-design/rust.html">Rust Client Design</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../client-spec.html">Client Specification</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -609,8 +612,16 @@ fails with a “procedure not found” error.</p>
 cannot serialize</p></td>
 <td><p>That member</p></td>
 </tr>
-<tr class="row-odd"><td><p>A class, enumeration, structure or exception that is not valid</p></td>
+<tr class="row-odd"><td><p>A class, enumeration, structure or exception that is not valid, such as a generic class, or
+a class with a member that overrides or hides a member of its base class</p></td>
 <td><p>That type, and each member or structure that uses it</p></td>
+</tr>
+<tr class="row-even"><td><p>A class whose base class is left out</p></td>
+<td><p>The class, the classes derived from it, and each member or structure that uses them</p></td>
+</tr>
+<tr class="row-odd"><td><p>A class whose base class is in another service that derives classes from the class’s
+service, directly or through other services</p></td>
+<td><p>The class, the classes derived from it, and each member or structure that uses them</p></td>
 </tr>
 <tr class="row-even"><td><p>An assembly with types that fail to load, such as from a missing dependency</p></td>
 <td><p>Its services</p></td>
@@ -628,11 +639,21 @@ cannot serialize</p></td>
 <td><p>Both members. An extension member that shares a name with a member of the class is left
 out, and the class keeps its own member</p></td>
 </tr>
-<tr class="row-odd"><td><p>Two parameters of a procedure, values of an enumeration or fields of a structure that share
+<tr class="row-odd"><td><p>An extension member that shares a name with a member of a base class or a derived class</p></td>
+<td><p>The extension member, and the other member too if it is an extension member</p></td>
+</tr>
+<tr class="row-even"><td><p>A <a class="reference internal" href="other-mods.html#attribute-KRPCRequiresMod" title="attribute: KRPCRequiresMod"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCRequiresMod</span></code></a> that has no effect, as <a class="reference internal" href="attributes.html#service-api-availability"><span class="std std-ref">Game Scenes and Required Mods</span></a> describes</p></td>
+<td><p>None</p></td>
+</tr>
+<tr class="row-odd"><td><p>A <a class="reference internal" href="attributes.html#attribute-KRPCNotStreamable" title="attribute: KRPCNotStreamable"><code class="xref cs cs-attr docutils literal notranslate"><span class="pre">KRPCNotStreamable</span></code></a> on a member that is not a procedure, method, property or
+property setter</p></td>
+<td><p>None</p></td>
+</tr>
+<tr class="row-even"><td><p>Two parameters of a procedure, values of an enumeration or fields of a structure that share
 a name</p></td>
 <td><p>The procedure, enumeration or structure</p></td>
 </tr>
-<tr class="row-even"><td><p>An identifier of 0, or one shared by two services, two procedures of a service or two types
+<tr class="row-odd"><td><p>An identifier of 0, or one shared by two services, two procedures of a service or two types
 of a service</p></td>
 <td><p>Each service, procedure or type with that identifier</p></td>
 </tr>
@@ -647,9 +668,12 @@ problem, with the member they are missing.</p>
 reach.</p>
 <p>The kRPC Problems window opens at the main menu, with a category for each service with errors,
 one for the warnings and one for the <a class="reference internal" href="other-mods.html#service-api-other-mods"><span class="std std-ref">mod integrations</span></a> that failed
-to load. Click a category to expand it. The log has the full messages.</p>
-<p>The window’s “Don’t show again” button hides it until the problems change. The “Show problems”
-option in the server window opens it again.</p>
+to load. Further categories list the RPCs broken by a missing member, and a game version other
+than the one kRPC was built and tested for. Click a category to expand it. The log has the full
+messages.</p>
+<p>The window’s “Hide” button hides it until the problems change. The “Problems” option in the
+server window opens it again. A missing <code class="docutils literal notranslate"><span class="pre">KRPC</span></code> service disables kRPC, and its
+window cannot be hidden.</p>
 <p><code class="docutils literal notranslate"><span class="pre">krpc-servicedefs</span></code> stops at the first error or warning. Running it on your assembly before a
 release checks the service, see <a class="reference internal" href="clientgen.html#service-api-clientgen"><span class="std std-ref">Generating Service Code for Static Clients</span></a>.</p>
 </section>

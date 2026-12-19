@@ -564,34 +564,6 @@ Orbit
 
    
 
-   .. function:: double orbital_speed()
-
-      .. warning:: Deprecated. Use :func:`Orbit::speed` instead.
-
-      The current orbital speed in :math:`\mathrm{m/s}`.
-
-   
-
-   .. function:: double orbital_speed_at(double ut)
-
-      .. warning:: Deprecated. Use :func:`Orbit::speed_at` instead.
-
-      The orbital speed at the given time, in :math:`\mathrm{m/s}`.
-
-      :Parameters:
-
-       * **ut** -- The universal time to measure the speed at.
-
-   
-
-   .. function:: double orbital_energy()
-
-      .. warning:: Deprecated. Use :func:`Orbit::specific_energy` instead.
-
-      The specific orbital energy of the orbit, in :math:`\mathrm{J/kg}`.
-
-   
-
    .. function:: static std::tuple<double, double, double> reference_plane_normal(krpc::Connection& connection, ReferenceFrame reference_frame)
 
       The direction that is normal to the orbits reference plane,

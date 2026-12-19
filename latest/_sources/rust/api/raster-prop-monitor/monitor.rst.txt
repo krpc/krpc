@@ -1,0 +1,219 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::raster_prop_monitor
+
+Monitor
+=======
+
+
+.. rust:struct:: Monitor
+
+   A Raster Prop Monitor screen in an IVA, such as an MFD.
+   Obtained by calling :rust:fn:`~krpc::raster_prop_monitor::RasterPropMonitor::monitors`.
+
+   .. note::
+
+      Raster Prop Monitor draws a monitor only while the player is in the IVA of its pod, or
+      the IVA overlay is on. Reading another monitor's text or image updates it, in any camera
+      mode.
+
+   .. rust:fn:: part(&self) -> krpc::Result<krpc::space_center::Part>
+
+      The part the monitor is in.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: prop_name(&self) -> krpc::Result<String>
+
+      The name of the prop, e.g. ``RasterPropMonitorBasicMFD``.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: pages(&self) -> krpc::Result<Vec<String>>
+
+      The names of the pages, in the order of the prop's configuration.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: active_page(&self) -> krpc::Result<String>
+              set_active_page(&self, value: &str) -> krpc::Result<()>
+
+      Returns the name of the page the monitor shows, and sets it as a press of the page's
+      button does. Raster Prop Monitor can refuse the switch, or redirect it to another
+      page, as the prop's configuration sets. Throws an exception if the monitor has no page with
+      the name.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: buttons(&self) -> krpc::Result<Vec<String>>
+
+      The names of the monitor's buttons, e.g. ``button_UP``. A button's index in
+      this list is its identifier. A name is empty where the configuration leaves a gap.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         These are the buttons that the active page handles. The buttons that select pages
+         are not in the list.
+
+   .. rust:fn:: press_button(&self, id: i32) -> krpc::Result<()>
+
+      Press and release a button, as the player does. The release is on the next frame.
+      Throws an exception if the monitor has no button with the identifier.
+
+      :param id: The button's index in :rust:fn:`~krpc::raster_prop_monitor::Monitor::buttons`.
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+   .. rust:fn:: page_buttons(&self) -> krpc::Result<Vec<String>>
+
+      The names of the prop's buttons that select the monitor's pages, e.g.
+      ``buttonR1``. A captured button is one of them.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: press_page_button(&self, name: &str) -> krpc::Result<()>
+
+      Press and release a page button, as the player does. The release is on the next
+      frame. A captured button shows the page the script chose.
+      Throws an exception if the button does not select the monitor's pages.
+
+      :param name: The name of the button, from :rust:fn:`~krpc::raster_prop_monitor::Monitor::page_buttons`.
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+   .. rust:fn:: capture_button(&self, name: &str, page: &str) -> krpc::Result<()>
+
+      Take a page button from Raster Prop Monitor. A press of the button then shows the
+      given page, such as the ``krpc`` page of the monitor's own display, in place of
+      the pages Raster Prop Monitor assigns it, and fires :rust:fn:`~krpc::raster_prop_monitor::Monitor::captured_button_pressed`.
+      The capture lasts while KSP builds the IVA again, but is not saved with the game.
+      Throws an exception if the button does not select the monitor's pages, or the
+      monitor has no page with the name.
+
+      :param name: The name of the button, from :rust:fn:`~krpc::raster_prop_monitor::Monitor::page_buttons`.
+      :param page: The name of the page to show.
+      :Game Scenes: Flight
+
+   .. rust:fn:: release_capture(&self, name: &str) -> krpc::Result<()>
+
+      Give a captured page button back to Raster Prop Monitor.
+
+      :param name: The name of the button.
+      :Game Scenes: Flight
+
+   .. rust:fn:: captured_button_pressed(&self, name: &str) -> krpc::Result<krpc::Event>
+
+      An event that fires when the player presses a captured page button.
+      The event lasts until it is removed.
+
+      :param name: The name of the button.
+      :Game Scenes: Flight
+
+   .. rust:fn:: display(&self) -> krpc::Result<Display>
+
+      The monitor's own display, which its pages show when their ``KRPCDisplay``
+      handler names no display.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: screen_width(&self) -> krpc::Result<i32>
+
+      The width of the screen, in characters.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: screen_height(&self) -> krpc::Result<i32>
+
+      The height of the screen, in lines.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: screen_pixel_width(&self) -> krpc::Result<i32>
+
+      The width of the screen, in pixels.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: screen_pixel_height(&self) -> krpc::Result<i32>
+
+      The height of the screen, in pixels.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: letter_width(&self) -> krpc::Result<i32>
+
+      The width of a character, in pixels.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: letter_height(&self) -> krpc::Result<i32>
+
+      The height of a character, in pixels.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: default_color(&self) -> krpc::Result<krpc::std_lib::ColorRgba>
+
+      The color of text with no color tag, on the active page.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: text(&self) -> krpc::Result<String>
+
+      The text of the active page, as the screen shows it: one line per screen line,
+      holding the characters Raster Prop Monitor draws. The tags it draws nothing for,
+      such as colors, are removed.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: raw_text(&self) -> krpc::Result<String>
+
+      The text of the active page with its variables formatted, and Raster Prop
+      Monitor's markup kept: colors ``[#rrggbb]`` and ``[#rrggbbaa]``, nudges
+      ``[@xN]`` and ``[@yN]`` in pixels, ``[hw]`` and ``[dw]`` for half and
+      double width, ``[sup]``, ``[sub]`` and ``[fontN]``.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The page's text overlay, drawn over the text, is not included.
+
+   .. rust:fn:: variables(&self) -> krpc::Result<Vec<String>>
+
+      The names of the variables the active page shows, in the order of its text.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: image(&self, format: Option<krpc::std_lib::ImageFormat>, quality: Option<i32>) -> krpc::Result<Vec<u8>>
+
+      The screen as an image, at :rust:fn:`~krpc::raster_prop_monitor::Monitor::screen_pixel_width` by
+      :rust:fn:`~krpc::raster_prop_monitor::Monitor::screen_pixel_height` pixels.
+
+      :param format: The format of the image. Defaults to ``krpc::std_lib::ImageFormat::Png``, which ``None`` passes.
+      :param quality: The quality of a JPEG image, from 1 to 100. Defaults to ``75``, which ``None`` passes.
+      :returns: The image data.
+      :Game Scenes: Flight

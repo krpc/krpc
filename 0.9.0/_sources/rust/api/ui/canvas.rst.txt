@@ -1,0 +1,20 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::ui
+
+Canvas
+======
+
+
+.. rust:struct:: Canvas
+
+   A canvas for user interface elements. See :rust:fn:`~krpc::ui::Ui::stock_canvas` and :rust:fn:`~krpc::ui::Ui::add_canvas`.
+
+   | Base class: :rust:struct:`~krpc::ui::Container`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::ui::Container`: :rust:fn:`add_panel <krpc::ui::Container::add_panel>`, :rust:fn:`add_text <krpc::ui::Container::add_text>`, :rust:fn:`add_input_field <krpc::ui::Container::add_input_field>`, :rust:fn:`add_button <krpc::ui::Container::add_button>`, :rust:fn:`add_toggle <krpc::ui::Container::add_toggle>`, :rust:fn:`add_toggle_group <krpc::ui::Container::add_toggle_group>`, :rust:fn:`add_slider <krpc::ui::Container::add_slider>`, :rust:fn:`add_dropdown <krpc::ui::Container::add_dropdown>`, :rust:fn:`add_image <krpc::ui::Container::add_image>`, :rust:fn:`add_scroll_view <krpc::ui::Container::add_scroll_view>`
+      * From :rust:struct:`~krpc::ui::Object`: :rust:fn:`rect_transform <krpc::ui::Object::rect_transform>`, :rust:fn:`layout_element <krpc::ui::Object::layout_element>`, :rust:fn:`visible <krpc::ui::Object::visible>`, :rust:fn:`set_visible <krpc::ui::Object::set_visible>`, :rust:fn:`remove <krpc::ui::Object::remove>`

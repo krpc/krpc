@@ -1,0 +1,38 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: ui
+   :no-index:
+
+Input Control
+=============
+
+
+.. go:type:: InputControl
+
+   The base class of dropdowns, input fields, sliders and toggles, which hold a value the
+   user can change.
+
+   | Base class: :go:type:`~ui.Control`
+   | Derived classes: :go:type:`~ui.Dropdown`, :go:type:`~ui.InputField`, :go:type:`~ui.Slider`, :go:type:`~ui.Toggle`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~ui.Control`: :go:meth:`Interactable <ui.Control.Interactable>`, :go:meth:`SetInteractable <ui.Control.SetInteractable>`, :go:meth:`Color <ui.Control.Color>`, :go:meth:`SetColor <ui.Control.SetColor>`, :go:meth:`Tooltip <ui.Control.Tooltip>`, :go:meth:`SetTooltip <ui.Control.SetTooltip>`
+      * From :go:type:`~ui.Object`: :go:meth:`RectTransform <ui.Object.RectTransform>`, :go:meth:`LayoutElement <ui.Object.LayoutElement>`, :go:meth:`Visible <ui.Object.Visible>`, :go:meth:`SetVisible <ui.Object.SetVisible>`, :go:meth:`Remove <ui.Object.Remove>`
+
+   .. go:method:: Changed(ctx context.Context) (bool, error)
+                  SetChanged(ctx context.Context, value bool) error
+
+      Whether the user has changed the control's value.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+   
+
+      .. note::
+
+         This property is set to true when the user changes the value, and not when a
+         client sets it.
+         A client script should reset the property to false in order to detect subsequent changes.

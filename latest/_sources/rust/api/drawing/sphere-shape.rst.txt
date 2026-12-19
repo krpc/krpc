@@ -1,0 +1,28 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::drawing
+
+SphereShape
+===========
+
+
+.. rust:struct:: SphereShape
+
+   The base class of points and spheres, drawn at a position in a reference frame.
+
+   | Base class: :rust:struct:`~krpc::drawing::Drawable`
+   | Derived classes: :rust:struct:`~krpc::drawing::Point`, :rust:struct:`~krpc::drawing::Sphere`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::drawing::Drawable`: :rust:fn:`visible <krpc::drawing::Drawable::visible>`, :rust:fn:`set_visible <krpc::drawing::Drawable::set_visible>`, :rust:fn:`color <krpc::drawing::Drawable::color>`, :rust:fn:`set_color <krpc::drawing::Drawable::set_color>`, :rust:fn:`material <krpc::drawing::Drawable::material>`, :rust:fn:`set_material <krpc::drawing::Drawable::set_material>`, :rust:fn:`remove <krpc::drawing::Drawable::remove>`
+
+   .. rust:fn:: reference_frame(&self) -> krpc::Result<krpc::space_center::ReferenceFrame>
+              set_reference_frame(&self, value: &krpc::space_center::ReferenceFrame) -> krpc::Result<()>
+
+      The reference frame for the positions of the object.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph

@@ -1,0 +1,54 @@
+.. default-domain:: lua
+.. highlight:: lua
+.. currentmodule:: UI
+
+Control
+=======
+
+
+.. class:: Control
+
+   The base class of buttons, input fields, dropdowns, sliders and toggles.
+
+   | Base class: :class:`UI.Object`
+   | Derived classes: :class:`UI.Button`, :class:`UI.InputControl`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`UI.Object`: :attr:`rect_transform <UI.Object.rect_transform>`, :attr:`layout_element <UI.Object.layout_element>`, :attr:`visible <UI.Object.visible>`, :meth:`remove <UI.Object.remove>`
+
+   .. attribute:: interactable: boolean
+
+      Whether the control responds to the user.
+
+      :Attribute: Can be read or written
+
+      .. note::
+
+         A control that is not interactable is drawn grayed out and ignores the user,
+         but is still visible. Set its visibility to false to hide it instead.
+
+   .. attribute:: color: StdLib.ColorRGBA
+
+      The color the control is tinted with. White, the default, leaves the control drawn
+      as the skin has it.
+
+      :Attribute: Can be read or written
+
+      .. note::
+
+         The tint multiplies the sprite the control is drawn with, in every state, so
+         a control can show a state of its own, an engaged autopilot for instance, by
+         color. It is applied to the part of the control that responds to the user:
+         the body of a button, dropdown or input field, the box of a toggle, and the
+         handle of a slider. A control's label is tinted through the color of its
+         text.
+
+   .. attribute:: tooltip: string
+
+      A short piece of text shown beside the pointer while it rests on the
+      control. Empty, the default, shows nothing.
+
+      :Attribute: Can be read or written

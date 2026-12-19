@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Server Performance &#8212; kRPC v0.8.0 documentation</title>
+    <title>Server Performance &#8212; kRPC v0.9.0 documentation</title>
   
   
   
@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/lua.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=ba67256c" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7abfd983" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=486e5634"></script>
+    <script src="../_static/documentation_options.js?v=39bb1c6d"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
@@ -49,14 +49,14 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://krpc.github.io/krpc/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.8.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.9.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../_static/external-links.js?v=e8892020"></script>
     <script src="../_static/build-info.js?v=19ceb065"></script>
-    <link rel="canonical" href="https://krpc.github.io/krpc/0.8.0/user-guide/server-performance.html" />
+    <link rel="canonical" href="https://krpc.github.io/krpc/0.9.0/user-guide/server-performance.html" />
     <link rel="icon" href="../_static/logo-mark.svg"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -65,7 +65,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.8.0" />
+  <meta name="docsearch:version" content="0.9.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -578,13 +578,14 @@ wait is executed in the next step.</p>
 <section id="choosing-a-preset">
 <span id="server-performance-settings"></span><h2>Choosing a Preset<a class="headerlink" href="#choosing-a-preset" title="Link to this heading">#</a></h2>
 <figure class="align-right" id="id2">
-<img alt="../_images/server-window-advanced.png" src="../_images/server-window-advanced.png" />
+<img alt="../_images/settings-window.png" src="../_images/settings-window.png" />
 <figcaption>
-<p><span class="caption-text">Server window showing the advanced settings.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+<p><span class="caption-text">The settings window.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
-<p>The advanced settings in the server window include a preset. Choosing a preset sets the
-<a class="reference internal" href="#server-performance-settings-list"><span class="std std-ref">settings</span></a> below, and editing a setting shows “Custom”.</p>
+<p>“Settings” in the server window opens the settings window, which includes a performance preset.
+Choosing a preset sets the <a class="reference internal" href="#server-performance-settings-list"><span class="std std-ref">settings</span></a> below. Choose
+“Custom” to edit them.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Preset</p></th>
@@ -593,17 +594,17 @@ wait is executed in the next step.</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>Game first</p></td>
-<td><p>Playing while a script watches: dashboards, telemetry, recording</p></td>
-<td><p>1 ms per frame, waits of up to 1 ms</p></td>
-</tr>
-<tr class="row-odd"><td><p>Balanced, the default</p></td>
+<tr class="row-even"><td><p>Balanced, the default</p></td>
 <td><p>Most scripts</p></td>
 <td><p>Adaptive rate control at 60 fps, up to 10 ms per frame, waits of up to 5 ms</p></td>
 </tr>
-<tr class="row-even"><td><p>Calls first</p></td>
+<tr class="row-odd"><td><p>Calls first</p></td>
 <td><p>Calls over the frame rate: data collection, training, batch jobs</p></td>
 <td><p>20 ms per frame, waits of up to 20 ms</p></td>
+</tr>
+<tr class="row-even"><td><p>Game first</p></td>
+<td><p>Playing while a script watches: dashboards, telemetry, recording</p></td>
+<td><p>1 ms per frame, waits of up to 1 ms</p></td>
 </tr>
 </tbody>
 </table>
@@ -650,7 +651,7 @@ over the last few frames:</p>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Median turnaround: </span><span class="si">%.1f</span><span class="s2"> ms"</span> <span class="o">%</span> <span class="p">(</span><span class="n">stats</span><span class="o">.</span><span class="n">median_turnaround</span> <span class="o">*</span> <span class="mf">1e3</span><span class="p">))</span>
 </pre></div>
 </div>
-<p>“Show info” in the server window shows the same values. Its “Limited by” row names the cause
+<p>“Info” in the server window shows the same values. Its “Limited by” row names the cause
 of a low call rate:</p>
 <ul class="simple">
 <li><p><strong>Budget.</strong> The budget stops the server in most frames. Raise the max time per

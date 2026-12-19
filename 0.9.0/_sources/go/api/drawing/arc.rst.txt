@@ -1,0 +1,67 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: drawing
+   :no-index:
+
+Arc
+===
+
+
+.. go:type:: Arc
+
+   An arc of a circle. Created using :go:meth:`~drawing.Service.AddArc`.
+
+   | Base class: :go:type:`~drawing.FramedPath`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~drawing.FramedPath`: :go:meth:`ReferenceFrame <drawing.FramedPath.ReferenceFrame>`, :go:meth:`SetReferenceFrame <drawing.FramedPath.SetReferenceFrame>`
+      * From :go:type:`~drawing.Path`: :go:meth:`Colors <drawing.Path.Colors>`, :go:meth:`SetColors <drawing.Path.SetColors>`, :go:meth:`Thickness <drawing.Path.Thickness>`, :go:meth:`SetThickness <drawing.Path.SetThickness>`, :go:meth:`StartArrow <drawing.Path.StartArrow>`, :go:meth:`SetStartArrow <drawing.Path.SetStartArrow>`, :go:meth:`EndArrow <drawing.Path.EndArrow>`, :go:meth:`SetEndArrow <drawing.Path.SetEndArrow>`, :go:meth:`ArrowSize <drawing.Path.ArrowSize>`, :go:meth:`SetArrowSize <drawing.Path.SetArrowSize>`, :go:meth:`Dashed <drawing.Path.Dashed>`, :go:meth:`SetDashed <drawing.Path.SetDashed>`, :go:meth:`Label <drawing.Path.Label>`, :go:meth:`SetLabel <drawing.Path.SetLabel>`
+      * From :go:type:`~drawing.Drawable`: :go:meth:`Visible <drawing.Drawable.Visible>`, :go:meth:`SetVisible <drawing.Drawable.SetVisible>`, :go:meth:`Color <drawing.Drawable.Color>`, :go:meth:`SetColor <drawing.Drawable.SetColor>`, :go:meth:`Material <drawing.Drawable.Material>`, :go:meth:`SetMaterial <drawing.Drawable.SetMaterial>`, :go:meth:`Remove <drawing.Drawable.Remove>`
+
+   .. go:method:: Center(ctx context.Context) ([3]float64, error)
+                  SetCenter(ctx context.Context, value [3]float64) error
+
+      Position of the center of the arc.
+
+      :Property: Can be read or written
+      :rtype: ``[3]float64``
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. go:method:: Normal(ctx context.Context) ([3]float64, error)
+                  SetNormal(ctx context.Context, value [3]float64) error
+
+      Normal of the plane of the arc.
+
+      :Property: Can be read or written
+      :rtype: ``[3]float64``
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. go:method:: StartDirection(ctx context.Context) ([3]float64, error)
+                  SetStartDirection(ctx context.Context, value [3]float64) error
+
+      Direction from the center to the start of the arc.
+
+      :Property: Can be read or written
+      :rtype: ``[3]float64``
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. go:method:: Angle(ctx context.Context) (float64, error)
+                  SetAngle(ctx context.Context, value float64) error
+
+      Angle of the arc, in radians.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. go:method:: Radius(ctx context.Context) (float64, error)
+                  SetRadius(ctx context.Context, value float64) error
+
+      Radius of the arc, in meters.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph

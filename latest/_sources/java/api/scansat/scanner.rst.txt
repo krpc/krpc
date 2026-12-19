@@ -11,19 +11,20 @@ Scanner
    A SCANsat scanner on a part. Obtained by calling :meth:`ScanSat.scanner(SpaceCenter.Part)` or
    :meth:`ScanSat.scanners(SpaceCenter.Vessel)`.
 
-   .. method:: SpaceCenter.Part getPart()
+   | Base class: :type:`SpaceCenter.Module`
 
+   .. container:: inherited-members
 
-      The part containing this scanner.
+      .. rubric:: Inherited Members
 
-      :Game Scenes: Flight
+      * From :type:`SpaceCenter.Module`: :meth:`getName <SpaceCenter.Module.getName()>`, :meth:`getPart <SpaceCenter.Module.getPart()>`, :meth:`getConfig <SpaceCenter.Module.getConfig()>`, :meth:`getFieldList <SpaceCenter.Module.getFieldList()>`, :meth:`getEventList <SpaceCenter.Module.getEventList()>`, :meth:`getActionList <SpaceCenter.Module.getActionList()>`
 
    .. method:: ScanType getScanTypes()
 
 
       The scan types of the scanner.
 
-      :Game Scenes: Flight
+   
 
    .. method:: boolean getActive()
 
@@ -45,28 +46,28 @@ Scanner
 
       The field of view of the scanner at its best altitude, in degrees.
 
-      :Game Scenes: Flight
+   
 
    .. method:: float getMinAltitude()
 
 
       The lowest altitude the scanner scans at, in meters.
 
-      :Game Scenes: Flight
+   
 
    .. method:: float getBestAltitude()
 
 
       The lowest altitude for the full field of view, in meters.
 
-      :Game Scenes: Flight
+   
 
    .. method:: float getMaxAltitude()
 
 
       The highest altitude the scanner scans at, in meters.
 
-      :Game Scenes: Flight
+   
 
    .. method:: boolean getRequiresLight()
 
@@ -74,7 +75,7 @@ Scanner
       Whether the scanner only scans in daylight, when :meth:`ScanSat.getDaylightCheck()`
       is on.
 
-      :Game Scenes: Flight
+   
 
    .. method:: ScannerState getState()
 

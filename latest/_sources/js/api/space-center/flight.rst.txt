@@ -734,10 +734,7 @@ Flight
       :rtype: ``number``
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires Ferram Aerospace Research.
+      :Requires: |mod FAR|
 
    .. method:: getTrueAirSpeed()
 
@@ -810,10 +807,7 @@ Flight
       :rtype: ``number``
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires Ferram Aerospace Research.
+      :Requires: |mod FAR|
 
    .. method:: getDragCoefficient()
 
@@ -824,10 +818,7 @@ Flight
       :rtype: ``number``
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires Ferram Aerospace Research.
+      :Requires: |mod FAR|
 
    .. method:: getLiftCoefficient()
 
@@ -838,10 +829,7 @@ Flight
       :rtype: ``number``
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires Ferram Aerospace Research.
+      :Requires: |mod FAR|
 
    .. method:: getBallisticCoefficient()
 
@@ -851,10 +839,7 @@ Flight
       :rtype: ``number``
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires Ferram Aerospace Research.
+      :Requires: |mod FAR|
 
    .. method:: getThrustSpecificFuelConsumption()
 
@@ -867,10 +852,7 @@ Flight
       :rtype: ``number``
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires Ferram Aerospace Research.
+      :Requires: |mod FAR|
 
 
 
@@ -890,3 +872,6 @@ Flight
       The torque, in :math:`\mathrm{N \cdot m}`.
 
       :Type: ``[number, number, number]``
+
+
+.. include:: /mods.inc

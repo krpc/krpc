@@ -54,6 +54,7 @@ Stage
       Delta-v for this stage in the current situation, in :math:`\mathrm{m/s}`.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note:: Delta-v is only defined for **activation** stages (``decouple`` is ``false``).
                 Calling this on a decouple stage raises an error.
@@ -64,6 +65,7 @@ Stage
       Vacuum delta-v for this stage, in :math:`\mathrm{m/s}`.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. method:: float getSeaLevelDeltaV()
 
@@ -71,6 +73,7 @@ Stage
       Sea-level delta-v for this stage, in :math:`\mathrm{m/s}`.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. method:: float getThrust()
 
@@ -78,6 +81,7 @@ Stage
       Thrust in the current situation, in newtons.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. method:: float getVacuumThrust()
 
@@ -85,6 +89,7 @@ Stage
       Vacuum thrust, in newtons.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. method:: float getSeaLevelThrust()
 
@@ -92,6 +97,7 @@ Stage
       Sea-level thrust, in newtons.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. method:: float getTWR()
 
@@ -99,6 +105,7 @@ Stage
       Thrust-to-weight ratio in the current situation.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. method:: float getVacuumTWR()
 
@@ -106,6 +113,7 @@ Stage
       Vacuum thrust-to-weight ratio.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. method:: float getSeaLevelTWR()
 
@@ -113,6 +121,7 @@ Stage
       Sea-level thrust-to-weight ratio.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. method:: float getSpecificImpulse()
 
@@ -120,6 +129,7 @@ Stage
       Specific impulse in the current situation, in seconds.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. method:: float getVacuumSpecificImpulse()
 
@@ -127,6 +137,7 @@ Stage
       Vacuum specific impulse, in seconds.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. method:: float getSeaLevelSpecificImpulse()
 
@@ -134,6 +145,7 @@ Stage
       Sea-level specific impulse, in seconds.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. method:: float getBurnTime()
 
@@ -141,6 +153,7 @@ Stage
       Burn time for this stage, in seconds.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. method:: float getStartMass()
 
@@ -148,6 +161,7 @@ Stage
       The mass of the vessel after the stage activates, in :math:`\mathrm{kg}`.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. method:: float getEndMass()
 
@@ -155,6 +169,7 @@ Stage
       The mass of the vessel when the stage burns out, in :math:`\mathrm{kg}`.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. method:: float getDryMass()
 
@@ -162,6 +177,7 @@ Stage
       The dry mass of the vessel after the stage activates, in :math:`\mathrm{kg}`.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -173,6 +189,7 @@ Stage
       The fuel mass of the vessel when the stage activates, in :math:`\mathrm{kg}`.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 

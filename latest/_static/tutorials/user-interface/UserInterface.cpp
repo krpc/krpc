@@ -46,8 +46,8 @@ int main() {
   text.set_size(18);
 
   // Set up streams to monitor the button and the slider
-  auto button_clicked = button.clicked_stream();
-  auto slider_changed = slider.changed_stream();
+  auto button_clicked = button.clicked_call().stream();
+  auto slider_changed = slider.changed_call().stream();
 
   auto vessel = space_center.active_vessel().value();
   while (true) {

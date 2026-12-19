@@ -26,8 +26,9 @@ Parts
 Instances of this class are used to interact with the parts of a vessel.
 An instance can be obtained by calling :http:get:`/space-center/vessel/(id)/parts`.
 
-A ``Parts`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Parts`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/parts/(id)/all
@@ -515,8 +516,9 @@ Part
 Represents an individual part. Vessels are made up of multiple parts.
 Instances of this class can be obtained by several methods in :ref:`Parts <http-SpaceCenter.Parts>`.
 
-A ``Part`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Part`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/part/(id)/name
@@ -556,7 +558,7 @@ an object takes it as ``(id)``.
 
    :param id: The identifier of the :ref:`Part <http-SpaceCenter.Part>` object.
 
-   :resjson SpaceCenter.ConfigNode value:
+   :resjson SpaceCenter.ConfigNode? value:
 
 
 
@@ -568,12 +570,13 @@ an object takes it as ``(id)``.
 
    .. note::
 
-      Requires KSPCommunityPartModules 0.5 or later, or kOS, which share one name tag.
+      KSPCommunityPartModules must be version 0.5 or later. It shares the name tag with kOS.
 
 
    :param id: The identifier of the :ref:`Part <http-SpaceCenter.Part>` object.
 
    :resjson string value:
+   :Requires: |mod KSPCommunityPartModules| or |mod kOS|
 
 .. http:put:: /space-center/part/(id)/tag
 
@@ -582,12 +585,13 @@ an object takes it as ``(id)``.
 
    .. note::
 
-      Requires KSPCommunityPartModules 0.5 or later, or kOS, which share one name tag.
+      KSPCommunityPartModules must be version 0.5 or later. It shares the name tag with kOS.
 
 
    :param id: The identifier of the :ref:`Part <http-SpaceCenter.Part>` object.
 
    :reqjson string value: The new value.
+   :Requires: |mod KSPCommunityPartModules| or |mod kOS|
 
 
 
@@ -1496,6 +1500,11 @@ an object takes it as ``(id)``.
 
    The modules for this part.
 
+   .. note::
+
+      A module that a service exposes as a class of its own, such as ``ScanSat.Scanner``,
+      is returned as that class.
+
 
    :param id: The identifier of the :ref:`Part <http-SpaceCenter.Part>` object.
 
@@ -2133,49 +2142,6 @@ an object takes it as ``(id)``.
 
 
 
-.. http:post:: /space-center/part/(id)/add-force
-
-   .. warning:: Deprecated. Use ``Debug.AddForce`` instead.
-
-   Exert a constant force on the part, acting at the given position.
-
-   .. note::
-
-      The force is removed when the client that added it disconnects.
-
-
-   :param id: The identifier of the :ref:`Part <http-SpaceCenter.Part>` object.
-
-   :reqjson tuple<double, double, double> force: A vector pointing in the direction that the force acts, with its magnitude equal to the strength of the force in Newtons.
-   :reqjson tuple<double, double, double> position: The position at which the force acts, as a vector.
-   :reqjson SpaceCenter.ReferenceFrame reference_frame: The reference frame that the force and position are in.
-   :resjson SpaceCenter.Force value: An object that can be used to remove or modify the force.
-
-
-
-
-
-.. http:post:: /space-center/part/(id)/instantaneous-force
-
-   .. warning:: Deprecated. Use ``Debug.InstantaneousForce`` instead.
-
-   Exert an instantaneous force on the part, acting at the given position.
-
-   .. note::
-
-      The force is applied instantaneously in a single physics update.
-
-
-   :param id: The identifier of the :ref:`Part <http-SpaceCenter.Part>` object.
-
-   :reqjson tuple<double, double, double> force: A vector pointing in the direction that the force acts, with its magnitude equal to the strength of the force in Newtons.
-   :reqjson tuple<double, double, double> position: The position at which the force acts, as a vector.
-   :reqjson SpaceCenter.ReferenceFrame reference_frame: The reference frame that the force and position are in.
-
-
-
-
-
 .. http:put:: /space-center/part/(id)/glow
 
    Whether the part is glowing.
@@ -2219,14 +2185,11 @@ an object takes it as ``(id)``.
    draw from (see :http:get:`/space-center/engine/(id)/pressure-fed`). Throws an exception if the part is
    not a RealFuels fuel tank (see :http:get:`/space-center/part/(id)/has-real-fuels-tank`).
 
-   .. note::
-
-      Requires RealFuels.
-
 
    :param id: The identifier of the :ref:`Part <http-SpaceCenter.Part>` object.
 
    :resjson bool value:
+   :Requires: |mod RealFuels|
 
 
 
@@ -2237,18 +2200,15 @@ an object takes it as ``(id)``.
    second of in-game time, measured over the last update RealFuels computed it in.
    The contents keep boiling off under time warp, where that update covers a much
    longer span of in-game time than a physics frame does. The rate is zero for a
-   tank holding nothing cryogenic, for one still being fed by a launch clamp, whose
-   temperature RealFuels holds down instead, and in the editor. Throws an exception
+   tank holding nothing cryogenic, and for one still being fed by a launch clamp, whose
+   temperature RealFuels holds down instead. Throws an exception
    if the part is not a RealFuels fuel tank (see :http:get:`/space-center/part/(id)/has-real-fuels-tank`).
-
-   .. note::
-
-      Requires RealFuels.
 
 
    :param id: The identifier of the :ref:`Part <http-SpaceCenter.Part>` object.
 
    :resjson double value:
+   :Requires: |mod RealFuels|
 
 
 
@@ -2298,8 +2258,9 @@ Passed and returned as the name of one of its values:
 
 Obtained by calling ``Debug.AddForce``.
 
-A ``Force`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Force`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/force/(id)/part
@@ -2411,8 +2372,11 @@ associated with it. Each one contains some of the functionality of the part.
 For example, an engine has a "ModuleEngines" part module that contains all the
 functionality of an engine.
 
-A ``Module`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+| Derived classes: :ref:`DockingCamera.Camera <http-DockingCamera.Camera>`, :ref:`RemoteTech.Antenna <http-RemoteTech.Antenna>`, :ref:`ScanSat.Scanner <http-ScanSat.Scanner>`
+
+A ``Module`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/module/(id)/name
@@ -2450,7 +2414,7 @@ an object takes it as ``(id)``.
 
    :param id: The identifier of the :ref:`Module <http-SpaceCenter.Module>` object.
 
-   :resjson SpaceCenter.ConfigNode value:
+   :resjson SpaceCenter.ConfigNode? value:
 
 
 
@@ -2506,10 +2470,12 @@ A field of a part module. Obtained by calling :http:get:`/space-center/module/(i
 .. note::
 
    Setting a field runs the callbacks that the right-click menu of the part runs.
+   Setting a field in flight throws an exception if the menu changes it only in the editor.
 
 
-A ``PartField`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``PartField`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/part-field/(id)/module
@@ -2794,8 +2760,9 @@ Passed and returned as the name of one of its values:
 An event of a part module. Events are the clickable buttons visible in the right-click menu
 of the part. Obtained by calling :http:get:`/space-center/module/(id)/event-list`.
 
-A ``PartEvent`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``PartEvent`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/part-event/(id)/module
@@ -2880,8 +2847,9 @@ an object takes it as ``(id)``.
 An action of a part module. These are the part actions that can be assigned to action groups
 in the in-game editor. Obtained by calling :http:get:`/space-center/module/(id)/action-list`.
 
-A ``PartAction`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``PartAction`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/part-action/(id)/module
@@ -2948,8 +2916,9 @@ name, a set of named values and a set of child nodes. This is used to access the
 static configuration of a part or part module, for example via
 :http:get:`/space-center/part/(id)/config` and :http:get:`/space-center/module/(id)/config`.
 
-A ``ConfigNode`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``ConfigNode`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/config-node/(id)/name
@@ -3103,13 +3072,18 @@ Antenna
 
 An antenna. Obtained by calling :http:get:`/space-center/part/(id)/antenna`.
 
-A ``Antenna`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+| Base class: :ref:`DeployablePart <http-SpaceCenter.DeployablePart>`
+
+A ``Antenna`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/antenna/(id)/part
 
-   The part object for this antenna.
+   The part object for this deployable part.
+
+   Inherited from :ref:`DeployablePart <http-SpaceCenter.DeployablePart>`.
 
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
@@ -3121,7 +3095,14 @@ an object takes it as ``(id)``.
 
 .. http:get:: /space-center/antenna/(id)/state
 
-   The current state of the antenna.
+   The current state of the part.
+
+   Inherited from :ref:`DeployablePart <http-SpaceCenter.DeployablePart>`.
+
+   .. note::
+
+      A part that is not deployable is ``"deployed"`` unless it is
+      broken.
 
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
@@ -3133,7 +3114,9 @@ an object takes it as ``(id)``.
 
 .. http:get:: /space-center/antenna/(id)/deployable
 
-   Whether the antenna is deployable.
+   Whether the part is deployable.
+
+   Inherited from :ref:`DeployablePart <http-SpaceCenter.DeployablePart>`.
 
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
@@ -3145,12 +3128,14 @@ an object takes it as ``(id)``.
 
 .. http:get:: /space-center/antenna/(id)/deployed
 
-   Whether the antenna is deployed.
+   Whether the part is fully deployed.
+
+   Inherited from :ref:`DeployablePart <http-SpaceCenter.DeployablePart>`.
 
    .. note::
 
-      Fixed antennas are always deployed.
-      Throws :ref:`KRPC.InvalidOperationException <http-KRPC.InvalidOperationException>` if set on a fixed antenna.
+      A part that is not deployable is deployed unless it is broken.
+      Throws :ref:`KRPC.InvalidOperationException <http-KRPC.InvalidOperationException>` if set on a part that is not deployable.
 
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
@@ -3159,12 +3144,14 @@ an object takes it as ``(id)``.
 
 .. http:put:: /space-center/antenna/(id)/deployed
 
-   Whether the antenna is deployed.
+   Whether the part is fully deployed.
+
+   Inherited from :ref:`DeployablePart <http-SpaceCenter.DeployablePart>`.
 
    .. note::
 
-      Fixed antennas are always deployed.
-      Throws :ref:`KRPC.InvalidOperationException <http-KRPC.InvalidOperationException>` if set on a fixed antenna.
+      A part that is not deployable is deployed unless it is broken.
+      Throws :ref:`KRPC.InvalidOperationException <http-KRPC.InvalidOperationException>` if set on a part that is not deployable.
 
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
@@ -3284,6 +3271,11 @@ an object takes it as ``(id)``.
 
    Interval between sending packets in seconds.
 
+   .. note::
+
+      RealAntennas sets it from the antenna's link in flight. In the editor it is the
+      stock configuration.
+
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
 
@@ -3295,6 +3287,11 @@ an object takes it as ``(id)``.
 .. http:get:: /space-center/antenna/(id)/packet-size
 
    Amount of data sent per packet in Mits.
+
+   .. note::
+
+      RealAntennas sets it from the antenna's link in flight. In the editor it is the
+      stock configuration.
 
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
@@ -3308,6 +3305,11 @@ an object takes it as ``(id)``.
 
    Units of electric charge consumed per packet sent.
 
+   .. note::
+
+      RealAntennas sets it from the antenna's link in flight. In the editor it is the
+      stock configuration.
+
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
 
@@ -3320,14 +3322,11 @@ an object takes it as ``(id)``.
 
    The gain of the antenna, in :math:`\mathrm{dBi}`.
 
-   .. note::
-
-      Requires RealAntennas.
-
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
 
    :resjson float value:
+   :Requires: |mod RealAntennas|
 
 
 
@@ -3337,28 +3336,22 @@ an object takes it as ``(id)``.
    Returns the transmit power of the antenna, in :math:`\mathrm{dBm}`, and sets it in the editor.
    Throws an exception if set in flight, or outside zero to :http:get:`/space-center/antenna/(id)/max-transmit-power`.
 
-   .. note::
-
-      Requires RealAntennas.
-
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
 
    :resjson float value:
+   :Requires: |mod RealAntennas|
 
 .. http:put:: /space-center/antenna/(id)/transmit-power
 
    Returns the transmit power of the antenna, in :math:`\mathrm{dBm}`, and sets it in the editor.
    Throws an exception if set in flight, or outside zero to :http:get:`/space-center/antenna/(id)/max-transmit-power`.
 
-   .. note::
-
-      Requires RealAntennas.
-
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
 
    :reqjson float value: The new value.
+   :Requires: |mod RealAntennas|
 
 
 
@@ -3367,14 +3360,11 @@ an object takes it as ``(id)``.
 
    The largest transmit power the antenna can be set to, in :math:`\mathrm{dBm}`.
 
-   .. note::
-
-      Requires RealAntennas.
-
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
 
    :resjson float value:
+   :Requires: |mod RealAntennas|
 
 
 
@@ -3384,28 +3374,22 @@ an object takes it as ``(id)``.
    Returns the tech level of the antenna, and sets it in the editor. Throws an
    exception if set in flight, or outside zero to :http:get:`/space-center/antenna/(id)/max-tech-level`.
 
-   .. note::
-
-      Requires RealAntennas.
-
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
 
    :resjson int32 value:
+   :Requires: |mod RealAntennas|
 
 .. http:put:: /space-center/antenna/(id)/tech-level
 
    Returns the tech level of the antenna, and sets it in the editor. Throws an
    exception if set in flight, or outside zero to :http:get:`/space-center/antenna/(id)/max-tech-level`.
 
-   .. note::
-
-      Requires RealAntennas.
-
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
 
    :reqjson int32 value: The new value.
+   :Requires: |mod RealAntennas|
 
 
 
@@ -3414,14 +3398,11 @@ an object takes it as ``(id)``.
 
    The highest tech level the antenna can be set to.
 
-   .. note::
-
-      Requires RealAntennas.
-
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
 
    :resjson int32 value:
+   :Requires: |mod RealAntennas|
 
 
 
@@ -3430,14 +3411,11 @@ an object takes it as ``(id)``.
 
    The name of the radio frequency band the antenna uses, e.g. ``"S"``.
 
-   .. note::
-
-      Requires RealAntennas.
-
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
 
    :resjson string value:
+   :Requires: |mod RealAntennas|
 
 
 
@@ -3446,14 +3424,11 @@ an object takes it as ``(id)``.
 
    The frequency of the antenna's band, in Hz.
 
-   .. note::
-
-      Requires RealAntennas.
-
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
 
    :resjson double value:
+   :Requires: |mod RealAntennas|
 
 
 
@@ -3462,14 +3437,11 @@ an object takes it as ``(id)``.
 
    The highest data rate the antenna supports, in bits per second.
 
-   .. note::
-
-      Requires RealAntennas.
-
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
 
    :resjson double value:
+   :Requires: |mod RealAntennas|
 
 
 
@@ -3478,14 +3450,11 @@ an object takes it as ``(id)``.
 
    The half-power beamwidth of the antenna, in degrees.
 
-   .. note::
-
-      Requires RealAntennas.
-
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
 
    :resjson double value:
+   :Requires: |mod RealAntennas|
 
 
 
@@ -3494,14 +3463,11 @@ an object takes it as ``(id)``.
 
    The power the antenna draws while idle, in watts.
 
-   .. note::
-
-      Requires RealAntennas.
-
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
 
    :resjson double value:
+   :Requires: |mod RealAntennas|
 
 
 
@@ -3511,14 +3477,11 @@ an object takes it as ``(id)``.
    The power the antenna draws while transmitting, in watts. This includes
    :http:get:`/space-center/antenna/(id)/idle-power-draw`.
 
-   .. note::
-
-      Requires RealAntennas.
-
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
 
    :resjson double value:
+   :Requires: |mod RealAntennas|
 
 
 
@@ -3530,12 +3493,13 @@ an object takes it as ``(id)``.
 
    .. note::
 
-      Requires RealAntennas. A disabled antenna does not communicate and draws no power.
+      A disabled antenna does not communicate and draws no power.
 
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
 
    :resjson bool value:
+   :Requires: |mod RealAntennas|
 
 .. http:put:: /space-center/antenna/(id)/enabled
 
@@ -3544,12 +3508,13 @@ an object takes it as ``(id)``.
 
    .. note::
 
-      Requires RealAntennas. A disabled antenna does not communicate and draws no power.
+      A disabled antenna does not communicate and draws no power.
 
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
 
    :reqjson bool value: The new value.
+   :Requires: |mod RealAntennas|
 
 
 
@@ -3558,13 +3523,10 @@ an object takes it as ``(id)``.
 
    Disable the antenna for the rest of the flight. It then draws no power.
 
-   .. note::
-
-      Requires RealAntennas.
-
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
 
+   :Requires: |mod RealAntennas|
 
 
 
@@ -3575,14 +3537,11 @@ an object takes it as ``(id)``.
    Whether the antenna can be pointed at a target. Omnidirectional antennas
    cannot.
 
-   .. note::
-
-      Requires RealAntennas.
-
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
 
    :resjson bool value:
+   :Requires: |mod RealAntennas|
 
 
 
@@ -3591,14 +3550,11 @@ an object takes it as ``(id)``.
 
    The kind of target the antenna points at.
 
-   .. note::
-
-      Requires RealAntennas.
-
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
 
    :resjson SpaceCenter.AntennaTargetMode value:
+   :Requires: |mod RealAntennas|
 
 
 
@@ -3607,31 +3563,21 @@ an object takes it as ``(id)``.
 
    Returns the vessel the antenna points at, and sets the vessel to point at.
 
-   .. note::
-
-      Requires RealAntennas. ``null`` if the antenna does not point at a vessel. Throws an
-      exception if set to ``null``, or if the antenna cannot be pointed
-      (see :http:get:`/space-center/antenna/(id)/can-target`).
-
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
 
    :resjson SpaceCenter.Vessel? value:
+   :Requires: |mod RealAntennas|
 
 .. http:put:: /space-center/antenna/(id)/target-vessel
 
    Returns the vessel the antenna points at, and sets the vessel to point at.
 
-   .. note::
-
-      Requires RealAntennas. ``null`` if the antenna does not point at a vessel. Throws an
-      exception if set to ``null``, or if the antenna cannot be pointed
-      (see :http:get:`/space-center/antenna/(id)/can-target`).
-
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
 
    :reqjson SpaceCenter.Vessel? value: The new value.
+   :Requires: |mod RealAntennas|
 
 
 
@@ -3642,14 +3588,15 @@ an object takes it as ``(id)``.
 
    .. note::
 
-      Requires RealAntennas. Also the body of a position the antenna points at, or
-      ``null`` if it points at neither. Throws an exception if set to ``null``, or if
-      the antenna cannot be pointed (see :http:get:`/space-center/antenna/(id)/can-target`).
+      Also the body of a position the antenna points at, or ``null`` if it points at
+      neither. Throws an exception if set to ``null``, or if the antenna cannot be pointed
+      (see :http:get:`/space-center/antenna/(id)/can-target`).
 
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
 
    :resjson SpaceCenter.CelestialBody? value:
+   :Requires: |mod RealAntennas|
 
 .. http:put:: /space-center/antenna/(id)/target-body
 
@@ -3657,14 +3604,15 @@ an object takes it as ``(id)``.
 
    .. note::
 
-      Requires RealAntennas. Also the body of a position the antenna points at, or
-      ``null`` if it points at neither. Throws an exception if set to ``null``, or if
-      the antenna cannot be pointed (see :http:get:`/space-center/antenna/(id)/can-target`).
+      Also the body of a position the antenna points at, or ``null`` if it points at
+      neither. Throws an exception if set to ``null``, or if the antenna cannot be pointed
+      (see :http:get:`/space-center/antenna/(id)/can-target`).
 
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
 
    :reqjson SpaceCenter.CelestialBody? value: The new value.
+   :Requires: |mod RealAntennas|
 
 
 
@@ -3674,15 +3622,12 @@ an object takes it as ``(id)``.
    The direction the antenna points in, in the given reference frame. Throws an
    exception if the antenna has no target (see :http:get:`/space-center/antenna/(id)/target-mode`).
 
-   .. note::
-
-      Requires RealAntennas.
-
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
 
    :reqjson SpaceCenter.ReferenceFrame reference_frame: The reference frame that the returned direction is in.
    :resjson tuple<double, double, double> value: The direction as a unit vector.
+   :Requires: |mod RealAntennas|
 
 
 
@@ -3694,8 +3639,7 @@ an object takes it as ``(id)``.
 
    .. note::
 
-      Requires RealAntennas. Throws an exception if the antenna cannot be pointed
-      (see :http:get:`/space-center/antenna/(id)/can-target`).
+      Throws an exception if the antenna cannot be pointed (see :http:get:`/space-center/antenna/(id)/can-target`).
 
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
@@ -3704,6 +3648,7 @@ an object takes it as ``(id)``.
    :reqjson double latitude: The latitude, in degrees.
    :reqjson double longitude: The longitude, in degrees.
    :reqjson double altitude: The altitude above sea level, in meters.
+   :Requires: |mod RealAntennas|
 
 
 
@@ -3715,14 +3660,14 @@ an object takes it as ``(id)``.
 
    .. note::
 
-      Requires RealAntennas. Throws an exception if the antenna cannot be pointed
-      (see :http:get:`/space-center/antenna/(id)/can-target`).
+      Throws an exception if the antenna cannot be pointed (see :http:get:`/space-center/antenna/(id)/can-target`).
 
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
 
    :reqjson double azimuth: The azimuth, in degrees clockwise from north, from 0 to 360.
    :reqjson double elevation: The elevation above the horizon, in degrees, from -90 to 90.
+   :Requires: |mod RealAntennas|
 
 
 
@@ -3734,14 +3679,14 @@ an object takes it as ``(id)``.
 
    .. note::
 
-      Requires RealAntennas. Throws an exception if the antenna cannot be pointed
-      (see :http:get:`/space-center/antenna/(id)/can-target`).
+      Throws an exception if the antenna cannot be pointed (see :http:get:`/space-center/antenna/(id)/can-target`).
 
 
    :param id: The identifier of the :ref:`Antenna <http-SpaceCenter.Antenna>` object.
 
    :reqjson double deflection: The angle from the orbital velocity in the orbital plane, in degrees, from -180 to 180.
    :reqjson double elevation: The angle out of the orbital plane, in degrees, from -90 to 90.
+   :Requires: |mod RealAntennas|
 
 
 
@@ -3795,8 +3740,9 @@ Cargo Bay
 
 A cargo bay. Obtained by calling :http:get:`/space-center/part/(id)/cargo-bay`.
 
-A ``CargoBay`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``CargoBay`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/cargo-bay/(id)/part
@@ -3864,8 +3810,9 @@ Control Surface
 
 An aerodynamic control surface. Obtained by calling :http:get:`/space-center/part/(id)/control-surface`.
 
-A ``ControlSurface`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``ControlSurface`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/control-surface/(id)/part
@@ -4196,8 +4143,9 @@ Decoupler
 
 A decoupler. Obtained by calling :http:get:`/space-center/part/(id)/decoupler`
 
-A ``Decoupler`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Decoupler`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/decoupler/(id)/part
@@ -4227,6 +4175,7 @@ an object takes it as ``(id)``.
    :param id: The identifier of the :ref:`Decoupler <http-SpaceCenter.Decoupler>` object.
 
    :resjson SpaceCenter.Vessel value:
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -4293,6 +4242,96 @@ an object takes it as ``(id)``.
 
 
 
+Deployable Part
+^^^^^^^^^^^^^^^
+
+
+.. _http-SpaceCenter.DeployablePart:
+
+.. rubric:: DeployablePart
+
+The base class of antennas, landing legs, radiators, solar panels and wheels.
+
+| Derived classes: :ref:`Antenna <http-SpaceCenter.Antenna>`, :ref:`Radiator <http-SpaceCenter.Radiator>`, :ref:`SolarPanel <http-SpaceCenter.SolarPanel>`, :ref:`Undercarriage <http-SpaceCenter.Undercarriage>`
+
+A ``DeployablePart`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
+
+
+.. http:get:: /space-center/deployable-part/(id)/part
+
+   The part object for this deployable part.
+
+
+   :param id: The identifier of the :ref:`DeployablePart <http-SpaceCenter.DeployablePart>` object.
+
+   :resjson SpaceCenter.Part value:
+
+
+
+
+.. http:get:: /space-center/deployable-part/(id)/state
+
+   The current state of the part.
+
+   .. note::
+
+      A part that is not deployable is ``"deployed"`` unless it is
+      broken.
+
+
+   :param id: The identifier of the :ref:`DeployablePart <http-SpaceCenter.DeployablePart>` object.
+
+   :resjson SpaceCenter.DeployableState value:
+
+
+
+
+.. http:get:: /space-center/deployable-part/(id)/deployable
+
+   Whether the part is deployable.
+
+
+   :param id: The identifier of the :ref:`DeployablePart <http-SpaceCenter.DeployablePart>` object.
+
+   :resjson bool value:
+
+
+
+
+.. http:get:: /space-center/deployable-part/(id)/deployed
+
+   Whether the part is fully deployed.
+
+   .. note::
+
+      A part that is not deployable is deployed unless it is broken.
+      Throws :ref:`KRPC.InvalidOperationException <http-KRPC.InvalidOperationException>` if set on a part that is not deployable.
+
+
+   :param id: The identifier of the :ref:`DeployablePart <http-SpaceCenter.DeployablePart>` object.
+
+   :resjson bool value:
+
+.. http:put:: /space-center/deployable-part/(id)/deployed
+
+   Whether the part is fully deployed.
+
+   .. note::
+
+      A part that is not deployable is deployed unless it is broken.
+      Throws :ref:`KRPC.InvalidOperationException <http-KRPC.InvalidOperationException>` if set on a part that is not deployable.
+
+
+   :param id: The identifier of the :ref:`DeployablePart <http-SpaceCenter.DeployablePart>` object.
+
+   :reqjson bool value: The new value.
+
+
+
+
+
 Deployable State
 ^^^^^^^^^^^^^^^^
 
@@ -4305,10 +4344,8 @@ resource harvesters, solar panels and wheels.
 .. rubric:: DeployableState
 
 The state of a deployable part.
-:http:get:`/space-center/antenna/(id)/state`, :http:get:`/space-center/cargo-bay/(id)/state`,
-:http:get:`/space-center/leg/(id)/state`, :http:get:`/space-center/radiator/(id)/state`,
-:http:get:`/space-center/resource-harvester/(id)/state`, :http:get:`/space-center/solar-panel/(id)/state`,
-:http:get:`/space-center/wheel/(id)/state`
+:http:get:`/space-center/deployable-part/(id)/state`, :http:get:`/space-center/cargo-bay/(id)/state`,
+:http:get:`/space-center/resource-harvester/(id)/state`
 
 Passed and returned as the name of one of its values:
 
@@ -4347,8 +4384,9 @@ Docking Port
 
 A docking port. Obtained by calling :http:get:`/space-center/part/(id)/docking-port`
 
-A ``DockingPort`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``DockingPort`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/docking-port/(id)/part
@@ -4404,6 +4442,7 @@ an object takes it as ``(id)``.
    :param id: The identifier of the :ref:`DockingPort <http-SpaceCenter.DockingPort>` object.
 
    :resjson SpaceCenter.Vessel value:
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -4675,8 +4714,9 @@ Obtained by calling :http:get:`/space-center/part/(id)/engine`.
    For RCS thrusters :http:get:`/space-center/part/(id)/rcs`.
 
 
-A ``Engine`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Engine`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/engine/(id)/part
@@ -4777,6 +4817,10 @@ an object takes it as ``(id)``.
    The amount of thrust, in Newtons, that would be produced by the engine
    when activated and fueled, with its throttle and throttle limiter set to 100%.
    Takes the given pressure into account.
+
+   .. note::
+
+      In the editor, an air-breathing engine has no air flow, and its thrust is close to zero.
 
 
    :param id: The identifier of the :ref:`Engine <http-SpaceCenter.Engine>` object.
@@ -5490,14 +5534,11 @@ an object takes it as ``(id)``.
    unlimited number of times. Throws an exception if the engine is not managed by
    RealFuels (see :http:get:`/space-center/engine/(id)/has-real-fuels`).
 
-   .. note::
-
-      Requires RealFuels.
-
 
    :param id: The identifier of the :ref:`Engine <http-SpaceCenter.Engine>` object.
 
    :resjson int32 value:
+   :Requires: |mod RealFuels|
 
 
 
@@ -5509,14 +5550,11 @@ an object takes it as ``(id)``.
    light if they are not available. Throws an exception if the engine is not managed by
    RealFuels (see :http:get:`/space-center/engine/(id)/has-real-fuels`).
 
-   .. note::
-
-      Requires RealFuels.
-
 
    :param id: The identifier of the :ref:`Engine <http-SpaceCenter.Engine>` object.
 
    :resjson dictionary<string, double> value:
+   :Requires: |mod RealFuels|
 
 
 
@@ -5527,14 +5565,11 @@ an object takes it as ``(id)``.
    before the engine will run reliably. Throws an exception if the engine is not
    managed by RealFuels (see :http:get:`/space-center/engine/(id)/has-real-fuels`).
 
-   .. note::
-
-      Requires RealFuels.
-
 
    :param id: The identifier of the :ref:`Engine <http-SpaceCenter.Engine>` object.
 
    :resjson bool value:
+   :Requires: |mod RealFuels|
 
 
 
@@ -5546,14 +5581,11 @@ an object takes it as ``(id)``.
    coasting and rotation unsettle it. Throws an exception if the engine is not managed
    by RealFuels (see :http:get:`/space-center/engine/(id)/has-real-fuels`).
 
-   .. note::
-
-      Requires RealFuels.
-
 
    :param id: The identifier of the :ref:`Engine <http-SpaceCenter.Engine>` object.
 
    :resjson double value:
+   :Requires: |mod RealFuels|
 
 
 
@@ -5566,14 +5598,11 @@ an object takes it as ``(id)``.
    engine runs. Throws an exception if the engine is not managed by RealFuels
    (see :http:get:`/space-center/engine/(id)/has-real-fuels`).
 
-   .. note::
-
-      Requires RealFuels.
-
 
    :param id: The identifier of the :ref:`Engine <http-SpaceCenter.Engine>` object.
 
    :resjson double value:
+   :Requires: |mod RealFuels|
 
 
 
@@ -5584,14 +5613,11 @@ an object takes it as ``(id)``.
    draw from a highly pressurized tank. Throws an exception if the engine is not
    managed by RealFuels (see :http:get:`/space-center/engine/(id)/has-real-fuels`).
 
-   .. note::
-
-      Requires RealFuels.
-
 
    :param id: The identifier of the :ref:`Engine <http-SpaceCenter.Engine>` object.
 
    :resjson bool value:
+   :Requires: |mod RealFuels|
 
 
 
@@ -5602,14 +5628,11 @@ an object takes it as ``(id)``.
    ``true`` for an engine that is not pressure fed. Throws an exception if the
    engine is not managed by RealFuels (see :http:get:`/space-center/engine/(id)/has-real-fuels`).
 
-   .. note::
-
-      Requires RealFuels.
-
 
    :param id: The identifier of the :ref:`Engine <http-SpaceCenter.Engine>` object.
 
    :resjson bool value:
+   :Requires: |mod RealFuels|
 
 
 
@@ -5621,8 +5644,9 @@ an object takes it as ``(id)``.
 
 A propellant for an engine. Obtains by calling :http:get:`/space-center/engine/(id)/propellants`.
 
-A ``Propellant`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Propellant`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/propellant/(id)/name
@@ -5764,8 +5788,9 @@ Obtained by calling :http:get:`/space-center/part/(id)/experiment`.
    Includes the experiments of DMagic's DMModuleScienceAnimateGeneric.
 
 
-A ``Experiment`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Experiment`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/experiment/(id)/part
@@ -5796,6 +5821,8 @@ an object takes it as ``(id)``.
 .. http:get:: /space-center/experiment/(id)/title
 
    Title of the experiment, as shown on the in-game UI.
+   Throws an exception if the game has no definition of the experiment, as for the
+   scanning arms of Breaking Ground.
 
 
    :param id: The identifier of the :ref:`Experiment <http-SpaceCenter.Experiment>` object.
@@ -5960,15 +5987,15 @@ Obtained by calling :http:get:`/space-center/experiment/(id)/data`.
 Passed and returned as an object with these fields:
 
 
-``data_amount`` (float)
+``data_amount`` (``float``)
    Data amount.
 
 
-``science_value`` (float)
+``science_value`` (``float``)
    Science value.
 
 
-``transmit_value`` (float)
+``transmit_value`` (``float``)
    Transmit value.
 
 
@@ -5982,15 +6009,15 @@ Obtained by calling :http:get:`/space-center/experiment/(id)/science-subject`.
 Passed and returned as an object with these fields:
 
 
-``id`` (string)
+``id`` (``string``)
    The identifier of the subject, e.g. ``crewReport@KerbinSrfLandedLaunchPad``.
 
 
-``title`` (string)
+``title`` (``string``)
    The title of the subject, as shown in the science archives.
 
 
-``is_complete`` (bool)
+``is_complete`` (``bool``)
    Whether the subject has been fully researched. This is true once the science banked for
    the subject reaches the science cap. As the banked science (see ``science``) is
    only updated after transmission/recovery, this reflects fully mining the subject over
@@ -5999,24 +6026,24 @@ Passed and returned as an object with these fields:
    ``transmit_value``.
 
 
-``science`` (float)
+``science`` (``float``)
    Amount of science already earned from this subject, not updated until after
    transmission/recovery.
 
 
-``science_cap`` (float)
+``science_cap`` (``float``)
    Total science allowable for this subject.
 
 
-``data_scale`` (float)
+``data_scale`` (``float``)
    Multiply science value by this to determine data amount in mits.
 
 
-``subject_value`` (float)
+``subject_value`` (``float``)
    Multiplier for specific Celestial Body/Experiment Situation combination.
 
 
-``scientific_value`` (float)
+``scientific_value`` (``float``)
    Diminishing value multiplier for decreasing the science value returned from repeated
    experiments.
 
@@ -6037,8 +6064,9 @@ A fairing. Obtained by calling :http:get:`/space-center/part/(id)/fairing`.
    Includes the fairings of ProceduralFairings.
 
 
-A ``Fairing`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Fairing`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/fairing/(id)/part
@@ -6056,6 +6084,8 @@ an object takes it as ``(id)``.
 .. http:post:: /space-center/fairing/(id)/jettison
 
    Jettison the fairing. Has no effect if it has already been jettisoned.
+   Throws an exception if the fairing has no decoupler, as for a ProceduralFairings
+   fairing with its "Fairing Decoupler" option off.
 
 
    :param id: The identifier of the :ref:`Fairing <http-SpaceCenter.Fairing>` object.
@@ -6088,8 +6118,9 @@ Intake
 
 An air intake. Obtained by calling :http:get:`/space-center/part/(id)/intake`.
 
-A ``Intake`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Intake`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/intake/(id)/part
@@ -6172,13 +6203,18 @@ Leg
 
 A landing leg. Obtained by calling :http:get:`/space-center/part/(id)/leg`.
 
-A ``Leg`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+| Base class: :ref:`Undercarriage <http-SpaceCenter.Undercarriage>`
+
+A ``Leg`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/leg/(id)/part
 
-   The part object for this landing leg.
+   The part object for this deployable part.
+
+   Inherited from :ref:`DeployablePart <http-SpaceCenter.DeployablePart>`.
 
 
    :param id: The identifier of the :ref:`Leg <http-SpaceCenter.Leg>` object.
@@ -6190,7 +6226,14 @@ an object takes it as ``(id)``.
 
 .. http:get:: /space-center/leg/(id)/state
 
-   The current state of the landing leg.
+   The current state of the part.
+
+   Inherited from :ref:`DeployablePart <http-SpaceCenter.DeployablePart>`.
+
+   .. note::
+
+      A part that is not deployable is ``"deployed"`` unless it is
+      broken.
 
 
    :param id: The identifier of the :ref:`Leg <http-SpaceCenter.Leg>` object.
@@ -6202,7 +6245,9 @@ an object takes it as ``(id)``.
 
 .. http:get:: /space-center/leg/(id)/deployable
 
-   Whether the leg is deployable.
+   Whether the part is deployable.
+
+   Inherited from :ref:`DeployablePart <http-SpaceCenter.DeployablePart>`.
 
 
    :param id: The identifier of the :ref:`Leg <http-SpaceCenter.Leg>` object.
@@ -6214,12 +6259,14 @@ an object takes it as ``(id)``.
 
 .. http:get:: /space-center/leg/(id)/deployed
 
-   Whether the landing leg is deployed.
+   Whether the part is fully deployed.
+
+   Inherited from :ref:`DeployablePart <http-SpaceCenter.DeployablePart>`.
 
    .. note::
 
-      Fixed landing legs are always deployed.
-      Throws :ref:`KRPC.InvalidOperationException <http-KRPC.InvalidOperationException>` if set on a fixed landing leg.
+      A part that is not deployable is deployed unless it is broken.
+      Throws :ref:`KRPC.InvalidOperationException <http-KRPC.InvalidOperationException>` if set on a part that is not deployable.
 
 
    :param id: The identifier of the :ref:`Leg <http-SpaceCenter.Leg>` object.
@@ -6228,12 +6275,14 @@ an object takes it as ``(id)``.
 
 .. http:put:: /space-center/leg/(id)/deployed
 
-   Whether the landing leg is deployed.
+   Whether the part is fully deployed.
+
+   Inherited from :ref:`DeployablePart <http-SpaceCenter.DeployablePart>`.
 
    .. note::
 
-      Fixed landing legs are always deployed.
-      Throws :ref:`KRPC.InvalidOperationException <http-KRPC.InvalidOperationException>` if set on a fixed landing leg.
+      A part that is not deployable is deployed unless it is broken.
+      Throws :ref:`KRPC.InvalidOperationException <http-KRPC.InvalidOperationException>` if set on a part that is not deployable.
 
 
    :param id: The identifier of the :ref:`Leg <http-SpaceCenter.Leg>` object.
@@ -6243,7 +6292,23 @@ an object takes it as ``(id)``.
 
 
 
+.. http:get:: /space-center/leg/(id)/grounded
+
+   Whether the part is touching the ground.
+
+   Inherited from :ref:`Undercarriage <http-SpaceCenter.Undercarriage>`.
+
+
+   :param id: The identifier of the :ref:`Leg <http-SpaceCenter.Leg>` object.
+
+   :resjson bool value:
+
+
+
+
 .. http:get:: /space-center/leg/(id)/is-grounded
+
+   .. warning:: Deprecated. Use :http:get:`/space-center/undercarriage/(id)/grounded` instead.
 
    Returns whether the leg is touching the ground.
 
@@ -6255,14 +6320,31 @@ an object takes it as ``(id)``.
 
 
 
+.. http:get:: /space-center/leg/(id)/has-suspension
+
+   Whether the part has suspension.
+
+   Inherited from :ref:`Undercarriage <http-SpaceCenter.Undercarriage>`.
+
+
+   :param id: The identifier of the :ref:`Leg <http-SpaceCenter.Leg>` object.
+
+   :resjson bool value:
+
+
+
+
 .. http:get:: /space-center/leg/(id)/load
 
-   The force pressing the leg's foot into the ground, in :math:`\mathrm{kN}`.
+   The force pressing the part into the ground, in :math:`\mathrm{kN}`.
+
+   Inherited from :ref:`Undercarriage <http-SpaceCenter.Undercarriage>`.
 
    .. note::
 
-      The game raises the load of a grounded leg to at least 10 kN.
-      :http:get:`/space-center/leg/(id)/impact-tolerance` applies to the rise in this value.
+      The game raises the load of a grounded landing leg to at least 10 kN, and of a
+      grounded wheel to at least 0.5 kN, or 10 kN with the old friction model.
+      :http:get:`/space-center/undercarriage/(id)/impact-tolerance` applies to the rise in this value.
 
 
    :param id: The identifier of the :ref:`Leg <http-SpaceCenter.Leg>` object.
@@ -6274,8 +6356,10 @@ an object takes it as ``(id)``.
 
 .. http:post:: /space-center/leg/(id)/contact-position
 
-   The position of the bottom of the leg's foot, in the given reference frame. While
-   the leg is grounded, this is where it touches the ground.
+   The position of the bottom of the part, in the given reference frame. While the
+   part is grounded, this is where it touches the ground.
+
+   Inherited from :ref:`Undercarriage <http-SpaceCenter.Undercarriage>`.
 
 
    :param id: The identifier of the :ref:`Leg <http-SpaceCenter.Leg>` object.
@@ -6290,7 +6374,9 @@ an object takes it as ``(id)``.
 .. http:get:: /space-center/leg/(id)/suspension-spring-strength
 
    Suspension spring strength, as set in the editor.
-   Throws an exception if the leg has no suspension.
+   Throws an exception if the part has no suspension.
+
+   Inherited from :ref:`Undercarriage <http-SpaceCenter.Undercarriage>`.
 
 
    :param id: The identifier of the :ref:`Leg <http-SpaceCenter.Leg>` object.
@@ -6303,7 +6389,9 @@ an object takes it as ``(id)``.
 .. http:get:: /space-center/leg/(id)/suspension-damper-strength
 
    Suspension damper strength, as set in the editor.
-   Throws an exception if the leg has no suspension.
+   Throws an exception if the part has no suspension.
+
+   Inherited from :ref:`Undercarriage <http-SpaceCenter.Undercarriage>`.
 
 
    :param id: The identifier of the :ref:`Leg <http-SpaceCenter.Leg>` object.
@@ -6316,12 +6404,15 @@ an object takes it as ``(id)``.
 .. http:get:: /space-center/leg/(id)/suspension-spring
 
    The spring constant of the suspension, in :math:`\mathrm{kN/m}`, or ``null`` while
-   the leg is not grounded.
+   the part is not grounded.
+   Throws an exception if the part has no suspension.
+
+   Inherited from :ref:`Undercarriage <http-SpaceCenter.Undercarriage>`.
 
    .. note::
 
-      The game updates it while the leg is grounded, from
-      :http:get:`/space-center/leg/(id)/suspension-spring-strength`, the vessel's mass, the leg's compression and
+      The game updates it while the part is grounded, from
+      :http:get:`/space-center/undercarriage/(id)/suspension-spring-strength`, the vessel's mass, the part's compression and
       the local gravity.
 
 
@@ -6335,12 +6426,15 @@ an object takes it as ``(id)``.
 .. http:get:: /space-center/leg/(id)/suspension-damper
 
    The damping constant of the suspension, in :math:`\mathrm{kN \cdot s/m}`, or ``null``
-   while the leg is not grounded.
+   while the part is not grounded.
+   Throws an exception if the part has no suspension.
+
+   Inherited from :ref:`Undercarriage <http-SpaceCenter.Undercarriage>`.
 
    .. note::
 
-      The game updates it while the leg is grounded, from
-      :http:get:`/space-center/leg/(id)/suspension-damper-strength` and :http:get:`/space-center/leg/(id)/suspension-spring`.
+      The game updates it while the part is grounded, from
+      :http:get:`/space-center/undercarriage/(id)/suspension-damper-strength` and :http:get:`/space-center/undercarriage/(id)/suspension-spring`.
 
 
    :param id: The identifier of the :ref:`Leg <http-SpaceCenter.Leg>` object.
@@ -6354,6 +6448,8 @@ an object takes it as ``(id)``.
 
    The travel of the suspension, in meters.
 
+   Inherited from :ref:`Undercarriage <http-SpaceCenter.Undercarriage>`.
+
 
    :param id: The identifier of the :ref:`Leg <http-SpaceCenter.Leg>` object.
 
@@ -6364,9 +6460,11 @@ an object takes it as ``(id)``.
 
 .. http:get:: /space-center/leg/(id)/impact-tolerance
 
-   The rise in :http:get:`/space-center/leg/(id)/load` over one physics tick that breaks the leg, in
+   The rise in :http:get:`/space-center/undercarriage/(id)/load` over one physics tick that breaks the part, in
    :math:`\mathrm{kN}`.
-   Throws an exception if the leg is not breakable.
+   Throws an exception if the part is not breakable.
+
+   Inherited from :ref:`Undercarriage <http-SpaceCenter.Undercarriage>`.
 
    .. note::
 
@@ -6383,9 +6481,11 @@ an object takes it as ``(id)``.
 
 .. http:get:: /space-center/leg/(id)/explode-multiplier
 
-   The multiple of :http:get:`/space-center/leg/(id)/impact-tolerance` that destroys the leg, in place of
+   The multiple of :http:get:`/space-center/undercarriage/(id)/impact-tolerance` that destroys the part, in place of
    breaking it.
-   Throws an exception if the leg is not breakable.
+   Throws an exception if the part is not breakable.
+
+   Inherited from :ref:`Undercarriage <http-SpaceCenter.Undercarriage>`.
 
 
    :param id: The identifier of the :ref:`Leg <http-SpaceCenter.Leg>` object.
@@ -6406,8 +6506,9 @@ Launch Clamp
 
 A launch clamp. Obtained by calling :http:get:`/space-center/part/(id)/launch-clamp`.
 
-A ``LaunchClamp`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``LaunchClamp`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/launch-clamp/(id)/part
@@ -6445,8 +6546,9 @@ Light
 
 A light. Obtained by calling :http:get:`/space-center/part/(id)/light`.
 
-A ``Light`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Light`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/light/(id)/part
@@ -6573,8 +6675,9 @@ A parachute. Obtained by calling :http:get:`/space-center/part/(id)/parachute`.
    Includes the parachutes of RealChute.
 
 
-A ``Parachute`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Parachute`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/parachute/(id)/part
@@ -6794,13 +6897,18 @@ Radiator
 
 A radiator. Obtained by calling :http:get:`/space-center/part/(id)/radiator`.
 
-A ``Radiator`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+| Base class: :ref:`DeployablePart <http-SpaceCenter.DeployablePart>`
+
+A ``Radiator`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/radiator/(id)/part
 
-   The part object for this radiator.
+   The part object for this deployable part.
+
+   Inherited from :ref:`DeployablePart <http-SpaceCenter.DeployablePart>`.
 
 
    :param id: The identifier of the :ref:`Radiator <http-SpaceCenter.Radiator>` object.
@@ -6812,7 +6920,9 @@ an object takes it as ``(id)``.
 
 .. http:get:: /space-center/radiator/(id)/deployable
 
-   Whether the radiator is deployable.
+   Whether the part is deployable.
+
+   Inherited from :ref:`DeployablePart <http-SpaceCenter.DeployablePart>`.
 
 
    :param id: The identifier of the :ref:`Radiator <http-SpaceCenter.Radiator>` object.
@@ -6824,8 +6934,14 @@ an object takes it as ``(id)``.
 
 .. http:get:: /space-center/radiator/(id)/deployed
 
-   For a deployable radiator, ``true`` if the radiator is extended.
-   If the radiator is not deployable, this is always ``true``.
+   Whether the part is fully deployed.
+
+   Inherited from :ref:`DeployablePart <http-SpaceCenter.DeployablePart>`.
+
+   .. note::
+
+      A part that is not deployable is deployed unless it is broken.
+      Throws :ref:`KRPC.InvalidOperationException <http-KRPC.InvalidOperationException>` if set on a part that is not deployable.
 
 
    :param id: The identifier of the :ref:`Radiator <http-SpaceCenter.Radiator>` object.
@@ -6834,8 +6950,14 @@ an object takes it as ``(id)``.
 
 .. http:put:: /space-center/radiator/(id)/deployed
 
-   For a deployable radiator, ``true`` if the radiator is extended.
-   If the radiator is not deployable, this is always ``true``.
+   Whether the part is fully deployed.
+
+   Inherited from :ref:`DeployablePart <http-SpaceCenter.DeployablePart>`.
+
+   .. note::
+
+      A part that is not deployable is deployed unless it is broken.
+      Throws :ref:`KRPC.InvalidOperationException <http-KRPC.InvalidOperationException>` if set on a part that is not deployable.
 
 
    :param id: The identifier of the :ref:`Radiator <http-SpaceCenter.Radiator>` object.
@@ -6847,11 +6969,14 @@ an object takes it as ``(id)``.
 
 .. http:get:: /space-center/radiator/(id)/state
 
-   The current state of the radiator.
+   The current state of the part.
+
+   Inherited from :ref:`DeployablePart <http-SpaceCenter.DeployablePart>`.
 
    .. note::
 
-      A fixed radiator is always ``"deployed"``.
+      A part that is not deployable is ``"deployed"`` unless it is
+      broken.
 
 
    :param id: The identifier of the :ref:`Radiator <http-SpaceCenter.Radiator>` object.
@@ -6872,8 +6997,9 @@ Resource Converter
 
 A resource converter. Obtained by calling :http:get:`/space-center/part/(id)/resource-converter`.
 
-A ``ResourceConverter`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``ResourceConverter`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/resource-converter/(id)/part
@@ -7093,8 +7219,9 @@ Resource Harvester
 
 A resource harvester (drill). Obtained by calling :http:get:`/space-center/part/(id)/resource-harvester`.
 
-A ``ResourceHarvester`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``ResourceHarvester`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/resource-harvester/(id)/part
@@ -7244,8 +7371,9 @@ Reaction Wheel
 
 A reaction wheel. Obtained by calling :http:get:`/space-center/part/(id)/reaction-wheel`.
 
-A ``ReactionWheel`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``ReactionWheel`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/reaction-wheel/(id)/part
@@ -7356,8 +7484,9 @@ Resource Drain
 
 A resource drain. Obtained by calling :http:get:`/space-center/part/(id)/resource-drain`.
 
-A ``ResourceDrain`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``ResourceDrain`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/resource-drain/(id)/part
@@ -7532,8 +7661,9 @@ Robotic Controller
 
 A robotic controller. Obtained by calling :http:get:`/space-center/part/(id)/robotic-controller`.
 
-A ``RoboticController`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``RoboticController`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/robotic-controller/(id)/part
@@ -7739,11 +7869,11 @@ An axis of a robotic controller.
 Passed and returned as an object with these fields:
 
 
-``module`` (SpaceCenter.Module)
+``module`` (``SpaceCenter.Module``)
    The part module the axis belongs to.
 
 
-``field_name`` (string)
+``field_name`` (``string``)
    The name of the field the axis controls.
 
 
@@ -7758,13 +7888,18 @@ Robotic Hinge
 
 A robotic hinge. Obtained by calling :http:get:`/space-center/part/(id)/robotic-hinge`.
 
-A ``RoboticHinge`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+| Base class: :ref:`RoboticPositionServo <http-SpaceCenter.RoboticPositionServo>`
+
+A ``RoboticHinge`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/robotic-hinge/(id)/part
 
-   The part object for this robotic hinge.
+   The part object for this servo.
+
+   Inherited from :ref:`RoboticServo <http-SpaceCenter.RoboticServo>`.
 
 
    :param id: The identifier of the :ref:`RoboticHinge <http-SpaceCenter.RoboticHinge>` object.
@@ -7851,7 +7986,10 @@ an object takes it as ``(id)``.
 
 .. http:get:: /space-center/robotic-hinge/(id)/rate
 
-   Target movement rate in :math:`\mathrm{{}^{\circ}/s}`.
+   Target movement rate, in :math:`\mathrm{{}^{\circ}/s}` for a hinge or rotation servo and
+   :math:`\mathrm{m/s}` for a piston.
+
+   Inherited from :ref:`RoboticPositionServo <http-SpaceCenter.RoboticPositionServo>`.
 
 
    :param id: The identifier of the :ref:`RoboticHinge <http-SpaceCenter.RoboticHinge>` object.
@@ -7860,7 +7998,10 @@ an object takes it as ``(id)``.
 
 .. http:put:: /space-center/robotic-hinge/(id)/rate
 
-   Target movement rate in :math:`\mathrm{{}^{\circ}/s}`.
+   Target movement rate, in :math:`\mathrm{{}^{\circ}/s}` for a hinge or rotation servo and
+   :math:`\mathrm{m/s}` for a piston.
+
+   Inherited from :ref:`RoboticPositionServo <http-SpaceCenter.RoboticPositionServo>`.
 
 
    :param id: The identifier of the :ref:`RoboticHinge <http-SpaceCenter.RoboticHinge>` object.
@@ -7872,7 +8013,9 @@ an object takes it as ``(id)``.
 
 .. http:get:: /space-center/robotic-hinge/(id)/damping
 
-   Damping percentage.
+   The damping, as a percentage.
+
+   Inherited from :ref:`RoboticPositionServo <http-SpaceCenter.RoboticPositionServo>`.
 
 
    :param id: The identifier of the :ref:`RoboticHinge <http-SpaceCenter.RoboticHinge>` object.
@@ -7881,7 +8024,9 @@ an object takes it as ``(id)``.
 
 .. http:put:: /space-center/robotic-hinge/(id)/damping
 
-   Damping percentage.
+   The damping, as a percentage.
+
+   Inherited from :ref:`RoboticPositionServo <http-SpaceCenter.RoboticPositionServo>`.
 
 
    :param id: The identifier of the :ref:`RoboticHinge <http-SpaceCenter.RoboticHinge>` object.
@@ -7893,7 +8038,9 @@ an object takes it as ``(id)``.
 
 .. http:get:: /space-center/robotic-hinge/(id)/locked
 
-   Lock movement.
+   Whether the servo is locked.
+
+   Inherited from :ref:`RoboticServo <http-SpaceCenter.RoboticServo>`.
 
 
    :param id: The identifier of the :ref:`RoboticHinge <http-SpaceCenter.RoboticHinge>` object.
@@ -7902,7 +8049,9 @@ an object takes it as ``(id)``.
 
 .. http:put:: /space-center/robotic-hinge/(id)/locked
 
-   Lock movement.
+   Whether the servo is locked.
+
+   Inherited from :ref:`RoboticServo <http-SpaceCenter.RoboticServo>`.
 
 
    :param id: The identifier of the :ref:`RoboticHinge <http-SpaceCenter.RoboticHinge>` object.
@@ -7916,6 +8065,8 @@ an object takes it as ``(id)``.
 
    Whether the motor is engaged.
 
+   Inherited from :ref:`RoboticServo <http-SpaceCenter.RoboticServo>`.
+
 
    :param id: The identifier of the :ref:`RoboticHinge <http-SpaceCenter.RoboticHinge>` object.
 
@@ -7924,6 +8075,8 @@ an object takes it as ``(id)``.
 .. http:put:: /space-center/robotic-hinge/(id)/motor-engaged
 
    Whether the motor is engaged.
+
+   Inherited from :ref:`RoboticServo <http-SpaceCenter.RoboticServo>`.
 
 
    :param id: The identifier of the :ref:`RoboticHinge <http-SpaceCenter.RoboticHinge>` object.
@@ -7937,6 +8090,8 @@ an object takes it as ``(id)``.
 
    Whether the servo is currently moving.
 
+   Inherited from :ref:`RoboticServo <http-SpaceCenter.RoboticServo>`.
+
 
    :param id: The identifier of the :ref:`RoboticHinge <http-SpaceCenter.RoboticHinge>` object.
 
@@ -7947,7 +8102,9 @@ an object takes it as ``(id)``.
 
 .. http:post:: /space-center/robotic-hinge/(id)/move-home
 
-   Move hinge to its built position.
+   Move the servo to its built position.
+
+   Inherited from :ref:`RoboticPositionServo <http-SpaceCenter.RoboticPositionServo>`.
 
 
    :param id: The identifier of the :ref:`RoboticHinge <http-SpaceCenter.RoboticHinge>` object.
@@ -7968,13 +8125,18 @@ Robotic Piston
 
 A robotic piston part. Obtained by calling :http:get:`/space-center/part/(id)/robotic-piston`.
 
-A ``RoboticPiston`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+| Base class: :ref:`RoboticPositionServo <http-SpaceCenter.RoboticPositionServo>`
+
+A ``RoboticPiston`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/robotic-piston/(id)/part
 
-   The part object for this robotic piston.
+   The part object for this servo.
+
+   Inherited from :ref:`RoboticServo <http-SpaceCenter.RoboticServo>`.
 
 
    :param id: The identifier of the :ref:`RoboticPiston <http-SpaceCenter.RoboticPiston>` object.
@@ -8061,7 +8223,10 @@ an object takes it as ``(id)``.
 
 .. http:get:: /space-center/robotic-piston/(id)/rate
 
-   Target movement rate in :math:`\mathrm{m/s}`.
+   Target movement rate, in :math:`\mathrm{{}^{\circ}/s}` for a hinge or rotation servo and
+   :math:`\mathrm{m/s}` for a piston.
+
+   Inherited from :ref:`RoboticPositionServo <http-SpaceCenter.RoboticPositionServo>`.
 
 
    :param id: The identifier of the :ref:`RoboticPiston <http-SpaceCenter.RoboticPiston>` object.
@@ -8070,7 +8235,10 @@ an object takes it as ``(id)``.
 
 .. http:put:: /space-center/robotic-piston/(id)/rate
 
-   Target movement rate in :math:`\mathrm{m/s}`.
+   Target movement rate, in :math:`\mathrm{{}^{\circ}/s}` for a hinge or rotation servo and
+   :math:`\mathrm{m/s}` for a piston.
+
+   Inherited from :ref:`RoboticPositionServo <http-SpaceCenter.RoboticPositionServo>`.
 
 
    :param id: The identifier of the :ref:`RoboticPiston <http-SpaceCenter.RoboticPiston>` object.
@@ -8082,7 +8250,9 @@ an object takes it as ``(id)``.
 
 .. http:get:: /space-center/robotic-piston/(id)/damping
 
-   Damping percentage.
+   The damping, as a percentage.
+
+   Inherited from :ref:`RoboticPositionServo <http-SpaceCenter.RoboticPositionServo>`.
 
 
    :param id: The identifier of the :ref:`RoboticPiston <http-SpaceCenter.RoboticPiston>` object.
@@ -8091,7 +8261,9 @@ an object takes it as ``(id)``.
 
 .. http:put:: /space-center/robotic-piston/(id)/damping
 
-   Damping percentage.
+   The damping, as a percentage.
+
+   Inherited from :ref:`RoboticPositionServo <http-SpaceCenter.RoboticPositionServo>`.
 
 
    :param id: The identifier of the :ref:`RoboticPiston <http-SpaceCenter.RoboticPiston>` object.
@@ -8103,7 +8275,9 @@ an object takes it as ``(id)``.
 
 .. http:get:: /space-center/robotic-piston/(id)/locked
 
-   Lock movement.
+   Whether the servo is locked.
+
+   Inherited from :ref:`RoboticServo <http-SpaceCenter.RoboticServo>`.
 
 
    :param id: The identifier of the :ref:`RoboticPiston <http-SpaceCenter.RoboticPiston>` object.
@@ -8112,7 +8286,9 @@ an object takes it as ``(id)``.
 
 .. http:put:: /space-center/robotic-piston/(id)/locked
 
-   Lock movement.
+   Whether the servo is locked.
+
+   Inherited from :ref:`RoboticServo <http-SpaceCenter.RoboticServo>`.
 
 
    :param id: The identifier of the :ref:`RoboticPiston <http-SpaceCenter.RoboticPiston>` object.
@@ -8126,6 +8302,8 @@ an object takes it as ``(id)``.
 
    Whether the motor is engaged.
 
+   Inherited from :ref:`RoboticServo <http-SpaceCenter.RoboticServo>`.
+
 
    :param id: The identifier of the :ref:`RoboticPiston <http-SpaceCenter.RoboticPiston>` object.
 
@@ -8134,6 +8312,8 @@ an object takes it as ``(id)``.
 .. http:put:: /space-center/robotic-piston/(id)/motor-engaged
 
    Whether the motor is engaged.
+
+   Inherited from :ref:`RoboticServo <http-SpaceCenter.RoboticServo>`.
 
 
    :param id: The identifier of the :ref:`RoboticPiston <http-SpaceCenter.RoboticPiston>` object.
@@ -8147,6 +8327,8 @@ an object takes it as ``(id)``.
 
    Whether the servo is currently moving.
 
+   Inherited from :ref:`RoboticServo <http-SpaceCenter.RoboticServo>`.
+
 
    :param id: The identifier of the :ref:`RoboticPiston <http-SpaceCenter.RoboticPiston>` object.
 
@@ -8157,10 +8339,166 @@ an object takes it as ``(id)``.
 
 .. http:post:: /space-center/robotic-piston/(id)/move-home
 
-   Move piston to its built position.
+   Move the servo to its built position.
+
+   Inherited from :ref:`RoboticPositionServo <http-SpaceCenter.RoboticPositionServo>`.
 
 
    :param id: The identifier of the :ref:`RoboticPiston <http-SpaceCenter.RoboticPiston>` object.
+
+
+
+
+
+
+
+Robotic Position Servo
+^^^^^^^^^^^^^^^^^^^^^^
+
+
+.. _http-SpaceCenter.RoboticPositionServo:
+
+.. rubric:: RoboticPositionServo
+
+The base class of robotic hinges, pistons and rotation servos, which move to a target
+position.
+
+| Base class: :ref:`RoboticServo <http-SpaceCenter.RoboticServo>`
+| Derived classes: :ref:`RoboticHinge <http-SpaceCenter.RoboticHinge>`, :ref:`RoboticPiston <http-SpaceCenter.RoboticPiston>`, :ref:`RoboticRotation <http-SpaceCenter.RoboticRotation>`
+
+A ``RoboticPositionServo`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
+
+
+.. http:get:: /space-center/robotic-position-servo/(id)/part
+
+   The part object for this servo.
+
+   Inherited from :ref:`RoboticServo <http-SpaceCenter.RoboticServo>`.
+
+
+   :param id: The identifier of the :ref:`RoboticPositionServo <http-SpaceCenter.RoboticPositionServo>` object.
+
+   :resjson SpaceCenter.Part value:
+
+
+
+
+.. http:get:: /space-center/robotic-position-servo/(id)/rate
+
+   Target movement rate, in :math:`\mathrm{{}^{\circ}/s}` for a hinge or rotation servo and
+   :math:`\mathrm{m/s}` for a piston.
+
+
+   :param id: The identifier of the :ref:`RoboticPositionServo <http-SpaceCenter.RoboticPositionServo>` object.
+
+   :resjson float value:
+
+.. http:put:: /space-center/robotic-position-servo/(id)/rate
+
+   Target movement rate, in :math:`\mathrm{{}^{\circ}/s}` for a hinge or rotation servo and
+   :math:`\mathrm{m/s}` for a piston.
+
+
+   :param id: The identifier of the :ref:`RoboticPositionServo <http-SpaceCenter.RoboticPositionServo>` object.
+
+   :reqjson float value: The new value.
+
+
+
+
+.. http:get:: /space-center/robotic-position-servo/(id)/damping
+
+   The damping, as a percentage.
+
+
+   :param id: The identifier of the :ref:`RoboticPositionServo <http-SpaceCenter.RoboticPositionServo>` object.
+
+   :resjson float value:
+
+.. http:put:: /space-center/robotic-position-servo/(id)/damping
+
+   The damping, as a percentage.
+
+
+   :param id: The identifier of the :ref:`RoboticPositionServo <http-SpaceCenter.RoboticPositionServo>` object.
+
+   :reqjson float value: The new value.
+
+
+
+
+.. http:get:: /space-center/robotic-position-servo/(id)/locked
+
+   Whether the servo is locked.
+
+   Inherited from :ref:`RoboticServo <http-SpaceCenter.RoboticServo>`.
+
+
+   :param id: The identifier of the :ref:`RoboticPositionServo <http-SpaceCenter.RoboticPositionServo>` object.
+
+   :resjson bool value:
+
+.. http:put:: /space-center/robotic-position-servo/(id)/locked
+
+   Whether the servo is locked.
+
+   Inherited from :ref:`RoboticServo <http-SpaceCenter.RoboticServo>`.
+
+
+   :param id: The identifier of the :ref:`RoboticPositionServo <http-SpaceCenter.RoboticPositionServo>` object.
+
+   :reqjson bool value: The new value.
+
+
+
+
+.. http:get:: /space-center/robotic-position-servo/(id)/motor-engaged
+
+   Whether the motor is engaged.
+
+   Inherited from :ref:`RoboticServo <http-SpaceCenter.RoboticServo>`.
+
+
+   :param id: The identifier of the :ref:`RoboticPositionServo <http-SpaceCenter.RoboticPositionServo>` object.
+
+   :resjson bool value:
+
+.. http:put:: /space-center/robotic-position-servo/(id)/motor-engaged
+
+   Whether the motor is engaged.
+
+   Inherited from :ref:`RoboticServo <http-SpaceCenter.RoboticServo>`.
+
+
+   :param id: The identifier of the :ref:`RoboticPositionServo <http-SpaceCenter.RoboticPositionServo>` object.
+
+   :reqjson bool value: The new value.
+
+
+
+
+.. http:get:: /space-center/robotic-position-servo/(id)/is-moving
+
+   Whether the servo is currently moving.
+
+   Inherited from :ref:`RoboticServo <http-SpaceCenter.RoboticServo>`.
+
+
+   :param id: The identifier of the :ref:`RoboticPositionServo <http-SpaceCenter.RoboticPositionServo>` object.
+
+   :resjson bool value:
+
+
+
+
+.. http:post:: /space-center/robotic-position-servo/(id)/move-home
+
+   Move the servo to its built position.
+
+
+   :param id: The identifier of the :ref:`RoboticPositionServo <http-SpaceCenter.RoboticPositionServo>` object.
 
 
 
@@ -8178,13 +8516,18 @@ Robotic Rotation
 
 A robotic rotation servo. Obtained by calling :http:get:`/space-center/part/(id)/robotic-rotation`.
 
-A ``RoboticRotation`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+| Base class: :ref:`RoboticPositionServo <http-SpaceCenter.RoboticPositionServo>`
+
+A ``RoboticRotation`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/robotic-rotation/(id)/part
 
-   The part object for this robotic rotation servo.
+   The part object for this servo.
+
+   Inherited from :ref:`RoboticServo <http-SpaceCenter.RoboticServo>`.
 
 
    :param id: The identifier of the :ref:`RoboticRotation <http-SpaceCenter.RoboticRotation>` object.
@@ -8294,7 +8637,10 @@ an object takes it as ``(id)``.
 
 .. http:get:: /space-center/robotic-rotation/(id)/rate
 
-   Target movement rate in :math:`\mathrm{{}^{\circ}/s}`.
+   Target movement rate, in :math:`\mathrm{{}^{\circ}/s}` for a hinge or rotation servo and
+   :math:`\mathrm{m/s}` for a piston.
+
+   Inherited from :ref:`RoboticPositionServo <http-SpaceCenter.RoboticPositionServo>`.
 
 
    :param id: The identifier of the :ref:`RoboticRotation <http-SpaceCenter.RoboticRotation>` object.
@@ -8303,7 +8649,10 @@ an object takes it as ``(id)``.
 
 .. http:put:: /space-center/robotic-rotation/(id)/rate
 
-   Target movement rate in :math:`\mathrm{{}^{\circ}/s}`.
+   Target movement rate, in :math:`\mathrm{{}^{\circ}/s}` for a hinge or rotation servo and
+   :math:`\mathrm{m/s}` for a piston.
+
+   Inherited from :ref:`RoboticPositionServo <http-SpaceCenter.RoboticPositionServo>`.
 
 
    :param id: The identifier of the :ref:`RoboticRotation <http-SpaceCenter.RoboticRotation>` object.
@@ -8315,7 +8664,9 @@ an object takes it as ``(id)``.
 
 .. http:get:: /space-center/robotic-rotation/(id)/damping
 
-   Damping percentage.
+   The damping, as a percentage.
+
+   Inherited from :ref:`RoboticPositionServo <http-SpaceCenter.RoboticPositionServo>`.
 
 
    :param id: The identifier of the :ref:`RoboticRotation <http-SpaceCenter.RoboticRotation>` object.
@@ -8324,7 +8675,9 @@ an object takes it as ``(id)``.
 
 .. http:put:: /space-center/robotic-rotation/(id)/damping
 
-   Damping percentage.
+   The damping, as a percentage.
+
+   Inherited from :ref:`RoboticPositionServo <http-SpaceCenter.RoboticPositionServo>`.
 
 
    :param id: The identifier of the :ref:`RoboticRotation <http-SpaceCenter.RoboticRotation>` object.
@@ -8336,7 +8689,9 @@ an object takes it as ``(id)``.
 
 .. http:get:: /space-center/robotic-rotation/(id)/locked
 
-   Lock Movement
+   Whether the servo is locked.
+
+   Inherited from :ref:`RoboticServo <http-SpaceCenter.RoboticServo>`.
 
 
    :param id: The identifier of the :ref:`RoboticRotation <http-SpaceCenter.RoboticRotation>` object.
@@ -8345,7 +8700,9 @@ an object takes it as ``(id)``.
 
 .. http:put:: /space-center/robotic-rotation/(id)/locked
 
-   Lock Movement
+   Whether the servo is locked.
+
+   Inherited from :ref:`RoboticServo <http-SpaceCenter.RoboticServo>`.
 
 
    :param id: The identifier of the :ref:`RoboticRotation <http-SpaceCenter.RoboticRotation>` object.
@@ -8359,6 +8716,8 @@ an object takes it as ``(id)``.
 
    Whether the motor is engaged.
 
+   Inherited from :ref:`RoboticServo <http-SpaceCenter.RoboticServo>`.
+
 
    :param id: The identifier of the :ref:`RoboticRotation <http-SpaceCenter.RoboticRotation>` object.
 
@@ -8367,6 +8726,8 @@ an object takes it as ``(id)``.
 .. http:put:: /space-center/robotic-rotation/(id)/motor-engaged
 
    Whether the motor is engaged.
+
+   Inherited from :ref:`RoboticServo <http-SpaceCenter.RoboticServo>`.
 
 
    :param id: The identifier of the :ref:`RoboticRotation <http-SpaceCenter.RoboticRotation>` object.
@@ -8380,6 +8741,8 @@ an object takes it as ``(id)``.
 
    Whether the servo is currently moving.
 
+   Inherited from :ref:`RoboticServo <http-SpaceCenter.RoboticServo>`.
+
 
    :param id: The identifier of the :ref:`RoboticRotation <http-SpaceCenter.RoboticRotation>` object.
 
@@ -8390,7 +8753,9 @@ an object takes it as ``(id)``.
 
 .. http:post:: /space-center/robotic-rotation/(id)/move-home
 
-   Move rotation servo to its built position.
+   Move the servo to its built position.
+
+   Inherited from :ref:`RoboticPositionServo <http-SpaceCenter.RoboticPositionServo>`.
 
 
    :param id: The identifier of the :ref:`RoboticRotation <http-SpaceCenter.RoboticRotation>` object.
@@ -8411,13 +8776,18 @@ Robotic Rotor
 
 A robotic rotor. Obtained by calling :http:get:`/space-center/part/(id)/robotic-rotor`.
 
-A ``RoboticRotor`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+| Base class: :ref:`RoboticServo <http-SpaceCenter.RoboticServo>`
+
+A ``RoboticRotor`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/robotic-rotor/(id)/part
 
-   The part object for this robotic rotor.
+   The part object for this servo.
+
+   Inherited from :ref:`RoboticServo <http-SpaceCenter.RoboticServo>`.
 
 
    :param id: The identifier of the :ref:`RoboticRotor <http-SpaceCenter.RoboticRotor>` object.
@@ -8546,7 +8916,9 @@ an object takes it as ``(id)``.
 
 .. http:get:: /space-center/robotic-rotor/(id)/locked
 
-   Lock movement.
+   Whether the servo is locked.
+
+   Inherited from :ref:`RoboticServo <http-SpaceCenter.RoboticServo>`.
 
 
    :param id: The identifier of the :ref:`RoboticRotor <http-SpaceCenter.RoboticRotor>` object.
@@ -8555,7 +8927,9 @@ an object takes it as ``(id)``.
 
 .. http:put:: /space-center/robotic-rotor/(id)/locked
 
-   Lock movement.
+   Whether the servo is locked.
+
+   Inherited from :ref:`RoboticServo <http-SpaceCenter.RoboticServo>`.
 
 
    :param id: The identifier of the :ref:`RoboticRotor <http-SpaceCenter.RoboticRotor>` object.
@@ -8569,6 +8943,8 @@ an object takes it as ``(id)``.
 
    Whether the motor is engaged.
 
+   Inherited from :ref:`RoboticServo <http-SpaceCenter.RoboticServo>`.
+
 
    :param id: The identifier of the :ref:`RoboticRotor <http-SpaceCenter.RoboticRotor>` object.
 
@@ -8577,6 +8953,8 @@ an object takes it as ``(id)``.
 .. http:put:: /space-center/robotic-rotor/(id)/motor-engaged
 
    Whether the motor is engaged.
+
+   Inherited from :ref:`RoboticServo <http-SpaceCenter.RoboticServo>`.
 
 
    :param id: The identifier of the :ref:`RoboticRotor <http-SpaceCenter.RoboticRotor>` object.
@@ -8588,10 +8966,96 @@ an object takes it as ``(id)``.
 
 .. http:get:: /space-center/robotic-rotor/(id)/is-moving
 
-   Whether the rotor is currently moving.
+   Whether the servo is currently moving.
+
+   Inherited from :ref:`RoboticServo <http-SpaceCenter.RoboticServo>`.
 
 
    :param id: The identifier of the :ref:`RoboticRotor <http-SpaceCenter.RoboticRotor>` object.
+
+   :resjson bool value:
+
+
+
+
+
+Robotic Servo
+^^^^^^^^^^^^^
+
+
+.. _http-SpaceCenter.RoboticServo:
+
+.. rubric:: RoboticServo
+
+The base class of robotic hinges, pistons, rotation servos and rotors.
+
+| Derived classes: :ref:`RoboticPositionServo <http-SpaceCenter.RoboticPositionServo>`, :ref:`RoboticRotor <http-SpaceCenter.RoboticRotor>`
+
+A ``RoboticServo`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
+
+
+.. http:get:: /space-center/robotic-servo/(id)/part
+
+   The part object for this servo.
+
+
+   :param id: The identifier of the :ref:`RoboticServo <http-SpaceCenter.RoboticServo>` object.
+
+   :resjson SpaceCenter.Part value:
+
+
+
+
+.. http:get:: /space-center/robotic-servo/(id)/locked
+
+   Whether the servo is locked.
+
+
+   :param id: The identifier of the :ref:`RoboticServo <http-SpaceCenter.RoboticServo>` object.
+
+   :resjson bool value:
+
+.. http:put:: /space-center/robotic-servo/(id)/locked
+
+   Whether the servo is locked.
+
+
+   :param id: The identifier of the :ref:`RoboticServo <http-SpaceCenter.RoboticServo>` object.
+
+   :reqjson bool value: The new value.
+
+
+
+
+.. http:get:: /space-center/robotic-servo/(id)/motor-engaged
+
+   Whether the motor is engaged.
+
+
+   :param id: The identifier of the :ref:`RoboticServo <http-SpaceCenter.RoboticServo>` object.
+
+   :resjson bool value:
+
+.. http:put:: /space-center/robotic-servo/(id)/motor-engaged
+
+   Whether the motor is engaged.
+
+
+   :param id: The identifier of the :ref:`RoboticServo <http-SpaceCenter.RoboticServo>` object.
+
+   :reqjson bool value: The new value.
+
+
+
+
+.. http:get:: /space-center/robotic-servo/(id)/is-moving
+
+   Whether the servo is currently moving.
+
+
+   :param id: The identifier of the :ref:`RoboticServo <http-SpaceCenter.RoboticServo>` object.
 
    :resjson bool value:
 
@@ -8609,8 +9073,9 @@ RCS
 
 An RCS block or thruster. Obtained by calling :http:get:`/space-center/part/(id)/rcs`.
 
-A ``RCS`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``RCS`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/rcs/(id)/part
@@ -8887,6 +9352,53 @@ an object takes it as ``(id)``.
 
 
 
+.. http:get:: /space-center/rcs/(id)/thrusters-override
+
+   Whether the thrusters are being set individually, bypassing the vessel's normal flight
+   controls and :http:get:`/space-center/rcs/(id)/input-override`. When enabled, each thruster in
+   :http:get:`/space-center/rcs/(id)/thrusters` fires at its :http:get:`/space-center/thruster/(id)/thrust-level`, which starts
+   at zero. The override is automatically released if the controlling client disconnects
+   or the vessel changes.
+   Precision mode and the axis toggles, such as :http:get:`/space-center/rcs/(id)/pitch-enabled`, do not affect
+   an overridden block.
+
+
+   :param id: The identifier of the :ref:`RCS <http-SpaceCenter.RCS>` object.
+
+   :resjson bool value:
+   :Requires: |mod Harmony|
+
+.. http:put:: /space-center/rcs/(id)/thrusters-override
+
+   Whether the thrusters are being set individually, bypassing the vessel's normal flight
+   controls and :http:get:`/space-center/rcs/(id)/input-override`. When enabled, each thruster in
+   :http:get:`/space-center/rcs/(id)/thrusters` fires at its :http:get:`/space-center/thruster/(id)/thrust-level`, which starts
+   at zero. The override is automatically released if the controlling client disconnects
+   or the vessel changes.
+   Precision mode and the axis toggles, such as :http:get:`/space-center/rcs/(id)/pitch-enabled`, do not affect
+   an overridden block.
+
+
+   :param id: The identifier of the :ref:`RCS <http-SpaceCenter.RCS>` object.
+
+   :reqjson bool value: The new value.
+   :Requires: |mod Harmony|
+
+
+
+
+.. http:get:: /space-center/rcs/(id)/min-thrust-level
+
+   The thrust level at or below which a thruster does not fire, between 0 and 1.
+
+
+   :param id: The identifier of the :ref:`RCS <http-SpaceCenter.RCS>` object.
+
+   :resjson float value:
+
+
+
+
 .. http:get:: /space-center/rcs/(id)/available-torque
 
    The available torque, in :math:`\mathrm{N \cdot m}`, that can be produced by this RCS,
@@ -8897,8 +9409,10 @@ an object takes it as ``(id)``.
    .. note::
 
       Precision mode weakens the block, and the available torque follows it. A block
-      driven by :http:get:`/space-center/rcs/(id)/input-override` is exempt, so :http:post:`/space-center/rcs/(id)/override-wrench`
-      can report the larger torque an override reaches.
+      driven by :http:get:`/space-center/rcs/(id)/input-override` or :http:get:`/space-center/rcs/(id)/thrusters-override` is exempt, so
+      :http:post:`/space-center/rcs/(id)/override-wrench` can report the larger torque an override reaches.
+      The axis toggles, such as :http:get:`/space-center/rcs/(id)/pitch-enabled`, remove the torque in their axes,
+      except from a block driven by :http:get:`/space-center/rcs/(id)/thrusters-override`.
 
 
    :param id: The identifier of the :ref:`RCS <http-SpaceCenter.RCS>` object.
@@ -8918,8 +9432,8 @@ an object takes it as ``(id)``.
    .. note::
 
       Precision mode weakens the block, and the available force follows it. A block
-      driven by :http:get:`/space-center/rcs/(id)/input-override` is exempt, so :http:post:`/space-center/rcs/(id)/override-wrench`
-      can report the larger force an override reaches.
+      driven by :http:get:`/space-center/rcs/(id)/input-override` or :http:get:`/space-center/rcs/(id)/thrusters-override` is exempt, so
+      :http:post:`/space-center/rcs/(id)/override-wrench` can report the larger force an override reaches.
 
 
    :param id: The identifier of the :ref:`RCS <http-SpaceCenter.RCS>` object.
@@ -9137,8 +9651,9 @@ Sensor
 
 A sensor, such as a thermometer. Obtained by calling :http:get:`/space-center/part/(id)/sensor`.
 
-A ``Sensor`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Sensor`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/sensor/(id)/part
@@ -9213,13 +9728,18 @@ A solar panel. Obtained by calling :http:get:`/space-center/part/(id)/solar-pane
    Includes the curved solar panels of Near Future Solar.
 
 
-A ``SolarPanel`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+| Base class: :ref:`DeployablePart <http-SpaceCenter.DeployablePart>`
+
+A ``SolarPanel`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/solar-panel/(id)/part
 
-   The part object for this solar panel.
+   The part object for this deployable part.
+
+   Inherited from :ref:`DeployablePart <http-SpaceCenter.DeployablePart>`.
 
 
    :param id: The identifier of the :ref:`SolarPanel <http-SpaceCenter.SolarPanel>` object.
@@ -9231,7 +9751,9 @@ an object takes it as ``(id)``.
 
 .. http:get:: /space-center/solar-panel/(id)/deployable
 
-   Whether the solar panel is deployable.
+   Whether the part is deployable.
+
+   Inherited from :ref:`DeployablePart <http-SpaceCenter.DeployablePart>`.
 
 
    :param id: The identifier of the :ref:`SolarPanel <http-SpaceCenter.SolarPanel>` object.
@@ -9243,7 +9765,14 @@ an object takes it as ``(id)``.
 
 .. http:get:: /space-center/solar-panel/(id)/deployed
 
-   Whether the solar panel is extended.
+   Whether the part is fully deployed.
+
+   Inherited from :ref:`DeployablePart <http-SpaceCenter.DeployablePart>`.
+
+   .. note::
+
+      A part that is not deployable is deployed unless it is broken.
+      Throws :ref:`KRPC.InvalidOperationException <http-KRPC.InvalidOperationException>` if set on a part that is not deployable.
 
 
    :param id: The identifier of the :ref:`SolarPanel <http-SpaceCenter.SolarPanel>` object.
@@ -9252,7 +9781,14 @@ an object takes it as ``(id)``.
 
 .. http:put:: /space-center/solar-panel/(id)/deployed
 
-   Whether the solar panel is extended.
+   Whether the part is fully deployed.
+
+   Inherited from :ref:`DeployablePart <http-SpaceCenter.DeployablePart>`.
+
+   .. note::
+
+      A part that is not deployable is deployed unless it is broken.
+      Throws :ref:`KRPC.InvalidOperationException <http-KRPC.InvalidOperationException>` if set on a part that is not deployable.
 
 
    :param id: The identifier of the :ref:`SolarPanel <http-SpaceCenter.SolarPanel>` object.
@@ -9264,7 +9800,14 @@ an object takes it as ``(id)``.
 
 .. http:get:: /space-center/solar-panel/(id)/state
 
-   The current state of the solar panel.
+   The current state of the part.
+
+   Inherited from :ref:`DeployablePart <http-SpaceCenter.DeployablePart>`.
+
+   .. note::
+
+      A part that is not deployable is ``"deployed"`` unless it is
+      broken.
 
 
    :param id: The identifier of the :ref:`SolarPanel <http-SpaceCenter.SolarPanel>` object.
@@ -9319,8 +9862,9 @@ Can obtained by calling :http:get:`/space-center/engine/(id)/thrusters` or :http
    four thrusters.
 
 
-A ``Thruster`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Thruster`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/thruster/(id)/part
@@ -9343,6 +9887,37 @@ an object takes it as ``(id)``.
    :param id: The identifier of the :ref:`Thruster <http-SpaceCenter.Thruster>` object.
 
    :resjson float value:
+
+
+
+
+.. http:get:: /space-center/thruster/(id)/thrust-level
+
+   The thrust level applied when :http:get:`/space-center/rcs/(id)/thrusters-override` is enabled. A value
+   between 0 and 1, which the block's :http:get:`/space-center/rcs/(id)/thrust-limit` scales. The thruster
+   fires when it is above :http:get:`/space-center/rcs/(id)/min-thrust-level`.
+   Throws an exception if the thruster is part of an engine, whose thrust is set by
+   :http:get:`/space-center/engine/(id)/throttle`.
+
+
+   :param id: The identifier of the :ref:`Thruster <http-SpaceCenter.Thruster>` object.
+
+   :resjson float value:
+   :Requires: |mod Harmony|
+
+.. http:put:: /space-center/thruster/(id)/thrust-level
+
+   The thrust level applied when :http:get:`/space-center/rcs/(id)/thrusters-override` is enabled. A value
+   between 0 and 1, which the block's :http:get:`/space-center/rcs/(id)/thrust-limit` scales. The thruster
+   fires when it is above :http:get:`/space-center/rcs/(id)/min-thrust-level`.
+   Throws an exception if the thruster is part of an engine, whose thrust is set by
+   :http:get:`/space-center/engine/(id)/throttle`.
+
+
+   :param id: The identifier of the :ref:`Thruster <http-SpaceCenter.Thruster>` object.
+
+   :reqjson float value: The new value.
+   :Requires: |mod Harmony|
 
 
 
@@ -9474,6 +10049,274 @@ an object takes it as ``(id)``.
 
 
 
+Undercarriage
+^^^^^^^^^^^^^
+
+
+.. _http-SpaceCenter.Undercarriage:
+
+.. rubric:: Undercarriage
+
+The base class of landing legs and wheels.
+
+| Base class: :ref:`DeployablePart <http-SpaceCenter.DeployablePart>`
+| Derived classes: :ref:`Leg <http-SpaceCenter.Leg>`, :ref:`Wheel <http-SpaceCenter.Wheel>`
+
+A ``Undercarriage`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
+
+
+.. http:get:: /space-center/undercarriage/(id)/part
+
+   The part object for this deployable part.
+
+   Inherited from :ref:`DeployablePart <http-SpaceCenter.DeployablePart>`.
+
+
+   :param id: The identifier of the :ref:`Undercarriage <http-SpaceCenter.Undercarriage>` object.
+
+   :resjson SpaceCenter.Part value:
+
+
+
+
+.. http:get:: /space-center/undercarriage/(id)/state
+
+   The current state of the part.
+
+   Inherited from :ref:`DeployablePart <http-SpaceCenter.DeployablePart>`.
+
+   .. note::
+
+      A part that is not deployable is ``"deployed"`` unless it is
+      broken.
+
+
+   :param id: The identifier of the :ref:`Undercarriage <http-SpaceCenter.Undercarriage>` object.
+
+   :resjson SpaceCenter.DeployableState value:
+
+
+
+
+.. http:get:: /space-center/undercarriage/(id)/deployable
+
+   Whether the part is deployable.
+
+   Inherited from :ref:`DeployablePart <http-SpaceCenter.DeployablePart>`.
+
+
+   :param id: The identifier of the :ref:`Undercarriage <http-SpaceCenter.Undercarriage>` object.
+
+   :resjson bool value:
+
+
+
+
+.. http:get:: /space-center/undercarriage/(id)/deployed
+
+   Whether the part is fully deployed.
+
+   Inherited from :ref:`DeployablePart <http-SpaceCenter.DeployablePart>`.
+
+   .. note::
+
+      A part that is not deployable is deployed unless it is broken.
+      Throws :ref:`KRPC.InvalidOperationException <http-KRPC.InvalidOperationException>` if set on a part that is not deployable.
+
+
+   :param id: The identifier of the :ref:`Undercarriage <http-SpaceCenter.Undercarriage>` object.
+
+   :resjson bool value:
+
+.. http:put:: /space-center/undercarriage/(id)/deployed
+
+   Whether the part is fully deployed.
+
+   Inherited from :ref:`DeployablePart <http-SpaceCenter.DeployablePart>`.
+
+   .. note::
+
+      A part that is not deployable is deployed unless it is broken.
+      Throws :ref:`KRPC.InvalidOperationException <http-KRPC.InvalidOperationException>` if set on a part that is not deployable.
+
+
+   :param id: The identifier of the :ref:`Undercarriage <http-SpaceCenter.Undercarriage>` object.
+
+   :reqjson bool value: The new value.
+
+
+
+
+.. http:get:: /space-center/undercarriage/(id)/grounded
+
+   Whether the part is touching the ground.
+
+
+   :param id: The identifier of the :ref:`Undercarriage <http-SpaceCenter.Undercarriage>` object.
+
+   :resjson bool value:
+
+
+
+
+.. http:get:: /space-center/undercarriage/(id)/has-suspension
+
+   Whether the part has suspension.
+
+
+   :param id: The identifier of the :ref:`Undercarriage <http-SpaceCenter.Undercarriage>` object.
+
+   :resjson bool value:
+
+
+
+
+.. http:get:: /space-center/undercarriage/(id)/suspension-spring-strength
+
+   Suspension spring strength, as set in the editor.
+   Throws an exception if the part has no suspension.
+
+
+   :param id: The identifier of the :ref:`Undercarriage <http-SpaceCenter.Undercarriage>` object.
+
+   :resjson float value:
+
+
+
+
+.. http:get:: /space-center/undercarriage/(id)/suspension-damper-strength
+
+   Suspension damper strength, as set in the editor.
+   Throws an exception if the part has no suspension.
+
+
+   :param id: The identifier of the :ref:`Undercarriage <http-SpaceCenter.Undercarriage>` object.
+
+   :resjson float value:
+
+
+
+
+.. http:get:: /space-center/undercarriage/(id)/suspension-spring
+
+   The spring constant of the suspension, in :math:`\mathrm{kN/m}`, or ``null`` while
+   the part is not grounded.
+   Throws an exception if the part has no suspension.
+
+   .. note::
+
+      The game updates it while the part is grounded, from
+      :http:get:`/space-center/undercarriage/(id)/suspension-spring-strength`, the vessel's mass, the part's compression and
+      the local gravity.
+
+
+   :param id: The identifier of the :ref:`Undercarriage <http-SpaceCenter.Undercarriage>` object.
+
+   :resjson float? value:
+
+
+
+
+.. http:get:: /space-center/undercarriage/(id)/suspension-damper
+
+   The damping constant of the suspension, in :math:`\mathrm{kN \cdot s/m}`, or ``null``
+   while the part is not grounded.
+   Throws an exception if the part has no suspension.
+
+   .. note::
+
+      The game updates it while the part is grounded, from
+      :http:get:`/space-center/undercarriage/(id)/suspension-damper-strength` and :http:get:`/space-center/undercarriage/(id)/suspension-spring`.
+
+
+   :param id: The identifier of the :ref:`Undercarriage <http-SpaceCenter.Undercarriage>` object.
+
+   :resjson float? value:
+
+
+
+
+.. http:get:: /space-center/undercarriage/(id)/suspension-travel
+
+   The travel of the suspension, in meters.
+
+
+   :param id: The identifier of the :ref:`Undercarriage <http-SpaceCenter.Undercarriage>` object.
+
+   :resjson float value:
+
+
+
+
+.. http:get:: /space-center/undercarriage/(id)/load
+
+   The force pressing the part into the ground, in :math:`\mathrm{kN}`.
+
+   .. note::
+
+      The game raises the load of a grounded landing leg to at least 10 kN, and of a
+      grounded wheel to at least 0.5 kN, or 10 kN with the old friction model.
+      :http:get:`/space-center/undercarriage/(id)/impact-tolerance` applies to the rise in this value.
+
+
+   :param id: The identifier of the :ref:`Undercarriage <http-SpaceCenter.Undercarriage>` object.
+
+   :resjson float value:
+
+
+
+
+.. http:post:: /space-center/undercarriage/(id)/contact-position
+
+   The position of the bottom of the part, in the given reference frame. While the
+   part is grounded, this is where it touches the ground.
+
+
+   :param id: The identifier of the :ref:`Undercarriage <http-SpaceCenter.Undercarriage>` object.
+
+   :reqjson SpaceCenter.ReferenceFrame reference_frame: The reference frame that the returned position vector is in.
+   :resjson tuple<double, double, double> value: The position as a vector.
+
+
+
+
+
+.. http:get:: /space-center/undercarriage/(id)/impact-tolerance
+
+   The rise in :http:get:`/space-center/undercarriage/(id)/load` over one physics tick that breaks the part, in
+   :math:`\mathrm{kN}`.
+   Throws an exception if the part is not breakable.
+
+   .. note::
+
+      The game scales the rise by the local gravity divided by standard gravity before
+      comparing it with this tolerance.
+
+
+   :param id: The identifier of the :ref:`Undercarriage <http-SpaceCenter.Undercarriage>` object.
+
+   :resjson float value:
+
+
+
+
+.. http:get:: /space-center/undercarriage/(id)/explode-multiplier
+
+   The multiple of :http:get:`/space-center/undercarriage/(id)/impact-tolerance` that destroys the part, in place of
+   breaking it.
+   Throws an exception if the part is not breakable.
+
+
+   :param id: The identifier of the :ref:`Undercarriage <http-SpaceCenter.Undercarriage>` object.
+
+   :resjson float value:
+
+
+
+
+
 Wheel
 ^^^^^
 
@@ -9486,13 +10329,18 @@ A wheel. Includes landing gear and rover wheels.
 Obtained by calling :http:get:`/space-center/part/(id)/wheel`.
 Can be used to control the motors, steering and deployment of wheels, among other things.
 
-A ``Wheel`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+| Base class: :ref:`Undercarriage <http-SpaceCenter.Undercarriage>`
+
+A ``Wheel`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/wheel/(id)/part
 
-   The part object for this wheel.
+   The part object for this deployable part.
+
+   Inherited from :ref:`DeployablePart <http-SpaceCenter.DeployablePart>`.
 
 
    :param id: The identifier of the :ref:`Wheel <http-SpaceCenter.Wheel>` object.
@@ -9504,7 +10352,14 @@ an object takes it as ``(id)``.
 
 .. http:get:: /space-center/wheel/(id)/state
 
-   The current state of the wheel.
+   The current state of the part.
+
+   Inherited from :ref:`DeployablePart <http-SpaceCenter.DeployablePart>`.
+
+   .. note::
+
+      A part that is not deployable is ``"deployed"`` unless it is
+      broken.
 
 
    :param id: The identifier of the :ref:`Wheel <http-SpaceCenter.Wheel>` object.
@@ -9528,7 +10383,9 @@ an object takes it as ``(id)``.
 
 .. http:get:: /space-center/wheel/(id)/grounded
 
-   Whether the wheel is touching the ground.
+   Whether the part is touching the ground.
+
+   Inherited from :ref:`Undercarriage <http-SpaceCenter.Undercarriage>`.
 
 
    :param id: The identifier of the :ref:`Wheel <http-SpaceCenter.Wheel>` object.
@@ -9617,7 +10474,9 @@ an object takes it as ``(id)``.
 
 .. http:get:: /space-center/wheel/(id)/deployable
 
-   Whether the wheel is deployable.
+   Whether the part is deployable.
+
+   Inherited from :ref:`DeployablePart <http-SpaceCenter.DeployablePart>`.
 
 
    :param id: The identifier of the :ref:`Wheel <http-SpaceCenter.Wheel>` object.
@@ -9629,7 +10488,14 @@ an object takes it as ``(id)``.
 
 .. http:get:: /space-center/wheel/(id)/deployed
 
-   Whether the wheel is deployed.
+   Whether the part is fully deployed.
+
+   Inherited from :ref:`DeployablePart <http-SpaceCenter.DeployablePart>`.
+
+   .. note::
+
+      A part that is not deployable is deployed unless it is broken.
+      Throws :ref:`KRPC.InvalidOperationException <http-KRPC.InvalidOperationException>` if set on a part that is not deployable.
 
 
    :param id: The identifier of the :ref:`Wheel <http-SpaceCenter.Wheel>` object.
@@ -9638,7 +10504,14 @@ an object takes it as ``(id)``.
 
 .. http:put:: /space-center/wheel/(id)/deployed
 
-   Whether the wheel is deployed.
+   Whether the part is fully deployed.
+
+   Inherited from :ref:`DeployablePart <http-SpaceCenter.DeployablePart>`.
+
+   .. note::
+
+      A part that is not deployable is deployed unless it is broken.
+      Throws :ref:`KRPC.InvalidOperationException <http-KRPC.InvalidOperationException>` if set on a part that is not deployable.
 
 
    :param id: The identifier of the :ref:`Wheel <http-SpaceCenter.Wheel>` object.
@@ -9923,7 +10796,9 @@ an object takes it as ``(id)``.
 
 .. http:get:: /space-center/wheel/(id)/has-suspension
 
-   Whether the wheel has suspension.
+   Whether the part has suspension.
+
+   Inherited from :ref:`Undercarriage <http-SpaceCenter.Undercarriage>`.
 
 
    :param id: The identifier of the :ref:`Wheel <http-SpaceCenter.Wheel>` object.
@@ -9936,6 +10811,9 @@ an object takes it as ``(id)``.
 .. http:get:: /space-center/wheel/(id)/suspension-spring-strength
 
    Suspension spring strength, as set in the editor.
+   Throws an exception if the part has no suspension.
+
+   Inherited from :ref:`Undercarriage <http-SpaceCenter.Undercarriage>`.
 
 
    :param id: The identifier of the :ref:`Wheel <http-SpaceCenter.Wheel>` object.
@@ -9948,6 +10826,9 @@ an object takes it as ``(id)``.
 .. http:get:: /space-center/wheel/(id)/suspension-damper-strength
 
    Suspension damper strength, as set in the editor.
+   Throws an exception if the part has no suspension.
+
+   Inherited from :ref:`Undercarriage <http-SpaceCenter.Undercarriage>`.
 
 
    :param id: The identifier of the :ref:`Wheel <http-SpaceCenter.Wheel>` object.
@@ -9960,13 +10841,15 @@ an object takes it as ``(id)``.
 .. http:get:: /space-center/wheel/(id)/suspension-spring
 
    The spring constant of the suspension, in :math:`\mathrm{kN/m}`, or ``null`` while
-   the wheel is not grounded.
-   Throws an exception if the wheel has no suspension.
+   the part is not grounded.
+   Throws an exception if the part has no suspension.
+
+   Inherited from :ref:`Undercarriage <http-SpaceCenter.Undercarriage>`.
 
    .. note::
 
-      The game updates it while the wheel is grounded, from
-      :http:get:`/space-center/wheel/(id)/suspension-spring-strength`, the vessel's mass, the wheel's compression and
+      The game updates it while the part is grounded, from
+      :http:get:`/space-center/undercarriage/(id)/suspension-spring-strength`, the vessel's mass, the part's compression and
       the local gravity.
 
 
@@ -9980,13 +10863,15 @@ an object takes it as ``(id)``.
 .. http:get:: /space-center/wheel/(id)/suspension-damper
 
    The damping constant of the suspension, in :math:`\mathrm{kN \cdot s/m}`, or ``null``
-   while the wheel is not grounded.
-   Throws an exception if the wheel has no suspension.
+   while the part is not grounded.
+   Throws an exception if the part has no suspension.
+
+   Inherited from :ref:`Undercarriage <http-SpaceCenter.Undercarriage>`.
 
    .. note::
 
-      The game updates it while the wheel is grounded, from
-      :http:get:`/space-center/wheel/(id)/suspension-damper-strength` and :http:get:`/space-center/wheel/(id)/suspension-spring`.
+      The game updates it while the part is grounded, from
+      :http:get:`/space-center/undercarriage/(id)/suspension-damper-strength` and :http:get:`/space-center/undercarriage/(id)/suspension-spring`.
 
 
    :param id: The identifier of the :ref:`Wheel <http-SpaceCenter.Wheel>` object.
@@ -10000,6 +10885,8 @@ an object takes it as ``(id)``.
 
    The travel of the suspension, in meters.
 
+   Inherited from :ref:`Undercarriage <http-SpaceCenter.Undercarriage>`.
+
 
    :param id: The identifier of the :ref:`Wheel <http-SpaceCenter.Wheel>` object.
 
@@ -10010,13 +10897,15 @@ an object takes it as ``(id)``.
 
 .. http:get:: /space-center/wheel/(id)/load
 
-   The force pressing the wheel into the ground, in :math:`\mathrm{kN}`.
+   The force pressing the part into the ground, in :math:`\mathrm{kN}`.
+
+   Inherited from :ref:`Undercarriage <http-SpaceCenter.Undercarriage>`.
 
    .. note::
 
-      The game raises the load of a grounded wheel to at least 0.5 kN, or 10 kN for a wheel
-      with the old friction model. :http:get:`/space-center/wheel/(id)/impact-tolerance` applies to the rise in
-      this value.
+      The game raises the load of a grounded landing leg to at least 10 kN, and of a
+      grounded wheel to at least 0.5 kN, or 10 kN with the old friction model.
+      :http:get:`/space-center/undercarriage/(id)/impact-tolerance` applies to the rise in this value.
 
 
    :param id: The identifier of the :ref:`Wheel <http-SpaceCenter.Wheel>` object.
@@ -10028,8 +10917,10 @@ an object takes it as ``(id)``.
 
 .. http:post:: /space-center/wheel/(id)/contact-position
 
-   The position of the bottom of the wheel, in the given reference frame. While the
-   wheel is grounded, this is where it touches the ground.
+   The position of the bottom of the part, in the given reference frame. While the
+   part is grounded, this is where it touches the ground.
+
+   Inherited from :ref:`Undercarriage <http-SpaceCenter.Undercarriage>`.
 
 
    :param id: The identifier of the :ref:`Wheel <http-SpaceCenter.Wheel>` object.
@@ -10091,9 +10982,11 @@ an object takes it as ``(id)``.
 
 .. http:get:: /space-center/wheel/(id)/impact-tolerance
 
-   The rise in :http:get:`/space-center/wheel/(id)/load` over one physics tick that breaks the wheel, in
+   The rise in :http:get:`/space-center/undercarriage/(id)/load` over one physics tick that breaks the part, in
    :math:`\mathrm{kN}`.
-   Throws an exception if the wheel is not breakable.
+   Throws an exception if the part is not breakable.
+
+   Inherited from :ref:`Undercarriage <http-SpaceCenter.Undercarriage>`.
 
    .. note::
 
@@ -10110,9 +11003,11 @@ an object takes it as ``(id)``.
 
 .. http:get:: /space-center/wheel/(id)/explode-multiplier
 
-   The multiple of :http:get:`/space-center/wheel/(id)/impact-tolerance` that destroys the wheel, in place of
+   The multiple of :http:get:`/space-center/undercarriage/(id)/impact-tolerance` that destroys the part, in place of
    breaking it.
-   Throws an exception if the wheel is not breakable.
+   Throws an exception if the part is not breakable.
+
+   Inherited from :ref:`Undercarriage <http-SpaceCenter.Undercarriage>`.
 
 
    :param id: The identifier of the :ref:`Wheel <http-SpaceCenter.Wheel>` object.
@@ -10186,3 +11081,7 @@ Passed and returned as the name of one of its values:
 
 ``"not_enough_resources"``
    The motor does not have enough resources to run.
+
+
+
+.. include:: /mods.inc

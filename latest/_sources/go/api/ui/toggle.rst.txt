@@ -1,0 +1,66 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: ui
+   :no-index:
+
+Toggle
+======
+
+
+.. go:type:: Toggle
+
+   A control that is either checked or not.
+   Added to a :go:type:`~ui.Canvas` or a :go:type:`~ui.Panel`.
+
+   .. note::
+
+      On its own a toggle is a check box. Put several of them in the same
+      :go:type:`~ui.ToggleGroup` and they become radio buttons, as only one toggle in a
+      group can be checked at a time.
+
+   | Base class: :go:type:`~ui.InputControl`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~ui.InputControl`: :go:meth:`Changed <ui.InputControl.Changed>`, :go:meth:`SetChanged <ui.InputControl.SetChanged>`
+      * From :go:type:`~ui.Control`: :go:meth:`Interactable <ui.Control.Interactable>`, :go:meth:`SetInteractable <ui.Control.SetInteractable>`, :go:meth:`Color <ui.Control.Color>`, :go:meth:`SetColor <ui.Control.SetColor>`, :go:meth:`Tooltip <ui.Control.Tooltip>`, :go:meth:`SetTooltip <ui.Control.SetTooltip>`
+      * From :go:type:`~ui.Object`: :go:meth:`RectTransform <ui.Object.RectTransform>`, :go:meth:`LayoutElement <ui.Object.LayoutElement>`, :go:meth:`Visible <ui.Object.Visible>`, :go:meth:`SetVisible <ui.Object.SetVisible>`, :go:meth:`Remove <ui.Object.Remove>`
+
+   .. go:method:: Text(ctx context.Context) (Text, error)
+
+      The text for the toggle.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ui.Text`
+   
+
+   .. go:method:: Checked(ctx context.Context) (bool, error)
+                  SetChecked(ctx context.Context, value bool) error
+
+      Whether the toggle is checked.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+   
+
+      .. note::
+
+         Checking a toggle that belongs to a :go:type:`~ui.ToggleGroup` unchecks the rest
+         of that group, whether or not it is on the screen.
+
+   .. go:method:: Group(ctx context.Context) (ToggleGroup, error)
+                  SetGroup(ctx context.Context, value ToggleGroup) error
+
+      The group that the toggle belongs to, or ``nil`` if it does not belong to one.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~ui.ToggleGroup`
+   
+
+      .. note::
+
+         Only one toggle in a group can be checked at a time, so a group turns a set of
+         toggles into radio buttons. A group does not have to contain the toggles, so
+         they can be grouped independently of how they are laid out.

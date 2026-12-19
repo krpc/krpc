@@ -1,0 +1,49 @@
+.. default-domain:: lua
+.. highlight:: lua
+.. currentmodule:: Drawing
+
+Box
+===
+
+
+.. class:: Box
+
+   The edges of a box. Created using :meth:`Drawing.add_box`.
+
+   | Base class: :class:`Drawing.Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Drawing.Drawable`: :attr:`visible <Drawing.Drawable.visible>`, :attr:`color <Drawing.Drawable.color>`, :attr:`material <Drawing.Drawable.material>`, :meth:`remove <Drawing.Drawable.remove>`
+
+   .. attribute:: center: Tuple
+
+      Position of the center of the box.
+
+      :Attribute: Can be read or written
+
+   .. attribute:: size: Tuple
+
+      Lengths of the sides of the box along its x, y and z axes, in meters.
+
+      :Attribute: Can be read or written
+
+   .. attribute:: rotation: Tuple
+
+      Rotation of the box, as a quaternion.
+
+      :Attribute: Can be read or written
+
+   .. attribute:: reference_frame: SpaceCenter.ReferenceFrame
+
+      Reference frame for the position and rotation of the box.
+
+      :Attribute: Can be read or written
+
+   .. attribute:: thickness: number
+
+      The thickness of the edges.
+
+      :Attribute: Can be read or written

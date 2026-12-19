@@ -60,6 +60,7 @@ Stage
       :Property: Read-only, cannot be set
       :rtype: ``number``
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note:: Delta-v is only defined for **activation** stages (``decouple`` is ``false``).
                 Calling this on a decouple stage raises an error.
@@ -71,6 +72,7 @@ Stage
       :Property: Read-only, cannot be set
       :rtype: ``number``
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. method:: getSeaLevelDeltaV()
 
@@ -79,6 +81,7 @@ Stage
       :Property: Read-only, cannot be set
       :rtype: ``number``
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. method:: getThrust()
 
@@ -87,6 +90,7 @@ Stage
       :Property: Read-only, cannot be set
       :rtype: ``number``
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. method:: getVacuumThrust()
 
@@ -95,6 +99,7 @@ Stage
       :Property: Read-only, cannot be set
       :rtype: ``number``
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. method:: getSeaLevelThrust()
 
@@ -103,6 +108,7 @@ Stage
       :Property: Read-only, cannot be set
       :rtype: ``number``
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. method:: getTWR()
 
@@ -111,6 +117,7 @@ Stage
       :Property: Read-only, cannot be set
       :rtype: ``number``
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. method:: getVacuumTWR()
 
@@ -119,6 +126,7 @@ Stage
       :Property: Read-only, cannot be set
       :rtype: ``number``
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. method:: getSeaLevelTWR()
 
@@ -127,6 +135,7 @@ Stage
       :Property: Read-only, cannot be set
       :rtype: ``number``
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. method:: getSpecificImpulse()
 
@@ -135,6 +144,7 @@ Stage
       :Property: Read-only, cannot be set
       :rtype: ``number``
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. method:: getVacuumSpecificImpulse()
 
@@ -143,6 +153,7 @@ Stage
       :Property: Read-only, cannot be set
       :rtype: ``number``
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. method:: getSeaLevelSpecificImpulse()
 
@@ -151,6 +162,7 @@ Stage
       :Property: Read-only, cannot be set
       :rtype: ``number``
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. method:: getBurnTime()
 
@@ -159,6 +171,7 @@ Stage
       :Property: Read-only, cannot be set
       :rtype: ``number``
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. method:: getStartMass()
 
@@ -167,6 +180,7 @@ Stage
       :Property: Read-only, cannot be set
       :rtype: ``number``
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. method:: getEndMass()
 
@@ -175,6 +189,7 @@ Stage
       :Property: Read-only, cannot be set
       :rtype: ``number``
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. method:: getDryMass()
 
@@ -183,6 +198,7 @@ Stage
       :Property: Read-only, cannot be set
       :rtype: ``number``
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -195,6 +211,7 @@ Stage
       :Property: Read-only, cannot be set
       :rtype: ``number``
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 

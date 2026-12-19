@@ -377,6 +377,8 @@ AutoPilot
       :type timeout: ``number``
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. method:: getStoppingAngleThreshold()
                setStoppingAngleThreshold(value)
 

@@ -1,0 +1,103 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::raster_prop_monitor
+
+Computer
+========
+
+
+.. rust:struct:: Computer
+
+   The Raster Prop Monitor computer of a part, which holds the variables its props show.
+   Obtained by calling :rust:fn:`~krpc::raster_prop_monitor::RasterPropMonitor::computer` or
+   :rust:fn:`~krpc::raster_prop_monitor::RasterPropMonitor::computers`.
+
+   .. rust:fn:: part(&self) -> krpc::Result<krpc::space_center::Part>
+
+      The part the computer is on.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: persistent_variable(&self, name: &str) -> krpc::Result<Option<f64>>
+
+      The value of a persistent variable of the part, or else of the vessel, or
+      ``None`` if neither is set. Props read it as ``PERSISTENT_name``.
+
+      :param name: The name of the variable, without the ``PERSISTENT_`` prefix.
+      :Game Scenes: Flight
+
+   .. rust:fn:: set_persistent_variable(&self, name: &str, value: f64) -> krpc::Result<()>
+
+      Set a persistent variable of the part. The props that show it update.
+
+      :param name: The name of the variable, without the ``PERSISTENT_`` prefix.
+      :param value: The value.
+      :Game Scenes: Flight
+
+   .. rust:fn:: remove_persistent_variable(&self, name: &str) -> krpc::Result<()>
+
+      Remove a persistent variable of the part. The props that show it update.
+
+      :param name: The name of the variable, without the ``PERSISTENT_`` prefix.
+      :Game Scenes: Flight
+
+   .. rust:fn:: persistent_variable_changed(&self, name: &str) -> krpc::Result<krpc::Event>
+
+      An event that fires when :rust:fn:`~krpc::raster_prop_monitor::Computer::persistent_variable` changes, such as when a
+      switch in the IVA sets it. The event lasts until it is removed.
+
+      :param name: The name of the variable, without the ``PERSISTENT_`` prefix.
+      :Game Scenes: Flight
+
+   .. rust:fn:: variable_type(&self, name: &str) -> krpc::Result<VariableType>
+
+      The type of a variable's current value.
+      Throws an exception if Raster Prop Monitor does not recognize the variable.
+
+      :param name: The name of the variable, e.g. ``ALTITUDE``.
+      :Game Scenes: Flight
+
+   .. rust:fn:: number_variable(&self, name: &str) -> krpc::Result<f64>
+
+      The value of a number variable. Raster Prop Monitor gives a boolean as 0 or 1.
+      Throws an exception if Raster Prop Monitor does not recognize the variable, or
+      its value is a string.
+
+      :param name: The name of the variable, e.g. ``ALTITUDE``.
+      :Game Scenes: Flight
+
+   .. rust:fn:: string_variable(&self, name: &str) -> krpc::Result<String>
+
+      The value of a variable as a string. A number gives its invariant culture string.
+      Throws an exception if Raster Prop Monitor does not recognize the variable.
+
+      :param name: The name of the variable, e.g. ``ALTITUDE``.
+      :Game Scenes: Flight
+
+   .. rust:fn:: format_variables(&self, text: &str) -> krpc::Result<String>
+
+      Text with its variables formatted as a monitor page formats them, e.g.
+      ``{0:SIP6.1}m $&$ ALTITUDE``. Each line takes its own variables.
+      Throws an exception if Raster Prop Monitor does not recognize a variable, or a
+      format is invalid.
+
+      :param text: The text, in the format of a monitor page.
+      :Game Scenes: Flight
+
+
+
+
+.. rust:enum:: VariableType
+
+   The type of a Raster Prop Monitor variable. See :rust:fn:`~krpc::raster_prop_monitor::Computer::variable_type`.
+
+
+   .. rust:variant:: Number
+
+      A number. Access using :rust:fn:`~krpc::raster_prop_monitor::Computer::number_variable`.
+
+
+   .. rust:variant:: String
+
+      A string. Access using :rust:fn:`~krpc::raster_prop_monitor::Computer::string_variable`.

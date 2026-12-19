@@ -1,0 +1,32 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: drawing
+   :no-index:
+
+FramedPath
+==========
+
+
+.. go:type:: FramedPath
+
+   The base class of arcs, circles, lines, polygons and polylines, whose points are positions
+   in a reference frame.
+
+   | Base class: :go:type:`~drawing.Path`
+   | Derived classes: :go:type:`~drawing.Arc`, :go:type:`~drawing.Circle`, :go:type:`~drawing.Line`, :go:type:`~drawing.Polygon`, :go:type:`~drawing.Polyline`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~drawing.Path`: :go:meth:`Colors <drawing.Path.Colors>`, :go:meth:`SetColors <drawing.Path.SetColors>`, :go:meth:`Thickness <drawing.Path.Thickness>`, :go:meth:`SetThickness <drawing.Path.SetThickness>`, :go:meth:`StartArrow <drawing.Path.StartArrow>`, :go:meth:`SetStartArrow <drawing.Path.SetStartArrow>`, :go:meth:`EndArrow <drawing.Path.EndArrow>`, :go:meth:`SetEndArrow <drawing.Path.SetEndArrow>`, :go:meth:`ArrowSize <drawing.Path.ArrowSize>`, :go:meth:`SetArrowSize <drawing.Path.SetArrowSize>`, :go:meth:`Dashed <drawing.Path.Dashed>`, :go:meth:`SetDashed <drawing.Path.SetDashed>`, :go:meth:`Label <drawing.Path.Label>`, :go:meth:`SetLabel <drawing.Path.SetLabel>`
+      * From :go:type:`~drawing.Drawable`: :go:meth:`Visible <drawing.Drawable.Visible>`, :go:meth:`SetVisible <drawing.Drawable.SetVisible>`, :go:meth:`Color <drawing.Drawable.Color>`, :go:meth:`SetColor <drawing.Drawable.SetColor>`, :go:meth:`Material <drawing.Drawable.Material>`, :go:meth:`SetMaterial <drawing.Drawable.SetMaterial>`, :go:meth:`Remove <drawing.Drawable.Remove>`
+
+   .. go:method:: ReferenceFrame(ctx context.Context) (spacecenter.ReferenceFrame, error)
+                  SetReferenceFrame(ctx context.Context, value spacecenter.ReferenceFrame) error
+
+      The reference frame for the positions of the object.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~spacecenter.ReferenceFrame`
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph

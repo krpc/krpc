@@ -1,0 +1,51 @@
+.. default-domain:: py
+.. highlight:: py
+.. currentmodule:: Drawing
+
+Drawable
+========
+
+
+.. class:: Drawable
+
+   The base class of boxes, markers, paths, points, spheres and text.
+
+   | Derived classes: :class:`Box`, :class:`Marker`, :class:`Path`, :class:`SphereShape`, :class:`Text`
+
+   .. attribute:: visible
+
+      Whether the object is visible.
+
+      :Attribute: Can be read or written
+      :rtype: bool
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. attribute:: color
+
+      The color of the object.
+
+      :Attribute: Can be read or written
+      :rtype: :class:`StdLib.ColorRGB`
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+
+      .. note::
+
+         For a path drawn with more than one color, this is the color at its start.
+
+   .. attribute:: material
+
+      The material used to render the object.
+      Creates the material from a shader with the given name.
+      Throws an exception if the object is a marker, which the game draws with its own
+      material.
+
+      :Attribute: Can be read or written
+      :rtype: str
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. method:: remove()
+
+      Remove the object.
+
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph

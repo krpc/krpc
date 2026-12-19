@@ -1,0 +1,196 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::ui
+
+Text
+====
+
+
+.. rust:struct:: Text
+
+   A text label.
+   Added to a :rust:struct:`~krpc::ui::Canvas` or a :rust:struct:`~krpc::ui::Panel`.
+
+   | Base class: :rust:struct:`~krpc::ui::Object`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::ui::Object`: :rust:fn:`rect_transform <krpc::ui::Object::rect_transform>`, :rust:fn:`layout_element <krpc::ui::Object::layout_element>`, :rust:fn:`visible <krpc::ui::Object::visible>`, :rust:fn:`set_visible <krpc::ui::Object::set_visible>`, :rust:fn:`remove <krpc::ui::Object::remove>`
+
+   .. rust:fn:: content(&self) -> krpc::Result<String>
+              set_content(&self, value: &str) -> krpc::Result<()>
+
+      The text string
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: word_wrap(&self) -> krpc::Result<bool>
+              set_word_wrap(&self, value: bool) -> krpc::Result<()>
+
+      Whether the text wraps onto further lines when it is wider than the space it
+      has. Text that does not wrap carries on past the edge, and its preferred size
+      is that of a single line, so a changing value leaves a layout in place.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: font(&self) -> krpc::Result<String>
+              set_font(&self, value: &str) -> krpc::Result<()>
+
+      Name of the font
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         Empty if the game provided no font to draw the text with, in which case it is
+         not drawn. See :rust:fn:`~krpc::ui::Text::available_fonts` for the names that can be set.
+
+   .. rust:fn:: available_fonts(&self) -> krpc::Result<Vec<String>>
+
+      A list of all available fonts.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: size(&self) -> krpc::Result<i32>
+              set_size(&self, value: i32) -> krpc::Result<()>
+
+      Font size.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: style(&self) -> krpc::Result<FontStyle>
+              set_style(&self, value: FontStyle) -> krpc::Result<()>
+
+      Font style.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: color(&self) -> krpc::Result<krpc::std_lib::ColorRgba>
+              set_color(&self, value: &krpc::std_lib::ColorRgba) -> krpc::Result<()>
+
+      The color the text is drawn in.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: alignment(&self) -> krpc::Result<TextAnchor>
+              set_alignment(&self, value: TextAnchor) -> krpc::Result<()>
+
+      Alignment.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: line_spacing(&self) -> krpc::Result<f32>
+              set_line_spacing(&self, value: f32) -> krpc::Result<()>
+
+      Line spacing.
+
+      :Property: Can be read or written
+   
+
+
+
+.. rust:enum:: FontStyle
+
+   Font style.
+
+
+   .. rust:variant:: Normal
+
+      Normal.
+
+
+   .. rust:variant:: Bold
+
+      Bold.
+
+
+   .. rust:variant:: Italic
+
+      Italic.
+
+
+   .. rust:variant:: BoldAndItalic
+
+      Bold and italic.
+
+
+
+.. rust:enum:: TextAlignment
+
+   Text alignment.
+
+
+   .. rust:variant:: Left
+
+      Left aligned.
+
+
+   .. rust:variant:: Right
+
+      Right aligned.
+
+
+   .. rust:variant:: Center
+
+      Center aligned.
+
+
+
+.. rust:enum:: TextAnchor
+
+   Text alignment.
+
+
+   .. rust:variant:: LowerCenter
+
+      Lower center.
+
+
+   .. rust:variant:: LowerLeft
+
+      Lower left.
+
+
+   .. rust:variant:: LowerRight
+
+      Lower right.
+
+
+   .. rust:variant:: MiddleCenter
+
+      Middle center.
+
+
+   .. rust:variant:: MiddleLeft
+
+      Middle left.
+
+
+   .. rust:variant:: MiddleRight
+
+      Middle right.
+
+
+   .. rust:variant:: UpperCenter
+
+      Upper center.
+
+
+   .. rust:variant:: UpperLeft
+
+      Upper left.
+
+
+   .. rust:variant:: UpperRight
+
+      Upper right.

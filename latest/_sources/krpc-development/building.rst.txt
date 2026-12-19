@@ -2,9 +2,9 @@ Building from Source
 ====================
 
 kRPC builds with `Bazel <https://bazel.build>`_. The build is hermetic. It downloads the
-toolchains for C#, Python, Java, C, C++, Lua and JavaScript, and a set of stub KSP assemblies
-from the `ksp-lib <https://github.com/krpc/ksp-lib>`_ repository. You do not need Mono, the .NET
-SDK, a JDK, Node.js or a copy of the game to build it.
+toolchains for C#, Python, Java, C, C++, Lua, JavaScript, Go and Rust, and a set of stub KSP
+assemblies from the `ksp-lib <https://github.com/krpc/ksp-lib>`_ repository. You do not need
+Mono, the .NET SDK, a JDK, Node.js, Go, Cargo or a copy of the game to build it.
 
 Requirements
 ------------
@@ -81,6 +81,24 @@ Bazel caches the compiler it finds. If Bazel ran before the install, set ``BAZEL
 Under Git Bash, set ``MSYS2_ARG_CONV_EXCL="*"``. Without it, Git Bash rewrites ``//core:test`` into
 the path ``/core:test``.
 
+macOS
+^^^^^
+
+Install Bazel with ``brew install bazelisk``. Bazel skips the targets that need Linux, or a
+binary the build pins for Linux and Windows only: the serial IO tests, clang-tidy, clang-format
+and the Python lock file check. The pinned Doxygen is for Apple silicon, so an Intel Mac also skips
+the targets that need it.
+
+The protoc that compiles the mod's protocol buffers has no Apple silicon release, so it runs
+under Rosetta:
+
+.. code-block:: bash
+
+   softwareupdate --install-rosetta --agree-to-license
+
+The C and C++ clients build with the LLVM toolchain that Bazel downloads. Pass
+``--config=xcode`` to build them with Xcode's clang, as the CI builds do.
+
 Building
 --------
 
@@ -98,7 +116,8 @@ its own target:
 * ``//service/<name>``, such as ``//service/SpaceCenter`` - a service. ``service/registry.bzl``
   lists them.
 * ``//client/python``, ``//client/csharp``, ``//client/cpp``, ``//client/cnano``,
-  ``//client/java``, ``//client/js``, ``//client/lua`` - the client libraries.
+  ``//client/java``, ``//client/js``, ``//client/lua``, ``//client/go``, ``//client/rust`` - the
+  client libraries. ``//client/rust:crate`` is the Rust crate as ``crates.io`` takes it.
 * ``//protobuf:csharp``, ``//protobuf:java``, ``//protobuf:lua``, ``//protobuf:python`` - the
   protobuf code for each language.
 * ``//doc:html`` - the documentation.
@@ -116,6 +135,8 @@ Useful options for ``bazel build`` and ``bazel test`` are:
 
 * ``--subcommands`` prints the commands being run.
 * ``--jobs 1`` runs one action at a time.
+* ``-c dbg`` builds the C# assemblies without optimization, for stepping through them in a
+  debugger. Every other mode optimizes them, as the release does.
 
 ``bazel fetch //...`` downloads every dependency up front, for working offline. ``bazel clean``
 deletes the build outputs, and ``bazel clean --expunge`` also deletes the downloaded dependencies.
@@ -154,24 +175,50 @@ The lock files regenerate with these commands, after a hand edit of the file nam
 * ``tools/build/dotnet/paket.dependencies``: ``bazel run //tools/build/dotnet:update``
 * ``maven.install`` in ``MODULE.bazel``: ``RULES_JVM_EXTERNAL_REPIN=1 bazel run @unpinned_maven//:pin``
 * ``client/js/package.json``: ``bazel run -- @pnpm --dir $PWD/client/js install --lockfile-only``
+* ``client/go/go.mod``: ``bazel run @rules_go//go -- -C $PWD/client/go mod tidy -e``. The
+  generated packages are not in the directory, and ``-e`` passes over them.
+* ``tools/build/go/go.mod``, the Go tools the build runs:
+  ``bazel run @rules_go//go -- -C $PWD/tools/build/go mod tidy``.
+* ``client/rust/Cargo.toml``, ``client/rust/conformance/Cargo.toml`` or
+  ``tools/build/rust/Cargo.toml``: ``CARGO_BAZEL_REPIN=1 bazel fetch @crates//...``
+
+Bazel reads the Go modules from ``go.work`` at the repository root, which names both.
 
 A C# target depends on a NuGet package through its lowercase name, such as
 ``@paket.main//google.protobuf``. The target framework of the target selects the package's assets
 and dependencies.
 
-C# IDEs
--------
+The C# Solution
+---------------
 
-The repository root has a solution file, ``kRPC.sln``, for Visual Studio, Rider or a similar IDE.
-It needs some generated C# sources, which this command builds:
+The repository root has a solution file, ``KRPC.sln``, for Visual Studio, Rider or a similar IDE.
+It needs some generated C# sources and the stub KSP assemblies, which this command builds:
 
 .. code-block:: bash
 
    bazel build //:csproj
 
-Each `release <https://github.com/krpc/krpc/releases>`_ also has a
-``krpc-genfiles-<version>.zip`` holding these files. Extract it over the source tree to use the
-solution without Bazel.
+Then build the solution with the `.NET SDK <https://dotnet.microsoft.com/download>`_, version 10:
+
+.. code-block:: bash
+
+   dotnet build KRPC.sln -c Debug -warnaserror
+
+The projects find the Bazel outputs through ``bazel-bin`` and ``bazel-krpc``, the links Bazel
+creates in the repository root. The second is named for the checkout's folder. For a checkout in
+another folder, such as ``krpc-fork``, point the projects at its link in
+``tools/build/msbuild/bazeldirs.props.user``:
+
+.. code-block:: xml
+
+   <Project>
+     <PropertyGroup>
+       <bazel-external>$(SolutionDir)bazel-krpc-fork\external</bazel-external>
+     </PropertyGroup>
+   </Project>
+
+The ``.csproj`` files list their C# sources, and the Bazel build finds them with a glob. A new
+source file goes in its project's ``.csproj``, and ``bazel test //:csproj-test`` checks the lists.
 
 Docker
 ------

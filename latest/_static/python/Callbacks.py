@@ -4,7 +4,8 @@ import krpc
 
 conn = krpc.connect()
 vessel = conn.space_center.active_vessel
-abort = conn.add_stream(getattr, vessel.control, "abort")
+control = vessel.control
+abort = conn.add_stream(lambda: control.abort)
 
 
 def check_abort1(x):

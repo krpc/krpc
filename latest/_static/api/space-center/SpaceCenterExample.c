@@ -9,9 +9,9 @@ int main() {
 
   krpc_SpaceCenter_Vessel_t vessel;
   krpc_SpaceCenter_ActiveVessel(conn, &vessel);
-  char* name = NULL;
+  krpc_string_t name = KRPC_STRING_NULL;
   krpc_SpaceCenter_Vessel_Name(conn, &name, vessel);
-  printf("%s\n", name);
-  krpc_free(name);
+  printf("%s\n", name.data);
+  krpc_free_string(&name);
   krpc_disconnect(conn);
 }

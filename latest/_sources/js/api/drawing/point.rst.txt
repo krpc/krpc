@@ -12,6 +12,15 @@ Point
    A point, drawn as a dot that keeps its size on screen. Created using
    :func:`Drawing.addPoint`.
 
+   | Base class: :class:`Drawing.SphereShape`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Drawing.SphereShape`: :meth:`getReferenceFrame <Drawing.SphereShape.getReferenceFrame>`, :meth:`setReferenceFrame <Drawing.SphereShape.setReferenceFrame>`
+      * From :class:`Drawing.Drawable`: :meth:`getVisible <Drawing.Drawable.getVisible>`, :meth:`setVisible <Drawing.Drawable.setVisible>`, :meth:`getColor <Drawing.Drawable.getColor>`, :meth:`setColor <Drawing.Drawable.setColor>`, :meth:`getMaterial <Drawing.Drawable.getMaterial>`, :meth:`setMaterial <Drawing.Drawable.setMaterial>`, :meth:`remove <Drawing.Drawable.remove>`
+
    .. method:: getPosition()
                setPosition(value)
 
@@ -21,33 +30,6 @@ Point
       :rtype: ``[number, number, number]``
       :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
 
-   .. method:: getReferenceFrame()
-               setReferenceFrame(value)
-
-      Reference frame for the positions of the object.
-
-      :Property: Can be read or written
-      :rtype: :class:`SpaceCenter.ReferenceFrame`
-      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
-
-   .. method:: getVisible()
-               setVisible(value)
-
-      Whether the object is visible.
-
-      :Property: Can be read or written
-      :rtype: ``boolean``
-      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
-
-   .. method:: getColor()
-               setColor(value)
-
-      The color of the object.
-
-      :Property: Can be read or written
-      :rtype: :class:`StdLib.ColorRGB`
-      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
-
    .. method:: getSize()
                setSize(value)
 
@@ -55,20 +37,4 @@ Point
 
       :Property: Can be read or written
       :rtype: ``number``
-      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
-
-   .. method:: getMaterial()
-               setMaterial(value)
-
-      Material used to render the object.
-      Creates the material from a shader with the given name.
-
-      :Property: Can be read or written
-      :rtype: ``string``
-      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
-
-   .. method:: remove()
-
-      Remove the object.
-
       :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph

@@ -11,7 +11,7 @@ expression = conn.krpc.Expression
 # Build a function that computes
 # the vessel's altitude in kilometers
 expr = expression.divide(
-    expression.call(conn.get_call(getattr, flight, "mean_altitude")),
+    expression.call(conn.get_call(lambda: flight.mean_altitude)),
     expression.constant_double(1000),
 )
 

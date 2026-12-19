@@ -14,8 +14,9 @@ These objects are used to interact with vessels in KSP. This includes getting
 orbital and flight data, manipulating control inputs and managing resources.
 Created using :http:get:`/space-center/active-vessel` or :http:get:`/space-center/vessels`.
 
-A ``Vessel`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Vessel`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/vessel/(id)/name
@@ -338,6 +339,18 @@ an object takes it as ``(id)``.
 
 
 
+.. http:get:: /space-center/vessel/(id)/space-object
+
+   The asteroid or comet data, or ``null`` if the vessel is not a space object.
+
+
+   :param id: The identifier of the :ref:`Vessel <http-SpaceCenter.Vessel>` object.
+
+   :resjson SpaceCenter.SpaceObject? value:
+
+
+
+
 .. http:get:: /space-center/vessel/(id)/auto-pilot
 
    An :http:get:`/space-center/vessel/(id)/auto-pilot` object, that can be used to perform
@@ -489,6 +502,7 @@ an object takes it as ``(id)``.
 
    :param id: The identifier of the :ref:`Vessel <http-SpaceCenter.Vessel>` object.
 
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -502,6 +516,7 @@ an object takes it as ``(id)``.
    :param id: The identifier of the :ref:`Vessel <http-SpaceCenter.Vessel>` object.
 
    :resjson float value:
+   :Multi-Tick: May take more than one game update to complete.
 
 .. note:: Requires the stock delta-v display to be ready. Units are meters per second.
 
@@ -516,6 +531,7 @@ an object takes it as ``(id)``.
    :param id: The identifier of the :ref:`Vessel <http-SpaceCenter.Vessel>` object.
 
    :resjson float value:
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -528,6 +544,7 @@ an object takes it as ``(id)``.
    :param id: The identifier of the :ref:`Vessel <http-SpaceCenter.Vessel>` object.
 
    :resjson float value:
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -540,6 +557,7 @@ an object takes it as ``(id)``.
    :param id: The identifier of the :ref:`Vessel <http-SpaceCenter.Vessel>` object.
 
    :resjson float value:
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -1368,11 +1386,11 @@ negative direction of each of three axes.
 Passed and returned as an object with these fields:
 
 
-``positive`` (tuple<double, double, double>)
+``positive`` (``tuple<double, double, double>``)
    The value in the positive direction of each axis.
 
 
-``negative`` (tuple<double, double, double>)
+``negative`` (``tuple<double, double, double>``)
    The value in the negative direction of each axis, which is zero or less.
 
 
@@ -1386,11 +1404,11 @@ An axis-aligned bounding box, as the positions of its minimum and maximum vertic
 Passed and returned as an object with these fields:
 
 
-``min`` (tuple<double, double, double>)
+``min`` (``tuple<double, double, double>``)
    The position of the minimum vertex of the box.
 
 
-``max`` (tuple<double, double, double>)
+``max`` (``tuple<double, double, double>``)
    The position of the maximum vertex of the box.
 
 
@@ -1524,8 +1542,9 @@ Passed and returned as the name of one of its values:
 A Kerbal in the crew roster. Can be obtained using :http:get:`/space-center/vessel/(id)/crew`,
 :http:get:`/space-center/kerbals` or :http:post:`/space-center/get-kerbal`.
 
-A ``CrewMember`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``CrewMember`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/crew-member/(id)/name
@@ -1783,6 +1802,7 @@ an object takes it as ``(id)``.
    :param id: The identifier of the :ref:`CrewMember <http-SpaceCenter.CrewMember>` object.
 
    :resjson SpaceCenter.Vessel value:
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -1836,15 +1856,15 @@ An entry in a crew member's career flight log.
 Passed and returned as an object with these fields:
 
 
-``flight`` (int32)
+``flight`` (``int32``)
    The flight identifier of the entry.
 
 
-``type`` (string)
+``type`` (``string``)
    The type of the entry, e.g. ``Orbit`` or ``Land``.
 
 
-``target`` (string)
+``target`` (``string``)
    The name of the body the entry is for.
 
 

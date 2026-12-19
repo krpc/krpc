@@ -106,6 +106,20 @@ Service
 
       :Game Scenes: Flight
 
+   .. method:: StageStats getStageStats()
+
+
+      The delta-v, burn time, thrust and mass of the vessel's stages.
+
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         Waits for a simulation that starts after the call, so the result includes any change
+         made before it, such as staging. MechJeb starts a simulation at most every 0.1 seconds.
+
    .. method:: TargetController getTargetController()
 
 
@@ -126,11 +140,3 @@ Service
       The Utilities window.
 
       :Game Scenes: Flight
-
-
-
-.. type:: public class MJServiceException
-
-   A general error in the service.
-
-   A subclass of :type:`krpc.client.ServerException`.

@@ -1,0 +1,95 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::trajectories
+
+Patch
+=====
+
+
+.. rust:struct:: Patch
+
+   A patch of the trajectory, at its position in :rust:fn:`~krpc::trajectories::Trajectories::patches`.
+
+   .. note::
+
+      Trajectories computes the trajectory again as the vessel flies, and the patch reads
+      the latest one. Throws an exception if the trajectory has fewer patches.
+
+   .. rust:fn:: position(&self, reference_frame: &krpc::space_center::ReferenceFrame) -> krpc::Result<Option<[f64; 3]>>
+
+      The position of the impact, or ``None`` without one.
+
+      :param reference_frame: The reference frame for the position.
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         In a reference frame that rotates with :rust:fn:`~krpc::trajectories::Patch::body`, the position includes
+         the rotation of the body until the impact.
+
+   .. rust:fn:: velocity(&self, reference_frame: &krpc::space_center::ReferenceFrame) -> krpc::Result<Option<[f64; 3]>>
+
+      The velocity at the impact, or ``None`` without one.
+
+      :param reference_frame: The reference frame for the velocity.
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         In a reference frame that rotates with :rust:fn:`~krpc::trajectories::Patch::body`, the velocity includes
+         the rotation of the body until the impact.
+
+   .. rust:fn:: body(&self) -> krpc::Result<krpc::space_center::CelestialBody>
+
+      The celestial body that the patch is relative to.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: start_ut(&self) -> krpc::Result<f64>
+
+      The universal time at the start of the patch, in seconds.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: end_ut(&self) -> krpc::Result<f64>
+
+      The universal time at the end of the patch, in seconds.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         For a patch that ends in an impact, this is the time of the impact.
+
+   .. rust:fn:: atmospheric(&self) -> krpc::Result<bool>
+
+      Whether the patch is inside an atmosphere.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: atmospheric_trajectory(&self, reference_frame: &krpc::space_center::ReferenceFrame) -> krpc::Result<Option<Vec<[f64; 4]>>>
+
+      The points of an atmospheric patch, or ``None`` for a patch in space.
+
+      :param reference_frame: The reference frame for the positions.
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Each point is a tuple ``(ut, x, y, z)``. In a reference frame that rotates with
+         :rust:fn:`~krpc::trajectories::Patch::body`, the positions include the rotation of the body until each point.
+
+   .. rust:fn:: orbital_trajectory(&self) -> krpc::Result<Option<krpc::space_center::Orbit>>
+
+      The orbit of a patch in space, or ``None`` for an atmospheric patch.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight

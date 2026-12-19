@@ -1,0 +1,69 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: mechjeb
+   :no-index:
+
+RendezvousAutopilot
+===================
+
+
+.. go:type:: RendezvousAutopilot
+
+   The rendezvous autopilot, which brings the vessel close to the target vessel.
+
+   | Base class: :go:type:`~mechjeb.ComputerModule`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~mechjeb.ComputerModule`: :go:meth:`Enabled <mechjeb.ComputerModule.Enabled>`, :go:meth:`SetEnabled <mechjeb.ComputerModule.SetEnabled>`
+
+   .. go:method:: Status(ctx context.Context) (string, error)
+
+      The status of the autopilot.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``string``
+      :Game Scenes: Flight
+
+   .. go:method:: DesiredDistance(ctx context.Context) (float64, error)
+                  SetDesiredDistance(ctx context.Context, value float64) error
+
+      The final distance from the target, in meters.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: MaxPhasingOrbits(ctx context.Context) (float64, error)
+                  SetMaxPhasingOrbits(ctx context.Context, value float64) error
+
+      The largest number of orbits to wait for the phase angle.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: MaxClosingSpeed(ctx context.Context) (float64, error)
+                  SetMaxClosingSpeed(ctx context.Context, value float64) error
+
+      The largest speed at which to approach the target, in :math:`\mathrm{m/s}`.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: Autowarp(ctx context.Context) (bool, error)
+                  SetAutowarp(ctx context.Context, value bool) error
+
+      Whether to warp time during the rendezvous.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The same setting as :go:meth:`~mechjeb.ManeuverPlanner.Autowarp`.

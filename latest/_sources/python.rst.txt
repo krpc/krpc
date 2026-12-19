@@ -165,6 +165,20 @@ itself reads normally, but a call on one of its parts raises
 ``conn.krpc.ObjectNotLoadedException``. The part works again once the vessel comes back into
 range.
 
+A class can derive from a base class. ``SolarPanel`` and ``Antenna`` derive from
+``DeployablePart``, the base of the part modules that deploy, so a list can hold both:
+
+.. code-block:: python
+
+   parts = vessel.parts
+   for deployable in [*parts.solar_panels, *parts.antennas]:
+       print(deployable.deployed)  # Declared by DeployablePart
+       if isinstance(deployable, conn.space_center.SolarPanel):
+           print(deployable.energy_flow)
+
+An object has the members of the bases of its class, and can be passed where a base class is
+expected. An object held as its base class keeps its own class.
+
 .. seealso:: :doc:`/user-guide/object-lifetime` describes how each kind of object behaves in more
              detail.
 
@@ -197,16 +211,30 @@ The following does the same as above using a stream:
 
 .. literalinclude:: /scripts/python/Streaming2.py
 
-:meth:`~krpc.Connection.add_stream` creates the stream from the method and its arguments, and
-returns a :class:`krpc.stream.Stream`. Calling it returns the stream's latest value.
+:meth:`~krpc.Connection.add_stream` takes a lambda of the remote call, and returns a
+:class:`krpc.stream.Stream`. Calling it returns the stream's latest value.
 
-A property is streamed with ``getattr`` and the property's name:
+A property is streamed the same way, with a lambda that reads it:
 
 .. literalinclude:: /scripts/python/Streaming4.py
 
+The lambda is sent as the one remote call it makes, so it must make only one. Read an object into
+a variable first, as ``flight_info`` above: ``lambda: vessel.flight().mean_altitude`` makes two
+calls, and is compiled into a :ref:`server side function <python-client-compiling-functions>`
+that makes both on every update. The ``getattr`` form, ``conn.add_stream(getattr, flight_info,
+"mean_altitude")``, also streams a property.
+
 Each call to :meth:`~krpc.Connection.add_stream` creates another stream. A stream of a
-procedure with no return value, or of a property setter passed with ``setattr``, runs the call on
-each update for its effects. Its value is ``None``.
+procedure with no return value runs the call on each update for its effects. Its value is
+``None``. A property setter is streamed with a ``def`` whose body is one assignment to it,
+followed by the value:
+
+.. code-block:: python
+
+   def set_throttle(value):
+       control.throttle = value
+
+   conn.add_stream(set_throttle, 0.5)
 
 A stream runs until you remove it with :meth:`~krpc.stream.Stream.remove`, or the connection
 closes. It keeps running after your program drops its last reference to it, so remove a stream you
@@ -300,15 +328,16 @@ Running a Function
 ^^^^^^^^^^^^^^^^^^
 
 :meth:`~krpc.Connection.run` runs a function once, and returns its value. The server runs the
-whole function within one physics tick, so every value it reads comes from the same moment in the
-game. In the example, the altitude and the speed are consistent with each other, which two
-separate calls cannot guarantee.
+function in one game update, so every value it reads comes from the same moment in the game. A
+function that :ref:`waits <server-side-functions-waits>` spans several updates. In the example, the
+altitude and the speed are consistent with each other, which two separate calls cannot guarantee.
 
 Streaming a Function
 ^^^^^^^^^^^^^^^^^^^^
 
-Pass a function to :meth:`~krpc.Connection.add_stream` to stream its value. The server
-evaluates the function on each update, within one physics tick. The following streams the
+Pass a function to :meth:`~krpc.Connection.add_stream` to stream its value. The server evaluates the
+function once per game update. A function that :ref:`waits <server-side-functions-waits>` spans
+several updates, and the stream keeps its last value during a run. The following streams the
 vessel's altitude in kilometers:
 
 .. literalinclude:: /scripts/python/CompiledFunctionStream.py
@@ -316,8 +345,9 @@ vessel's altitude in kilometers:
 A function stream ends on an exception its function raises, just like an
 :ref:`ordinary stream <python-client-stream-endings>`. Unlike an ordinary stream, it also ends on
 ``ObjectNotLoadedException`` from the ``KRPC`` service, raised while the game loads or when a vessel
-unloads. The server cannot pause a function partway through, and running it again would repeat
-its effects. To keep a function running through a load, catch the exception in the function:
+unloads, and on ``UnsupportedSceneException``, raised by a call the current game scene does not
+support. The server cannot pause a function partway through, and running it again would repeat its
+effects. To keep a function running through a load, catch the exception in the function:
 
 .. literalinclude:: /scripts/python/NotLoadedStream.py
    :language: python
@@ -463,6 +493,23 @@ Operators
   and the ordering comparisons take numbers only.
 * ``==``, ``!=`` and ``in`` take values of the same kind. Numbers of different types widen to a
   common type.
+* An object passes where its base class is expected. ``isinstance(obj, cls)`` tests an object's
+  class on the server, and ``cls`` can be a tuple of classes.
+* ``isinstance`` with a single class narrows ``obj`` to that class where the test is true, as a
+  type checker does: in the branch of an ``if``, ``elif`` or ``while``, a conditional
+  expression, and the later operands of ``and``. ``not`` and ``or`` narrow where the test is
+  false. A tuple of classes tests the class without narrowing.
+* A name the test or the branch assigns is not narrowed, and an early ``return`` or ``assert``
+  does not narrow the code after it.
+* A class pattern in a ``match`` tests the class as ``isinstance`` does. It narrows a subject
+  that is a name in the case's guard and body, and ``case Circle() as c`` binds ``c`` as a
+  ``Circle``. An or-pattern, such as ``case Circle() | Square():``, tests the classes without
+  narrowing.
+* ``typing.cast(Circle, shape)`` casts explicitly, and fails when the function runs if the object
+  is not of that class.
+* ``isinstance`` of a captured object is tested on the server too. A captured object of an
+  unrelated class gives ``False``. Any other value of an unrelated class raises
+  :class:`krpc.error.CompilationError`.
 
 A function combines and tests the values of a :ref:`flags enumeration <python-client-flags>`
 with ``|``, ``&``, ``^``, ``~`` and ``in``:
@@ -499,10 +546,10 @@ Builtin Functions and Methods
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 * The builtin functions ``len``, ``sum``, ``any``, ``all``, ``reversed``, ``abs``, ``round``,
-  ``int``, ``float``, ``str``, ``range``, ``enumerate`` and ``zip`` of two collections compile
-  to server side operations. ``sorted``, ``min`` and ``max`` take an optional ``key`` lambda.
-  ``min`` and ``max`` take a collection or several values, which are numbers unless a ``key`` is
-  given. ``sorted`` also orders strings and tuples.
+  ``int``, ``float``, ``str``, ``range``, ``enumerate``, ``isinstance`` and ``zip`` of two
+  collections compile to server side operations. ``sorted``, ``min`` and ``max`` take an
+  optional ``key`` lambda. ``min`` and ``max`` take a collection or several values, which are
+  numbers unless a ``key`` is given. ``sorted`` also orders strings and tuples.
 * The string methods ``upper``, ``lower``, ``strip``, ``lstrip``, ``rstrip``, ``replace``,
   ``split``, ``find``, ``startswith``, ``endswith`` and ``join`` compile to server side
   operations. ``strip``, ``lstrip`` and ``rstrip`` take no argument, and ``split`` takes a
@@ -511,6 +558,9 @@ Builtin Functions and Methods
 * ``print`` writes a line to the game's log with :meth:`StdLib.print`. An argument computed on the
   server is a string, a number or a bool. A constant argument is formatted on the client, as
   ``str()`` formats it. ``sep`` is a constant.
+* ``krpc.wait_ticks`` and ``krpc.wait_until`` :ref:`wait on the server
+  <server-side-functions-waits>`. The condition of ``wait_until`` is a lambda, and its optional
+  ``timeout_ticks`` a timeout in ticks.
 
 Statements
 ^^^^^^^^^^
@@ -536,7 +586,9 @@ A function body can contain:
 * Local function definitions with annotated parameter types, and lambdas without parameters
   assigned to names. Calls to them run on the server.
 * ``raise``, and ``try`` with ``except`` and ``finally`` clauses.
-* ``match``, with literal, value, capture, wildcard, ``|`` and ``as`` patterns, and guards.
+* ``match``, with literal, value, capture, wildcard, class, ``|`` and ``as`` patterns, and
+  guards. A class pattern names a class of a service and takes no sub-patterns, as in
+  ``case Circle():``.
 
 A function that returns a value must end with a ``return`` or ``raise`` statement, an ``if``,
 ``match`` or ``try`` that returns or raises on every path, or a ``while True`` loop with no
@@ -868,22 +920,22 @@ Client API Reference
 
       Creates a stream for the remote procedure *func* called with arguments *args* and *kwargs*,
       and returns a :class:`krpc.stream.Stream`. Each call creates a new stream. Stream a property
-      by passing ``getattr`` as *func*, then the object and the property's name. Stream a
-      property setter by passing ``setattr``, then the object, the property's name and the value.
+      with a lambda that reads it, such as ``lambda: flight.mean_altitude``. Stream a property
+      setter with a ``def`` whose body is one assignment to the property, then the value if the
+      ``def`` takes it as its parameter. A lambda of one method call, whose arguments are names,
+      constants and values the client holds, such as an enumeration value, streams that call too. ``getattr`` and ``setattr`` also name a property,
+      followed by the object, the property's name and, for ``setattr``, the value.
 
       *func* can also be a server side function, which the stream evaluates on each update. It
-      is a ``KRPC.Expression`` object, or a Python function or lambda that is compiled with
-      :meth:`compile` on every call. A server side function takes no arguments.
+      is a ``KRPC.Expression`` object, or any other Python function or lambda, which is compiled
+      with :meth:`compile` on every call. A server side function takes no arguments.
 
       A call or function with no value runs on each update for its effects, and the stream's
       value is ``None``.
 
       Raises ``ValueError`` for arguments passed with a server side function, and for a compiled
-      function with parameters. Raises ``TypeError`` for any other value.
-
-   .. method:: stream(func, *args, **kwargs)
-
-      Deprecated. Use :meth:`add_stream` in a ``with`` statement.
+      function with parameters. Raises ``TypeError`` for arguments a call does not take, and for
+      any other value.
 
    .. attribute:: stream_update_condition
 
@@ -893,8 +945,8 @@ Client API Reference
    .. method:: wait_for_stream_update(timeout=None)
 
       Blocks until the next stream update message is processed, or the timeout elapses. The
-      timeout is in seconds, and ``None`` waits indefinitely. Hold
-      :attr:`stream_update_condition` when calling this method.
+      timeout is in seconds, and ``None`` waits indefinitely. Raises ``ValueError`` for a
+      negative or NaN timeout. Hold :attr:`stream_update_condition` when calling this method.
 
    .. method:: add_stream_update_callback(callback)
 
@@ -907,11 +959,12 @@ Client API Reference
 
    .. method:: run(function, *args, **kwargs)
 
-      Runs a function on the server, within a single physics tick, and returns the value it
-      produces. The value is ``None`` when the function has no result or its result is null.
-      The function is a ``KRPC.Expression`` object, or a Python function or lambda, which is
-      compiled with :meth:`compile` on every call. The arguments are passed to the function's
-      parameters. A function built with the expression API takes positional arguments only.
+      Runs a function on the server, in one game update, and returns the value it produces. A
+      function that waits spans several updates. The value is ``None`` when the function has no
+      result or its result is null. The function is a ``KRPC.Expression`` object, or a Python
+      function or lambda, which is compiled with :meth:`compile` on every call. The arguments are
+      passed to the function's parameters. A function built with the expression API takes positional
+      arguments only.
 
       Raises ``TypeError`` for a value that is not a function, and for an argument its parameter
       cannot take, naming the argument's position.
@@ -938,13 +991,16 @@ Client API Reference
    .. method:: get_call(func, *args, **kwargs)
 
       Converts a call to the remote procedure *func* with arguments *args* and *kwargs* into a
-      ``KRPC.ProcedureCall`` message, for use in a server side function built with the
-      expression API. See :ref:`server-side-functions-api`. Pass ``getattr`` or ``setattr`` as
-      *func* for a property, as with :meth:`add_stream`.
+      :class:`krpc.call.Call`, for use in a server side function built with the expression
+      API. See :ref:`server-side-functions-api`. Takes the forms of
+      :meth:`add_stream` that are one call: a lambda of one remote call, a ``def`` of one
+      assignment to a property then its value, or ``getattr`` or ``setattr``. Raises
+      ``ValueError`` for a function that is not one call, and ``TypeError`` for arguments the
+      call does not take.
 
    .. method:: get_call_template(func, *args)
 
-      The call template of the remote procedure *func*, a ``KRPC.ProcedureCall`` message that
+      The call template of the remote procedure *func*, a :class:`krpc.call.CallTemplate` that
       names the procedure and carries no arguments, for
       ``Expression.call_with_arguments`` to supply each one. Takes the forms of
       :meth:`get_call`, with a class in place of the instance and no arguments, such as
@@ -954,6 +1010,22 @@ Client API Reference
       ``Engine.has_fuel`` or ``Engine.toggle_mode``, is converted to its call template, and a
       property gives its getter's. Raises a ``TypeError`` for a member reached through an
       object. :ref:`server-side-functions-collections` uses a call template.
+
+.. class:: krpc.call.Procedure
+
+   A call of a remote procedure, as a :class:`krpc.call.Call` or a
+   :class:`krpc.call.CallTemplate`, which ``Expression.call`` and
+   ``Expression.call_with_arguments`` take.
+
+.. class:: krpc.call.Call
+
+   A call of a remote procedure with its arguments, returned by
+   :meth:`krpc.Connection.get_call`. Derives from :class:`krpc.call.Procedure`.
+
+.. class:: krpc.call.CallTemplate
+
+   A call of a remote procedure with no arguments, returned by
+   :meth:`krpc.Connection.get_call_template`. Derives from :class:`krpc.call.Procedure`.
 
 .. class:: krpc.stream.Stream
 

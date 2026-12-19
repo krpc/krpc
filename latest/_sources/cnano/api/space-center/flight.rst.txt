@@ -624,10 +624,7 @@ Flight
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires Ferram Aerospace Research.
+      :Requires: |mod FAR|
 
    .. function:: krpc_error_t krpc_SpaceCenter_Flight_TrueAirSpeed(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Flight_t instance)
 
@@ -684,10 +681,7 @@ Flight
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires Ferram Aerospace Research.
+      :Requires: |mod FAR|
 
    .. function:: krpc_error_t krpc_SpaceCenter_Flight_DragCoefficient(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Flight_t instance)
 
@@ -696,10 +690,7 @@ Flight
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires Ferram Aerospace Research.
+      :Requires: |mod FAR|
 
    .. function:: krpc_error_t krpc_SpaceCenter_Flight_LiftCoefficient(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Flight_t instance)
 
@@ -708,10 +699,7 @@ Flight
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires Ferram Aerospace Research.
+      :Requires: |mod FAR|
 
    .. function:: krpc_error_t krpc_SpaceCenter_Flight_BallisticCoefficient(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Flight_t instance)
 
@@ -719,10 +707,7 @@ Flight
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires Ferram Aerospace Research.
+      :Requires: |mod FAR|
 
    .. function:: krpc_error_t krpc_SpaceCenter_Flight_ThrustSpecificFuelConsumption(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Flight_t instance)
 
@@ -733,10 +718,7 @@ Flight
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires Ferram Aerospace Research.
+      :Requires: |mod FAR|
 
 
 
@@ -765,3 +747,7 @@ Flight
       .. macro:: KRPC_FIELD_SPACECENTER_WRENCH_TORQUE
 
          The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+
+.. include:: /mods.inc

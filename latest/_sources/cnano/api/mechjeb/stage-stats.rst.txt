@@ -1,0 +1,207 @@
+.. default-domain:: c
+.. highlight:: c
+
+
+StageStats
+==========
+
+
+.. type:: krpc_MechJeb_StageStats_t
+
+   The stages of the vessel, from MechJeb's fuel flow simulation.
+
+   .. note::
+
+      Each list is in ascending stage order, so the last segment is the next to burn. The two
+      lists can split a stage differently.   .. macro:: KRPC_STRUCT_MECHJEB_STAGESTATS
+
+      The service and structure ids of the structure, for :func:`krpc_KRPC_Type_StructTypeById`.
+
+
+   .. member:: double ut
+
+      The universal time the simulation started at, in seconds.
+
+      .. macro:: KRPC_FIELD_MECHJEB_STAGESTATS_UT
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: krpc_list_MechJeb_StageSegment_t vacuum
+
+      The segments in a vacuum.
+
+      .. macro:: KRPC_FIELD_MECHJEB_STAGESTATS_VACUUM
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: krpc_list_MechJeb_StageSegment_t atmosphere
+
+      The segments in the atmosphere that MechJeb's delta-v window sets, by default that
+      at the vessel's altitude.
+
+      .. macro:: KRPC_FIELD_MECHJEB_STAGESTATS_ATMOSPHERE
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+
+StageSegment
+------------
+
+
+.. type:: krpc_MechJeb_StageSegment_t
+
+   A segment of a stage, over which the same engines burn.
+
+   .. note::
+
+      MechJeb splits a stage where its thrust changes, such as when some of its engines run
+      out of fuel.   .. macro:: KRPC_STRUCT_MECHJEB_STAGESEGMENT
+
+      The service and structure ids of the structure, for :func:`krpc_KRPC_Type_StructTypeById`.
+
+
+   .. member:: int32_t stage
+
+      The number of the stage the segment is part of.
+
+      .. macro:: KRPC_FIELD_MECHJEB_STAGESEGMENT_STAGE
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: double start_time
+
+      The total burn time of the segments before this one, in seconds.
+
+      .. macro:: KRPC_FIELD_MECHJEB_STAGESEGMENT_STARTTIME
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: double burn_time
+
+      The burn time of the segment at full throttle, in seconds.
+
+      .. macro:: KRPC_FIELD_MECHJEB_STAGESEGMENT_BURNTIME
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: double delta_v
+
+      The delta-v of the segment, in :math:`\mathrm{m/s}`.
+
+      .. macro:: KRPC_FIELD_MECHJEB_STAGESEGMENT_DELTAV
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: double specific_impulse
+
+      The specific impulse of the segment, in seconds.
+
+      .. macro:: KRPC_FIELD_MECHJEB_STAGESEGMENT_SPECIFICIMPULSE
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: double thrust
+
+      The thrust of the segment at full throttle, in Newtons.
+
+      .. macro:: KRPC_FIELD_MECHJEB_STAGESEGMENT_THRUST
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: double spool_up_time
+
+      The time the engines take to reach full thrust, in seconds.
+
+      .. macro:: KRPC_FIELD_MECHJEB_STAGESEGMENT_SPOOLUPTIME
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: double start_mass
+
+      The mass of the vessel at the start of the segment, in kilograms.
+
+      .. macro:: KRPC_FIELD_MECHJEB_STAGESEGMENT_STARTMASS
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: double end_mass
+
+      The mass of the vessel at the end of the segment, in kilograms.
+
+      .. macro:: KRPC_FIELD_MECHJEB_STAGESEGMENT_ENDMASS
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: double staged_mass
+
+      The mass the vessel drops just before the segment, in kilograms.
+
+      .. macro:: KRPC_FIELD_MECHJEB_STAGESEGMENT_STAGEDMASS
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: double rcs_start_delta_v
+
+      The RCS delta-v at the start of the segment, in :math:`\mathrm{m/s}`.
+
+      .. macro:: KRPC_FIELD_MECHJEB_STAGESEGMENT_RCSSTARTDELTAV
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: double rcs_end_delta_v
+
+      The RCS delta-v at the end of the segment, in :math:`\mathrm{m/s}`.
+
+      .. macro:: KRPC_FIELD_MECHJEB_STAGESEGMENT_RCSENDDELTAV
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: double rcs_specific_impulse
+
+      The specific impulse of the RCS thrusters, in seconds.
+
+      .. macro:: KRPC_FIELD_MECHJEB_STAGESEGMENT_RCSSPECIFICIMPULSE
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: double rcs_thrust
+
+      The thrust of the RCS thrusters, in Newtons.
+
+      .. macro:: KRPC_FIELD_MECHJEB_STAGESEGMENT_RCSTHRUST
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: double rcs_burn_time
+
+      The burn time of the RCS thrusters, in seconds.
+
+      .. macro:: KRPC_FIELD_MECHJEB_STAGESEGMENT_RCSBURNTIME
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
+
+
+   .. member:: double rcs_propellant_mass
+
+      The mass of the propellant available to the RCS thrusters, in kilograms.
+
+      .. macro:: KRPC_FIELD_MECHJEB_STAGESEGMENT_RCSPROPELLANTMASS
+
+         The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.

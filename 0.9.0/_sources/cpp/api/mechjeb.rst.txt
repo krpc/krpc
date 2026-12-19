@@ -1,0 +1,50 @@
+.. default-domain:: cpp
+.. highlight:: cpp
+.. namespace:: krpc::services::MechJeb
+
+MechJeb
+=======
+
+Provides functionality to interact with the `MechJeb`_ mod. |MechJeb tested|
+Originally written by `Genhis <https://github.com/Genhis/KRPC.MechJeb>`_.
+The service acts on the MechJeb of the active vessel, which needs a part with MechJeb. Its
+classes follow MechJeb's windows: a setting is found under the window that shows it.
+
+.. seealso::
+
+   The service supports MechJeb's releases. For MechJeb's development builds, use
+   `krpc-mechjeb-dev <https://krpc.github.io/krpc-mechjeb-dev/>`_, a best-effort replacement of
+   this service, released on its own.
+
+.. toctree::
+   :includehidden:
+   :maxdepth: 1
+
+   mechjeb/mechjeb
+   mechjeb/computer-module
+   mechjeb/ascent-guidance
+   mechjeb/utilities
+   mechjeb/stage-stats
+   mechjeb/maneuver-planner
+   mechjeb/landing-guidance
+   mechjeb/rendezvous-autopilot
+   mechjeb/docking-autopilot
+   mechjeb/aircraft-autopilot
+   mechjeb/aircraft-approach
+   mechjeb/rover-autopilot
+   mechjeb/smart-ass
+   mechjeb/smart-rcs
+   mechjeb/translatron
+   mechjeb/attitude-adjustment
+   mechjeb/target-controller
+   mechjeb/migration
+
+Example
+-------
+
+The following example launches the active vessel into a 100 km orbit, inclined at 6 degrees, with
+Ascent Guidance, and waits for the ascent to finish:
+
+.. literalinclude:: /scripts/api/mechjeb/MechJebExample.cpp
+
+.. include:: /mods.inc

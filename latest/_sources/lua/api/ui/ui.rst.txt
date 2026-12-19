@@ -48,7 +48,7 @@ Provides functionality for drawing and interacting with in-game user interface e
    :param duration: Duration before the message disappears, in seconds. Defaults to ``1.0``.
    :param position: Position to display the message. Defaults to ``UI.MessagePosition.top_center``.
    :param color: The color of the message. Defaults to ``{1.0, 0.92, 0.016, 1.0}``.
-   :param size: Size of the message, differs per position. Defaults to ``2e+01``.
+   :param size: Size of the message, differs per position. Defaults to ``20.0``.
 
    .. note::
 

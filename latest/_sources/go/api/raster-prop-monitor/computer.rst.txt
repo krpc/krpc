@@ -1,0 +1,111 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: rasterpropmonitor
+   :no-index:
+
+Computer
+========
+
+
+.. go:type:: Computer
+
+   The Raster Prop Monitor computer of a part, which holds the variables its props show.
+   Obtained by calling :go:meth:`~rasterpropmonitor.Service.Computer` or
+   :go:meth:`~rasterpropmonitor.Service.Computers`.
+
+   .. go:method:: Part(ctx context.Context) (spacecenter.Part, error)
+
+      The part the computer is on.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.Part`
+      :Game Scenes: Flight
+
+   .. go:method:: PersistentVariable(ctx context.Context, name string) (*float64, error)
+
+      The value of a persistent variable of the part, or else of the vessel, or
+      ``nil`` if neither is set. Props read it as ``PERSISTENT_name``.
+
+      :param name: The name of the variable, without the ``PERSISTENT_`` prefix.
+      :rtype: ``*float64``
+      :Game Scenes: Flight
+
+   .. go:method:: SetPersistentVariable(ctx context.Context, name string, value float64) error
+
+      Set a persistent variable of the part. The props that show it update.
+
+      :param name: The name of the variable, without the ``PERSISTENT_`` prefix.
+      :param value: The value.
+      :Game Scenes: Flight
+
+   .. go:method:: RemovePersistentVariable(ctx context.Context, name string) error
+
+      Remove a persistent variable of the part. The props that show it update.
+
+      :param name: The name of the variable, without the ``PERSISTENT_`` prefix.
+      :Game Scenes: Flight
+
+   .. go:method:: PersistentVariableChanged(ctx context.Context, name string) (*krpc.Event, error)
+
+      An event that fires when :go:meth:`~rasterpropmonitor.Computer.PersistentVariable` changes, such as when a
+      switch in the IVA sets it. The event lasts until it is removed.
+
+      :param name: The name of the variable, without the ``PERSISTENT_`` prefix.
+      :rtype: :go:type:`~krpc.Event`
+      :Game Scenes: Flight
+
+   .. go:method:: VariableType(ctx context.Context, name string) (VariableType, error)
+
+      The type of a variable's current value.
+      Throws an exception if Raster Prop Monitor does not recognize the variable.
+
+      :param name: The name of the variable, e.g. ``ALTITUDE``.
+      :rtype: :go:type:`~rasterpropmonitor.VariableType`
+      :Game Scenes: Flight
+
+   .. go:method:: NumberVariable(ctx context.Context, name string) (float64, error)
+
+      The value of a number variable. Raster Prop Monitor gives a boolean as 0 or 1.
+      Throws an exception if Raster Prop Monitor does not recognize the variable, or
+      its value is a string.
+
+      :param name: The name of the variable, e.g. ``ALTITUDE``.
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: StringVariable(ctx context.Context, name string) (string, error)
+
+      The value of a variable as a string. A number gives its invariant culture string.
+      Throws an exception if Raster Prop Monitor does not recognize the variable.
+
+      :param name: The name of the variable, e.g. ``ALTITUDE``.
+      :rtype: ``string``
+      :Game Scenes: Flight
+
+   .. go:method:: FormatVariables(ctx context.Context, text string) (string, error)
+
+      Text with its variables formatted as a monitor page formats them, e.g.
+      ``{0:SIP6.1}m $&$ ALTITUDE``. Each line takes its own variables.
+      Throws an exception if Raster Prop Monitor does not recognize a variable, or a
+      format is invalid.
+
+      :param text: The text, in the format of a monitor page.
+      :rtype: ``string``
+      :Game Scenes: Flight
+
+
+
+
+.. go:type:: VariableType int32
+
+   The type of a Raster Prop Monitor variable. See :go:meth:`~rasterpropmonitor.Computer.VariableType`.
+
+
+.. go:const:: VariableTypeNumber
+
+   A number. Access using :go:meth:`~rasterpropmonitor.Computer.NumberVariable`.
+
+
+.. go:const:: VariableTypeString
+
+   A string. Access using :go:meth:`~rasterpropmonitor.Computer.StringVariable`.

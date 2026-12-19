@@ -1,0 +1,63 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::mech_jeb
+
+RendezvousAutopilot
+===================
+
+
+.. rust:struct:: RendezvousAutopilot
+
+   The rendezvous autopilot, which brings the vessel close to the target vessel.
+
+   | Base class: :rust:struct:`~krpc::mech_jeb::ComputerModule`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::mech_jeb::ComputerModule`: :rust:fn:`enabled <krpc::mech_jeb::ComputerModule::enabled>`, :rust:fn:`set_enabled <krpc::mech_jeb::ComputerModule::set_enabled>`
+
+   .. rust:fn:: status(&self) -> krpc::Result<String>
+
+      The status of the autopilot.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: desired_distance(&self) -> krpc::Result<f64>
+              set_desired_distance(&self, value: f64) -> krpc::Result<()>
+
+      The final distance from the target, in meters.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: max_phasing_orbits(&self) -> krpc::Result<f64>
+              set_max_phasing_orbits(&self, value: f64) -> krpc::Result<()>
+
+      The largest number of orbits to wait for the phase angle.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: max_closing_speed(&self) -> krpc::Result<f64>
+              set_max_closing_speed(&self, value: f64) -> krpc::Result<()>
+
+      The largest speed at which to approach the target, in :math:`\mathrm{m/s}`.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: autowarp(&self) -> krpc::Result<bool>
+              set_autowarp(&self, value: bool) -> krpc::Result<()>
+
+      Whether to warp time during the rendezvous.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The same setting as :rust:fn:`~krpc::mech_jeb::ManeuverPlanner::autowarp`.

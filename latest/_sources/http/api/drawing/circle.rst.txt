@@ -12,8 +12,11 @@ Circle
 
 A circle. Created using :http:post:`/drawing/add-circle`.
 
-A ``Circle`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+| Base class: :ref:`FramedPath <http-Drawing.FramedPath>`
+
+A ``Circle`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /drawing/circle/(id)/center
@@ -81,7 +84,9 @@ an object takes it as ``(id)``.
 
 .. http:get:: /drawing/circle/(id)/reference-frame
 
-   Reference frame for the positions of the object.
+   The reference frame for the positions of the object.
+
+   Inherited from :ref:`FramedPath <http-Drawing.FramedPath>`.
 
 
    :param id: The identifier of the :ref:`Circle <http-Drawing.Circle>` object.
@@ -90,7 +95,9 @@ an object takes it as ``(id)``.
 
 .. http:put:: /drawing/circle/(id)/reference-frame
 
-   Reference frame for the positions of the object.
+   The reference frame for the positions of the object.
+
+   Inherited from :ref:`FramedPath <http-Drawing.FramedPath>`.
 
 
    :param id: The identifier of the :ref:`Circle <http-Drawing.Circle>` object.
@@ -104,6 +111,8 @@ an object takes it as ``(id)``.
 
    Whether the object is visible.
 
+   Inherited from :ref:`Drawable <http-Drawing.Drawable>`.
+
 
    :param id: The identifier of the :ref:`Circle <http-Drawing.Circle>` object.
 
@@ -112,6 +121,8 @@ an object takes it as ``(id)``.
 .. http:put:: /drawing/circle/(id)/visible
 
    Whether the object is visible.
+
+   Inherited from :ref:`Drawable <http-Drawing.Drawable>`.
 
 
    :param id: The identifier of the :ref:`Circle <http-Drawing.Circle>` object.
@@ -123,7 +134,9 @@ an object takes it as ``(id)``.
 
 .. http:get:: /drawing/circle/(id)/color
 
-   The color of the path.
+   The color of the object.
+
+   Inherited from :ref:`Drawable <http-Drawing.Drawable>`.
 
    .. note::
 
@@ -136,7 +149,9 @@ an object takes it as ``(id)``.
 
 .. http:put:: /drawing/circle/(id)/color
 
-   The color of the path.
+   The color of the object.
+
+   Inherited from :ref:`Drawable <http-Drawing.Drawable>`.
 
    .. note::
 
@@ -154,6 +169,8 @@ an object takes it as ``(id)``.
 
    The colors of the path, blended evenly from its start to its end.
 
+   Inherited from :ref:`Path <http-Drawing.Path>`.
+
    .. note::
 
       Throws an exception if the list is empty or holds more than 8 colors.
@@ -166,6 +183,8 @@ an object takes it as ``(id)``.
 .. http:put:: /drawing/circle/(id)/colors
 
    The colors of the path, blended evenly from its start to its end.
+
+   Inherited from :ref:`Path <http-Drawing.Path>`.
 
    .. note::
 
@@ -183,6 +202,8 @@ an object takes it as ``(id)``.
 
    The thickness of the path.
 
+   Inherited from :ref:`Path <http-Drawing.Path>`.
+
 
    :param id: The identifier of the :ref:`Circle <http-Drawing.Circle>` object.
 
@@ -191,6 +212,8 @@ an object takes it as ``(id)``.
 .. http:put:: /drawing/circle/(id)/thickness
 
    The thickness of the path.
+
+   Inherited from :ref:`Path <http-Drawing.Path>`.
 
 
    :param id: The identifier of the :ref:`Circle <http-Drawing.Circle>` object.
@@ -204,6 +227,8 @@ an object takes it as ``(id)``.
 
    Whether an arrow head is drawn at the start.
 
+   Inherited from :ref:`Path <http-Drawing.Path>`.
+
 
    :param id: The identifier of the :ref:`Circle <http-Drawing.Circle>` object.
 
@@ -212,6 +237,8 @@ an object takes it as ``(id)``.
 .. http:put:: /drawing/circle/(id)/start-arrow
 
    Whether an arrow head is drawn at the start.
+
+   Inherited from :ref:`Path <http-Drawing.Path>`.
 
 
    :param id: The identifier of the :ref:`Circle <http-Drawing.Circle>` object.
@@ -225,6 +252,8 @@ an object takes it as ``(id)``.
 
    Whether an arrow head is drawn at the end.
 
+   Inherited from :ref:`Path <http-Drawing.Path>`.
+
 
    :param id: The identifier of the :ref:`Circle <http-Drawing.Circle>` object.
 
@@ -233,6 +262,8 @@ an object takes it as ``(id)``.
 .. http:put:: /drawing/circle/(id)/end-arrow
 
    Whether an arrow head is drawn at the end.
+
+   Inherited from :ref:`Path <http-Drawing.Path>`.
 
 
    :param id: The identifier of the :ref:`Circle <http-Drawing.Circle>` object.
@@ -246,6 +277,8 @@ an object takes it as ``(id)``.
 
    The size of the arrow heads, relative to the thickness.
 
+   Inherited from :ref:`Path <http-Drawing.Path>`.
+
 
    :param id: The identifier of the :ref:`Circle <http-Drawing.Circle>` object.
 
@@ -254,6 +287,8 @@ an object takes it as ``(id)``.
 .. http:put:: /drawing/circle/(id)/arrow-size
 
    The size of the arrow heads, relative to the thickness.
+
+   Inherited from :ref:`Path <http-Drawing.Path>`.
 
 
    :param id: The identifier of the :ref:`Circle <http-Drawing.Circle>` object.
@@ -267,6 +302,8 @@ an object takes it as ``(id)``.
 
    Whether the path is drawn as a dashed line.
 
+   Inherited from :ref:`Path <http-Drawing.Path>`.
+
 
    :param id: The identifier of the :ref:`Circle <http-Drawing.Circle>` object.
 
@@ -275,6 +312,8 @@ an object takes it as ``(id)``.
 .. http:put:: /drawing/circle/(id)/dashed
 
    Whether the path is drawn as a dashed line.
+
+   Inherited from :ref:`Path <http-Drawing.Path>`.
 
 
    :param id: The identifier of the :ref:`Circle <http-Drawing.Circle>` object.
@@ -286,7 +325,9 @@ an object takes it as ``(id)``.
 
 .. http:get:: /drawing/circle/(id)/label
 
-   Text drawn halfway along the path, facing the camera. Empty for no label.
+   The text drawn halfway along the path, facing the camera. Empty for no label.
+
+   Inherited from :ref:`Path <http-Drawing.Path>`.
 
 
    :param id: The identifier of the :ref:`Circle <http-Drawing.Circle>` object.
@@ -295,7 +336,9 @@ an object takes it as ``(id)``.
 
 .. http:put:: /drawing/circle/(id)/label
 
-   Text drawn halfway along the path, facing the camera. Empty for no label.
+   The text drawn halfway along the path, facing the camera. Empty for no label.
+
+   Inherited from :ref:`Path <http-Drawing.Path>`.
 
 
    :param id: The identifier of the :ref:`Circle <http-Drawing.Circle>` object.
@@ -307,8 +350,12 @@ an object takes it as ``(id)``.
 
 .. http:get:: /drawing/circle/(id)/material
 
-   Material used to render the object.
+   The material used to render the object.
    Creates the material from a shader with the given name.
+   Throws an exception if the object is a marker, which the game draws with its own
+   material.
+
+   Inherited from :ref:`Drawable <http-Drawing.Drawable>`.
 
 
    :param id: The identifier of the :ref:`Circle <http-Drawing.Circle>` object.
@@ -317,8 +364,12 @@ an object takes it as ``(id)``.
 
 .. http:put:: /drawing/circle/(id)/material
 
-   Material used to render the object.
+   The material used to render the object.
    Creates the material from a shader with the given name.
+   Throws an exception if the object is a marker, which the game draws with its own
+   material.
+
+   Inherited from :ref:`Drawable <http-Drawing.Drawable>`.
 
 
    :param id: The identifier of the :ref:`Circle <http-Drawing.Circle>` object.
@@ -331,6 +382,8 @@ an object takes it as ``(id)``.
 .. http:post:: /drawing/circle/(id)/remove
 
    Remove the object.
+
+   Inherited from :ref:`Drawable <http-Drawing.Drawable>`.
 
 
    :param id: The identifier of the :ref:`Circle <http-Drawing.Circle>` object.

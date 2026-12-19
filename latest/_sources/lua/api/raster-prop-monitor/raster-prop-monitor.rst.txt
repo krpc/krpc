@@ -90,6 +90,8 @@ This service provides the IVA screens, variables and external cameras of
    :param vessel: The vessel.
    :param name: The name of the variable, without the ``PERSISTENT_`` prefix.
 
+   :Streamable: No
+
 
 
 

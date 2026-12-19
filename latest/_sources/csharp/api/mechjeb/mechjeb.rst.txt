@@ -19,7 +19,7 @@ Service
 
       Whether MechJeb is installed.
 
-      :Game Scenes: All
+   
 
    .. property:: bool Ready { get; }
 
@@ -93,6 +93,19 @@ Service
 
       :Game Scenes: Flight
 
+   .. property:: StageStats StageStats { get; }
+
+      The delta-v, burn time, thrust and mass of the vessel's stages.
+
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         Waits for a simulation that starts after the call, so the result includes any change
+         made before it, such as staging. MechJeb starts a simulation at most every 0.1 seconds.
+
    .. property:: TargetController TargetController { get; }
 
       The target controller, which holds MechJeb's target.
@@ -110,11 +123,3 @@ Service
       The Utilities window.
 
       :Game Scenes: Flight
-
-
-
-.. class:: MJServiceException
-
-   A general error in the service.
-
-   A subclass of :type:`KRPC.Client.ServerException`.

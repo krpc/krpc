@@ -12,30 +12,32 @@ page or any language that sends HTTP requests:
 
 .. code-block:: bash
 
-   curl http://127.0.0.1:50003/space-center/active-vessel
-   # {"value": 1}
+   curl http://127.0.0.1:50002/space-center/active-vessel
+   # {"value": {"id": 1, "class": "SpaceCenter.Vessel"}}
 
-   curl http://127.0.0.1:50003/space-center/vessel/1/name
+   curl http://127.0.0.1:50002/space-center/vessel/1/name
    # {"value": "Kerbal X"}
 
-   curl http://127.0.0.1:50003/space-center/vessel/1/control
-   # {"value": 2}
+   curl http://127.0.0.1:50002/space-center/vessel/1/control
+   # {"value": {"id": 2, "class": "SpaceCenter.Control"}}
 
-   curl -X PUT http://127.0.0.1:50003/space-center/control/2/throttle \
+   curl -X PUT http://127.0.0.1:50002/space-center/control/2/throttle \
        -H 'Content-Type: application/json' -d '{"value": 0.5}'
    # {}
 
    curl -X POST \
-       http://127.0.0.1:50003/space-center/control/2/activate-next-stage
-   # {"value": [3, 4]}
+       http://127.0.0.1:50002/space-center/control/2/activate-next-stage
+   # {"value": [{"id": 3, "class": "SpaceCenter.Vessel"},
+   #            {"id": 4, "class": "SpaceCenter.Vessel"}]}
 
 Each request is one call. Streams, events and server side functions are not supported over HTTP.
 
 Connecting to the Server
 ------------------------
 
-Add a server in the server window, and select *JSON over HTTP* as its protocol. It listens on
-address ``127.0.0.1`` and port ``50003`` by default.
+The game has a "JSON over HTTP" server on address ``127.0.0.1`` and port ``50002`` by default.
+Settings saved by a kRPC release before 0.9 have no HTTP server, so add a server in the server
+window, with *JSON over HTTP* as its protocol. An HTTP server added in 0.8 keeps port ``50003``.
 
 HTTP requests ignore the *Auto-accept new clients* setting, and always run.
 
@@ -87,6 +89,18 @@ depends on the kind of member:
 
 ``<id>`` is the object's identifier.
 
+A class can derive from a base class, as ``SpaceCenter.SolarPanel`` derives from
+``SpaceCenter.DeployablePart``, the base of the part modules that deploy. The class has a path
+for each member it inherits, and an object's identifier is also accepted where its base class is
+expected. These two requests do the same:
+
+.. code-block:: none
+
+   GET /space-center/solar-panel/<id>/deployed
+   GET /space-center/deployable-part/<id>/deployed
+
+The API reference marks each path a class has for an inherited member.
+
 A request with the wrong method for its path gets status 405, Method Not Allowed. The response's
 ``Allow`` header lists the methods the path takes. For example,
 ``POST /space-center/active-vessel`` gets ``Allow: GET, PUT``, as the path is a property. A
@@ -101,7 +115,7 @@ by the parameter names:
 
 .. code-block:: sh
 
-   curl -X POST http://127.0.0.1:50003/space-center/launch-vessel \
+   curl -X POST http://127.0.0.1:50002/space-center/launch-vessel \
      -H 'Content-Type: application/json' \
      -d '{"craft_directory": "VAB", "name": "Kerbal X",
           "launch_site": "LaunchPad"}'
@@ -136,9 +150,11 @@ The status is:
      - A request from a web page whose origin the server does not allow, or for another host name.
        See `Allowed Origins`_.
    * - 404
-     - The path does not map to a procedure.
+     - The path does not map to a procedure, or an object in it no longer exists.
    * - 405
      - The path does not accept the HTTP method, such as a ``POST`` to a property.
+   * - 409
+     - A call the game's current state does not allow.
    * - 413
      - A body larger than 16 MiB.
    * - 415
@@ -151,6 +167,8 @@ The status is:
      - A request with ``Transfer-Encoding``. Send ``Content-Length`` instead.
    * - 505
      - An HTTP version other than 1.0 or 1.1.
+
+.. _http-values:
 
 Values
 ------
@@ -175,7 +193,10 @@ Arguments and results are encoded as JSON values, based on the type in the proce
    * - Enumeration
      - The value's name, e.g. ``"stability_assist"``. A flags enumeration is a list of names.
    * - Class
-     - The object's identifier, a number.
+     - In a result, an object holding the object's identifier and the name of its own class, as
+       in ``{"id": 5, "class": "SpaceCenter.Vessel"}``. An argument is that object, or the
+       identifier alone. An object of a derived class is accepted where its base class is
+       expected, and a class has a path for each member it inherits.
    * - Structure
      - An object, with a field for each of the structure's fields.
    * - Tuple, list, set
@@ -195,7 +216,7 @@ path, with the types of its parameters and results:
 
 .. code-block:: sh
 
-   curl -o krpc.json http://127.0.0.1:50003/openapi.json
+   curl -o krpc.json http://127.0.0.1:50002/openapi.json
 
 The document covers the services of the server it comes from, including those of the mods
 installed in the game. Its server URL is the address it was fetched from, so tools send their
@@ -237,7 +258,7 @@ For example, this runs Swagger UI on ``localhost:8080``, to browse the paths and
 .. code-block:: sh
 
    docker run -p 8080:8080 \
-     -e URL=http://127.0.0.1:50003/openapi.json swaggerapi/swagger-ui
+     -e URL=http://127.0.0.1:50002/openapi.json swaggerapi/swagger-ui
 
 Its page calls the server once *Origins* holds ``http://localhost:8080``.
 

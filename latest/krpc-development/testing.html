@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Testing &#8212; kRPC v0.8.0 documentation</title>
+    <title>Testing &#8212; kRPC v0.9.0 documentation</title>
   
   
   
@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/lua.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=ba67256c" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7abfd983" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=486e5634"></script>
+    <script src="../_static/documentation_options.js?v=39bb1c6d"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
@@ -48,14 +48,14 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://krpc.github.io/krpc/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.8.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.9.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../_static/external-links.js?v=e8892020"></script>
     <script src="../_static/build-info.js?v=19ceb065"></script>
-    <link rel="canonical" href="https://krpc.github.io/krpc/0.8.0/krpc-development/testing.html" />
+    <link rel="canonical" href="https://krpc.github.io/krpc/0.9.0/krpc-development/testing.html" />
     <link rel="icon" href="../_static/logo-mark.svg"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.8.0" />
+  <meta name="docsearch:version" content="0.9.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -485,6 +485,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../extending/clientgen.html">Generating Service Code for Static Clients</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../extending/docgen.html">API Reference Pages</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../extending/testing.html">In-Game Tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/transports.html">Transports</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../communication-protocols.html">Communication Protocols</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -504,6 +505,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../client-design/java.html">Java Client Design</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../client-design/lua.html">Lua Client Design</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../client-design/js.html">JavaScript Client Design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../client-design/go.html">Go Client Design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../client-design/rust.html">Rust Client Design</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../client-spec.html">Client Specification</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -618,10 +621,14 @@ pseudo-terminals they communicate over.</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">:unit</span></code> - encoding and decoding values, without a server or a transport.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">:conformance</span></code> - the conformance tests, described below.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">:conformance-async</span></code> - for the Rust client, the conformance tests through its async API.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">:client-tcpip</span></code> - the client’s own API against a <code class="docutils literal notranslate"><span class="pre">TestServer</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">:compiler-test</span></code> - for the JavaScript client, the function compiler against a <code class="docutils literal notranslate"><span class="pre">TestServer</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">:communication-*</span></code> - for the C-nano client, each transport against a server the test listens
 on.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">:stream-test</span></code> and <code class="docutils literal notranslate"><span class="pre">:doc-test</span></code> - for the Rust client, its stream API against a server the
+test runs, and the examples in its documentation comments, which are compiled.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">:crate-test</span></code> - for the Rust client, the manifest and modules of the assembled crate.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">:lint</span></code> - the language’s linters, where it has them.</p></li>
 </ul>
 <p><code class="docutils literal notranslate"><span class="pre">//client/http:test</span></code> tests the <a class="reference internal" href="../http.html"><span class="doc">HTTP server</span></a> against a <code class="docutils literal notranslate"><span class="pre">TestServer</span></code>, through a
@@ -630,13 +637,34 @@ minimal Python client in <code class="docutils literal notranslate"><span class=
 the documentation. It needs network access and is in no suite. Run it by name, as the release
 checks do.</p>
 <p><code class="docutils literal notranslate"><span class="pre">//doc:lint</span></code> checks the formatting of the documentation examples at 76 columns, the width of a
-rendered code block. The C# and Java examples are wrapped to that width by hand.</p>
+rendered code block. The C#, Java and Go examples are wrapped to that width by hand, and
+<code class="docutils literal notranslate"><span class="pre">//doc:gofmt</span></code> checks the Go examples’ formatting. The Rust examples are formatted with
+<code class="docutils literal notranslate"><span class="pre">rustfmt</span></code>, with the <code class="docutils literal notranslate"><span class="pre">rustfmt.toml</span></code> in <code class="docutils literal notranslate"><span class="pre">doc/src/scripts/</span></code>.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">clientgen</span></code> and <code class="docutils literal notranslate"><span class="pre">docgen</span></code> tests compare the generators’ output with golden files in
+<code class="docutils literal notranslate"><span class="pre">tools/krpctools/krpctools/test/</span></code>. After a change to <code class="docutils literal notranslate"><span class="pre">TestService</span></code>, the <code class="docutils literal notranslate"><span class="pre">KRPC</span></code> service or a
+generator template, rewrite them and review the diff:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>bazel<span class="w"> </span>run<span class="w"> </span>//:update-goldens
+</pre></div>
+</div>
+<p>The target is tagged <code class="docutils literal notranslate"><span class="pre">manual</span></code>, so <code class="docutils literal notranslate"><span class="pre">bazel</span> <span class="pre">build</span> <span class="pre">//...</span></code> skips it.</p>
 <p>Useful options for <code class="docutils literal notranslate"><span class="pre">bazel</span> <span class="pre">test</span></code> are:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">--cache_test_results=false</span></code> runs tests whose results are cached.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">--test_output=all</span></code> prints the log of every test, not just the failed ones.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">--test_output=streamed</span></code> runs the tests one at a time and prints their output as it comes.</p></li>
 </ul>
+</section>
+<section id="gates">
+<h2>Gates<a class="headerlink" href="#gates" title="Link to this heading">#</a></h2>
+<p>Run the gates before opening a pull request:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>tools/gates.py
+</pre></div>
+</div>
+<p>The script builds every target, and fails if the build log holds anything other than progress
+messages, such as a compiler warning. It then runs <code class="docutils literal notranslate"><span class="pre">//:test</span></code>. The last line is the verdict,
+naming the commit it ran on.</p>
+<p>Bazel prints an action’s warnings only when the action runs, so a cached action hides them.
+<code class="docutils literal notranslate"><span class="pre">--clean</span></code> starts from an empty output tree and runs every test, as the release does.</p>
 </section>
 <section id="conformance-tests">
 <h2>Conformance Tests<a class="headerlink" href="#conformance-tests" title="Link to this heading">#</a></h2>
@@ -698,10 +726,16 @@ a craft.</p>
 <a class="reference internal" href="../user-guide/mods.html"><span class="doc">mods guide</span></a> lists the pinned versions as the versions kRPC is tested
 with.
 To test against a local build of one, pass <code class="docutils literal notranslate"><span class="pre">--mod</span> <span class="pre">NAME</span> <span class="pre">PATH</span></code> to either command.</p>
+<p>On Linux, <code class="docutils literal notranslate"><span class="pre">-n</span></code> runs the tests on several games at once:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>bazel<span class="w"> </span>run<span class="w"> </span>//tools/game:test-ksp<span class="w"> </span>--<span class="w"> </span>-n<span class="w"> </span><span class="m">4</span><span class="w"> </span>service/SpaceCenter/test
+</pre></div>
+</div>
+<p>The games after the first run from copies of the install, beside it in <code class="docutils literal notranslate"><span class="pre">KSP_DIR</span></code> with
+<code class="docutils literal notranslate"><span class="pre">-copies</span></code> appended. <a class="reference internal" href="../extending/testing.html"><span class="doc">In-Game Tests</span></a> describes how the games share the tests.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>A test run that is killed, not interrupted, leaves the game running. Stop it with
-<code class="docutils literal notranslate"><span class="pre">pkill</span> <span class="pre">-f</span> <span class="pre">KSP.x86_64</span></code>, or <code class="docutils literal notranslate"><span class="pre">taskkill</span> <span class="pre">/f</span> <span class="pre">/im</span> <span class="pre">KSP_x64.exe</span></code> on Windows.</p>
+<p>A test run without <code class="docutils literal notranslate"><span class="pre">-n</span></code> that is killed, not interrupted, leaves the game running. Stop
+it with <code class="docutils literal notranslate"><span class="pre">pkill</span> <span class="pre">-f</span> <span class="pre">KSP.x86_64</span></code>, or <code class="docutils literal notranslate"><span class="pre">taskkill</span> <span class="pre">/f</span> <span class="pre">/im</span> <span class="pre">KSP_x64.exe</span></code> on Windows.</p>
 </div>
 </section>
 <section id="documentation-examples-in-the-game">
@@ -715,6 +749,10 @@ test is marked <code class="docutils literal notranslate"><span class="pre">exam
 <p>A run with no path runs them too, slow flights included, which takes several hours. Pass
 <code class="docutils literal notranslate"><span class="pre">-m</span> <span class="pre">&quot;not</span> <span class="pre">example&quot;</span></code> to run only the tests in <code class="docutils literal notranslate"><span class="pre">service/*/test/</span></code>. The examples run on Linux
 only, and are skipped on Windows.</p>
+<p>The examples connect to the server’s default address. With <code class="docutils literal notranslate"><span class="pre">-n</span></code>, the tests load
+<code class="docutils literal notranslate"><span class="pre">doc/test/redirect_connect.c</span></code> into each example with <code class="docutils literal notranslate"><span class="pre">LD_PRELOAD</span></code>, which moves its connections
+to its game. Go connects without the C library, so its examples are built with the
+<code class="docutils literal notranslate"><span class="pre">krpc_test_redirect</span></code> tag, which compiles the same move into the client.</p>
 <p>An example passes when it exits with code 0, or for an example that runs until stopped, when it
 is still running and printing after a few seconds. It must write nothing to its error output.
 Some examples also check the game afterward, such as a launch reaching orbit.</p>
@@ -734,6 +772,12 @@ craft on the launch pad.</p>
 <p><code class="docutils literal notranslate"><span class="pre">doc/test/unsupported.txt</span></code> lists the examples the tests cannot run. Each line names the
 language, or <code class="docutils literal notranslate"><span class="pre">*</span></code> for every language, and the example, with the reason as a comment.
 <code class="docutils literal notranslate"><span class="pre">//doc:test</span></code> checks that every example is declared or listed, so a new example needs an entry.</p>
+<p>An example in two or more client languages must be in every client language.
+<code class="docutils literal notranslate"><span class="pre">doc/test/missing.txt</span></code> lists the examples some languages lack, in the same form. Its key can
+hold <code class="docutils literal notranslate"><span class="pre">*</span></code> wildcards, which also match across folders.</p>
+<p>The parts that do not depend on the game are in <code class="docutils literal notranslate"><span class="pre">tools/doc_examples/</span></code>: running an example in
+each language, the test classes, the coverage check and the per-example Bazel macros. The kRPC
+for KSA examples use them too, with their own manifest and setups.</p>
 </section>
 </section>
 
@@ -785,6 +829,7 @@ language, or <code class="docutils literal notranslate"><span class="pre">*</spa
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tests-without-the-game">Tests without the Game</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gates">Gates</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#conformance-tests">Conformance Tests</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tests-in-the-game">Tests in the Game</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#documentation-examples-in-the-game">Documentation Examples in the Game</a></li>

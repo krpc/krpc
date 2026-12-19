@@ -1,0 +1,33 @@
+.. default-domain:: cs
+.. highlight:: csharp
+.. namespace:: KRPC.Client.Services.Drawing
+
+Point
+=====
+
+
+.. class:: Point
+
+   A point, drawn as a dot that keeps its size on screen. Created using
+   :meth:`Drawing.AddPoint <Drawing.Drawing.AddPoint>`.
+
+   | Base class: :type:`SphereShape`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :type:`SphereShape`: :prop:`ReferenceFrame <SphereShape.ReferenceFrame>`
+      * From :type:`Drawable`: :prop:`Visible <Drawable.Visible>`, :prop:`Color <Drawable.Color>`, :prop:`Material <Drawable.Material>`, :meth:`Remove <Drawable.Remove>`
+
+   .. property:: System.Tuple<double,double,double> Position { get; set; }
+
+      Position of the point.
+
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. property:: float Size { get; set; }
+
+      Diameter of the point, in pixels.
+
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph

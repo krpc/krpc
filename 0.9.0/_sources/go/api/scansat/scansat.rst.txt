@@ -1,0 +1,343 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: scansat
+   :no-index:
+
+Service
+=======
+
+
+.. go:package:: scansat
+
+.. go:type:: Service
+
+   This service provides the scan data, scanners and maps of
+   `SCANsat <https://github.com/KSPModStewards/SCANsat>`_.
+
+   Made with ``New(conn)`` in package ``scansat``.
+
+   .. note::
+
+      The readouts at a position return ``nil`` where the scans they need have not
+      covered it, as the maps of the mod show nothing there.
+
+   .. go:method:: Available(ctx context.Context) (bool, error)
+
+      Whether SCANsat is available.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: Coverage(ctx context.Context, body spacecenter.CelestialBody, type_ ScanType) (float64, error)
+
+      The fraction of a body covered by scan types, between 0 and 1. For a combination,
+      the mean coverage of its scan types, so 1 only once every one of them is complete.
+      SCANsat reports at most 0.999 until the coverage is complete.
+      Throws an exception if no scan types are given.
+
+      :param body: The body.
+      :param type_: The scan types.
+      :rtype: ``float64``
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+   .. go:method:: IsCovered(ctx context.Context, body spacecenter.CelestialBody, latitude float64, longitude float64, type_ ScanType) (bool, error)
+
+      Whether at least one of the scan types covers a position on a body. For a
+      combination, this is ``true`` where any one of its scan types covers the position,
+      and not only where all of them do.
+      Throws an exception if no scan types are given.
+
+      :param body: The body.
+      :param latitude: The latitude, in degrees.
+      :param longitude: The longitude, in degrees.
+      :param type_: The scan types.
+      :rtype: ``bool``
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+   .. go:method:: Elevation(ctx context.Context, body spacecenter.CelestialBody, latitude float64, longitude float64) (*float64, error)
+
+      The height of the terrain relative to sea level at a position, in meters, or
+      ``nil`` if no altimetry scan covers it. It is negative over the sea floor. With
+      low resolution altimetry only, the height is rounded toward zero to a multiple of
+      500 meters.
+
+      :param body: The body.
+      :param latitude: The latitude, in degrees.
+      :param longitude: The longitude, in degrees.
+      :rtype: ``*float64``
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+   .. go:method:: Slope(ctx context.Context, body spacecenter.CelestialBody, latitude float64, longitude float64) (*float64, error)
+
+      The terrain slope at a position, in degrees, or ``nil`` if high resolution
+      altimetry does not cover it. The slope is averaged over points 5 meters apart.
+
+      :param body: The body.
+      :param latitude: The latitude, in degrees.
+      :param longitude: The longitude, in degrees.
+      :rtype: ``*float64``
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+   .. go:method:: Biome(ctx context.Context, body spacecenter.CelestialBody, latitude float64, longitude float64) (*string, error)
+
+      The name of the biome at a position, or ``nil`` if the biome scan does not
+      cover it.
+      Throws an exception if the body has no biomes.
+
+      :param body: The body.
+      :param latitude: The latitude, in degrees.
+      :param longitude: The longitude, in degrees.
+      :rtype: ``*string``
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+   .. go:method:: ResourceAbundance(ctx context.Context, body spacecenter.CelestialBody, latitude float64, longitude float64, resource string) (*float64, error)
+
+      The abundance of a resource at a position, between 0 and 1, or ``nil`` if no
+      resource scan covers it. With the low resolution scan only, the abundance is rounded
+      down to a multiple of 0.05.
+      Throws an exception if SCANsat's resource scanning is off, or SCANsat does not map
+      the resource.
+
+      :param body: The body.
+      :param latitude: The latitude, in degrees.
+      :param longitude: The longitude, in degrees.
+      :param resource: The name of the resource. See :go:meth:`~scansat.Service.Resources`.
+      :rtype: ``*float64``
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+   .. go:method:: Anomalies(ctx context.Context, body spacecenter.CelestialBody) ([]Anomaly, error)
+
+      The anomalies on a body found by either anomaly scan.
+
+      :param body: The body.
+      :rtype: ``[]Anomaly``
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+   .. go:method:: Resources(ctx context.Context) ([]string, error)
+
+      The names of the resources SCANsat maps. Empty if SCANsat's resource scanning
+      is off.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]string``
+   
+
+   .. go:method:: Map(ctx context.Context, body spacecenter.CelestialBody, type_ MapType, opts ...MapOption) ([]byte, error)
+
+      A map of a body from the scan data, as an image. The map is half as high as it is
+      wide. Building it takes several game frames.
+      Throws an exception if SCANsat cannot render the map, as when its visual maps are
+      switched off.
+
+      :param body: The body.
+      :param type_: The type of map.
+      :param width: The width of the image in pixels, between 360 and 1440. Pass it with ``WithWidth``. Defaults to ``720``.
+      :param projection: The projection. Pass it with ``WithProjection``. Defaults to ``MapProjectionRectangular``.
+      :param color: Whether the map is in color, or in grayscale. Pass it with ``WithColor``. Defaults to ``true``.
+      :param resource: The name of a resource to overlay, or an empty string for none. See :go:meth:`~scansat.Service.Resources`. Pass it with ``WithResource``. Defaults to ``""``.
+      :param format: The format of the image. Pass it with ``WithFormat``. Defaults to ``stdlib.ImageFormatPNG``.
+      :param quality: The quality of a JPEG image, from 1 to 100. Pass it with ``WithQuality``. Defaults to ``75``.
+      :rtype: ``[]byte``
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+      :Multi-Tick: May take more than one game update to complete.
+
+   .. go:method:: Scanner(ctx context.Context, part spacecenter.Part) (Scanner, error)
+
+      The scanner on a part.
+      Throws an exception if the part has no SCANsat scanner.
+
+      :param part: The part.
+      :rtype: :go:type:`~scansat.Scanner`
+   
+
+   .. go:method:: Scanners(ctx context.Context, vessel spacecenter.Vessel) ([]Scanner, error)
+
+      The SCANsat scanners on a vessel.
+
+      :param vessel: The vessel.
+      :rtype: ``[]Scanner``
+      :Game Scenes: Flight
+
+   .. go:method:: BackgroundScanning(ctx context.Context) (bool, error)
+
+      Whether scanners scan while their vessel is not the active vessel. A setting of
+      SCANsat.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: DaylightCheck(ctx context.Context) (bool, error)
+
+      Whether scanners that need light stop scanning in darkness. A setting of SCANsat.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: InstantResourceScan(ctx context.Context) (bool, error)
+
+      Whether the stock orbital survey fills the high resolution resource scan of a body
+      at once. A setting of SCANsat.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: StockResourceScan(ctx context.Context) (bool, error)
+
+      Whether the stock resource scanners work. A setting of SCANsat.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: BiomeLock(ctx context.Context) (bool, error)
+
+      Whether resource abundances are approximate until a surface sample is taken in the
+      biome. A setting of SCANsat.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: RequireNarrowBand(ctx context.Context) (bool, error)
+
+      Whether a narrow-band scanner is needed on the vessel for exact resource
+      abundances. A setting of SCANsat.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+.. go:func:: WithColor(value bool) ColorOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~scansat.Service.Map`.
+
+.. go:func:: WithFormat(value stdlib.ImageFormat) FormatOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~scansat.Service.Map`.
+
+.. go:func:: WithProjection(value MapProjection) ProjectionOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~scansat.Service.Map`.
+
+.. go:func:: WithQuality(value int32) QualityOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~scansat.Service.Map`.
+
+.. go:func:: WithResource(value string) ResourceOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~scansat.Service.Map`.
+
+.. go:func:: WithWidth(value int32) WidthOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~scansat.Service.Map`.
+
+
+
+
+.. go:type:: ScanType int32
+
+   A set of scan types. Each scan type has its own coverage of a body.
+
+   .. note::
+
+      The values may be combined.   A flags enumeration, whose values combine with ``|``.
+
+
+.. go:const:: ScanTypeNone
+
+   No scan types.
+
+
+.. go:const:: ScanTypeAltimetryLoRes
+
+   Low resolution altimetry, the terrain height in steps of 500 meters.
+
+
+.. go:const:: ScanTypeAltimetryHiRes
+
+   High resolution altimetry, the terrain height and slope.
+
+
+.. go:const:: ScanTypeVisualLoRes
+
+   Low resolution visual imaging.
+
+
+.. go:const:: ScanTypeVisualHiRes
+
+   High resolution visual imaging.
+
+
+.. go:const:: ScanTypeBiome
+
+   Biomes.
+
+
+.. go:const:: ScanTypeAnomaly
+
+   The positions of anomalies.
+
+
+.. go:const:: ScanTypeAnomalyDetail
+
+   The positions and names of anomalies, from close range.
+
+
+.. go:const:: ScanTypeResourceLoRes
+
+   Low resolution resource abundance, in steps of 5%.
+
+
+.. go:const:: ScanTypeResourceHiRes
+
+   High resolution resource abundance.
+
+
+.. go:const:: ScanTypeAltimetry
+
+   Both altimetry scans.
+
+
+.. go:const:: ScanTypeVisual
+
+   Both visual scans.
+
+
+.. go:const:: ScanTypeAnomalies
+
+   Both anomaly scans.
+
+
+.. go:const:: ScanTypeResources
+
+   Both resource scans.
+
+
+.. go:const:: ScanTypeAll
+
+   Every scan type.
+
+
+
+
+.. go:type:: Anomaly struct
+
+   An anomaly found by either anomaly scan. See :go:meth:`~scansat.Service.Anomalies`.
+
+
+   .. go:field:: Name *string
+
+      The name of the anomaly, or ``nil`` until the anomaly detail scan covers it.
+
+   .. go:field:: Latitude float64
+
+      The latitude of the anomaly, in degrees.
+
+   .. go:field:: Longitude float64
+
+      The longitude of the anomaly, in degrees.

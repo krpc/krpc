@@ -1,0 +1,55 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: ui
+   :no-index:
+
+Object
+======
+
+
+.. go:type:: Object
+
+   The base class of canvases, panels, controls, text, images, scroll views and toggle groups.
+
+   | Derived classes: :go:type:`~ui.Container`, :go:type:`~ui.Control`, :go:type:`~ui.Image`, :go:type:`~ui.ScrollView`, :go:type:`~ui.Text`, :go:type:`~ui.ToggleGroup`
+
+   .. go:method:: RectTransform(ctx context.Context) (RectTransform, error)
+
+      The rect transform for the UI object.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ui.RectTransform`
+   
+
+   .. go:method:: LayoutElement(ctx context.Context) (LayoutElement, error)
+
+      How much space the UI object asks a layout for.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ui.LayoutElement`
+   
+
+      .. note::
+
+         Only has an effect when the object is in a panel that has a layout. A canvas is
+         not inside a layout and does not have one.
+
+   .. go:method:: Visible(ctx context.Context) (bool, error)
+                  SetVisible(ctx context.Context, value bool) error
+
+      Whether the UI object is visible.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+   
+
+      .. note::
+
+         This is the object's own setting, which is what it was last set to. An object is
+         only drawn when everything it is inside is visible as well, so an interface can
+         be built with its parts visible, inside a panel that is not, and shown all at
+         once by making that panel visible.
+
+   .. go:method:: Remove(ctx context.Context) error
+
+      Remove the UI object.

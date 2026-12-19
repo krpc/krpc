@@ -12,8 +12,9 @@ Node
 
 Represents a maneuver node. Can be created using :http:post:`/space-center/control/(id)/add-node`.
 
-A ``Node`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Node`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/node/(id)/prograde

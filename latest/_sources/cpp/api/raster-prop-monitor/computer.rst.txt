@@ -61,6 +61,8 @@ Computer
 
       :Game Scenes: Flight
 
+      :Streamable: No
+
    .. function:: VariableType variable_type(std::string name)
 
       The type of a variable's current value.

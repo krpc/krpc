@@ -11,6 +11,14 @@ Box
 
    The edges of a box. Created using :func:`Drawing.addBox`.
 
+   | Base class: :class:`Drawing.Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Drawing.Drawable`: :meth:`getVisible <Drawing.Drawable.getVisible>`, :meth:`setVisible <Drawing.Drawable.setVisible>`, :meth:`getColor <Drawing.Drawable.getColor>`, :meth:`setColor <Drawing.Drawable.setColor>`, :meth:`getMaterial <Drawing.Drawable.getMaterial>`, :meth:`setMaterial <Drawing.Drawable.setMaterial>`, :meth:`remove <Drawing.Drawable.remove>`
+
    .. method:: getCenter()
                setCenter(value)
 
@@ -47,24 +55,6 @@ Box
       :rtype: :class:`SpaceCenter.ReferenceFrame`
       :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
 
-   .. method:: getVisible()
-               setVisible(value)
-
-      Whether the object is visible.
-
-      :Property: Can be read or written
-      :rtype: ``boolean``
-      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
-
-   .. method:: getColor()
-               setColor(value)
-
-      The color of the edges.
-
-      :Property: Can be read or written
-      :rtype: :class:`StdLib.ColorRGB`
-      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
-
    .. method:: getThickness()
                setThickness(value)
 
@@ -72,20 +62,4 @@ Box
 
       :Property: Can be read or written
       :rtype: ``number``
-      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
-
-   .. method:: getMaterial()
-               setMaterial(value)
-
-      Material used to render the object.
-      Creates the material from a shader with the given name.
-
-      :Property: Can be read or written
-      :rtype: ``string``
-      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
-
-   .. method:: remove()
-
-      Remove the object.
-
       :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph

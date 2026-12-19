@@ -13,13 +13,18 @@ Text
 A text label.
 Added to a :ref:`Canvas <http-UI.Canvas>` or a :ref:`Panel <http-UI.Panel>`.
 
-A ``Text`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+| Base class: :ref:`Object <http-UI.Object>`
+
+A ``Text`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /ui/text/(id)/rect-transform
 
    The rect transform for the UI object.
+
+   Inherited from :ref:`Object <http-UI.Object>`.
 
 
    :param id: The identifier of the :ref:`Text <http-UI.Text>` object.
@@ -32,6 +37,8 @@ an object takes it as ``(id)``.
 .. http:get:: /ui/text/(id)/layout-element
 
    How much space the UI object asks a layout for.
+
+   Inherited from :ref:`Object <http-UI.Object>`.
 
    .. note::
 
@@ -50,6 +57,8 @@ an object takes it as ``(id)``.
 
    Whether the UI object is visible.
 
+   Inherited from :ref:`Object <http-UI.Object>`.
+
    .. note::
 
       This is the object's own setting, which is what it was last set to. An object is
@@ -65,6 +74,8 @@ an object takes it as ``(id)``.
 .. http:put:: /ui/text/(id)/visible
 
    Whether the UI object is visible.
+
+   Inherited from :ref:`Object <http-UI.Object>`.
 
    .. note::
 
@@ -278,6 +289,8 @@ an object takes it as ``(id)``.
 .. http:post:: /ui/text/(id)/remove
 
    Remove the UI object.
+
+   Inherited from :ref:`Object <http-UI.Object>`.
 
 
    :param id: The identifier of the :ref:`Text <http-UI.Text>` object.

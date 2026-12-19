@@ -1,0 +1,52 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: ui
+   :no-index:
+
+Slider
+======
+
+
+.. go:type:: Slider
+
+   A control for choosing a number by dragging a handle along a track.
+   Added to a :go:type:`~ui.Canvas` or a :go:type:`~ui.Panel`.
+
+   | Base class: :go:type:`~ui.InputControl`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~ui.InputControl`: :go:meth:`Changed <ui.InputControl.Changed>`, :go:meth:`SetChanged <ui.InputControl.SetChanged>`
+      * From :go:type:`~ui.Control`: :go:meth:`Interactable <ui.Control.Interactable>`, :go:meth:`SetInteractable <ui.Control.SetInteractable>`, :go:meth:`Color <ui.Control.Color>`, :go:meth:`SetColor <ui.Control.SetColor>`, :go:meth:`Tooltip <ui.Control.Tooltip>`, :go:meth:`SetTooltip <ui.Control.SetTooltip>`
+      * From :go:type:`~ui.Object`: :go:meth:`RectTransform <ui.Object.RectTransform>`, :go:meth:`LayoutElement <ui.Object.LayoutElement>`, :go:meth:`Visible <ui.Object.Visible>`, :go:meth:`SetVisible <ui.Object.SetVisible>`, :go:meth:`Remove <ui.Object.Remove>`
+
+   .. go:method:: Value(ctx context.Context) (float32, error)
+                  SetValue(ctx context.Context, value float32) error
+
+      The value of the slider, between :go:meth:`~ui.Slider.Min` and :go:meth:`~ui.Slider.Max`.
+      Setting a value outside the range is refused.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+   
+
+   .. go:method:: Min(ctx context.Context) (float32, error)
+                  SetMin(ctx context.Context, value float32) error
+
+      The value at the low end of the slider, which is its left hand end, or the
+      bottom of a vertical slider. Must not be greater than :go:meth:`~ui.Slider.Max`.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+   
+
+   .. go:method:: Max(ctx context.Context) (float32, error)
+                  SetMax(ctx context.Context, value float32) error
+
+      The value at the high end of the slider, which is its right hand end, or the
+      top of a vertical slider. Must not be less than :go:meth:`~ui.Slider.Min`.
+
+      :Property: Can be read or written
+      :rtype: ``float32``

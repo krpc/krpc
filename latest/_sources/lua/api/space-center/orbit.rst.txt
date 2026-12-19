@@ -482,30 +482,6 @@ Orbit
 
       :param target: Target orbit.
 
-   .. attribute:: orbital_speed: number
-
-      .. warning:: Deprecated. Use :attr:`SpaceCenter.Orbit.speed` instead.
-
-      The current orbital speed in :math:`\mathrm{m/s}`.
-
-      :Attribute: Read-only, cannot be set
-
-   .. method:: orbital_speed_at(ut: number): number
-
-      .. warning:: Deprecated. Use :meth:`SpaceCenter.Orbit.speed_at` instead.
-
-      The orbital speed at the given time, in :math:`\mathrm{m/s}`.
-
-      :param ut: The universal time to measure the speed at.
-
-   .. attribute:: orbital_energy: number
-
-      .. warning:: Deprecated. Use :attr:`SpaceCenter.Orbit.specific_energy` instead.
-
-      The specific orbital energy of the orbit, in :math:`\mathrm{J/kg}`.
-
-      :Attribute: Read-only, cannot be set
-
    .. staticmethod:: reference_plane_normal(reference_frame: SpaceCenter.ReferenceFrame): Tuple
 
       The direction that is normal to the orbits reference plane,

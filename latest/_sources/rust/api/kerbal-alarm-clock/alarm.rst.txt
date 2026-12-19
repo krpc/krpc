@@ -1,0 +1,183 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::kerbal_alarm_clock
+
+Alarm
+=====
+
+
+.. rust:struct:: Alarm
+
+   Represents an alarm. Obtained by calling
+   :rust:fn:`~krpc::kerbal_alarm_clock::KerbalAlarmClock::alarms`,
+   :rust:fn:`~krpc::kerbal_alarm_clock::KerbalAlarmClock::alarm_with_name` or
+   :rust:fn:`~krpc::kerbal_alarm_clock::KerbalAlarmClock::alarms_with_type`.
+
+   .. rust:fn:: action(&self) -> krpc::Result<AlarmAction>
+              set_action(&self, value: AlarmAction) -> krpc::Result<()>
+
+      The action that the alarm triggers.
+
+      :Property: Can be read or written
+      :Game Scenes: Space Center, Flight, Tracking Station, Editor Vab, Editor Sph, Astronaut Complex, Mission Control, Research And Development, Administration
+
+
+      .. note::
+
+         An alarm that plays a sound has the action :rust:variant:`~krpc::kerbal_alarm_clock::AlarmAction::Custom`.
+         See :rust:fn:`~krpc::kerbal_alarm_clock::Alarm::play_sound`.
+
+   .. rust:fn:: margin(&self) -> krpc::Result<f64>
+              set_margin(&self, value: f64) -> krpc::Result<()>
+
+      The number of seconds before the event that the alarm will fire.
+
+      :Property: Can be read or written
+      :Game Scenes: Space Center, Flight, Tracking Station, Editor Vab, Editor Sph, Astronaut Complex, Mission Control, Research And Development, Administration
+
+   .. rust:fn:: time(&self) -> krpc::Result<f64>
+              set_time(&self, value: f64) -> krpc::Result<()>
+
+      The time at which the alarm will fire.
+
+      :Property: Can be read or written
+      :Game Scenes: Space Center, Flight, Tracking Station, Editor Vab, Editor Sph, Astronaut Complex, Mission Control, Research And Development, Administration
+
+   .. rust:fn:: type_(&self) -> krpc::Result<AlarmType>
+
+      The type of the alarm.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Space Center, Flight, Tracking Station, Editor Vab, Editor Sph, Astronaut Complex, Mission Control, Research And Development, Administration
+
+   .. rust:fn:: id(&self) -> krpc::Result<String>
+
+      The unique identifier for the alarm.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Space Center, Flight, Tracking Station, Editor Vab, Editor Sph, Astronaut Complex, Mission Control, Research And Development, Administration
+
+   .. rust:fn:: name(&self) -> krpc::Result<String>
+              set_name(&self, value: &str) -> krpc::Result<()>
+
+      The short name of the alarm.
+
+      :Property: Can be read or written
+      :Game Scenes: Space Center, Flight, Tracking Station, Editor Vab, Editor Sph, Astronaut Complex, Mission Control, Research And Development, Administration
+
+   .. rust:fn:: notes(&self) -> krpc::Result<String>
+              set_notes(&self, value: &str) -> krpc::Result<()>
+
+      The long description of the alarm.
+
+      :Property: Can be read or written
+      :Game Scenes: Space Center, Flight, Tracking Station, Editor Vab, Editor Sph, Astronaut Complex, Mission Control, Research And Development, Administration
+
+   .. rust:fn:: remaining(&self) -> krpc::Result<f64>
+
+      The number of seconds until the alarm will fire.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Space Center, Flight, Tracking Station, Editor Vab, Editor Sph, Astronaut Complex, Mission Control, Research And Development, Administration
+
+   .. rust:fn:: enabled(&self) -> krpc::Result<bool>
+              set_enabled(&self, value: bool) -> krpc::Result<()>
+
+      Whether the alarm is enabled. A disabled alarm does not fire.
+
+      :Property: Can be read or written
+      :Game Scenes: Space Center, Flight, Tracking Station, Editor Vab, Editor Sph, Astronaut Complex, Mission Control, Research And Development, Administration
+
+   .. rust:fn:: play_sound(&self) -> krpc::Result<bool>
+              set_play_sound(&self, value: bool) -> krpc::Result<()>
+
+      Whether the alarm plays a sound when it fires.
+
+      :Property: Can be read or written
+      :Game Scenes: Space Center, Flight, Tracking Station, Editor Vab, Editor Sph, Astronaut Complex, Mission Control, Research And Development, Administration
+
+
+      .. note::
+
+         An alarm that plays a sound has the action :rust:variant:`~krpc::kerbal_alarm_clock::AlarmAction::Custom`.
+         Setting :rust:fn:`~krpc::kerbal_alarm_clock::Alarm::action` to any other value turns the sound off.
+
+   .. rust:fn:: triggered(&self) -> krpc::Result<bool>
+
+      Whether the alarm has fired. Remains true once the alarm has fired;
+      stream this or use it in an event expression to react to the alarm
+      firing.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Space Center, Flight, Tracking Station, Editor Vab, Editor Sph, Astronaut Complex, Mission Control, Research And Development, Administration
+
+   .. rust:fn:: repeat(&self) -> krpc::Result<bool>
+              set_repeat(&self, value: bool) -> krpc::Result<()>
+
+      Whether the alarm will be repeated after it has fired.
+      Only has an effect for alarm types that support repeating
+      (see :rust:fn:`~krpc::kerbal_alarm_clock::Alarm::supports_repeat`).
+
+      :Property: Can be read or written
+      :Game Scenes: Space Center, Flight, Tracking Station, Editor Vab, Editor Sph, Astronaut Complex, Mission Control, Research And Development, Administration
+
+   .. rust:fn:: supports_repeat(&self) -> krpc::Result<bool>
+
+      Whether this alarm's type supports repeating
+      (see :rust:fn:`~krpc::kerbal_alarm_clock::Alarm::repeat`).
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Space Center, Flight, Tracking Station, Editor Vab, Editor Sph, Astronaut Complex, Mission Control, Research And Development, Administration
+
+   .. rust:fn:: repeat_period(&self) -> krpc::Result<f64>
+              set_repeat_period(&self, value: f64) -> krpc::Result<()>
+
+      The time delay to automatically create an alarm after it has fired.
+      Only has an effect for alarm types that support a repeat period
+      (see :rust:fn:`~krpc::kerbal_alarm_clock::Alarm::supports_repeat_period`).
+
+      :Property: Can be read or written
+      :Game Scenes: Space Center, Flight, Tracking Station, Editor Vab, Editor Sph, Astronaut Complex, Mission Control, Research And Development, Administration
+
+   .. rust:fn:: supports_repeat_period(&self) -> krpc::Result<bool>
+
+      Whether this alarm's type supports a repeat period
+      (see :rust:fn:`~krpc::kerbal_alarm_clock::Alarm::repeat_period`).
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Space Center, Flight, Tracking Station, Editor Vab, Editor Sph, Astronaut Complex, Mission Control, Research And Development, Administration
+
+   .. rust:fn:: vessel(&self) -> krpc::Result<krpc::space_center::Vessel>
+              set_vessel(&self, value: &krpc::space_center::Vessel) -> krpc::Result<()>
+
+      The vessel that the alarm is attached to.
+
+      :Property: Can be read or written
+      :Game Scenes: Space Center, Flight, Tracking Station, Editor Vab, Editor Sph, Astronaut Complex, Mission Control, Research And Development, Administration
+
+   .. rust:fn:: xfer_origin_body(&self) -> krpc::Result<krpc::space_center::CelestialBody>
+              set_xfer_origin_body(&self, value: &krpc::space_center::CelestialBody) -> krpc::Result<()>
+
+      The celestial body the vessel is departing from.
+
+      :Property: Can be read or written
+      :Game Scenes: Space Center, Flight, Tracking Station, Editor Vab, Editor Sph, Astronaut Complex, Mission Control, Research And Development, Administration
+
+   .. rust:fn:: xfer_target_body(&self) -> krpc::Result<krpc::space_center::CelestialBody>
+              set_xfer_target_body(&self, value: &krpc::space_center::CelestialBody) -> krpc::Result<()>
+
+      The celestial body the vessel is arriving at.
+
+      :Property: Can be read or written
+      :Game Scenes: Space Center, Flight, Tracking Station, Editor Vab, Editor Sph, Astronaut Complex, Mission Control, Research And Development, Administration
+
+   .. rust:fn:: remove(&self) -> krpc::Result<()>
+
+      Removes the alarm. Any further use of this object throws an exception.
+
+      :Game Scenes: Space Center, Flight, Tracking Station, Editor Vab, Editor Sph, Astronaut Complex, Mission Control, Research And Development, Administration
+
+
+      .. note::
+
+         Any further use of this object throws an exception.

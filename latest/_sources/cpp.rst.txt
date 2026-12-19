@@ -57,8 +57,11 @@ CMake 3.15 or later is required. `Download the source archive
 .. code-block:: bash
 
    cmake -B build
-   cmake --build build
-   cmake --install build
+   cmake --build build --config Release
+   cmake --install build --config Release
+
+The library builds optimized, as a Release build. ``--config Release`` selects that build with a
+multi-configuration generator such as Visual Studio, which builds Debug by default.
 
 Pass ``-DKRPC_FETCH_DEPS=ON`` when you configure, to download every dependency with FetchContent
 in place of the system packages. The options ``-DKRPC_FETCH_PROTOBUF=ON``,
@@ -71,8 +74,8 @@ configure it:
 .. code-block:: bash
 
    cmake -B build -DCMAKE_INSTALL_PREFIX=/path/to/install
-   cmake --build build
-   cmake --install build
+   cmake --build build --config Release
+   cmake --install build --config Release
 
 Compiling a Program
 -------------------
@@ -136,7 +139,7 @@ server, and connect with the matching function.
 
    A server with "Auto-accept new clients" turned off answers only once the player approves the
    connection in game. The connection fails after 5 seconds by default. Pass a ``handshake_timeout``
-   of zero to wait indefinitely for the player.
+   of ``std::nullopt`` to wait indefinitely for the player.
 
 Over TCP/IP
 ^^^^^^^^^^^
@@ -221,19 +224,19 @@ the error from loading a save that does not exist:
 
 The exception you catch depends on the error:
 
-* A standard error, such as an invalid argument, throws the matching standard exception. The
-  example catches ``std::invalid_argument``, as a missing save throws
-  :class:`~krpc::services::KRPC::ArgumentException`, an alias of it. The standard exceptions share
-  bases, so a ``catch`` of ``InvalidOperationException``, an alias of ``std::logic_error``, also
-  catches the argument and index exceptions.
+* A standard error, such as an invalid argument, throws a class of the ``KRPC`` service derived
+  from the matching standard exception. The example catches ``std::invalid_argument``, as a
+  missing save throws :class:`~krpc::services::KRPC::ArgumentException`. The standard exceptions
+  share bases, so a ``catch`` of ``std::logic_error`` also catches the argument and index
+  exceptions.
 * An error particular to a service throws a class of that service, such as
   :class:`~krpc::services::KRPC::ObjectDestroyedException`, derived from
   :class:`~krpc::ServerError`.
 * An error the client has no class for throws :class:`~krpc::ServerError`.
 * A call made once the connection has failed throws :class:`~krpc::ConnectionError`.
 
-Every error of the client's own derives :class:`~krpc::RemoteError`. A standard exception does
-not.
+Every error of the client's own derives :class:`~krpc::RemoteError`. The class of a standard
+error does not.
 
 .. _cpp-client-values:
 
@@ -284,6 +287,20 @@ itself reads normally, but a call on one of its parts throws
 :class:`~krpc::services::KRPC::ObjectNotLoadedException`. The part works again once the vessel comes
 back into range.
 
+A class can derive from a base class. ``SolarPanel`` and ``Antenna`` derive from
+``DeployablePart``, the base of the part modules that deploy, so a list can hold both. An object
+has the class it is declared as, and keeps the ids of its own class. :func:`krpc::is_a` tests for
+a derived class, and :func:`krpc::cast` converts to it:
+
+.. literalinclude:: /scripts/cpp/ClassHierarchy.cpp
+   :language: cpp
+   :start-after: [docs]
+   :end-before: [/docs]
+   :dedent:
+
+An object has the members of the bases of its class, and can be passed where a base class is
+expected.
+
 .. seealso:: :doc:`/user-guide/object-lifetime` describes how each kind of object behaves in more
              detail.
 
@@ -291,8 +308,8 @@ Calling Methods
 ---------------
 
 You call a method on an object of its class. A *static* method needs no object, and you call it on
-the class itself, passing the client as its first argument. Its ``_stream`` and ``_call`` forms
-take the client first too:
+the class itself, passing the client as its first argument. Its ``_call`` form takes the client
+first too:
 
 .. literalinclude:: /scripts/cpp/StaticMethods.cpp
 
@@ -317,15 +334,20 @@ The following does the same as above using a stream:
 
 .. literalinclude:: /scripts/cpp/Streaming2.cpp
 
-Each procedure has a function with ``_stream`` added to its name, such as ``position_stream``. It
-creates the stream from the procedure's arguments, and returns a :class:`~krpc::Stream`, whose
+Each procedure has a function with ``_call`` added to its name, such as ``position_call``. It
+takes the procedure's arguments and returns a :class:`~krpc::Call`. Its
+:func:`~krpc::Call::stream` creates the stream and returns a :class:`~krpc::Stream`, whose
 template argument is the procedure's return type. Calling the stream returns its latest value.
 
-A property is streamed the same way, with ``_stream`` added to the name of its getter:
+.. note::
+   Where a class or service has a member named ``position_call`` beside ``position``, the
+   function is ``position__call``.
+
+A property is streamed the same way, through the ``_call`` function of its getter:
 
 .. literalinclude:: /scripts/cpp/Streaming3.cpp
 
-Each call to a ``_stream`` function creates another stream. A procedure with no return value
+Each call to :func:`~krpc::Call::stream` creates another stream. A procedure with no return value
 streams as a ``Stream<void>``, which runs the call on each update for its effects. Calling it
 returns nothing, and its callbacks take no arguments.
 
@@ -414,12 +436,13 @@ altitude and speed together:
 
 .. literalinclude:: /scripts/cpp/RunFunction.cpp
 
-Each procedure has a function with ``_call`` added to its name, such as ``mean_altitude_call``. It
-returns the call as a message, for :func:`~krpc::services::KRPC::Expression::call` to embed in the
-function. A static function with ``_call_template`` added to the name, such as
-``Engine::has_fuel_call_template()``, returns the call template. It names the procedure and
-carries no arguments, for :func:`~krpc::services::KRPC::Expression::call_with_arguments` to
-supply each one, as in :ref:`server-side-functions-collections`.
+A procedure's ``_call`` function, such as ``mean_altitude_call``, returns a :class:`~krpc::Call`,
+which :func:`~krpc::services::KRPC::Expression::call` embeds in the function. A static function
+with ``_call_template`` added to the name, such as ``Engine::has_fuel_call_template()``, returns a
+:class:`~krpc::CallTemplate`. It names the procedure and carries no arguments, for
+:func:`~krpc::services::KRPC::Expression::call_with_arguments` to supply each one, as in
+:ref:`server-side-functions-collections`. Either function takes ``__``
+in place of ``_`` where a member already has its name.
 :ref:`server-side-functions-api` in the :ref:`server side functions guide
 <server-side-functions>` describes how to build functions.
 
@@ -430,26 +453,29 @@ are declared in
 Running a Function
 ^^^^^^^^^^^^^^^^^^
 
-:func:`~krpc::run` runs a function once, and returns its value. The template argument gives the
-type of the value. The server runs the whole function within one physics tick, so every value it
-reads comes from the same moment in the game. In the example, the altitude and the speed are
-consistent with each other, which two separate calls cannot guarantee.
+:func:`~krpc::run` runs a function once, and returns its value. The template argument gives the type
+of the value. The server runs the function in one game update, so every value it reads comes from
+the same moment in the game. A function that :ref:`waits <server-side-functions-waits>` spans
+several updates. In the example, the altitude and the speed are consistent with each other, which
+two separate calls cannot guarantee.
 
 Streaming a Function
 ^^^^^^^^^^^^^^^^^^^^
 
 Pass a function to :func:`~krpc::add_stream` to stream its value. The template argument gives the
-type of the value. The server evaluates the function on each update, within one physics tick. The
-following streams the vessel's altitude in kilometers:
+type of the value. The server evaluates the function once per game update. A function that
+:ref:`waits <server-side-functions-waits>` spans several updates, and the stream keeps its last
+value during a run. The following streams the vessel's altitude in kilometers:
 
 .. literalinclude:: /scripts/cpp/FunctionStream.cpp
 
 A function stream ends on an exception its function throws, just like an
 :ref:`ordinary stream <cpp-client-stream-endings>`. Unlike an ordinary stream, it also ends on
 :class:`~krpc::services::KRPC::ObjectNotLoadedException`, thrown while the game loads or when a
-vessel unloads. The server cannot pause a function partway through, and running it again would
-repeat its effects. To keep a function running through a load, catch the exception in the
-function:
+vessel unloads, and on :class:`~krpc::services::KRPC::UnsupportedSceneException`, thrown by a call
+the current game scene does not support. The server cannot pause a function partway through, and
+running it again would repeat its effects. To keep a function running through a load, catch the
+exception in the function:
 
 .. literalinclude:: /scripts/cpp/NotLoadedStream.cpp
    :language: cpp
@@ -560,7 +586,7 @@ Client API Reference
 
 .. namespace:: krpc
 
-.. function:: Connection connect(const std::string& name = "", const std::string& address = "127.0.0.1", unsigned int port = 50000, std::chrono::milliseconds timeout = std::chrono::milliseconds::zero(), std::chrono::milliseconds handshake_timeout = std::chrono::seconds(5), std::chrono::milliseconds stall_timeout = std::chrono::seconds(30))
+.. function:: Connection connect(const std::string& name = "", const std::string& address = "127.0.0.1", unsigned int port = 50000, std::optional<std::chrono::milliseconds> timeout = std::nullopt, std::optional<std::chrono::milliseconds> handshake_timeout = std::chrono::seconds(5), std::optional<std::chrono::milliseconds> stall_timeout = std::chrono::seconds(30))
 
    Connects to a kRPC server, and returns a :class:`~krpc::Connection`.
 
@@ -571,20 +597,20 @@ Client API Reference
       * **address** (*std::string*) -- The address of the server, as a host name or an IP
         address. Defaults to ``"127.0.0.1"``.
       * **port** (*unsigned int*) -- The port of the server. Defaults to 50000.
-      * **timeout** (*std::chrono::milliseconds*) -- How long to wait for the connection to open.
-        Defaults to zero, which waits indefinitely. Without a timeout, a network that drops the
-        connection attempt leaves the client waiting.
-      * **handshake_timeout** (*std::chrono::milliseconds*) -- How long to wait for the server to
-        accept the connection. Defaults to 5 seconds. Zero waits indefinitely, such as for a
-        server that asks the player to approve each connection.
-      * **stall_timeout** (*std::chrono::milliseconds*) -- How long a message from the server can
-        go without a new byte, once it has started to arrive, before the connection fails.
-        Defaults to 30 seconds. Zero waits indefinitely.
+      * **timeout** (*std::optional<std::chrono::milliseconds>*) -- How long to wait for the
+        connection to open. Defaults to ``std::nullopt``, which waits indefinitely. Without a
+        timeout, a network that drops the connection attempt leaves the client waiting.
+      * **handshake_timeout** (*std::optional<std::chrono::milliseconds>*) -- How long to wait for
+        the server to accept the connection. Defaults to 5 seconds. ``std::nullopt`` waits
+        indefinitely, such as for a server that asks the player to approve each connection.
+      * **stall_timeout** (*std::optional<std::chrono::milliseconds>*) -- How long a message from
+        the server can go without a new byte, once it has started to arrive, before the
+        connection fails. Defaults to 30 seconds. ``std::nullopt`` waits indefinitely.
 
    Throws :class:`~krpc::ConnectionError` if the connection fails or the server refuses it, and
-   ``std::invalid_argument`` for a negative handshake or stall timeout.
+   ``std::invalid_argument`` for a timeout that is not positive.
 
-.. function:: Connection connect_local(const std::string& name = "", const std::string& path = "", std::chrono::milliseconds handshake_timeout = std::chrono::seconds(5), std::chrono::milliseconds stall_timeout = std::chrono::seconds(30))
+.. function:: Connection connect_local(const std::string& name = "", const std::string& path = "", std::optional<std::chrono::milliseconds> handshake_timeout = std::chrono::seconds(5), std::optional<std::chrono::milliseconds> stall_timeout = std::chrono::seconds(30))
 
    Connects to a kRPC server on the same machine over a local socket, and returns a
    :class:`~krpc::Connection`. The server must use the local socket protocol.
@@ -599,8 +625,10 @@ Client API Reference
       * **path** (*std::string*) -- The path of the server's socket, shown in the server window in
         the game. An empty path, the default, is the path the server uses unless it was
         configured with another.
-      * **handshake_timeout** (*std::chrono::milliseconds*) -- As for :func:`~krpc::connect`.
-      * **stall_timeout** (*std::chrono::milliseconds*) -- As for :func:`~krpc::connect`.
+      * **handshake_timeout** (*std::optional<std::chrono::milliseconds>*) -- As for
+        :func:`~krpc::connect`.
+      * **stall_timeout** (*std::optional<std::chrono::milliseconds>*) -- As for
+        :func:`~krpc::connect`.
 
    Throws :class:`~krpc::ConnectionError` and ``std::invalid_argument`` as :func:`~krpc::connect`
    does.
@@ -622,11 +650,12 @@ Client API Reference
       update callbacks, and waits for a callback in progress unless called from a callback. Does nothing if the connection is already closed, or the client is not
       connected.
 
-   .. function:: void wait_for_stream_update(double timeout = -1)
+   .. function:: void wait_for_stream_update(double timeout = std::numeric_limits<double>::infinity())
 
-      Blocks until the next stream update message is processed, or the timeout elapses. A timeout
-      of zero or more is in seconds, and a negative one waits indefinitely. Hold the stream update
-      condition, with :func:`acquire_stream_update`, when calling this method.
+      Blocks until the next stream update message is processed, or the timeout elapses. The
+      timeout is in seconds, and the default waits indefinitely. Throws ``std::invalid_argument``
+      for a negative or NaN timeout. Hold the stream update condition, with
+      :func:`acquire_stream_update`, when calling this method.
 
       Returns straight away once the connection has failed. It can also return before an update,
       so check for the change you are waiting for.
@@ -661,11 +690,12 @@ Client API Reference
 
 .. class:: template <typename T> RemoteObject
 
-   The base class of remote objects. Two objects compare equal with ``==`` when they identify
-   the same thing in the game. ``<`` and the other comparisons order objects by their
-   identifiers, and ``<<`` writes an object's class name and identifier to a stream. A
-   default-constructed object identifies nothing. A call through it, or with it as an argument,
-   throws ``std::invalid_argument``.
+   The base class of remote objects, with ``T`` the root class of the object's class hierarchy.
+   Two objects compare equal with ``==`` when they identify the same thing in the game, and
+   comparing objects of two hierarchies does not compile. ``<`` and the other comparisons order
+   objects by their identifiers, and ``<<`` writes the name of an object's own class and its
+   identifier to a stream. A default-constructed object identifies nothing. A call through it, or
+   with it as an argument, throws ``std::invalid_argument``.
 
 .. function:: template <typename T> uint64_t get_object_id(const RemoteObject<T>& object)
 
@@ -673,9 +703,41 @@ Client API Reference
    :func:`~krpc::services::KRPC::Expression::constant_object`. Throws ``std::invalid_argument`` for
    a default-constructed object.
 
+.. function:: template <typename U, typename V> bool is_a(const V& object)
+
+   Whether an object is an object of the class ``U``, or of a class derived from it. An object
+   returned as its base class keeps its own class, which this tests. Gives false for a
+   default-constructed object.
+
+.. function:: template <typename U, typename V> U cast(const V& object)
+
+   The object as an object of the class ``U``, such as a ``Circle`` returned as a ``Shape``.
+   Throws ``std::bad_cast`` if :func:`is_a` gives false. A default-constructed object casts to a
+   default-constructed ``U``.
+
+.. class:: Procedure
+
+   A call of a remote procedure, as a :class:`Call` or a :class:`CallTemplate`, which
+   :func:`~krpc::services::KRPC::Expression::call` and
+   :func:`~krpc::services::KRPC::Expression::call_with_arguments` take.
+
+.. class:: template <typename T> Call
+
+   A call of a remote procedure that returns a ``T``, with its arguments, returned by a
+   procedure's ``_call`` function. Derives :class:`Procedure`.
+
+   .. function:: Stream<T> stream() const
+
+      Create a stream of the call. See :ref:`cpp-client-streams`.
+
+.. class:: CallTemplate
+
+   A call of a remote procedure with no arguments, returned by a procedure's ``_call_template``
+   function. Derives :class:`Procedure`.
+
 .. class:: template <typename T> Stream
 
-   A stream, created by a procedure's ``_stream`` function. See :ref:`cpp-client-streams`. A
+   A stream, created by :func:`Call::stream`. See :ref:`cpp-client-streams`. A
    ``Stream<void>`` is a stream of a call or function with no value. It runs on each update for
    its effects, and the server sends one update, after the first run.
 
@@ -762,9 +824,10 @@ Client API Reference
 
 .. function:: template <typename T = void, typename... Args> T run(const services::KRPC::Expression& function, const Args&... args)
 
-   Runs a server side function within a single physics tick, and returns its value. With the
-   ``void`` template type, the function is run for its effects. The arguments are passed to the
-   function's parameters, with ``std::nullopt`` or ``nullptr`` for a null.
+   Runs a server side function in one game update, and returns its value. A function that waits
+   spans several updates. With the ``void`` template type, the function is run for its effects. The
+   arguments are passed to the function's parameters, with ``std::nullopt`` or ``nullptr`` for a
+   null.
 
    A number converts to a ``double`` parameter, and an integer or a ``float`` to a ``float``
    parameter, as C++ converts it implicitly, which can round. An integer converts to a signed

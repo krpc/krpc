@@ -1,0 +1,36 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::docking_camera
+
+Camera
+======
+
+
+.. rust:struct:: Camera
+
+   A camera from Docking Camera (KURS), on an onboard camera part or a docking port.
+
+   | Base class: :rust:struct:`~krpc::space_center::Module`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::space_center::Module`: :rust:fn:`name <krpc::space_center::Module::name>`, :rust:fn:`part <krpc::space_center::Module::part>`, :rust:fn:`config <krpc::space_center::Module::config>`, :rust:fn:`field_list <krpc::space_center::Module::field_list>`, :rust:fn:`event_list <krpc::space_center::Module::event_list>`, :rust:fn:`action_list <krpc::space_center::Module::action_list>`
+
+   .. rust:fn:: image(&self, format: Option<krpc::std_lib::ImageFormat>, quality: Option<i32>) -> krpc::Result<Vec<u8>>
+
+      The image from the camera, 256 by 256 pixels.
+      Throws an exception if the camera is off or not started.
+
+      :param format: The format of the image. Defaults to ``krpc::std_lib::ImageFormat::Png``, which ``None`` passes.
+      :param quality: The quality of a JPEG image, from 1 to 100. Defaults to ``75``, which ``None`` passes.
+      :returns: The image data.
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The camera is switched on by setting the ``IsEnabled`` field of its
+         ``PartCameraModule`` or ``DockingCameraModule`` to ``true``, which also opens
+         the camera window.

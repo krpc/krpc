@@ -1,0 +1,19 @@
+.. default-domain:: cs
+.. highlight:: csharp
+.. namespace:: KRPC.Client.Services.MechJeb
+
+ComputerModule
+==============
+
+
+.. class:: ComputerModule
+
+   The base class of the MechJeb modules that a client can enable and disable.
+
+   | Derived classes: :type:`AircraftAutopilot`, :type:`AscentGuidance`, :type:`Autostaging`, :type:`DockingAutopilot`, :type:`LandingGuidance`, :type:`RendezvousAutopilot`
+
+   .. property:: bool Enabled { get; set; }
+
+      Whether the module is enabled.
+
+      :Game Scenes: Flight

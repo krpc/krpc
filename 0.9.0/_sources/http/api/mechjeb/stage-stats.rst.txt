@@ -1,0 +1,118 @@
+.. default-domain:: http
+.. highlight:: json
+
+
+StageStats
+==========
+
+
+.. _http-MechJeb.StageStats:
+
+.. rubric:: StageStats
+
+The stages of the vessel, from MechJeb's fuel flow simulation.
+
+.. note::
+
+   Each list is in ascending stage order, so the last segment is the next to burn. The two
+   lists can split a stage differently.
+
+
+Passed and returned as an object with these fields:
+
+
+``ut`` (``double``)
+   The universal time the simulation started at, in seconds.
+
+
+``vacuum`` (``list<MechJeb.StageSegment>``)
+   The segments in a vacuum.
+
+
+``atmosphere`` (``list<MechJeb.StageSegment>``)
+   The segments in the atmosphere that MechJeb's delta-v window sets, by default that
+   at the vessel's altitude.
+
+
+
+StageSegment
+------------
+
+
+.. _http-MechJeb.StageSegment:
+
+.. rubric:: StageSegment
+
+A segment of a stage, over which the same engines burn.
+
+.. note::
+
+   MechJeb splits a stage where its thrust changes, such as when some of its engines run
+   out of fuel.
+
+
+Passed and returned as an object with these fields:
+
+
+``stage`` (``int32``)
+   The number of the stage the segment is part of.
+
+
+``start_time`` (``double``)
+   The total burn time of the segments before this one, in seconds.
+
+
+``burn_time`` (``double``)
+   The burn time of the segment at full throttle, in seconds.
+
+
+``delta_v`` (``double``)
+   The delta-v of the segment, in :math:`\mathrm{m/s}`.
+
+
+``specific_impulse`` (``double``)
+   The specific impulse of the segment, in seconds.
+
+
+``thrust`` (``double``)
+   The thrust of the segment at full throttle, in Newtons.
+
+
+``spool_up_time`` (``double``)
+   The time the engines take to reach full thrust, in seconds.
+
+
+``start_mass`` (``double``)
+   The mass of the vessel at the start of the segment, in kilograms.
+
+
+``end_mass`` (``double``)
+   The mass of the vessel at the end of the segment, in kilograms.
+
+
+``staged_mass`` (``double``)
+   The mass the vessel drops just before the segment, in kilograms.
+
+
+``rcs_start_delta_v`` (``double``)
+   The RCS delta-v at the start of the segment, in :math:`\mathrm{m/s}`.
+
+
+``rcs_end_delta_v`` (``double``)
+   The RCS delta-v at the end of the segment, in :math:`\mathrm{m/s}`.
+
+
+``rcs_specific_impulse`` (``double``)
+   The specific impulse of the RCS thrusters, in seconds.
+
+
+``rcs_thrust`` (``double``)
+   The thrust of the RCS thrusters, in Newtons.
+
+
+``rcs_burn_time`` (``double``)
+   The burn time of the RCS thrusters, in seconds.
+
+
+``rcs_propellant_mass`` (``double``)
+   The mass of the propellant available to the RCS thrusters, in kilograms.

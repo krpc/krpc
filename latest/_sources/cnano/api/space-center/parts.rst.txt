@@ -59,7 +59,7 @@ Parts
          give it one either. Assign this property to choose the control point, which is
          equivalent to "Control From Here" in game.
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Parts_WithName(krpc_connection_t connection, krpc_list_object_t * returnValue, krpc_SpaceCenter_Parts_t instance, const char * name)
+   .. function:: krpc_error_t krpc_SpaceCenter_Parts_WithName(krpc_connection_t connection, krpc_list_object_t * returnValue, krpc_SpaceCenter_Parts_t instance, krpc_string_t name)
 
       A list of parts whose :func:`krpc_SpaceCenter_Part_Name` is *name*.
 
@@ -69,7 +69,7 @@ Parts
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Parts_WithTitle(krpc_connection_t connection, krpc_list_object_t * returnValue, krpc_SpaceCenter_Parts_t instance, const char * title)
+   .. function:: krpc_error_t krpc_SpaceCenter_Parts_WithTitle(krpc_connection_t connection, krpc_list_object_t * returnValue, krpc_SpaceCenter_Parts_t instance, krpc_string_t title)
 
       A list of all parts whose :func:`krpc_SpaceCenter_Part_Title` is *title*.
 
@@ -79,7 +79,7 @@ Parts
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Parts_WithTag(krpc_connection_t connection, krpc_list_object_t * returnValue, krpc_SpaceCenter_Parts_t instance, const char * tag)
+   .. function:: krpc_error_t krpc_SpaceCenter_Parts_WithTag(krpc_connection_t connection, krpc_list_object_t * returnValue, krpc_SpaceCenter_Parts_t instance, krpc_string_t tag)
 
       A list of all parts whose :func:`krpc_SpaceCenter_Part_Tag` is *tag*.
 
@@ -89,7 +89,7 @@ Parts
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Parts_WithModule(krpc_connection_t connection, krpc_list_object_t * returnValue, krpc_SpaceCenter_Parts_t instance, const char * moduleName)
+   .. function:: krpc_error_t krpc_SpaceCenter_Parts_WithModule(krpc_connection_t connection, krpc_list_object_t * returnValue, krpc_SpaceCenter_Parts_t instance, krpc_string_t moduleName)
 
       A list of all parts that contain a :type:`krpc_SpaceCenter_Module_t` whose
       :func:`krpc_SpaceCenter_Module_Name` is *moduleName*.
@@ -100,7 +100,7 @@ Parts
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Parts_ModulesWithName(krpc_connection_t connection, krpc_list_object_t * returnValue, krpc_SpaceCenter_Parts_t instance, const char * moduleName)
+   .. function:: krpc_error_t krpc_SpaceCenter_Parts_ModulesWithName(krpc_connection_t connection, krpc_list_object_t * returnValue, krpc_SpaceCenter_Parts_t instance, krpc_string_t moduleName)
 
       A list of modules (combined across all parts in the vessel) whose
       :func:`krpc_SpaceCenter_Module_Name` is *moduleName*.
@@ -300,7 +300,7 @@ Part
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Part_Name(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_Part_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_Part_Name(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_Part_t instance)
 
       Internal name of the part, as used in
       `part cfg files <https://wiki.kerbalspaceprogram.com/wiki/CFG_File_Documentation>`_.
@@ -308,7 +308,7 @@ Part
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Part_Title(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_Part_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_Part_Title(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_Part_t instance)
 
       Title of the part, as shown when the part is right clicked in-game. For example "Mk1-2 Command Pod".
 
@@ -324,20 +324,21 @@ Part
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Part_Tag(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_Part_t instance)
-   .. function:: krpc_error_t krpc_SpaceCenter_Part_set_Tag(krpc_connection_t connection, krpc_SpaceCenter_Part_t instance, const char * value)
+   .. function:: krpc_error_t krpc_SpaceCenter_Part_Tag(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_Part_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_Part_set_Tag(krpc_connection_t connection, krpc_SpaceCenter_Part_t instance, krpc_string_t value)
 
       The name tag for the part. Can be set to a custom string using the
       in-game user interface. Throws an exception if no name tag part module is installed.
 
    
+      :Requires: |mod KSPCommunityPartModules| or |mod kOS|
 
       .. note::
 
-         Requires KSPCommunityPartModules 0.5 or later, or kOS, which share one name tag.
+         KSPCommunityPartModules must be version 0.5 or later. It shares the name tag with kOS.
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Part_FlagURL(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_Part_t instance)
-   .. function:: krpc_error_t krpc_SpaceCenter_Part_set_FlagURL(krpc_connection_t connection, krpc_SpaceCenter_Part_t instance, const char * value)
+   .. function:: krpc_error_t krpc_SpaceCenter_Part_FlagURL(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_Part_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_Part_set_FlagURL(krpc_connection_t connection, krpc_SpaceCenter_Part_t instance, krpc_string_t value)
 
       The asset URL for the part's flag.
 
@@ -474,8 +475,7 @@ Part
 
       The volume of water the part displaces when fully submerged, in :math:`\mathrm{m^{3}}`.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -485,7 +485,7 @@ Part
 
       The multiplier applied to the buoyant force on the part. One for most parts.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Part_BuoyantForceAt(krpc_connection_t connection, double * returnValue, krpc_SpaceCenter_Part_t instance, double density, double gravity)
 
@@ -497,8 +497,7 @@ Part
        * **density** -- The density of the fluid, in :math:`\mathrm{kg/m^{3}}`.
        * **gravity** -- The acceleration due to gravity, in :math:`\mathrm{m/s^{2}}`.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -582,8 +581,7 @@ Part
 
       The multiplier applied to the angular drag on the part while it is submerged.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -600,8 +598,7 @@ Part
 
       The breaking force of the part's attachments, in :math:`\mathrm{kN}`.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -612,8 +609,7 @@ Part
 
       The breaking torque of the part's attachments, in :math:`\mathrm{kN \cdot m}`.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -872,6 +868,11 @@ Part
 
    
 
+      .. note::
+
+         A module that a service exposes as a class of its own, such as ``ScanSat.Scanner``,
+         is returned as that class.
+
    .. function:: krpc_error_t krpc_SpaceCenter_Part_Antenna(krpc_connection_t connection, krpc_SpaceCenter_Antenna_t * returnValue, krpc_SpaceCenter_Part_t instance)
 
       An :func:`krpc_SpaceCenter_Part_Antenna` if the part is an antenna, otherwise ``nullptr``.
@@ -1072,8 +1073,7 @@ Part
        * **referenceFrame** -- The reference frame that the returned position vector is in.
 
       :returns: The position as a vector.
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -1091,7 +1091,7 @@ Part
        * **referenceFrame** -- The reference frame that the returned position vector is in.
 
       :returns: The position as a vector.
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Part_BoundingBox(krpc_connection_t connection, krpc_SpaceCenter_BoundingBox_t * returnValue, krpc_SpaceCenter_Part_t instance, krpc_SpaceCenter_ReferenceFrame_t referenceFrame)
 
@@ -1102,8 +1102,7 @@ Part
        * **referenceFrame** -- The reference frame that the returned position vectors are in.
 
       :returns: The positions of the minimum and maximum vertices of the box.
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -1121,7 +1120,7 @@ Part
        * **referenceFrame** -- The reference frame that the returned direction is in.
 
       :returns: The direction as a unit vector.
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Part_Velocity(krpc_connection_t connection, krpc_tuple_double_double_double_t * returnValue, krpc_SpaceCenter_Part_t instance, krpc_SpaceCenter_ReferenceFrame_t referenceFrame)
 
@@ -1143,7 +1142,7 @@ Part
        * **referenceFrame** -- The reference frame that the returned rotation is in.
 
       :returns: The rotation as a quaternion of the form ``(x, y, z, w)``.
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Part_Lift(krpc_connection_t connection, krpc_tuple_double_double_double_t * returnValue, krpc_SpaceCenter_Part_t instance, krpc_SpaceCenter_ReferenceFrame_t referenceFrame)
 
@@ -1188,8 +1187,7 @@ Part
        * **referenceFrame** -- The reference frame that the returned position vector is in.
 
       :returns: The position as a vector.
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -1206,7 +1204,7 @@ Part
        * **referenceFrame** -- The reference frame that the returned position vector is in.
 
       :returns: The position as a vector.
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Part_BuoyantForce(krpc_connection_t connection, krpc_tuple_double_double_double_t * returnValue, krpc_SpaceCenter_Part_t instance, krpc_SpaceCenter_ReferenceFrame_t referenceFrame)
 
@@ -1231,7 +1229,7 @@ Part
       The moment of inertia of the part in :math:`\mathrm{kg \cdot m^{2}}` around its center of mass
       in the parts center of mass reference frame (:func:`krpc_SpaceCenter_Part_CenterOfMassReferenceFrame`).
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Part_InertiaTensor(krpc_connection_t connection, krpc_list_double_t * returnValue, krpc_SpaceCenter_Part_t instance)
 
@@ -1239,7 +1237,7 @@ Part
       mass reference frame (:func:`krpc_SpaceCenter_Part_CenterOfMassReferenceFrame`).
       Returns the 3x3 matrix as a list of elements, in row-major order.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Part_ReferenceFrame(krpc_connection_t connection, krpc_SpaceCenter_ReferenceFrame_t * returnValue, krpc_SpaceCenter_Part_t instance)
 
@@ -1251,8 +1249,7 @@ Part
       * The axes rotate with the part.
       * The x, y and z axis directions depend on the design of the part.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -1275,53 +1272,13 @@ Part
       * The axes rotate with the part.
       * The x, y and z axis directions depend on the design of the part.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
          For docking port parts, this reference frame is not necessarily equivalent to the
          reference frame for the docking port, returned by
          :func:`krpc_SpaceCenter_DockingPort_ReferenceFrame`.
-
-   .. function:: krpc_error_t krpc_SpaceCenter_Part_AddForce(krpc_connection_t connection, krpc_SpaceCenter_Force_t * returnValue, krpc_SpaceCenter_Part_t instance, const krpc_tuple_double_double_double_t * force, const krpc_tuple_double_double_double_t * position, krpc_SpaceCenter_ReferenceFrame_t referenceFrame)
-
-      .. warning:: Deprecated. Use ``Debug.AddForce`` instead.
-
-      Exert a constant force on the part, acting at the given position.
-
-      :Parameters:
-
-       * **force** -- A vector pointing in the direction that the force acts, with its magnitude equal to the strength of the force in Newtons.
-       * **position** -- The position at which the force acts, as a vector.
-       * **referenceFrame** -- The reference frame that the force and position are in.
-
-      :returns: An object that can be used to remove or modify the force.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The force is removed when the client that added it disconnects.
-
-   .. function:: krpc_error_t krpc_SpaceCenter_Part_InstantaneousForce(krpc_connection_t connection, krpc_SpaceCenter_Part_t instance, const krpc_tuple_double_double_double_t * force, const krpc_tuple_double_double_double_t * position, krpc_SpaceCenter_ReferenceFrame_t referenceFrame)
-
-      .. warning:: Deprecated. Use ``Debug.InstantaneousForce`` instead.
-
-      Exert an instantaneous force on the part, acting at the given position.
-
-      :Parameters:
-
-       * **force** -- A vector pointing in the direction that the force acts, with its magnitude equal to the strength of the force in Newtons.
-       * **position** -- The position at which the force acts, as a vector.
-       * **referenceFrame** -- The reference frame that the force and position are in.
-
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The force is applied instantaneously in a single physics update.
 
    .. function:: krpc_error_t krpc_SpaceCenter_Part_set_Glow(krpc_connection_t connection, krpc_SpaceCenter_Part_t instance, bool value)
 
@@ -1349,10 +1306,7 @@ Part
       not a RealFuels fuel tank (see :func:`krpc_SpaceCenter_Part_HasRealFuelsTank`).
 
    
-
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
    .. function:: krpc_error_t krpc_SpaceCenter_Part_BoiloffRate(krpc_connection_t connection, double * returnValue, krpc_SpaceCenter_Part_t instance)
 
@@ -1360,15 +1314,13 @@ Part
       second of in-game time, measured over the last update RealFuels computed it in.
       The contents keep boiling off under time warp, where that update covers a much
       longer span of in-game time than a physics frame does. The rate is zero for a
-      tank holding nothing cryogenic, for one still being fed by a launch clamp, whose
-      temperature RealFuels holds down instead, and in the editor. Throws an exception
+      tank holding nothing cryogenic, and for one still being fed by a launch clamp, whose
+      temperature RealFuels holds down instead. Throws an exception
       if the part is not a RealFuels fuel tank (see :func:`krpc_SpaceCenter_Part_HasRealFuelsTank`).
 
-   
+      :Game Scenes: Flight
 
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
 
 
@@ -1484,11 +1436,13 @@ Module
    For example, an engine has a "ModuleEngines" part module that contains all the
    functionality of an engine.
 
+   | Derived classes: :type:`krpc_DockingCamera_Camera_t`, :type:`krpc_RemoteTech_Antenna_t`, :type:`krpc_ScanSat_Scanner_t`
+
    .. macro:: KRPC_CLASS_SPACECENTER_MODULE
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Module_Name(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_Module_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_Module_Name(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_Module_t instance)
 
       Name of the PartModule. For example, "ModuleEngines".
 
@@ -1542,6 +1496,7 @@ Module
    .. note::
 
       Setting a field runs the callbacks that the right-click menu of the part runs.
+      Setting a field in flight throws an exception if the menu changes it only in the editor.
 
    .. macro:: KRPC_CLASS_SPACECENTER_PARTFIELD
 
@@ -1553,14 +1508,14 @@ Module
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_PartField_Name(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_PartField_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_PartField_Name(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_PartField_t instance)
 
       The identifier of the field. This is stable and does not change between game versions,
       unlike :func:`krpc_SpaceCenter_PartField_GuiName`.
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_PartField_GuiName(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_PartField_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_PartField_GuiName(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_PartField_t instance)
 
       The name of the field, as displayed in the right-click menu of the part. This may be
       empty for fields that are not visible in the menu.
@@ -1580,8 +1535,8 @@ Module
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_PartField_Value(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_PartField_t instance)
-   .. function:: krpc_error_t krpc_SpaceCenter_PartField_set_Value(krpc_connection_t connection, krpc_SpaceCenter_PartField_t instance, const char * value)
+   .. function:: krpc_error_t krpc_SpaceCenter_PartField_Value(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_PartField_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_PartField_set_Value(krpc_connection_t connection, krpc_SpaceCenter_PartField_t instance, krpc_string_t value)
 
       The value of the field, as a string. This works for fields of any type, and returns the
       same string that is shown in the right-click menu of the part.
@@ -1713,14 +1668,14 @@ Module
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_PartEvent_Name(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_PartEvent_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_PartEvent_Name(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_PartEvent_t instance)
 
       The identifier of the event. This is stable and does not change between game versions,
       unlike :func:`krpc_SpaceCenter_PartEvent_GuiName`.
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_PartEvent_GuiName(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_PartEvent_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_PartEvent_GuiName(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_PartEvent_t instance)
 
       The name of the event, as displayed in the right-click menu of the part.
 
@@ -1763,14 +1718,14 @@ Module
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_PartAction_Name(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_PartAction_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_PartAction_Name(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_PartAction_t instance)
 
       The identifier of the action. This is stable and does not change between game versions,
       unlike :func:`krpc_SpaceCenter_PartAction_GuiName`.
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_PartAction_GuiName(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_PartAction_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_PartAction_GuiName(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_PartAction_t instance)
 
       The name of the action, as displayed in the in-game editor.
 
@@ -1800,7 +1755,7 @@ Config Node
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_SpaceCenter_ConfigNode_Name(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_ConfigNode_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_ConfigNode_Name(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_ConfigNode_t instance)
 
       The name of the configuration node. For example "MODULE".
 
@@ -1817,7 +1772,7 @@ Config Node
          If a name appears more than once, only the first value is included. Use
          :func:`krpc_SpaceCenter_ConfigNode_FindValues` to get all of the values with a given name.
 
-   .. function:: krpc_error_t krpc_SpaceCenter_ConfigNode_HasValue(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_ConfigNode_t instance, const char * name)
+   .. function:: krpc_error_t krpc_SpaceCenter_ConfigNode_HasValue(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_ConfigNode_t instance, krpc_string_t name)
 
       Returns ``true`` if the node has a value with the given name.
 
@@ -1827,7 +1782,7 @@ Config Node
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_ConfigNode_GetValue(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_ConfigNode_t instance, const char * name)
+   .. function:: krpc_error_t krpc_SpaceCenter_ConfigNode_GetValue(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_ConfigNode_t instance, krpc_string_t name)
 
       Returns the value with the given name. If there is more than one value with
       the given name, the first is returned. Throws an exception if there is no
@@ -1839,7 +1794,7 @@ Config Node
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_ConfigNode_FindValues(krpc_connection_t connection, krpc_list_string_t * returnValue, krpc_SpaceCenter_ConfigNode_t instance, const char * name)
+   .. function:: krpc_error_t krpc_SpaceCenter_ConfigNode_FindValues(krpc_connection_t connection, krpc_list_string_t * returnValue, krpc_SpaceCenter_ConfigNode_t instance, krpc_string_t name)
 
       Returns all of the values with the given name, as a list.
 
@@ -1855,7 +1810,7 @@ Config Node
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_ConfigNode_HasNode(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_ConfigNode_t instance, const char * name)
+   .. function:: krpc_error_t krpc_SpaceCenter_ConfigNode_HasNode(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_ConfigNode_t instance, krpc_string_t name)
 
       Returns ``true`` if the node has a child node with the given name.
 
@@ -1865,7 +1820,7 @@ Config Node
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_ConfigNode_GetNode(krpc_connection_t connection, krpc_SpaceCenter_ConfigNode_t * returnValue, krpc_SpaceCenter_ConfigNode_t instance, const char * name)
+   .. function:: krpc_error_t krpc_SpaceCenter_ConfigNode_GetNode(krpc_connection_t connection, krpc_SpaceCenter_ConfigNode_t * returnValue, krpc_SpaceCenter_ConfigNode_t instance, krpc_string_t name)
 
       Returns the child node with the given name. If there is more than one child
       node with the given name, the first is returned. Throws an exception if there
@@ -1877,7 +1832,7 @@ Config Node
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_ConfigNode_FindNodes(krpc_connection_t connection, krpc_list_object_t * returnValue, krpc_SpaceCenter_ConfigNode_t instance, const char * name)
+   .. function:: krpc_error_t krpc_SpaceCenter_ConfigNode_FindNodes(krpc_connection_t connection, krpc_list_object_t * returnValue, krpc_SpaceCenter_ConfigNode_t instance, krpc_string_t name)
 
       Returns all of the child nodes with the given name, as a list.
 
@@ -1908,40 +1863,54 @@ Antenna
 
    An antenna. Obtained by calling :func:`krpc_SpaceCenter_Part_Antenna`.
 
+   | Base class: :type:`krpc_SpaceCenter_DeployablePart_t`
+
    .. macro:: KRPC_CLASS_SPACECENTER_ANTENNA
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_Part(krpc_connection_t connection, krpc_SpaceCenter_Part_t * returnValue, krpc_SpaceCenter_Antenna_t instance)
 
-      The part object for this antenna.
+      The part object for this deployable part.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      Inherited from :func:`krpc_SpaceCenter_DeployablePart_Part`.
+
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_State(krpc_connection_t connection, krpc_SpaceCenter_DeployableState_t * returnValue, krpc_SpaceCenter_Antenna_t instance)
 
-      The current state of the antenna.
+      The current state of the part.
 
-      :Game Scenes: Flight
+      Inherited from :func:`krpc_SpaceCenter_DeployablePart_State`.
+
+   
+
+      .. note::
+
+         A part that is not deployable is :macro:`KRPC_SPACECENTER_DEPLOYABLESTATE_DEPLOYED` unless it is
+         broken.
 
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_Deployable(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Antenna_t instance)
 
-      Whether the antenna is deployable.
+      Whether the part is deployable.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      Inherited from :func:`krpc_SpaceCenter_DeployablePart_Deployable`.
+
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_Deployed(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Antenna_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_set_Deployed(krpc_connection_t connection, krpc_SpaceCenter_Antenna_t instance, bool value)
 
-      Whether the antenna is deployed.
+      Whether the part is fully deployed.
 
-      :Game Scenes: Flight
+      Inherited from :func:`krpc_SpaceCenter_DeployablePart_Deployed`.
 
+   
 
       .. note::
 
-         Fixed antennas are always deployed.
-         Throws :macro:`KRPC_EXCEPTION_KRPC_INVALIDOPERATIONEXCEPTION` if set on a fixed antenna.
+         A part that is not deployable is deployed unless it is broken.
+         Throws :macro:`KRPC_EXCEPTION_KRPC_INVALIDOPERATIONEXCEPTION` if set on a part that is not deployable.
 
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_CanTransmit(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Antenna_t instance)
 
@@ -1974,8 +1943,7 @@ Antenna
 
       The power of the antenna.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -1986,8 +1954,7 @@ Antenna
       Whether the antenna can be combined with other antennae on the vessel
       to boost the power.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -1997,8 +1964,7 @@ Antenna
 
       Exponent used to calculate the combined power of multiple antennae on a vessel.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -2008,30 +1974,41 @@ Antenna
 
       Interval between sending packets in seconds.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
+
+      .. note::
+
+         RealAntennas sets it from the antenna's link in flight. In the editor it is the
+         stock configuration.
 
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_PacketSize(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Antenna_t instance)
 
       Amount of data sent per packet in Mits.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
+
+      .. note::
+
+         RealAntennas sets it from the antenna's link in flight. In the editor it is the
+         stock configuration.
 
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_PacketResourceCost(krpc_connection_t connection, double * returnValue, krpc_SpaceCenter_Antenna_t instance)
 
       Units of electric charge consumed per packet sent.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
+
+      .. note::
+
+         RealAntennas sets it from the antenna's link in flight. In the editor it is the
+         stock configuration.
 
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_Gain(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Antenna_t instance)
 
       The gain of the antenna, in :math:`\mathrm{dBi}`.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-
-      .. note::
-
-         Requires RealAntennas.
+   
+      :Requires: |mod RealAntennas|
 
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_TransmitPower(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Antenna_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_set_TransmitPower(krpc_connection_t connection, krpc_SpaceCenter_Antenna_t instance, float value)
@@ -2039,23 +2016,15 @@ Antenna
       Returns the transmit power of the antenna, in :math:`\mathrm{dBm}`, and sets it in the editor.
       Throws an exception if set in flight, or outside zero to :func:`krpc_SpaceCenter_Antenna_MaxTransmitPower`.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-
-      .. note::
-
-         Requires RealAntennas.
+   
+      :Requires: |mod RealAntennas|
 
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_MaxTransmitPower(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Antenna_t instance)
 
       The largest transmit power the antenna can be set to, in :math:`\mathrm{dBm}`.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-
-      .. note::
-
-         Requires RealAntennas.
+   
+      :Requires: |mod RealAntennas|
 
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_TechLevel(krpc_connection_t connection, int32_t * returnValue, krpc_SpaceCenter_Antenna_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_set_TechLevel(krpc_connection_t connection, krpc_SpaceCenter_Antenna_t instance, int32_t value)
@@ -2063,90 +2032,58 @@ Antenna
       Returns the tech level of the antenna, and sets it in the editor. Throws an
       exception if set in flight, or outside zero to :func:`krpc_SpaceCenter_Antenna_MaxTechLevel`.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-
-      .. note::
-
-         Requires RealAntennas.
+   
+      :Requires: |mod RealAntennas|
 
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_MaxTechLevel(krpc_connection_t connection, int32_t * returnValue, krpc_SpaceCenter_Antenna_t instance)
 
       The highest tech level the antenna can be set to.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
+      :Requires: |mod RealAntennas|
 
-
-      .. note::
-
-         Requires RealAntennas.
-
-   .. function:: krpc_error_t krpc_SpaceCenter_Antenna_Band(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_Antenna_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_Antenna_Band(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_Antenna_t instance)
 
       The name of the radio frequency band the antenna uses, e.g. ``"S"``.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-
-      .. note::
-
-         Requires RealAntennas.
+   
+      :Requires: |mod RealAntennas|
 
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_Frequency(krpc_connection_t connection, double * returnValue, krpc_SpaceCenter_Antenna_t instance)
 
       The frequency of the antenna's band, in Hz.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-
-      .. note::
-
-         Requires RealAntennas.
+   
+      :Requires: |mod RealAntennas|
 
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_DataRate(krpc_connection_t connection, double * returnValue, krpc_SpaceCenter_Antenna_t instance)
 
       The highest data rate the antenna supports, in bits per second.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-
-      .. note::
-
-         Requires RealAntennas.
+   
+      :Requires: |mod RealAntennas|
 
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_Beamwidth(krpc_connection_t connection, double * returnValue, krpc_SpaceCenter_Antenna_t instance)
 
       The half-power beamwidth of the antenna, in degrees.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-
-      .. note::
-
-         Requires RealAntennas.
+   
+      :Requires: |mod RealAntennas|
 
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_IdlePowerDraw(krpc_connection_t connection, double * returnValue, krpc_SpaceCenter_Antenna_t instance)
 
       The power the antenna draws while idle, in watts.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-
-      .. note::
-
-         Requires RealAntennas.
+   
+      :Requires: |mod RealAntennas|
 
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_ActivePowerDraw(krpc_connection_t connection, double * returnValue, krpc_SpaceCenter_Antenna_t instance)
 
       The power the antenna draws while transmitting, in watts. This includes
       :func:`krpc_SpaceCenter_Antenna_IdlePowerDraw`.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-
-      .. note::
-
-         Requires RealAntennas.
+   
+      :Requires: |mod RealAntennas|
 
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_Enabled(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Antenna_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_set_Enabled(krpc_connection_t connection, krpc_SpaceCenter_Antenna_t instance, bool value)
@@ -2154,12 +2091,12 @@ Antenna
       Returns whether the antenna is enabled, and sets it in the editor. Throws an
       exception if set in flight.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
+      :Requires: |mod RealAntennas|
 
       .. note::
 
-         Requires RealAntennas. A disabled antenna does not communicate and draws no power.
+         A disabled antenna does not communicate and draws no power.
 
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_DisablePermanently(krpc_connection_t connection, krpc_SpaceCenter_Antenna_t instance)
 
@@ -2168,22 +2105,15 @@ Antenna
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_CanTarget(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Antenna_t instance)
 
       Whether the antenna can be pointed at a target. Omnidirectional antennas
       cannot.
 
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         Requires RealAntennas.
+   
+      :Requires: |mod RealAntennas|
 
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_TargetMode(krpc_connection_t connection, krpc_SpaceCenter_AntennaTargetMode_t * returnValue, krpc_SpaceCenter_Antenna_t instance)
 
@@ -2191,10 +2121,7 @@ Antenna
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_TargetVessel(krpc_connection_t connection, krpc_SpaceCenter_Vessel_t * returnValue, krpc_SpaceCenter_Antenna_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_set_TargetVessel(krpc_connection_t connection, krpc_SpaceCenter_Antenna_t instance, krpc_SpaceCenter_Vessel_t value)
@@ -2203,12 +2130,7 @@ Antenna
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealAntennas. ``nullptr`` if the antenna does not point at a vessel. Throws an
-         exception if set to ``nullptr``, or if the antenna cannot be pointed
-         (see :func:`krpc_SpaceCenter_Antenna_CanTarget`).
+      :Requires: |mod RealAntennas|
 
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_TargetBody(krpc_connection_t connection, krpc_SpaceCenter_CelestialBody_t * returnValue, krpc_SpaceCenter_Antenna_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_set_TargetBody(krpc_connection_t connection, krpc_SpaceCenter_Antenna_t instance, krpc_SpaceCenter_CelestialBody_t value)
@@ -2217,12 +2139,13 @@ Antenna
 
       :Game Scenes: Flight
 
+      :Requires: |mod RealAntennas|
 
       .. note::
 
-         Requires RealAntennas. Also the body of a position the antenna points at, or
-         ``nullptr`` if it points at neither. Throws an exception if set to ``nullptr``, or if
-         the antenna cannot be pointed (see :func:`krpc_SpaceCenter_Antenna_CanTarget`).
+         Also the body of a position the antenna points at, or ``nullptr`` if it points at
+         neither. Throws an exception if set to ``nullptr``, or if the antenna cannot be pointed
+         (see :func:`krpc_SpaceCenter_Antenna_CanTarget`).
 
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_TargetDirection(krpc_connection_t connection, krpc_tuple_double_double_double_t * returnValue, krpc_SpaceCenter_Antenna_t instance, krpc_SpaceCenter_ReferenceFrame_t referenceFrame)
 
@@ -2236,10 +2159,7 @@ Antenna
       :returns: The direction as a unit vector.
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_SetTargetPosition(krpc_connection_t connection, krpc_SpaceCenter_Antenna_t instance, krpc_SpaceCenter_CelestialBody_t body, double latitude, double longitude, double altitude)
 
@@ -2254,11 +2174,11 @@ Antenna
 
       :Game Scenes: Flight
 
+      :Requires: |mod RealAntennas|
 
       .. note::
 
-         Requires RealAntennas. Throws an exception if the antenna cannot be pointed
-         (see :func:`krpc_SpaceCenter_Antenna_CanTarget`).
+         Throws an exception if the antenna cannot be pointed (see :func:`krpc_SpaceCenter_Antenna_CanTarget`).
 
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_SetTargetAzimuthElevation(krpc_connection_t connection, krpc_SpaceCenter_Antenna_t instance, double azimuth, double elevation)
 
@@ -2271,11 +2191,11 @@ Antenna
 
       :Game Scenes: Flight
 
+      :Requires: |mod RealAntennas|
 
       .. note::
 
-         Requires RealAntennas. Throws an exception if the antenna cannot be pointed
-         (see :func:`krpc_SpaceCenter_Antenna_CanTarget`).
+         Throws an exception if the antenna cannot be pointed (see :func:`krpc_SpaceCenter_Antenna_CanTarget`).
 
    .. function:: krpc_error_t krpc_SpaceCenter_Antenna_SetTargetOrbitRelative(krpc_connection_t connection, krpc_SpaceCenter_Antenna_t instance, double deflection, double elevation)
 
@@ -2288,11 +2208,11 @@ Antenna
 
       :Game Scenes: Flight
 
+      :Requires: |mod RealAntennas|
 
       .. note::
 
-         Requires RealAntennas. Throws an exception if the antenna cannot be pointed
-         (see :func:`krpc_SpaceCenter_Antenna_CanTarget`).
+         Throws an exception if the antenna cannot be pointed (see :func:`krpc_SpaceCenter_Antenna_CanTarget`).
 
 
 
@@ -2356,14 +2276,13 @@ Cargo Bay
 
       The part object for this cargo bay.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_CargoBay_State(krpc_connection_t connection, krpc_SpaceCenter_DeployableState_t * returnValue, krpc_SpaceCenter_CargoBay_t instance)
 
       The state of the cargo bay.
 
-      :Game Scenes: Flight
-
+   
 
       .. note::
 
@@ -2379,7 +2298,7 @@ Cargo Bay
 
       Whether the cargo bay is open.
 
-      :Game Scenes: Flight
+   
 
 
 
@@ -2399,28 +2318,28 @@ Control Surface
 
       The part object for this control surface.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_ControlSurface_PitchEnabled(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_ControlSurface_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_ControlSurface_set_PitchEnabled(krpc_connection_t connection, krpc_SpaceCenter_ControlSurface_t instance, bool value)
 
       Whether the control surface has pitch control enabled.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_ControlSurface_YawEnabled(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_ControlSurface_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_ControlSurface_set_YawEnabled(krpc_connection_t connection, krpc_SpaceCenter_ControlSurface_t instance, bool value)
 
       Whether the control surface has yaw control enabled.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_ControlSurface_RollEnabled(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_ControlSurface_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_ControlSurface_set_RollEnabled(krpc_connection_t connection, krpc_SpaceCenter_ControlSurface_t instance, bool value)
 
       Whether the control surface has roll control enabled.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_ControlSurface_AuthorityLimiter(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_ControlSurface_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_ControlSurface_set_AuthorityLimiter(krpc_connection_t connection, krpc_SpaceCenter_ControlSurface_t instance, float value)
@@ -2428,14 +2347,14 @@ Control Surface
       The authority limiter for the control surface, which controls how far the
       control surface will move.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_ControlSurface_Inverted(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_ControlSurface_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_ControlSurface_set_Inverted(krpc_connection_t connection, krpc_SpaceCenter_ControlSurface_t instance, bool value)
 
       Whether the control surface movement is inverted.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_ControlSurface_Deployed(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_ControlSurface_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_ControlSurface_set_Deployed(krpc_connection_t connection, krpc_SpaceCenter_ControlSurface_t instance, bool value)
@@ -2443,15 +2362,14 @@ Control Surface
       Whether the control surface has been fully deployed. Throws an exception if set
       while :func:`krpc_SpaceCenter_ControlSurface_DeflectionOverride` is enabled, which holds the surface deployed.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_ControlSurface_DeployAngle(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_ControlSurface_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_ControlSurface_set_DeployAngle(krpc_connection_t connection, krpc_SpaceCenter_ControlSurface_t instance, float value)
 
       The deploy angle of the control surface, in degrees.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -2464,13 +2382,13 @@ Control Surface
 
       The minimum :func:`krpc_SpaceCenter_ControlSurface_DeployAngle` of the control surface, in degrees.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_ControlSurface_MaxDeployAngle(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_ControlSurface_t instance)
 
       The maximum :func:`krpc_SpaceCenter_ControlSurface_DeployAngle` of the control surface, in degrees.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_ControlSurface_DeflectionOverride(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_ControlSurface_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_ControlSurface_set_DeflectionOverride(krpc_connection_t connection, krpc_SpaceCenter_ControlSurface_t instance, bool value)
@@ -2503,19 +2421,19 @@ Control Surface
       The angle the control surface deflects by for a full control input, in degrees,
       before the :func:`krpc_SpaceCenter_ControlSurface_AuthorityLimiter` is applied.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_ControlSurface_ActuatorSpeed(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_ControlSurface_t instance)
 
       The rate the control surface deflects at, in degrees per second.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_ControlSurface_SurfaceArea(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_ControlSurface_t instance)
 
       Surface area of the control surface in :math:`\mathrm{m^{2}}`.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_ControlSurface_AvailableTorque(krpc_connection_t connection, krpc_SpaceCenter_AxisRange_t * returnValue, krpc_SpaceCenter_ControlSurface_t instance)
 
@@ -2543,7 +2461,7 @@ Decoupler
 
       The part object for this decoupler.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Decoupler_Decouple(krpc_connection_t connection, krpc_SpaceCenter_Vessel_t * returnValue, krpc_SpaceCenter_Decoupler_t instance)
 
@@ -2553,6 +2471,7 @@ Decoupler
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -2570,25 +2489,76 @@ Decoupler
 
       Whether the decoupler is enabled in the staging sequence.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Decoupler_Impulse(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Decoupler_t instance)
 
       The impulse that the decoupler imparts when it is fired, in :math:`\mathrm{N \cdot s}`.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Decoupler_IsOmniDecoupler(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Decoupler_t instance)
 
       Whether the decoupler is an omni-decoupler (e.g. stack separator)
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Decoupler_AttachedPart(krpc_connection_t connection, krpc_SpaceCenter_Part_t * returnValue, krpc_SpaceCenter_Decoupler_t instance)
 
       The part attached to this decoupler's explosive node.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
+
+
+
+Deployable Part
+^^^^^^^^^^^^^^^
+
+
+.. type:: krpc_SpaceCenter_DeployablePart_t
+
+   The base class of antennas, landing legs, radiators, solar panels and wheels.
+
+   | Derived classes: :type:`krpc_SpaceCenter_Antenna_t`, :type:`krpc_SpaceCenter_Radiator_t`, :type:`krpc_SpaceCenter_SolarPanel_t`, :type:`krpc_SpaceCenter_Undercarriage_t`
+
+   .. macro:: KRPC_CLASS_SPACECENTER_DEPLOYABLEPART
+
+      The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
+
+   .. function:: krpc_error_t krpc_SpaceCenter_DeployablePart_Part(krpc_connection_t connection, krpc_SpaceCenter_Part_t * returnValue, krpc_SpaceCenter_DeployablePart_t instance)
+
+      The part object for this deployable part.
+
+   
+
+   .. function:: krpc_error_t krpc_SpaceCenter_DeployablePart_State(krpc_connection_t connection, krpc_SpaceCenter_DeployableState_t * returnValue, krpc_SpaceCenter_DeployablePart_t instance)
+
+      The current state of the part.
+
+   
+
+      .. note::
+
+         A part that is not deployable is :macro:`KRPC_SPACECENTER_DEPLOYABLESTATE_DEPLOYED` unless it is
+         broken.
+
+   .. function:: krpc_error_t krpc_SpaceCenter_DeployablePart_Deployable(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_DeployablePart_t instance)
+
+      Whether the part is deployable.
+
+   
+
+   .. function:: krpc_error_t krpc_SpaceCenter_DeployablePart_Deployed(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_DeployablePart_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_DeployablePart_set_Deployed(krpc_connection_t connection, krpc_SpaceCenter_DeployablePart_t instance, bool value)
+
+      Whether the part is fully deployed.
+
+   
+
+      .. note::
+
+         A part that is not deployable is deployed unless it is broken.
+         Throws :macro:`KRPC_EXCEPTION_KRPC_INVALIDOPERATIONEXCEPTION` if set on a part that is not deployable.
 
 
 
@@ -2602,10 +2572,8 @@ resource harvesters, solar panels and wheels.
 .. type:: krpc_SpaceCenter_DeployableState_t
 
    The state of a deployable part.
-   :func:`krpc_SpaceCenter_Antenna_State`, :func:`krpc_SpaceCenter_CargoBay_State`,
-   :func:`krpc_SpaceCenter_Leg_State`, :func:`krpc_SpaceCenter_Radiator_State`,
-   :func:`krpc_SpaceCenter_ResourceHarvester_State`, :func:`krpc_SpaceCenter_SolarPanel_State`,
-   :func:`krpc_SpaceCenter_Wheel_State`
+   :func:`krpc_SpaceCenter_DeployablePart_State`, :func:`krpc_SpaceCenter_CargoBay_State`,
+   :func:`krpc_SpaceCenter_ResourceHarvester_State`
 
    .. macro:: KRPC_ENUMERATION_SPACECENTER_DEPLOYABLESTATE
 
@@ -2658,7 +2626,7 @@ Docking Port
 
       The part object for this docking port.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_DockingPort_State(krpc_connection_t connection, krpc_SpaceCenter_DockingPortState_t * returnValue, krpc_SpaceCenter_DockingPort_t instance)
 
@@ -2682,6 +2650,7 @@ Docking Port
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -2694,13 +2663,13 @@ Docking Port
       The distance a docking port must move away when it undocks before it
       becomes ready to dock with another port, in meters.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_DockingPort_HasShield(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_DockingPort_t instance)
 
       Whether the docking port has a shield.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_DockingPort_Shielded(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_DockingPort_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_DockingPort_set_Shielded(krpc_connection_t connection, krpc_SpaceCenter_DockingPort_t instance, bool value)
@@ -2712,39 +2681,39 @@ Docking Port
       closed, and when set to ``false`` the shield is opened. If the docking
       port does not have a shield, setting this attribute has no effect.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_DockingPort_CanRotate(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_DockingPort_t instance)
 
       Whether the docking port can be commanded to rotate while docked.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_DockingPort_MaximumRotation(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_DockingPort_t instance)
 
       Maximum rotation angle in degrees.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_DockingPort_MinimumRotation(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_DockingPort_t instance)
 
       Minimum rotation angle in degrees.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_DockingPort_RotationTarget(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_DockingPort_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_DockingPort_set_RotationTarget(krpc_connection_t connection, krpc_SpaceCenter_DockingPort_t instance, float value)
 
       Rotation target angle in degrees.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_DockingPort_RotationLocked(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_DockingPort_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_DockingPort_set_RotationLocked(krpc_connection_t connection, krpc_SpaceCenter_DockingPort_t instance, bool value)
 
       Lock rotation. When locked, allows auto-strut to work across the joint.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_DockingPort_Position(krpc_connection_t connection, krpc_tuple_double_double_double_t * returnValue, krpc_SpaceCenter_DockingPort_t instance, krpc_SpaceCenter_ReferenceFrame_t referenceFrame)
 
@@ -2755,7 +2724,7 @@ Docking Port
        * **referenceFrame** -- The reference frame that the returned position vector is in.
 
       :returns: The position as a vector.
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_DockingPort_Direction(krpc_connection_t connection, krpc_tuple_double_double_double_t * returnValue, krpc_SpaceCenter_DockingPort_t instance, krpc_SpaceCenter_ReferenceFrame_t referenceFrame)
 
@@ -2766,7 +2735,7 @@ Docking Port
        * **referenceFrame** -- The reference frame that the returned direction is in.
 
       :returns: The direction as a unit vector.
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_DockingPort_Rotation(krpc_connection_t connection, krpc_tuple_double_double_double_double_t * returnValue, krpc_SpaceCenter_DockingPort_t instance, krpc_SpaceCenter_ReferenceFrame_t referenceFrame)
 
@@ -2777,7 +2746,7 @@ Docking Port
        * **referenceFrame** -- The reference frame that the returned rotation is in.
 
       :returns: The rotation as a quaternion of the form ``(x, y, z, w)``.
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_DockingPort_ReferenceFrame(krpc_connection_t connection, krpc_SpaceCenter_ReferenceFrame_t * returnValue, krpc_SpaceCenter_DockingPort_t instance)
 
@@ -2790,8 +2759,7 @@ Docking Port
       * The y-axis points in the direction the docking port is facing.
       * The z-axis points out of the bottom off the docking port.
 
-      :Game Scenes: Flight
-
+   
 
       .. note::
 
@@ -2877,7 +2845,7 @@ Engine
 
       The part object for this engine.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Engine_Active(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Engine_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_Engine_set_Active(krpc_connection_t connection, krpc_SpaceCenter_Engine_t instance, bool value)
@@ -2933,7 +2901,11 @@ Engine
 
        * **pressure** -- Atmospheric pressure in atmospheres
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
+
+      .. note::
+
+         In the editor, an air-breathing engine has no air flow, and its thrust is close to zero.
 
    .. function:: krpc_error_t krpc_SpaceCenter_Engine_MaxVacuumThrust(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Engine_t instance)
 
@@ -2942,7 +2914,7 @@ Engine
       when activated, :func:`krpc_SpaceCenter_Engine_ThrustLimit` is set to 100%, the main
       vessel's throttle is set to 100% and the engine is in a vacuum.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Engine_ThrustLimit(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Engine_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_Engine_set_ThrustLimit(krpc_connection_t connection, krpc_SpaceCenter_Engine_t instance, float value)
@@ -2951,14 +2923,13 @@ Engine
       attribute may have no effect, for example the thrust limit for a solid
       rocket booster cannot be changed in flight.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Engine_Thrusters(krpc_connection_t connection, krpc_list_object_t * returnValue, krpc_SpaceCenter_Engine_t instance)
 
       The components of the engine that generate thrust.
 
-      :Game Scenes: Flight
-
+   
 
       .. note::
 
@@ -2983,33 +2954,32 @@ Engine
 
        * **pressure** -- Atmospheric pressure in atmospheres
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Engine_VacuumSpecificImpulse(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Engine_t instance)
 
       The vacuum specific impulse of the engine, in seconds.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Engine_KerbinSeaLevelSpecificImpulse(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Engine_t instance)
 
       The specific impulse of the engine at sea level on Kerbin, in seconds.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Engine_PropellantNames(krpc_connection_t connection, krpc_list_string_t * returnValue, krpc_SpaceCenter_Engine_t instance)
 
       The names of the propellants that the engine consumes.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Engine_PropellantRatios(krpc_connection_t connection, krpc_dictionary_string_float_t * returnValue, krpc_SpaceCenter_Engine_t instance)
 
       The ratio of resources that the engine consumes. A dictionary mapping resource names
       to the ratio at which they are consumed by the engine.
 
-      :Game Scenes: Flight
-
+   
 
       .. note::
 
@@ -3020,7 +2990,7 @@ Engine
 
       The propellants that the engine consumes.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Engine_HasFuel(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Engine_t instance)
 
@@ -3049,7 +3019,7 @@ Engine
       When the engine's independent throttle is enabled
       (see :func:`krpc_SpaceCenter_Engine_IndependentThrottle`), can be used to set the throttle percentage.
 
-      :Game Scenes: Flight
+      :Game Scenes: getter: Flight; setter: All
 
    .. function:: krpc_error_t krpc_SpaceCenter_Engine_ThrottleLocked(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Engine_t instance)
 
@@ -3057,14 +3027,14 @@ Engine
       this is ``true`` for liquid fueled rockets, and ``false`` for solid rocket
       boosters.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Engine_IndependentThrottle(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Engine_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_Engine_set_IndependentThrottle(krpc_connection_t connection, krpc_SpaceCenter_Engine_t instance, bool value)
 
       Whether the independent throttle is enabled for the engine.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Engine_CanRestart(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Engine_t instance)
 
@@ -3072,61 +3042,61 @@ Engine
       returns ``false``. For example, this is ``true`` for liquid fueled rockets
       and ``false`` for solid rocket boosters.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Engine_CanShutdown(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Engine_t instance)
 
       Whether the engine can be shutdown once activated. For example, this is
       ``true`` for liquid fueled rockets and ``false`` for solid rocket boosters.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Engine_HasModes(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Engine_t instance)
 
       Whether the engine has multiple modes of operation.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Engine_Mode(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_Engine_t instance)
-   .. function:: krpc_error_t krpc_SpaceCenter_Engine_set_Mode(krpc_connection_t connection, krpc_SpaceCenter_Engine_t instance, const char * value)
+   .. function:: krpc_error_t krpc_SpaceCenter_Engine_Mode(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_Engine_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_Engine_set_Mode(krpc_connection_t connection, krpc_SpaceCenter_Engine_t instance, krpc_string_t value)
 
       The name of the current engine mode.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Engine_Modes(krpc_connection_t connection, krpc_dictionary_string_object_t * returnValue, krpc_SpaceCenter_Engine_t instance)
 
       The available modes for the engine.
       A dictionary mapping mode names to :type:`krpc_SpaceCenter_Engine_t` objects.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Engine_ToggleMode(krpc_connection_t connection, krpc_SpaceCenter_Engine_t instance)
 
       Toggle the current engine mode.
 
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Engine_AutoModeSwitch(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Engine_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_Engine_set_AutoModeSwitch(krpc_connection_t connection, krpc_SpaceCenter_Engine_t instance, bool value)
 
       Whether the engine will automatically switch modes.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Engine_Gimballed(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Engine_t instance)
 
       Whether the engine is gimballed.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Engine_GimbalRange(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Engine_t instance)
 
       The range over which the gimbal can move, in degrees.
       Returns 0 if the engine is not gimballed.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Engine_GimbalLocked(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Engine_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_Engine_set_GimbalLocked(krpc_connection_t connection, krpc_SpaceCenter_Engine_t instance, bool value)
@@ -3134,7 +3104,7 @@ Engine
       Whether the engines gimbal is locked in place. Setting this attribute has
       no effect if the engine is not gimballed.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Engine_GimbalLimit(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Engine_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_Engine_set_GimbalLimit(krpc_connection_t connection, krpc_SpaceCenter_Engine_t instance, float value)
@@ -3142,7 +3112,7 @@ Engine
       The gimbal limiter of the engine. A value between 0 and 1.
       Returns 0 if the gimbal is locked.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Engine_GimbalResponseSpeedEnabled(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Engine_t instance)
 
@@ -3151,15 +3121,14 @@ Engine
       commanded deflection in one physics tick.
       Throws an exception if the engine is not gimballed.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Engine_GimbalResponseSpeed(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Engine_t instance)
 
       The response speed of the gimbal, in :math:`\mathrm{s^{-1}}`.
       Throws an exception if the engine is not gimballed.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -3175,7 +3144,7 @@ Engine
       Whether the gimbal responds to pitch control input.
       Throws an exception if the engine is not gimballed.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Engine_GimbalYawEnabled(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Engine_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_Engine_set_GimbalYawEnabled(krpc_connection_t connection, krpc_SpaceCenter_Engine_t instance, bool value)
@@ -3183,7 +3152,7 @@ Engine
       Whether the gimbal responds to yaw control input.
       Throws an exception if the engine is not gimballed.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Engine_GimbalRollEnabled(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Engine_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_Engine_set_GimbalRollEnabled(krpc_connection_t connection, krpc_SpaceCenter_Engine_t instance, bool value)
@@ -3191,7 +3160,7 @@ Engine
       Whether the gimbal responds to roll control input.
       Throws an exception if the engine is not gimballed.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Engine_GimbalOverride(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Engine_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_Engine_set_GimbalOverride(krpc_connection_t connection, krpc_SpaceCenter_Engine_t instance, bool value)
@@ -3244,8 +3213,7 @@ Engine
       ``false`` for engines whose reverser is not recognized, as KSP provides no
       standard way to detect one.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -3261,7 +3229,7 @@ Engine
       Throws an exception if the engine does not have a thrust reverser
       (see :func:`krpc_SpaceCenter_Engine_CanReverseThrust`).
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Engine_ToggleThrustReversal(krpc_connection_t connection, krpc_SpaceCenter_Engine_t instance)
 
@@ -3269,14 +3237,14 @@ Engine
       does not have a thrust reverser (see :func:`krpc_SpaceCenter_Engine_CanReverseThrust`).
 
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Engine_HasRealFuels(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Engine_t instance)
 
       Whether the engine is managed by RealFuels.
       The remaining properties in this section are only available when it is.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Engine_Ignitions(krpc_connection_t connection, int32_t * returnValue, krpc_SpaceCenter_Engine_t instance)
 
@@ -3284,12 +3252,8 @@ Engine
       unlimited number of times. Throws an exception if the engine is not managed by
       RealFuels (see :func:`krpc_SpaceCenter_Engine_HasRealFuels`).
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-
-      .. note::
-
-         Requires RealFuels.
+   
+      :Requires: |mod RealFuels|
 
    .. function:: krpc_error_t krpc_SpaceCenter_Engine_IgnitionResources(krpc_connection_t connection, krpc_dictionary_string_double_t * returnValue, krpc_SpaceCenter_Engine_t instance)
 
@@ -3298,12 +3262,8 @@ Engine
       light if they are not available. Throws an exception if the engine is not managed by
       RealFuels (see :func:`krpc_SpaceCenter_Engine_HasRealFuels`).
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-
-      .. note::
-
-         Requires RealFuels.
+   
+      :Requires: |mod RealFuels|
 
    .. function:: krpc_error_t krpc_SpaceCenter_Engine_HasUllage(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Engine_t instance)
 
@@ -3311,12 +3271,8 @@ Engine
       before the engine will run reliably. Throws an exception if the engine is not
       managed by RealFuels (see :func:`krpc_SpaceCenter_Engine_HasRealFuels`).
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-
-      .. note::
-
-         Requires RealFuels.
+   
+      :Requires: |mod RealFuels|
 
    .. function:: krpc_error_t krpc_SpaceCenter_Engine_PropellantStability(krpc_connection_t connection, double * returnValue, krpc_SpaceCenter_Engine_t instance)
 
@@ -3327,10 +3283,7 @@ Engine
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
    .. function:: krpc_error_t krpc_SpaceCenter_Engine_PropellantReliability(krpc_connection_t connection, double * returnValue, krpc_SpaceCenter_Engine_t instance)
 
@@ -3342,10 +3295,7 @@ Engine
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
    .. function:: krpc_error_t krpc_SpaceCenter_Engine_PressureFed(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Engine_t instance)
 
@@ -3353,12 +3303,8 @@ Engine
       draw from a highly pressurized tank. Throws an exception if the engine is not
       managed by RealFuels (see :func:`krpc_SpaceCenter_Engine_HasRealFuels`).
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-
-      .. note::
-
-         Requires RealFuels.
+   
+      :Requires: |mod RealFuels|
 
    .. function:: krpc_error_t krpc_SpaceCenter_Engine_HasFeedPressure(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Engine_t instance)
 
@@ -3368,10 +3314,7 @@ Engine
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
 
 
@@ -3383,11 +3326,11 @@ Engine
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Propellant_Name(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_Propellant_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_Propellant_Name(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_Propellant_t instance)
 
       The name of the propellant.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Propellant_CurrentAmount(krpc_connection_t connection, double * returnValue, krpc_SpaceCenter_Propellant_t instance)
 
@@ -3420,19 +3363,19 @@ Engine
       If this propellant should be ignored when calculating required mass flow
       given specific impulse.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Propellant_IgnoreForThrustCurve(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Propellant_t instance)
 
       If this propellant should be ignored for thrust curve calculations.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Propellant_DrawStackGauge(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Propellant_t instance)
 
       If this propellant has a stack gauge or not.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Propellant_IsDeprived(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Propellant_t instance)
 
@@ -3444,7 +3387,7 @@ Engine
 
       The propellant ratio.
 
-      :Game Scenes: Flight
+   
 
 
 
@@ -3468,20 +3411,22 @@ Experiment
 
       The part object for this experiment.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Experiment_Name(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_Experiment_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_Experiment_Name(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_Experiment_t instance)
 
       Internal name of the experiment, as used in
       `part cfg files <https://wiki.kerbalspaceprogram.com/wiki/CFG_File_Documentation>`_.
 
-      :Game Scenes: Flight
+   
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Experiment_Title(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_Experiment_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_Experiment_Title(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_Experiment_t instance)
 
       Title of the experiment, as shown on the in-game UI.
+      Throws an exception if the game has no definition of the experiment, as for the
+      scanning arms of Breaking Ground.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Experiment_Run(krpc_connection_t connection, krpc_SpaceCenter_Experiment_t instance)
 
@@ -3521,7 +3466,7 @@ Experiment
 
       Whether the experiment can be re-run.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Experiment_Inoperable(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Experiment_t instance)
 
@@ -3541,7 +3486,7 @@ Experiment
 
       :Game Scenes: Flight
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Experiment_Biome(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_Experiment_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_Experiment_Biome(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_Experiment_t instance)
 
       The name of the biome the experiment is currently in.
 
@@ -3608,7 +3553,7 @@ Experiment
       The service and structure ids of the structure, for :func:`krpc_KRPC_Type_StructTypeById`.
 
 
-   .. member:: char * id
+   .. member:: krpc_string_t id
 
       The identifier of the subject, e.g. ``crewReport@KerbinSrfLandedLaunchPad``.
 
@@ -3617,7 +3562,7 @@ Experiment
          The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
 
 
-   .. member:: char * title
+   .. member:: krpc_string_t title
 
       The title of the subject, as shown in the science archives.
 
@@ -3708,11 +3653,13 @@ Fairing
 
       The part object for this fairing.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Fairing_Jettison(krpc_connection_t connection, krpc_SpaceCenter_Fairing_t instance)
 
       Jettison the fairing. Has no effect if it has already been jettisoned.
+      Throws an exception if the fairing has no decoupler, as for a ProceduralFairings
+      fairing with its "Fairing Decoupler" option off.
 
 
       :Game Scenes: Flight
@@ -3741,14 +3688,14 @@ Intake
 
       The part object for this intake.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Intake_Open(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Intake_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_Intake_set_Open(krpc_connection_t connection, krpc_SpaceCenter_Intake_t instance, bool value)
 
       Whether the intake is open.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Intake_Speed(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Intake_t instance)
 
@@ -3766,7 +3713,7 @@ Intake
 
       The area of the intake's opening, in :math:`\mathrm{m^{2}}`.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
 
 
@@ -3778,63 +3725,100 @@ Leg
 
    A landing leg. Obtained by calling :func:`krpc_SpaceCenter_Part_Leg`.
 
+   | Base class: :type:`krpc_SpaceCenter_Undercarriage_t`
+
    .. macro:: KRPC_CLASS_SPACECENTER_LEG
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
    .. function:: krpc_error_t krpc_SpaceCenter_Leg_Part(krpc_connection_t connection, krpc_SpaceCenter_Part_t * returnValue, krpc_SpaceCenter_Leg_t instance)
 
-      The part object for this landing leg.
+      The part object for this deployable part.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      Inherited from :func:`krpc_SpaceCenter_DeployablePart_Part`.
+
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Leg_State(krpc_connection_t connection, krpc_SpaceCenter_DeployableState_t * returnValue, krpc_SpaceCenter_Leg_t instance)
 
-      The current state of the landing leg.
+      The current state of the part.
 
-      :Game Scenes: Flight
+      Inherited from :func:`krpc_SpaceCenter_DeployablePart_State`.
+
+   
+
+      .. note::
+
+         A part that is not deployable is :macro:`KRPC_SPACECENTER_DEPLOYABLESTATE_DEPLOYED` unless it is
+         broken.
 
    .. function:: krpc_error_t krpc_SpaceCenter_Leg_Deployable(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Leg_t instance)
 
-      Whether the leg is deployable.
+      Whether the part is deployable.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      Inherited from :func:`krpc_SpaceCenter_DeployablePart_Deployable`.
+
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Leg_Deployed(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Leg_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_Leg_set_Deployed(krpc_connection_t connection, krpc_SpaceCenter_Leg_t instance, bool value)
 
-      Whether the landing leg is deployed.
+      Whether the part is fully deployed.
 
-      :Game Scenes: Flight
+      Inherited from :func:`krpc_SpaceCenter_DeployablePart_Deployed`.
 
+   
 
       .. note::
 
-         Fixed landing legs are always deployed.
-         Throws :macro:`KRPC_EXCEPTION_KRPC_INVALIDOPERATIONEXCEPTION` if set on a fixed landing leg.
+         A part that is not deployable is deployed unless it is broken.
+         Throws :macro:`KRPC_EXCEPTION_KRPC_INVALIDOPERATIONEXCEPTION` if set on a part that is not deployable.
+
+   .. function:: krpc_error_t krpc_SpaceCenter_Leg_Grounded(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Leg_t instance)
+
+      Whether the part is touching the ground.
+
+      Inherited from :func:`krpc_SpaceCenter_Undercarriage_Grounded`.
+
+      :Game Scenes: Flight
 
    .. function:: krpc_error_t krpc_SpaceCenter_Leg_IsGrounded(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Leg_t instance)
+
+      .. warning:: Deprecated. Use :func:`krpc_SpaceCenter_Undercarriage_Grounded` instead.
 
       Returns whether the leg is touching the ground.
 
       :Game Scenes: Flight
 
+   .. function:: krpc_error_t krpc_SpaceCenter_Leg_HasSuspension(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Leg_t instance)
+
+      Whether the part has suspension.
+
+      Inherited from :func:`krpc_SpaceCenter_Undercarriage_HasSuspension`.
+
+   
+
    .. function:: krpc_error_t krpc_SpaceCenter_Leg_Load(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Leg_t instance)
 
-      The force pressing the leg's foot into the ground, in :math:`\mathrm{kN}`.
+      The force pressing the part into the ground, in :math:`\mathrm{kN}`.
+
+      Inherited from :func:`krpc_SpaceCenter_Undercarriage_Load`.
 
       :Game Scenes: Flight
 
 
       .. note::
 
-         The game raises the load of a grounded leg to at least 10 kN.
-         :func:`krpc_SpaceCenter_Leg_ImpactTolerance` applies to the rise in this value.
+         The game raises the load of a grounded landing leg to at least 10 kN, and of a
+         grounded wheel to at least 0.5 kN, or 10 kN with the old friction model.
+         :func:`krpc_SpaceCenter_Undercarriage_ImpactTolerance` applies to the rise in this value.
 
    .. function:: krpc_error_t krpc_SpaceCenter_Leg_ContactPosition(krpc_connection_t connection, krpc_tuple_double_double_double_t * returnValue, krpc_SpaceCenter_Leg_t instance, krpc_SpaceCenter_ReferenceFrame_t referenceFrame)
 
-      The position of the bottom of the leg's foot, in the given reference frame. While
-      the leg is grounded, this is where it touches the ground.
+      The position of the bottom of the part, in the given reference frame. While the
+      part is grounded, this is where it touches the ground.
+
+      Inherited from :func:`krpc_SpaceCenter_Undercarriage_ContactPosition`.
 
       :Parameters:
 
@@ -3846,58 +3830,71 @@ Leg
    .. function:: krpc_error_t krpc_SpaceCenter_Leg_SuspensionSpringStrength(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Leg_t instance)
 
       Suspension spring strength, as set in the editor.
-      Throws an exception if the leg has no suspension.
+      Throws an exception if the part has no suspension.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      Inherited from :func:`krpc_SpaceCenter_Undercarriage_SuspensionSpringStrength`.
+
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Leg_SuspensionDamperStrength(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Leg_t instance)
 
       Suspension damper strength, as set in the editor.
-      Throws an exception if the leg has no suspension.
+      Throws an exception if the part has no suspension.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      Inherited from :func:`krpc_SpaceCenter_Undercarriage_SuspensionDamperStrength`.
+
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Leg_SuspensionSpring(krpc_connection_t connection, float * returnValue, bool * returnValueIsNull, krpc_SpaceCenter_Leg_t instance)
 
       The spring constant of the suspension, in :math:`\mathrm{kN/m}`, or ``nullptr`` while
-      the leg is not grounded.
+      the part is not grounded.
+      Throws an exception if the part has no suspension.
+
+      Inherited from :func:`krpc_SpaceCenter_Undercarriage_SuspensionSpring`.
 
       :Game Scenes: Flight
 
 
       .. note::
 
-         The game updates it while the leg is grounded, from
-         :func:`krpc_SpaceCenter_Leg_SuspensionSpringStrength`, the vessel's mass, the leg's compression and
+         The game updates it while the part is grounded, from
+         :func:`krpc_SpaceCenter_Undercarriage_SuspensionSpringStrength`, the vessel's mass, the part's compression and
          the local gravity.
 
    .. function:: krpc_error_t krpc_SpaceCenter_Leg_SuspensionDamper(krpc_connection_t connection, float * returnValue, bool * returnValueIsNull, krpc_SpaceCenter_Leg_t instance)
 
       The damping constant of the suspension, in :math:`\mathrm{kN \cdot s/m}`, or ``nullptr``
-      while the leg is not grounded.
+      while the part is not grounded.
+      Throws an exception if the part has no suspension.
+
+      Inherited from :func:`krpc_SpaceCenter_Undercarriage_SuspensionDamper`.
 
       :Game Scenes: Flight
 
 
       .. note::
 
-         The game updates it while the leg is grounded, from
-         :func:`krpc_SpaceCenter_Leg_SuspensionDamperStrength` and :func:`krpc_SpaceCenter_Leg_SuspensionSpring`.
+         The game updates it while the part is grounded, from
+         :func:`krpc_SpaceCenter_Undercarriage_SuspensionDamperStrength` and :func:`krpc_SpaceCenter_Undercarriage_SuspensionSpring`.
 
    .. function:: krpc_error_t krpc_SpaceCenter_Leg_SuspensionTravel(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Leg_t instance)
 
       The travel of the suspension, in meters.
 
+      Inherited from :func:`krpc_SpaceCenter_Undercarriage_SuspensionTravel`.
+
       :Game Scenes: Flight
 
    .. function:: krpc_error_t krpc_SpaceCenter_Leg_ImpactTolerance(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Leg_t instance)
 
-      The rise in :func:`krpc_SpaceCenter_Leg_Load` over one physics tick that breaks the leg, in
+      The rise in :func:`krpc_SpaceCenter_Undercarriage_Load` over one physics tick that breaks the part, in
       :math:`\mathrm{kN}`.
-      Throws an exception if the leg is not breakable.
+      Throws an exception if the part is not breakable.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      Inherited from :func:`krpc_SpaceCenter_Undercarriage_ImpactTolerance`.
 
+   
 
       .. note::
 
@@ -3906,11 +3903,13 @@ Leg
 
    .. function:: krpc_error_t krpc_SpaceCenter_Leg_ExplodeMultiplier(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Leg_t instance)
 
-      The multiple of :func:`krpc_SpaceCenter_Leg_ImpactTolerance` that destroys the leg, in place of
+      The multiple of :func:`krpc_SpaceCenter_Undercarriage_ImpactTolerance` that destroys the part, in place of
       breaking it.
-      Throws an exception if the leg is not breakable.
+      Throws an exception if the part is not breakable.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      Inherited from :func:`krpc_SpaceCenter_Undercarriage_ExplodeMultiplier`.
+
+   
 
 
 
@@ -3930,7 +3929,7 @@ Launch Clamp
 
       The part object for this launch clamp.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_LaunchClamp_Release(krpc_connection_t connection, krpc_SpaceCenter_LaunchClamp_t instance)
 
@@ -3957,41 +3956,41 @@ Light
 
       The part object for this light.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Light_Active(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Light_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_Light_set_Active(krpc_connection_t connection, krpc_SpaceCenter_Light_t instance, bool value)
 
       Whether the light is switched on.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Light_Color(krpc_connection_t connection, krpc_StdLib_ColorRGB_t * returnValue, krpc_SpaceCenter_Light_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_Light_set_Color(krpc_connection_t connection, krpc_SpaceCenter_Light_t instance, const krpc_StdLib_ColorRGB_t * value)
 
       The color of the light.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Light_Blink(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Light_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_Light_set_Blink(krpc_connection_t connection, krpc_SpaceCenter_Light_t instance, bool value)
 
       Whether blinking is enabled.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Light_BlinkRate(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Light_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_Light_set_BlinkRate(krpc_connection_t connection, krpc_SpaceCenter_Light_t instance, float value)
 
       The blink rate of the light.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Light_PowerUsage(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Light_t instance)
 
       The current power usage, in units of charge per second.
 
-      :Game Scenes: Flight
+   
 
 
 
@@ -4015,7 +4014,7 @@ Parachute
 
       The part object for this parachute.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Parachute_Deploy(krpc_connection_t connection, krpc_SpaceCenter_Parachute_t instance)
 
@@ -4064,7 +4063,7 @@ Parachute
       The altitude at which the parachute will full deploy, in meters.
       Only applicable to stock parachutes.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Parachute_DeployMinPressure(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Parachute_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_Parachute_set_DeployMinPressure(krpc_connection_t connection, krpc_SpaceCenter_Parachute_t instance, float value)
@@ -4072,7 +4071,7 @@ Parachute
       The minimum pressure at which the parachute will semi-deploy, in atmospheres.
       Only applicable to stock parachutes.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Parachute_SafeState(krpc_connection_t connection, krpc_SpaceCenter_ParachuteSafeState_t * returnValue, krpc_SpaceCenter_Parachute_t instance)
 
@@ -4163,40 +4162,54 @@ Radiator
 
    A radiator. Obtained by calling :func:`krpc_SpaceCenter_Part_Radiator`.
 
+   | Base class: :type:`krpc_SpaceCenter_DeployablePart_t`
+
    .. macro:: KRPC_CLASS_SPACECENTER_RADIATOR
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
    .. function:: krpc_error_t krpc_SpaceCenter_Radiator_Part(krpc_connection_t connection, krpc_SpaceCenter_Part_t * returnValue, krpc_SpaceCenter_Radiator_t instance)
 
-      The part object for this radiator.
+      The part object for this deployable part.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      Inherited from :func:`krpc_SpaceCenter_DeployablePart_Part`.
+
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Radiator_Deployable(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Radiator_t instance)
 
-      Whether the radiator is deployable.
+      Whether the part is deployable.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      Inherited from :func:`krpc_SpaceCenter_DeployablePart_Deployable`.
+
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Radiator_Deployed(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Radiator_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_Radiator_set_Deployed(krpc_connection_t connection, krpc_SpaceCenter_Radiator_t instance, bool value)
 
-      For a deployable radiator, ``true`` if the radiator is extended.
-      If the radiator is not deployable, this is always ``true``.
+      Whether the part is fully deployed.
 
-      :Game Scenes: Flight
+      Inherited from :func:`krpc_SpaceCenter_DeployablePart_Deployed`.
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Radiator_State(krpc_connection_t connection, krpc_SpaceCenter_DeployableState_t * returnValue, krpc_SpaceCenter_Radiator_t instance)
-
-      The current state of the radiator.
-
-      :Game Scenes: Flight
-
+   
 
       .. note::
 
-         A fixed radiator is always :macro:`KRPC_SPACECENTER_DEPLOYABLESTATE_DEPLOYED`.
+         A part that is not deployable is deployed unless it is broken.
+         Throws :macro:`KRPC_EXCEPTION_KRPC_INVALIDOPERATIONEXCEPTION` if set on a part that is not deployable.
+
+   .. function:: krpc_error_t krpc_SpaceCenter_Radiator_State(krpc_connection_t connection, krpc_SpaceCenter_DeployableState_t * returnValue, krpc_SpaceCenter_Radiator_t instance)
+
+      The current state of the part.
+
+      Inherited from :func:`krpc_SpaceCenter_DeployablePart_State`.
+
+   
+
+      .. note::
+
+         A part that is not deployable is :macro:`KRPC_SPACECENTER_DEPLOYABLESTATE_DEPLOYED` unless it is
+         broken.
 
 
 
@@ -4216,15 +4229,15 @@ Resource Converter
 
       The part object for this converter.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_ResourceConverter_Count(krpc_connection_t connection, int32_t * returnValue, krpc_SpaceCenter_ResourceConverter_t instance)
 
       The number of converters in the part.
 
-      :Game Scenes: Flight
+   
 
-   .. function:: krpc_error_t krpc_SpaceCenter_ResourceConverter_Name(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_ResourceConverter_t instance, int32_t index)
+   .. function:: krpc_error_t krpc_SpaceCenter_ResourceConverter_Name(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_ResourceConverter_t instance, int32_t index)
 
       The name of the specified converter.
 
@@ -4232,7 +4245,7 @@ Resource Converter
 
        * **index** -- Index of the converter.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_ResourceConverter_Active(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_ResourceConverter_t instance, int32_t index)
 
@@ -4274,7 +4287,7 @@ Resource Converter
 
       :Game Scenes: Flight
 
-   .. function:: krpc_error_t krpc_SpaceCenter_ResourceConverter_StatusInfo(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_ResourceConverter_t instance, int32_t index)
+   .. function:: krpc_error_t krpc_SpaceCenter_ResourceConverter_StatusInfo(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_ResourceConverter_t instance, int32_t index)
 
       Status information for the specified converter.
       This is the full status message shown in the in-game UI.
@@ -4293,7 +4306,7 @@ Resource Converter
 
        * **index** -- Index of the converter.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_ResourceConverter_Outputs(krpc_connection_t connection, krpc_list_string_t * returnValue, krpc_SpaceCenter_ResourceConverter_t instance, int32_t index)
 
@@ -4303,13 +4316,13 @@ Resource Converter
 
        * **index** -- Index of the converter.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_ResourceConverter_OptimumCoreTemperature(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_ResourceConverter_t instance)
 
       The core temperature at which the converter will operate with peak efficiency, in Kelvin.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_ResourceConverter_CoreTemperature(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_ResourceConverter_t instance)
 
@@ -4383,15 +4396,14 @@ Resource Harvester
 
       The part object for this harvester.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_ResourceHarvester_State(krpc_connection_t connection, krpc_SpaceCenter_DeployableState_t * returnValue, krpc_SpaceCenter_ResourceHarvester_t instance)
 
       The deployment state of the harvester. Whether it is drilling is
       reported separately by :func:`krpc_SpaceCenter_ResourceHarvester_Active`.
 
-      :Game Scenes: Flight
-
+   
 
       .. note::
 
@@ -4403,7 +4415,7 @@ Resource Harvester
 
       Whether the harvester is deployed.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_ResourceHarvester_Active(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_ResourceHarvester_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_ResourceHarvester_set_Active(krpc_connection_t connection, krpc_SpaceCenter_ResourceHarvester_t instance, bool value)
@@ -4443,7 +4455,7 @@ Resource Harvester
 
       The core temperature at which the drill will operate with peak efficiency, in Kelvin.
 
-      :Game Scenes: Flight
+   
 
 
 
@@ -4463,20 +4475,20 @@ Reaction Wheel
 
       The part object for this reaction wheel.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_ReactionWheel_Active(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_ReactionWheel_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_ReactionWheel_set_Active(krpc_connection_t connection, krpc_SpaceCenter_ReactionWheel_t instance, bool value)
 
       Whether the reaction wheel is active.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_ReactionWheel_Broken(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_ReactionWheel_t instance)
 
       Whether the reaction wheel is broken.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_ReactionWheel_AvailableTorque(krpc_connection_t connection, krpc_SpaceCenter_AxisRange_t * returnValue, krpc_SpaceCenter_ReactionWheel_t instance)
 
@@ -4485,7 +4497,7 @@ Reaction Wheel
       correspond to the coordinate axes of the :func:`krpc_SpaceCenter_Vessel_ReferenceFrame`.
       Returns zero if the reaction wheel is inactive or broken.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_ReactionWheel_MaxTorque(krpc_connection_t connection, krpc_SpaceCenter_AxisRange_t * returnValue, krpc_SpaceCenter_ReactionWheel_t instance)
 
@@ -4493,7 +4505,7 @@ Reaction Wheel
       when it is active, in the positive and negative pitch, roll and yaw axes of the vessel.
       These axes correspond to the coordinate axes of the :func:`krpc_SpaceCenter_Vessel_ReferenceFrame`.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_ReactionWheel_AuthorityLimiter(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_ReactionWheel_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_ReactionWheel_set_AuthorityLimiter(krpc_connection_t connection, krpc_SpaceCenter_ReactionWheel_t instance, float value)
@@ -4501,7 +4513,7 @@ Reaction Wheel
       The authority limiter for the reaction wheel, as a percentage of maximum torque.
       A value between 0 and 1.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
 
 
@@ -4521,13 +4533,13 @@ Resource Drain
 
       The part object for this resource drain.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_ResourceDrain_AvailableResources(krpc_connection_t connection, krpc_list_object_t * returnValue, krpc_SpaceCenter_ResourceDrain_t instance)
 
       List of available resources.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_ResourceDrain_SetResource(krpc_connection_t connection, krpc_SpaceCenter_ResourceDrain_t instance, krpc_SpaceCenter_Resource_t resource, bool enabled)
 
@@ -4538,7 +4550,7 @@ Resource Drain
 
 
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_ResourceDrain_CheckResource(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_ResourceDrain_t instance, krpc_SpaceCenter_Resource_t resource)
 
@@ -4548,33 +4560,33 @@ Resource Drain
 
 
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_ResourceDrain_DrainMode(krpc_connection_t connection, krpc_SpaceCenter_DrainMode_t * returnValue, krpc_SpaceCenter_ResourceDrain_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_ResourceDrain_set_DrainMode(krpc_connection_t connection, krpc_SpaceCenter_ResourceDrain_t instance, krpc_SpaceCenter_DrainMode_t value)
 
       The drain mode.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_ResourceDrain_MinRate(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_ResourceDrain_t instance)
 
       Minimum possible drain rate
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_ResourceDrain_MaxRate(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_ResourceDrain_t instance)
 
       Maximum possible drain rate.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_ResourceDrain_Rate(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_ResourceDrain_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_ResourceDrain_set_Rate(krpc_connection_t connection, krpc_SpaceCenter_ResourceDrain_t instance, float value)
 
       Current drain rate.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_ResourceDrain_Start(krpc_connection_t connection, krpc_SpaceCenter_ResourceDrain_t instance)
 
@@ -4630,53 +4642,53 @@ Robotic Controller
 
       The part object for this controller.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticController_Enabled(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_RoboticController_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticController_set_Enabled(krpc_connection_t connection, krpc_SpaceCenter_RoboticController_t instance, bool value)
 
       Whether the controller is enabled.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticController_Playing(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_RoboticController_t instance)
 
       Whether the controller's sequence is currently playing.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticController_Position(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_RoboticController_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticController_set_Position(krpc_connection_t connection, krpc_SpaceCenter_RoboticController_t instance, float value)
 
       The current position along the sequence, in seconds.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticController_Length(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_RoboticController_t instance)
 
       The length of the sequence, in seconds.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticController_PlaySpeed(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_RoboticController_t instance)
 
       The speed at which the sequence is played back, as a multiple of normal speed.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticController_Play(krpc_connection_t connection, krpc_SpaceCenter_RoboticController_t instance)
 
       Start playing the controller's sequence.
 
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticController_Stop(krpc_connection_t connection, krpc_SpaceCenter_RoboticController_t instance)
 
       Stop playing the controller's sequence.
 
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticController_HasPart(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_RoboticController_t instance, krpc_SpaceCenter_Part_t part)
 
@@ -4686,16 +4698,16 @@ Robotic Controller
 
 
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticController_Axes(krpc_connection_t connection, krpc_list_SpaceCenter_RoboticAxis_t * returnValue, krpc_SpaceCenter_RoboticController_t instance)
 
       The axes for the controller.
 
 
-      :Game Scenes: Flight
+   
 
-   .. function:: krpc_error_t krpc_SpaceCenter_RoboticController_AddAxis(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_RoboticController_t instance, krpc_SpaceCenter_Module_t module, const char * fieldName)
+   .. function:: krpc_error_t krpc_SpaceCenter_RoboticController_AddAxis(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_RoboticController_t instance, krpc_SpaceCenter_Module_t module, krpc_string_t fieldName)
 
       Add an axis to the controller.
 
@@ -4705,9 +4717,9 @@ Robotic Controller
        * **fieldName** -- The name of the axis field, as returned by :func:`krpc_SpaceCenter_RoboticController_Axes`.
 
       :returns: Returns ``true`` if the axis is added successfully.
-      :Game Scenes: Flight
+   
 
-   .. function:: krpc_error_t krpc_SpaceCenter_RoboticController_AddKeyFrame(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_RoboticController_t instance, krpc_SpaceCenter_Module_t module, const char * fieldName, float time, float value)
+   .. function:: krpc_error_t krpc_SpaceCenter_RoboticController_AddKeyFrame(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_RoboticController_t instance, krpc_SpaceCenter_Module_t module, krpc_string_t fieldName, float time, float value)
 
       Add key frame value for controller axis.
 
@@ -4719,9 +4731,9 @@ Robotic Controller
        * **value** -- The value of the key frame.
 
       :returns: Returns ``true`` if the key frame is added successfully.
-      :Game Scenes: Flight
+   
 
-   .. function:: krpc_error_t krpc_SpaceCenter_RoboticController_ClearAxis(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_RoboticController_t instance, krpc_SpaceCenter_Module_t module, const char * fieldName)
+   .. function:: krpc_error_t krpc_SpaceCenter_RoboticController_ClearAxis(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_RoboticController_t instance, krpc_SpaceCenter_Module_t module, krpc_string_t fieldName)
 
       Clear axis.
 
@@ -4731,7 +4743,7 @@ Robotic Controller
        * **fieldName** -- The name of the axis field, as returned by :func:`krpc_SpaceCenter_RoboticController_Axes`.
 
       :returns: Returns ``true`` if the axis is cleared successfully.
-      :Game Scenes: Flight
+   
 
 
 
@@ -4755,7 +4767,7 @@ Robotic Controller
          The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
 
 
-   .. member:: char * field_name
+   .. member:: krpc_string_t field_name
 
       The name of the field the axis controls.
 
@@ -4773,22 +4785,26 @@ Robotic Hinge
 
    A robotic hinge. Obtained by calling :func:`krpc_SpaceCenter_Part_RoboticHinge`.
 
+   | Base class: :type:`krpc_SpaceCenter_RoboticPositionServo_t`
+
    .. macro:: KRPC_CLASS_SPACECENTER_ROBOTICHINGE
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticHinge_Part(krpc_connection_t connection, krpc_SpaceCenter_Part_t * returnValue, krpc_SpaceCenter_RoboticHinge_t instance)
 
-      The part object for this robotic hinge.
+      The part object for this servo.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      Inherited from :func:`krpc_SpaceCenter_RoboticServo_Part`.
+
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticHinge_TargetAngle(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_RoboticHinge_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticHinge_set_TargetAngle(krpc_connection_t connection, krpc_SpaceCenter_RoboticHinge_t instance, float value)
 
       Target angle.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticHinge_CurrentAngle(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_RoboticHinge_t instance)
 
@@ -4801,52 +4817,65 @@ Robotic Hinge
 
       The minimum angle the hinge can move to, in degrees.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticHinge_MaxAngle(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_RoboticHinge_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticHinge_set_MaxAngle(krpc_connection_t connection, krpc_SpaceCenter_RoboticHinge_t instance, float value)
 
       The maximum angle the hinge can move to, in degrees.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticHinge_Rate(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_RoboticHinge_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticHinge_set_Rate(krpc_connection_t connection, krpc_SpaceCenter_RoboticHinge_t instance, float value)
 
-      Target movement rate in :math:`\mathrm{{}^{\circ}/s}`.
+      Target movement rate, in :math:`\mathrm{{}^{\circ}/s}` for a hinge or rotation servo and
+      :math:`\mathrm{m/s}` for a piston.
 
-      :Game Scenes: Flight
+      Inherited from :func:`krpc_SpaceCenter_RoboticPositionServo_Rate`.
+
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticHinge_Damping(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_RoboticHinge_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticHinge_set_Damping(krpc_connection_t connection, krpc_SpaceCenter_RoboticHinge_t instance, float value)
 
-      Damping percentage.
+      The damping, as a percentage.
 
-      :Game Scenes: Flight
+      Inherited from :func:`krpc_SpaceCenter_RoboticPositionServo_Damping`.
+
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticHinge_Locked(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_RoboticHinge_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticHinge_set_Locked(krpc_connection_t connection, krpc_SpaceCenter_RoboticHinge_t instance, bool value)
 
-      Lock movement.
+      Whether the servo is locked.
 
-      :Game Scenes: Flight
+      Inherited from :func:`krpc_SpaceCenter_RoboticServo_Locked`.
+
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticHinge_MotorEngaged(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_RoboticHinge_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticHinge_set_MotorEngaged(krpc_connection_t connection, krpc_SpaceCenter_RoboticHinge_t instance, bool value)
 
       Whether the motor is engaged.
 
-      :Game Scenes: Flight
+      Inherited from :func:`krpc_SpaceCenter_RoboticServo_MotorEngaged`.
+
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticHinge_IsMoving(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_RoboticHinge_t instance)
 
       Whether the servo is currently moving.
 
+      Inherited from :func:`krpc_SpaceCenter_RoboticServo_IsMoving`.
+
       :Game Scenes: Flight
 
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticHinge_MoveHome(krpc_connection_t connection, krpc_SpaceCenter_RoboticHinge_t instance)
 
-      Move hinge to its built position.
+      Move the servo to its built position.
+
+      Inherited from :func:`krpc_SpaceCenter_RoboticPositionServo_MoveHome`.
 
 
       :Game Scenes: Flight
@@ -4861,22 +4890,26 @@ Robotic Piston
 
    A robotic piston part. Obtained by calling :func:`krpc_SpaceCenter_Part_RoboticPiston`.
 
+   | Base class: :type:`krpc_SpaceCenter_RoboticPositionServo_t`
+
    .. macro:: KRPC_CLASS_SPACECENTER_ROBOTICPISTON
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticPiston_Part(krpc_connection_t connection, krpc_SpaceCenter_Part_t * returnValue, krpc_SpaceCenter_RoboticPiston_t instance)
 
-      The part object for this robotic piston.
+      The part object for this servo.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      Inherited from :func:`krpc_SpaceCenter_RoboticServo_Part`.
+
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticPiston_TargetExtension(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_RoboticPiston_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticPiston_set_TargetExtension(krpc_connection_t connection, krpc_SpaceCenter_RoboticPiston_t instance, float value)
 
       Target extension of the piston.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticPiston_CurrentExtension(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_RoboticPiston_t instance)
 
@@ -4889,52 +4922,139 @@ Robotic Piston
 
       The minimum extension of the piston, in meters.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticPiston_MaxExtension(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_RoboticPiston_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticPiston_set_MaxExtension(krpc_connection_t connection, krpc_SpaceCenter_RoboticPiston_t instance, float value)
 
       The maximum extension of the piston, in meters.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticPiston_Rate(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_RoboticPiston_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticPiston_set_Rate(krpc_connection_t connection, krpc_SpaceCenter_RoboticPiston_t instance, float value)
 
-      Target movement rate in :math:`\mathrm{m/s}`.
+      Target movement rate, in :math:`\mathrm{{}^{\circ}/s}` for a hinge or rotation servo and
+      :math:`\mathrm{m/s}` for a piston.
 
-      :Game Scenes: Flight
+      Inherited from :func:`krpc_SpaceCenter_RoboticPositionServo_Rate`.
+
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticPiston_Damping(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_RoboticPiston_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticPiston_set_Damping(krpc_connection_t connection, krpc_SpaceCenter_RoboticPiston_t instance, float value)
 
-      Damping percentage.
+      The damping, as a percentage.
 
-      :Game Scenes: Flight
+      Inherited from :func:`krpc_SpaceCenter_RoboticPositionServo_Damping`.
+
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticPiston_Locked(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_RoboticPiston_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticPiston_set_Locked(krpc_connection_t connection, krpc_SpaceCenter_RoboticPiston_t instance, bool value)
 
-      Lock movement.
+      Whether the servo is locked.
 
-      :Game Scenes: Flight
+      Inherited from :func:`krpc_SpaceCenter_RoboticServo_Locked`.
+
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticPiston_MotorEngaged(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_RoboticPiston_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticPiston_set_MotorEngaged(krpc_connection_t connection, krpc_SpaceCenter_RoboticPiston_t instance, bool value)
 
       Whether the motor is engaged.
 
-      :Game Scenes: Flight
+      Inherited from :func:`krpc_SpaceCenter_RoboticServo_MotorEngaged`.
+
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticPiston_IsMoving(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_RoboticPiston_t instance)
 
       Whether the servo is currently moving.
 
+      Inherited from :func:`krpc_SpaceCenter_RoboticServo_IsMoving`.
+
       :Game Scenes: Flight
 
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticPiston_MoveHome(krpc_connection_t connection, krpc_SpaceCenter_RoboticPiston_t instance)
 
-      Move piston to its built position.
+      Move the servo to its built position.
+
+      Inherited from :func:`krpc_SpaceCenter_RoboticPositionServo_MoveHome`.
+
+
+      :Game Scenes: Flight
+
+
+
+Robotic Position Servo
+^^^^^^^^^^^^^^^^^^^^^^
+
+
+.. type:: krpc_SpaceCenter_RoboticPositionServo_t
+
+   The base class of robotic hinges, pistons and rotation servos, which move to a target
+   position.
+
+   | Base class: :type:`krpc_SpaceCenter_RoboticServo_t`
+   | Derived classes: :type:`krpc_SpaceCenter_RoboticHinge_t`, :type:`krpc_SpaceCenter_RoboticPiston_t`, :type:`krpc_SpaceCenter_RoboticRotation_t`
+
+   .. macro:: KRPC_CLASS_SPACECENTER_ROBOTICPOSITIONSERVO
+
+      The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
+
+   .. function:: krpc_error_t krpc_SpaceCenter_RoboticPositionServo_Part(krpc_connection_t connection, krpc_SpaceCenter_Part_t * returnValue, krpc_SpaceCenter_RoboticPositionServo_t instance)
+
+      The part object for this servo.
+
+      Inherited from :func:`krpc_SpaceCenter_RoboticServo_Part`.
+
+   
+
+   .. function:: krpc_error_t krpc_SpaceCenter_RoboticPositionServo_Rate(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_RoboticPositionServo_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_RoboticPositionServo_set_Rate(krpc_connection_t connection, krpc_SpaceCenter_RoboticPositionServo_t instance, float value)
+
+      Target movement rate, in :math:`\mathrm{{}^{\circ}/s}` for a hinge or rotation servo and
+      :math:`\mathrm{m/s}` for a piston.
+
+   
+
+   .. function:: krpc_error_t krpc_SpaceCenter_RoboticPositionServo_Damping(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_RoboticPositionServo_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_RoboticPositionServo_set_Damping(krpc_connection_t connection, krpc_SpaceCenter_RoboticPositionServo_t instance, float value)
+
+      The damping, as a percentage.
+
+   
+
+   .. function:: krpc_error_t krpc_SpaceCenter_RoboticPositionServo_Locked(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_RoboticPositionServo_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_RoboticPositionServo_set_Locked(krpc_connection_t connection, krpc_SpaceCenter_RoboticPositionServo_t instance, bool value)
+
+      Whether the servo is locked.
+
+      Inherited from :func:`krpc_SpaceCenter_RoboticServo_Locked`.
+
+   
+
+   .. function:: krpc_error_t krpc_SpaceCenter_RoboticPositionServo_MotorEngaged(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_RoboticPositionServo_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_RoboticPositionServo_set_MotorEngaged(krpc_connection_t connection, krpc_SpaceCenter_RoboticPositionServo_t instance, bool value)
+
+      Whether the motor is engaged.
+
+      Inherited from :func:`krpc_SpaceCenter_RoboticServo_MotorEngaged`.
+
+   
+
+   .. function:: krpc_error_t krpc_SpaceCenter_RoboticPositionServo_IsMoving(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_RoboticPositionServo_t instance)
+
+      Whether the servo is currently moving.
+
+      Inherited from :func:`krpc_SpaceCenter_RoboticServo_IsMoving`.
+
+      :Game Scenes: Flight
+
+   .. function:: krpc_error_t krpc_SpaceCenter_RoboticPositionServo_MoveHome(krpc_connection_t connection, krpc_SpaceCenter_RoboticPositionServo_t instance)
+
+      Move the servo to its built position.
 
 
       :Game Scenes: Flight
@@ -4949,22 +5069,26 @@ Robotic Rotation
 
    A robotic rotation servo. Obtained by calling :func:`krpc_SpaceCenter_Part_RoboticRotation`.
 
+   | Base class: :type:`krpc_SpaceCenter_RoboticPositionServo_t`
+
    .. macro:: KRPC_CLASS_SPACECENTER_ROBOTICROTATION
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticRotation_Part(krpc_connection_t connection, krpc_SpaceCenter_Part_t * returnValue, krpc_SpaceCenter_RoboticRotation_t instance)
 
-      The part object for this robotic rotation servo.
+      The part object for this servo.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      Inherited from :func:`krpc_SpaceCenter_RoboticServo_Part`.
+
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticRotation_TargetAngle(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_RoboticRotation_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticRotation_set_TargetAngle(krpc_connection_t connection, krpc_SpaceCenter_RoboticRotation_t instance, float value)
 
       Target angle.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticRotation_CurrentAngle(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_RoboticRotation_t instance)
 
@@ -4977,14 +5101,14 @@ Robotic Rotation
 
       The minimum angle the servo can rotate to, in degrees.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticRotation_MaxAngle(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_RoboticRotation_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticRotation_set_MaxAngle(krpc_connection_t connection, krpc_SpaceCenter_RoboticRotation_t instance, float value)
 
       The maximum angle the servo can rotate to, in degrees.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticRotation_AllowFullRotation(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_RoboticRotation_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticRotation_set_AllowFullRotation(krpc_connection_t connection, krpc_SpaceCenter_RoboticRotation_t instance, bool value)
@@ -4992,45 +5116,58 @@ Robotic Rotation
       Whether the servo is allowed to rotate freely through a full revolution,
       ignoring the angle limits.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticRotation_Rate(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_RoboticRotation_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticRotation_set_Rate(krpc_connection_t connection, krpc_SpaceCenter_RoboticRotation_t instance, float value)
 
-      Target movement rate in :math:`\mathrm{{}^{\circ}/s}`.
+      Target movement rate, in :math:`\mathrm{{}^{\circ}/s}` for a hinge or rotation servo and
+      :math:`\mathrm{m/s}` for a piston.
 
-      :Game Scenes: Flight
+      Inherited from :func:`krpc_SpaceCenter_RoboticPositionServo_Rate`.
+
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticRotation_Damping(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_RoboticRotation_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticRotation_set_Damping(krpc_connection_t connection, krpc_SpaceCenter_RoboticRotation_t instance, float value)
 
-      Damping percentage.
+      The damping, as a percentage.
 
-      :Game Scenes: Flight
+      Inherited from :func:`krpc_SpaceCenter_RoboticPositionServo_Damping`.
+
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticRotation_Locked(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_RoboticRotation_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticRotation_set_Locked(krpc_connection_t connection, krpc_SpaceCenter_RoboticRotation_t instance, bool value)
 
-      Lock Movement
+      Whether the servo is locked.
 
-      :Game Scenes: Flight
+      Inherited from :func:`krpc_SpaceCenter_RoboticServo_Locked`.
+
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticRotation_MotorEngaged(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_RoboticRotation_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticRotation_set_MotorEngaged(krpc_connection_t connection, krpc_SpaceCenter_RoboticRotation_t instance, bool value)
 
       Whether the motor is engaged.
 
-      :Game Scenes: Flight
+      Inherited from :func:`krpc_SpaceCenter_RoboticServo_MotorEngaged`.
+
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticRotation_IsMoving(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_RoboticRotation_t instance)
 
       Whether the servo is currently moving.
 
+      Inherited from :func:`krpc_SpaceCenter_RoboticServo_IsMoving`.
+
       :Game Scenes: Flight
 
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticRotation_MoveHome(krpc_connection_t connection, krpc_SpaceCenter_RoboticRotation_t instance)
 
-      Move rotation servo to its built position.
+      Move the servo to its built position.
+
+      Inherited from :func:`krpc_SpaceCenter_RoboticPositionServo_MoveHome`.
 
 
       :Game Scenes: Flight
@@ -5045,22 +5182,26 @@ Robotic Rotor
 
    A robotic rotor. Obtained by calling :func:`krpc_SpaceCenter_Part_RoboticRotor`.
 
+   | Base class: :type:`krpc_SpaceCenter_RoboticServo_t`
+
    .. macro:: KRPC_CLASS_SPACECENTER_ROBOTICROTOR
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticRotor_Part(krpc_connection_t connection, krpc_SpaceCenter_Part_t * returnValue, krpc_SpaceCenter_RoboticRotor_t instance)
 
-      The part object for this robotic rotor.
+      The part object for this servo.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      Inherited from :func:`krpc_SpaceCenter_RoboticServo_Part`.
+
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticRotor_TargetRPM(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_RoboticRotor_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticRotor_set_TargetRPM(krpc_connection_t connection, krpc_SpaceCenter_RoboticRotor_t instance, float value)
 
       Target RPM.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticRotor_CurrentRPM(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_RoboticRotor_t instance)
 
@@ -5073,46 +5214,94 @@ Robotic Rotor
 
       Whether the rotor direction is inverted.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticRotor_TorqueLimit(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_RoboticRotor_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticRotor_set_TorqueLimit(krpc_connection_t connection, krpc_SpaceCenter_RoboticRotor_t instance, float value)
 
       Torque limit percentage.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticRotor_MaxTorque(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_RoboticRotor_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticRotor_set_MaxTorque(krpc_connection_t connection, krpc_SpaceCenter_RoboticRotor_t instance, float value)
 
       The maximum torque the rotor can generate, in kilonewtons.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticRotor_BrakePercentage(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_RoboticRotor_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticRotor_set_BrakePercentage(krpc_connection_t connection, krpc_SpaceCenter_RoboticRotor_t instance, float value)
 
       The percentage of braking force applied to the rotor.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticRotor_Locked(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_RoboticRotor_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticRotor_set_Locked(krpc_connection_t connection, krpc_SpaceCenter_RoboticRotor_t instance, bool value)
 
-      Lock movement.
+      Whether the servo is locked.
 
-      :Game Scenes: Flight
+      Inherited from :func:`krpc_SpaceCenter_RoboticServo_Locked`.
+
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticRotor_MotorEngaged(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_RoboticRotor_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticRotor_set_MotorEngaged(krpc_connection_t connection, krpc_SpaceCenter_RoboticRotor_t instance, bool value)
 
       Whether the motor is engaged.
 
-      :Game Scenes: Flight
+      Inherited from :func:`krpc_SpaceCenter_RoboticServo_MotorEngaged`.
+
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RoboticRotor_IsMoving(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_RoboticRotor_t instance)
 
-      Whether the rotor is currently moving.
+      Whether the servo is currently moving.
+
+      Inherited from :func:`krpc_SpaceCenter_RoboticServo_IsMoving`.
+
+      :Game Scenes: Flight
+
+
+
+Robotic Servo
+^^^^^^^^^^^^^
+
+
+.. type:: krpc_SpaceCenter_RoboticServo_t
+
+   The base class of robotic hinges, pistons, rotation servos and rotors.
+
+   | Derived classes: :type:`krpc_SpaceCenter_RoboticPositionServo_t`, :type:`krpc_SpaceCenter_RoboticRotor_t`
+
+   .. macro:: KRPC_CLASS_SPACECENTER_ROBOTICSERVO
+
+      The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
+
+   .. function:: krpc_error_t krpc_SpaceCenter_RoboticServo_Part(krpc_connection_t connection, krpc_SpaceCenter_Part_t * returnValue, krpc_SpaceCenter_RoboticServo_t instance)
+
+      The part object for this servo.
+
+   
+
+   .. function:: krpc_error_t krpc_SpaceCenter_RoboticServo_Locked(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_RoboticServo_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_RoboticServo_set_Locked(krpc_connection_t connection, krpc_SpaceCenter_RoboticServo_t instance, bool value)
+
+      Whether the servo is locked.
+
+   
+
+   .. function:: krpc_error_t krpc_SpaceCenter_RoboticServo_MotorEngaged(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_RoboticServo_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_RoboticServo_set_MotorEngaged(krpc_connection_t connection, krpc_SpaceCenter_RoboticServo_t instance, bool value)
+
+      Whether the motor is engaged.
+
+   
+
+   .. function:: krpc_error_t krpc_SpaceCenter_RoboticServo_IsMoving(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_RoboticServo_t instance)
+
+      Whether the servo is currently moving.
 
       :Game Scenes: Flight
 
@@ -5134,7 +5323,7 @@ RCS
 
       The part object for this RCS.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RCS_Active(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_RCS_t instance)
 
@@ -5151,49 +5340,49 @@ RCS
 
       Whether the RCS thrusters are enabled.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RCS_PitchEnabled(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_RCS_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_RCS_set_PitchEnabled(krpc_connection_t connection, krpc_SpaceCenter_RCS_t instance, bool value)
 
       Whether the RCS thruster will fire when pitch control input is given.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RCS_YawEnabled(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_RCS_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_RCS_set_YawEnabled(krpc_connection_t connection, krpc_SpaceCenter_RCS_t instance, bool value)
 
       Whether the RCS thruster will fire when yaw control input is given.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RCS_RollEnabled(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_RCS_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_RCS_set_RollEnabled(krpc_connection_t connection, krpc_SpaceCenter_RCS_t instance, bool value)
 
       Whether the RCS thruster will fire when roll control input is given.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RCS_ForwardEnabled(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_RCS_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_RCS_set_ForwardEnabled(krpc_connection_t connection, krpc_SpaceCenter_RCS_t instance, bool value)
 
       Whether the RCS thruster will fire when forward control input is given.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RCS_UpEnabled(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_RCS_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_RCS_set_UpEnabled(krpc_connection_t connection, krpc_SpaceCenter_RCS_t instance, bool value)
 
       Whether the RCS thruster will fire when up control input is given.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RCS_RightEnabled(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_RCS_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_RCS_set_RightEnabled(krpc_connection_t connection, krpc_SpaceCenter_RCS_t instance, bool value)
 
       Whether the RCS thruster will fire when right control input is given.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RCS_InputOverride(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_RCS_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_RCS_set_InputOverride(krpc_connection_t connection, krpc_SpaceCenter_RCS_t instance, bool value)
@@ -5236,6 +5425,27 @@ RCS
          The block ignores the component for an axis it is disabled for, such as right when
          :func:`krpc_SpaceCenter_RCS_RightEnabled` is ``false``.
 
+   .. function:: krpc_error_t krpc_SpaceCenter_RCS_ThrustersOverride(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_RCS_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_RCS_set_ThrustersOverride(krpc_connection_t connection, krpc_SpaceCenter_RCS_t instance, bool value)
+
+      Whether the thrusters are being set individually, bypassing the vessel's normal flight
+      controls and :func:`krpc_SpaceCenter_RCS_InputOverride`. When enabled, each thruster in
+      :func:`krpc_SpaceCenter_RCS_Thrusters` fires at its :func:`krpc_SpaceCenter_Thruster_ThrustLevel`, which starts
+      at zero. The override is automatically released if the controlling client disconnects
+      or the vessel changes.
+      Precision mode and the axis toggles, such as :func:`krpc_SpaceCenter_RCS_PitchEnabled`, do not affect
+      an overridden block.
+
+      :Game Scenes: Flight
+
+      :Requires: |mod Harmony|
+
+   .. function:: krpc_error_t krpc_SpaceCenter_RCS_MinThrustLevel(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_RCS_t instance)
+
+      The thrust level at or below which a thruster does not fire, between 0 and 1.
+
+   
+
    .. function:: krpc_error_t krpc_SpaceCenter_RCS_AvailableTorque(krpc_connection_t connection, krpc_SpaceCenter_AxisRange_t * returnValue, krpc_SpaceCenter_RCS_t instance)
 
       The available torque, in :math:`\mathrm{N \cdot m}`, that can be produced by this RCS,
@@ -5249,8 +5459,10 @@ RCS
       .. note::
 
          Precision mode weakens the block, and the available torque follows it. A block
-         driven by :func:`krpc_SpaceCenter_RCS_InputOverride` is exempt, so :func:`krpc_SpaceCenter_RCS_OverrideWrench`
-         can report the larger torque an override reaches.
+         driven by :func:`krpc_SpaceCenter_RCS_InputOverride` or :func:`krpc_SpaceCenter_RCS_ThrustersOverride` is exempt, so
+         :func:`krpc_SpaceCenter_RCS_OverrideWrench` can report the larger torque an override reaches.
+         The axis toggles, such as :func:`krpc_SpaceCenter_RCS_PitchEnabled`, remove the torque in their axes,
+         except from a block driven by :func:`krpc_SpaceCenter_RCS_ThrustersOverride`.
 
    .. function:: krpc_error_t krpc_SpaceCenter_RCS_AvailableForce(krpc_connection_t connection, krpc_SpaceCenter_AxisRange_t * returnValue, krpc_SpaceCenter_RCS_t instance)
 
@@ -5265,8 +5477,8 @@ RCS
       .. note::
 
          Precision mode weakens the block, and the available force follows it. A block
-         driven by :func:`krpc_SpaceCenter_RCS_InputOverride` is exempt, so :func:`krpc_SpaceCenter_RCS_OverrideWrench`
-         can report the larger force an override reaches.
+         driven by :func:`krpc_SpaceCenter_RCS_InputOverride` or :func:`krpc_SpaceCenter_RCS_ThrustersOverride` is exempt, so
+         :func:`krpc_SpaceCenter_RCS_OverrideWrench` can report the larger force an override reaches.
 
    .. function:: krpc_error_t krpc_SpaceCenter_RCS_Force(krpc_connection_t connection, krpc_tuple_double_double_double_t * returnValue, krpc_SpaceCenter_RCS_t instance)
 
@@ -5324,14 +5536,14 @@ RCS
       The maximum amount of thrust that can be produced by the RCS thrusters when active
       in a vacuum, in Newtons.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RCS_ThrustLimit(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_RCS_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_RCS_set_ThrustLimit(krpc_connection_t connection, krpc_SpaceCenter_RCS_t instance, float value)
 
       The thrust limiter of the thruster. A value between 0 and 1.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RCS_Thrusters(krpc_connection_t connection, krpc_list_object_t * returnValue, krpc_SpaceCenter_RCS_t instance)
 
@@ -5350,26 +5562,26 @@ RCS
 
       The vacuum specific impulse of the RCS, in seconds.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RCS_KerbinSeaLevelSpecificImpulse(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_RCS_t instance)
 
       The specific impulse of the RCS at sea level on Kerbin, in seconds.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RCS_Propellants(krpc_connection_t connection, krpc_list_string_t * returnValue, krpc_SpaceCenter_RCS_t instance)
 
       The names of resources that the RCS consumes.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RCS_PropellantRatios(krpc_connection_t connection, krpc_dictionary_string_float_t * returnValue, krpc_SpaceCenter_RCS_t instance)
 
       The ratios of resources that the RCS consumes. A dictionary mapping resource names
       to the ratios at which they are consumed by the RCS.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_RCS_HasFuel(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_RCS_t instance)
 
@@ -5395,7 +5607,7 @@ Sensor
 
       The part object for this sensor.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Sensor_Active(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Sensor_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_Sensor_set_Active(krpc_connection_t connection, krpc_SpaceCenter_Sensor_t instance, bool value)
@@ -5404,7 +5616,7 @@ Sensor
 
       :Game Scenes: Flight
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Sensor_Value(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_Sensor_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_Sensor_Value(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_Sensor_t instance)
 
       The current value of the sensor.
 
@@ -5436,34 +5648,54 @@ Solar Panel
 
       Includes the curved solar panels of Near Future Solar.
 
+   | Base class: :type:`krpc_SpaceCenter_DeployablePart_t`
+
    .. macro:: KRPC_CLASS_SPACECENTER_SOLARPANEL
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
    .. function:: krpc_error_t krpc_SpaceCenter_SolarPanel_Part(krpc_connection_t connection, krpc_SpaceCenter_Part_t * returnValue, krpc_SpaceCenter_SolarPanel_t instance)
 
-      The part object for this solar panel.
+      The part object for this deployable part.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      Inherited from :func:`krpc_SpaceCenter_DeployablePart_Part`.
+
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_SolarPanel_Deployable(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_SolarPanel_t instance)
 
-      Whether the solar panel is deployable.
+      Whether the part is deployable.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      Inherited from :func:`krpc_SpaceCenter_DeployablePart_Deployable`.
+
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_SolarPanel_Deployed(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_SolarPanel_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_SolarPanel_set_Deployed(krpc_connection_t connection, krpc_SpaceCenter_SolarPanel_t instance, bool value)
 
-      Whether the solar panel is extended.
+      Whether the part is fully deployed.
 
-      :Game Scenes: Flight
+      Inherited from :func:`krpc_SpaceCenter_DeployablePart_Deployed`.
+
+   
+
+      .. note::
+
+         A part that is not deployable is deployed unless it is broken.
+         Throws :macro:`KRPC_EXCEPTION_KRPC_INVALIDOPERATIONEXCEPTION` if set on a part that is not deployable.
 
    .. function:: krpc_error_t krpc_SpaceCenter_SolarPanel_State(krpc_connection_t connection, krpc_SpaceCenter_DeployableState_t * returnValue, krpc_SpaceCenter_SolarPanel_t instance)
 
-      The current state of the solar panel.
+      The current state of the part.
 
-      :Game Scenes: Flight
+      Inherited from :func:`krpc_SpaceCenter_DeployablePart_State`.
+
+   
+
+      .. note::
+
+         A part that is not deployable is :macro:`KRPC_SPACECENTER_DEPLOYABLESTATE_DEPLOYED` unless it is
+         broken.
 
    .. function:: krpc_error_t krpc_SpaceCenter_SolarPanel_EnergyFlow(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_SolarPanel_t instance)
 
@@ -5504,13 +5736,26 @@ Thruster
 
       The :func:`krpc_SpaceCenter_Thruster_Part` that contains this thruster.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Thruster_Thrust(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Thruster_t instance)
 
       The thrust being produced by the thruster, in Newtons.
 
       :Game Scenes: Flight
+
+   .. function:: krpc_error_t krpc_SpaceCenter_Thruster_ThrustLevel(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Thruster_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_Thruster_set_ThrustLevel(krpc_connection_t connection, krpc_SpaceCenter_Thruster_t instance, float value)
+
+      The thrust level applied when :func:`krpc_SpaceCenter_RCS_ThrustersOverride` is enabled. A value
+      between 0 and 1, which the block's :func:`krpc_SpaceCenter_RCS_ThrustLimit` scales. The thruster
+      fires when it is above :func:`krpc_SpaceCenter_RCS_MinThrustLevel`.
+      Throws an exception if the thruster is part of an engine, whose thrust is set by
+      :func:`krpc_SpaceCenter_Engine_Throttle`.
+
+      :Game Scenes: Flight
+
+      :Requires: |mod Harmony|
 
    .. function:: krpc_error_t krpc_SpaceCenter_Thruster_ThrustPosition(krpc_connection_t connection, krpc_tuple_double_double_double_t * returnValue, krpc_SpaceCenter_Thruster_t instance, krpc_SpaceCenter_ReferenceFrame_t referenceFrame)
 
@@ -5522,7 +5767,7 @@ Thruster
        * **referenceFrame** -- The reference frame that the returned position vector is in.
 
       :returns: The position as a vector.
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Thruster_ThrustDirection(krpc_connection_t connection, krpc_tuple_double_double_double_t * returnValue, krpc_SpaceCenter_Thruster_t instance, krpc_SpaceCenter_ReferenceFrame_t referenceFrame)
 
@@ -5535,7 +5780,7 @@ Thruster
        * **referenceFrame** -- The reference frame that the returned direction is in.
 
       :returns: The direction as a unit vector.
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Thruster_ThrustReferenceFrame(krpc_connection_t connection, krpc_SpaceCenter_ReferenceFrame_t * returnValue, krpc_SpaceCenter_Thruster_t instance)
 
@@ -5550,13 +5795,13 @@ Thruster
       * The y-axis points along the thrust direction.
       * The x-axis and z-axis are perpendicular to the thrust direction.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Thruster_Gimballed(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Thruster_t instance)
 
       Whether the thruster is gimballed.
 
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Thruster_GimbalPosition(krpc_connection_t connection, krpc_tuple_double_double_double_t * returnValue, krpc_SpaceCenter_Thruster_t instance, krpc_SpaceCenter_ReferenceFrame_t referenceFrame)
 
@@ -5567,7 +5812,7 @@ Thruster
        * **referenceFrame** -- The reference frame that the returned position vector is in.
 
       :returns: The position as a vector.
-      :Game Scenes: Flight
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Thruster_GimbalAngle(krpc_connection_t connection, krpc_tuple_double_double_double_t * returnValue, krpc_SpaceCenter_Thruster_t instance)
 
@@ -5585,8 +5830,7 @@ Thruster
        * **referenceFrame** -- The reference frame that the returned position vector is in.
 
       :returns: The position as a vector.
-      :Game Scenes: Flight
-
+   
 
       .. note::
 
@@ -5604,7 +5848,174 @@ Thruster
        * **referenceFrame** -- The reference frame that the returned direction is in.
 
       :returns: The direction as a unit vector.
+   
+
+
+
+Undercarriage
+^^^^^^^^^^^^^
+
+
+.. type:: krpc_SpaceCenter_Undercarriage_t
+
+   The base class of landing legs and wheels.
+
+   | Base class: :type:`krpc_SpaceCenter_DeployablePart_t`
+   | Derived classes: :type:`krpc_SpaceCenter_Leg_t`, :type:`krpc_SpaceCenter_Wheel_t`
+
+   .. macro:: KRPC_CLASS_SPACECENTER_UNDERCARRIAGE
+
+      The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
+
+   .. function:: krpc_error_t krpc_SpaceCenter_Undercarriage_Part(krpc_connection_t connection, krpc_SpaceCenter_Part_t * returnValue, krpc_SpaceCenter_Undercarriage_t instance)
+
+      The part object for this deployable part.
+
+      Inherited from :func:`krpc_SpaceCenter_DeployablePart_Part`.
+
+   
+
+   .. function:: krpc_error_t krpc_SpaceCenter_Undercarriage_State(krpc_connection_t connection, krpc_SpaceCenter_DeployableState_t * returnValue, krpc_SpaceCenter_Undercarriage_t instance)
+
+      The current state of the part.
+
+      Inherited from :func:`krpc_SpaceCenter_DeployablePart_State`.
+
+   
+
+      .. note::
+
+         A part that is not deployable is :macro:`KRPC_SPACECENTER_DEPLOYABLESTATE_DEPLOYED` unless it is
+         broken.
+
+   .. function:: krpc_error_t krpc_SpaceCenter_Undercarriage_Deployable(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Undercarriage_t instance)
+
+      Whether the part is deployable.
+
+      Inherited from :func:`krpc_SpaceCenter_DeployablePart_Deployable`.
+
+   
+
+   .. function:: krpc_error_t krpc_SpaceCenter_Undercarriage_Deployed(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Undercarriage_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_Undercarriage_set_Deployed(krpc_connection_t connection, krpc_SpaceCenter_Undercarriage_t instance, bool value)
+
+      Whether the part is fully deployed.
+
+      Inherited from :func:`krpc_SpaceCenter_DeployablePart_Deployed`.
+
+   
+
+      .. note::
+
+         A part that is not deployable is deployed unless it is broken.
+         Throws :macro:`KRPC_EXCEPTION_KRPC_INVALIDOPERATIONEXCEPTION` if set on a part that is not deployable.
+
+   .. function:: krpc_error_t krpc_SpaceCenter_Undercarriage_Grounded(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Undercarriage_t instance)
+
+      Whether the part is touching the ground.
+
       :Game Scenes: Flight
+
+   .. function:: krpc_error_t krpc_SpaceCenter_Undercarriage_HasSuspension(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Undercarriage_t instance)
+
+      Whether the part has suspension.
+
+   
+
+   .. function:: krpc_error_t krpc_SpaceCenter_Undercarriage_SuspensionSpringStrength(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Undercarriage_t instance)
+
+      Suspension spring strength, as set in the editor.
+      Throws an exception if the part has no suspension.
+
+   
+
+   .. function:: krpc_error_t krpc_SpaceCenter_Undercarriage_SuspensionDamperStrength(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Undercarriage_t instance)
+
+      Suspension damper strength, as set in the editor.
+      Throws an exception if the part has no suspension.
+
+   
+
+   .. function:: krpc_error_t krpc_SpaceCenter_Undercarriage_SuspensionSpring(krpc_connection_t connection, float * returnValue, bool * returnValueIsNull, krpc_SpaceCenter_Undercarriage_t instance)
+
+      The spring constant of the suspension, in :math:`\mathrm{kN/m}`, or ``nullptr`` while
+      the part is not grounded.
+      Throws an exception if the part has no suspension.
+
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The game updates it while the part is grounded, from
+         :func:`krpc_SpaceCenter_Undercarriage_SuspensionSpringStrength`, the vessel's mass, the part's compression and
+         the local gravity.
+
+   .. function:: krpc_error_t krpc_SpaceCenter_Undercarriage_SuspensionDamper(krpc_connection_t connection, float * returnValue, bool * returnValueIsNull, krpc_SpaceCenter_Undercarriage_t instance)
+
+      The damping constant of the suspension, in :math:`\mathrm{kN \cdot s/m}`, or ``nullptr``
+      while the part is not grounded.
+      Throws an exception if the part has no suspension.
+
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The game updates it while the part is grounded, from
+         :func:`krpc_SpaceCenter_Undercarriage_SuspensionDamperStrength` and :func:`krpc_SpaceCenter_Undercarriage_SuspensionSpring`.
+
+   .. function:: krpc_error_t krpc_SpaceCenter_Undercarriage_SuspensionTravel(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Undercarriage_t instance)
+
+      The travel of the suspension, in meters.
+
+      :Game Scenes: Flight
+
+   .. function:: krpc_error_t krpc_SpaceCenter_Undercarriage_Load(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Undercarriage_t instance)
+
+      The force pressing the part into the ground, in :math:`\mathrm{kN}`.
+
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The game raises the load of a grounded landing leg to at least 10 kN, and of a
+         grounded wheel to at least 0.5 kN, or 10 kN with the old friction model.
+         :func:`krpc_SpaceCenter_Undercarriage_ImpactTolerance` applies to the rise in this value.
+
+   .. function:: krpc_error_t krpc_SpaceCenter_Undercarriage_ContactPosition(krpc_connection_t connection, krpc_tuple_double_double_double_t * returnValue, krpc_SpaceCenter_Undercarriage_t instance, krpc_SpaceCenter_ReferenceFrame_t referenceFrame)
+
+      The position of the bottom of the part, in the given reference frame. While the
+      part is grounded, this is where it touches the ground.
+
+      :Parameters:
+
+       * **referenceFrame** -- The reference frame that the returned position vector is in.
+
+      :returns: The position as a vector.
+      :Game Scenes: Flight
+
+   .. function:: krpc_error_t krpc_SpaceCenter_Undercarriage_ImpactTolerance(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Undercarriage_t instance)
+
+      The rise in :func:`krpc_SpaceCenter_Undercarriage_Load` over one physics tick that breaks the part, in
+      :math:`\mathrm{kN}`.
+      Throws an exception if the part is not breakable.
+
+   
+
+      .. note::
+
+         The game scales the rise by the local gravity divided by standard gravity before
+         comparing it with this tolerance.
+
+   .. function:: krpc_error_t krpc_SpaceCenter_Undercarriage_ExplodeMultiplier(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Undercarriage_t instance)
+
+      The multiple of :func:`krpc_SpaceCenter_Undercarriage_ImpactTolerance` that destroys the part, in place of
+      breaking it.
+      Throws an exception if the part is not breakable.
+
+   
 
 
 
@@ -5618,21 +6029,32 @@ Wheel
    Obtained by calling :func:`krpc_SpaceCenter_Part_Wheel`.
    Can be used to control the motors, steering and deployment of wheels, among other things.
 
+   | Base class: :type:`krpc_SpaceCenter_Undercarriage_t`
+
    .. macro:: KRPC_CLASS_SPACECENTER_WHEEL
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
    .. function:: krpc_error_t krpc_SpaceCenter_Wheel_Part(krpc_connection_t connection, krpc_SpaceCenter_Part_t * returnValue, krpc_SpaceCenter_Wheel_t instance)
 
-      The part object for this wheel.
+      The part object for this deployable part.
+
+      Inherited from :func:`krpc_SpaceCenter_DeployablePart_Part`.
 
    
 
    .. function:: krpc_error_t krpc_SpaceCenter_Wheel_State(krpc_connection_t connection, krpc_SpaceCenter_DeployableState_t * returnValue, krpc_SpaceCenter_Wheel_t instance)
 
-      The current state of the wheel.
+      The current state of the part.
+
+      Inherited from :func:`krpc_SpaceCenter_DeployablePart_State`.
 
    
+
+      .. note::
+
+         A part that is not deployable is :macro:`KRPC_SPACECENTER_DEPLOYABLESTATE_DEPLOYED` unless it is
+         broken.
 
    .. function:: krpc_error_t krpc_SpaceCenter_Wheel_Radius(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Wheel_t instance)
 
@@ -5642,9 +6064,11 @@ Wheel
 
    .. function:: krpc_error_t krpc_SpaceCenter_Wheel_Grounded(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Wheel_t instance)
 
-      Whether the wheel is touching the ground.
+      Whether the part is touching the ground.
 
-   
+      Inherited from :func:`krpc_SpaceCenter_Undercarriage_Grounded`.
+
+      :Game Scenes: Flight
 
    .. function:: krpc_error_t krpc_SpaceCenter_Wheel_HasBrakes(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Wheel_t instance)
 
@@ -5676,16 +6100,25 @@ Wheel
 
    .. function:: krpc_error_t krpc_SpaceCenter_Wheel_Deployable(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Wheel_t instance)
 
-      Whether the wheel is deployable.
+      Whether the part is deployable.
+
+      Inherited from :func:`krpc_SpaceCenter_DeployablePart_Deployable`.
 
    
 
    .. function:: krpc_error_t krpc_SpaceCenter_Wheel_Deployed(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Wheel_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_Wheel_set_Deployed(krpc_connection_t connection, krpc_SpaceCenter_Wheel_t instance, bool value)
 
-      Whether the wheel is deployed.
+      Whether the part is fully deployed.
+
+      Inherited from :func:`krpc_SpaceCenter_DeployablePart_Deployed`.
 
    
+
+      .. note::
+
+         A part that is not deployable is deployed unless it is broken.
+         Throws :macro:`KRPC_EXCEPTION_KRPC_INVALIDOPERATIONEXCEPTION` if set on a part that is not deployable.
 
    .. function:: krpc_error_t krpc_SpaceCenter_Wheel_Powered(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Wheel_t instance)
 
@@ -5711,14 +6144,14 @@ Wheel
 
       Whether the direction of the motor is inverted.
 
-   
+      :Game Scenes: Flight
 
    .. function:: krpc_error_t krpc_SpaceCenter_Wheel_MotorOutput(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Wheel_t instance)
 
       The output of the motor. This is the torque currently being generated, in
       :math:`\mathrm{N \cdot m}`.
 
-   
+      :Game Scenes: Flight
 
    .. function:: krpc_error_t krpc_SpaceCenter_Wheel_TractionControlEnabled(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Wheel_t instance)
    .. function:: krpc_error_t krpc_SpaceCenter_Wheel_set_TractionControlEnabled(krpc_connection_t connection, krpc_SpaceCenter_Wheel_t instance, bool value)
@@ -5791,74 +6224,92 @@ Wheel
 
    .. function:: krpc_error_t krpc_SpaceCenter_Wheel_HasSuspension(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Wheel_t instance)
 
-      Whether the wheel has suspension.
+      Whether the part has suspension.
+
+      Inherited from :func:`krpc_SpaceCenter_Undercarriage_HasSuspension`.
 
    
 
    .. function:: krpc_error_t krpc_SpaceCenter_Wheel_SuspensionSpringStrength(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Wheel_t instance)
 
       Suspension spring strength, as set in the editor.
+      Throws an exception if the part has no suspension.
+
+      Inherited from :func:`krpc_SpaceCenter_Undercarriage_SuspensionSpringStrength`.
 
    
 
    .. function:: krpc_error_t krpc_SpaceCenter_Wheel_SuspensionDamperStrength(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Wheel_t instance)
 
       Suspension damper strength, as set in the editor.
+      Throws an exception if the part has no suspension.
+
+      Inherited from :func:`krpc_SpaceCenter_Undercarriage_SuspensionDamperStrength`.
 
    
 
    .. function:: krpc_error_t krpc_SpaceCenter_Wheel_SuspensionSpring(krpc_connection_t connection, float * returnValue, bool * returnValueIsNull, krpc_SpaceCenter_Wheel_t instance)
 
       The spring constant of the suspension, in :math:`\mathrm{kN/m}`, or ``nullptr`` while
-      the wheel is not grounded.
-      Throws an exception if the wheel has no suspension.
+      the part is not grounded.
+      Throws an exception if the part has no suspension.
+
+      Inherited from :func:`krpc_SpaceCenter_Undercarriage_SuspensionSpring`.
 
       :Game Scenes: Flight
 
 
       .. note::
 
-         The game updates it while the wheel is grounded, from
-         :func:`krpc_SpaceCenter_Wheel_SuspensionSpringStrength`, the vessel's mass, the wheel's compression and
+         The game updates it while the part is grounded, from
+         :func:`krpc_SpaceCenter_Undercarriage_SuspensionSpringStrength`, the vessel's mass, the part's compression and
          the local gravity.
 
    .. function:: krpc_error_t krpc_SpaceCenter_Wheel_SuspensionDamper(krpc_connection_t connection, float * returnValue, bool * returnValueIsNull, krpc_SpaceCenter_Wheel_t instance)
 
       The damping constant of the suspension, in :math:`\mathrm{kN \cdot s/m}`, or ``nullptr``
-      while the wheel is not grounded.
-      Throws an exception if the wheel has no suspension.
+      while the part is not grounded.
+      Throws an exception if the part has no suspension.
+
+      Inherited from :func:`krpc_SpaceCenter_Undercarriage_SuspensionDamper`.
 
       :Game Scenes: Flight
 
 
       .. note::
 
-         The game updates it while the wheel is grounded, from
-         :func:`krpc_SpaceCenter_Wheel_SuspensionDamperStrength` and :func:`krpc_SpaceCenter_Wheel_SuspensionSpring`.
+         The game updates it while the part is grounded, from
+         :func:`krpc_SpaceCenter_Undercarriage_SuspensionDamperStrength` and :func:`krpc_SpaceCenter_Undercarriage_SuspensionSpring`.
 
    .. function:: krpc_error_t krpc_SpaceCenter_Wheel_SuspensionTravel(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Wheel_t instance)
 
       The travel of the suspension, in meters.
 
+      Inherited from :func:`krpc_SpaceCenter_Undercarriage_SuspensionTravel`.
+
       :Game Scenes: Flight
 
    .. function:: krpc_error_t krpc_SpaceCenter_Wheel_Load(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Wheel_t instance)
 
-      The force pressing the wheel into the ground, in :math:`\mathrm{kN}`.
+      The force pressing the part into the ground, in :math:`\mathrm{kN}`.
+
+      Inherited from :func:`krpc_SpaceCenter_Undercarriage_Load`.
 
       :Game Scenes: Flight
 
 
       .. note::
 
-         The game raises the load of a grounded wheel to at least 0.5 kN, or 10 kN for a wheel
-         with the old friction model. :func:`krpc_SpaceCenter_Wheel_ImpactTolerance` applies to the rise in
-         this value.
+         The game raises the load of a grounded landing leg to at least 10 kN, and of a
+         grounded wheel to at least 0.5 kN, or 10 kN with the old friction model.
+         :func:`krpc_SpaceCenter_Undercarriage_ImpactTolerance` applies to the rise in this value.
 
    .. function:: krpc_error_t krpc_SpaceCenter_Wheel_ContactPosition(krpc_connection_t connection, krpc_tuple_double_double_double_t * returnValue, krpc_SpaceCenter_Wheel_t instance, krpc_SpaceCenter_ReferenceFrame_t referenceFrame)
 
-      The position of the bottom of the wheel, in the given reference frame. While the
-      wheel is grounded, this is where it touches the ground.
+      The position of the bottom of the part, in the given reference frame. While the
+      part is grounded, this is where it touches the ground.
+
+      Inherited from :func:`krpc_SpaceCenter_Undercarriage_ContactPosition`.
 
       :Parameters:
 
@@ -5871,7 +6322,7 @@ Wheel
 
       Whether the wheel is broken.
 
-   
+      :Game Scenes: Flight
 
    .. function:: krpc_error_t krpc_SpaceCenter_Wheel_Repairable(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Wheel_t instance)
 
@@ -5883,7 +6334,7 @@ Wheel
 
       Current stress on the wheel.
 
-   
+      :Game Scenes: Flight
 
    .. function:: krpc_error_t krpc_SpaceCenter_Wheel_StressTolerance(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Wheel_t instance)
 
@@ -5893,9 +6344,11 @@ Wheel
 
    .. function:: krpc_error_t krpc_SpaceCenter_Wheel_ImpactTolerance(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Wheel_t instance)
 
-      The rise in :func:`krpc_SpaceCenter_Wheel_Load` over one physics tick that breaks the wheel, in
+      The rise in :func:`krpc_SpaceCenter_Undercarriage_Load` over one physics tick that breaks the part, in
       :math:`\mathrm{kN}`.
-      Throws an exception if the wheel is not breakable.
+      Throws an exception if the part is not breakable.
+
+      Inherited from :func:`krpc_SpaceCenter_Undercarriage_ImpactTolerance`.
 
    
 
@@ -5906,9 +6359,11 @@ Wheel
 
    .. function:: krpc_error_t krpc_SpaceCenter_Wheel_ExplodeMultiplier(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Wheel_t instance)
 
-      The multiple of :func:`krpc_SpaceCenter_Wheel_ImpactTolerance` that destroys the wheel, in place of
+      The multiple of :func:`krpc_SpaceCenter_Undercarriage_ImpactTolerance` that destroys the part, in place of
       breaking it.
-      Throws an exception if the wheel is not breakable.
+      Throws an exception if the part is not breakable.
+
+      Inherited from :func:`krpc_SpaceCenter_Undercarriage_ExplodeMultiplier`.
 
    
 
@@ -5916,19 +6371,19 @@ Wheel
 
       Current stress on the wheel as a percentage of its stress tolerance.
 
-   
+      :Game Scenes: Flight
 
    .. function:: krpc_error_t krpc_SpaceCenter_Wheel_Deflection(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Wheel_t instance)
 
       Current deflection of the wheel.
 
-   
+      :Game Scenes: Flight
 
    .. function:: krpc_error_t krpc_SpaceCenter_Wheel_Slip(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Wheel_t instance)
 
       Current slip of the wheel.
 
-   
+      :Game Scenes: Flight
 
 
 
@@ -5965,3 +6420,7 @@ Wheel
    .. macro:: KRPC_SPACECENTER_MOTORSTATE_NOTENOUGHRESOURCES
 
       The motor does not have enough resources to run.
+
+
+
+.. include:: /mods.inc

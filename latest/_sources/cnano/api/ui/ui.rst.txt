@@ -40,7 +40,7 @@ Provides functionality for drawing and interacting with in-game user interface e
 
 
 
-.. function:: krpc_error_t krpc_UI_Message(krpc_connection_t connection, const char * content, float duration, krpc_UI_MessagePosition_t position, const krpc_StdLib_ColorRGBA_t * color, float size)
+.. function:: krpc_error_t krpc_UI_Message(krpc_connection_t connection, krpc_string_t content, float duration, krpc_UI_MessagePosition_t position, const krpc_StdLib_ColorRGBA_t * color, float size)
 
    Display a message on the screen.
 

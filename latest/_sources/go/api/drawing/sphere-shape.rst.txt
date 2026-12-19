@@ -1,0 +1,30 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: drawing
+   :no-index:
+
+SphereShape
+===========
+
+
+.. go:type:: SphereShape
+
+   The base class of points and spheres, drawn at a position in a reference frame.
+
+   | Base class: :go:type:`~drawing.Drawable`
+   | Derived classes: :go:type:`~drawing.Point`, :go:type:`~drawing.Sphere`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~drawing.Drawable`: :go:meth:`Visible <drawing.Drawable.Visible>`, :go:meth:`SetVisible <drawing.Drawable.SetVisible>`, :go:meth:`Color <drawing.Drawable.Color>`, :go:meth:`SetColor <drawing.Drawable.SetColor>`, :go:meth:`Material <drawing.Drawable.Material>`, :go:meth:`SetMaterial <drawing.Drawable.SetMaterial>`, :go:meth:`Remove <drawing.Drawable.Remove>`
+
+   .. go:method:: ReferenceFrame(ctx context.Context) (spacecenter.ReferenceFrame, error)
+                  SetReferenceFrame(ctx context.Context, value spacecenter.ReferenceFrame) error
+
+      The reference frame for the positions of the object.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~spacecenter.ReferenceFrame`
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph

@@ -1,0 +1,56 @@
+.. default-domain:: py
+.. highlight:: py
+.. currentmodule:: Drawing
+
+NavballMarker
+=============
+
+
+.. class:: NavballMarker
+
+   A marker drawn on the navball. Created using :meth:`add_navball_marker`.
+
+   .. note::
+
+      A visible marker is still hidden while it is on the far side of the navball.
+
+   | Base class: :class:`Marker`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Marker`: :attr:`~Marker.reference_frame`, :attr:`~Marker.image`
+      * From :class:`Drawable`: :attr:`~Drawable.visible`, :attr:`~Drawable.color`, :attr:`~Drawable.material`, :meth:`~Drawable.remove`
+
+   .. attribute:: direction
+
+      Direction that the marker is drawn at.
+
+      :Attribute: Can be read or written
+      :rtype: tuple(float, float, float)
+      :Game Scenes: Flight
+
+   .. attribute:: icon
+
+      The icon that the marker is drawn with.
+      See :meth:`NavballMarker.available_icons` for the icons that can be used.
+
+      :Attribute: Can be read or written
+      :rtype: str
+      :Game Scenes: Flight
+
+   .. staticmethod:: available_icons()
+
+      A list of all available icons, taken from "GameData/Squad/Contracts/Icons/".
+
+      :rtype: list(str)
+      :Game Scenes: Flight
+
+   .. attribute:: size
+
+      Size of the marker, relative to the size of the navball's own markers.
+
+      :Attribute: Can be read or written
+      :rtype: float
+      :Game Scenes: Flight

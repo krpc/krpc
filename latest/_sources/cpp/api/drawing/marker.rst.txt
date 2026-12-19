@@ -1,0 +1,35 @@
+.. default-domain:: cpp
+.. highlight:: cpp
+.. namespace:: krpc::services::Drawing
+
+Marker
+======
+
+
+.. class:: Marker
+
+   The base class of map markers and navball markers.
+
+   | Base class: :class:`Drawable`
+   | Derived classes: :class:`MapMarker`, :class:`NavballMarker`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Drawable`: :func:`visible <Drawable::visible>`, :func:`set_visible <Drawable::set_visible>`, :func:`color <Drawable::color>`, :func:`set_color <Drawable::set_color>`, :func:`material <Drawable::material>`, :func:`set_material <Drawable::set_material>`, :func:`remove <Drawable::remove>`
+
+   .. function:: SpaceCenter::ReferenceFrame reference_frame()
+   .. function:: void set_reference_frame(SpaceCenter::ReferenceFrame value)
+
+      The reference frame that the position or direction of the marker is in.
+
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. function:: std::optional<Image> image()
+   .. function:: void set_image(std::optional<Image> value)
+
+      The image that the marker is drawn with in place of its icon, or null to draw the
+      icon.
+
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph

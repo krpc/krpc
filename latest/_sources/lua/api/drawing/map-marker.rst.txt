@@ -11,21 +11,18 @@ MapMarker
    A marker drawn in the map view, with one of the game's own map icons. Created using
    :meth:`Drawing.add_map_marker`.
 
+   | Base class: :class:`Drawing.Marker`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Drawing.Marker`: :attr:`reference_frame <Drawing.Marker.reference_frame>`, :attr:`image <Drawing.Marker.image>`
+      * From :class:`Drawing.Drawable`: :attr:`visible <Drawing.Drawable.visible>`, :attr:`color <Drawing.Drawable.color>`, :attr:`material <Drawing.Drawable.material>`, :meth:`remove <Drawing.Drawable.remove>`
+
    .. attribute:: position: Tuple
 
       Position of the marker.
-
-      :Attribute: Can be read or written
-
-   .. attribute:: reference_frame: SpaceCenter.ReferenceFrame
-
-      Reference frame that the position of the marker is in.
-
-      :Attribute: Can be read or written
-
-   .. attribute:: visible: boolean
-
-      Whether the marker is visible.
 
       :Attribute: Can be read or written
 
@@ -35,28 +32,11 @@ MapMarker
 
       :Attribute: Can be read or written
 
-   .. attribute:: image: Drawing.Image | nil
-
-      The image that the marker is drawn with in place of its icon, or null to draw the
-      icon.
-
-      :Attribute: Can be read or written
-
    .. attribute:: caption: string
 
       The caption shown when the mouse is over the marker.
 
       :Attribute: Can be read or written
-
-   .. attribute:: color: StdLib.ColorRGB
-
-      The color of the marker.
-
-      :Attribute: Can be read or written
-
-   .. method:: remove()
-
-      Remove the marker.
 
 
 

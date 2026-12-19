@@ -78,6 +78,17 @@ This example walks the tree depth first, and prints each part indented by its de
       .. literalinclude:: /scripts/user-guide/parts/TreeTraversal.js
          :language: javascript
 
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/user-guide/parts/TreeTraversal.go
+         :language: go
+         :end-before: // The value of a call, exiting on an error
+
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/user-guide/parts/TreeTraversal.rs
+         :language: rust
+
 For the example vessel, it prints:
 
 .. code-block:: none
@@ -154,6 +165,17 @@ as before, and prints each part's attachment mode:
 
       .. literalinclude:: /scripts/user-guide/parts/AttachmentModes.js
          :language: javascript
+
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/user-guide/parts/AttachmentModes.go
+         :language: go
+         :end-before: // The value of a call, exiting on an error
+
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/user-guide/parts/AttachmentModes.rs
+         :language: rust
 
 For the example vessel, it prints:
 
@@ -333,6 +355,22 @@ with ``ModuleEnginesFX``, such as the jet engines:
          :end-before: [/docs]
          :dedent:
 
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/user-guide/parts/PartModules.go
+         :language: go
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/user-guide/parts/PartModules.rs
+         :language: rust
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
 ``PartField.Name``, ``PartEvent.Name`` and ``PartAction.Name`` are the identifiers in the module's
 code, which stay the same across game versions and languages. The names the menu shows are
 ``GuiName``, and they change with the game's language.
@@ -340,9 +378,95 @@ code, which stay the same across game versions and languages. The names the menu
 ``PartField.Type`` gives the type of a field, and the matching property reads and sets it, such as
 ``PartField.FloatValue``. ``PartField.Value`` reads any field as a string, and sets string fields
 only. Setting a field works as the right-click menu does, so the module reacts to the change, such
-as B9PartSwitch switching a part's subtype. ``PartField.Reset`` restores the value the field had
-when the part was loaded.
+as B9PartSwitch switching a part's subtype in the editor. Setting a field in flight throws an
+exception if the menu changes it only in the editor. ``PartField.Reset`` restores the value the
+field had when the part was loaded.
 
 ``PartEvent.Trigger`` clicks an event's button, and ``PartAction.Activated`` triggers an action as
 its action group does. ``Module.Config`` gives the module's configuration from the part's
 configuration file, for values the module does not expose as fields.
+
+.. _user-guide-parts-editor:
+
+In the Editor
+-------------
+
+The part classes also work in the VAB and the SPH, on the parts of ``Editor.Vessel``. This example
+opens each cargo bay of the vessel being built, and prints its title:
+
+.. tabs::
+
+   .. group-tab:: Python
+
+      .. literalinclude:: /scripts/user-guide/parts/EditorCargoBays.py
+         :language: python
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
+   .. group-tab:: C#
+
+      .. literalinclude:: /scripts/user-guide/parts/EditorCargoBays.cs
+         :language: csharp
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
+   .. group-tab:: C++
+
+      .. literalinclude:: /scripts/user-guide/parts/EditorCargoBays.cpp
+         :language: cpp
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
+   .. group-tab:: C
+
+      .. literalinclude:: /scripts/user-guide/parts/EditorCargoBays.c
+         :language: c
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
+   .. group-tab:: Java
+
+      .. literalinclude:: /scripts/user-guide/parts/EditorCargoBays.java
+         :language: java
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
+   .. group-tab:: Lua
+
+      .. literalinclude:: /scripts/user-guide/parts/EditorCargoBays.lua
+         :language: lua
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
+   .. group-tab:: JavaScript
+
+      .. literalinclude:: /scripts/user-guide/parts/EditorCargoBays.js
+         :language: javascript
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/user-guide/parts/EditorCargoBays.go
+         :language: go
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/user-guide/parts/EditorCargoBays.rs
+         :language: rust
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
+The API reference lists the game scenes of each member limited to some scenes, such as
+``Engine.Thrust``. :doc:`/user-guide/game-scenes-and-saves` describes what works in each scene.

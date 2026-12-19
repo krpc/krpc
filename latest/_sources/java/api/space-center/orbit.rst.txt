@@ -531,33 +531,6 @@ Orbit
       :param Orbit target: Target orbit.
    
 
-   .. method:: double getOrbitalSpeed()
-
-
-      .. warning:: Deprecated. Use :meth:`Orbit.getSpeed()` instead.
-
-      The current orbital speed in :math:`\mathrm{m/s}`.
-
-   
-
-   .. method:: double orbitalSpeedAt(double ut)
-
-      .. warning:: Deprecated. Use :meth:`Orbit.speedAt(double)` instead.
-
-      The orbital speed at the given time, in :math:`\mathrm{m/s}`.
-
-      :param double ut: The universal time to measure the speed at.
-   
-
-   .. method:: double getOrbitalEnergy()
-
-
-      .. warning:: Deprecated. Use :meth:`Orbit.getSpecificEnergy()` instead.
-
-      The specific orbital energy of the orbit, in :math:`\mathrm{J/kg}`.
-
-   
-
    .. method:: static org.javatuples.Triplet<Double,Double,Double> referencePlaneNormal(Connection connection, ReferenceFrame referenceFrame)
 
       The direction that is normal to the orbits reference plane,

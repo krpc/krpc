@@ -10,7 +10,7 @@ namespace Extending
     public static class Altitude {
         // [docs]
         [KRPCProcedure]
-        public static KRPC.Service.Messages.Event OnAltitudeReached(
+        public static KRPC.Service.Event OnAltitudeReached(
             uint altitude) {
             // Create the event
             var evnt = new KRPC.Service.Event ((KRPC.Service.Event e) => {
@@ -21,8 +21,8 @@ namespace Extending
                 return result;
             });
 
-            // Return the message describing the event to the client
-            return evnt.Message;
+            // Return the event to the client
+            return evnt;
         }
         // [/docs]
     }

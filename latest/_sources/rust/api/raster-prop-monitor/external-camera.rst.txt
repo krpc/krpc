@@ -1,0 +1,65 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::raster_prop_monitor
+
+External Camera
+===============
+
+
+.. rust:struct:: ExternalCamera
+
+   A Raster Prop Monitor external camera: a part that the MFD camera pages show, such as
+   the JSI External Radial-mount Camera. Obtained by calling
+   :rust:fn:`~krpc::raster_prop_monitor::RasterPropMonitor::cameras`.
+
+   .. rust:fn:: part(&self) -> krpc::Result<krpc::space_center::Part>
+
+      The part the camera is on.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: name(&self) -> krpc::Result<String>
+
+      The camera's identifier, e.g. ``ExtCam1``, which the MFD camera pages select it
+      by. The player sets the number in the part's menu.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: min_fov(&self) -> krpc::Result<f32>
+
+      The smallest field of view of the camera, in degrees.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: max_fov(&self) -> krpc::Result<f32>
+
+      The largest field of view of the camera, in degrees.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: fov(&self) -> krpc::Result<f32>
+              set_fov(&self, value: f32) -> krpc::Result<()>
+
+      The field of view that :rust:fn:`~krpc::raster_prop_monitor::ExternalCamera::image` renders at, in degrees. It starts at
+      :rust:fn:`~krpc::raster_prop_monitor::ExternalCamera::max_fov`, as on an MFD camera page, and a value set is clamped
+      to the camera's range.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: image(&self, width: i32, height: i32, format: Option<krpc::std_lib::ImageFormat>, quality: Option<i32>) -> krpc::Result<Vec<u8>>
+
+      The camera's view as an image, rendered now. Streamed at a rate, it is a video of
+      the camera, for which JPEG is smaller and faster.
+      Throws an exception if the camera is not on the active vessel.
+
+      :param width: The width of the image, in pixels.
+      :param height: The height of the image, in pixels.
+      :param format: The format of the image. Defaults to ``krpc::std_lib::ImageFormat::Png``, which ``None`` passes.
+      :param quality: The quality of a JPEG image, from 1 to 100. Defaults to ``75``, which ``None`` passes.
+      :returns: The image data.
+      :Game Scenes: Flight

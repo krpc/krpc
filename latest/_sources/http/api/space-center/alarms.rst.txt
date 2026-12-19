@@ -13,8 +13,9 @@ Alarms
 Alarm manager.
 Obtained by calling :http:get:`/space-center/alarm-manager`.
 
-A ``AlarmManager`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``AlarmManager`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/alarm-manager/(id)/alarms
@@ -180,8 +181,9 @@ an object takes it as ``(id)``.
 
 An alarm. Can be accessed using :http:get:`/space-center/alarm-manager`.
 
-A ``Alarm`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Alarm`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/alarm/(id)/id

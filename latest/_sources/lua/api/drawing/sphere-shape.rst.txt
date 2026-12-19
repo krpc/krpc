@@ -1,0 +1,26 @@
+.. default-domain:: lua
+.. highlight:: lua
+.. currentmodule:: Drawing
+
+SphereShape
+===========
+
+
+.. class:: SphereShape
+
+   The base class of points and spheres, drawn at a position in a reference frame.
+
+   | Base class: :class:`Drawing.Drawable`
+   | Derived classes: :class:`Drawing.Point`, :class:`Drawing.Sphere`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Drawing.Drawable`: :attr:`visible <Drawing.Drawable.visible>`, :attr:`color <Drawing.Drawable.color>`, :attr:`material <Drawing.Drawable.material>`, :meth:`remove <Drawing.Drawable.remove>`
+
+   .. attribute:: reference_frame: SpaceCenter.ReferenceFrame
+
+      The reference frame for the positions of the object.
+
+      :Attribute: Can be read or written

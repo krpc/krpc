@@ -1,0 +1,662 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: spacecenter
+   :no-index:
+
+Orbit
+=====
+
+
+.. go:type:: Orbit
+
+   Describes an orbit. For example, the orbit of a vessel, obtained by calling
+   :go:meth:`~spacecenter.Vessel.Orbit`, or a celestial body, obtained by calling
+   :go:meth:`~spacecenter.CelestialBody.Orbit`.
+
+
+
+   .. go:method:: Remove(ctx context.Context) error
+
+      Remove the orbit, releasing the memory the server holds for it.
+
+   
+
+      .. note::
+
+         Only an orbit created by :go:func:`~spacecenter.OrbitCreateFromPositionAndVelocity` or
+         :go:func:`~spacecenter.OrbitCreateFromOrbitalElements` can be removed. Every other orbit
+         belongs to something in the game, and the server holds one of each.
+
+         Any further use of this object throws an exception, as does use of a
+         reference frame defined against it. An orbit belongs to the client that
+         created it, and is removed when that client disconnects.
+
+   .. go:method:: Body(ctx context.Context) (CelestialBody, error)
+
+      The celestial body (e.g. planet or moon) around which the object is orbiting.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.CelestialBody`
+   
+
+   .. go:method:: ReferenceFrame(ctx context.Context) (ReferenceFrame, error)
+
+      The reference frame that moves along the orbit, and is orientated in a fixed
+      direction.
+
+      * The origin is at the point the orbit has reached at the
+        current time.
+      * The axes do not rotate. They point in the same fixed
+        directions as those of
+        :go:meth:`~spacecenter.CelestialBody.NonRotatingReferenceFrame` of
+        :go:meth:`~spacecenter.Orbit.Body`.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.ReferenceFrame`
+   
+
+      .. note::
+
+         For the orbit of a vessel, the origin is the point the vessel's orbit has
+         reached rather than the vessel's own center of mass. The two are a few meters
+         apart, as a vessel inside the physics bubble is simulated rather than being
+         held on its orbit.
+
+   .. go:method:: OrbitalReferenceFrame(ctx context.Context) (ReferenceFrame, error)
+
+      The reference frame that moves along the orbit, and is orientated with its
+      prograde/normal/radial directions.
+
+      * The origin is at the point the orbit has reached at the
+        current time.
+      * The axes rotate with the orbital prograde/normal/radial
+        directions.
+      * The x-axis points in the orbital anti-radial direction.
+      * The y-axis points in the orbital prograde direction.
+      * The z-axis points in the orbital normal direction.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.ReferenceFrame`
+   
+
+      .. note::
+
+         For the orbit of a vessel, the origin is the point the vessel's orbit has
+         reached rather than the vessel's own center of mass, which is what
+         :go:meth:`~spacecenter.Vessel.OrbitalReferenceFrame` is centered on.
+
+   .. go:method:: Apoapsis(ctx context.Context) (float64, error)
+
+      Gets the apoapsis of the orbit, in meters, from the center of mass
+      of the body being orbited.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+      .. note::
+
+         For the apoapsis altitude reported on the in-game map view,
+         use :go:meth:`~spacecenter.Orbit.ApoapsisAltitude`.
+
+   .. go:method:: Periapsis(ctx context.Context) (float64, error)
+
+      The periapsis of the orbit, in meters, from the center of mass
+      of the body being orbited.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+      .. note::
+
+         For the periapsis altitude reported on the in-game map view,
+         use :go:meth:`~spacecenter.Orbit.PeriapsisAltitude`.
+
+   .. go:method:: ApoapsisAltitude(ctx context.Context) (float64, error)
+
+      The apoapsis of the orbit, in meters, above the sea level of the body being orbited.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+      .. note::
+
+         This is equal to :go:meth:`~spacecenter.Orbit.Apoapsis` minus the equatorial radius of the body.
+
+   .. go:method:: PeriapsisAltitude(ctx context.Context) (float64, error)
+
+      The periapsis of the orbit, in meters, above the sea level of the body being orbited.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+      .. note::
+
+         This is equal to :go:meth:`~spacecenter.Orbit.Periapsis` minus the equatorial radius of the body.
+
+   .. go:method:: SemiMajorAxis(ctx context.Context) (float64, error)
+
+      The semi-major axis of the orbit, in meters.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: SemiMinorAxis(ctx context.Context) (float64, error)
+
+      The semi-minor axis of the orbit, in meters.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: SemiLatusRectum(ctx context.Context) (float64, error)
+
+      The semi-latus rectum of the orbit, in meters.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: Radius(ctx context.Context) (float64, error)
+
+      The current radius of the orbit, in meters. This is the distance between the center
+      of mass of the object in orbit, and the center of mass of the body around which it
+      is orbiting.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+      .. note::
+
+         This value will change over time if the orbit is elliptical.
+
+   .. go:method:: Altitude(ctx context.Context) (float64, error)
+
+      The current altitude of the object, in meters above the sea level of the body
+      being orbited.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+      .. note::
+
+         This is equal to :go:meth:`~spacecenter.Orbit.Radius` minus the equatorial radius of the body.
+
+   .. go:method:: RadiusAt(ctx context.Context, ut float64) (float64, error)
+
+      The orbital radius at the given time, in meters.
+
+      :param ut: The universal time to measure the radius at.
+      :rtype: ``float64``
+   
+
+   .. go:method:: RadiusAtTrueAnomaly(ctx context.Context, trueAnomaly float64) (float64, error)
+
+      The orbital radius at the point in the orbit given by the true anomaly.
+
+      :param trueAnomaly: The true anomaly.
+      :rtype: ``float64``
+   
+
+   .. go:method:: Position(ctx context.Context, opts ...OrbitPositionOption) ([3]float64, error)
+
+      The position the orbit has reached at the current time, in the given reference
+      frame.
+
+      :param referenceFrame: The reference frame that the returned position vector is in. Defaults to :go:meth:`~spacecenter.CelestialBody.NonRotatingReferenceFrame` of :go:meth:`~spacecenter.Orbit.Body`. Pass it with ``WithReferenceFrame``. Defaults to ``nil``.
+      :returns: The position as a vector.
+      :rtype: ``[3]float64``
+   
+
+   .. go:method:: PositionAt(ctx context.Context, ut float64, opts ...OrbitPositionAtOption) ([3]float64, error)
+
+      The position at a given time, in the specified reference frame.
+
+      :param ut: The universal time to measure the position at.
+      :param referenceFrame: The reference frame that the returned position vector is in. Defaults to :go:meth:`~spacecenter.CelestialBody.NonRotatingReferenceFrame` of :go:meth:`~spacecenter.Orbit.Body`. Pass it with ``WithReferenceFrame``. Defaults to ``nil``.
+      :returns: The position as a vector.
+      :rtype: ``[3]float64``
+   
+
+   .. go:method:: PositionAtTrueAnomaly(ctx context.Context, trueAnomaly float64, opts ...OrbitPositionAtTrueAnomalyOption) ([3]float64, error)
+
+      The position at the point in the orbit given by the true anomaly, in the specified
+      reference frame.
+
+      :param trueAnomaly: The true anomaly.
+      :param referenceFrame: The reference frame that the returned position vector is in. Defaults to :go:meth:`~spacecenter.CelestialBody.NonRotatingReferenceFrame` of :go:meth:`~spacecenter.Orbit.Body`. Pass it with ``WithReferenceFrame``. Defaults to ``nil``.
+      :returns: The position as a vector.
+      :rtype: ``[3]float64``
+   
+
+   .. go:method:: Velocity(ctx context.Context, opts ...OrbitVelocityOption) ([3]float64, error)
+
+      The velocity the orbit has reached at the current time, in the given reference
+      frame.
+
+      :param referenceFrame: The reference frame that the returned velocity vector is in. Defaults to :go:meth:`~spacecenter.CelestialBody.NonRotatingReferenceFrame` of :go:meth:`~spacecenter.Orbit.Body`. Pass it with ``WithReferenceFrame``. Defaults to ``nil``.
+      :returns: The velocity as a vector. The vector points in the direction of travel, and its magnitude is the speed in :math:`\mathrm{m/s}`.
+      :rtype: ``[3]float64``
+   
+
+   .. go:method:: VelocityAt(ctx context.Context, ut float64, opts ...OrbitVelocityAtOption) ([3]float64, error)
+
+      The velocity at a given time, in the specified reference frame.
+
+      :param ut: The universal time to measure the velocity at.
+      :param referenceFrame: The reference frame that the returned velocity vector is in. Defaults to :go:meth:`~spacecenter.CelestialBody.NonRotatingReferenceFrame` of :go:meth:`~spacecenter.Orbit.Body`. Pass it with ``WithReferenceFrame``. Defaults to ``nil``.
+      :returns: The velocity as a vector. The vector points in the direction of travel, and its magnitude is the speed in :math:`\mathrm{m/s}`.
+      :rtype: ``[3]float64``
+   
+
+   .. go:method:: VelocityAtTrueAnomaly(ctx context.Context, trueAnomaly float64, opts ...OrbitVelocityAtTrueAnomalyOption) ([3]float64, error)
+
+      The velocity at the point in the orbit given by the true anomaly, in the specified
+      reference frame.
+
+      :param trueAnomaly: The true anomaly.
+      :param referenceFrame: The reference frame that the returned velocity vector is in. Defaults to :go:meth:`~spacecenter.CelestialBody.NonRotatingReferenceFrame` of :go:meth:`~spacecenter.Orbit.Body`. Pass it with ``WithReferenceFrame``. Defaults to ``nil``.
+      :returns: The velocity as a vector. The vector points in the direction of travel, and its magnitude is the speed in :math:`\mathrm{m/s}`.
+      :rtype: ``[3]float64``
+   
+
+   .. go:method:: Speed(ctx context.Context) (float64, error)
+
+      The current orbital speed of the object in :math:`\mathrm{m/s}`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+      .. note::
+
+         This value will change over time if the orbit is elliptical.
+
+   .. go:method:: SpeedAt(ctx context.Context, ut float64) (float64, error)
+
+      The orbital speed at the given time, in :math:`\mathrm{m/s}`.
+
+      :param ut: The universal time to measure the speed at.
+      :rtype: ``float64``
+   
+
+   .. go:method:: SpeedAtRadius(ctx context.Context, radius float64) (float64, error)
+
+      The orbital speed at the given orbital radius, in :math:`\mathrm{m/s}`.
+
+      :param radius: The orbital radius in meters.
+      :rtype: ``float64``
+   
+
+      .. note::
+
+         This is the vis-viva speed. A radius the orbit never reaches is accepted. On
+         an ellipse the speed is ``NaN`` above twice the semi-major axis.
+
+   .. go:method:: SpeedAtTrueAnomaly(ctx context.Context, trueAnomaly float64) (float64, error)
+
+      The orbital speed at the point in the orbit given by the true anomaly, in
+      :math:`\mathrm{m/s}`.
+
+      :param trueAnomaly: The true anomaly.
+      :rtype: ``float64``
+   
+
+   .. go:method:: SpecificEnergy(ctx context.Context) (float64, error)
+
+      The specific orbital energy, in :math:`\mathrm{J/kg}`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+      .. note::
+
+         This is the sum of the orbit's specific kinetic and potential energy,
+         :math:`v^{2}/2 - \mu/r`, where :math:`v` is the orbital speed,
+         :math:`\mu` the gravitational parameter of the body and :math:`r` the
+         orbital radius. It is negative for a bound (elliptical) orbit.
+
+   .. go:method:: SpecificAngularMomentum(ctx context.Context) (float64, error)
+
+      The specific relative angular momentum, in :math:`\mathrm{m^{2}/s}`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: Period(ctx context.Context) (float64, error)
+
+      The orbital period, in seconds.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: MeanMotion(ctx context.Context) (float64, error)
+
+      The mean motion, in :math:`\mathrm{rad/s}`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: TimeToApoapsis(ctx context.Context) (float64, error)
+
+      The time until the object reaches apoapsis, in seconds.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: TimeToPeriapsis(ctx context.Context) (float64, error)
+
+      The time until the object reaches periapsis, in seconds.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: Eccentricity(ctx context.Context) (float64, error)
+
+      The `eccentricity <https://en.wikipedia.org/wiki/Orbital_eccentricity>`_
+      of the orbit.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: Inclination(ctx context.Context) (float64, error)
+
+      The `inclination <https://en.wikipedia.org/wiki/Orbital_inclination>`_
+      of the orbit,
+      in radians.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: LongitudeOfAscendingNode(ctx context.Context) (float64, error)
+
+      The `longitude of the ascending node <https://en.wikipedia.org/wiki/Longitude_of_the_ascending_node>`_, in radians.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+      .. note::
+
+         For a near-equatorial orbit, the ascending node is ill-defined and
+         this value may vary erratically over time.
+
+   .. go:method:: ArgumentOfPeriapsis(ctx context.Context) (float64, error)
+
+      The `argument of periapsis <https://en.wikipedia.org/wiki/Argument_of_periapsis>`_, in radians.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+      .. note::
+
+         For a near-circular orbit, the periapsis is ill-defined and
+         this value may vary erratically over time.
+
+   .. go:method:: MeanAnomalyAtEpoch(ctx context.Context) (float64, error)
+
+      The `mean anomaly at epoch <https://en.wikipedia.org/wiki/Mean_anomaly>`_.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: Epoch(ctx context.Context) (float64, error)
+
+      The universal time, in seconds, at which the
+      `mean anomaly at epoch <https://en.wikipedia.org/wiki/Mean_anomaly>`_
+      is measured.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: MeanAnomaly(ctx context.Context) (float64, error)
+
+      The `mean anomaly <https://en.wikipedia.org/wiki/Mean_anomaly>`_.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: MeanAnomalyAtUT(ctx context.Context, ut float64) (float64, error)
+
+      The mean anomaly at the given time.
+
+      :param ut: The universal time in seconds.
+      :rtype: ``float64``
+   
+
+   .. go:method:: EccentricAnomaly(ctx context.Context) (float64, error)
+
+      The `eccentric anomaly <https://en.wikipedia.org/wiki/Eccentric_anomaly>`_.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: EccentricAnomalyAtUT(ctx context.Context, ut float64) (float64, error)
+
+      The eccentric anomaly at the given universal time.
+
+      :param ut: The universal time, in seconds.
+      :rtype: ``float64``
+   
+
+   .. go:method:: TrueAnomaly(ctx context.Context) (float64, error)
+
+      The `true anomaly <https://en.wikipedia.org/wiki/True_anomaly>`_.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: TrueAnomalyAtUT(ctx context.Context, ut float64) (float64, error)
+
+      The true anomaly at the given time.
+
+      :param ut: The universal time in seconds.
+      :rtype: ``float64``
+   
+
+   .. go:method:: TrueAnomalyAtRadius(ctx context.Context, radius float64) (float64, error)
+
+      The true anomaly at the given orbital radius.
+
+      :param radius: The orbital radius in meters.
+      :rtype: ``float64``
+   
+
+   .. go:method:: UTAtTrueAnomaly(ctx context.Context, trueAnomaly float64) (float64, error)
+
+      The universal time, in seconds, corresponding to the given true anomaly.
+
+      :param trueAnomaly: True anomaly.
+      :rtype: ``float64``
+   
+
+   .. go:method:: TrueAnomalyAtAN(ctx context.Context, target Orbit) (float64, error)
+
+      The true anomaly of the ascending node with the given target orbit.
+
+      :param target: Target orbit.
+      :rtype: ``float64``
+   
+
+   .. go:method:: TrueAnomalyAtDN(ctx context.Context, target Orbit) (float64, error)
+
+      The true anomaly of the descending node with the given target orbit.
+
+      :param target: Target orbit.
+      :rtype: ``float64``
+   
+
+
+
+   .. go:method:: RelativeInclination(ctx context.Context, target Orbit) (float64, error)
+
+      Relative inclination of this orbit and the target orbit, in radians.
+
+      :param target: Target orbit.
+      :rtype: ``float64``
+   
+
+   .. go:method:: TimeToSOIChange(ctx context.Context) (float64, error)
+
+      The time until the object changes sphere of influence, in seconds. Returns ``NaN``
+      if the object is not going to change sphere of influence.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: NextOrbit(ctx context.Context) (Orbit, error)
+
+      If the object is going to change sphere of influence in the future, returns the new
+      orbit after the change. Otherwise returns ``nil``.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.Orbit`
+   
+
+   .. go:method:: NextClosestApproach(ctx context.Context, target Orbit) (ClosestApproach, error)
+
+      The next closest approach to a target orbit.
+
+      :param target: Target orbit.
+      :rtype: :go:type:`~spacecenter.ClosestApproach`
+   
+
+   .. go:method:: ClosestApproaches(ctx context.Context, target Orbit, orbits int32) ([]ClosestApproach, error)
+
+      A list of the closest approaches to a target orbit, one for each of the next
+      *orbits* orbital periods.
+
+      :param target: Target orbit.
+      :param orbits: The number of future orbits to search.
+      :rtype: ``[]ClosestApproach``
+   
+
+
+.. go:func:: OrbitCreateFromPositionAndVelocity(ctx context.Context, conn *krpc.Connection, body CelestialBody, position [3]float64, velocity [3]float64, ut float64, opts ...OrbitCreateFromPositionAndVelocityOption) (Orbit, error)
+
+   Create the orbit that passes through a given position at a given velocity.
+   The orbit coasts freely under the gravity of the body being orbited, so it
+   describes where an object left to fall from that position and velocity would
+   be at any later time.
+
+   :param body: The celestial body being orbited.
+   :param position: The position, as a position vector.
+   :param velocity: The velocity, as a vector pointing in the direction of travel, whose magnitude is the speed in :math:`\mathrm{m/s}`.
+   :param ut: The universal time, in seconds, at which the object is at *position* traveling at *velocity*.
+   :param referenceFrame: The reference frame that *position* and *velocity* are in. Defaults to :go:meth:`~spacecenter.CelestialBody.NonRotatingReferenceFrame` of *body*. Pass it with ``WithReferenceFrame``. Defaults to ``nil``.
+   :rtype: :go:type:`~spacecenter.Orbit`
+   
+
+   .. note::
+
+      The orbit is a single conic around *body*. It never changes
+      sphere of influence, so :go:meth:`~spacecenter.Orbit.NextOrbit` is ``nil``, and no
+      atmosphere slows it. A vessel held on rails follows its own orbit exactly,
+      while one inside the physics bubble is simulated and drifts from it a little.
+
+      :go:meth:`~spacecenter.Orbit.Radius`, :go:meth:`~spacecenter.Orbit.Speed`, :go:meth:`~spacecenter.Orbit.Position`,
+      :go:meth:`~spacecenter.Orbit.Velocity` and the like describe the orbit at
+      *ut* and stay there. Use :go:meth:`~spacecenter.Orbit.RadiusAt`,
+      :go:meth:`~spacecenter.Orbit.SpeedAt`, :go:meth:`~spacecenter.Orbit.PositionAt`, :go:meth:`~spacecenter.Orbit.VelocityAt` and
+      :go:meth:`~spacecenter.Orbit.TrueAnomalyAtUT` for another time, and
+      :go:meth:`~spacecenter.Orbit.ReferenceFrame` and :go:meth:`~spacecenter.Orbit.OrbitalReferenceFrame` to follow
+      the orbit as time passes.
+
+      The orbit is held until :go:meth:`~spacecenter.Orbit.Remove` is called on it or the client
+      that created it disconnects. Remove each one created by a script that creates
+      them repeatedly, for example once per update.
+
+
+
+
+
+.. go:func:: OrbitCreateFromOrbitalElements(ctx context.Context, conn *krpc.Connection, body CelestialBody, semiMajorAxis float64, eccentricity float64, inclination float64, longitudeOfAscendingNode float64, argumentOfPeriapsis float64, meanAnomalyAtEpoch float64, epoch float64) (Orbit, error)
+
+   Create the orbit with the given
+   `orbital elements <https://en.wikipedia.org/wiki/Orbital_elements>`_
+   around a given body. The orbit coasts freely under the gravity of that body,
+   so it describes where an object on it would be at any time.
+
+   :param body: The celestial body being orbited.
+   :param semiMajorAxis: The semi-major axis of the orbit, in meters. Positive for an ellipse and negative for a hyperbola.
+   :param eccentricity: The eccentricity of the orbit. Below one for an ellipse and above one for a hyperbola.
+   :param inclination: The inclination of the orbit, in radians.
+   :param longitudeOfAscendingNode: The longitude of the ascending node, in radians.
+   :param argumentOfPeriapsis: The argument of periapsis, in radians.
+   :param meanAnomalyAtEpoch: The mean anomaly at *epoch*, in radians.
+   :param epoch: The universal time, in seconds, that *meanAnomalyAtEpoch* is measured at.
+   :rtype: :go:type:`~spacecenter.Orbit`
+   
+
+   .. note::
+
+      The orbit is a single conic around *body*. It never changes
+      sphere of influence, so :go:meth:`~spacecenter.Orbit.NextOrbit` is ``nil``, and no
+      atmosphere slows it.
+
+      The angles are measured against the reference plane and direction that
+      :go:meth:`~spacecenter.Orbit.Inclination`, :go:meth:`~spacecenter.Orbit.LongitudeOfAscendingNode` and
+      :go:meth:`~spacecenter.Orbit.ArgumentOfPeriapsis` report them against.
+      :go:func:`~spacecenter.OrbitReferencePlaneNormal` and :go:func:`~spacecenter.OrbitReferencePlaneDirection`
+      give these as vectors in a reference frame.
+
+      :go:meth:`~spacecenter.Orbit.Radius`, :go:meth:`~spacecenter.Orbit.Speed`, :go:meth:`~spacecenter.Orbit.Position`,
+      :go:meth:`~spacecenter.Orbit.Velocity` and the like describe the orbit at
+      *epoch* and stay there. Use :go:meth:`~spacecenter.Orbit.RadiusAt`,
+      :go:meth:`~spacecenter.Orbit.SpeedAt`, :go:meth:`~spacecenter.Orbit.PositionAt`, :go:meth:`~spacecenter.Orbit.VelocityAt` and
+      :go:meth:`~spacecenter.Orbit.TrueAnomalyAtUT` for another time, and
+      :go:meth:`~spacecenter.Orbit.ReferenceFrame` and :go:meth:`~spacecenter.Orbit.OrbitalReferenceFrame` to follow
+      the orbit as time passes.
+
+      The orbit is held until :go:meth:`~spacecenter.Orbit.Remove` is called on it or the client
+      that created it disconnects. Remove each one created by a script that creates
+      them repeatedly, for example once per update.
+
+
+
+
+
+.. go:func:: OrbitReferencePlaneNormal(ctx context.Context, conn *krpc.Connection, referenceFrame ReferenceFrame) ([3]float64, error)
+
+   The direction that is normal to the orbits reference plane,
+   in the given reference frame.
+   The reference plane is the plane from which the orbits inclination is measured.
+
+   :param referenceFrame: The reference frame that the returned direction is in.
+   :returns: The direction as a unit vector.
+   :rtype: ``[3]float64``
+   
+
+
+
+
+
+.. go:func:: OrbitReferencePlaneDirection(ctx context.Context, conn *krpc.Connection, referenceFrame ReferenceFrame) ([3]float64, error)
+
+   The direction from which the orbits longitude of ascending node is measured,
+   in the given reference frame.
+
+   :param referenceFrame: The reference frame that the returned direction is in.
+   :returns: The direction as a unit vector.
+   :rtype: ``[3]float64``

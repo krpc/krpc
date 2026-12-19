@@ -47,7 +47,7 @@ are given as in C#.
      - :attr:`available` and :attr:`ready`
      -
    * - ``AscentAutopilot.Enabled``
-     - :attr:`AscentGuidance.enabled`
+     - :attr:`ComputerModule.enabled`
      -
    * - ``AscentAutopilot.Status``
      - :attr:`AscentGuidance.status`
@@ -224,8 +224,8 @@ are given as in C#.
      - :class:`AircraftAutopilot`
      - Members keep their names
    * - ``Operation.MakeNode``
-     - :meth:`OperationApoapsis.make_nodes`
-     - On each operation. It returns every node
+     - :meth:`Operation.make_nodes`
+     - It returns every node
    * - ``OperationCourseCorrection.CourseCorrectFinalPeA``
      - :attr:`OperationCourseCorrection.final_periapsis_altitude`
      -

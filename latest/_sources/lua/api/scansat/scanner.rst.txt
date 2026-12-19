@@ -11,11 +11,13 @@ Scanner
    A SCANsat scanner on a part. Obtained by calling :meth:`ScanSat.scanner` or
    :meth:`ScanSat.scanners`.
 
-   .. attribute:: part: SpaceCenter.Part
+   | Base class: :class:`SpaceCenter.Module`
 
-      The part containing this scanner.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
+      .. rubric:: Inherited Members
+
+      * From :class:`SpaceCenter.Module`: :attr:`name <SpaceCenter.Module.name>`, :attr:`part <SpaceCenter.Module.part>`, :attr:`config <SpaceCenter.Module.config>`, :attr:`field_list <SpaceCenter.Module.field_list>`, :attr:`event_list <SpaceCenter.Module.event_list>`, :attr:`action_list <SpaceCenter.Module.action_list>`
 
    .. attribute:: scan_types: ScanSat.ScanType
 

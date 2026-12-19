@@ -65,7 +65,7 @@ int main() {
   settings.set_autowarp(true);
 
   // Print each step of the autopilot
-  auto status = ascent.status_stream();
+  auto status = ascent.status_call().stream();
   print_steps(status);
 
   ascent.set_enabled(true);
@@ -149,7 +149,7 @@ int main() {
   landing.set_autowarp(true);
 
   // Print each step of the autopilot
-  status = landing.status_stream();
+  status = landing.status_call().stream();
   print_steps(status);
 
   landing.land_at_target();

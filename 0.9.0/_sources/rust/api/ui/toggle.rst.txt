@@ -1,0 +1,62 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::ui
+
+Toggle
+======
+
+
+.. rust:struct:: Toggle
+
+   A control that is either checked or not.
+   Added to a :rust:struct:`~krpc::ui::Canvas` or a :rust:struct:`~krpc::ui::Panel`.
+
+   .. note::
+
+      On its own a toggle is a check box. Put several of them in the same
+      :rust:struct:`~krpc::ui::ToggleGroup` and they become radio buttons, as only one toggle in a
+      group can be checked at a time.
+
+   | Base class: :rust:struct:`~krpc::ui::InputControl`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::ui::InputControl`: :rust:fn:`changed <krpc::ui::InputControl::changed>`, :rust:fn:`set_changed <krpc::ui::InputControl::set_changed>`
+      * From :rust:struct:`~krpc::ui::Control`: :rust:fn:`interactable <krpc::ui::Control::interactable>`, :rust:fn:`set_interactable <krpc::ui::Control::set_interactable>`, :rust:fn:`color <krpc::ui::Control::color>`, :rust:fn:`set_color <krpc::ui::Control::set_color>`, :rust:fn:`tooltip <krpc::ui::Control::tooltip>`, :rust:fn:`set_tooltip <krpc::ui::Control::set_tooltip>`
+      * From :rust:struct:`~krpc::ui::Object`: :rust:fn:`rect_transform <krpc::ui::Object::rect_transform>`, :rust:fn:`layout_element <krpc::ui::Object::layout_element>`, :rust:fn:`visible <krpc::ui::Object::visible>`, :rust:fn:`set_visible <krpc::ui::Object::set_visible>`, :rust:fn:`remove <krpc::ui::Object::remove>`
+
+   .. rust:fn:: text(&self) -> krpc::Result<Text>
+
+      The text for the toggle.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: checked(&self) -> krpc::Result<bool>
+              set_checked(&self, value: bool) -> krpc::Result<()>
+
+      Whether the toggle is checked.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         Checking a toggle that belongs to a :rust:struct:`~krpc::ui::ToggleGroup` unchecks the rest
+         of that group, whether or not it is on the screen.
+
+   .. rust:fn:: group(&self) -> krpc::Result<Option<ToggleGroup>>
+              set_group(&self, value: Option<&ToggleGroup>) -> krpc::Result<()>
+
+      The group that the toggle belongs to, or ``None`` if it does not belong to one.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         Only one toggle in a group can be checked at a time, so a group turns a set of
+         toggles into radio buttons. A group does not have to contain the toggles, so
+         they can be grouped independently of how they are laid out.

@@ -1,0 +1,53 @@
+.. default-domain:: js
+.. highlight:: js
+.. module:: UI
+   :no-index:
+
+Scroll View
+===========
+
+
+.. class:: ScrollView
+
+   A view onto a panel that is larger than the space available for it, with scroll bars
+   to move around it.
+   Added to a :class:`UI.Canvas` or a :class:`UI.Panel`.
+
+   .. note::
+
+      Add the elements to :meth:`UI.ScrollView.getContent`, not to the scroll view itself. Giving
+      the content a layout and setting its size fitter to the preferred size is the
+      simplest way to have it grow to hold what is put in it.
+
+   | Base class: :class:`UI.Object`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`UI.Object`: :meth:`getRectTransform <UI.Object.getRectTransform>`, :meth:`getLayoutElement <UI.Object.getLayoutElement>`, :meth:`getVisible <UI.Object.getVisible>`, :meth:`setVisible <UI.Object.setVisible>`, :meth:`remove <UI.Object.remove>`
+
+   .. method:: getContent()
+
+      The panel that is scrolled, which the elements to show are added to.
+
+      :Property: Read-only, cannot be set
+      :rtype: :class:`UI.Panel`
+   
+
+   .. method:: getHorizontal()
+               setHorizontal(value)
+
+      Whether the view can be scrolled from side to side.
+
+      :Property: Can be read or written
+      :rtype: ``boolean``
+   
+
+   .. method:: getVertical()
+               setVertical(value)
+
+      Whether the view can be scrolled up and down.
+
+      :Property: Can be read or written
+      :rtype: ``boolean``

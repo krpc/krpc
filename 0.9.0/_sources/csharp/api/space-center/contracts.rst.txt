@@ -1,0 +1,355 @@
+.. default-domain:: cs
+.. highlight:: csharp
+.. namespace:: KRPC.Client.Services.SpaceCenter
+
+Contracts
+=========
+
+
+.. class:: ContractManager
+
+   Contracts manager.
+   Obtained by calling :prop:`SpaceCenter.ContractManager <SpaceCenter.SpaceCenter.ContractManager>`.
+
+   .. property:: System.Collections.Generic.ISet<string> Types { get; }
+
+      A list of all contract types.
+
+   
+
+   .. property:: System.Collections.Generic.IList<Contract> AllContracts { get; }
+
+      A list of all contracts.
+
+   
+
+   .. property:: System.Collections.Generic.IList<Contract> ActiveContracts { get; }
+
+      A list of all active contracts.
+
+   
+
+   .. property:: System.Collections.Generic.IList<Contract> OfferedContracts { get; }
+
+      A list of all offered, but unaccepted, contracts.
+
+   
+
+   .. property:: System.Collections.Generic.IList<Contract> CompletedContracts { get; }
+
+      A list of all completed contracts.
+
+   
+
+   .. property:: System.Collections.Generic.IList<Contract> FailedContracts { get; }
+
+      A list of all failed contracts.
+
+   
+
+
+
+.. class:: Contract
+
+   A contract. Can be accessed using :prop:`SpaceCenter.ContractManager <SpaceCenter.SpaceCenter.ContractManager>`.
+
+   .. property:: string Type { get; }
+
+      Type of the contract.
+
+   
+
+   .. property:: string Title { get; }
+
+      Title of the contract.
+
+   
+
+   .. property:: string Description { get; }
+
+      Description of the contract.
+
+   
+
+   .. property:: string Notes { get; }
+
+      Notes for the contract.
+
+   
+
+   .. property:: string Synopsis { get; }
+
+      Synopsis for the contract.
+
+   
+
+   .. property:: System.Collections.Generic.IList<string> Keywords { get; }
+
+      Keywords for the contract.
+
+   
+
+   .. property:: ContractState State { get; }
+
+      State of the contract.
+
+   
+
+   .. property:: bool Seen { get; }
+
+      Whether the contract has been seen.
+
+   
+
+   .. property:: bool Read { get; }
+
+      Whether the contract has been read.
+
+   
+
+   .. property:: bool Active { get; }
+
+      Whether the contract is active.
+
+   
+
+   .. property:: bool Failed { get; }
+
+      Whether the contract has been failed.
+
+   
+
+   .. property:: bool CanBeCanceled { get; }
+
+      Whether the contract can be canceled.
+
+   
+
+   .. property:: bool CanBeDeclined { get; }
+
+      Whether the contract can be declined.
+
+   
+
+   .. property:: bool CanBeFailed { get; }
+
+      Whether the contract can be failed.
+
+   
+
+   .. function:: void Accept()
+
+      Accept an offered contract.
+
+
+   
+
+   .. function:: void Cancel()
+
+      Cancel an active contract.
+
+
+   
+
+   .. function:: void Decline()
+
+      Decline an offered contract.
+
+
+   
+
+   .. property:: double FundsAdvance { get; }
+
+      Funds received when accepting the contract.
+
+   
+
+   .. property:: double FundsCompletion { get; }
+
+      Funds received on completion of the contract.
+
+   
+
+   .. property:: double FundsFailure { get; }
+
+      Funds lost if the contract is failed.
+
+   
+
+   .. property:: double ReputationCompletion { get; }
+
+      Reputation gained on completion of the contract.
+
+   
+
+   .. property:: double ReputationFailure { get; }
+
+      Reputation lost if the contract is failed.
+
+   
+
+   .. property:: double ScienceCompletion { get; }
+
+      Science gained on completion of the contract.
+
+   
+
+   .. property:: System.Collections.Generic.IList<ContractParameter> Parameters { get; }
+
+      Parameters for the contract.
+
+   
+
+   .. property:: double DateAccepted { get; }
+
+      Universal time at which the contract was accepted, in seconds.
+      Zero if the contract has not been accepted.
+
+   
+
+   .. property:: double DateDeadline { get; }
+
+      Universal time by which the contract must be completed, in seconds.
+      Zero if the contract has no deadline.
+
+   
+
+   .. property:: double DateExpire { get; }
+
+      Universal time at which the contract offer expires, in seconds.
+      Zero if the contract has no expiry date.
+
+   
+
+   .. property:: double DateFinished { get; }
+
+      Universal time at which the contract was completed or failed, in seconds.
+      Zero if the contract has not finished or KSP did not record a finish time.
+
+   
+
+
+
+.. enum:: ContractState
+
+   The state of a contract. See :prop:`Contract.State`.
+
+
+   .. enumerator:: Active
+
+      The contract is active.
+
+
+   .. enumerator:: Canceled
+
+      The contract has been canceled.
+
+
+   .. enumerator:: Completed
+
+      The contract has been completed.
+
+
+   .. enumerator:: DeadlineExpired
+
+      The deadline for the contract has expired.
+
+
+   .. enumerator:: Declined
+
+      The contract has been declined.
+
+
+   .. enumerator:: Failed
+
+      The contract has been failed.
+
+
+   .. enumerator:: Generated
+
+      The contract has been generated.
+
+
+   .. enumerator:: Offered
+
+      The contract has been offered to the player.
+
+
+   .. enumerator:: OfferExpired
+
+      The contract was offered to the player, but the offer expired.
+
+
+   .. enumerator:: Withdrawn
+
+      The contract has been withdrawn.
+
+
+
+.. class:: ContractParameter
+
+   A contract parameter. See :prop:`Contract.Parameters`.
+
+   .. property:: string Title { get; }
+
+      Title of the parameter.
+
+   
+
+   .. property:: string Notes { get; }
+
+      Notes for the parameter.
+
+   
+
+   .. property:: System.Collections.Generic.IList<ContractParameter> Children { get; }
+
+      Child contract parameters.
+
+   
+
+   .. property:: bool Completed { get; }
+
+      Whether the parameter has been completed.
+
+   
+
+   .. property:: bool Failed { get; }
+
+      Whether the parameter has been failed.
+
+   
+
+   .. property:: bool Optional { get; }
+
+      Whether the contract parameter is optional.
+
+   
+
+   .. property:: double FundsCompletion { get; }
+
+      Funds received on completion of the contract parameter.
+
+   
+
+   .. property:: double FundsFailure { get; }
+
+      Funds lost if the contract parameter is failed.
+
+   
+
+   .. property:: double ReputationCompletion { get; }
+
+      Reputation gained on completion of the contract parameter.
+
+   
+
+   .. property:: double ReputationFailure { get; }
+
+      Reputation lost if the contract parameter is failed.
+
+   
+
+   .. property:: double ScienceCompletion { get; }
+
+      Science gained on completion of the contract parameter.

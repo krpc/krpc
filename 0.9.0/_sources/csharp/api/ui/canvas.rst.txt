@@ -1,0 +1,20 @@
+.. default-domain:: cs
+.. highlight:: csharp
+.. namespace:: KRPC.Client.Services.UI
+
+Canvas
+======
+
+
+.. class:: Canvas
+
+   A canvas for user interface elements. See :prop:`UI.StockCanvas <UI.UI.StockCanvas>` and :meth:`UI.AddCanvas <UI.UI.AddCanvas>`.
+
+   | Base class: :type:`Container`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :type:`Container`: :meth:`AddPanel <Container.AddPanel>`, :meth:`AddText <Container.AddText>`, :meth:`AddInputField <Container.AddInputField>`, :meth:`AddButton <Container.AddButton>`, :meth:`AddToggle <Container.AddToggle>`, :meth:`AddToggleGroup <Container.AddToggleGroup>`, :meth:`AddSlider <Container.AddSlider>`, :meth:`AddDropdown <Container.AddDropdown>`, :meth:`AddImage <Container.AddImage>`, :meth:`AddScrollView <Container.AddScrollView>`
+      * From :type:`Object`: :prop:`RectTransform <Object.RectTransform>`, :prop:`LayoutElement <Object.LayoutElement>`, :prop:`Visible <Object.Visible>`, :meth:`Remove <Object.Remove>`

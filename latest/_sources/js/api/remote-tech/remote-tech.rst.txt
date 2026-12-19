@@ -53,3 +53,4 @@ Provides functionality to interact with RemoteTech.
    :param vessel:
    :type vessel: :class:`SpaceCenter.Vessel`
    :rtype: :class:`RemoteTech.Comms`
+   :Game Scenes: Space Center, Flight, Tracking Station

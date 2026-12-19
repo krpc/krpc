@@ -1,3 +1,4 @@
+import krpc.client.Call;
 import krpc.client.Connection;
 import krpc.client.Event;
 import krpc.client.services.KRPC.Expression;
@@ -5,7 +6,6 @@ import krpc.client.services.KRPC.Type;
 import krpc.client.services.SpaceCenter;
 import krpc.client.services.SpaceCenter.Flight;
 import krpc.client.services.SpaceCenter.Vessel;
-import krpc.schema.KRPC.ProcedureCall;
 
 
 public class StructureField {
@@ -13,7 +13,7 @@ public class StructureField {
     try (Connection connection = Connection.newInstance()) {
       SpaceCenter spaceCenter = SpaceCenter.newInstance(connection);
       Vessel vessel = spaceCenter.getActiveVessel();
-      ProcedureCall siteInfo = connection.getCall(
+      Call siteInfo = connection.getCall(
           vessel.getComms().getControlPath().get(0), "getStart");
       // [docs]
       Expression.Bound e = Expression.bind(connection);

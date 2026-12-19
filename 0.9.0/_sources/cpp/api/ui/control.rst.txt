@@ -1,0 +1,55 @@
+.. default-domain:: cpp
+.. highlight:: cpp
+.. namespace:: krpc::services::UI
+
+Control
+=======
+
+
+.. class:: Control
+
+   The base class of buttons, input fields, dropdowns, sliders and toggles.
+
+   | Base class: :class:`Object`
+   | Derived classes: :class:`Button`, :class:`InputControl`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Object`: :func:`rect_transform <Object::rect_transform>`, :func:`layout_element <Object::layout_element>`, :func:`visible <Object::visible>`, :func:`set_visible <Object::set_visible>`, :func:`remove <Object::remove>`
+
+   .. function:: bool interactable()
+   .. function:: void set_interactable(bool value)
+
+      Whether the control responds to the user.
+
+   
+
+      .. note::
+
+         A control that is not interactable is drawn grayed out and ignores the user,
+         but is still visible. Set its visibility to false to hide it instead.
+
+   .. function:: StdLib::ColorRGBA color()
+   .. function:: void set_color(StdLib::ColorRGBA value)
+
+      The color the control is tinted with. White, the default, leaves the control drawn
+      as the skin has it.
+
+   
+
+      .. note::
+
+         The tint multiplies the sprite the control is drawn with, in every state, so
+         a control can show a state of its own, an engaged autopilot for instance, by
+         color. It is applied to the part of the control that responds to the user:
+         the body of a button, dropdown or input field, the box of a toggle, and the
+         handle of a slider. A control's label is tinted through the color of its
+         text.
+
+   .. function:: std::string tooltip()
+   .. function:: void set_tooltip(std::string value)
+
+      A short piece of text shown beside the pointer while it rests on the
+      control. Empty, the default, shows nothing.

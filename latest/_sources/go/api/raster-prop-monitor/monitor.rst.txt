@@ -1,0 +1,239 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: rasterpropmonitor
+   :no-index:
+
+Monitor
+=======
+
+
+.. go:type:: Monitor
+
+   A Raster Prop Monitor screen in an IVA, such as an MFD.
+   Obtained by calling :go:meth:`~rasterpropmonitor.Service.Monitors`.
+
+   .. note::
+
+      Raster Prop Monitor draws a monitor only while the player is in the IVA of its pod, or
+      the IVA overlay is on. Reading another monitor's text or image updates it, in any camera
+      mode.
+
+   .. go:method:: Part(ctx context.Context) (spacecenter.Part, error)
+
+      The part the monitor is in.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.Part`
+      :Game Scenes: Flight
+
+   .. go:method:: PropName(ctx context.Context) (string, error)
+
+      The name of the prop, e.g. ``RasterPropMonitorBasicMFD``.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``string``
+      :Game Scenes: Flight
+
+   .. go:method:: Pages(ctx context.Context) ([]string, error)
+
+      The names of the pages, in the order of the prop's configuration.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]string``
+      :Game Scenes: Flight
+
+   .. go:method:: ActivePage(ctx context.Context) (string, error)
+                  SetActivePage(ctx context.Context, value string) error
+
+      Returns the name of the page the monitor shows, and sets it as a press of the page's
+      button does. Raster Prop Monitor can refuse the switch, or redirect it to another
+      page, as the prop's configuration sets. Throws an exception if the monitor has no page with
+      the name.
+
+      :Property: Can be read or written
+      :rtype: ``string``
+      :Game Scenes: Flight
+
+   .. go:method:: Buttons(ctx context.Context) ([]string, error)
+
+      The names of the monitor's buttons, e.g. ``button_UP``. A button's index in
+      this list is its identifier. A name is empty where the configuration leaves a gap.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]string``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         These are the buttons that the active page handles. The buttons that select pages
+         are not in the list.
+
+   .. go:method:: PressButton(ctx context.Context, id int32) error
+
+      Press and release a button, as the player does. The release is on the next frame.
+      Throws an exception if the monitor has no button with the identifier.
+
+      :param id: The button's index in :go:meth:`~rasterpropmonitor.Monitor.Buttons`.
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+   .. go:method:: PageButtons(ctx context.Context) ([]string, error)
+
+      The names of the prop's buttons that select the monitor's pages, e.g.
+      ``buttonR1``. A captured button is one of them.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]string``
+      :Game Scenes: Flight
+
+   .. go:method:: PressPageButton(ctx context.Context, name string) error
+
+      Press and release a page button, as the player does. The release is on the next
+      frame. A captured button shows the page the script chose.
+      Throws an exception if the button does not select the monitor's pages.
+
+      :param name: The name of the button, from :go:meth:`~rasterpropmonitor.Monitor.PageButtons`.
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+   .. go:method:: CaptureButton(ctx context.Context, name string, page string) error
+
+      Take a page button from Raster Prop Monitor. A press of the button then shows the
+      given page, such as the ``krpc`` page of the monitor's own display, in place of
+      the pages Raster Prop Monitor assigns it, and fires :go:meth:`~rasterpropmonitor.Monitor.CapturedButtonPressed`.
+      The capture lasts while KSP builds the IVA again, but is not saved with the game.
+      Throws an exception if the button does not select the monitor's pages, or the
+      monitor has no page with the name.
+
+      :param name: The name of the button, from :go:meth:`~rasterpropmonitor.Monitor.PageButtons`.
+      :param page: The name of the page to show.
+      :Game Scenes: Flight
+
+   .. go:method:: ReleaseCapture(ctx context.Context, name string) error
+
+      Give a captured page button back to Raster Prop Monitor.
+
+      :param name: The name of the button.
+      :Game Scenes: Flight
+
+   .. go:method:: CapturedButtonPressed(ctx context.Context, name string) (*krpc.Event, error)
+
+      An event that fires when the player presses a captured page button.
+      The event lasts until it is removed.
+
+      :param name: The name of the button.
+      :rtype: :go:type:`~krpc.Event`
+      :Game Scenes: Flight
+
+   .. go:method:: Display(ctx context.Context) (Display, error)
+
+      The monitor's own display, which its pages show when their ``KRPCDisplay``
+      handler names no display.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~rasterpropmonitor.Display`
+      :Game Scenes: Flight
+
+   .. go:method:: ScreenWidth(ctx context.Context) (int32, error)
+
+      The width of the screen, in characters.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``int32``
+      :Game Scenes: Flight
+
+   .. go:method:: ScreenHeight(ctx context.Context) (int32, error)
+
+      The height of the screen, in lines.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``int32``
+      :Game Scenes: Flight
+
+   .. go:method:: ScreenPixelWidth(ctx context.Context) (int32, error)
+
+      The width of the screen, in pixels.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``int32``
+      :Game Scenes: Flight
+
+   .. go:method:: ScreenPixelHeight(ctx context.Context) (int32, error)
+
+      The height of the screen, in pixels.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``int32``
+      :Game Scenes: Flight
+
+   .. go:method:: LetterWidth(ctx context.Context) (int32, error)
+
+      The width of a character, in pixels.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``int32``
+      :Game Scenes: Flight
+
+   .. go:method:: LetterHeight(ctx context.Context) (int32, error)
+
+      The height of a character, in pixels.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``int32``
+      :Game Scenes: Flight
+
+   .. go:method:: DefaultColor(ctx context.Context) (stdlib.ColorRGBA, error)
+
+      The color of text with no color tag, on the active page.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~stdlib.ColorRGBA`
+      :Game Scenes: Flight
+
+   .. go:method:: Text(ctx context.Context) (string, error)
+
+      The text of the active page, as the screen shows it: one line per screen line,
+      holding the characters Raster Prop Monitor draws. The tags it draws nothing for,
+      such as colors, are removed.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``string``
+      :Game Scenes: Flight
+
+   .. go:method:: RawText(ctx context.Context) (string, error)
+
+      The text of the active page with its variables formatted, and Raster Prop
+      Monitor's markup kept: colors ``[#rrggbb]`` and ``[#rrggbbaa]``, nudges
+      ``[@xN]`` and ``[@yN]`` in pixels, ``[hw]`` and ``[dw]`` for half and
+      double width, ``[sup]``, ``[sub]`` and ``[fontN]``.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``string``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The page's text overlay, drawn over the text, is not included.
+
+   .. go:method:: Variables(ctx context.Context) ([]string, error)
+
+      The names of the variables the active page shows, in the order of its text.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]string``
+      :Game Scenes: Flight
+
+   .. go:method:: Image(ctx context.Context, opts ...MonitorImageOption) ([]byte, error)
+
+      The screen as an image, at :go:meth:`~rasterpropmonitor.Monitor.ScreenPixelWidth` by
+      :go:meth:`~rasterpropmonitor.Monitor.ScreenPixelHeight` pixels.
+
+      :param format: The format of the image. Pass it with ``WithFormat``. Defaults to ``stdlib.ImageFormatPNG``.
+      :param quality: The quality of a JPEG image, from 1 to 100. Pass it with ``WithQuality``. Defaults to ``75``.
+      :returns: The image data.
+      :rtype: ``[]byte``
+      :Game Scenes: Flight

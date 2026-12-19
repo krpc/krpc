@@ -1,0 +1,300 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::scan_sat
+
+Service
+=======
+
+
+.. rust:struct:: ScanSat
+
+   This service provides the scan data, scanners and maps of
+   `SCANsat <https://github.com/KSPModStewards/SCANsat>`_.
+
+   Made with ``ScanSat::new(&conn)``. A member also has a ``_call`` form, for
+   :ref:`async code <rust-client-async>` and :ref:`streams <rust-client-streams>`, and a
+   ``_call_template`` form for :ref:`server side functions <rust-client-functions>`.
+
+   .. note::
+
+      The readouts at a position return ``None`` where the scans they need have not
+      covered it, as the maps of the mod show nothing there.
+
+   .. rust:fn:: available(&self) -> krpc::Result<bool>
+
+      Whether SCANsat is available.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: coverage(&self, body: &krpc::space_center::CelestialBody, type_: ScanType) -> krpc::Result<f64>
+
+      The fraction of a body covered by scan types, between 0 and 1. For a combination,
+      the mean coverage of its scan types, so 1 only once every one of them is complete.
+      SCANsat reports at most 0.999 until the coverage is complete.
+      Throws an exception if no scan types are given.
+
+      :param body: The body.
+      :param type_: The scan types.
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+   .. rust:fn:: is_covered(&self, body: &krpc::space_center::CelestialBody, latitude: f64, longitude: f64, type_: ScanType) -> krpc::Result<bool>
+
+      Whether at least one of the scan types covers a position on a body. For a
+      combination, this is ``true`` where any one of its scan types covers the position,
+      and not only where all of them do.
+      Throws an exception if no scan types are given.
+
+      :param body: The body.
+      :param latitude: The latitude, in degrees.
+      :param longitude: The longitude, in degrees.
+      :param type_: The scan types.
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+   .. rust:fn:: elevation(&self, body: &krpc::space_center::CelestialBody, latitude: f64, longitude: f64) -> krpc::Result<Option<f64>>
+
+      The height of the terrain relative to sea level at a position, in meters, or
+      ``None`` if no altimetry scan covers it. It is negative over the sea floor. With
+      low resolution altimetry only, the height is rounded toward zero to a multiple of
+      500 meters.
+
+      :param body: The body.
+      :param latitude: The latitude, in degrees.
+      :param longitude: The longitude, in degrees.
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+   .. rust:fn:: slope(&self, body: &krpc::space_center::CelestialBody, latitude: f64, longitude: f64) -> krpc::Result<Option<f64>>
+
+      The terrain slope at a position, in degrees, or ``None`` if high resolution
+      altimetry does not cover it. The slope is averaged over points 5 meters apart.
+
+      :param body: The body.
+      :param latitude: The latitude, in degrees.
+      :param longitude: The longitude, in degrees.
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+   .. rust:fn:: biome(&self, body: &krpc::space_center::CelestialBody, latitude: f64, longitude: f64) -> krpc::Result<Option<String>>
+
+      The name of the biome at a position, or ``None`` if the biome scan does not
+      cover it.
+      Throws an exception if the body has no biomes.
+
+      :param body: The body.
+      :param latitude: The latitude, in degrees.
+      :param longitude: The longitude, in degrees.
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+   .. rust:fn:: resource_abundance(&self, body: &krpc::space_center::CelestialBody, latitude: f64, longitude: f64, resource: &str) -> krpc::Result<Option<f64>>
+
+      The abundance of a resource at a position, between 0 and 1, or ``None`` if no
+      resource scan covers it. With the low resolution scan only, the abundance is rounded
+      down to a multiple of 0.05.
+      Throws an exception if SCANsat's resource scanning is off, or SCANsat does not map
+      the resource.
+
+      :param body: The body.
+      :param latitude: The latitude, in degrees.
+      :param longitude: The longitude, in degrees.
+      :param resource: The name of the resource. See :rust:fn:`~krpc::scan_sat::ScanSat::resources`.
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+   .. rust:fn:: anomalies(&self, body: &krpc::space_center::CelestialBody) -> krpc::Result<Vec<Anomaly>>
+
+      The anomalies on a body found by either anomaly scan.
+
+      :param body: The body.
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+   .. rust:fn:: resources(&self) -> krpc::Result<Vec<String>>
+
+      The names of the resources SCANsat maps. Empty if SCANsat's resource scanning
+      is off.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: map(&self, body: &krpc::space_center::CelestialBody, type_: MapType, width: Option<i32>, projection: Option<MapProjection>, color: Option<bool>, resource: Option<&str>, format: Option<krpc::std_lib::ImageFormat>, quality: Option<i32>) -> krpc::Result<Vec<u8>>
+
+      A map of a body from the scan data, as an image. The map is half as high as it is
+      wide. Building it takes several game frames.
+      Throws an exception if SCANsat cannot render the map, as when its visual maps are
+      switched off.
+
+      :param body: The body.
+      :param type_: The type of map.
+      :param width: The width of the image in pixels, between 360 and 1440. Defaults to ``720``, which ``None`` passes.
+      :param projection: The projection. Defaults to ``MapProjection::Rectangular``, which ``None`` passes.
+      :param color: Whether the map is in color, or in grayscale. Defaults to ``true``, which ``None`` passes.
+      :param resource: The name of a resource to overlay, or an empty string for none. See :rust:fn:`~krpc::scan_sat::ScanSat::resources`. Defaults to ``""``, which ``None`` passes.
+      :param format: The format of the image. Defaults to ``krpc::std_lib::ImageFormat::Png``, which ``None`` passes.
+      :param quality: The quality of a JPEG image, from 1 to 100. Defaults to ``75``, which ``None`` passes.
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+      :Multi-Tick: May take more than one game update to complete.
+
+   .. rust:fn:: scanner(&self, part: &krpc::space_center::Part) -> krpc::Result<Scanner>
+
+      The scanner on a part.
+      Throws an exception if the part has no SCANsat scanner.
+
+      :param part: The part.
+   
+
+   .. rust:fn:: scanners(&self, vessel: &krpc::space_center::Vessel) -> krpc::Result<Vec<Scanner>>
+
+      The SCANsat scanners on a vessel.
+
+      :param vessel: The vessel.
+      :Game Scenes: Flight
+
+   .. rust:fn:: background_scanning(&self) -> krpc::Result<bool>
+
+      Whether scanners scan while their vessel is not the active vessel. A setting of
+      SCANsat.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: daylight_check(&self) -> krpc::Result<bool>
+
+      Whether scanners that need light stop scanning in darkness. A setting of SCANsat.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: instant_resource_scan(&self) -> krpc::Result<bool>
+
+      Whether the stock orbital survey fills the high resolution resource scan of a body
+      at once. A setting of SCANsat.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: stock_resource_scan(&self) -> krpc::Result<bool>
+
+      Whether the stock resource scanners work. A setting of SCANsat.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: biome_lock(&self) -> krpc::Result<bool>
+
+      Whether resource abundances are approximate until a surface sample is taken in the
+      biome. A setting of SCANsat.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: require_narrow_band(&self) -> krpc::Result<bool>
+
+      Whether a narrow-band scanner is needed on the vessel for exact resource
+      abundances. A setting of SCANsat.
+
+      :Property: Read-only, cannot be set
+   
+
+
+
+
+.. rust:struct:: ScanType
+
+   A set of scan types. Each scan type has its own coverage of a body.
+
+   .. note::
+
+      The values may be combined.   A set of :ref:`flags <rust-client-flags>`, whose constants combine with ``|``.
+
+
+   .. rust:const:: NONE: ScanType
+
+      No scan types.
+
+
+   .. rust:const:: ALTIMETRY_LO_RES: ScanType
+
+      Low resolution altimetry, the terrain height in steps of 500 meters.
+
+
+   .. rust:const:: ALTIMETRY_HI_RES: ScanType
+
+      High resolution altimetry, the terrain height and slope.
+
+
+   .. rust:const:: VISUAL_LO_RES: ScanType
+
+      Low resolution visual imaging.
+
+
+   .. rust:const:: VISUAL_HI_RES: ScanType
+
+      High resolution visual imaging.
+
+
+   .. rust:const:: BIOME: ScanType
+
+      Biomes.
+
+
+   .. rust:const:: ANOMALY: ScanType
+
+      The positions of anomalies.
+
+
+   .. rust:const:: ANOMALY_DETAIL: ScanType
+
+      The positions and names of anomalies, from close range.
+
+
+   .. rust:const:: RESOURCE_LO_RES: ScanType
+
+      Low resolution resource abundance, in steps of 5%.
+
+
+   .. rust:const:: RESOURCE_HI_RES: ScanType
+
+      High resolution resource abundance.
+
+
+   .. rust:const:: ALTIMETRY: ScanType
+
+      Both altimetry scans.
+
+
+   .. rust:const:: VISUAL: ScanType
+
+      Both visual scans.
+
+
+   .. rust:const:: ANOMALIES: ScanType
+
+      Both anomaly scans.
+
+
+   .. rust:const:: RESOURCES: ScanType
+
+      Both resource scans.
+
+
+   .. rust:const:: ALL: ScanType
+
+      Every scan type.
+
+
+
+
+.. rust:struct:: Anomaly
+
+   An anomaly found by either anomaly scan. See :rust:fn:`~krpc::scan_sat::ScanSat::anomalies`.
+
+
+   .. rust:field:: name: Option<String>
+
+      The name of the anomaly, or ``None`` until the anomaly detail scan covers it.
+
+   .. rust:field:: latitude: f64
+
+      The latitude of the anomaly, in degrees.
+
+   .. rust:field:: longitude: f64
+
+      The longitude of the anomaly, in degrees.

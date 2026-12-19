@@ -13,8 +13,8 @@ int main() {
   krpc_KRPC_Type_t int_type;
   krpc_KRPC_Type_Int(conn, &int_type);
   krpc_KRPC_Expression_t total, x;
-  krpc_KRPC_Expression_Variable(conn, &total, "total", int_type);
-  krpc_KRPC_Expression_Variable(conn, &x, "x", int_type);
+  krpc_KRPC_Expression_Variable(conn, &total, KRPC_STR("total"), int_type);
+  krpc_KRPC_Expression_Variable(conn, &x, KRPC_STR("x"), int_type);
 
   krpc_KRPC_Expression_t items[3];
   for (int i = 0; i < 3; i++)
@@ -43,7 +43,7 @@ int main() {
   int32_t result;
   pb_istream_t stream = pb_istream_from_buffer(data.data, data.size);
   krpc_decode_int32(&stream, &result);
-  KRPC_FREE_BYTES(data);
+  krpc_free_bytes(&data);
   printf("%d\n", (int)result);
 
   krpc_disconnect(conn);

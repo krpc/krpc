@@ -24,7 +24,8 @@ int main() {
 
   // Stream it
   auto stream =
-      SpaceCenter::Orbit::reference_plane_direction_stream(conn, frame);
+      SpaceCenter::Orbit::reference_plane_direction_call(conn, frame)
+          .stream();
   direction = stream();
   std::cout << std::get<0>(direction) << ", " << std::get<1>(direction)
             << ", " << std::get<2>(direction) << std::endl;

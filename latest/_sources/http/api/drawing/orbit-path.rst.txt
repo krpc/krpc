@@ -12,8 +12,11 @@ OrbitPath
 
 The path of an orbit. Created using :http:post:`/drawing/add-orbit`.
 
-A ``OrbitPath`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+| Base class: :ref:`Path <http-Drawing.Path>`
+
+A ``OrbitPath`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /drawing/orbit-path/(id)/orbit
@@ -124,6 +127,8 @@ an object takes it as ``(id)``.
 
    Whether the object is visible.
 
+   Inherited from :ref:`Drawable <http-Drawing.Drawable>`.
+
 
    :param id: The identifier of the :ref:`OrbitPath <http-Drawing.OrbitPath>` object.
 
@@ -132,6 +137,8 @@ an object takes it as ``(id)``.
 .. http:put:: /drawing/orbit-path/(id)/visible
 
    Whether the object is visible.
+
+   Inherited from :ref:`Drawable <http-Drawing.Drawable>`.
 
 
    :param id: The identifier of the :ref:`OrbitPath <http-Drawing.OrbitPath>` object.
@@ -143,7 +150,9 @@ an object takes it as ``(id)``.
 
 .. http:get:: /drawing/orbit-path/(id)/color
 
-   The color of the path.
+   The color of the object.
+
+   Inherited from :ref:`Drawable <http-Drawing.Drawable>`.
 
    .. note::
 
@@ -156,7 +165,9 @@ an object takes it as ``(id)``.
 
 .. http:put:: /drawing/orbit-path/(id)/color
 
-   The color of the path.
+   The color of the object.
+
+   Inherited from :ref:`Drawable <http-Drawing.Drawable>`.
 
    .. note::
 
@@ -174,6 +185,8 @@ an object takes it as ``(id)``.
 
    The colors of the path, blended evenly from its start to its end.
 
+   Inherited from :ref:`Path <http-Drawing.Path>`.
+
    .. note::
 
       Throws an exception if the list is empty or holds more than 8 colors.
@@ -186,6 +199,8 @@ an object takes it as ``(id)``.
 .. http:put:: /drawing/orbit-path/(id)/colors
 
    The colors of the path, blended evenly from its start to its end.
+
+   Inherited from :ref:`Path <http-Drawing.Path>`.
 
    .. note::
 
@@ -203,6 +218,8 @@ an object takes it as ``(id)``.
 
    The thickness of the path.
 
+   Inherited from :ref:`Path <http-Drawing.Path>`.
+
 
    :param id: The identifier of the :ref:`OrbitPath <http-Drawing.OrbitPath>` object.
 
@@ -211,6 +228,8 @@ an object takes it as ``(id)``.
 .. http:put:: /drawing/orbit-path/(id)/thickness
 
    The thickness of the path.
+
+   Inherited from :ref:`Path <http-Drawing.Path>`.
 
 
    :param id: The identifier of the :ref:`OrbitPath <http-Drawing.OrbitPath>` object.
@@ -224,6 +243,8 @@ an object takes it as ``(id)``.
 
    Whether an arrow head is drawn at the start.
 
+   Inherited from :ref:`Path <http-Drawing.Path>`.
+
 
    :param id: The identifier of the :ref:`OrbitPath <http-Drawing.OrbitPath>` object.
 
@@ -232,6 +253,8 @@ an object takes it as ``(id)``.
 .. http:put:: /drawing/orbit-path/(id)/start-arrow
 
    Whether an arrow head is drawn at the start.
+
+   Inherited from :ref:`Path <http-Drawing.Path>`.
 
 
    :param id: The identifier of the :ref:`OrbitPath <http-Drawing.OrbitPath>` object.
@@ -245,6 +268,8 @@ an object takes it as ``(id)``.
 
    Whether an arrow head is drawn at the end.
 
+   Inherited from :ref:`Path <http-Drawing.Path>`.
+
 
    :param id: The identifier of the :ref:`OrbitPath <http-Drawing.OrbitPath>` object.
 
@@ -253,6 +278,8 @@ an object takes it as ``(id)``.
 .. http:put:: /drawing/orbit-path/(id)/end-arrow
 
    Whether an arrow head is drawn at the end.
+
+   Inherited from :ref:`Path <http-Drawing.Path>`.
 
 
    :param id: The identifier of the :ref:`OrbitPath <http-Drawing.OrbitPath>` object.
@@ -266,6 +293,8 @@ an object takes it as ``(id)``.
 
    The size of the arrow heads, relative to the thickness.
 
+   Inherited from :ref:`Path <http-Drawing.Path>`.
+
 
    :param id: The identifier of the :ref:`OrbitPath <http-Drawing.OrbitPath>` object.
 
@@ -274,6 +303,8 @@ an object takes it as ``(id)``.
 .. http:put:: /drawing/orbit-path/(id)/arrow-size
 
    The size of the arrow heads, relative to the thickness.
+
+   Inherited from :ref:`Path <http-Drawing.Path>`.
 
 
    :param id: The identifier of the :ref:`OrbitPath <http-Drawing.OrbitPath>` object.
@@ -287,6 +318,8 @@ an object takes it as ``(id)``.
 
    Whether the path is drawn as a dashed line.
 
+   Inherited from :ref:`Path <http-Drawing.Path>`.
+
 
    :param id: The identifier of the :ref:`OrbitPath <http-Drawing.OrbitPath>` object.
 
@@ -295,6 +328,8 @@ an object takes it as ``(id)``.
 .. http:put:: /drawing/orbit-path/(id)/dashed
 
    Whether the path is drawn as a dashed line.
+
+   Inherited from :ref:`Path <http-Drawing.Path>`.
 
 
    :param id: The identifier of the :ref:`OrbitPath <http-Drawing.OrbitPath>` object.
@@ -306,7 +341,9 @@ an object takes it as ``(id)``.
 
 .. http:get:: /drawing/orbit-path/(id)/label
 
-   Text drawn halfway along the path, facing the camera. Empty for no label.
+   The text drawn halfway along the path, facing the camera. Empty for no label.
+
+   Inherited from :ref:`Path <http-Drawing.Path>`.
 
 
    :param id: The identifier of the :ref:`OrbitPath <http-Drawing.OrbitPath>` object.
@@ -315,7 +352,9 @@ an object takes it as ``(id)``.
 
 .. http:put:: /drawing/orbit-path/(id)/label
 
-   Text drawn halfway along the path, facing the camera. Empty for no label.
+   The text drawn halfway along the path, facing the camera. Empty for no label.
+
+   Inherited from :ref:`Path <http-Drawing.Path>`.
 
 
    :param id: The identifier of the :ref:`OrbitPath <http-Drawing.OrbitPath>` object.
@@ -327,8 +366,12 @@ an object takes it as ``(id)``.
 
 .. http:get:: /drawing/orbit-path/(id)/material
 
-   Material used to render the object.
+   The material used to render the object.
    Creates the material from a shader with the given name.
+   Throws an exception if the object is a marker, which the game draws with its own
+   material.
+
+   Inherited from :ref:`Drawable <http-Drawing.Drawable>`.
 
 
    :param id: The identifier of the :ref:`OrbitPath <http-Drawing.OrbitPath>` object.
@@ -337,8 +380,12 @@ an object takes it as ``(id)``.
 
 .. http:put:: /drawing/orbit-path/(id)/material
 
-   Material used to render the object.
+   The material used to render the object.
    Creates the material from a shader with the given name.
+   Throws an exception if the object is a marker, which the game draws with its own
+   material.
+
+   Inherited from :ref:`Drawable <http-Drawing.Drawable>`.
 
 
    :param id: The identifier of the :ref:`OrbitPath <http-Drawing.OrbitPath>` object.
@@ -351,6 +398,8 @@ an object takes it as ``(id)``.
 .. http:post:: /drawing/orbit-path/(id)/remove
 
    Remove the object.
+
+   Inherited from :ref:`Drawable <http-Drawing.Drawable>`.
 
 
    :param id: The identifier of the :ref:`OrbitPath <http-Drawing.OrbitPath>` object.

@@ -21,7 +21,7 @@ int main() {
   auto conn = krpc::connect();
   krpc::services::SpaceCenter sc(conn);
   auto vessel = sc.active_vessel().value();
-  auto temperature = vessel.parts().root().temperature_stream();
+  auto temperature = vessel.parts().root().temperature_call().stream();
 
   temperature.add_callback(print_temperature);
   temperature.add_end_callback(print_ending);

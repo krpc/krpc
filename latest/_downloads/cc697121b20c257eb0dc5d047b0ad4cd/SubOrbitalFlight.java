@@ -1,10 +1,10 @@
+import krpc.client.Call;
 import krpc.client.Connection;
 import krpc.client.Event;
 import krpc.client.services.KRPC.Expression;
 import krpc.client.services.SpaceCenter;
 import krpc.client.services.SpaceCenter.Flight;
 import krpc.client.services.SpaceCenter.VesselSituation;
-import krpc.schema.KRPC.ProcedureCall;
 
 import org.javatuples.Triplet;
 
@@ -27,7 +27,7 @@ public class SubOrbitalFlight {
 
     Flight flight = vessel.flight(null);
     {
-      ProcedureCall meanAltitude =
+      Call meanAltitude =
         connection.getCall(flight, "getMeanAltitude");
       Expression expr = e.greaterThan(
         e.call(meanAltitude), e.constantDouble(500));
@@ -42,7 +42,7 @@ public class SubOrbitalFlight {
     vessel.getAutoPilot().targetPitchAndHeading(70, 90);
 
     {
-      ProcedureCall liquidFuel = connection.getCall(
+      Call liquidFuel = connection.getCall(
         vessel.getResources(), "amount", "LiquidFuel");
       Expression expr = e.lessThan(
         e.call(liquidFuel), e.constantFloat(0.1f));
@@ -62,7 +62,7 @@ public class SubOrbitalFlight {
     Flight bodyFlight =
       vessel.flight(vessel.getOrbit().getBody().getReferenceFrame());
     {
-      ProcedureCall verticalSpeed =
+      Call verticalSpeed =
         connection.getCall(bodyFlight, "getVerticalSpeed");
       Expression expr = e.lessThan(
         e.call(verticalSpeed), e.constantDouble(0));
@@ -80,7 +80,7 @@ public class SubOrbitalFlight {
     vessel.getAutoPilot().setEngaged(false);
 
     {
-      ProcedureCall srfAltitude =
+      Call srfAltitude =
         connection.getCall(flight, "getSurfaceAltitude");
       Expression expr = e.lessThan(
         e.call(srfAltitude), e.constantDouble(2000));

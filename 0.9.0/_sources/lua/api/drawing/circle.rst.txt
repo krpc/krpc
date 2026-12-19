@@ -1,0 +1,39 @@
+.. default-domain:: lua
+.. highlight:: lua
+.. currentmodule:: Drawing
+
+Circle
+======
+
+
+.. class:: Circle
+
+   A circle. Created using :meth:`Drawing.add_circle`.
+
+   | Base class: :class:`Drawing.FramedPath`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Drawing.FramedPath`: :attr:`reference_frame <Drawing.FramedPath.reference_frame>`
+      * From :class:`Drawing.Path`: :attr:`colors <Drawing.Path.colors>`, :attr:`thickness <Drawing.Path.thickness>`, :attr:`start_arrow <Drawing.Path.start_arrow>`, :attr:`end_arrow <Drawing.Path.end_arrow>`, :attr:`arrow_size <Drawing.Path.arrow_size>`, :attr:`dashed <Drawing.Path.dashed>`, :attr:`label <Drawing.Path.label>`
+      * From :class:`Drawing.Drawable`: :attr:`visible <Drawing.Drawable.visible>`, :attr:`color <Drawing.Drawable.color>`, :attr:`material <Drawing.Drawable.material>`, :meth:`remove <Drawing.Drawable.remove>`
+
+   .. attribute:: center: Tuple
+
+      Position of the center of the circle.
+
+      :Attribute: Can be read or written
+
+   .. attribute:: normal: Tuple
+
+      Normal of the plane of the circle.
+
+      :Attribute: Can be read or written
+
+   .. attribute:: radius: number
+
+      Radius of the circle, in meters.
+
+      :Attribute: Can be read or written

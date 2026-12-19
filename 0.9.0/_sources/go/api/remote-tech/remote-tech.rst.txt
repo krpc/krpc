@@ -1,0 +1,48 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: remotetech
+   :no-index:
+
+Service
+=======
+
+
+.. go:package:: remotetech
+
+.. go:type:: Service
+
+   Provides functionality to interact with RemoteTech.
+
+   Made with ``New(conn)`` in package ``remotetech``.
+
+   .. go:method:: Available(ctx context.Context) (bool, error)
+
+      Whether RemoteTech is installed.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: GroundStations(ctx context.Context) ([]string, error)
+
+      The names of the ground stations.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]string``
+   
+
+   .. go:method:: Antenna(ctx context.Context, part spacecenter.Part) (Antenna, error)
+
+      Get the antenna object for a particular part.
+
+      :param part:
+      :rtype: :go:type:`~remotetech.Antenna`
+   
+
+   .. go:method:: Comms(ctx context.Context, vessel spacecenter.Vessel) (Comms, error)
+
+      Get a communications object, representing the communication capability of a particular vessel.
+
+      :param vessel:
+      :rtype: :go:type:`~remotetech.Comms`
+      :Game Scenes: Space Center, Flight, Tracking Station

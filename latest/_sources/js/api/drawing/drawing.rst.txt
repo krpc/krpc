@@ -46,7 +46,7 @@ and the tracking station.
    :type direction: ``[number, number, number]``
    :param referenceFrame: Reference frame that the direction is in and defines the start position.
    :type referenceFrame: :class:`SpaceCenter.ReferenceFrame`
-   :param length: The length of the line. Defaults to ``1e+01``.
+   :param length: The length of the line. Defaults to ``10.0``.
    :type length: ``number``
    :param visible: Whether the line is visible. Defaults to ``true``.
    :type visible: ``boolean``
@@ -65,7 +65,7 @@ and the tracking station.
    :type direction: ``[number, number, number]``
    :param referenceFrame: Reference frame that the direction is in.
    :type referenceFrame: :class:`SpaceCenter.ReferenceFrame`
-   :param length: The length of the line. Defaults to ``1e+01``.
+   :param length: The length of the line. Defaults to ``10.0``.
    :type length: ``number``
    :param visible: Whether the line is visible. Defaults to ``true``.
    :type visible: ``boolean``
@@ -82,7 +82,7 @@ and the tracking station.
 
    :param referenceFrame: The reference frame.
    :type referenceFrame: :class:`SpaceCenter.ReferenceFrame`
-   :param length: The length of each axis. Defaults to ``1e+01``.
+   :param length: The length of each axis. Defaults to ``10.0``.
    :type length: ``number``
    :param visible: Whether the axes are visible. Defaults to ``true``.
    :type visible: ``boolean``

@@ -1,0 +1,55 @@
+.. default-domain:: java
+.. highlight:: java
+.. package:: krpc.client.services.Drawing
+
+NavballMarker
+=============
+
+
+.. type:: public class NavballMarker
+
+   A marker drawn on the navball. Created using :meth:`Drawing.addNavballMarker(org.javatuples.Triplet<Double,Double,Double>, SpaceCenter.ReferenceFrame, boolean)`.
+
+   .. note::
+
+      A visible marker is still hidden while it is on the far side of the navball.
+
+   | Base class: :type:`Marker`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :type:`Marker`: :meth:`getReferenceFrame <Marker.getReferenceFrame()>`, :meth:`setReferenceFrame <Marker.setReferenceFrame(SpaceCenter.ReferenceFrame)>`, :meth:`getImage <Marker.getImage()>`, :meth:`setImage <Marker.setImage(Image)>`
+      * From :type:`Drawable`: :meth:`getVisible <Drawable.getVisible()>`, :meth:`setVisible <Drawable.setVisible(boolean)>`, :meth:`getColor <Drawable.getColor()>`, :meth:`setColor <Drawable.setColor(StdLib.ColorRGB)>`, :meth:`getMaterial <Drawable.getMaterial()>`, :meth:`setMaterial <Drawable.setMaterial(String)>`, :meth:`remove <Drawable.remove()>`
+
+   .. method:: org.javatuples.Triplet<Double,Double,Double> getDirection()
+
+   .. method:: void setDirection(org.javatuples.Triplet<Double,Double,Double> value)
+
+      Direction that the marker is drawn at.
+
+      :Game Scenes: Flight
+
+   .. method:: String getIcon()
+
+   .. method:: void setIcon(String value)
+
+      The icon that the marker is drawn with.
+      See :meth:`NavballMarker.availableIcons()` for the icons that can be used.
+
+      :Game Scenes: Flight
+
+   .. method:: static java.util.List<String> availableIcons(Connection connection)
+
+      A list of all available icons, taken from "GameData/Squad/Contracts/Icons/".
+
+      :Game Scenes: Flight
+
+   .. method:: float getSize()
+
+   .. method:: void setSize(float value)
+
+      Size of the marker, relative to the size of the navball's own markers.
+
+      :Game Scenes: Flight

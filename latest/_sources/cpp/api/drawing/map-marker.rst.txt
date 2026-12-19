@@ -11,24 +11,19 @@ MapMarker
    A marker drawn in the map view, with one of the game's own map icons. Created using
    :func:`add_map_marker`.
 
+   | Base class: :class:`Marker`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Marker`: :func:`reference_frame <Marker::reference_frame>`, :func:`set_reference_frame <Marker::set_reference_frame>`, :func:`image <Marker::image>`, :func:`set_image <Marker::set_image>`
+      * From :class:`Drawable`: :func:`visible <Drawable::visible>`, :func:`set_visible <Drawable::set_visible>`, :func:`color <Drawable::color>`, :func:`set_color <Drawable::set_color>`, :func:`material <Drawable::material>`, :func:`set_material <Drawable::set_material>`, :func:`remove <Drawable::remove>`
+
    .. function:: std::tuple<double, double, double> position()
    .. function:: void set_position(std::tuple<double, double, double> value)
 
       Position of the marker.
-
-      :Game Scenes: Flight, Tracking Station
-
-   .. function:: SpaceCenter::ReferenceFrame reference_frame()
-   .. function:: void set_reference_frame(SpaceCenter::ReferenceFrame value)
-
-      Reference frame that the position of the marker is in.
-
-      :Game Scenes: Flight, Tracking Station
-
-   .. function:: bool visible()
-   .. function:: void set_visible(bool value)
-
-      Whether the marker is visible.
 
       :Game Scenes: Flight, Tracking Station
 
@@ -39,32 +34,10 @@ MapMarker
 
       :Game Scenes: Flight, Tracking Station
 
-   .. function:: std::optional<Image> image()
-   .. function:: void set_image(std::optional<Image> value)
-
-      The image that the marker is drawn with in place of its icon, or null to draw the
-      icon.
-
-      :Game Scenes: Flight, Tracking Station
-
    .. function:: std::string caption()
    .. function:: void set_caption(std::string value)
 
       The caption shown when the mouse is over the marker.
-
-      :Game Scenes: Flight, Tracking Station
-
-   .. function:: StdLib::ColorRGB color()
-   .. function:: void set_color(StdLib::ColorRGB value)
-
-      The color of the marker.
-
-      :Game Scenes: Flight, Tracking Station
-
-   .. function:: void remove()
-
-      Remove the marker.
-
 
       :Game Scenes: Flight, Tracking Station
 

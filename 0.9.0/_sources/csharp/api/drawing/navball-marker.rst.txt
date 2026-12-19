@@ -1,0 +1,50 @@
+.. default-domain:: cs
+.. highlight:: csharp
+.. namespace:: KRPC.Client.Services.Drawing
+
+NavballMarker
+=============
+
+
+.. class:: NavballMarker
+
+   A marker drawn on the navball. Created using :meth:`Drawing.AddNavballMarker <Drawing.Drawing.AddNavballMarker>`.
+
+   .. note::
+
+      A visible marker is still hidden while it is on the far side of the navball.
+
+   | Base class: :type:`Marker`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :type:`Marker`: :prop:`ReferenceFrame <Marker.ReferenceFrame>`, :prop:`Image <Marker.Image>`
+      * From :type:`Drawable`: :prop:`Visible <Drawable.Visible>`, :prop:`Color <Drawable.Color>`, :prop:`Material <Drawable.Material>`, :meth:`Remove <Drawable.Remove>`
+
+   .. property:: System.Tuple<double,double,double> Direction { get; set; }
+
+      Direction that the marker is drawn at.
+
+      :Game Scenes: Flight
+
+   .. property:: string Icon { get; set; }
+
+      The icon that the marker is drawn with.
+      See :meth:`NavballMarker.AvailableIcons` for the icons that can be used.
+
+      :Game Scenes: Flight
+
+   .. function:: static System.Collections.Generic.IList<string> AvailableIcons(IConnection connection)
+
+      A list of all available icons, taken from "GameData/Squad/Contracts/Icons/".
+
+
+      :Game Scenes: Flight
+
+   .. property:: float Size { get; set; }
+
+      Size of the marker, relative to the size of the navball's own markers.
+
+      :Game Scenes: Flight

@@ -45,3 +45,7 @@ Provides functionality to interact with RemoteTech.
    Get a communications object, representing the communication capability of a particular vessel.
 
    :Parameters:
+
+
+
+   :Game Scenes: Space Center, Flight, Tracking Station

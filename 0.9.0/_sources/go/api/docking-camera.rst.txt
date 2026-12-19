@@ -1,0 +1,26 @@
+.. default-domain:: go
+.. highlight:: go
+
+Docking Camera
+==============
+
+Provides functionality to interact with the `Docking Camera (KURS)`_ mod.
+|Docking Camera (KURS) tested|
+
+.. toctree::
+   :includehidden:
+   :maxdepth: 1
+
+   docking-camera/docking-camera
+   docking-camera/camera
+
+Example
+-------
+
+The following example saves the image from an onboard camera of the active vessel to a file. The
+camera must be switched on:
+
+.. literalinclude:: /scripts/api/docking-camera/DockingCameraExample.go
+   :end-before: // The value of a call, exiting on an error
+
+.. include:: /mods.inc

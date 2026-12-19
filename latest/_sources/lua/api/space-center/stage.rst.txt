@@ -51,6 +51,8 @@ Stage
 
       :Attribute: Read-only, cannot be set
 
+      :Multi-Tick: May take more than one game update to complete.
+
       .. note:: Delta-v is only defined for **activation** stages (``decouple`` is ``false``).
                 Calling this on a decouple stage raises an error.
 
@@ -60,11 +62,15 @@ Stage
 
       :Attribute: Read-only, cannot be set
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. attribute:: sea_level_delta_v: number
 
       Sea-level delta-v for this stage, in :math:`\mathrm{m/s}`.
 
       :Attribute: Read-only, cannot be set
+
+      :Multi-Tick: May take more than one game update to complete.
 
    .. attribute:: thrust: number
 
@@ -72,11 +78,15 @@ Stage
 
       :Attribute: Read-only, cannot be set
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. attribute:: vacuum_thrust: number
 
       Vacuum thrust, in newtons.
 
       :Attribute: Read-only, cannot be set
+
+      :Multi-Tick: May take more than one game update to complete.
 
    .. attribute:: sea_level_thrust: number
 
@@ -84,11 +94,15 @@ Stage
 
       :Attribute: Read-only, cannot be set
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. attribute:: twr: number
 
       Thrust-to-weight ratio in the current situation.
 
       :Attribute: Read-only, cannot be set
+
+      :Multi-Tick: May take more than one game update to complete.
 
    .. attribute:: vacuum_twr: number
 
@@ -96,11 +110,15 @@ Stage
 
       :Attribute: Read-only, cannot be set
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. attribute:: sea_level_twr: number
 
       Sea-level thrust-to-weight ratio.
 
       :Attribute: Read-only, cannot be set
+
+      :Multi-Tick: May take more than one game update to complete.
 
    .. attribute:: specific_impulse: number
 
@@ -108,11 +126,15 @@ Stage
 
       :Attribute: Read-only, cannot be set
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. attribute:: vacuum_specific_impulse: number
 
       Vacuum specific impulse, in seconds.
 
       :Attribute: Read-only, cannot be set
+
+      :Multi-Tick: May take more than one game update to complete.
 
    .. attribute:: sea_level_specific_impulse: number
 
@@ -120,11 +142,15 @@ Stage
 
       :Attribute: Read-only, cannot be set
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. attribute:: burn_time: number
 
       Burn time for this stage, in seconds.
 
       :Attribute: Read-only, cannot be set
+
+      :Multi-Tick: May take more than one game update to complete.
 
    .. attribute:: start_mass: number
 
@@ -132,17 +158,23 @@ Stage
 
       :Attribute: Read-only, cannot be set
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. attribute:: end_mass: number
 
       The mass of the vessel when the stage burns out, in :math:`\mathrm{kg}`.
 
       :Attribute: Read-only, cannot be set
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. attribute:: dry_mass: number
 
       The dry mass of the vessel after the stage activates, in :math:`\mathrm{kg}`.
 
       :Attribute: Read-only, cannot be set
+
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -153,6 +185,8 @@ Stage
       The fuel mass of the vessel when the stage activates, in :math:`\mathrm{kg}`.
 
       :Attribute: Read-only, cannot be set
+
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 

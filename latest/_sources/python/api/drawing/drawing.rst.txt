@@ -33,7 +33,7 @@ and the tracking station.
 
 
 
-.. staticmethod:: add_direction(direction, reference_frame, [length = 1e+01], [visible = True])
+.. staticmethod:: add_direction(direction, reference_frame, [length = 10.0], [visible = True])
 
    Draw a direction vector in the scene, starting from the origin of the given reference frame.
 
@@ -48,7 +48,7 @@ and the tracking station.
 
 
 
-.. staticmethod:: add_direction_from_com(direction, reference_frame, [length = 1e+01], [visible = True])
+.. staticmethod:: add_direction_from_com(direction, reference_frame, [length = 10.0], [visible = True])
 
    Draw a direction vector in the scene, from the center of mass of the active vessel.
 
@@ -63,7 +63,7 @@ and the tracking station.
 
 
 
-.. staticmethod:: add_axes(reference_frame, [length = 1e+01], [visible = True])
+.. staticmethod:: add_axes(reference_frame, [length = 10.0], [visible = True])
 
    Draw the axes of a reference frame in the scene, as arrows from its origin.
 

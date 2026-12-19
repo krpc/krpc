@@ -142,7 +142,7 @@ assembled and run.
 
          The object is given by its object identifier.
 
-   .. staticmethod:: call(call: krpc.schema.ProcedureCall): KRPC.Expression
+   .. staticmethod:: call(call: krpc.Procedure): KRPC.Expression
 
       An RPC call.
 
@@ -155,7 +155,7 @@ assembled and run.
          evaluated for its effects, as a statement in a :meth:`KRPC.Expression.block`. A collection the
          procedure returns is copied, as a client would receive it.
 
-   .. staticmethod:: call_with_arguments(call: krpc.schema.ProcedureCall, args: Map): KRPC.Expression
+   .. staticmethod:: call_with_arguments(call: krpc.Procedure, args: Map): KRPC.Expression
 
       An RPC call, with its arguments computed by expressions.
 
@@ -380,7 +380,22 @@ assembled and run.
 
       .. note::
 
-         A tuple or collection is cast element by element.
+         A tuple or collection is cast element by element, and each object in it to its own
+         class or a base class. A single object cast to a class derived from its class throws
+         an exception when the function runs, unless it is an object of that class or of a class
+         derived from it.
+
+   .. staticmethod:: is_instance(value: KRPC.Expression, type: KRPC.Type): KRPC.Expression
+
+      Whether a value is an object of a class, or of a class derived from it.
+
+      :param value: The value.
+      :param type: The class.
+
+      .. note::
+
+         A null value is not. Throws an exception if the value is not an object, or if no object
+         of its class can be an object of the given class.
 
    .. staticmethod:: parameter(name: string, type: KRPC.Type): KRPC.Expression
 
@@ -450,6 +465,8 @@ assembled and run.
       :param name: The name of the variable.
       :param initial_value: The initial value of the variable.
       :returns: A state variable.
+
+      :Streamable: No
 
       .. note::
 
@@ -560,6 +577,29 @@ assembled and run.
    .. staticmethod:: return_nothing(): KRPC.Expression
 
       A return statement, which ends the enclosing function with no value.
+
+   .. staticmethod:: wait_ticks(ticks: KRPC.Expression): KRPC.Expression
+
+      A statement that waits for the given number of ticks.
+
+      :param ticks: The number of ticks, an integer.
+
+      .. note::
+
+         A paused update does not count. Throws an exception if the number of ticks is
+         negative.
+
+   .. staticmethod:: wait_until(condition: KRPC.Expression, timeout_ticks: KRPC.Expression): KRPC.Expression
+
+      A statement that waits until a condition holds.
+
+      :param condition: The boolean condition, evaluated at once and then in each update. It cannot itself wait.
+      :param timeout_ticks: The number of ticks to wait before failing, an integer, or 0 for no timeout.
+
+      .. note::
+
+         The timeout is evaluated once, when the wait starts. Throws an exception if the
+         condition has not held within the timeout.
 
    .. staticmethod:: throw(service: string, name: string, message: KRPC.Expression): KRPC.Expression
 
@@ -1556,6 +1596,16 @@ assembled and run.
    .. data:: struct
 
       A structure defined by a service.
+
+
+   .. data:: event
+
+      An event.
+
+
+   .. data:: procedure_call
+
+      A call of a procedure.
 
 
    .. data:: tuple

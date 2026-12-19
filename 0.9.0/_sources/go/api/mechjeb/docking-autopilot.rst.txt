@@ -1,0 +1,122 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: mechjeb
+   :no-index:
+
+DockingAutopilot
+================
+
+
+.. go:type:: DockingAutopilot
+
+   The docking autopilot, which docks with the target docking port.
+
+   | Base class: :go:type:`~mechjeb.ComputerModule`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~mechjeb.ComputerModule`: :go:meth:`Enabled <mechjeb.ComputerModule.Enabled>`, :go:meth:`SetEnabled <mechjeb.ComputerModule.SetEnabled>`
+
+   .. go:method:: Status(ctx context.Context) (string, error)
+
+      The status of the autopilot.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``string``
+      :Game Scenes: Flight
+
+   .. go:method:: SpeedLimit(ctx context.Context) (float64, error)
+                  SetSpeedLimit(ctx context.Context, value float64) error
+
+      The largest speed relative to the target, in :math:`\mathrm{m/s}`.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: OverrideSafeDistance(ctx context.Context) (bool, error)
+                  SetOverrideSafeDistance(ctx context.Context, value bool) error
+
+      Whether :go:meth:`~mechjeb.DockingAutopilot.OverridenSafeDistance` replaces the computed safe distance.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: OverridenSafeDistance(ctx context.Context) (float64, error)
+                  SetOverridenSafeDistance(ctx context.Context, value float64) error
+
+      The safe distance from the target, in meters.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :go:meth:`~mechjeb.DockingAutopilot.OverrideSafeDistance`.
+
+   .. go:method:: OverrideTargetSize(ctx context.Context) (bool, error)
+                  SetOverrideTargetSize(ctx context.Context, value bool) error
+
+      Whether :go:meth:`~mechjeb.DockingAutopilot.OverridenTargetSize` replaces the computed size of the target.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: OverridenTargetSize(ctx context.Context) (float64, error)
+                  SetOverridenTargetSize(ctx context.Context, value float64) error
+
+      The size of the target, in meters.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :go:meth:`~mechjeb.DockingAutopilot.OverrideTargetSize`.
+
+   .. go:method:: SafeDistance(ctx context.Context) (float32, error)
+
+      The safe distance from the target that the autopilot uses, in meters.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+   .. go:method:: TargetSize(ctx context.Context) (float32, error)
+
+      The size of the target that the autopilot uses, in meters.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+   .. go:method:: ForceRoll(ctx context.Context) (bool, error)
+                  SetForceRoll(ctx context.Context, value bool) error
+
+      Whether the autopilot controls the roll.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: Roll(ctx context.Context) (float64, error)
+                  SetRoll(ctx context.Context, value float64) error
+
+      The roll, in degrees.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :go:meth:`~mechjeb.DockingAutopilot.ForceRoll`.

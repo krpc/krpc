@@ -1,0 +1,118 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: ui
+   :no-index:
+
+Service
+=======
+
+
+.. go:package:: ui
+
+.. go:type:: Service
+
+   Provides functionality for drawing and interacting with in-game user interface elements.
+
+   Made with ``New(conn)`` in package ``ui``.
+
+   .. note::
+
+      For drawing 3D objects in the flight scene, see the Drawing service.
+      User interface elements created by a client are removed when that client
+      disconnects, and when the game scene changes. A client that needs its
+      interface in more than one scene must create it again in each of them.
+
+   .. go:method:: StockCanvas(ctx context.Context) (Canvas, error)
+
+      The stock UI canvas.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ui.Canvas`
+   
+
+   .. go:method:: AddCanvas(ctx context.Context) (Canvas, error)
+
+      Add a new canvas.
+
+      :rtype: :go:type:`~ui.Canvas`
+   
+
+      .. note::
+
+         If you want to add UI elements to KSPs stock UI canvas, use :go:meth:`~ui.Service.StockCanvas`.
+
+   .. go:method:: Message(ctx context.Context, content string, opts ...MessageOption) error
+
+      Display a message on the screen.
+
+      :param content: Message content.
+      :param duration: Duration before the message disappears, in seconds. Pass it with ``WithDuration``. Defaults to ``1.0``.
+      :param position: Position to display the message. Pass it with ``WithPosition``. Defaults to ``MessagePositionTopCenter``.
+      :param color: The color of the message. Pass it with ``WithColor``. Defaults to ``stdlib.ColorRGBA{1.0, 0.92, 0.016, 1.0}``.
+      :param size: Size of the message, differs per position. Pass it with ``WithSize``. Defaults to ``20.0``.
+   
+
+      .. note::
+
+         The message appears just like a stock message, for example quicksave or quickload messages.
+
+   .. go:method:: Clear(ctx context.Context, opts ...ClearOption) error
+
+      Remove all user interface elements.
+
+      :param clientOnly: If true, only remove objects created by the calling client. Pass it with ``WithClientOnly``. Defaults to ``false``.
+   
+
+.. go:func:: WithClientOnly(value bool) ClientOnlyOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~ui.Service.Clear`.
+
+.. go:func:: WithColor(value stdlib.ColorRGBA) ColorOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~ui.Service.Message`.
+
+.. go:func:: WithDuration(value float32) DurationOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~ui.Service.Message`.
+
+.. go:func:: WithPosition(value MessagePosition) PositionOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~ui.Service.Message`.
+
+.. go:func:: WithSize(value float32) SizeOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~ui.Service.Message`.
+
+.. go:func:: WithVertical(value bool) VerticalOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~ui.Container.AddSlider`.
+
+.. go:func:: WithVisible(value bool) VisibleOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~ui.Container.AddPanel`, :go:meth:`~ui.Container.AddText`, :go:meth:`~ui.Container.AddInputField`, :go:meth:`~ui.Container.AddButton`, :go:meth:`~ui.Container.AddToggle`, :go:meth:`~ui.Container.AddSlider`, :go:meth:`~ui.Container.AddDropdown`, :go:meth:`~ui.Container.AddImage`, :go:meth:`~ui.Container.AddScrollView`.
+
+
+
+.. go:type:: MessagePosition int32
+
+   Message position.
+
+
+.. go:const:: MessagePositionTopLeft
+
+   Top left.
+
+
+.. go:const:: MessagePositionTopCenter
+
+   Top center.
+
+
+.. go:const:: MessagePositionTopRight
+
+   Top right.
+
+
+.. go:const:: MessagePositionBottomCenter
+
+   Bottom center.

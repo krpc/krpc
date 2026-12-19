@@ -18,8 +18,9 @@ An image that markers can be drawn with. Created using :http:post:`/drawing/add-
    created it disconnects.
 
 
-A ``Image`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Image`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /drawing/image/(id)/width

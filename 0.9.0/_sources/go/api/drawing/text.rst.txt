@@ -1,0 +1,137 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: drawing
+   :no-index:
+
+Text
+====
+
+
+.. go:type:: Text
+
+   Text. Created using :go:meth:`~drawing.Service.AddText`.
+
+   | Base class: :go:type:`~drawing.Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~drawing.Drawable`: :go:meth:`Visible <drawing.Drawable.Visible>`, :go:meth:`SetVisible <drawing.Drawable.SetVisible>`, :go:meth:`Color <drawing.Drawable.Color>`, :go:meth:`SetColor <drawing.Drawable.SetColor>`, :go:meth:`Material <drawing.Drawable.Material>`, :go:meth:`SetMaterial <drawing.Drawable.SetMaterial>`, :go:meth:`Remove <drawing.Drawable.Remove>`
+
+   .. go:method:: Position(ctx context.Context) ([3]float64, error)
+                  SetPosition(ctx context.Context, value [3]float64) error
+
+      Position of the text.
+
+      :Property: Can be read or written
+      :rtype: ``[3]float64``
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. go:method:: Rotation(ctx context.Context) ([4]float64, error)
+                  SetRotation(ctx context.Context, value [4]float64) error
+
+      Rotation of the text as a quaternion.
+
+      :Property: Can be read or written
+      :rtype: ``[4]float64``
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. go:method:: FaceCamera(ctx context.Context) (bool, error)
+                  SetFaceCamera(ctx context.Context, value bool) error
+
+      Whether the text turns to face the camera, in place of its :go:meth:`~drawing.Text.Rotation`.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. go:method:: ReferenceFrame(ctx context.Context) (spacecenter.ReferenceFrame, error)
+                  SetReferenceFrame(ctx context.Context, value spacecenter.ReferenceFrame) error
+
+      Reference frame for the positions of the object.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~spacecenter.ReferenceFrame`
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. go:method:: Content(ctx context.Context) (string, error)
+                  SetContent(ctx context.Context, value string) error
+
+      The text string
+
+      :Property: Can be read or written
+      :rtype: ``string``
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. go:method:: Font(ctx context.Context) (string, error)
+                  SetFont(ctx context.Context, value string) error
+
+      Name of the font
+
+      :Property: Can be read or written
+      :rtype: ``string``
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+
+   .. go:method:: Size(ctx context.Context) (int32, error)
+                  SetSize(ctx context.Context, value int32) error
+
+      Font size.
+
+      :Property: Can be read or written
+      :rtype: ``int32``
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. go:method:: CharacterSize(ctx context.Context) (float32, error)
+                  SetCharacterSize(ctx context.Context, value float32) error
+
+      Character size.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. go:method:: Style(ctx context.Context) (ui.FontStyle, error)
+                  SetStyle(ctx context.Context, value ui.FontStyle) error
+
+      Font style.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~ui.FontStyle`
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. go:method:: Alignment(ctx context.Context) (ui.TextAlignment, error)
+                  SetAlignment(ctx context.Context, value ui.TextAlignment) error
+
+      Alignment.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~ui.TextAlignment`
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. go:method:: LineSpacing(ctx context.Context) (float32, error)
+                  SetLineSpacing(ctx context.Context, value float32) error
+
+      Line spacing.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. go:method:: Anchor(ctx context.Context) (ui.TextAnchor, error)
+                  SetAnchor(ctx context.Context, value ui.TextAnchor) error
+
+      Anchor.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~ui.TextAnchor`
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+
+.. go:func:: TextAvailableFonts(ctx context.Context, conn *krpc.Connection) ([]string, error)
+
+   A list of all available fonts.
+
+   :rtype: ``[]string``
+   :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph

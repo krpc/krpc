@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Control Loops &#8212; kRPC v0.8.0 documentation</title>
+    <title>Control Loops &#8212; kRPC v0.9.0 documentation</title>
   
   
   
@@ -33,7 +33,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/lua.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=a5c4661c" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=ba67256c" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7abfd983" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=486e5634"></script>
+    <script src="../_static/documentation_options.js?v=39bb1c6d"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
@@ -50,14 +50,14 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://krpc.github.io/krpc/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.8.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.9.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../_static/external-links.js?v=e8892020"></script>
     <script src="../_static/build-info.js?v=19ceb065"></script>
-    <link rel="canonical" href="https://krpc.github.io/krpc/0.8.0/user-guide/control-loops.html" />
+    <link rel="canonical" href="https://krpc.github.io/krpc/0.9.0/user-guide/control-loops.html" />
     <link rel="icon" href="../_static/logo-mark.svg"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.8.0" />
+  <meta name="docsearch:version" content="0.9.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -576,7 +576,7 @@ the server no wait.</p>
 lets it move on. Every call made in between is executed before the game advances. A whole read,
 compute and write then happens in the state of one tick:</p>
 <div class="sphinx-tabs docutils container">
-<div aria-label="Tabbed content" role="tablist"><button aria-controls="panel-0-UHl0aG9u" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-0-UHl0aG9u" name="UHl0aG9u" role="tab" tabindex="0">Python</button><button aria-controls="panel-0-QyM=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-QyM=" name="QyM=" role="tab" tabindex="-1">C#</button><button aria-controls="panel-0-Qysr" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-Qysr" name="Qysr" role="tab" tabindex="-1">C++</button><button aria-controls="panel-0-Qw==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-Qw==" name="Qw==" role="tab" tabindex="-1">C</button><button aria-controls="panel-0-SmF2YQ==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-SmF2YQ==" name="SmF2YQ==" role="tab" tabindex="-1">Java</button><button aria-controls="panel-0-THVh" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-THVh" name="THVh" role="tab" tabindex="-1">Lua</button><button aria-controls="panel-0-SmF2YVNjcmlwdA==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-SmF2YVNjcmlwdA==" name="SmF2YVNjcmlwdA==" role="tab" tabindex="-1">JavaScript</button></div><div aria-labelledby="tab-0-UHl0aG9u" class="sphinx-tabs-panel group-tab" id="panel-0-UHl0aG9u" name="UHl0aG9u" role="tabpanel" tabindex="0"><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+<div aria-label="Tabbed content" role="tablist"><button aria-controls="panel-0-UHl0aG9u" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-0-UHl0aG9u" name="UHl0aG9u" role="tab" tabindex="0">Python</button><button aria-controls="panel-0-QyM=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-QyM=" name="QyM=" role="tab" tabindex="-1">C#</button><button aria-controls="panel-0-Qysr" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-Qysr" name="Qysr" role="tab" tabindex="-1">C++</button><button aria-controls="panel-0-Qw==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-Qw==" name="Qw==" role="tab" tabindex="-1">C</button><button aria-controls="panel-0-SmF2YQ==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-SmF2YQ==" name="SmF2YQ==" role="tab" tabindex="-1">Java</button><button aria-controls="panel-0-THVh" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-THVh" name="THVh" role="tab" tabindex="-1">Lua</button><button aria-controls="panel-0-SmF2YVNjcmlwdA==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-SmF2YVNjcmlwdA==" name="SmF2YVNjcmlwdA==" role="tab" tabindex="-1">JavaScript</button><button aria-controls="panel-0-R28=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-R28=" name="R28=" role="tab" tabindex="-1">Go</button><button aria-controls="panel-0-UnVzdA==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-UnVzdA==" name="UnVzdA==" role="tab" tabindex="-1">Rust</button></div><div aria-labelledby="tab-0-UHl0aG9u" class="sphinx-tabs-panel group-tab" id="panel-0-UHl0aG9u" name="UHl0aG9u" role="tabpanel" tabindex="0"><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
     <span class="n">conn</span><span class="o">.</span><span class="n">krpc</span><span class="o">.</span><span class="n">hold_tick</span><span class="p">()</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="n">pitch</span> <span class="o">=</span> <span class="n">vessel</span><span class="o">.</span><span class="n">flight</span><span class="p">()</span><span class="o">.</span><span class="n">pitch</span>
@@ -654,6 +654,26 @@ compute and write then happens in the state of one tick:</p>
 <span class="p">}</span>
 </pre></div>
 </div>
+</div><div aria-labelledby="tab-0-R28=" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-R28=" name="R28=" role="tabpanel" tabindex="0"><div class="highlight-go notranslate"><div class="highlight"><pre><span></span><span class="k">for</span><span class="w"> </span><span class="p">{</span>
+<span class="w">	</span><span class="nx">check</span><span class="p">(</span><span class="nx">k</span><span class="p">.</span><span class="nx">HoldTick</span><span class="p">(</span><span class="nx">ctx</span><span class="p">))</span>
+<span class="w">	</span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">steer</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">vessel</span><span class="p">)</span>
+<span class="w">	</span><span class="k">if</span><span class="w"> </span><span class="nx">releaseErr</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">k</span><span class="p">.</span><span class="nx">ReleaseTick</span><span class="p">(</span><span class="nx">ctx</span><span class="p">);</span><span class="w"> </span><span class="nx">releaseErr</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="nx">log</span><span class="p">.</span><span class="nx">Fatal</span><span class="p">(</span><span class="nx">releaseErr</span><span class="p">)</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="w">	</span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="nx">log</span><span class="p">.</span><span class="nx">Fatal</span><span class="p">(</span><span class="nx">err</span><span class="p">)</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-0-UnVzdA==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-UnVzdA==" name="UnVzdA==" role="tabpanel" tabindex="0"><div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="k">loop</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">k</span><span class="p">.</span><span class="n">hold_tick</span><span class="p">()</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">steer</span><span class="p">(</span><span class="o">&amp;</span><span class="n">vessel</span><span class="p">);</span>
+<span class="w">    </span><span class="n">k</span><span class="p">.</span><span class="n">release_tick</span><span class="p">()</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="n">result</span><span class="o">?</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
 </div></div>
 <p>Release the tick even when the code in between fails, as the example does. The game
 stays on the held tick until the hold is released or times out.</p>
@@ -667,7 +687,7 @@ which ones.</p>
 <p><a class="reference internal" href="../python/api/krpc/krpc.html#KRPC.next_tick" title="KRPC.next_tick"><code class="xref py py-meth docutils literal notranslate"><span class="pre">KRPC.next_tick()</span></code></a> closes that gap. It releases the tick being held and holds the one
 immediately after it, in a single call. The game then runs no tick the loop has not held:</p>
 <div class="sphinx-tabs docutils container">
-<div aria-label="Tabbed content" role="tablist"><button aria-controls="panel-1-UHl0aG9u" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-1-UHl0aG9u" name="UHl0aG9u" role="tab" tabindex="0">Python</button><button aria-controls="panel-1-QyM=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-1-QyM=" name="QyM=" role="tab" tabindex="-1">C#</button><button aria-controls="panel-1-Qysr" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-1-Qysr" name="Qysr" role="tab" tabindex="-1">C++</button><button aria-controls="panel-1-Qw==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-1-Qw==" name="Qw==" role="tab" tabindex="-1">C</button><button aria-controls="panel-1-SmF2YQ==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-1-SmF2YQ==" name="SmF2YQ==" role="tab" tabindex="-1">Java</button><button aria-controls="panel-1-THVh" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-1-THVh" name="THVh" role="tab" tabindex="-1">Lua</button><button aria-controls="panel-1-SmF2YVNjcmlwdA==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-1-SmF2YVNjcmlwdA==" name="SmF2YVNjcmlwdA==" role="tab" tabindex="-1">JavaScript</button></div><div aria-labelledby="tab-1-UHl0aG9u" class="sphinx-tabs-panel group-tab" id="panel-1-UHl0aG9u" name="UHl0aG9u" role="tabpanel" tabindex="0"><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">try</span><span class="p">:</span>
+<div aria-label="Tabbed content" role="tablist"><button aria-controls="panel-1-UHl0aG9u" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-1-UHl0aG9u" name="UHl0aG9u" role="tab" tabindex="0">Python</button><button aria-controls="panel-1-QyM=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-1-QyM=" name="QyM=" role="tab" tabindex="-1">C#</button><button aria-controls="panel-1-Qysr" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-1-Qysr" name="Qysr" role="tab" tabindex="-1">C++</button><button aria-controls="panel-1-Qw==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-1-Qw==" name="Qw==" role="tab" tabindex="-1">C</button><button aria-controls="panel-1-SmF2YQ==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-1-SmF2YQ==" name="SmF2YQ==" role="tab" tabindex="-1">Java</button><button aria-controls="panel-1-THVh" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-1-THVh" name="THVh" role="tab" tabindex="-1">Lua</button><button aria-controls="panel-1-SmF2YVNjcmlwdA==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-1-SmF2YVNjcmlwdA==" name="SmF2YVNjcmlwdA==" role="tab" tabindex="-1">JavaScript</button><button aria-controls="panel-1-R28=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-1-R28=" name="R28=" role="tab" tabindex="-1">Go</button><button aria-controls="panel-1-UnVzdA==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-1-UnVzdA==" name="UnVzdA==" role="tab" tabindex="-1">Rust</button></div><div aria-labelledby="tab-1-UHl0aG9u" class="sphinx-tabs-panel group-tab" id="panel-1-UHl0aG9u" name="UHl0aG9u" role="tabpanel" tabindex="0"><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">try</span><span class="p">:</span>
     <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
         <span class="n">conn</span><span class="o">.</span><span class="n">krpc</span><span class="o">.</span><span class="n">next_tick</span><span class="p">()</span>
         <span class="n">pitch</span> <span class="o">=</span> <span class="n">vessel</span><span class="o">.</span><span class="n">flight</span><span class="p">()</span><span class="o">.</span><span class="n">pitch</span>
@@ -741,6 +761,28 @@ immediately after it, in a single call. The game then runs no tick the loop has 
 <span class="p">}</span>
 </pre></div>
 </div>
+</div><div aria-labelledby="tab-1-R28=" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-1-R28=" name="R28=" role="tabpanel" tabindex="0"><div class="highlight-go notranslate"><div class="highlight"><pre><span></span><span class="k">for</span><span class="w"> </span><span class="p">{</span>
+<span class="w">	</span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">k</span><span class="p">.</span><span class="nx">NextTick</span><span class="p">(</span><span class="nx">ctx</span><span class="p">)</span>
+<span class="w">	</span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="nx">err</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">steer</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">vessel</span><span class="p">)</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="w">	</span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="c1">// log.Fatal exits without running deferred calls</span>
+<span class="w">		</span><span class="nx">k</span><span class="p">.</span><span class="nx">ReleaseTick</span><span class="p">(</span><span class="nx">ctx</span><span class="p">)</span>
+<span class="w">		</span><span class="nx">log</span><span class="p">.</span><span class="nx">Fatal</span><span class="p">(</span><span class="nx">err</span><span class="p">)</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-1-UnVzdA==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-1-UnVzdA==" name="UnVzdA==" role="tabpanel" tabindex="0"><div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="k">loop</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">k</span><span class="p">.</span><span class="n">next_tick</span><span class="p">().</span><span class="n">and_then</span><span class="p">(</span><span class="o">|</span><span class="p">()</span><span class="o">|</span><span class="w"> </span><span class="n">steer</span><span class="p">(</span><span class="o">&amp;</span><span class="n">vessel</span><span class="p">));</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">result</span><span class="p">.</span><span class="n">is_err</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">k</span><span class="p">.</span><span class="n">release_tick</span><span class="p">()</span><span class="o">?</span><span class="p">;</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">result</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
 </div></div>
 <p>The call returns once the next tick is held. The loop therefore runs at one iteration per
 physics tick, and the game advances one tick per call. With no tick held, <a class="reference internal" href="../python/api/krpc/krpc.html#KRPC.next_tick" title="KRPC.next_tick"><code class="xref py py-meth docutils literal notranslate"><span class="pre">KRPC.next_tick()</span></code></a>
@@ -750,7 +792,7 @@ holds the soonest one it can, and is the only call the loop needs to open with.<
 <h2>A Worked Example<a class="headerlink" href="#a-worked-example" title="Link to this heading">#</a></h2>
 <p>Holding a vessel’s pitch with a proportional controller, one iteration per tick:</p>
 <div class="sphinx-tabs docutils container">
-<div aria-label="Tabbed content" role="tablist"><button aria-controls="panel-2-UHl0aG9u" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-2-UHl0aG9u" name="UHl0aG9u" role="tab" tabindex="0">Python</button><button aria-controls="panel-2-QyM=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-2-QyM=" name="QyM=" role="tab" tabindex="-1">C#</button><button aria-controls="panel-2-Qysr" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-2-Qysr" name="Qysr" role="tab" tabindex="-1">C++</button><button aria-controls="panel-2-Qw==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-2-Qw==" name="Qw==" role="tab" tabindex="-1">C</button><button aria-controls="panel-2-SmF2YQ==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-2-SmF2YQ==" name="SmF2YQ==" role="tab" tabindex="-1">Java</button><button aria-controls="panel-2-THVh" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-2-THVh" name="THVh" role="tab" tabindex="-1">Lua</button><button aria-controls="panel-2-SmF2YVNjcmlwdA==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-2-SmF2YVNjcmlwdA==" name="SmF2YVNjcmlwdA==" role="tab" tabindex="-1">JavaScript</button></div><div aria-labelledby="tab-2-UHl0aG9u" class="sphinx-tabs-panel group-tab" id="panel-2-UHl0aG9u" name="UHl0aG9u" role="tabpanel" tabindex="0"><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">krpc</span>
+<div aria-label="Tabbed content" role="tablist"><button aria-controls="panel-2-UHl0aG9u" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-2-UHl0aG9u" name="UHl0aG9u" role="tab" tabindex="0">Python</button><button aria-controls="panel-2-QyM=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-2-QyM=" name="QyM=" role="tab" tabindex="-1">C#</button><button aria-controls="panel-2-Qysr" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-2-Qysr" name="Qysr" role="tab" tabindex="-1">C++</button><button aria-controls="panel-2-Qw==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-2-Qw==" name="Qw==" role="tab" tabindex="-1">C</button><button aria-controls="panel-2-SmF2YQ==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-2-SmF2YQ==" name="SmF2YQ==" role="tab" tabindex="-1">Java</button><button aria-controls="panel-2-THVh" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-2-THVh" name="THVh" role="tab" tabindex="-1">Lua</button><button aria-controls="panel-2-SmF2YVNjcmlwdA==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-2-SmF2YVNjcmlwdA==" name="SmF2YVNjcmlwdA==" role="tab" tabindex="-1">JavaScript</button><button aria-controls="panel-2-R28=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-2-R28=" name="R28=" role="tab" tabindex="-1">Go</button><button aria-controls="panel-2-UnVzdA==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-2-UnVzdA==" name="UnVzdA==" role="tab" tabindex="-1">Rust</button></div><div aria-labelledby="tab-2-UHl0aG9u" class="sphinx-tabs-panel group-tab" id="panel-2-UHl0aG9u" name="UHl0aG9u" role="tabpanel" tabindex="0"><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">krpc</span>
 
 <span class="n">conn</span> <span class="o">=</span> <span class="n">krpc</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"pitch hold"</span><span class="p">)</span>
 <span class="n">vessel</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">space_center</span><span class="o">.</span><span class="n">active_vessel</span>
@@ -932,6 +974,84 @@ holds the soonest one it can, and is the only call the loop needs to open with.<
 <span class="p">}</span>
 </pre></div>
 </div>
+</div><div aria-labelledby="tab-2-R28=" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-2-R28=" name="R28=" role="tabpanel" tabindex="0"><div class="highlight-go notranslate"><div class="highlight"><pre><span></span><span class="kn">package</span><span class="w"> </span><span class="nx">main</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="p">(</span>
+<span class="w">	</span><span class="s">"context"</span>
+<span class="w">	</span><span class="s">"log"</span>
+
+<span class="w">	</span><span class="s">"github.com/krpc/krpc-go"</span>
+<span class="w">	</span><span class="s">"github.com/krpc/krpc-go/ksp/spacecenter"</span>
+<span class="p">)</span>
+
+<span class="kd">func</span><span class="w"> </span><span class="nx">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">	</span><span class="nx">ctx</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">context</span><span class="p">.</span><span class="nx">Background</span><span class="p">()</span>
+<span class="w">	</span><span class="nx">conn</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">must</span><span class="p">(</span><span class="nx">krpc</span><span class="p">.</span><span class="nx">Connect</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">krpc</span><span class="p">.</span><span class="nx">Options</span><span class="p">{</span><span class="nx">Name</span><span class="p">:</span><span class="w"> </span><span class="s">"pitch hold"</span><span class="p">}))</span>
+<span class="w">	</span><span class="k">defer</span><span class="w"> </span><span class="nx">conn</span><span class="p">.</span><span class="nx">Close</span><span class="p">()</span>
+<span class="w">	</span><span class="nx">k</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">krpc</span><span class="p">.</span><span class="nx">New</span><span class="p">(</span><span class="nx">conn</span><span class="p">)</span>
+<span class="w">	</span><span class="nx">vessel</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">must</span><span class="p">(</span><span class="nx">spacecenter</span><span class="p">.</span><span class="nx">New</span><span class="p">(</span><span class="nx">conn</span><span class="p">).</span><span class="nx">ActiveVessel</span><span class="p">(</span><span class="nx">ctx</span><span class="p">))</span>
+<span class="w">	</span><span class="nx">control</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">must</span><span class="p">(</span><span class="nx">vessel</span><span class="p">.</span><span class="nx">Control</span><span class="p">(</span><span class="nx">ctx</span><span class="p">))</span>
+<span class="w">	</span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">hold</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">k</span><span class="p">,</span><span class="w"> </span><span class="nx">vessel</span><span class="p">,</span><span class="w"> </span><span class="nx">control</span><span class="p">);</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="nx">log</span><span class="p">.</span><span class="nx">Print</span><span class="p">(</span><span class="nx">err</span><span class="p">)</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="w">	</span><span class="nx">k</span><span class="p">.</span><span class="nx">ReleaseTick</span><span class="p">(</span><span class="nx">ctx</span><span class="p">)</span>
+<span class="w">	</span><span class="nx">control</span><span class="p">.</span><span class="nx">SetPitch</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="kd">func</span><span class="w"> </span><span class="nx">hold</span><span class="p">(</span><span class="nx">ctx</span><span class="w"> </span><span class="nx">context</span><span class="p">.</span><span class="nx">Context</span><span class="p">,</span><span class="w"> </span><span class="nx">k</span><span class="w"> </span><span class="o">*</span><span class="nx">krpc</span><span class="p">.</span><span class="nx">Service</span><span class="p">,</span><span class="w"> </span><span class="nx">vessel</span><span class="w"> </span><span class="nx">spacecenter</span><span class="p">.</span><span class="nx">Vessel</span><span class="p">,</span>
+<span class="w">	</span><span class="nx">control</span><span class="w"> </span><span class="nx">spacecenter</span><span class="p">.</span><span class="nx">Control</span><span class="p">)</span><span class="w"> </span><span class="kt">error</span><span class="w"> </span><span class="p">{</span>
+<span class="w">	</span><span class="kd">var</span><span class="w"> </span><span class="nx">targetPitch</span><span class="w"> </span><span class="kt">float32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">45</span>
+<span class="w">	</span><span class="k">for</span><span class="w"> </span><span class="k">range</span><span class="w"> </span><span class="mi">500</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">k</span><span class="p">.</span><span class="nx">NextTick</span><span class="p">(</span><span class="nx">ctx</span><span class="p">);</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="k">return</span><span class="w"> </span><span class="nx">err</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">		</span><span class="nx">flight</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">vessel</span><span class="p">.</span><span class="nx">Flight</span><span class="p">(</span><span class="nx">ctx</span><span class="p">)</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="k">return</span><span class="w"> </span><span class="nx">err</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">		</span><span class="nx">pitch</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">flight</span><span class="p">.</span><span class="nx">Pitch</span><span class="p">(</span><span class="nx">ctx</span><span class="p">)</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="k">return</span><span class="w"> </span><span class="nx">err</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">		</span><span class="nx">pitchError</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">targetPitch</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nx">pitch</span>
+<span class="w">		</span><span class="nx">input</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nb">max</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nb">min</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mf">0.05</span><span class="o">*</span><span class="nx">pitchError</span><span class="p">))</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">control</span><span class="p">.</span><span class="nx">SetPitch</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">input</span><span class="p">);</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="k">return</span><span class="w"> </span><span class="nx">err</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="w">	</span><span class="k">return</span><span class="w"> </span><span class="kc">nil</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-2-UnVzdA==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-2-UnVzdA==" name="UnVzdA==" role="tabpanel" tabindex="0"><div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="k">use</span><span class="w"> </span><span class="n">krpc</span><span class="p">::</span><span class="n">krpc</span><span class="p">::</span><span class="n">Krpc</span><span class="p">;</span>
+<span class="k">use</span><span class="w"> </span><span class="n">krpc</span><span class="p">::</span><span class="n">space_center</span><span class="p">::{</span><span class="n">Control</span><span class="p">,</span><span class="w"> </span><span class="n">SpaceCenter</span><span class="p">,</span><span class="w"> </span><span class="n">Vessel</span><span class="p">};</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">krpc</span><span class="p">::</span><span class="nb">Result</span><span class="o">&lt;</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">options</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">krpc</span><span class="p">::</span><span class="n">Options</span><span class="p">::</span><span class="n">new</span><span class="p">().</span><span class="n">name</span><span class="p">(</span><span class="s">"pitch hold"</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">conn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">krpc</span><span class="p">::</span><span class="n">Connection</span><span class="p">::</span><span class="n">connect</span><span class="p">(</span><span class="n">options</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Krpc</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="o">&amp;</span><span class="n">conn</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">space_center</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SpaceCenter</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="o">&amp;</span><span class="n">conn</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">vessel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">space_center</span><span class="p">.</span><span class="n">active_vessel</span><span class="p">()</span><span class="o">?</span><span class="p">.</span><span class="n">expect</span><span class="p">(</span><span class="s">"no vessel"</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">control</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">vessel</span><span class="p">.</span><span class="n">control</span><span class="p">()</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hold</span><span class="p">(</span><span class="o">&amp;</span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">vessel</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">control</span><span class="p">);</span>
+<span class="w">    </span><span class="n">k</span><span class="p">.</span><span class="n">release_tick</span><span class="p">()</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="n">control</span><span class="p">.</span><span class="n">set_pitch</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="n">result</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">hold</span><span class="p">(</span><span class="n">k</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Krpc</span><span class="p">,</span><span class="w"> </span><span class="n">vessel</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Vessel</span><span class="p">,</span><span class="w"> </span><span class="n">control</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Control</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">krpc</span><span class="p">::</span><span class="nb">Result</span><span class="o">&lt;</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">target_pitch</span><span class="p">:</span><span class="w"> </span><span class="kt">f32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">45.0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="mi">0</span><span class="o">..</span><span class="mi">500</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">k</span><span class="p">.</span><span class="n">next_tick</span><span class="p">()</span><span class="o">?</span><span class="p">;</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">pitch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">vessel</span><span class="p">.</span><span class="n">flight</span><span class="p">(</span><span class="nb">None</span><span class="p">)</span><span class="o">?</span><span class="p">.</span><span class="n">pitch</span><span class="p">()</span><span class="o">?</span><span class="p">;</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">pitch_error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">target_pitch</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">pitch</span><span class="p">;</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">input</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mf">0.05</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">pitch_error</span><span class="p">).</span><span class="n">clamp</span><span class="p">(</span><span class="o">-</span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">);</span>
+<span class="w">        </span><span class="n">control</span><span class="p">.</span><span class="n">set_pitch</span><span class="p">(</span><span class="n">input</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="nb">Ok</span><span class="p">(())</span>
+<span class="p">}</span>
+</pre></div>
+</div>
 </div></div>
 <p>Every iteration reads the pitch of one tick and writes a command that acts on that same tick.
 The 500 iterations cover 500 consecutive ticks, ten seconds of game time.</p>
@@ -948,12 +1068,14 @@ read what the loop did. See <a class="reference internal" href="autopilot.html#a
 </section>
 <section id="server-side-functions">
 <h2>Server Side Functions<a class="headerlink" href="#server-side-functions" title="Link to this heading">#</a></h2>
-<p>A <a class="reference internal" href="server-side-functions.html#server-side-functions"><span class="std std-ref">server side function</span></a> runs on the server, within a single
-tick. One function reads the state, computes the control and writes it, all in that tick.
-Python and JavaScript compile the function from code. A C# lambda cannot assign to a property,
-so C# compiles the computation and builds the assignment with the <a class="reference internal" href="server-side-functions.html#server-side-functions-api"><span class="std std-ref">expression API</span></a>. The other clients build the whole function with it:</p>
+<p>A <a class="reference internal" href="server-side-functions.html#server-side-functions"><span class="std std-ref">server side function</span></a> runs on the server, in one game update. One
+function reads the state, computes the control and writes it, all in that update. A function that
+<a class="reference internal" href="server-side-functions.html#server-side-functions-waits"><span class="std std-ref">waits</span></a> spans several updates. Python and JavaScript compile the
+function from code. A C# lambda cannot assign to a property, so C# compiles the computation and
+builds the assignment with the <a class="reference internal" href="server-side-functions.html#server-side-functions-api"><span class="std std-ref">expression API</span></a>. The other clients
+build the whole function with it:</p>
 <div class="sphinx-tabs docutils container">
-<div aria-label="Tabbed content" role="tablist"><button aria-controls="panel-3-UHl0aG9u" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-3-UHl0aG9u" name="UHl0aG9u" role="tab" tabindex="0">Python</button><button aria-controls="panel-3-QyM=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-3-QyM=" name="QyM=" role="tab" tabindex="-1">C#</button><button aria-controls="panel-3-Qysr" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-3-Qysr" name="Qysr" role="tab" tabindex="-1">C++</button><button aria-controls="panel-3-Qw==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-3-Qw==" name="Qw==" role="tab" tabindex="-1">C</button><button aria-controls="panel-3-SmF2YQ==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-3-SmF2YQ==" name="SmF2YQ==" role="tab" tabindex="-1">Java</button><button aria-controls="panel-3-THVh" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-3-THVh" name="THVh" role="tab" tabindex="-1">Lua</button><button aria-controls="panel-3-SmF2YVNjcmlwdA==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-3-SmF2YVNjcmlwdA==" name="SmF2YVNjcmlwdA==" role="tab" tabindex="-1">JavaScript</button></div><div aria-labelledby="tab-3-UHl0aG9u" class="sphinx-tabs-panel group-tab" id="panel-3-UHl0aG9u" name="UHl0aG9u" role="tabpanel" tabindex="0"><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@conn</span><span class="o">.</span><span class="n">compile</span>
+<div aria-label="Tabbed content" role="tablist"><button aria-controls="panel-3-UHl0aG9u" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-3-UHl0aG9u" name="UHl0aG9u" role="tab" tabindex="0">Python</button><button aria-controls="panel-3-QyM=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-3-QyM=" name="QyM=" role="tab" tabindex="-1">C#</button><button aria-controls="panel-3-Qysr" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-3-Qysr" name="Qysr" role="tab" tabindex="-1">C++</button><button aria-controls="panel-3-Qw==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-3-Qw==" name="Qw==" role="tab" tabindex="-1">C</button><button aria-controls="panel-3-SmF2YQ==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-3-SmF2YQ==" name="SmF2YQ==" role="tab" tabindex="-1">Java</button><button aria-controls="panel-3-THVh" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-3-THVh" name="THVh" role="tab" tabindex="-1">Lua</button><button aria-controls="panel-3-SmF2YVNjcmlwdA==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-3-SmF2YVNjcmlwdA==" name="SmF2YVNjcmlwdA==" role="tab" tabindex="-1">JavaScript</button><button aria-controls="panel-3-R28=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-3-R28=" name="R28=" role="tab" tabindex="-1">Go</button><button aria-controls="panel-3-UnVzdA==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-3-UnVzdA==" name="UnVzdA==" role="tab" tabindex="-1">Rust</button></div><div aria-labelledby="tab-3-UHl0aG9u" class="sphinx-tabs-panel group-tab" id="panel-3-UHl0aG9u" name="UHl0aG9u" role="tabpanel" tabindex="0"><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@conn</span><span class="o">.</span><span class="n">compile</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">step</span><span class="p">():</span>
     <span class="n">error</span> <span class="o">=</span> <span class="n">target_pitch</span> <span class="o">-</span> <span class="n">vessel</span><span class="o">.</span><span class="n">flight</span><span class="p">()</span><span class="o">.</span><span class="n">pitch</span>
     <span class="n">vessel</span><span class="o">.</span><span class="n">control</span><span class="o">.</span><span class="n">pitch</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mf">0.05</span> <span class="o">*</span> <span class="n">error</span><span class="p">))</span>
@@ -1051,7 +1173,7 @@ so C# compiles the computation and builds the assignment with the <a class="refe
 
 <span class="c1">// control.setPitch(</span>
 <span class="c1">//   clamp(0.05 * (targetPitch - flight.getPitch()), -1, 1));</span>
-<span class="n">ProcedureCall</span><span class="w"> </span><span class="n">pitch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">connection</span><span class="p">.</span><span class="na">getCall</span><span class="p">(</span><span class="n">flight</span><span class="p">,</span><span class="w"> </span><span class="s">"getPitch"</span><span class="p">);</span>
+<span class="n">Call</span><span class="w"> </span><span class="n">pitch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">connection</span><span class="p">.</span><span class="na">getCall</span><span class="p">(</span><span class="n">flight</span><span class="p">,</span><span class="w"> </span><span class="s">"getPitch"</span><span class="p">);</span>
 <span class="n">Expression</span><span class="w"> </span><span class="n">error</span><span class="w"> </span><span class="o">=</span>
 <span class="w">    </span><span class="n">e</span><span class="p">.</span><span class="na">subtract</span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="na">constantDouble</span><span class="p">(</span><span class="n">targetPitch</span><span class="p">),</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="na">call</span><span class="p">(</span><span class="n">pitch</span><span class="p">));</span>
 <span class="n">Map</span><span class="o">&lt;</span><span class="n">Integer</span><span class="p">,</span><span class="w"> </span><span class="n">Expression</span><span class="o">&gt;</span><span class="w"> </span><span class="n">clampArgs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">HashMap</span><span class="o">&lt;&gt;</span><span class="p">();</span>
@@ -1110,6 +1232,64 @@ so C# compiles the computation and builds the assignment with the <a class="refe
 <span class="p">}</span>
 </pre></div>
 </div>
+</div><div aria-labelledby="tab-3-R28=" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-3-R28=" name="R28=" role="tabpanel" tabindex="0"><div class="highlight-go notranslate"><div class="highlight"><pre><span></span><span class="nx">e</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">krpc</span><span class="p">.</span><span class="nx">BindExpression</span><span class="p">(</span><span class="nx">conn</span><span class="p">)</span>
+<span class="nx">t</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">krpc</span><span class="p">.</span><span class="nx">BindType</span><span class="p">(</span><span class="nx">conn</span><span class="p">)</span>
+
+<span class="c1">// control.SetPitch(ctx,</span>
+<span class="c1">//   clamp(0.05*(targetPitch-flight.Pitch(ctx)), -1, 1))</span>
+<span class="nx">pitch</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">must</span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">Call</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">flight</span><span class="p">.</span><span class="nx">PitchCall</span><span class="p">()))</span>
+<span class="nx">pitchError</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">must</span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">Subtract</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span>
+<span class="w">	</span><span class="nx">must</span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">ConstantDouble</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">targetPitch</span><span class="p">)),</span><span class="w"> </span><span class="nx">pitch</span><span class="p">))</span>
+<span class="nx">command</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">must</span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">CallWithArguments</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span>
+<span class="w">	</span><span class="nx">stdlib</span><span class="p">.</span><span class="nx">ClampCallTemplate</span><span class="p">(),</span>
+<span class="w">	</span><span class="kt">map</span><span class="p">[</span><span class="kt">int32</span><span class="p">]</span><span class="nx">krpc</span><span class="p">.</span><span class="nx">Expression</span><span class="p">{</span>
+<span class="w">		</span><span class="mi">0</span><span class="p">:</span><span class="w"> </span><span class="nx">must</span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">Multiply</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span>
+<span class="w">			</span><span class="nx">must</span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">ConstantDouble</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="mf">0.05</span><span class="p">)),</span><span class="w"> </span><span class="nx">pitchError</span><span class="p">)),</span>
+<span class="w">		</span><span class="mi">1</span><span class="p">:</span><span class="w"> </span><span class="nx">must</span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">ConstantDouble</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">)),</span>
+<span class="w">		</span><span class="mi">2</span><span class="p">:</span><span class="w"> </span><span class="nx">must</span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">ConstantDouble</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)),</span>
+<span class="w">	</span><span class="p">}))</span>
+<span class="nx">step</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">must</span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">CallWithArguments</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span>
+<span class="w">	</span><span class="nx">spacecenter</span><span class="p">.</span><span class="nx">ControlSetPitchCallTemplate</span><span class="p">(),</span>
+<span class="w">	</span><span class="kt">map</span><span class="p">[</span><span class="kt">int32</span><span class="p">]</span><span class="nx">krpc</span><span class="p">.</span><span class="nx">Expression</span><span class="p">{</span>
+<span class="w">		</span><span class="mi">0</span><span class="p">:</span><span class="w"> </span><span class="nx">must</span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">ConstantObject</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">control</span><span class="p">.</span><span class="nx">ID</span><span class="p">())),</span>
+<span class="w">		</span><span class="mi">1</span><span class="p">:</span><span class="w"> </span><span class="nx">must</span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">Cast</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">command</span><span class="p">,</span><span class="w"> </span><span class="nx">must</span><span class="p">(</span><span class="nx">t</span><span class="p">.</span><span class="nx">Float</span><span class="p">(</span><span class="nx">ctx</span><span class="p">)))),</span>
+<span class="w">	</span><span class="p">}))</span>
+<span class="nx">check</span><span class="p">(</span><span class="nx">krpc</span><span class="p">.</span><span class="nx">Compile</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">step</span><span class="p">))</span>
+
+<span class="k">for</span><span class="w"> </span><span class="p">{</span>
+<span class="w">	</span><span class="nx">must</span><span class="p">(</span><span class="nx">krpc</span><span class="p">.</span><span class="nx">Run</span><span class="p">[</span><span class="kd">struct</span><span class="p">{}](</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">step</span><span class="p">))</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-3-UnVzdA==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-3-UnVzdA==" name="UnVzdA==" role="tabpanel" tabindex="0"><div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="kd">let</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Expression</span><span class="p">::</span><span class="n">bind</span><span class="p">(</span><span class="o">&amp;</span><span class="n">conn</span><span class="p">);</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Type</span><span class="p">::</span><span class="n">bind</span><span class="p">(</span><span class="o">&amp;</span><span class="n">conn</span><span class="p">);</span>
+
+<span class="c1">// control.set_pitch(</span>
+<span class="c1">//     (0.05 * (target_pitch - flight.pitch()?)).clamp(-1.0, 1.0))?;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">pitch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">call</span><span class="p">(</span><span class="o">&amp;</span><span class="n">flight</span><span class="p">.</span><span class="n">pitch_call</span><span class="p">())</span><span class="o">?</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">subtract</span><span class="p">(</span><span class="o">&amp;</span><span class="n">e</span><span class="p">.</span><span class="n">constant_double</span><span class="p">(</span><span class="n">target_pitch</span><span class="p">)</span><span class="o">?</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">pitch</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">command</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">call_with_arguments</span><span class="p">(</span>
+<span class="w">    </span><span class="o">&amp;</span><span class="n">StdLib</span><span class="p">::</span><span class="n">clamp_call_template</span><span class="p">(),</span>
+<span class="w">    </span><span class="o">&amp;</span><span class="n">HashMap</span><span class="p">::</span><span class="n">from</span><span class="p">([</span>
+<span class="w">        </span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">multiply</span><span class="p">(</span><span class="o">&amp;</span><span class="n">e</span><span class="p">.</span><span class="n">constant_double</span><span class="p">(</span><span class="mf">0.05</span><span class="p">)</span><span class="o">?</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">error</span><span class="p">)</span><span class="o">?</span><span class="p">),</span>
+<span class="w">        </span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">constant_double</span><span class="p">(</span><span class="o">-</span><span class="mf">1.0</span><span class="p">)</span><span class="o">?</span><span class="p">),</span>
+<span class="w">        </span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">constant_double</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span><span class="o">?</span><span class="p">),</span>
+<span class="w">    </span><span class="p">]),</span>
+<span class="p">)</span><span class="o">?</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">step</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">call_with_arguments</span><span class="p">(</span>
+<span class="w">    </span><span class="o">&amp;</span><span class="n">Control</span><span class="p">::</span><span class="n">set_pitch_call_template</span><span class="p">(),</span>
+<span class="w">    </span><span class="o">&amp;</span><span class="n">HashMap</span><span class="p">::</span><span class="n">from</span><span class="p">([</span>
+<span class="w">        </span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">constant_object</span><span class="p">(</span><span class="n">krpc</span><span class="p">::</span><span class="n">object_id</span><span class="p">(</span><span class="o">&amp;</span><span class="n">control</span><span class="p">))</span><span class="o">?</span><span class="p">),</span>
+<span class="w">        </span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">cast</span><span class="p">(</span><span class="o">&amp;</span><span class="n">command</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">t</span><span class="p">.</span><span class="n">float</span><span class="p">()</span><span class="o">?</span><span class="p">)</span><span class="o">?</span><span class="p">),</span>
+<span class="w">    </span><span class="p">]),</span>
+<span class="p">)</span><span class="o">?</span><span class="p">;</span>
+<span class="n">step</span><span class="p">.</span><span class="n">compile</span><span class="p">()</span><span class="o">?</span><span class="p">;</span>
+
+<span class="k">loop</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">step</span><span class="p">.</span><span class="n">run</span><span class="p">::</span><span class="o">&lt;</span><span class="p">()</span><span class="o">&gt;</span><span class="p">(())</span><span class="o">?</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
 </div></div>
 <p>Each iteration is one call, and runs in whichever tick the call lands on. The game can run ticks
 between the iterations, so a loop that has to act on every tick still uses
@@ -1131,8 +1311,8 @@ plotting, outside it.</p>
 <h2>Limits of a Hold<a class="headerlink" href="#limits-of-a-hold" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p>A hold ends by itself after the <strong>tick hold timeout</strong>, one second by default, and when the
-client disconnects. The timeout is a server setting, in the advanced section of the server
-window, as it bounds how long the server’s owner has their game frozen.</p></li>
+client disconnects. The timeout is a server setting, in the settings window, as it bounds
+how long the server’s owner has their game frozen.</p></li>
 <li><p>One client holds the tick at a time, and only a client making a call can hold it. A second
 client’s attempt is refused, as is a hold attempted from a stream or an event.</p></li>
 <li><p>Streams do not update while a tick is held, as the server sends stream updates once it has

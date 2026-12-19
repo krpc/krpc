@@ -1,0 +1,38 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: kerbalengineerredux
+   :no-index:
+
+Suicide Burn
+============
+
+
+.. go:type:: SuicideBurn struct
+
+   The latest burn at full thrust, against the surface velocity, that stops the vessel at
+   the terrain.
+
+
+   .. go:field:: UT float64
+
+      The universal time at which the burn starts, in seconds.
+
+   .. go:field:: TimeTo float64
+
+      The time until the burn starts, in seconds.
+
+   .. go:field:: Altitude float64
+
+      The altitude above sea level at which the burn starts, in meters.
+
+   .. go:field:: DeltaV float64
+
+      The delta-v of the burn, in :math:`\mathrm{m/s}`.
+
+   .. go:field:: Distance float64
+
+      The distance along the orbit to the start of the burn, in meters.
+
+   .. go:field:: Duration float64
+
+      The duration of the burn, in seconds.

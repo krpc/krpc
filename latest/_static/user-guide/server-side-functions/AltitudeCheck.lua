@@ -2,7 +2,7 @@ local krpc = require 'krpc'
 local conn = krpc.connect()
 local flight = conn.space_center.active_vessel:flight()
 
--- Get the remote procedure call as a message,
+-- Get the remote procedure call,
 -- so it can be passed to the server
 local mean_altitude = conn:get_call(flight.get_mean_altitude, flight)
 

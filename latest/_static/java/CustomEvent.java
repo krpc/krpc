@@ -1,9 +1,9 @@
+import krpc.client.Call;
 import krpc.client.Connection;
 import krpc.client.Event;
 import krpc.client.services.KRPC.Expression;
 import krpc.client.services.SpaceCenter;
 import krpc.client.services.SpaceCenter.Flight;
-import krpc.schema.KRPC.ProcedureCall;
 
 
 public class CustomEvent {
@@ -12,9 +12,9 @@ public class CustomEvent {
       SpaceCenter spaceCenter = SpaceCenter.newInstance(connection);
       Flight flight = spaceCenter.getActiveVessel().flight(null);
 
-      // Get the remote procedure call as a message object,
+      // Get the remote procedure call,
       // so it can be passed to the server
-      ProcedureCall meanAltitude =
+      Call meanAltitude =
           connection.getCall(flight, "getMeanAltitude");
 
       // Build the function on the server

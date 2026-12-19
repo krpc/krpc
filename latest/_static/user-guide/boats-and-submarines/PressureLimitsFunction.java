@@ -1,10 +1,10 @@
+import krpc.client.CallTemplate;
 import krpc.client.Connection;
 import krpc.client.services.KRPC.Expression;
 import krpc.client.services.KRPC.Type;
 import krpc.client.services.SpaceCenter;
 import krpc.client.services.SpaceCenter.Part;
 import krpc.client.services.SpaceCenter.Vessel;
-import krpc.schema.KRPC.ProcedureCall;
 
 import java.util.Arrays;
 import java.util.Collections;
@@ -42,7 +42,7 @@ public class PressureLimitsFunction {
   // A property of the part parameter
   static Expression property(Connection connection, Expression.Bound e,
                              Expression part, String name) {
-    ProcedureCall call = connection.getCallTemplate(Part.class, name);
+    CallTemplate call = connection.getCallTemplate(Part.class, name);
     return e.callWithArguments(call, Collections.singletonMap(0, part));
   }
 }

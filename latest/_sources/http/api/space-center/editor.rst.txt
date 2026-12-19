@@ -15,8 +15,9 @@ Editor
 Provides access to the vehicle assembly building and space plane hangar.
 Obtained by calling :http:get:`/space-center/editor`.
 
-A ``Editor`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Editor`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/editor/(id)/facility
@@ -64,6 +65,7 @@ an object takes it as ``(id)``.
 
    :reqjson string craft_directory: Name of the directory in the current saves "Ships" directory, that contains the craft file. For example ``"VAB"`` or ``"SPH"``.
    :reqjson string name: Name of the vessel to load. This is the name of the ".craft" file in the save directory, without the ".craft" file extension.
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -90,6 +92,7 @@ an object takes it as ``(id)``.
    :reqjson list<string>? crew: The Kerbals to place in the vessel, by name. Controls how the vessel is crewed, as described in the remarks. Optional, defaults to ``null``.
    :reqjson bool recover: If true and there is a vessel on the launch site, recover it before launching. Optional, defaults to ``true``.
    :reqjson string flag_url: If not ``null``, the asset URL of the mission flag to use for the launch. Optional, defaults to ``""``.
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -251,8 +254,9 @@ Passed and returned as the name of one of its values:
 The vessel that is being constructed in the editor.
 Obtained by calling :http:get:`/space-center/editor/(id)/vessel`.
 
-A ``EditorVessel`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``EditorVessel`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/editor-vessel/(id)/name
@@ -699,8 +703,9 @@ Obtained by calling :http:post:`/space-center/editor-vessel/(id)/flight`.
    every edit.
 
 
-A ``SimulatedFlight`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``SimulatedFlight`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/simulated-flight/(id)/surface-reference-frame

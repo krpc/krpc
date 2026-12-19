@@ -66,6 +66,7 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
 
 
    :reqjson SpaceCenter.Vessel? value: The new value.
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -73,6 +74,16 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
 .. http:get:: /space-center/vessels
 
    A list of all the vessels in the game.
+
+
+   :resjson list<SpaceCenter.Vessel> value:
+
+
+
+
+.. http:get:: /space-center/space-objects
+
+   The asteroids and comets in the game, tracked or not.
 
 
    :resjson list<SpaceCenter.Vessel> value:
@@ -200,6 +211,7 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
    :reqjson list<string>? crew: The Kerbals to place in the craft, by name. Controls how the craft is crewed, as described in the remarks. Optional, defaults to ``null``.
    :reqjson bool recover: If true and there is a vessel on the launch site, recover it before launching. Optional, defaults to ``true``.
    :reqjson string flag_url: If not ``null``, the asset URL of the mission flag to use for the launch. Optional, defaults to ``""``.
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -218,6 +230,7 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
 
    :reqjson string name: Name of the vessel to launch.
    :reqjson bool recover: If true and there is a vessel on the launch pad, recover it before launching. Optional, defaults to ``true``.
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -236,6 +249,7 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
 
    :reqjson string name: Name of the vessel to launch.
    :reqjson bool recover: If true and there is a vessel on the runway, recover it before launching. Optional, defaults to ``true``.
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -272,6 +286,7 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
 
 
    :reqjson string name: Name of the save.
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -300,6 +315,7 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
       This is the same as calling :http:post:`/space-center/load` with the name "quicksave".
 
 
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -338,6 +354,7 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
    Revert the current flight to launch.
 
 
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -578,8 +595,9 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
 
 
    :reqjson double ut: The universal time to warp to, in seconds.
-   :reqjson float max_rails_rate: The maximum warp rate in regular "on-rails" time warp. Optional, defaults to ``1e+05``.
+   :reqjson float max_rails_rate: The maximum warp rate in regular "on-rails" time warp. Optional, defaults to ``100000.0``.
    :reqjson float max_physics_rate: The maximum warp rate in physical time warp. Optional, defaults to ``2.0``.
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -807,6 +825,16 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
 .. http:get:: /space-center/real-antennas-available
 
    Whether RealAntennas is installed.
+
+
+   :resjson bool value:
+
+
+
+
+.. http:get:: /space-center/harmony-available
+
+   Whether Harmony is installed, and kRPC has patched the game with it.
 
 
    :resjson bool value:
@@ -1123,29 +1151,29 @@ More of these can be added with mods like Kerbal Konstructs.
 Passed and returned as an object with these fields:
 
 
-``name`` (string)
+``name`` (``string``)
    The name of the launch site.
 
 
-``body`` (SpaceCenter.CelestialBody)
+``body`` (``SpaceCenter.CelestialBody``)
    The celestial body the launch site is on.
 
 
-``editor_facility`` (SpaceCenter.EditorFacility)
+``editor_facility`` (``SpaceCenter.EditorFacility``)
    Which editor is normally used for this launch site.
 
 
-``latitude`` (double)
+``latitude`` (``double``)
    The latitude of the point vessels launch from, in degrees, or ``NaN`` if the
    site has no spawn point.
 
 
-``longitude`` (double)
+``longitude`` (``double``)
    The longitude of the point vessels launch from, in degrees, or ``NaN`` if the
    site has no spawn point.
 
 
-``altitude`` (double)
+``altitude`` (``double``)
    The altitude above sea level of the point vessels launch from, in meters, or
    ``NaN`` if the site has no spawn point.
 

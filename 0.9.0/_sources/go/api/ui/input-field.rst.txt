@@ -1,0 +1,128 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: ui
+   :no-index:
+
+InputField
+==========
+
+
+.. go:type:: InputField
+
+   An input field.
+   Added to a :go:type:`~ui.Canvas` or a :go:type:`~ui.Panel`.
+
+   | Base class: :go:type:`~ui.InputControl`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~ui.InputControl`: :go:meth:`Changed <ui.InputControl.Changed>`, :go:meth:`SetChanged <ui.InputControl.SetChanged>`
+      * From :go:type:`~ui.Control`: :go:meth:`Interactable <ui.Control.Interactable>`, :go:meth:`SetInteractable <ui.Control.SetInteractable>`, :go:meth:`Color <ui.Control.Color>`, :go:meth:`SetColor <ui.Control.SetColor>`, :go:meth:`Tooltip <ui.Control.Tooltip>`, :go:meth:`SetTooltip <ui.Control.SetTooltip>`
+      * From :go:type:`~ui.Object`: :go:meth:`RectTransform <ui.Object.RectTransform>`, :go:meth:`LayoutElement <ui.Object.LayoutElement>`, :go:meth:`Visible <ui.Object.Visible>`, :go:meth:`SetVisible <ui.Object.SetVisible>`, :go:meth:`Remove <ui.Object.Remove>`
+
+   .. go:method:: Value(ctx context.Context) (string, error)
+                  SetValue(ctx context.Context, value string) error
+
+      The value of the input field.
+
+      :Property: Can be read or written
+      :rtype: ``string``
+   
+
+   .. go:method:: Text(ctx context.Context) (Text, error)
+
+      The text component of the input field.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ui.Text`
+   
+
+      .. note::
+
+         Use :go:meth:`~ui.InputField.Value` to get and set the value in the field.
+         This object can be used to alter the style of the input field's text.
+
+   .. go:method:: Placeholder(ctx context.Context) (Text, error)
+
+      The placeholder text component of the input field.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ui.Text`
+   
+
+      .. note::
+
+         Set its :go:meth:`~ui.Text.Content` to the hint to show while the field is empty.
+         The hint is hidden as soon as the field has a value.
+
+   .. go:method:: ContentType(ctx context.Context) (InputContentType, error)
+                  SetContentType(ctx context.Context, value InputContentType) error
+
+      The content the field accepts from the user. Keystrokes that do not fit are
+      ignored as they are typed, so a numeric field only ever shows a number.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~ui.InputContentType`
+   
+
+      .. note::
+
+         The filter applies to typing alone. A value set by a client is shown as it is
+         given.
+
+   .. go:method:: CharacterLimit(ctx context.Context) (int32, error)
+                  SetCharacterLimit(ctx context.Context, value int32) error
+
+      The most characters the user can type into the field, or 0 for no limit.
+
+      :Property: Can be read or written
+      :rtype: ``int32``
+   
+
+   .. go:method:: ReadOnly(ctx context.Context) (bool, error)
+                  SetReadOnly(ctx context.Context, value bool) error
+
+      Whether the user is stopped from editing the field. The value can still be
+      selected and copied, and a client can still set it.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+   
+
+      .. note::
+
+         A read-only field is drawn as normal. Make the field not interactable instead
+         to gray it out and stop the user selecting it.
+
+
+
+.. go:type:: InputContentType int32
+
+   What an input field lets the user type into it.
+
+
+.. go:const:: InputContentTypeStandard
+
+   Any text.
+
+
+.. go:const:: InputContentTypeInteger
+
+   A whole number: digits, with a leading minus sign.
+
+
+.. go:const:: InputContentTypeDecimal
+
+   A number: digits, with a decimal separator and a leading minus sign.
+
+
+.. go:const:: InputContentTypeAlphanumeric
+
+   Letters and digits.
+
+
+.. go:const:: InputContentTypePassword
+
+   Any text, drawn as asterisks so that it cannot be read off the screen.

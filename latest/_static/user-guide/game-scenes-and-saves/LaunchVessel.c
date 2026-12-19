@@ -9,19 +9,17 @@ int main() {
 
   // [docs]
   krpc_list_string_t names = KRPC_NULL_LIST;
-  krpc_SpaceCenter_LaunchableVessels(conn, &names, "VAB");
-  for (size_t i = 0; i < names.size; i++) {
-    printf("%s\n", names.items[i]);
-    krpc_free(names.items[i]);
-  }
-  KRPC_FREE_LIST(names);
-  krpc_SpaceCenter_LaunchVesselFromVAB(conn, "Kerbal X", true);
+  krpc_SpaceCenter_LaunchableVessels(conn, &names, KRPC_STR("VAB"));
+  for (size_t i = 0; i < names.size; i++)
+    printf("%s\n", names.items[i].data);
+  krpc_free_list_string(&names);
+  krpc_SpaceCenter_LaunchVesselFromVAB(conn, KRPC_STR("Kerbal X"), true);
   krpc_SpaceCenter_Vessel_t vessel;
   krpc_SpaceCenter_ActiveVessel(conn, &vessel);
-  char* name = NULL;
+  krpc_string_t name = KRPC_STRING_NULL;
   krpc_SpaceCenter_Vessel_Name(conn, &name, vessel);
-  printf("%s\n", name);
-  krpc_free(name);
+  printf("%s\n", name.data);
+  krpc_free_string(&name);
   // [/docs]
 
   krpc_disconnect(conn);

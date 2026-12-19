@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Calls &#8212; kRPC v0.8.0 documentation</title>
+    <title>Calls &#8212; kRPC v0.9.0 documentation</title>
   
   
   
@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/lua.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=ba67256c" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7abfd983" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=486e5634"></script>
+    <script src="../_static/documentation_options.js?v=39bb1c6d"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
@@ -48,14 +48,14 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://krpc.github.io/krpc/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.8.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.9.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../_static/external-links.js?v=e8892020"></script>
     <script src="../_static/build-info.js?v=19ceb065"></script>
-    <link rel="canonical" href="https://krpc.github.io/krpc/0.8.0/client-spec/calls.html" />
+    <link rel="canonical" href="https://krpc.github.io/krpc/0.9.0/client-spec/calls.html" />
     <link rel="icon" href="../_static/logo-mark.svg"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.8.0" />
+  <meta name="docsearch:version" content="0.9.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -485,6 +485,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../extending/clientgen.html">Generating Service Code for Static Clients</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../extending/docgen.html">API Reference Pages</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../extending/testing.html">In-Game Tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/transports.html">Transports</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../communication-protocols.html">Communication Protocols</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -504,6 +505,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../client-design/java.html">Java Client Design</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../client-design/lua.html">Lua Client Design</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../client-design/js.html">JavaScript Client Design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../client-design/go.html">Go Client Design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../client-design/rust.html">Rust Client Design</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="../client-spec.html">Client Specification</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
@@ -645,6 +648,11 @@ returning a class of a third service.</p>
 <dt><code class="docutils literal notranslate"><span class="pre">calls-deprecated-property</span> <span class="pre">[core]</span> <span class="pre">[SHOULD]</span></code></dt><dd><p>A client signals a read and a write of a deprecated property.</p>
 </dd>
 </dl>
+<dl class="simple" id="spec-calls-deprecated-accessor">
+<dt><code class="docutils literal notranslate"><span class="pre">calls-deprecated-accessor</span> <span class="pre">[core]</span> <span class="pre">[SHOULD]</span></code></dt><dd><p>A client signals the use of a property’s deprecated accessor, and not of its other
+accessor.</p>
+</dd>
+</dl>
 <dl class="simple" id="spec-calls-deprecated-class">
 <dt><code class="docutils literal notranslate"><span class="pre">calls-deprecated-class</span> <span class="pre">[core]</span> <span class="pre">[SHOULD]</span></code></dt><dd><p>A client signals a use of a deprecated class.</p>
 </dd>
@@ -677,6 +685,11 @@ no read of its other fields.</p>
 </dl>
 <dl class="simple" id="spec-calls-deprecated-class-member">
 <dt><code class="docutils literal notranslate"><span class="pre">calls-deprecated-class-member</span> <span class="pre">[core]</span> <span class="pre">[SHOULD]</span></code></dt><dd><p>A member of a deprecated class is deprecated, with no deprecation of its own.</p>
+</dd>
+</dl>
+<dl class="simple" id="spec-calls-deprecated-class-inherited-member">
+<dt><code class="docutils literal notranslate"><span class="pre">calls-deprecated-class-inherited-member</span> <span class="pre">[core]</span> <span class="pre">[SHOULD]</span></code></dt><dd><p>A member that a deprecated class inherits from a base class that is not deprecated is
+deprecated, such as the <code class="docutils literal notranslate"><span class="pre">Name</span></code> of a <code class="docutils literal notranslate"><span class="pre">ConformanceService.Rectangle</span></code>.</p>
 </dd>
 </dl>
 <dl class="simple" id="spec-calls-deprecated-enum-member">
@@ -722,6 +735,10 @@ property.</p>
 <dt><code class="docutils literal notranslate"><span class="pre">calls-deprecated-reason-of-member</span> <span class="pre">[core]</span> <span class="pre">[SHOULD]</span></code></dt><dd><p>A member with a reason of its own keeps it, in a deprecated class.</p>
 </dd>
 </dl>
+<dl class="simple" id="spec-calls-deprecated-reason-of-accessor">
+<dt><code class="docutils literal notranslate"><span class="pre">calls-deprecated-reason-of-accessor</span> <span class="pre">[core]</span> <span class="pre">[SHOULD]</span></code></dt><dd><p>An accessor with a reason of its own keeps it, in a deprecated property.</p>
+</dd>
+</dl>
 <dl class="simple" id="spec-calls-deprecated-reason-of-class">
 <dt><code class="docutils literal notranslate"><span class="pre">calls-deprecated-reason-of-class</span> <span class="pre">[core]</span> <span class="pre">[SHOULD]</span></code></dt><dd><p>A member with no reason of its own, of a deprecated class in a deprecated service, takes
 the reason of its class.</p>
@@ -748,6 +765,12 @@ and each enumeration its values.</p>
 <a class="reference internal" href="../client-design.html#client-design-name-case"><span class="std std-ref">Case Conversion</span></a> specifies.</p>
 </dd>
 </dl>
+<dl class="simple" id="spec-calls-service-named-as-a-connection-member">
+<dt><code class="docutils literal notranslate"><span class="pre">calls-service-named-as-a-connection-member</span> <span class="pre">[definitions]</span> <span class="pre">[MUST]</span></code></dt><dd><p>A service named as a member of the client’s connection, such as <code class="docutils literal notranslate"><span class="pre">Close</span></code>, takes a
+trailing <code class="docutils literal notranslate"><span class="pre">_</span></code>, as <code class="docutils literal notranslate"><span class="pre">close_</span></code>. A type named as a declaration the client makes beside the
+service’s types does too, as the exposed members of <code class="docutils literal notranslate"><span class="pre">TestService</span></code> show.</p>
+</dd>
+</dl>
 <dl class="simple" id="spec-calls-internal-procedure">
 <dt><code class="docutils literal notranslate"><span class="pre">calls-internal-procedure</span> <span class="pre">[definitions]</span> <span class="pre">[MUST]</span></code></dt><dd><p>The client leaves out a procedure the server marks internal. The client library calls
 an internal procedure itself, to implement streams, events and server side functions.</p>
@@ -770,6 +793,11 @@ works.</p>
 <dt><code class="docutils literal notranslate"><span class="pre">calls-malformed-definitions</span> <span class="pre">[definitions]</span> <span class="pre">[MUST]</span></code></dt><dd><p>Service definitions the client cannot build its services from, such as a list type
 with two element types or a structure defined twice, make the connect raise the
 connection error.</p>
+</dd>
+</dl>
+<dl class="simple" id="spec-calls-unparseable-definitions">
+<dt><code class="docutils literal notranslate"><span class="pre">calls-unparseable-definitions</span> <span class="pre">[definitions]</span> <span class="pre">[MUST]</span></code></dt><dd><p>Service definitions whose bytes do not parse as a <code class="docutils literal notranslate"><span class="pre">Services</span></code> message make the
+connect raise the connection error.</p>
 </dd>
 </dl>
 <dl class="simple" id="spec-calls-enumeration-default">
@@ -814,8 +842,12 @@ duplicate or unknown name raises the argument error.</p>
 </dl>
 <dl class="simple" id="spec-calls-skipped-arguments">
 <dt><code class="docutils literal notranslate"><span class="pre">calls-skipped-arguments</span> <span class="pre">[defaults,</span> <span class="pre">skipped-arguments]</span> <span class="pre">[MUST]</span></code></dt><dd><p>The client skips an argument that has a default, by position, and passes the
-arguments after it. Skipping an argument with no default, at a parameter that cannot
-hold null, raises the argument error.</p>
+arguments after it.</p>
+</dd>
+</dl>
+<dl class="simple" id="spec-calls-skipped-required-argument">
+<dt><code class="docutils literal notranslate"><span class="pre">calls-skipped-required-argument</span> <span class="pre">[defaults,</span> <span class="pre">skipped-arguments]</span> <span class="pre">[MUST]</span></code></dt><dd><p>Skipping an argument with no default, at a parameter that cannot hold null, raises
+the argument error.</p>
 </dd>
 </dl>
 <dl class="simple" id="spec-calls-too-few-arguments">
@@ -847,6 +879,12 @@ results stay in order.</p>
 <code class="docutils literal notranslate"><span class="pre">ArgumentException</span></code>, in the <code class="docutils literal notranslate"><span class="pre">error</span></code> field of its result. The description names the
 position and the procedure. The other calls in the request run, and their results stay
 in order.</p>
+</dd>
+</dl>
+<dl class="simple" id="spec-calls-error-after-a-wait-fails-its-call">
+<dt><code class="docutils literal notranslate"><span class="pre">calls-error-after-a-wait-fails-its-call</span> <span class="pre">[core]</span> <span class="pre">[MUST]</span></code></dt><dd><p>A call that runs over several updates on the server and then throws fails with the
+exception, in the <code class="docutils literal notranslate"><span class="pre">error</span></code> field of its result, as a call that throws at once does. The
+other calls in the request run, and their results stay in order.</p>
 </dd>
 </dl>
 <dl class="simple" id="spec-calls-unique-ids">

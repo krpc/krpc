@@ -43,8 +43,8 @@ The two messages are:
    :start-at: message ConnectionRequest {
    :end-before: // Messages for calling remote procedures
 
-Set ``protocol_version`` to 2. The ``client_name`` field can be set to the name of the client to
-display on the in-game UI. The ``connection_response`` holds one of the following statuses:
+Set ``protocol_version`` to 3. The ``client_name`` field can be set to the name of the client to
+display on the in-game UI, which procedure ``KRPC.GetClientName`` returns. The ``connection_response`` holds one of the following statuses:
 
 .. list-table::
    :header-rows: 1
@@ -54,7 +54,8 @@ display on the in-game UI. The ``connection_response`` holds one of the followin
    * - ``OK``
      - The connection is established.
    * - ``MALFORMED_MESSAGE``
-     - The first message failed to parse, or was not a ``connection_request``.
+     - The first message failed to parse, was not a ``connection_request``, or was over
+       64 KiB.
    * - ``TIMEOUT``
      - The ``connection_request`` did not arrive in time.
    * - ``WRONG_PROTOCOL_VERSION``
@@ -273,17 +274,17 @@ An argument or a return value is encoded according to its
    * - ``ENUMERATION``
      - The value, encoded as a ``SINT32``.
    * - ``CLASS``
-     - The object's identifier, encoded as a ``UINT64``. See
-       :ref:`communication-protocol-proxy-objects`.
-   * - ``STREAM``, ``EVENT``
-     - The stream's identifier, encoded as a ``UINT64``. See :ref:`communication-protocol-streams`.
+     - An ``Object`` message. See :ref:`communication-protocol-proxy-objects`.
+   * - ``EVENT``
+     - The identifier of the event's stream, encoded as a ``UINT64``. See
+       :ref:`communication-protocol-events`.
    * - ``STRUCT``
      - A ``Tuple`` message. See :ref:`communication-protocol-structures`.
    * - ``TUPLE``, ``LIST``, ``SET``, ``DICTIONARY``
      - The ``Tuple``, ``List``, ``Set`` or ``Dictionary`` message, with each item encoded according
        to its own type.
-   * - ``PROCEDURE_CALL``, ``SERVICES``
-     - The serialized message of the same name.
+   * - ``PROCEDURE_CALL``
+     - The serialized ``ProcedureCall`` message.
 
 An argument's encoding fills its bytes exactly. The call fails with an error if:
 
@@ -327,8 +328,8 @@ receives the values without a call for each one.
 
 :ref:`communication-protocol-add-stream` adds a stream of a remote procedure, and
 :ref:`communication-protocol-add-function-stream` adds a stream of a server side function. Both
-return a ``STREAM`` value, which is the stream's identifier as a ``UINT64``. An
-:ref:`event <communication-protocol-events>` is also a stream.
+return the stream's identifier as a ``UINT64``. An :ref:`event <communication-protocol-events>` is
+also a stream.
 
 Each stream belongs to the client that created it. :ref:`communication-protocol-remove-stream`
 removes a stream, and the server removes a client's streams when the client disconnects.
@@ -363,7 +364,8 @@ changed:
 
 The fields are:
 
-* ``id`` - The identifier of the stream, from the ``STREAM`` or ``EVENT`` value that added it.
+* ``id`` - The identifier of the stream, as ``AddStream`` or ``AddFunctionStream`` returns it, or
+  as an ``EVENT`` value holds it.
 
 * ``result`` - The result of the stream's procedure, as the same ``ProcedureResult`` a call to it
   returns. See :ref:`communication-protocol-anatomy-of-a-response`.
@@ -403,9 +405,10 @@ each client's API reference, such as the :doc:`Python one </python/api/krpc/krpc
 GetServices
 ^^^^^^^^^^^
 
-The ``GetServices`` procedure describes every service the server provides. A client can use it to
-introspect the services, as the Python and Lua clients do to build their API when they connect. It
-returns a ``Services`` message, described under
+The internal ``GetServices`` procedure describes every service the server provides. The Python, Lua
+and JavaScript clients call it to build their API when they connect. The C++ and Java clients call
+it to find the procedures that return a stream or an event. It returns a ``BYTES`` value that holds
+a serialized ``Services`` message, described under
 :ref:`communication-protocol-service-description-message`.
 
 .. _communication-protocol-add-stream:
@@ -413,8 +416,8 @@ returns a ``Services`` message, described under
 AddStream
 ^^^^^^^^^
 
-The ``AddStream`` procedure adds a stream of a remote procedure. Its argument is the call, as a
-``ProcedureCall`` message. See :ref:`communication-protocol-anatomy-of-a-request`. It returns the
+The ``AddStream`` procedure adds a stream of a remote procedure. Its argument is the call, a
+``PROCEDURE_CALL`` value. See :ref:`communication-protocol-anatomy-of-a-request`. It returns the
 stream's identifier, described under :ref:`communication-protocol-streams`.
 
 A procedure with no return value runs on each update for its effects. Its first run sends a
@@ -451,8 +454,9 @@ function ends the event's stream with that error.
 RunFunction
 ^^^^^^^^^^^
 
-The ``RunFunction`` procedure evaluates a server side function once, within a single physics tick.
-Its first argument is the function, built using the ``KRPC.Expression`` class.
+The ``RunFunction`` procedure evaluates a server side function once, in one game update. A function
+that waits spans several updates. Its first argument is the function, built using the
+``KRPC.Expression`` class.
 
 The second argument is a list of the function's arguments, one per parameter of a function built
 with ``Expression.Lambda``. Each is :ref:`encoded <communication-protocol-protobuf-encoding>`
@@ -481,7 +485,8 @@ SetStreamRate
 
 The ``SetStreamRate`` procedure sets the target update rate of a stream, in hertz. Its arguments
 are the identifier of the stream and the rate, as a ``float``. A rate of zero, the default, updates
-the stream on every physics tick.
+the stream on every physics tick. A negative rate, or one that is not a number, fails with an
+``ArgumentException`` and leaves the stream's rate unchanged.
 
 .. _communication-protocol-remove-stream:
 
@@ -497,8 +502,8 @@ The ``RemoveStream`` procedure removes a stream. Its argument is the stream's id
 Service Description Message
 ---------------------------
 
-The :ref:`GetServices procedure <communication-protocol-get-services>` returns a ``Services``
-message, holding a ``Service`` message for each service the server provides:
+The :ref:`GetServices procedure <communication-protocol-get-services>` returns a serialized
+``Services`` message, holding a ``Service`` message for each service the server provides:
 
 .. literalinclude:: /communication-protocols/krpc.proto
    :language: protobuf
@@ -511,7 +516,10 @@ The fields of a ``Service`` are:
 
 * ``id`` - The identifier of the service, for the ``service_id`` field of a call.
 
-* ``procedures`` - A list of ``Procedure`` messages, one for each procedure defined by the service.
+* ``procedures`` - A list of ``Procedure`` messages, one for each procedure of the service
+  itself.
+
+* ``properties`` - A list of ``Property`` messages, one for each property of the service.
 
 * ``classes`` - A list of ``Class`` messages, one for each :cs:attr:`KRPCClass` defined by the
   service.
@@ -547,7 +555,7 @@ Details about a procedure are given by a ``Procedure`` message, with the format:
 .. literalinclude:: /communication-protocols/krpc.proto
    :language: protobuf
    :start-at: message Procedure {
-   :end-at: string deprecated_reason = 8;
+   :end-at: bool not_streamable = 14;
    :append: }
 
 .. literalinclude:: /communication-protocols/krpc.proto
@@ -557,8 +565,10 @@ Details about a procedure are given by a ``Procedure`` message, with the format:
 
 The fields are:
 
-* ``name`` - The name of the procedure. See :ref:`communication-protocol-procedure-names` for more
-  information.
+* ``name`` - The name of the member, such as ``Describe``.
+
+* ``procedure`` - The name of the procedure, as a call names it, such as ``Shape_Describe``. See
+  :ref:`communication-protocol-procedure-names` for more information.
 
 * ``id`` - The identifier of the procedure, for the ``procedure_id`` field of a call.
 
@@ -620,6 +630,46 @@ The fields are:
 * ``internal`` - Whether the procedure is for client libraries only, which call it to implement
   streams, events and server side functions. The services a client library exposes leave it out.
 
+* ``multi_tick`` - Whether the procedure may take more than one game update to complete. Such a
+  call can complete in a later update than the one it starts in.
+
+* ``required_mods`` - The mods the procedure needs, as alternatives. A call succeeds when every
+  mod of any one alternative is available. If this repeated field is empty, the procedure needs no
+  mod. Each alternative is a ``ModRequirement`` message, with the format:
+
+  .. literalinclude:: /communication-protocols/krpc.proto
+     :language: protobuf
+     :start-at: message ModRequirement {
+     :end-at: }
+
+  ``mods`` holds the names of the mods, such as ``FAR``.
+
+* ``not_streamable`` - Whether a stream cannot call the procedure. Adding a stream of it fails
+  with an error. This holds for an internal procedure, a procedure that returns an event, and one
+  its service marks with :cs:attr:`KRPCNotStreamable`.
+
+Properties
+^^^^^^^^^^
+
+Details about a property are given by a ``Property`` message, with the format:
+
+.. literalinclude:: /communication-protocols/krpc.proto
+   :language: protobuf
+   :start-at: message Property {
+   :end-before: message ModRequirement {
+
+The fields are:
+
+* ``name`` - The name of the property.
+
+* ``type`` - The :ref:`type <communication-protocol-type>` of the property's value.
+
+* ``documentation`` - Documentation for the property.
+
+* ``getter`` and ``setter`` - The procedures that get and set the property, as ``Accessor``
+  messages. Each is unset for a property without one. The fields of an ``Accessor`` are those of
+  a ``Procedure`` of the same names, with ``procedure`` the name a call uses.
+
 Classes
 ^^^^^^^
 
@@ -635,6 +685,13 @@ The fields are:
 * ``name`` - The name of the class.
 
 * ``id`` - The identifier of the class.
+
+* ``base`` - The :ref:`type <communication-protocol-type>` of the base class. Unset for a class
+  with no base.
+
+* ``methods``, ``static_methods`` and ``properties`` - The members of the class, as ``Procedure``
+  and ``Property`` messages, including those it inherits. A method's ``parameters`` leave out the
+  instance.
 
 * ``documentation`` - Documentation for the class.
 
@@ -762,8 +819,8 @@ The fields are:
 Procedure Names
 ---------------
 
-Procedure names are CamelCase. Whether a procedure is a service procedure, class method, class
-property, and what class (if any) it belongs to is determined by its name:
+Procedure names are CamelCase. The ``Services`` message gives the kind of each procedure, and
+its class, by the list it is in. Its name is formed from them:
 
 * ``ProcedureName`` - a standard procedure that is just part of a service.
 * ``get_PropertyName`` - a procedure that returns the value of a property in a service.
@@ -773,8 +830,13 @@ property, and what class (if any) it belongs to is determined by its name:
 * ``ClassName_get_PropertyName`` - a class property getter.
 * ``ClassName_set_PropertyName`` - a class property setter.
 
-Only letters and numbers are permitted in class, method and property names. Underscores can
-therefore be used to split the name into its constituent parts.
+Only letters and numbers are permitted in class, method and property names.
+
+A class also has a method, getter and setter procedure for each one it inherits from its base
+class. For example, a ``Flag`` derived from ``Marker`` has both ``Marker_get_Label`` and
+``Flag_get_Label``. A client that models the base class calls ``Marker_get_Label`` on a ``Flag``,
+and leaves ``Flag_get_Label`` out of its ``Flag`` class. Static class methods are not inherited.
+An extension member, which a mod adds to a base class, has a procedure of the base class alone.
 
 .. _communication-protocol-type:
 
@@ -845,6 +907,19 @@ client. This allows the client to create a *proxy* object for the actual object,
 properties make remote procedure calls to the server. Object identifiers have type ``uint64``.
 
 When a procedure returns a proxy object or takes one as a parameter, the type code is ``CLASS``.
+The value is an ``Object`` message:
+
+.. literalinclude:: /communication-protocols/krpc.proto
+   :language: protobuf
+   :start-at: message Object {
+   :end-at: }
+
+``id`` is the object's identifier. A procedure may return an object of a class derived from the
+class it declares. The server then sets ``service_id`` and ``class_id`` to the ids of the
+object's own class, the nearest class a service exposes. A client builds the object as an object
+of that class, if it knows the class, and of the declared class otherwise. A known class that does
+not derive from the declared class is an encoding error. A client sends the identifier alone,
+and the server ignores the class ids an argument carries.
 
 The ``is_null`` field of the ``ProcedureResult`` or ``Argument`` message signals a null object
 reference, as it does a null value of any other type. The object identifier is never used to

@@ -1,0 +1,63 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: ui
+   :no-index:
+
+Control
+=======
+
+
+.. go:type:: Control
+
+   The base class of buttons, input fields, dropdowns, sliders and toggles.
+
+   | Base class: :go:type:`~ui.Object`
+   | Derived classes: :go:type:`~ui.Button`, :go:type:`~ui.InputControl`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~ui.Object`: :go:meth:`RectTransform <ui.Object.RectTransform>`, :go:meth:`LayoutElement <ui.Object.LayoutElement>`, :go:meth:`Visible <ui.Object.Visible>`, :go:meth:`SetVisible <ui.Object.SetVisible>`, :go:meth:`Remove <ui.Object.Remove>`
+
+   .. go:method:: Interactable(ctx context.Context) (bool, error)
+                  SetInteractable(ctx context.Context, value bool) error
+
+      Whether the control responds to the user.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+   
+
+      .. note::
+
+         A control that is not interactable is drawn grayed out and ignores the user,
+         but is still visible. Set its visibility to false to hide it instead.
+
+   .. go:method:: Color(ctx context.Context) (stdlib.ColorRGBA, error)
+                  SetColor(ctx context.Context, value stdlib.ColorRGBA) error
+
+      The color the control is tinted with. White, the default, leaves the control drawn
+      as the skin has it.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~stdlib.ColorRGBA`
+   
+
+      .. note::
+
+         The tint multiplies the sprite the control is drawn with, in every state, so
+         a control can show a state of its own, an engaged autopilot for instance, by
+         color. It is applied to the part of the control that responds to the user:
+         the body of a button, dropdown or input field, the box of a toggle, and the
+         handle of a slider. A control's label is tinted through the color of its
+         text.
+
+   .. go:method:: Tooltip(ctx context.Context) (string, error)
+                  SetTooltip(ctx context.Context, value string) error
+
+      A short piece of text shown beside the pointer while it rests on the
+      control. Empty, the default, shows nothing.
+
+      :Property: Can be read or written
+      :rtype: ``string``

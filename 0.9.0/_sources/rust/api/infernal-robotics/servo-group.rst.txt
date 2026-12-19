@@ -1,0 +1,165 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::infernal_robotics
+
+ServoGroup
+==========
+
+
+.. rust:struct:: ServoGroup
+
+   A group of servos, obtained by calling :rust:fn:`~krpc::infernal_robotics::InfernalRobotics::servo_groups`
+   or :rust:fn:`~krpc::infernal_robotics::InfernalRobotics::servo_group_with_name`. Represents the "Servo Groups"
+   in the InfernalRobotics UI.
+
+   .. rust:fn:: name(&self) -> krpc::Result<String>
+              set_name(&self, value: &str) -> krpc::Result<()>
+
+      The name of the group.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Renaming a group renames it for every servo in it. This object identifies the
+         group by its name, so a rename destroys every object for the group, including the
+         one the rename was made through. Obtain the group again under the new name.
+
+   .. rust:fn:: forward_key(&self) -> krpc::Result<String>
+              set_forward_key(&self, value: &str) -> krpc::Result<()>
+
+      The key assigned to be the "forward" key for the group.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: reverse_key(&self) -> krpc::Result<String>
+              set_reverse_key(&self, value: &str) -> krpc::Result<()>
+
+      The key assigned to be the "reverse" key for the group.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: speed(&self) -> krpc::Result<f32>
+              set_speed(&self, value: f32) -> krpc::Result<()>
+
+      The speed multiplier for the group.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: expanded(&self) -> krpc::Result<bool>
+              set_expanded(&self, value: bool) -> krpc::Result<()>
+
+      Whether the group is expanded in the InfernalRobotics UI.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: vessel(&self) -> krpc::Result<krpc::space_center::Vessel>
+
+      The vessel the group belongs to.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: moving_direction(&self) -> krpc::Result<i32>
+
+      The direction the group is currently moving in: -1 for reverse, 0 for stopped
+      and 1 for forward.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: advanced_mode(&self) -> krpc::Result<bool>
+              set_advanced_mode(&self, value: bool) -> krpc::Result<()>
+
+      Whether the group is in advanced mode.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: electric_charge_required(&self) -> krpc::Result<f32>
+
+      The total rate at which the servos in the group consume electric charge, in units
+      per second, when moving.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: build_aid(&self) -> krpc::Result<bool>
+              set_build_aid(&self, value: bool) -> krpc::Result<()>
+
+      Whether the build aid is enabled for the group.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: ik_active(&self) -> krpc::Result<bool>
+              set_ik_active(&self, value: bool) -> krpc::Result<()>
+
+      Whether inverse kinematics is active for the group.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: servos(&self) -> krpc::Result<Vec<Servo>>
+
+      The servos that are in the group.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: servo_with_name(&self, name: &str) -> krpc::Result<Option<Servo>>
+
+      Returns the servo with the given *name* from this group,
+      or ``None`` if none exists.
+
+      :param name: Name of servo to find.
+      :Game Scenes: Flight
+
+   .. rust:fn:: parts(&self) -> krpc::Result<Vec<krpc::space_center::Part>>
+
+      The parts containing the servos in the group.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: move_right(&self) -> krpc::Result<()>
+
+      Moves all of the servos in the group to the right.
+
+      :Game Scenes: Flight
+
+   .. rust:fn:: move_left(&self) -> krpc::Result<()>
+
+      Moves all of the servos in the group to the left.
+
+      :Game Scenes: Flight
+
+   .. rust:fn:: move_center(&self) -> krpc::Result<()>
+
+      Moves all of the servos in the group to the center.
+
+      :Game Scenes: Flight
+
+   .. rust:fn:: move_next_preset(&self) -> krpc::Result<()>
+
+      Moves all of the servos in the group to the next preset.
+
+      :Game Scenes: Flight
+
+   .. rust:fn:: move_prev_preset(&self) -> krpc::Result<()>
+
+      Moves all of the servos in the group to the previous preset.
+
+      :Game Scenes: Flight
+
+   .. rust:fn:: stop(&self) -> krpc::Result<()>
+
+      Stops the servos in the group.
+
+      :Game Scenes: Flight

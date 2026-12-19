@@ -1,0 +1,202 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: kerbalalarmclock
+   :no-index:
+
+Alarm
+=====
+
+
+.. go:type:: Alarm
+
+   Represents an alarm. Obtained by calling
+   :go:meth:`~kerbalalarmclock.Service.Alarms`,
+   :go:meth:`~kerbalalarmclock.Service.AlarmWithName` or
+   :go:meth:`~kerbalalarmclock.Service.AlarmsWithType`.
+
+   .. go:method:: Action(ctx context.Context) (AlarmAction, error)
+                  SetAction(ctx context.Context, value AlarmAction) error
+
+      The action that the alarm triggers.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~kerbalalarmclock.AlarmAction`
+      :Game Scenes: Space Center, Flight, Tracking Station, Editor Vab, Editor Sph, Astronaut Complex, Mission Control, Research And Development, Administration
+
+
+      .. note::
+
+         An alarm that plays a sound has the action :go:const:`~kerbalalarmclock.AlarmActionCustom`.
+         See :go:meth:`~kerbalalarmclock.Alarm.PlaySound`.
+
+   .. go:method:: Margin(ctx context.Context) (float64, error)
+                  SetMargin(ctx context.Context, value float64) error
+
+      The number of seconds before the event that the alarm will fire.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Space Center, Flight, Tracking Station, Editor Vab, Editor Sph, Astronaut Complex, Mission Control, Research And Development, Administration
+
+   .. go:method:: Time(ctx context.Context) (float64, error)
+                  SetTime(ctx context.Context, value float64) error
+
+      The time at which the alarm will fire.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Space Center, Flight, Tracking Station, Editor Vab, Editor Sph, Astronaut Complex, Mission Control, Research And Development, Administration
+
+   .. go:method:: Type(ctx context.Context) (AlarmType, error)
+
+      The type of the alarm.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~kerbalalarmclock.AlarmType`
+      :Game Scenes: Space Center, Flight, Tracking Station, Editor Vab, Editor Sph, Astronaut Complex, Mission Control, Research And Development, Administration
+
+   .. go:method:: ID_(ctx context.Context) (string, error)
+
+      The unique identifier for the alarm.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``string``
+      :Game Scenes: Space Center, Flight, Tracking Station, Editor Vab, Editor Sph, Astronaut Complex, Mission Control, Research And Development, Administration
+
+   .. go:method:: Name(ctx context.Context) (string, error)
+                  SetName(ctx context.Context, value string) error
+
+      The short name of the alarm.
+
+      :Property: Can be read or written
+      :rtype: ``string``
+      :Game Scenes: Space Center, Flight, Tracking Station, Editor Vab, Editor Sph, Astronaut Complex, Mission Control, Research And Development, Administration
+
+   .. go:method:: Notes(ctx context.Context) (string, error)
+                  SetNotes(ctx context.Context, value string) error
+
+      The long description of the alarm.
+
+      :Property: Can be read or written
+      :rtype: ``string``
+      :Game Scenes: Space Center, Flight, Tracking Station, Editor Vab, Editor Sph, Astronaut Complex, Mission Control, Research And Development, Administration
+
+   .. go:method:: Remaining(ctx context.Context) (float64, error)
+
+      The number of seconds until the alarm will fire.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+      :Game Scenes: Space Center, Flight, Tracking Station, Editor Vab, Editor Sph, Astronaut Complex, Mission Control, Research And Development, Administration
+
+   .. go:method:: Enabled(ctx context.Context) (bool, error)
+                  SetEnabled(ctx context.Context, value bool) error
+
+      Whether the alarm is enabled. A disabled alarm does not fire.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Space Center, Flight, Tracking Station, Editor Vab, Editor Sph, Astronaut Complex, Mission Control, Research And Development, Administration
+
+   .. go:method:: PlaySound(ctx context.Context) (bool, error)
+                  SetPlaySound(ctx context.Context, value bool) error
+
+      Whether the alarm plays a sound when it fires.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Space Center, Flight, Tracking Station, Editor Vab, Editor Sph, Astronaut Complex, Mission Control, Research And Development, Administration
+
+
+      .. note::
+
+         An alarm that plays a sound has the action :go:const:`~kerbalalarmclock.AlarmActionCustom`.
+         Setting :go:meth:`~kerbalalarmclock.Alarm.Action` to any other value turns the sound off.
+
+   .. go:method:: Triggered(ctx context.Context) (bool, error)
+
+      Whether the alarm has fired. Remains true once the alarm has fired;
+      stream this or use it in an event expression to react to the alarm
+      firing.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+      :Game Scenes: Space Center, Flight, Tracking Station, Editor Vab, Editor Sph, Astronaut Complex, Mission Control, Research And Development, Administration
+
+   .. go:method:: Repeat(ctx context.Context) (bool, error)
+                  SetRepeat(ctx context.Context, value bool) error
+
+      Whether the alarm will be repeated after it has fired.
+      Only has an effect for alarm types that support repeating
+      (see :go:meth:`~kerbalalarmclock.Alarm.SupportsRepeat`).
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Space Center, Flight, Tracking Station, Editor Vab, Editor Sph, Astronaut Complex, Mission Control, Research And Development, Administration
+
+   .. go:method:: SupportsRepeat(ctx context.Context) (bool, error)
+
+      Whether this alarm's type supports repeating
+      (see :go:meth:`~kerbalalarmclock.Alarm.Repeat`).
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+      :Game Scenes: Space Center, Flight, Tracking Station, Editor Vab, Editor Sph, Astronaut Complex, Mission Control, Research And Development, Administration
+
+   .. go:method:: RepeatPeriod(ctx context.Context) (float64, error)
+                  SetRepeatPeriod(ctx context.Context, value float64) error
+
+      The time delay to automatically create an alarm after it has fired.
+      Only has an effect for alarm types that support a repeat period
+      (see :go:meth:`~kerbalalarmclock.Alarm.SupportsRepeatPeriod`).
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Space Center, Flight, Tracking Station, Editor Vab, Editor Sph, Astronaut Complex, Mission Control, Research And Development, Administration
+
+   .. go:method:: SupportsRepeatPeriod(ctx context.Context) (bool, error)
+
+      Whether this alarm's type supports a repeat period
+      (see :go:meth:`~kerbalalarmclock.Alarm.RepeatPeriod`).
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+      :Game Scenes: Space Center, Flight, Tracking Station, Editor Vab, Editor Sph, Astronaut Complex, Mission Control, Research And Development, Administration
+
+   .. go:method:: Vessel(ctx context.Context) (spacecenter.Vessel, error)
+                  SetVessel(ctx context.Context, value spacecenter.Vessel) error
+
+      The vessel that the alarm is attached to.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~spacecenter.Vessel`
+      :Game Scenes: Space Center, Flight, Tracking Station, Editor Vab, Editor Sph, Astronaut Complex, Mission Control, Research And Development, Administration
+
+   .. go:method:: XferOriginBody(ctx context.Context) (spacecenter.CelestialBody, error)
+                  SetXferOriginBody(ctx context.Context, value spacecenter.CelestialBody) error
+
+      The celestial body the vessel is departing from.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~spacecenter.CelestialBody`
+      :Game Scenes: Space Center, Flight, Tracking Station, Editor Vab, Editor Sph, Astronaut Complex, Mission Control, Research And Development, Administration
+
+   .. go:method:: XferTargetBody(ctx context.Context) (spacecenter.CelestialBody, error)
+                  SetXferTargetBody(ctx context.Context, value spacecenter.CelestialBody) error
+
+      The celestial body the vessel is arriving at.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~spacecenter.CelestialBody`
+      :Game Scenes: Space Center, Flight, Tracking Station, Editor Vab, Editor Sph, Astronaut Complex, Mission Control, Research And Development, Administration
+
+   .. go:method:: Remove(ctx context.Context) error
+
+      Removes the alarm. Any further use of this object throws an exception.
+
+      :Game Scenes: Space Center, Flight, Tracking Station, Editor Vab, Editor Sph, Astronaut Complex, Mission Control, Research And Development, Administration
+
+
+      .. note::
+
+         Any further use of this object throws an exception.

@@ -1,0 +1,29 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::docking_camera
+
+Service
+=======
+
+
+.. rust:struct:: DockingCamera
+
+   Provides functionality to interact with Docking Camera (KURS).
+
+   Made with ``DockingCamera::new(&conn)``. A member also has a ``_call`` form, for
+   :ref:`async code <rust-client-async>` and :ref:`streams <rust-client-streams>`, and a
+   ``_call_template`` form for :ref:`server side functions <rust-client-functions>`.
+
+   .. rust:fn:: available(&self) -> krpc::Result<bool>
+
+      Whether Docking Camera (KURS) is available.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: camera(&self, part: &krpc::space_center::Part) -> krpc::Result<Camera>
+
+      Get the camera on a part.
+      Throws an exception if the part is not an onboard camera or a docking port.
+
+      :param part: The part.

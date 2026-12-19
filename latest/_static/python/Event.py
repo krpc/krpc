@@ -6,7 +6,7 @@ flight = vessel.flight()
 
 # Convert a remote procedure call to a message,
 # so it can be passed to the server
-mean_altitude = conn.get_call(getattr, flight, "mean_altitude")
+mean_altitude = conn.get_call(lambda: flight.mean_altitude)
 
 # Build the function on the server
 expr = conn.krpc.Expression.greater_than(

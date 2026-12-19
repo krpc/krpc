@@ -1,0 +1,43 @@
+.. default-domain:: cs
+.. highlight:: csharp
+.. namespace:: KRPC.Client.Services.UI
+
+Scroll View
+===========
+
+
+.. class:: ScrollView
+
+   A view onto a panel that is larger than the space available for it, with scroll bars
+   to move around it.
+   Added to a :type:`Canvas` or a :type:`Panel`.
+
+   .. note::
+
+      Add the elements to :prop:`ScrollView.Content`, not to the scroll view itself. Giving
+      the content a layout and setting its size fitter to the preferred size is the
+      simplest way to have it grow to hold what is put in it.
+
+   | Base class: :type:`Object`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :type:`Object`: :prop:`RectTransform <Object.RectTransform>`, :prop:`LayoutElement <Object.LayoutElement>`, :prop:`Visible <Object.Visible>`, :meth:`Remove <Object.Remove>`
+
+   .. property:: Panel Content { get; }
+
+      The panel that is scrolled, which the elements to show are added to.
+
+   
+
+   .. property:: bool Horizontal { get; set; }
+
+      Whether the view can be scrolled from side to side.
+
+   
+
+   .. property:: bool Vertical { get; set; }
+
+      Whether the view can be scrolled up and down.

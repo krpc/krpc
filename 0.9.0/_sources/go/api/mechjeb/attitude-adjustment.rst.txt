@@ -1,0 +1,63 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: mechjeb
+   :no-index:
+
+AttitudeAdjustment
+==================
+
+
+.. go:type:: AttitudeAdjustment
+
+   The Attitude Adjustment window, which selects the attitude controller that the
+   autopilots steer with.
+
+   .. go:method:: RCSAuto(ctx context.Context) (bool, error)
+                  SetRCSAuto(ctx context.Context, value bool) error
+
+      Whether the attitude controller turns RCS on for a large attitude error, and off once
+      the vessel settles.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: Controller(ctx context.Context) (AttitudeController, error)
+                  SetController(ctx context.Context, value AttitudeController) error
+
+      The attitude controller.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~mechjeb.AttitudeController`
+      :Game Scenes: Flight
+
+
+
+.. go:type:: AttitudeController int32
+
+   An attitude controller of MechJeb. See :go:meth:`~mechjeb.AttitudeAdjustment.Controller`.
+
+
+.. go:const:: AttitudeControllerMJ
+
+   MechJeb's original attitude controller.
+
+
+.. go:const:: AttitudeControllerKos
+
+   The attitude controller of kOS.
+
+
+.. go:const:: AttitudeControllerHybrid
+
+   A hybrid of the MechJeb and kOS controllers.
+
+
+.. go:const:: AttitudeControllerBetter
+
+   MechJeb's default controller.
+
+
+.. go:const:: AttitudeControllerLQR
+
+   A linear-quadratic regulator.

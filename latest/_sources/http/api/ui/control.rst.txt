@@ -1,0 +1,197 @@
+.. default-domain:: http
+.. highlight:: json
+
+
+Control
+=======
+
+
+.. _http-UI.Control:
+
+.. rubric:: Control
+
+The base class of buttons, input fields, dropdowns, sliders and toggles.
+
+| Base class: :ref:`Object <http-UI.Object>`
+| Derived classes: :ref:`Button <http-UI.Button>`, :ref:`InputControl <http-UI.InputControl>`
+
+A ``Control`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
+
+
+.. http:get:: /ui/control/(id)/rect-transform
+
+   The rect transform for the UI object.
+
+   Inherited from :ref:`Object <http-UI.Object>`.
+
+
+   :param id: The identifier of the :ref:`Control <http-UI.Control>` object.
+
+   :resjson UI.RectTransform value:
+
+
+
+
+.. http:get:: /ui/control/(id)/layout-element
+
+   How much space the UI object asks a layout for.
+
+   Inherited from :ref:`Object <http-UI.Object>`.
+
+   .. note::
+
+      Only has an effect when the object is in a panel that has a layout. A canvas is
+      not inside a layout and does not have one.
+
+
+   :param id: The identifier of the :ref:`Control <http-UI.Control>` object.
+
+   :resjson UI.LayoutElement value:
+
+
+
+
+.. http:get:: /ui/control/(id)/visible
+
+   Whether the UI object is visible.
+
+   Inherited from :ref:`Object <http-UI.Object>`.
+
+   .. note::
+
+      This is the object's own setting, which is what it was last set to. An object is
+      only drawn when everything it is inside is visible as well, so an interface can
+      be built with its parts visible, inside a panel that is not, and shown all at
+      once by making that panel visible.
+
+
+   :param id: The identifier of the :ref:`Control <http-UI.Control>` object.
+
+   :resjson bool value:
+
+.. http:put:: /ui/control/(id)/visible
+
+   Whether the UI object is visible.
+
+   Inherited from :ref:`Object <http-UI.Object>`.
+
+   .. note::
+
+      This is the object's own setting, which is what it was last set to. An object is
+      only drawn when everything it is inside is visible as well, so an interface can
+      be built with its parts visible, inside a panel that is not, and shown all at
+      once by making that panel visible.
+
+
+   :param id: The identifier of the :ref:`Control <http-UI.Control>` object.
+
+   :reqjson bool value: The new value.
+
+
+
+
+.. http:get:: /ui/control/(id)/interactable
+
+   Whether the control responds to the user.
+
+   .. note::
+
+      A control that is not interactable is drawn grayed out and ignores the user,
+      but is still visible. Set its visibility to false to hide it instead.
+
+
+   :param id: The identifier of the :ref:`Control <http-UI.Control>` object.
+
+   :resjson bool value:
+
+.. http:put:: /ui/control/(id)/interactable
+
+   Whether the control responds to the user.
+
+   .. note::
+
+      A control that is not interactable is drawn grayed out and ignores the user,
+      but is still visible. Set its visibility to false to hide it instead.
+
+
+   :param id: The identifier of the :ref:`Control <http-UI.Control>` object.
+
+   :reqjson bool value: The new value.
+
+
+
+
+.. http:get:: /ui/control/(id)/color
+
+   The color the control is tinted with. White, the default, leaves the control drawn
+   as the skin has it.
+
+   .. note::
+
+      The tint multiplies the sprite the control is drawn with, in every state, so
+      a control can show a state of its own, an engaged autopilot for instance, by
+      color. It is applied to the part of the control that responds to the user:
+      the body of a button, dropdown or input field, the box of a toggle, and the
+      handle of a slider. A control's label is tinted through the color of its
+      text.
+
+
+   :param id: The identifier of the :ref:`Control <http-UI.Control>` object.
+
+   :resjson StdLib.ColorRGBA value:
+
+.. http:put:: /ui/control/(id)/color
+
+   The color the control is tinted with. White, the default, leaves the control drawn
+   as the skin has it.
+
+   .. note::
+
+      The tint multiplies the sprite the control is drawn with, in every state, so
+      a control can show a state of its own, an engaged autopilot for instance, by
+      color. It is applied to the part of the control that responds to the user:
+      the body of a button, dropdown or input field, the box of a toggle, and the
+      handle of a slider. A control's label is tinted through the color of its
+      text.
+
+
+   :param id: The identifier of the :ref:`Control <http-UI.Control>` object.
+
+   :reqjson StdLib.ColorRGBA value: The new value.
+
+
+
+
+.. http:get:: /ui/control/(id)/tooltip
+
+   A short piece of text shown beside the pointer while it rests on the
+   control. Empty, the default, shows nothing.
+
+
+   :param id: The identifier of the :ref:`Control <http-UI.Control>` object.
+
+   :resjson string value:
+
+.. http:put:: /ui/control/(id)/tooltip
+
+   A short piece of text shown beside the pointer while it rests on the
+   control. Empty, the default, shows nothing.
+
+
+   :param id: The identifier of the :ref:`Control <http-UI.Control>` object.
+
+   :reqjson string value: The new value.
+
+
+
+
+.. http:post:: /ui/control/(id)/remove
+
+   Remove the UI object.
+
+   Inherited from :ref:`Object <http-UI.Object>`.
+
+
+   :param id: The identifier of the :ref:`Control <http-UI.Control>` object.

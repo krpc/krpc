@@ -8,7 +8,7 @@ int main() {
   auto vessel = sc.active_vessel().value();
   auto flight_info = vessel.flight();
   {
-    auto altitude = flight_info.mean_altitude_stream();
+    auto altitude = flight_info.mean_altitude_call().stream();
     for (int i = 0; i < 10; i++) std::cout << altitude() << std::endl;
   }
   // The stream was removed at the end of the block

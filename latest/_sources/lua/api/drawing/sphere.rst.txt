@@ -15,6 +15,15 @@ Sphere
       The sphere is drawn with an additive material, so a darker color draws it more
       transparent.
 
+   | Base class: :class:`Drawing.SphereShape`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Drawing.SphereShape`: :attr:`reference_frame <Drawing.SphereShape.reference_frame>`
+      * From :class:`Drawing.Drawable`: :attr:`visible <Drawing.Drawable.visible>`, :attr:`color <Drawing.Drawable.color>`, :attr:`material <Drawing.Drawable.material>`, :meth:`remove <Drawing.Drawable.remove>`
+
    .. attribute:: center: Tuple
 
       Position of the center of the sphere.
@@ -26,32 +35,3 @@ Sphere
       Radius of the sphere, in meters.
 
       :Attribute: Can be read or written
-
-   .. attribute:: reference_frame: SpaceCenter.ReferenceFrame
-
-      Reference frame for the positions of the object.
-
-      :Attribute: Can be read or written
-
-   .. attribute:: visible: boolean
-
-      Whether the object is visible.
-
-      :Attribute: Can be read or written
-
-   .. attribute:: color: StdLib.ColorRGB
-
-      The color of the object.
-
-      :Attribute: Can be read or written
-
-   .. attribute:: material: string
-
-      Material used to render the object.
-      Creates the material from a shader with the given name.
-
-      :Attribute: Can be read or written
-
-   .. method:: remove()
-
-      Remove the object.

@@ -18,36 +18,13 @@ Scroll View
       the content a layout and setting its size fitter to the preferred size is the
       simplest way to have it grow to hold what is put in it.
 
-   .. function:: RectTransform rect_transform()
+   | Base class: :class:`Object`
 
-      The rect transform for the UI object.
+   .. container:: inherited-members
 
-   
+      .. rubric:: Inherited Members
 
-   .. function:: LayoutElement layout_element()
-
-      How much space the UI object asks a layout for.
-
-   
-
-      .. note::
-
-         Only has an effect when the object is in a panel that has a layout. A canvas is
-         not inside a layout and does not have one.
-
-   .. function:: bool visible()
-   .. function:: void set_visible(bool value)
-
-      Whether the UI object is visible.
-
-   
-
-      .. note::
-
-         This is the object's own setting, which is what it was last set to. An object is
-         only drawn when everything it is inside is visible as well, so an interface can
-         be built with its parts visible, inside a panel that is not, and shown all at
-         once by making that panel visible.
+      * From :class:`Object`: :func:`rect_transform <Object::rect_transform>`, :func:`layout_element <Object::layout_element>`, :func:`visible <Object::visible>`, :func:`set_visible <Object::set_visible>`, :func:`remove <Object::remove>`
 
    .. function:: Panel content()
 
@@ -66,9 +43,3 @@ Scroll View
    .. function:: void set_vertical(bool value)
 
       Whether the view can be scrolled up and down.
-
-   
-
-   .. function:: void remove()
-
-      Remove the UI object.

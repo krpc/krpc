@@ -333,6 +333,8 @@ AutoPilot
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. property:: float StoppingAngleThreshold { get; set; }
 
       The threshold, in degrees, below which the pointing error must fall for

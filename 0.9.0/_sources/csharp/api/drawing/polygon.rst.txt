@@ -1,0 +1,27 @@
+.. default-domain:: cs
+.. highlight:: csharp
+.. namespace:: KRPC.Client.Services.Drawing
+
+Polygon
+=======
+
+
+.. class:: Polygon
+
+   A polygon. Created using :meth:`Drawing.AddPolygon <Drawing.Drawing.AddPolygon>`.
+
+   | Base class: :type:`FramedPath`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :type:`FramedPath`: :prop:`ReferenceFrame <FramedPath.ReferenceFrame>`
+      * From :type:`Path`: :prop:`Colors <Path.Colors>`, :prop:`Thickness <Path.Thickness>`, :prop:`StartArrow <Path.StartArrow>`, :prop:`EndArrow <Path.EndArrow>`, :prop:`ArrowSize <Path.ArrowSize>`, :prop:`Dashed <Path.Dashed>`, :prop:`Label <Path.Label>`
+      * From :type:`Drawable`: :prop:`Visible <Drawable.Visible>`, :prop:`Color <Drawable.Color>`, :prop:`Material <Drawable.Material>`, :meth:`Remove <Drawable.Remove>`
+
+   .. property:: System.Collections.Generic.IList<System.Tuple<double,double,double>> Vertices { get; set; }
+
+      Vertices for the polygon.
+
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph

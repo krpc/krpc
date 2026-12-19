@@ -1,0 +1,162 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::space_center
+
+Space Objects
+=============
+
+The following example tracks every asteroid and comet that the tracking station is not yet
+tracking:
+
+.. literalinclude:: /scripts/api/space-center/SpaceObjectsExample.rs
+
+
+.. rust:struct:: SpaceObject
+
+   An asteroid or comet, and its tracking by the tracking station.
+   Obtained by calling :rust:fn:`~krpc::space_center::Vessel::space_object`.
+
+   .. rust:fn:: vessel(&self) -> krpc::Result<Vessel>
+
+      The vessel.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: kind(&self) -> krpc::Result<SpaceObjectKind>
+
+      Whether the space object is an asteroid or a comet.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: size_class(&self) -> krpc::Result<SpaceObjectSizeClass>
+
+      The size class.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: comet_type(&self) -> krpc::Result<Option<String>>
+
+      The comet's orbit type, e.g. ``"short"``, or ``None`` for an asteroid.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: tracked(&self) -> krpc::Result<bool>
+
+      Whether the tracking station is tracking the space object.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         The members of :rust:struct:`~krpc::space_center::Vessel`, such as its orbit, give the space object's
+         state while it is untracked too.
+
+   .. rust:fn:: start_tracking(&self) -> krpc::Result<()>
+
+      Starts tracking the space object.
+
+   
+
+      .. note::
+
+         Throws an exception if the tracking station cannot yet track space objects.
+
+   .. rust:fn:: stop_tracking(&self) -> krpc::Result<()>
+
+      Stops tracking the space object.
+
+   
+
+      .. note::
+
+         The space object is lost after :rust:fn:`~krpc::space_center::SpaceObject::time_to_signal_loss`. Does nothing if
+         the space object is not tracked.
+
+   .. rust:fn:: signal_strength(&self) -> krpc::Result<f64>
+
+      The tracking station's signal strength, between 0 and 1.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: time_to_signal_loss(&self) -> krpc::Result<f64>
+
+      The time until an untracked space object is lost, in seconds, or ``NaN`` while it
+      is tracked.
+
+      :Property: Read-only, cannot be set
+   
+
+
+
+.. rust:enum:: SpaceObjectKind
+
+   The kind of a space object.
+   See :rust:fn:`~krpc::space_center::SpaceObject::kind`.
+
+
+   .. rust:variant:: Asteroid
+
+      An asteroid.
+
+
+   .. rust:variant:: Comet
+
+      A comet.
+
+
+
+.. rust:enum:: SpaceObjectSizeClass
+
+   The size class of an asteroid or comet, from A for the smallest to I for the largest.
+   See :rust:fn:`~krpc::space_center::SpaceObject::size_class`.
+
+
+   .. rust:variant:: A
+
+      Class A, the smallest.
+
+
+   .. rust:variant:: B
+
+      Class B.
+
+
+   .. rust:variant:: C
+
+      Class C.
+
+
+   .. rust:variant:: D
+
+      Class D.
+
+
+   .. rust:variant:: E
+
+      Class E.
+
+
+   .. rust:variant:: F
+
+      Class F.
+
+
+   .. rust:variant:: G
+
+      Class G.
+
+
+   .. rust:variant:: H
+
+      Class H.
+
+
+   .. rust:variant:: I
+
+      Class I, the largest.

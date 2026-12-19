@@ -36,7 +36,7 @@ and the tracking station.
 
    :param direction: Direction to draw the line in.
    :param reference_frame: Reference frame that the direction is in and defines the start position.
-   :param length: The length of the line. Defaults to ``1e+01``.
+   :param length: The length of the line. Defaults to ``10.0``.
    :param visible: Whether the line is visible. Defaults to ``true``.
 
 
@@ -48,7 +48,7 @@ and the tracking station.
 
    :param direction: Direction to draw the line in.
    :param reference_frame: Reference frame that the direction is in.
-   :param length: The length of the line. Defaults to ``1e+01``.
+   :param length: The length of the line. Defaults to ``10.0``.
    :param visible: Whether the line is visible. Defaults to ``true``.
 
 
@@ -59,7 +59,7 @@ and the tracking station.
    Draw the axes of a reference frame in the scene, as arrows from its origin.
 
    :param reference_frame: The reference frame.
-   :param length: The length of each axis. Defaults to ``1e+01``.
+   :param length: The length of each axis. Defaults to ``10.0``.
    :param visible: Whether the axes are visible. Defaults to ``true``.
    :returns: The lines for the x, y and z axes, colored red, green and blue.
 

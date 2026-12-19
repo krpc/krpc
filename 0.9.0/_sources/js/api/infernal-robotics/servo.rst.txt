@@ -1,0 +1,408 @@
+.. default-domain:: js
+.. highlight:: js
+.. module:: InfernalRobotics
+   :no-index:
+
+Servo
+=====
+
+
+.. class:: Servo
+
+   Represents a servo. Obtained using
+   :meth:`InfernalRobotics.ServoGroup.getServos`,
+   :meth:`InfernalRobotics.ServoGroup.servoWithName`,
+   :func:`InfernalRobotics.servoWithName`
+   or :func:`InfernalRobotics.servo`.
+
+   .. method:: getName()
+               setName(value)
+
+      The name of the servo.
+
+      :Property: Can be read or written
+      :rtype: ``string``
+   
+
+   .. method:: getUID()
+
+      The unique identifier of the servo.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+   
+
+   .. method:: getPart()
+
+      The part containing the servo.
+
+      :Property: Read-only, cannot be set
+      :rtype: :class:`SpaceCenter.Part`
+   
+
+   .. method:: getMode()
+
+      Whether the part acts as a servo or a rotor.
+
+      :Property: Read-only, cannot be set
+      :rtype: :class:`InfernalRobotics.ServoMode`
+   
+
+   .. method:: setHighlight(value)
+
+      Whether the servo should be highlighted in-game.
+
+      :Property: Write-only, cannot be read
+      :rtype: ``boolean``
+      :Game Scenes: Flight
+
+   .. method:: getPosition()
+
+      The position of the servo.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+      :Game Scenes: Flight
+
+   .. method:: getMinConfigPosition()
+
+      The minimum position of the servo, specified by the part configuration.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+   
+
+   .. method:: getMaxConfigPosition()
+
+      The maximum position of the servo, specified by the part configuration.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+   
+
+   .. method:: getMinPosition()
+               setMinPosition(value)
+
+      The minimum position of the servo, specified by the in-game tweak menu.
+
+      :Property: Can be read or written
+      :rtype: ``number``
+   
+
+   .. method:: getMaxPosition()
+               setMaxPosition(value)
+
+      The maximum position of the servo, specified by the in-game tweak menu.
+
+      :Property: Can be read or written
+      :rtype: ``number``
+   
+
+   .. method:: getConfigSpeed()
+
+      The speed multiplier of the servo, specified by the part configuration.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+   
+
+   .. method:: getSpeed()
+               setSpeed(value)
+
+      The speed multiplier of the servo, specified by the in-game tweak menu.
+
+      :Property: Can be read or written
+      :rtype: ``number``
+   
+
+   .. method:: getCurrentSpeed()
+
+      The current speed at which the servo is moving.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+      :Game Scenes: Flight
+
+   .. method:: getAcceleration()
+               setAcceleration(value)
+
+      The current speed multiplier set in the UI.
+
+      :Property: Can be read or written
+      :rtype: ``number``
+   
+
+   .. method:: getIsMoving()
+
+      Whether the servo is moving.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``boolean``
+      :Game Scenes: Flight
+
+   .. method:: getIsFreeMoving()
+
+      Whether the servo is freely moving.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``boolean``
+   
+
+   .. method:: getIsLocked()
+               setIsLocked(value)
+
+      Whether the servo is locked.
+
+      :Property: Can be read or written
+      :rtype: ``boolean``
+   
+
+   .. method:: getIsAxisInverted()
+               setIsAxisInverted(value)
+
+      Whether the servos axis is inverted.
+
+      :Property: Can be read or written
+      :rtype: ``boolean``
+   
+
+   .. method:: getTargetPosition()
+
+      The target position the servo is moving towards.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+      :Game Scenes: Flight
+
+   .. method:: getTargetSpeed()
+
+      The target speed the servo is moving at.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+      :Game Scenes: Flight
+
+   .. method:: getCommandedPosition()
+
+      The position the servo is currently being commanded to move to.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+   
+
+   .. method:: getDefaultPosition()
+
+      The default (built) position of the servo.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+   
+
+   .. method:: getForceLimit()
+               setForceLimit(value)
+
+      The force limit of the servo, as a percentage of the maximum force.
+
+      :Property: Can be read or written
+      :rtype: ``number``
+   
+
+   .. method:: getMaxForce()
+
+      The maximum force the servo can generate.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+   
+
+   .. method:: getMaxAcceleration()
+
+      The maximum acceleration the servo can achieve.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+   
+
+   .. method:: getMaxSpeed()
+
+      The maximum speed the servo can achieve.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+   
+
+   .. method:: getElectricChargeRequired()
+
+      The rate at which the servo consumes electric charge, in :math:`\mathrm{units/s}`,
+      when moving.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+   
+
+   .. method:: getSpringPower()
+               setSpringPower(value)
+
+      The strength of the servo's spring, when it has one.
+
+      :Property: Can be read or written
+      :rtype: ``number``
+   
+
+   .. method:: getDampingPower()
+               setDampingPower(value)
+
+      The strength of the servo's damping.
+
+      :Property: Can be read or written
+      :rtype: ``number``
+   
+
+   .. method:: getRotorAcceleration()
+               setRotorAcceleration(value)
+
+      The acceleration of the servo when operating as a rotor.
+
+      :Property: Can be read or written
+      :rtype: ``number``
+   
+
+   .. method:: getIsLimited()
+               setIsLimited(value)
+
+      Whether the servo's range of movement is limited to the configured minimum and
+      maximum positions.
+
+      :Property: Can be read or written
+      :rtype: ``boolean``
+   
+
+   .. method:: getIsRotational()
+
+      Whether the servo moves rotationally (as opposed to linearly).
+
+      :Property: Read-only, cannot be set
+      :rtype: ``boolean``
+   
+
+   .. method:: getIsServo()
+
+      Whether the part is operating as a servo (rather than a rotor).
+
+      :Property: Read-only, cannot be set
+      :rtype: ``boolean``
+   
+
+   .. method:: getCanHaveLimits()
+
+      Whether the servo can have its range of movement limited.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``boolean``
+   
+
+   .. method:: getHasSpring()
+
+      Whether the servo has a spring.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``boolean``
+   
+
+   .. method:: getIsRunning()
+
+      Whether the servo is running, when operating as a rotor.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``boolean``
+      :Game Scenes: Flight
+
+   .. method:: getPresetPositions()
+
+      The list of preset positions configured for the servo.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``Array`` of ``number``
+   
+
+   .. method:: moveRight()
+
+      Moves the servo to the right.
+
+      :Game Scenes: Flight
+
+   .. method:: moveLeft()
+
+      Moves the servo to the left.
+
+      :Game Scenes: Flight
+
+   .. method:: moveCenter()
+
+      Moves the servo to the center.
+
+   
+
+      .. note::
+
+         In the editor, the servo and its symmetry counterparts move at once.
+
+   .. method:: moveTo(position, speed)
+
+      Moves the servo to *position* and sets the
+      speed multiplier to *speed*.
+
+      :param position: The position to move the servo to.
+      :type position: ``number``
+      :param speed: Speed multiplier for the movement.
+      :type speed: ``number``
+   
+
+      .. note::
+
+         In the editor, the servo and its symmetry counterparts move at once, and
+         *speed* is ignored.
+
+   .. method:: stop()
+
+      Stops the servo.
+
+      :Game Scenes: Flight
+
+   .. method:: addPreset(position)
+
+      Adds a preset position to the servo.
+
+      :param position: The position of the preset.
+      :type position: ``number``
+   
+
+   .. method:: removePresetAt(index)
+
+      Removes the preset position at the given index.
+
+      :param index: The index of the preset to remove.
+      :type index: ``number``
+   
+
+   .. method:: sortPresets()
+
+      Sorts the preset positions of the servo into ascending order.
+
+   
+
+
+
+.. class:: ServoMode
+
+   The mode a servo is operating in. See :meth:`InfernalRobotics.Servo.getMode`.
+
+
+   .. attribute:: servo
+
+      The part acts as a servo, driving towards a target position.
+
+
+   .. attribute:: rotor
+
+      The part acts as a rotor, spinning continuously.

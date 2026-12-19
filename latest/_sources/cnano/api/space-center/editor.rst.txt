@@ -35,7 +35,7 @@ Editor
          An editor that has not had a vessel loaded into it holds an empty vessel, with
          no parts, rather than nothing at all.
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Editor_LoadVessel(krpc_connection_t connection, krpc_SpaceCenter_Editor_t instance, const char * craftDirectory, const char * name)
+   .. function:: krpc_error_t krpc_SpaceCenter_Editor_LoadVessel(krpc_connection_t connection, krpc_SpaceCenter_Editor_t instance, krpc_string_t craftDirectory, krpc_string_t name)
 
       Load a vessel from a craft file into the editor, replacing the vessel that
       is currently being constructed.
@@ -47,6 +47,8 @@ Editor
 
       :Game Scenes: Editor Vab, Editor Sph
 
+      :Multi-Tick: May take more than one game update to complete.
+      :Streamable: No
 
       .. note::
 
@@ -54,7 +56,7 @@ Editor
          directory it came from. Its delta-v figures are recalculated in the
          background afterwards; see :func:`krpc_SpaceCenter_EditorVessel_DeltaVReady`.
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Editor_LaunchVessel(krpc_connection_t connection, krpc_SpaceCenter_Editor_t instance, const char * launchSite, const krpc_list_string_t * crew, bool recover, const char * flagUrl)
+   .. function:: krpc_error_t krpc_SpaceCenter_Editor_LaunchVessel(krpc_connection_t connection, krpc_SpaceCenter_Editor_t instance, krpc_string_t launchSite, const krpc_list_string_t * crew, bool recover, krpc_string_t flagUrl)
 
       Launch the vessel that is being constructed, from the given launch site.
 
@@ -67,6 +69,8 @@ Editor
 
       :Game Scenes: Editor Vab, Editor Sph
 
+      :Multi-Tick: May take more than one game update to complete.
+      :Streamable: No
 
       .. note::
 
@@ -170,15 +174,15 @@ Editor
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_SpaceCenter_EditorVessel_Name(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_EditorVessel_t instance)
-   .. function:: krpc_error_t krpc_SpaceCenter_EditorVessel_set_Name(krpc_connection_t connection, krpc_SpaceCenter_EditorVessel_t instance, const char * value)
+   .. function:: krpc_error_t krpc_SpaceCenter_EditorVessel_Name(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_EditorVessel_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_EditorVessel_set_Name(krpc_connection_t connection, krpc_SpaceCenter_EditorVessel_t instance, krpc_string_t value)
 
       The name of the vessel.
 
       :Game Scenes: Editor Vab, Editor Sph
 
-   .. function:: krpc_error_t krpc_SpaceCenter_EditorVessel_Description(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_EditorVessel_t instance)
-   .. function:: krpc_error_t krpc_SpaceCenter_EditorVessel_set_Description(krpc_connection_t connection, krpc_SpaceCenter_EditorVessel_t instance, const char * value)
+   .. function:: krpc_error_t krpc_SpaceCenter_EditorVessel_Description(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_EditorVessel_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_EditorVessel_set_Description(krpc_connection_t connection, krpc_SpaceCenter_EditorVessel_t instance, krpc_string_t value)
 
       The description of the vessel.
 

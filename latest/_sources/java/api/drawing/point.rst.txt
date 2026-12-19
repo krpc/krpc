@@ -11,6 +11,15 @@ Point
    A point, drawn as a dot that keeps its size on screen. Created using
    :meth:`Drawing.addPoint(org.javatuples.Triplet<Double,Double,Double>, SpaceCenter.ReferenceFrame, boolean)`.
 
+   | Base class: :type:`SphereShape`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :type:`SphereShape`: :meth:`getReferenceFrame <SphereShape.getReferenceFrame()>`, :meth:`setReferenceFrame <SphereShape.setReferenceFrame(SpaceCenter.ReferenceFrame)>`
+      * From :type:`Drawable`: :meth:`getVisible <Drawable.getVisible()>`, :meth:`setVisible <Drawable.setVisible(boolean)>`, :meth:`getColor <Drawable.getColor()>`, :meth:`setColor <Drawable.setColor(StdLib.ColorRGB)>`, :meth:`getMaterial <Drawable.getMaterial()>`, :meth:`setMaterial <Drawable.setMaterial(String)>`, :meth:`remove <Drawable.remove()>`
+
    .. method:: org.javatuples.Triplet<Double,Double,Double> getPosition()
 
    .. method:: void setPosition(org.javatuples.Triplet<Double,Double,Double> value)
@@ -19,49 +28,10 @@ Point
 
       :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
 
-   .. method:: SpaceCenter.ReferenceFrame getReferenceFrame()
-
-   .. method:: void setReferenceFrame(SpaceCenter.ReferenceFrame value)
-
-      Reference frame for the positions of the object.
-
-      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
-
-   .. method:: boolean getVisible()
-
-   .. method:: void setVisible(boolean value)
-
-      Whether the object is visible.
-
-      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
-
-   .. method:: StdLib.ColorRGB getColor()
-
-   .. method:: void setColor(StdLib.ColorRGB value)
-
-      The color of the object.
-
-      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
-
    .. method:: float getSize()
 
    .. method:: void setSize(float value)
 
       Diameter of the point, in pixels.
-
-      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
-
-   .. method:: String getMaterial()
-
-   .. method:: void setMaterial(String value)
-
-      Material used to render the object.
-      Creates the material from a shader with the given name.
-
-      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
-
-   .. method:: void remove()
-
-      Remove the object.
 
       :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph

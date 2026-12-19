@@ -776,7 +776,7 @@ colors other services use.
 
 
 
-.. function:: krpc_error_t krpc_StdLib_Print(krpc_connection_t connection, const char * message)
+.. function:: krpc_error_t krpc_StdLib_Print(krpc_connection_t connection, krpc_string_t message)
 
    Writes a message to the game's log, for debugging.
 

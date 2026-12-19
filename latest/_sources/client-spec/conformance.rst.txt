@@ -64,7 +64,8 @@ does for each command. The file also ships in the ``krpctools`` package, as
 * A command the client offers no way to carry out gets an ``Error`` of kind ``UNSUPPORTED``.
 * ``DeprecationSignals`` asks what a program gets for a use of a member. A testee for a language with
   run-time warnings uses the member and reports them. A testee for a compiled language reports the
-  attribute by reflection, or the compiler's warnings, which it records when it is built.
+  attribute by reflection, or the warnings of its compiler or of a static analysis tool, which it
+  records when it is built.
 
 The testee exits when its standard input closes.
 
@@ -107,7 +108,8 @@ A client lists the tests its language has no way to carry out in an unsupported 
    test_objects.py::test_hash  # The language has no hash of an object
    test_calls.py::test_abandoned_id  # A thread cannot be interrupted
 
-A listed test is skipped when the testee replies with an ``UNSUPPORTED`` error. An ``UNSUPPORTED``
+Both options can be given more than once, so that two testees of one client share a list and
+add their own. A listed test is skipped when the testee replies with an ``UNSUPPORTED`` error. An ``UNSUPPORTED``
 reply in a test that is not listed fails the test, as does a listed test that runs. A limitation
 of the testee belongs in the expected failures file.
 

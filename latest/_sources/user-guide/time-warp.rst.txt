@@ -72,6 +72,22 @@ before the vessel reaches apoapsis:
          :end-before: [/docs]
          :dedent:
 
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/user-guide/time-warp/WarpTo.go
+         :language: go
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/user-guide/time-warp/WarpTo.rs
+         :language: rust
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
 The call returns once the time is reached. It uses rails warp when the game allows it, and physics
 warp otherwise, such as in an atmosphere. It slows the warp as the time approaches, and arrives close
 to it rather than exactly on it. Warp to a few seconds before an event you need to act on, such as
@@ -82,7 +98,8 @@ Its two optional arguments cap the rate: ``maxRailsRate`` for rails warp, 100,00
 
 ``WarpTo`` takes many physics ticks, so it ends any :ref:`hold on the tick
 <holding-a-tick>` that your client has. It raises an exception if the game scene
-changes during the warp. A :ref:`server side function <server-side-functions>` cannot call it.
+changes during the warp. A :ref:`server side function <server-side-functions-waits>` that calls it
+waits for the warp to finish.
 
 Warp Factors
 ------------
@@ -146,6 +163,22 @@ example prints the highest rails warp factor the game allows now, then sets rail
 
       .. literalinclude:: /scripts/user-guide/time-warp/WarpFactor.js
          :language: javascript
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/user-guide/time-warp/WarpFactor.go
+         :language: go
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/user-guide/time-warp/WarpFactor.rs
+         :language: rust
          :start-after: [docs]
          :end-before: [/docs]
          :dedent:

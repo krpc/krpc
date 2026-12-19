@@ -19,6 +19,7 @@ Camera
       :rtype: :class:`CameraMode`
       :Game Scenes: Flight
 
+      :Multi-Tick: Setting it may take more than one game update to complete.
 
       .. note::
 

@@ -58,6 +58,7 @@ Stage
       :Attribute: Read-only, cannot be set
       :rtype: float
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note:: Delta-v is only defined for **activation** stages (``decouple`` is ``false``).
                 Calling this on a decouple stage raises an error.
@@ -69,6 +70,7 @@ Stage
       :Attribute: Read-only, cannot be set
       :rtype: float
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. attribute:: sea_level_delta_v
 
@@ -77,6 +79,7 @@ Stage
       :Attribute: Read-only, cannot be set
       :rtype: float
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. attribute:: thrust
 
@@ -85,6 +88,7 @@ Stage
       :Attribute: Read-only, cannot be set
       :rtype: float
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. attribute:: vacuum_thrust
 
@@ -93,6 +97,7 @@ Stage
       :Attribute: Read-only, cannot be set
       :rtype: float
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. attribute:: sea_level_thrust
 
@@ -101,6 +106,7 @@ Stage
       :Attribute: Read-only, cannot be set
       :rtype: float
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. attribute:: twr
 
@@ -109,6 +115,7 @@ Stage
       :Attribute: Read-only, cannot be set
       :rtype: float
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. attribute:: vacuum_twr
 
@@ -117,6 +124,7 @@ Stage
       :Attribute: Read-only, cannot be set
       :rtype: float
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. attribute:: sea_level_twr
 
@@ -125,6 +133,7 @@ Stage
       :Attribute: Read-only, cannot be set
       :rtype: float
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. attribute:: specific_impulse
 
@@ -133,6 +142,7 @@ Stage
       :Attribute: Read-only, cannot be set
       :rtype: float
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. attribute:: vacuum_specific_impulse
 
@@ -141,6 +151,7 @@ Stage
       :Attribute: Read-only, cannot be set
       :rtype: float
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. attribute:: sea_level_specific_impulse
 
@@ -149,6 +160,7 @@ Stage
       :Attribute: Read-only, cannot be set
       :rtype: float
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. attribute:: burn_time
 
@@ -157,6 +169,7 @@ Stage
       :Attribute: Read-only, cannot be set
       :rtype: float
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. attribute:: start_mass
 
@@ -165,6 +178,7 @@ Stage
       :Attribute: Read-only, cannot be set
       :rtype: float
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. attribute:: end_mass
 
@@ -173,6 +187,7 @@ Stage
       :Attribute: Read-only, cannot be set
       :rtype: float
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. attribute:: dry_mass
 
@@ -181,6 +196,7 @@ Stage
       :Attribute: Read-only, cannot be set
       :rtype: float
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -193,6 +209,7 @@ Stage
       :Attribute: Read-only, cannot be set
       :rtype: float
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 

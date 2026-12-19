@@ -1,0 +1,60 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::infernal_robotics
+
+Service
+=======
+
+
+.. rust:struct:: InfernalRobotics
+
+   Provides functionality to interact with Infernal Robotics Next.
+
+   Made with ``InfernalRobotics::new(&conn)``. A member also has a ``_call`` form, for
+   :ref:`async code <rust-client-async>` and :ref:`streams <rust-client-streams>`, and a
+   ``_call_template`` form for :ref:`server side functions <rust-client-functions>`.
+
+   .. rust:fn:: available(&self) -> krpc::Result<bool>
+
+      Whether Infernal Robotics is installed.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: servo_groups(&self, vessel: &krpc::space_center::Vessel) -> krpc::Result<Vec<ServoGroup>>
+
+      A list of all the servo groups in the given *vessel*.
+
+      :param vessel:
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Works for any loaded vessel, not just the active one. Groups on a non-active vessel
+         support movement and per-servo control, but not preset, key, speed-factor or
+         expanded state, which are only tracked by Infernal Robotics for the active vessel.
+
+   .. rust:fn:: servo_group_with_name(&self, vessel: &krpc::space_center::Vessel, name: &str) -> krpc::Result<Option<ServoGroup>>
+
+      Returns the servo group in the given *vessel* with the given *name*,
+      or ``None`` if none exists. If multiple servo groups have the same name, only one of them is returned.
+
+      :param vessel: Vessel to check.
+      :param name: Name of servo group to find.
+      :Game Scenes: Flight
+
+   .. rust:fn:: servo_with_name(&self, vessel: &krpc::space_center::Vessel, name: &str) -> krpc::Result<Option<Servo>>
+
+      Returns the servo in the given *vessel* with the given *name* or
+      ``None`` if none exists. If multiple servos have the same name, only one of them is returned.
+
+      :param vessel: Vessel to check.
+      :param name: Name of the servo to find.
+      :Game Scenes: Flight
+
+   .. rust:fn:: servo(&self, part: &krpc::space_center::Part) -> krpc::Result<Option<Servo>>
+
+      The servo on the given *part*, or ``None`` if it has none.
+
+      :param part: The part.

@@ -75,7 +75,7 @@ int main() {
     if (!first_stage_separated) {
       float fuel;
       krpc_SpaceCenter_Resources_Amount(conn, &fuel, stage_5_resources,
-                                        "SolidFuel");
+                                        KRPC_STR("SolidFuel"));
       if (fuel < 0.1) {
         krpc_SpaceCenter_Control_ActivateNextStage(conn, NULL, control);
         krpc_SpaceCenter_Control_ActivateNextStage(conn, NULL, control);
@@ -85,7 +85,7 @@ int main() {
     } else if (!second_stage_separated) {
       float fuel;
       krpc_SpaceCenter_Resources_Amount(conn, &fuel, stage_3_resources,
-                                        "LiquidFuel");
+                                        KRPC_STR("LiquidFuel"));
       if (fuel < 0.1) {
         krpc_SpaceCenter_Control_ActivateNextStage(conn, NULL, control);
         krpc_SpaceCenter_Control_ActivateNextStage(conn, NULL, control);

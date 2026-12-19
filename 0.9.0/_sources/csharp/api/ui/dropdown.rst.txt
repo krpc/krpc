@@ -1,0 +1,43 @@
+.. default-domain:: cs
+.. highlight:: csharp
+.. namespace:: KRPC.Client.Services.UI
+
+Dropdown
+========
+
+
+.. class:: Dropdown
+
+   A control for choosing one of a list of options, which are shown when it is clicked.
+   Added to a :type:`Canvas` or a :type:`Panel`.
+
+   | Base class: :type:`InputControl`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :type:`InputControl`: :prop:`Changed <InputControl.Changed>`
+      * From :type:`Control`: :prop:`Interactable <Control.Interactable>`, :prop:`Color <Control.Color>`, :prop:`Tooltip <Control.Tooltip>`
+      * From :type:`Object`: :prop:`RectTransform <Object.RectTransform>`, :prop:`LayoutElement <Object.LayoutElement>`, :prop:`Visible <Object.Visible>`, :meth:`Remove <Object.Remove>`
+
+   .. property:: System.Collections.Generic.IList<string> Options { get; set; }
+
+      The options that the dropdown offers.
+
+   
+
+      .. note::
+
+         Setting the options resets the selection to the first of them, or to nothing
+         when the list is empty.
+
+   .. property:: int SelectedIndex { get; set; }
+
+      The position in :prop:`Dropdown.Options` of the option that is chosen.
+
+   
+
+      .. note::
+
+         Zero while the dropdown has no options, as there is nothing to choose.

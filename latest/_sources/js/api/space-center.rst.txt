@@ -23,6 +23,7 @@ bodies and orbits, flight control, maneuver nodes and the auto-pilot.
    space-center/closest-approach
    space-center/control
    space-center/comms
+   space-center/space-objects
    space-center/parts
    space-center/resources
    space-center/node

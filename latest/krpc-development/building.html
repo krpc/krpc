@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Building from Source &#8212; kRPC v0.8.0 documentation</title>
+    <title>Building from Source &#8212; kRPC v0.9.0 documentation</title>
   
   
   
@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/lua.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=ba67256c" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7abfd983" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=486e5634"></script>
+    <script src="../_static/documentation_options.js?v=39bb1c6d"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
@@ -48,14 +48,14 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://krpc.github.io/krpc/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.8.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.9.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../_static/external-links.js?v=e8892020"></script>
     <script src="../_static/build-info.js?v=19ceb065"></script>
-    <link rel="canonical" href="https://krpc.github.io/krpc/0.8.0/krpc-development/building.html" />
+    <link rel="canonical" href="https://krpc.github.io/krpc/0.9.0/krpc-development/building.html" />
     <link rel="icon" href="../_static/logo-mark.svg"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.8.0" />
+  <meta name="docsearch:version" content="0.9.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -485,6 +485,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../extending/clientgen.html">Generating Service Code for Static Clients</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../extending/docgen.html">API Reference Pages</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../extending/testing.html">In-Game Tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/transports.html">Transports</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../communication-protocols.html">Communication Protocols</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -504,6 +505,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../client-design/java.html">Java Client Design</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../client-design/lua.html">Lua Client Design</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../client-design/js.html">JavaScript Client Design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../client-design/go.html">Go Client Design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../client-design/rust.html">Rust Client Design</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../client-spec.html">Client Specification</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -596,9 +599,9 @@
   <section id="building-from-source">
 <h1>Building from Source<a class="headerlink" href="#building-from-source" title="Link to this heading">#</a></h1>
 <p>kRPC builds with <a class="reference external" href="https://bazel.build">Bazel</a>. The build is hermetic. It downloads the
-toolchains for C#, Python, Java, C, C++, Lua and JavaScript, and a set of stub KSP assemblies
-from the <a class="reference external" href="https://github.com/krpc/ksp-lib">ksp-lib</a> repository. You do not need Mono, the .NET
-SDK, a JDK, Node.js or a copy of the game to build it.</p>
+toolchains for C#, Python, Java, C, C++, Lua, JavaScript, Go and Rust, and a set of stub KSP
+assemblies from the <a class="reference external" href="https://github.com/krpc/ksp-lib">ksp-lib</a> repository. You do not need
+Mono, the .NET SDK, a JDK, Node.js, Go, Cargo or a copy of the game to build it.</p>
 <section id="requirements">
 <h2>Requirements<a class="headerlink" href="#requirements" title="Link to this heading">#</a></h2>
 <p>Install Bazel through <a class="reference external" href="https://github.com/bazelbuild/bazelisk">bazelisk</a>, which fetches the
@@ -656,6 +659,20 @@ common:windows "--repo_env=BAZEL_SH=D:/Git/usr/bin/bash.exe"
 <p>Under Git Bash, set <code class="docutils literal notranslate"><span class="pre">MSYS2_ARG_CONV_EXCL=&quot;*&quot;</span></code>. Without it, Git Bash rewrites <code class="docutils literal notranslate"><span class="pre">//core:test</span></code> into
 the path <code class="docutils literal notranslate"><span class="pre">/core:test</span></code>.</p>
 </section>
+<section id="macos">
+<h3>macOS<a class="headerlink" href="#macos" title="Link to this heading">#</a></h3>
+<p>Install Bazel with <code class="docutils literal notranslate"><span class="pre">brew</span> <span class="pre">install</span> <span class="pre">bazelisk</span></code>. Bazel skips the targets that need Linux, or a
+binary the build pins for Linux and Windows only: the serial IO tests, clang-tidy, clang-format
+and the Python lock file check. The pinned Doxygen is for Apple silicon, so an Intel Mac also skips
+the targets that need it.</p>
+<p>The protoc that compiles the mod’s protocol buffers has no Apple silicon release, so it runs
+under Rosetta:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>softwareupdate<span class="w"> </span>--install-rosetta<span class="w"> </span>--agree-to-license
+</pre></div>
+</div>
+<p>The C and C++ clients build with the LLVM toolchain that Bazel downloads. Pass
+<code class="docutils literal notranslate"><span class="pre">--config=xcode</span></code> to build them with Xcode’s clang, as the CI builds do.</p>
+</section>
 </section>
 <section id="building">
 <h2>Building<a class="headerlink" href="#building" title="Link to this heading">#</a></h2>
@@ -671,7 +688,8 @@ its own target:</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">//service/&lt;name&gt;</span></code>, such as <code class="docutils literal notranslate"><span class="pre">//service/SpaceCenter</span></code> - a service. <code class="docutils literal notranslate"><span class="pre">service/registry.bzl</span></code>
 lists them.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">//client/python</span></code>, <code class="docutils literal notranslate"><span class="pre">//client/csharp</span></code>, <code class="docutils literal notranslate"><span class="pre">//client/cpp</span></code>, <code class="docutils literal notranslate"><span class="pre">//client/cnano</span></code>,
-<code class="docutils literal notranslate"><span class="pre">//client/java</span></code>, <code class="docutils literal notranslate"><span class="pre">//client/js</span></code>, <code class="docutils literal notranslate"><span class="pre">//client/lua</span></code> - the client libraries.</p></li>
+<code class="docutils literal notranslate"><span class="pre">//client/java</span></code>, <code class="docutils literal notranslate"><span class="pre">//client/js</span></code>, <code class="docutils literal notranslate"><span class="pre">//client/lua</span></code>, <code class="docutils literal notranslate"><span class="pre">//client/go</span></code>, <code class="docutils literal notranslate"><span class="pre">//client/rust</span></code> - the
+client libraries. <code class="docutils literal notranslate"><span class="pre">//client/rust:crate</span></code> is the Rust crate as <code class="docutils literal notranslate"><span class="pre">crates.io</span></code> takes it.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">//protobuf:csharp</span></code>, <code class="docutils literal notranslate"><span class="pre">//protobuf:java</span></code>, <code class="docutils literal notranslate"><span class="pre">//protobuf:lua</span></code>, <code class="docutils literal notranslate"><span class="pre">//protobuf:python</span></code> - the
 protobuf code for each language.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">//doc:html</span></code> - the documentation.</p></li>
@@ -686,6 +704,8 @@ protobuf code for each language.</p></li>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">--subcommands</span></code> prints the commands being run.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">--jobs</span> <span class="pre">1</span></code> runs one action at a time.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-c</span> <span class="pre">dbg</span></code> builds the C# assemblies without optimization, for stepping through them in a
+debugger. Every other mode optimizes them, as the release does.</p></li>
 </ul>
 <p><code class="docutils literal notranslate"><span class="pre">bazel</span> <span class="pre">fetch</span> <span class="pre">//...</span></code> downloads every dependency up front, for working offline. <code class="docutils literal notranslate"><span class="pre">bazel</span> <span class="pre">clean</span></code>
 deletes the build outputs, and <code class="docutils literal notranslate"><span class="pre">bazel</span> <span class="pre">clean</span> <span class="pre">--expunge</span></code> also deletes the downloaded dependencies.</p>
@@ -717,21 +737,42 @@ in-game tests, so it stays a hand edit.</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">tools/build/dotnet/paket.dependencies</span></code>: <code class="docutils literal notranslate"><span class="pre">bazel</span> <span class="pre">run</span> <span class="pre">//tools/build/dotnet:update</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">maven.install</span></code> in <code class="docutils literal notranslate"><span class="pre">MODULE.bazel</span></code>: <code class="docutils literal notranslate"><span class="pre">RULES_JVM_EXTERNAL_REPIN=1</span> <span class="pre">bazel</span> <span class="pre">run</span> <span class="pre">&#64;unpinned_maven//:pin</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">client/js/package.json</span></code>: <code class="docutils literal notranslate"><span class="pre">bazel</span> <span class="pre">run</span> <span class="pre">--</span> <span class="pre">&#64;pnpm</span> <span class="pre">--dir</span> <span class="pre">$PWD/client/js</span> <span class="pre">install</span> <span class="pre">--lockfile-only</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">client/go/go.mod</span></code>: <code class="docutils literal notranslate"><span class="pre">bazel</span> <span class="pre">run</span> <span class="pre">&#64;rules_go//go</span> <span class="pre">--</span> <span class="pre">-C</span> <span class="pre">$PWD/client/go</span> <span class="pre">mod</span> <span class="pre">tidy</span> <span class="pre">-e</span></code>. The
+generated packages are not in the directory, and <code class="docutils literal notranslate"><span class="pre">-e</span></code> passes over them.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tools/build/go/go.mod</span></code>, the Go tools the build runs:
+<code class="docutils literal notranslate"><span class="pre">bazel</span> <span class="pre">run</span> <span class="pre">&#64;rules_go//go</span> <span class="pre">--</span> <span class="pre">-C</span> <span class="pre">$PWD/tools/build/go</span> <span class="pre">mod</span> <span class="pre">tidy</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">client/rust/Cargo.toml</span></code>, <code class="docutils literal notranslate"><span class="pre">client/rust/conformance/Cargo.toml</span></code> or
+<code class="docutils literal notranslate"><span class="pre">tools/build/rust/Cargo.toml</span></code>: <code class="docutils literal notranslate"><span class="pre">CARGO_BAZEL_REPIN=1</span> <span class="pre">bazel</span> <span class="pre">fetch</span> <span class="pre">&#64;crates//...</span></code></p></li>
 </ul>
+<p>Bazel reads the Go modules from <code class="docutils literal notranslate"><span class="pre">go.work</span></code> at the repository root, which names both.</p>
 <p>A C# target depends on a NuGet package through its lowercase name, such as
 <code class="docutils literal notranslate"><span class="pre">&#64;paket.main//google.protobuf</span></code>. The target framework of the target selects the package’s assets
 and dependencies.</p>
 </section>
-<section id="c-ides">
-<h2>C# IDEs<a class="headerlink" href="#c-ides" title="Link to this heading">#</a></h2>
-<p>The repository root has a solution file, <code class="docutils literal notranslate"><span class="pre">kRPC.sln</span></code>, for Visual Studio, Rider or a similar IDE.
-It needs some generated C# sources, which this command builds:</p>
+<section id="the-c-solution">
+<h2>The C# Solution<a class="headerlink" href="#the-c-solution" title="Link to this heading">#</a></h2>
+<p>The repository root has a solution file, <code class="docutils literal notranslate"><span class="pre">KRPC.sln</span></code>, for Visual Studio, Rider or a similar IDE.
+It needs some generated C# sources and the stub KSP assemblies, which this command builds:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>bazel<span class="w"> </span>build<span class="w"> </span>//:csproj
 </pre></div>
 </div>
-<p>Each <a class="reference external" href="https://github.com/krpc/krpc/releases">release</a> also has a
-<code class="docutils literal notranslate"><span class="pre">krpc-genfiles-&lt;version&gt;.zip</span></code> holding these files. Extract it over the source tree to use the
-solution without Bazel.</p>
+<p>Then build the solution with the <a class="reference external" href="https://dotnet.microsoft.com/download">.NET SDK</a>, version 10:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dotnet<span class="w"> </span>build<span class="w"> </span>KRPC.sln<span class="w"> </span>-c<span class="w"> </span>Debug<span class="w"> </span>-warnaserror
+</pre></div>
+</div>
+<p>The projects find the Bazel outputs through <code class="docutils literal notranslate"><span class="pre">bazel-bin</span></code> and <code class="docutils literal notranslate"><span class="pre">bazel-krpc</span></code>, the links Bazel
+creates in the repository root. The second is named for the checkout’s folder. For a checkout in
+another folder, such as <code class="docutils literal notranslate"><span class="pre">krpc-fork</span></code>, point the projects at its link in
+<code class="docutils literal notranslate"><span class="pre">tools/build/msbuild/bazeldirs.props.user</span></code>:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;Project&gt;</span>
+<span class="w">  </span><span class="nt">&lt;PropertyGroup&gt;</span>
+<span class="w">    </span><span class="nt">&lt;bazel-external&gt;</span>$(SolutionDir)bazel-krpc-fork\external<span class="nt">&lt;/bazel-external&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/PropertyGroup&gt;</span>
+<span class="nt">&lt;/Project&gt;</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">.csproj</span></code> files list their C# sources, and the Bazel build finds them with a glob. A new
+source file goes in its project’s <code class="docutils literal notranslate"><span class="pre">.csproj</span></code>, and <code class="docutils literal notranslate"><span class="pre">bazel</span> <span class="pre">test</span> <span class="pre">//:csproj-test</span></code> checks the lists.</p>
 </section>
 <section id="docker">
 <h2>Docker<a class="headerlink" href="#docker" title="Link to this heading">#</a></h2>
@@ -800,11 +841,12 @@ bazel<span class="w"> </span><span class="nb">test</span><span class="w"> </span
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#requirements">Requirements</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#windows">Windows</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#macos">macOS</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#building">Building</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dependencies">Dependencies</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c-ides">C# IDEs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-c-solution">The C# Solution</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#docker">Docker</a></li>
 </ul>
   </nav></div>

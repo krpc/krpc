@@ -15,10 +15,29 @@ passes the local socket tests on .NET 10, so the client has no separate ``net10.
 The tests run on .NET 10, and none run on .NET Framework or Mono.
 
 * A service is an extension method of ``IConnection``. Stubs use only that interface.
+* A service named as a member of ``Connection`` that takes no arguments, such as ``Dispose``,
+  takes a trailing ``_``, as ``conn.Dispose_ ()``. So does a type named as a class the stubs
+  declare beside it, such as ``Service``. ``FunctionCompiler`` maps an escaped name back to the
+  server's.
 * Constructing a service registers its exception types on that connection. ``Connection`` registers
   the ``KRPC`` ones itself. Types with a ``System`` equivalent are a table in ``GetException``,
   which adds no public member to ``IConnection``. The argument exceptions also take their arguments
   in different orders.
+
+Class Hierarchies
+-----------------
+
+A generated class derives from its base class. A class with static methods declares its ``Bind``
+and ``Bound`` with ``new`` where a base has them too, as C# warns of a member that hides one
+unmarked.
+
+Each generated class carries ``[KRPCClass]``, with its names and its service and class ids. The
+decoder finds the classes by the attribute, in the assemblies that reference ``KRPC.Client``, so
+an object is of its own class. A lookup after an assembly loads, or for a pair of ids with no
+class, scans the assemblies loaded since the last scan, so generated code loaded later is found
+too. It records a pair still without a class, and scans again only once another assembly loads.
+With two copies of the generated code loaded, it takes the copy that derives from the declared
+class.
 
 Streams from Expressions
 ------------------------
@@ -34,7 +53,7 @@ Streams from Expressions
 A C# type cannot say that a reference-typed parameter, or a reference-typed position inside a
 collection, is nullable. The stubs name each in a ``TypeSpec``, and the encoder throws
 ``ArgumentNullException`` for a null where the spec says the position cannot hold one. ``GetCall``
-reads the spec from ``RPCAttribute.Types``, the service's generated ``TypeSpecs`` class. A compiled
+reads the spec from ``RPCAttribute.Types``, the service's generated ``_TypeSpecs`` class. A compiled
 lambda holding a reference inside a collection or tuple asks the server for its return type.
 
 Connections carried by the lambda's objects, its services, a static method's argument and a
@@ -49,9 +68,18 @@ must be read or called on the lambda's parameter. A member of a service and a st
 lambda with no parameter, such as ``() => connection.SpaceCenter ().UT``, and a member of an object
 is an error there.
 
-A setter is named by its property, as ``GetSetCallTemplate<Engine> (nameof (Engine.Throttle))``.
-An expression tree cannot assign, and cannot read a property with no getter, such as
-``Part.Glow``. The stub's property carries the setter's procedure in an ``RPCSetterAttribute``.
+An expression tree cannot assign, so a setter is named by a read of its property, as
+``GetSetCallTemplate ((Engine x) => x.Throttle)``. ``GetSetCall (() => engine.Throttle, 0.5f)``
+and ``AddSetStream (() => control.Throttle, 0.5f)`` take the value as a second argument. They are
+named apart from ``GetCall`` and ``AddStream``, which would otherwise differ only by the value.
+The stub's property carries the setter's procedure in an ``RPCSetterAttribute``, with the
+service's ``_TypeSpecs`` class for the value's spec.
+
+A lambda cannot read a property with no getter, such as ``Part.Glow``. Each lambda form has a
+``nameof`` twin, checked at run time only: ``GetSetCallTemplate<Part> (nameof (Part.Glow))``,
+``GetSetCall (part, nameof (Part.Glow), true)`` and ``AddSetStream`` for a setter, and
+``AddStream<double> (flight, nameof (Flight.MeanAltitude))``, ``AddEvent`` and ``GetCall`` for a
+getter.
 
 Ownership
 ---------
@@ -135,8 +163,9 @@ Mapping the Spec to C#
    * - Server error with no mapped type
      - ``ServerException``, the base of each exception class a service declares
    * - Server exception with a mapped type
-     - The .NET exception itself, from the table in ``lang/csharp.py`` in ``krpctools``. The stubs
-       generate no class for it, and register a function that creates it
+     - A generated class deriving the .NET exception, from the table in ``lang/csharp.py`` in
+       ``krpctools``. ``System.IndexOutOfRangeException`` is sealed, so the client throws it
+       with no class of its own
    * - Nullable value
      - ``T?`` for a value type, and a reference type holds null. A generated ``TypeSpec`` names the position
    * - Holding a condition

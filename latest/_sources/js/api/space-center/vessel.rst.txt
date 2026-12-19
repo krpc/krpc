@@ -213,6 +213,14 @@ Vessel
       :rtype: :class:`SpaceCenter.Comms`
       :Game Scenes: Flight
 
+   .. method:: getSpaceObject()
+
+      The asteroid or comet data, or ``null`` if the vessel is not a space object.
+
+      :Property: Read-only, cannot be set
+      :rtype: :class:`SpaceCenter.SpaceObject` or ``null``
+   
+
    .. method:: getAutoPilot()
 
       An :meth:`SpaceCenter.Vessel.getAutoPilot` object, that can be used to perform
@@ -324,6 +332,8 @@ Vessel
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. method:: getDeltaV()
 
       Total delta-v for the vessel in the current situation, in :math:`\mathrm{m/s}`.
@@ -332,6 +342,7 @@ Vessel
       :rtype: ``number``
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note:: Requires the stock delta-v display to be ready. Units are meters per second.
 
@@ -343,6 +354,8 @@ Vessel
       :rtype: ``number``
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. method:: getSeaLevelDeltaV()
 
       Total sea-level delta-v for the vessel, in :math:`\mathrm{m/s}`.
@@ -351,6 +364,8 @@ Vessel
       :rtype: ``number``
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. method:: getBurnTime()
 
       Total burn time for the vessel, in seconds.
@@ -358,6 +373,8 @@ Vessel
       :Property: Read-only, cannot be set
       :rtype: ``number``
       :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
 
    .. method:: getParts()
 
@@ -1305,6 +1322,7 @@ Vessel
       :rtype: :class:`SpaceCenter.Vessel`
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 

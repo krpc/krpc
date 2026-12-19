@@ -1,0 +1,271 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: spacecenter
+   :no-index:
+
+Resources
+=========
+
+
+.. go:type:: Resources
+
+   Represents the collection of resources stored in a vessel, stage or part.
+   Created by calling :go:meth:`~spacecenter.Vessel.Resources`,
+   :go:meth:`~spacecenter.Stage.Resources`, :go:meth:`~spacecenter.EditorVessel.Resources`
+   or :go:meth:`~spacecenter.Part.Resources`.
+
+   .. go:method:: All(ctx context.Context) ([]Resource, error)
+
+      All the individual resources that can be stored.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Resource``
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+   .. go:method:: WithResource(ctx context.Context, name string) ([]Resource, error)
+
+      All the individual resources with the given name that can be stored.
+
+      :param name:
+      :rtype: ``[]Resource``
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+   .. go:method:: Names(ctx context.Context) ([]string, error)
+
+      A list of resource names that can be stored.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]string``
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+   .. go:method:: HasResource(ctx context.Context, name string) (bool, error)
+
+      Check whether the named resource can be stored.
+
+      :param name: The name of the resource.
+      :rtype: ``bool``
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+   .. go:method:: Amount(ctx context.Context, name string) (float32, error)
+
+      Returns the amount of a resource that is currently stored.
+
+      :param name: The name of the resource.
+      :rtype: ``float32``
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+   .. go:method:: Max(ctx context.Context, name string) (float32, error)
+
+      Returns the amount of a resource that can be stored.
+
+      :param name: The name of the resource.
+      :rtype: ``float32``
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+
+
+   .. go:method:: Enabled(ctx context.Context) (bool, error)
+                  SetEnabled(ctx context.Context, value bool) error
+
+      Whether use of all the resources are enabled.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+
+      .. note::
+
+         This is ``true`` if all of the resources are enabled.
+         If any of the resources are not enabled, this is ``false``.
+
+
+.. go:func:: ResourcesDensity(ctx context.Context, conn *krpc.Connection, name string) (float32, error)
+
+   Returns the density of a resource, in :math:`\mathrm{kg/l}`.
+
+   :param name: The name of the resource.
+   :rtype: ``float32``
+   :Game Scenes: Flight, Editor Vab, Editor Sph
+
+
+
+
+
+
+.. go:func:: ResourcesFlowMode(ctx context.Context, conn *krpc.Connection, name string) (ResourceFlowMode, error)
+
+   Returns the flow mode of a resource.
+
+   :param name: The name of the resource.
+   :rtype: :go:type:`~spacecenter.ResourceFlowMode`
+   :Game Scenes: Flight, Editor Vab, Editor Sph
+
+
+
+
+
+
+
+.. go:type:: Resource
+
+   An individual resource stored within a part.
+   Created using methods in the :go:type:`~spacecenter.Resources` class.
+
+   .. go:method:: Name(ctx context.Context) (string, error)
+
+      The name of the resource.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``string``
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+   .. go:method:: Part(ctx context.Context) (Part, error)
+
+      The part containing the resource.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.Part`
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+   .. go:method:: Amount(ctx context.Context) (float32, error)
+
+      The amount of the resource that is currently stored in the part.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+   .. go:method:: Max(ctx context.Context) (float32, error)
+
+      The total amount of the resource that can be stored in the part.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+   .. go:method:: Density(ctx context.Context) (float32, error)
+
+      The density of the resource, in :math:`\mathrm{kg/l}`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+   .. go:method:: FlowMode(ctx context.Context) (ResourceFlowMode, error)
+
+      The flow mode of the resource.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.ResourceFlowMode`
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+   .. go:method:: Enabled(ctx context.Context) (bool, error)
+                  SetEnabled(ctx context.Context, value bool) error
+
+      Whether use of this resource is enabled.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight, Editor Vab, Editor Sph
+
+
+
+.. go:type:: ResourceTransfer
+
+   Transfer resources between parts.
+
+
+   .. go:method:: Cancel(ctx context.Context) error
+
+      Cancel the transfer. No more of the resource is moved and
+      :go:meth:`~spacecenter.ResourceTransfer.Complete` becomes true.
+
+   
+
+   .. go:method:: Remove(ctx context.Context) error
+
+      Remove the transfer, releasing the memory the server holds for it. The
+      transfer is canceled if it has not finished.
+
+   
+
+      .. note::
+
+         Any further use of this object throws an exception. A transfer that is left is
+         held until the parts it runs between are gone, the flight it runs in is left,
+         or the client that started it disconnects, whichever comes first; the first of
+         those may be the rest of the flight away.
+
+   .. go:method:: Amount(ctx context.Context) (float32, error)
+
+      The amount of the resource that has been transferred.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: Complete(ctx context.Context) (bool, error)
+
+      Whether the transfer has completed. Also becomes true if the transfer is
+      canceled by calling :go:meth:`~spacecenter.ResourceTransfer.Cancel`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+
+.. go:func:: ResourceTransferStart(ctx context.Context, conn *krpc.Connection, fromPart Part, toPart Part, resource string, maxAmount float32) (ResourceTransfer, error)
+
+   Start transferring a resource transfer between a pair of parts. The transfer will move
+   at most *maxAmount* units of the resource, depending on how much of
+   the resource is available in the source part and how much storage is available in the
+   destination part.
+   Use :go:meth:`~spacecenter.ResourceTransfer.Complete` to check if the transfer is complete.
+   Use :go:meth:`~spacecenter.ResourceTransfer.Amount` to see how much of the resource has been transferred.
+
+   :param fromPart: The part to transfer to.
+   :param toPart: The part to transfer from.
+   :param resource: The name of the resource to transfer.
+   :param maxAmount: The maximum amount of resource to transfer.
+   :rtype: :go:type:`~spacecenter.ResourceTransfer`
+   
+
+   .. note::
+
+      Use :go:meth:`~spacecenter.ResourceTransfer.Cancel` to stop the transfer before it finishes; a canceled
+      transfer is marked as complete. Use :go:meth:`~spacecenter.ResourceTransfer.Remove` to release the memory
+      the server holds for a transfer that is done with. A transfer is stopped and
+      removed if the client that started it disconnects, or if the flight it runs in
+      is left.
+
+
+
+
+
+
+.. go:type:: ResourceFlowMode int32
+
+   The way in which a resource flows between parts. See :go:func:`~spacecenter.ResourcesFlowMode`.
+
+
+.. go:const:: ResourceFlowModeVessel
+
+   The resource flows to any part in the vessel. For example, electric charge.
+
+
+.. go:const:: ResourceFlowModeStage
+
+   The resource flows from parts in the first stage, followed by the second,
+   and so on. For example, mono-propellant.
+
+
+.. go:const:: ResourceFlowModeAdjacent
+
+   The resource flows between adjacent parts within the vessel. For example,
+   liquid fuel or oxidizer.
+
+
+.. go:const:: ResourceFlowModeNone
+
+   The resource does not flow. For example, solid fuel.

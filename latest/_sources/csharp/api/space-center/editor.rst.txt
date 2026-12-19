@@ -43,6 +43,8 @@ Editor
 
       :Game Scenes: Editor Vab, Editor Sph
 
+      :Multi-Tick: May take more than one game update to complete.
+      :Streamable: No
 
       .. note::
 
@@ -63,6 +65,8 @@ Editor
 
       :Game Scenes: Editor Vab, Editor Sph
 
+      :Multi-Tick: May take more than one game update to complete.
+      :Streamable: No
 
       .. note::
 

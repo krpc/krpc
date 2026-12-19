@@ -1,0 +1,20 @@
+.. default-domain:: cpp
+.. highlight:: cpp
+.. namespace:: krpc::services::UI
+
+Canvas
+======
+
+
+.. class:: Canvas
+
+   A canvas for user interface elements. See :func:`stock_canvas` and :func:`add_canvas`.
+
+   | Base class: :class:`Container`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Container`: :func:`add_panel <Container::add_panel>`, :func:`add_text <Container::add_text>`, :func:`add_input_field <Container::add_input_field>`, :func:`add_button <Container::add_button>`, :func:`add_toggle <Container::add_toggle>`, :func:`add_toggle_group <Container::add_toggle_group>`, :func:`add_slider <Container::add_slider>`, :func:`add_dropdown <Container::add_dropdown>`, :func:`add_image <Container::add_image>`, :func:`add_scroll_view <Container::add_scroll_view>`
+      * From :class:`Object`: :func:`rect_transform <Object::rect_transform>`, :func:`layout_element <Object::layout_element>`, :func:`visible <Object::visible>`, :func:`set_visible <Object::set_visible>`, :func:`remove <Object::remove>`

@@ -1,0 +1,36 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::ui
+
+Input Control
+=============
+
+
+.. rust:struct:: InputControl
+
+   The base class of dropdowns, input fields, sliders and toggles, which hold a value the
+   user can change.
+
+   | Base class: :rust:struct:`~krpc::ui::Control`
+   | Derived classes: :rust:struct:`~krpc::ui::Dropdown`, :rust:struct:`~krpc::ui::InputField`, :rust:struct:`~krpc::ui::Slider`, :rust:struct:`~krpc::ui::Toggle`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::ui::Control`: :rust:fn:`interactable <krpc::ui::Control::interactable>`, :rust:fn:`set_interactable <krpc::ui::Control::set_interactable>`, :rust:fn:`color <krpc::ui::Control::color>`, :rust:fn:`set_color <krpc::ui::Control::set_color>`, :rust:fn:`tooltip <krpc::ui::Control::tooltip>`, :rust:fn:`set_tooltip <krpc::ui::Control::set_tooltip>`
+      * From :rust:struct:`~krpc::ui::Object`: :rust:fn:`rect_transform <krpc::ui::Object::rect_transform>`, :rust:fn:`layout_element <krpc::ui::Object::layout_element>`, :rust:fn:`visible <krpc::ui::Object::visible>`, :rust:fn:`set_visible <krpc::ui::Object::set_visible>`, :rust:fn:`remove <krpc::ui::Object::remove>`
+
+   .. rust:fn:: changed(&self) -> krpc::Result<bool>
+              set_changed(&self, value: bool) -> krpc::Result<()>
+
+      Whether the user has changed the control's value.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         This property is set to true when the user changes the value, and not when a
+         client sets it.
+         A client script should reset the property to false in order to detect subsequent changes.

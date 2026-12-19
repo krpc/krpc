@@ -1,0 +1,324 @@
+.. default-domain:: http
+.. highlight:: json
+
+
+FramedPath
+==========
+
+
+.. _http-Drawing.FramedPath:
+
+.. rubric:: FramedPath
+
+The base class of arcs, circles, lines, polygons and polylines, whose points are positions
+in a reference frame.
+
+| Base class: :ref:`Path <http-Drawing.Path>`
+| Derived classes: :ref:`Arc <http-Drawing.Arc>`, :ref:`Circle <http-Drawing.Circle>`, :ref:`Line <http-Drawing.Line>`, :ref:`Polygon <http-Drawing.Polygon>`, :ref:`Polyline <http-Drawing.Polyline>`
+
+A ``FramedPath`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
+
+
+.. http:get:: /drawing/framed-path/(id)/reference-frame
+
+   The reference frame for the positions of the object.
+
+
+   :param id: The identifier of the :ref:`FramedPath <http-Drawing.FramedPath>` object.
+
+   :resjson SpaceCenter.ReferenceFrame value:
+
+.. http:put:: /drawing/framed-path/(id)/reference-frame
+
+   The reference frame for the positions of the object.
+
+
+   :param id: The identifier of the :ref:`FramedPath <http-Drawing.FramedPath>` object.
+
+   :reqjson SpaceCenter.ReferenceFrame value: The new value.
+
+
+
+
+.. http:get:: /drawing/framed-path/(id)/visible
+
+   Whether the object is visible.
+
+   Inherited from :ref:`Drawable <http-Drawing.Drawable>`.
+
+
+   :param id: The identifier of the :ref:`FramedPath <http-Drawing.FramedPath>` object.
+
+   :resjson bool value:
+
+.. http:put:: /drawing/framed-path/(id)/visible
+
+   Whether the object is visible.
+
+   Inherited from :ref:`Drawable <http-Drawing.Drawable>`.
+
+
+   :param id: The identifier of the :ref:`FramedPath <http-Drawing.FramedPath>` object.
+
+   :reqjson bool value: The new value.
+
+
+
+
+.. http:get:: /drawing/framed-path/(id)/color
+
+   The color of the object.
+
+   Inherited from :ref:`Drawable <http-Drawing.Drawable>`.
+
+   .. note::
+
+      For a path drawn with more than one color, this is the color at its start.
+
+
+   :param id: The identifier of the :ref:`FramedPath <http-Drawing.FramedPath>` object.
+
+   :resjson StdLib.ColorRGB value:
+
+.. http:put:: /drawing/framed-path/(id)/color
+
+   The color of the object.
+
+   Inherited from :ref:`Drawable <http-Drawing.Drawable>`.
+
+   .. note::
+
+      For a path drawn with more than one color, this is the color at its start.
+
+
+   :param id: The identifier of the :ref:`FramedPath <http-Drawing.FramedPath>` object.
+
+   :reqjson StdLib.ColorRGB value: The new value.
+
+
+
+
+.. http:get:: /drawing/framed-path/(id)/colors
+
+   The colors of the path, blended evenly from its start to its end.
+
+   Inherited from :ref:`Path <http-Drawing.Path>`.
+
+   .. note::
+
+      Throws an exception if the list is empty or holds more than 8 colors.
+
+
+   :param id: The identifier of the :ref:`FramedPath <http-Drawing.FramedPath>` object.
+
+   :resjson list<StdLib.ColorRGB> value:
+
+.. http:put:: /drawing/framed-path/(id)/colors
+
+   The colors of the path, blended evenly from its start to its end.
+
+   Inherited from :ref:`Path <http-Drawing.Path>`.
+
+   .. note::
+
+      Throws an exception if the list is empty or holds more than 8 colors.
+
+
+   :param id: The identifier of the :ref:`FramedPath <http-Drawing.FramedPath>` object.
+
+   :reqjson list<StdLib.ColorRGB> value: The new value.
+
+
+
+
+.. http:get:: /drawing/framed-path/(id)/thickness
+
+   The thickness of the path.
+
+   Inherited from :ref:`Path <http-Drawing.Path>`.
+
+
+   :param id: The identifier of the :ref:`FramedPath <http-Drawing.FramedPath>` object.
+
+   :resjson float value:
+
+.. http:put:: /drawing/framed-path/(id)/thickness
+
+   The thickness of the path.
+
+   Inherited from :ref:`Path <http-Drawing.Path>`.
+
+
+   :param id: The identifier of the :ref:`FramedPath <http-Drawing.FramedPath>` object.
+
+   :reqjson float value: The new value.
+
+
+
+
+.. http:get:: /drawing/framed-path/(id)/start-arrow
+
+   Whether an arrow head is drawn at the start.
+
+   Inherited from :ref:`Path <http-Drawing.Path>`.
+
+
+   :param id: The identifier of the :ref:`FramedPath <http-Drawing.FramedPath>` object.
+
+   :resjson bool value:
+
+.. http:put:: /drawing/framed-path/(id)/start-arrow
+
+   Whether an arrow head is drawn at the start.
+
+   Inherited from :ref:`Path <http-Drawing.Path>`.
+
+
+   :param id: The identifier of the :ref:`FramedPath <http-Drawing.FramedPath>` object.
+
+   :reqjson bool value: The new value.
+
+
+
+
+.. http:get:: /drawing/framed-path/(id)/end-arrow
+
+   Whether an arrow head is drawn at the end.
+
+   Inherited from :ref:`Path <http-Drawing.Path>`.
+
+
+   :param id: The identifier of the :ref:`FramedPath <http-Drawing.FramedPath>` object.
+
+   :resjson bool value:
+
+.. http:put:: /drawing/framed-path/(id)/end-arrow
+
+   Whether an arrow head is drawn at the end.
+
+   Inherited from :ref:`Path <http-Drawing.Path>`.
+
+
+   :param id: The identifier of the :ref:`FramedPath <http-Drawing.FramedPath>` object.
+
+   :reqjson bool value: The new value.
+
+
+
+
+.. http:get:: /drawing/framed-path/(id)/arrow-size
+
+   The size of the arrow heads, relative to the thickness.
+
+   Inherited from :ref:`Path <http-Drawing.Path>`.
+
+
+   :param id: The identifier of the :ref:`FramedPath <http-Drawing.FramedPath>` object.
+
+   :resjson float value:
+
+.. http:put:: /drawing/framed-path/(id)/arrow-size
+
+   The size of the arrow heads, relative to the thickness.
+
+   Inherited from :ref:`Path <http-Drawing.Path>`.
+
+
+   :param id: The identifier of the :ref:`FramedPath <http-Drawing.FramedPath>` object.
+
+   :reqjson float value: The new value.
+
+
+
+
+.. http:get:: /drawing/framed-path/(id)/dashed
+
+   Whether the path is drawn as a dashed line.
+
+   Inherited from :ref:`Path <http-Drawing.Path>`.
+
+
+   :param id: The identifier of the :ref:`FramedPath <http-Drawing.FramedPath>` object.
+
+   :resjson bool value:
+
+.. http:put:: /drawing/framed-path/(id)/dashed
+
+   Whether the path is drawn as a dashed line.
+
+   Inherited from :ref:`Path <http-Drawing.Path>`.
+
+
+   :param id: The identifier of the :ref:`FramedPath <http-Drawing.FramedPath>` object.
+
+   :reqjson bool value: The new value.
+
+
+
+
+.. http:get:: /drawing/framed-path/(id)/label
+
+   The text drawn halfway along the path, facing the camera. Empty for no label.
+
+   Inherited from :ref:`Path <http-Drawing.Path>`.
+
+
+   :param id: The identifier of the :ref:`FramedPath <http-Drawing.FramedPath>` object.
+
+   :resjson string value:
+
+.. http:put:: /drawing/framed-path/(id)/label
+
+   The text drawn halfway along the path, facing the camera. Empty for no label.
+
+   Inherited from :ref:`Path <http-Drawing.Path>`.
+
+
+   :param id: The identifier of the :ref:`FramedPath <http-Drawing.FramedPath>` object.
+
+   :reqjson string value: The new value.
+
+
+
+
+.. http:get:: /drawing/framed-path/(id)/material
+
+   The material used to render the object.
+   Creates the material from a shader with the given name.
+   Throws an exception if the object is a marker, which the game draws with its own
+   material.
+
+   Inherited from :ref:`Drawable <http-Drawing.Drawable>`.
+
+
+   :param id: The identifier of the :ref:`FramedPath <http-Drawing.FramedPath>` object.
+
+   :resjson string value:
+
+.. http:put:: /drawing/framed-path/(id)/material
+
+   The material used to render the object.
+   Creates the material from a shader with the given name.
+   Throws an exception if the object is a marker, which the game draws with its own
+   material.
+
+   Inherited from :ref:`Drawable <http-Drawing.Drawable>`.
+
+
+   :param id: The identifier of the :ref:`FramedPath <http-Drawing.FramedPath>` object.
+
+   :reqjson string value: The new value.
+
+
+
+
+.. http:post:: /drawing/framed-path/(id)/remove
+
+   Remove the object.
+
+   Inherited from :ref:`Drawable <http-Drawing.Drawable>`.
+
+
+   :param id: The identifier of the :ref:`FramedPath <http-Drawing.FramedPath>` object.

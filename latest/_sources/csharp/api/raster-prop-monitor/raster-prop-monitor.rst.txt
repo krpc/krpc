@@ -21,7 +21,7 @@ Service
 
       Whether Raster Prop Monitor is installed.
 
-      :Game Scenes: All
+   
 
    .. function:: Computer Computer(SpaceCenter.Part part)
 
@@ -93,6 +93,8 @@ Service
        * **name** -- The name of the variable, without the ``PERSISTENT_`` prefix.
 
       :Game Scenes: Flight
+
+      :Streamable: No
 
    .. function:: System.Collections.Generic.IList<Monitor> Monitors(SpaceCenter.Vessel vessel)
 

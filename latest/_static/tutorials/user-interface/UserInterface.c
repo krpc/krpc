@@ -48,8 +48,10 @@ int main() {
   // Add a button to set the throttle to maximum, with a tooltip shown while
   // the mouse rests on it
   krpc_UI_Button_t button;
-  krpc_UI_Panel_AddButton(conn, &button, panel, "Full Throttle", true);
-  krpc_UI_Button_set_Tooltip(conn, button, "Set the throttle to maximum");
+  krpc_UI_Panel_AddButton(conn, &button, panel, KRPC_STR("Full Throttle"),
+                          true);
+  krpc_UI_Button_set_Tooltip(conn, button,
+                             KRPC_STR("Set the throttle to maximum"));
   krpc_UI_LayoutElement_t button_element;
   krpc_UI_Button_LayoutElement(conn, &button_element, button);
   krpc_tuple_double_double_t button_size = {-1, 30};
@@ -67,7 +69,7 @@ int main() {
 
   // Add some text displaying the total engine thrust
   krpc_UI_Text_t text;
-  krpc_UI_Panel_AddText(conn, &text, panel, "Thrust: 0 kN", true);
+  krpc_UI_Panel_AddText(conn, &text, panel, KRPC_STR("Thrust: 0 kN"), true);
   krpc_StdLib_ColorRGBA_t color = {1, 1, 1, 1};
   krpc_UI_Text_set_Color(conn, text, &color);
   krpc_UI_Text_set_Size(conn, text, 18);
@@ -104,7 +106,7 @@ int main() {
     char content[32];
     snprintf(content, sizeof(content), "Thrust: %d kN",
              (int)(thrust / 1000));
-    krpc_UI_Text_set_Content(conn, text, content);
+    krpc_UI_Text_set_Content(conn, text, krpc_string_from_cstr(content));
 
     sleep(1);
   }

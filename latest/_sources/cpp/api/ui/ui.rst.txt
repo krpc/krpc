@@ -39,7 +39,7 @@ Service
 
          If you want to add UI elements to KSPs stock UI canvas, use :func:`stock_canvas`.
 
-   .. function:: void message(std::string content, float duration = 1.0f, MessagePosition position = MessagePosition::top_center, StdLib::ColorRGBA color = StdLib::ColorRGBA{1.0f, 0.92f, 0.016f, 1.0f}, float size = 2e+01f)
+   .. function:: void message(std::string content, float duration = 1.0f, MessagePosition position = MessagePosition::top_center, StdLib::ColorRGBA color = StdLib::ColorRGBA{1.0f, 0.92f, 0.016f, 1.0f}, float size = 20.0f)
 
       Display a message on the screen.
 

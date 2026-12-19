@@ -1,0 +1,50 @@
+.. default-domain:: js
+.. highlight:: js
+.. module:: UI
+   :no-index:
+
+Dropdown
+========
+
+
+.. class:: Dropdown
+
+   A control for choosing one of a list of options, which are shown when it is clicked.
+   Added to a :class:`UI.Canvas` or a :class:`UI.Panel`.
+
+   | Base class: :class:`UI.InputControl`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`UI.InputControl`: :meth:`getChanged <UI.InputControl.getChanged>`, :meth:`setChanged <UI.InputControl.setChanged>`
+      * From :class:`UI.Control`: :meth:`getInteractable <UI.Control.getInteractable>`, :meth:`setInteractable <UI.Control.setInteractable>`, :meth:`getColor <UI.Control.getColor>`, :meth:`setColor <UI.Control.setColor>`, :meth:`getTooltip <UI.Control.getTooltip>`, :meth:`setTooltip <UI.Control.setTooltip>`
+      * From :class:`UI.Object`: :meth:`getRectTransform <UI.Object.getRectTransform>`, :meth:`getLayoutElement <UI.Object.getLayoutElement>`, :meth:`getVisible <UI.Object.getVisible>`, :meth:`setVisible <UI.Object.setVisible>`, :meth:`remove <UI.Object.remove>`
+
+   .. method:: getOptions()
+               setOptions(value)
+
+      The options that the dropdown offers.
+
+      :Property: Can be read or written
+      :rtype: ``Array`` of ``string``
+   
+
+      .. note::
+
+         Setting the options resets the selection to the first of them, or to nothing
+         when the list is empty.
+
+   .. method:: getSelectedIndex()
+               setSelectedIndex(value)
+
+      The position in :meth:`UI.Dropdown.getOptions` of the option that is chosen.
+
+      :Property: Can be read or written
+      :rtype: ``number``
+   
+
+      .. note::
+
+         Zero while the dropdown has no options, as there is nothing to choose.

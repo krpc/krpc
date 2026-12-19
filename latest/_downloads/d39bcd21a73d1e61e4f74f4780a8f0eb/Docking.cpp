@@ -41,8 +41,8 @@ int main() {
 
   // Approach the target port along its axis
   std::cout << "Approaching" << std::endl;
-  auto position = port.position_stream(frame);
-  auto velocity = vessel.velocity_stream(frame);
+  auto position = port.position_call(frame).stream();
+  auto velocity = vessel.velocity_call(frame).stream();
   while (port.state() != SpaceCenter::DockingPortState::docking &&
          port.state() != SpaceCenter::DockingPortState::docked) {
     auto [x, y, z] = position();

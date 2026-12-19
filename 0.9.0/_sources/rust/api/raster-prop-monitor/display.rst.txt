@@ -1,0 +1,75 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::raster_prop_monitor
+
+Display
+=======
+
+
+.. rust:struct:: Display
+
+   A screen page that a script draws, and whose button presses it answers. Obtained by
+   calling :rust:fn:`~krpc::raster_prop_monitor::Monitor::display` or :rust:fn:`~krpc::raster_prop_monitor::RasterPropMonitor::display`.
+
+   .. note::
+
+      A monitor shows a display on a page whose handler is ``KRPCDisplay``. kRPC's
+      optional Module Manager patch adds such a page, named ``krpc``, to every monitor.
+      The content is kept while KSP builds the IVA again, but not saved with the game.
+
+   .. rust:fn:: name(&self) -> krpc::Result<Option<String>>
+
+      The name of the display, or ``None`` for a monitor's own display.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: text(&self) -> krpc::Result<String>
+              set_text(&self, value: &str) -> krpc::Result<()>
+
+      The text of the display, in Raster Prop Monitor's page format. It can hold
+      markup, such as ``[#ff0000]`` for a color, and a line can format variables, as
+      in ``{0:F0} m $&$ ALTITUDE``. Raster Prop Monitor updates the variables as
+      it draws.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: image(&self) -> krpc::Result<Option<Vec<u8>>>
+              set_image(&self, value: Option<&[u8]>) -> krpc::Result<()>
+
+      The background image of the display, drawn under the text and scaled to the
+      screen, as a PNG or JPEG image. ``None`` for none.
+      Throws an exception if the image does not decode.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: clear(&self) -> krpc::Result<()>
+
+      Clear the text and the image.
+
+      :Game Scenes: Flight
+
+   .. rust:fn:: shown(&self) -> krpc::Result<bool>
+
+      Whether a monitor shows the display now.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: button_pressed(&self, id: i32) -> krpc::Result<krpc::Event>
+
+      An event that fires when a monitor showing the display has a button pressed.
+      The event lasts until it is removed.
+
+      :param id: The button's index in :rust:fn:`~krpc::raster_prop_monitor::Monitor::buttons`.
+      :Game Scenes: Flight
+
+   .. rust:fn:: button_released(&self, id: i32) -> krpc::Result<krpc::Event>
+
+      An event that fires when a monitor showing the display has a button released.
+      The event lasts until it is removed.
+
+      :param id: The button's index in :rust:fn:`~krpc::raster_prop_monitor::Monitor::buttons`.
+      :Game Scenes: Flight

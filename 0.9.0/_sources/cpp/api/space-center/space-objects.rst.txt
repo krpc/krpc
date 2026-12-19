@@ -1,0 +1,159 @@
+.. default-domain:: cpp
+.. highlight:: cpp
+.. namespace:: krpc::services::SpaceCenter
+
+Space Objects
+=============
+
+The following example tracks every asteroid and comet that the tracking station is not yet
+tracking:
+
+.. literalinclude:: /scripts/api/space-center/SpaceObjectsExample.cpp
+
+
+.. class:: SpaceObject
+
+   An asteroid or comet, and its tracking by the tracking station.
+   Obtained by calling :func:`Vessel::space_object`.
+
+   .. function:: Vessel vessel()
+
+      The vessel.
+
+   
+
+   .. function:: SpaceObjectKind kind()
+
+      Whether the space object is an asteroid or a comet.
+
+   
+
+   .. function:: SpaceObjectSizeClass size_class()
+
+      The size class.
+
+   
+
+   .. function:: std::optional<std::string> comet_type()
+
+      The comet's orbit type, e.g. ``"short"``, or ``NULL`` for an asteroid.
+
+   
+
+   .. function:: bool tracked()
+
+      Whether the tracking station is tracking the space object.
+
+   
+
+      .. note::
+
+         The members of :class:`Vessel`, such as its orbit, give the space object's
+         state while it is untracked too.
+
+   .. function:: void start_tracking()
+
+      Starts tracking the space object.
+
+
+   
+
+      .. note::
+
+         Throws an exception if the tracking station cannot yet track space objects.
+
+   .. function:: void stop_tracking()
+
+      Stops tracking the space object.
+
+
+   
+
+      .. note::
+
+         The space object is lost after :func:`SpaceObject::time_to_signal_loss`. Does nothing if
+         the space object is not tracked.
+
+   .. function:: double signal_strength()
+
+      The tracking station's signal strength, between 0 and 1.
+
+   
+
+   .. function:: double time_to_signal_loss()
+
+      The time until an untracked space object is lost, in seconds, or ``NaN`` while it
+      is tracked.
+
+   
+
+
+
+.. namespace:: krpc::services::SpaceCenter
+.. enum-struct:: SpaceObjectKind
+
+   The kind of a space object.
+   See :func:`SpaceObject::kind`.
+
+
+   .. enumerator:: asteroid
+
+      An asteroid.
+
+
+   .. enumerator:: comet
+
+      A comet.
+
+
+
+.. namespace:: krpc::services::SpaceCenter
+.. enum-struct:: SpaceObjectSizeClass
+
+   The size class of an asteroid or comet, from A for the smallest to I for the largest.
+   See :func:`SpaceObject::size_class`.
+
+
+   .. enumerator:: a
+
+      Class A, the smallest.
+
+
+   .. enumerator:: b
+
+      Class B.
+
+
+   .. enumerator:: c
+
+      Class C.
+
+
+   .. enumerator:: d
+
+      Class D.
+
+
+   .. enumerator:: e
+
+      Class E.
+
+
+   .. enumerator:: f
+
+      Class F.
+
+
+   .. enumerator:: g
+
+      Class G.
+
+
+   .. enumerator:: h
+
+      Class H.
+
+
+   .. enumerator:: i
+
+      Class I, the largest.

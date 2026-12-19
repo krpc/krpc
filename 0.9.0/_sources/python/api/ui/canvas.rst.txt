@@ -1,0 +1,20 @@
+.. default-domain:: py
+.. highlight:: py
+.. currentmodule:: UI
+
+Canvas
+======
+
+
+.. class:: Canvas
+
+   A canvas for user interface elements. See :attr:`stock_canvas` and :meth:`add_canvas`.
+
+   | Base class: :class:`Container`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Container`: :meth:`~Container.add_panel`, :meth:`~Container.add_text`, :meth:`~Container.add_input_field`, :meth:`~Container.add_button`, :meth:`~Container.add_toggle`, :meth:`~Container.add_toggle_group`, :meth:`~Container.add_slider`, :meth:`~Container.add_dropdown`, :meth:`~Container.add_image`, :meth:`~Container.add_scroll_view`
+      * From :class:`Object`: :attr:`~Object.rect_transform`, :attr:`~Object.layout_element`, :attr:`~Object.visible`, :meth:`~Object.remove`

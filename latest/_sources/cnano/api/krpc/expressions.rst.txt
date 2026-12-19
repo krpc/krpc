@@ -126,7 +126,7 @@ assembled and run.
 
    
 
-   .. function:: krpc_error_t krpc_KRPC_Expression_ConstantString(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, const char * value)
+   .. function:: krpc_error_t krpc_KRPC_Expression_ConstantString(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, krpc_string_t value)
 
       A constant value of string type.
 
@@ -146,7 +146,7 @@ assembled and run.
 
    
 
-   .. function:: krpc_error_t krpc_KRPC_Expression_ConstantEnum(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, const char * service, const char * name, int32_t value)
+   .. function:: krpc_error_t krpc_KRPC_Expression_ConstantEnum(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, krpc_string_t service, krpc_string_t name, int32_t value)
 
       A constant value of an enumeration a service defines.
 
@@ -540,9 +540,28 @@ assembled and run.
 
       .. note::
 
-         A tuple or collection is cast element by element.
+         A tuple or collection is cast element by element, and each object in it to its own
+         class or a base class. A single object cast to a class derived from its class throws
+         an exception when the function runs, unless it is an object of that class or of a class
+         derived from it.
 
-   .. function:: krpc_error_t krpc_KRPC_Expression_Parameter(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, const char * name, krpc_KRPC_Type_t type)
+   .. function:: krpc_error_t krpc_KRPC_Expression_IsInstance(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, krpc_KRPC_Expression_t value, krpc_KRPC_Type_t type)
+
+      Whether a value is an object of a class, or of a class derived from it.
+
+      :Parameters:
+
+       * **value** -- The value.
+       * **type** -- The class.
+
+   
+
+      .. note::
+
+         A null value is not. Throws an exception if the value is not an object, or if no object
+         of its class can be an object of the given class.
+
+   .. function:: krpc_error_t krpc_KRPC_Expression_Parameter(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, krpc_string_t name, krpc_KRPC_Type_t type)
 
       A named parameter of a function.
 
@@ -615,7 +634,7 @@ assembled and run.
          The value of the block is that of its last statement. The variables are in scope
          for the statements of the block, including within nested functions.
 
-   .. function:: krpc_error_t krpc_KRPC_Expression_Variable(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, const char * name, krpc_KRPC_Type_t type)
+   .. function:: krpc_error_t krpc_KRPC_Expression_Variable(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, krpc_string_t name, krpc_KRPC_Type_t type)
 
       A local variable, declared by :func:`krpc_KRPC_Expression_BlockWithVariables`.
 
@@ -627,7 +646,7 @@ assembled and run.
       :returns: A local variable.
    
 
-   .. function:: krpc_error_t krpc_KRPC_Expression_StateVariable(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, const char * name, krpc_KRPC_Expression_t initialValue)
+   .. function:: krpc_error_t krpc_KRPC_Expression_StateVariable(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, krpc_string_t name, krpc_KRPC_Expression_t initialValue)
 
       A variable that keeps its value between evaluations of a function.
 
@@ -638,6 +657,7 @@ assembled and run.
 
       :returns: A state variable.
    
+      :Streamable: No
 
       .. note::
 
@@ -790,7 +810,38 @@ assembled and run.
 
    
 
-   .. function:: krpc_error_t krpc_KRPC_Expression_Throw(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, const char * service, const char * name, krpc_KRPC_Expression_t message)
+   .. function:: krpc_error_t krpc_KRPC_Expression_WaitTicks(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, krpc_KRPC_Expression_t ticks)
+
+      A statement that waits for the given number of ticks.
+
+      :Parameters:
+
+       * **ticks** -- The number of ticks, an integer.
+
+   
+
+      .. note::
+
+         A paused update does not count. Throws an exception if the number of ticks is
+         negative.
+
+   .. function:: krpc_error_t krpc_KRPC_Expression_WaitUntil(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, krpc_KRPC_Expression_t condition, krpc_KRPC_Expression_t timeoutTicks)
+
+      A statement that waits until a condition holds.
+
+      :Parameters:
+
+       * **condition** -- The boolean condition, evaluated at once and then in each update. It cannot itself wait.
+       * **timeoutTicks** -- The number of ticks to wait before failing, an integer, or 0 for no timeout.
+
+   
+
+      .. note::
+
+         The timeout is evaluated once, when the wait starts. Throws an exception if the
+         condition has not held within the timeout.
+
+   .. function:: krpc_error_t krpc_KRPC_Expression_Throw(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, krpc_string_t service, krpc_string_t name, krpc_KRPC_Expression_t message)
 
       A throw statement, which raises the named exception.
 
@@ -826,7 +877,7 @@ assembled and run.
          Raises the exception as :func:`krpc_KRPC_Expression_Throw` does. Throws an exception if the
          service does not declare it.
 
-   .. function:: krpc_error_t krpc_KRPC_Expression_TryCatch(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, krpc_KRPC_Expression_t body, const char * service, const char * name, krpc_KRPC_Expression_t message, krpc_KRPC_Expression_t handler)
+   .. function:: krpc_error_t krpc_KRPC_Expression_TryCatch(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, krpc_KRPC_Expression_t body, krpc_string_t service, krpc_string_t name, krpc_KRPC_Expression_t message, krpc_KRPC_Expression_t handler)
 
       A try-catch statement that handles the named exception.
 
@@ -1161,7 +1212,7 @@ assembled and run.
          dictionary a key. Throws an exception if the index is out of range or the key is
          missing, and for a tuple when the expression is created.
 
-   .. function:: krpc_error_t krpc_KRPC_Expression_GetField(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, krpc_KRPC_Expression_t arg, const char * name)
+   .. function:: krpc_error_t krpc_KRPC_Expression_GetField(krpc_connection_t connection, krpc_KRPC_Expression_t * returnValue, krpc_KRPC_Expression_t arg, krpc_string_t name)
 
       The value of a field of a structure. Throws an exception if the value is not a
       structure, or has no field of the given name.
@@ -1933,7 +1984,7 @@ assembled and run.
 
    
 
-   .. function:: krpc_error_t krpc_KRPC_Type_ClassType(krpc_connection_t connection, krpc_KRPC_Type_t * returnValue, const char * service, const char * name)
+   .. function:: krpc_error_t krpc_KRPC_Type_ClassType(krpc_connection_t connection, krpc_KRPC_Type_t * returnValue, krpc_string_t service, krpc_string_t name)
 
       The type of a class defined by a service.
 
@@ -1944,7 +1995,7 @@ assembled and run.
 
    
 
-   .. function:: krpc_error_t krpc_KRPC_Type_EnumerationType(krpc_connection_t connection, krpc_KRPC_Type_t * returnValue, const char * service, const char * name)
+   .. function:: krpc_error_t krpc_KRPC_Type_EnumerationType(krpc_connection_t connection, krpc_KRPC_Type_t * returnValue, krpc_string_t service, krpc_string_t name)
 
       The type of an enumeration defined by a service.
 
@@ -1955,7 +2006,7 @@ assembled and run.
 
    
 
-   .. function:: krpc_error_t krpc_KRPC_Type_StructType(krpc_connection_t connection, krpc_KRPC_Type_t * returnValue, const char * service, const char * name)
+   .. function:: krpc_error_t krpc_KRPC_Type_StructType(krpc_connection_t connection, krpc_KRPC_Type_t * returnValue, krpc_string_t service, krpc_string_t name)
 
       The type of a structure defined by a service.
 
@@ -2057,13 +2108,13 @@ assembled and run.
 
    
 
-   .. function:: krpc_error_t krpc_KRPC_Type_Service(krpc_connection_t connection, char * * returnValue, krpc_KRPC_Type_t instance)
+   .. function:: krpc_error_t krpc_KRPC_Type_Service(krpc_connection_t connection, krpc_string_t * returnValue, krpc_KRPC_Type_t instance)
 
       The service a class, enumeration or structure type is defined in, or an empty string.
 
    
 
-   .. function:: krpc_error_t krpc_KRPC_Type_Name(krpc_connection_t connection, char * * returnValue, krpc_KRPC_Type_t instance)
+   .. function:: krpc_error_t krpc_KRPC_Type_Name(krpc_connection_t connection, krpc_string_t * returnValue, krpc_KRPC_Type_t instance)
 
       The name of a class, enumeration or structure type, or an empty string.
 
@@ -2161,6 +2212,16 @@ assembled and run.
    .. macro:: KRPC_KRPC_TYPECODE_STRUCT
 
       A structure defined by a service.
+
+
+   .. macro:: KRPC_KRPC_TYPECODE_EVENT
+
+      An event.
+
+
+   .. macro:: KRPC_KRPC_TYPECODE_PROCEDURECALL
+
+      A call of a procedure.
 
 
    .. macro:: KRPC_KRPC_TYPECODE_TUPLE

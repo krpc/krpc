@@ -57,9 +57,13 @@ Display
 
       :param id: The button's index in :attr:`RasterPropMonitor.Monitor.buttons`.
 
+      :Streamable: No
+
    .. method:: button_released(id: number): number
 
       An event that fires when a monitor showing the display has a button released.
       The event lasts until it is removed.
 
       :param id: The button's index in :attr:`RasterPropMonitor.Monitor.buttons`.
+
+      :Streamable: No

@@ -1,0 +1,30 @@
+.. default-domain:: py
+.. highlight:: py
+.. currentmodule:: Drawing
+
+Polyline
+========
+
+
+.. class:: Polyline
+
+   A line through a list of vertices, open at its ends. Created using
+   :meth:`add_polyline`.
+
+   | Base class: :class:`FramedPath`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`FramedPath`: :attr:`~FramedPath.reference_frame`
+      * From :class:`Path`: :attr:`~Path.colors`, :attr:`~Path.thickness`, :attr:`~Path.start_arrow`, :attr:`~Path.end_arrow`, :attr:`~Path.arrow_size`, :attr:`~Path.dashed`, :attr:`~Path.label`
+      * From :class:`Drawable`: :attr:`~Drawable.visible`, :attr:`~Drawable.color`, :attr:`~Drawable.material`, :meth:`~Drawable.remove`
+
+   .. attribute:: vertices
+
+      Vertices for the polyline.
+
+      :Attribute: Can be read or written
+      :rtype: list(tuple(float, float, float))
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph

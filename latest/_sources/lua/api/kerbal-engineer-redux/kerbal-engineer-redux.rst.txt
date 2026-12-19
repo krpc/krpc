@@ -36,6 +36,8 @@ This service provides the flight readouts of
 
    :param vessel: The active vessel.
 
+   :Multi-Tick: May take more than one game update to complete.
+
 
 
 
@@ -47,6 +49,8 @@ This service provides the flight readouts of
 
    :param vessel: The active vessel.
 
+   :Multi-Tick: May take more than one game update to complete.
+
 
 
 
@@ -56,6 +60,8 @@ This service provides the flight readouts of
    vessel is not the active vessel.
 
    :param vessel: The active vessel.
+
+   :Multi-Tick: May take more than one game update to complete.
 
    .. note::
 
@@ -89,6 +95,8 @@ This service provides the flight readouts of
 
    :param vessel: The active vessel.
    :param delta_v: The delta-v, in :math:`\mathrm{m/s}`.
+
+   :Multi-Tick: May take more than one game update to complete.
 
 
 

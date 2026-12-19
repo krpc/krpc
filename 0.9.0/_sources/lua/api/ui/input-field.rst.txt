@@ -1,0 +1,111 @@
+.. default-domain:: lua
+.. highlight:: lua
+.. currentmodule:: UI
+
+InputField
+==========
+
+
+.. class:: InputField
+
+   An input field.
+   Added to a :class:`UI.Canvas` or a :class:`UI.Panel`.
+
+   | Base class: :class:`UI.InputControl`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`UI.InputControl`: :attr:`changed <UI.InputControl.changed>`
+      * From :class:`UI.Control`: :attr:`interactable <UI.Control.interactable>`, :attr:`color <UI.Control.color>`, :attr:`tooltip <UI.Control.tooltip>`
+      * From :class:`UI.Object`: :attr:`rect_transform <UI.Object.rect_transform>`, :attr:`layout_element <UI.Object.layout_element>`, :attr:`visible <UI.Object.visible>`, :meth:`remove <UI.Object.remove>`
+
+   .. attribute:: value: string
+
+      The value of the input field.
+
+      :Attribute: Can be read or written
+
+   .. attribute:: text: UI.Text
+
+      The text component of the input field.
+
+      :Attribute: Read-only, cannot be set
+
+      .. note::
+
+         Use :attr:`UI.InputField.value` to get and set the value in the field.
+         This object can be used to alter the style of the input field's text.
+
+   .. attribute:: placeholder: UI.Text
+
+      The placeholder text component of the input field.
+
+      :Attribute: Read-only, cannot be set
+
+      .. note::
+
+         Set its :attr:`UI.Text.content` to the hint to show while the field is empty.
+         The hint is hidden as soon as the field has a value.
+
+   .. attribute:: content_type: UI.InputContentType
+
+      The content the field accepts from the user. Keystrokes that do not fit are
+      ignored as they are typed, so a numeric field only ever shows a number.
+
+      :Attribute: Can be read or written
+
+      .. note::
+
+         The filter applies to typing alone. A value set by a client is shown as it is
+         given.
+
+   .. attribute:: character_limit: number
+
+      The most characters the user can type into the field, or 0 for no limit.
+
+      :Attribute: Can be read or written
+
+   .. attribute:: read_only: boolean
+
+      Whether the user is stopped from editing the field. The value can still be
+      selected and copied, and a client can still set it.
+
+      :Attribute: Can be read or written
+
+      .. note::
+
+         A read-only field is drawn as normal. Make the field not interactable instead
+         to gray it out and stop the user selecting it.
+
+
+
+.. class:: InputContentType
+
+   What an input field lets the user type into it.
+
+
+   .. data:: standard
+
+      Any text.
+
+
+   .. data:: integer
+
+      A whole number: digits, with a leading minus sign.
+
+
+   .. data:: decimal
+
+      A number: digits, with a decimal separator and a leading minus sign.
+
+
+   .. data:: alphanumeric
+
+      Letters and digits.
+
+
+   .. data:: password
+
+      Any text, drawn as asterisks so that it cannot be read off the screen.

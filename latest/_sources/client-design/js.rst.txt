@@ -9,17 +9,18 @@ Services and Declarations
 -------------------------
 
 Every service is built at connect from ``GetServices``. The client then has the members of the
-server it connects to.
+server it connects to. ``serviceCallables`` in ``types.ts`` lists the methods and property
+accessors of a service and its classes, from their groups in the ``Services`` message, with the
+types of each call. A class member's instance comes first. The connection and the function
+compiler build their members from it.
 
 * A connect registers the types of every service, then the members of every class, then the
-  services. A member of a class can belong to another service.
+  services.
 * Each member is a property set with ``defineProperty``. A member naming a type the client does not
   know is left out. An internal procedure is left out too.
 * A kRPC property is a ``getX`` and a ``setX`` method. A JavaScript setter cannot return a
   ``Promise``, so ``vessel.name = "x"`` would drop the server's error.
-* A procedure returning an event resolves with an ``Event``. One returning a stream, such as
-  ``KRPC.AddStream``, rejects with a ``TypeError`` when called, as ``addStream`` makes that call
-  itself.
+* A procedure returning an event resolves with an ``Event``.
 * ``clientgen`` and ``js.tmpl`` in ``krpctools`` generate a TypeScript module per service, in
   ``src/services/``. Its classes and service are declarations. Its enumerations, structures and
   exceptions are values, made by ``declareEnumeration``, ``declareStruct`` and
@@ -39,6 +40,11 @@ server it connects to.
 * ``RemoteObject``, ``RemoteEnum`` and ``RemoteStruct`` take the type's name as a type parameter. A
   property keyed by a symbol that exists in types only holds it, so two classes with the same
   members do not mix.
+* A connection builds each class as a subclass of ``RemoteObject``, then links the prototype of
+  each class to that of its base. The constructors keep calling ``RemoteObject``.
+* The brand of a class maps its own name to ``boolean`` and each base's name to ``true``, so it is
+  a subtype of each base's brand. ``DerivedObject`` and ``DerivedServerObject`` declare a derived
+  class, and ``ClassName`` reads the name back for ``OnServer``.
 * A procedure with default arguments has two overloads: the positional one, and the required
   arguments followed by an options object.
 
@@ -54,6 +60,8 @@ program compares:
 * ``ObjectCache`` holds one object per id per connection, as a ``WeakRef``. A
   ``FinalizationRegistry`` removes the entry of a collected object. An object then works as a
   ``Map`` key or a ``Set`` element.
+* A result of a base class gives the cached object of a derived class. A result of a derived class
+  moves the cached object of its base class to the derived class, with ``Object.setPrototypeOf``.
 * An ``Enumeration`` holds one ``RemoteEnum`` per number. A flags enumeration also holds each
   combination it has made, so combinations compare with ``===`` too.
 * A structure value is a new object for each result. ``equals`` compares structures field by field.
@@ -65,8 +73,7 @@ program compares:
   false.
 
 Structures are classes, so a plain object is never a value. A trailing plain object, with the
-prototype ``Object.prototype`` or ``null``, then holds arguments by name. A protobuf message, such
-as a ``ProcedureCall``, is a plain object too, and ``isMessage`` tells it apart.
+prototype ``Object.prototype`` or ``null``, then holds arguments by name.
 
 ``codec.ts`` encodes values with the ``BinaryReader`` and ``BinaryWriter`` of
 ``@bufbuild/protobuf``. Its 64-bit integers are ``bigint``, so a ``uint64`` above 2^53 round
@@ -249,7 +256,8 @@ Server Side Functions
 ``compiler/`` compiles a JavaScript function into one.
 
 * ``getCall`` takes a function returning one call, as ``addStream`` does, and returns the
-  ``ProcedureCall`` it captures. It is synchronous, as the capture sends nothing.
+  ``Call`` that holds the ``ProcedureCall`` it captures. It is synchronous, as the capture sends
+  nothing.
 * ``getCallTemplate`` takes a member function itself, such as ``Engine.prototype.getHasFuel``.
   A ``WeakMap`` holds the procedure of each member function the connection builds. A capture
   would need an object to call the member on, and arguments it cannot encode. The declarations
@@ -306,6 +314,9 @@ its source with ``Function.prototype.toString`` and parses it with acorn.
 * **A catch records which branch matched.** Each ``e instanceof X`` branch catches its exceptions
   by name, innermost first, and the branches run after the catches, so an exception from one
   branch is not caught by the next, as in Python.
+* **The waits are captures.** ``waitTicks`` and ``waitUntil`` are module functions passed in the
+  captures. The compiler matches them by identity, as a function reads no global beyond the
+  builtins.
 * **The body is typed by server forms.** Each generated module declares a ``Server`` namespace,
   with a synchronous form of the service and each class, and adds them to the package's
   ``ServerTypes`` and ``ClientTypes`` interfaces by declaration merging, so mods' modules join
@@ -324,6 +335,15 @@ its source with ``Function.prototype.toString`` and parses it with acorn.
   goes unnoticed.
 * **State is a property of a captured object** that the function assigns or changes, in place
   of Python's ``nonlocal``, as JavaScript has no access to a closure.
+* **An** ``instanceof`` **test narrows in branches**, conditional expressions and the operands of
+  ``&&`` and ``||``, the regions TypeScript narrows in most often. A narrowed read is a checked
+  ``Cast``. The compiler finds the regions without following the flow of values. So a name the
+  region or a local function assigns is not narrowed, and neither is an early exit.
+* **A downcast is explicit**, as in TypeScript, through a narrowing test or a cast. The compiler
+  reads JavaScript, which TypeScript emits with each ``as`` erased, so a downcast that TypeScript
+  checks with ``as`` takes a ``cast`` too.
+* **A local function compiles once**, at its first call, so the narrowing at that call does not
+  apply to its body.
 
 Transports
 ----------
@@ -366,7 +386,10 @@ Mapping the Spec to JavaScript
      - ``null``. ``undefined`` at an argument takes its default
    * - Member names
      - lowerCamel, as in ``httpServer`` for ``HTTPServer``. A property is ``get`` or ``set``
-       and the name, as in ``getRCSThrust``
+       and the name, as in ``getRCSThrust``. A member named after a member of ``Object``, such
+       as ``toString``, takes a trailing ``_``, as does a static method named ``name``,
+       ``length`` or ``prototype``. A service named as a member of the connection does too,
+       as in ``conn.close_``, and a type named ``Service``, ``Server`` or ``ClientService``
    * - Named arguments
      - A plain object after the positional arguments
    * - 64-bit integers

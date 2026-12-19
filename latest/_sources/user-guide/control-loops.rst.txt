@@ -88,6 +88,22 @@ compute and write then happens in the state of one tick:
          :start-after: [docs]
          :end-before: [/docs]
 
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/user-guide/control-loops/HoldTick.go
+         :language: go
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/user-guide/control-loops/HoldTick.rs
+         :language: rust
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
 Release the tick even when the code in between fails, as the example does. The game
 stays on the held tick until the hold is released or times out.
 
@@ -157,6 +173,22 @@ immediately after it, in a single call. The game then runs no tick the loop has 
          :start-after: [docs]
          :end-before: [/docs]
 
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/user-guide/control-loops/NextTick.go
+         :language: go
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/user-guide/control-loops/NextTick.rs
+         :language: rust
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
 The call returns once the next tick is held. The loop therefore runs at one iteration per
 physics tick, and the game advances one tick per call. With no tick held, :meth:`KRPC.next_tick`
 holds the soonest one it can, and is the only call the loop needs to open with.
@@ -217,6 +249,20 @@ Holding a vessel's pitch with a proportional controller, one iteration per tick:
          :start-after: [docs]
          :end-before: [/docs]
 
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/user-guide/control-loops/PitchHold.go
+         :language: go
+         :start-after: [docs]
+         :end-before: [/docs]
+
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/user-guide/control-loops/PitchHold.rs
+         :language: rust
+         :start-after: [docs]
+         :end-before: [/docs]
+
 Every iteration reads the pitch of one tick and writes a command that acts on that same tick.
 The 500 iterations cover 500 consecutive ticks, ten seconds of game time.
 
@@ -236,11 +282,12 @@ read what the loop did. See :ref:`when the control loop runs <autopilot-update-m
 Server Side Functions
 ---------------------
 
-A :ref:`server side function <server-side-functions>` runs on the server, within a single
-tick. One function reads the state, computes the control and writes it, all in that tick.
-Python and JavaScript compile the function from code. A C# lambda cannot assign to a property,
-so C# compiles the computation and builds the assignment with the :ref:`expression API
-<server-side-functions-api>`. The other clients build the whole function with it:
+A :ref:`server side function <server-side-functions>` runs on the server, in one game update. One
+function reads the state, computes the control and writes it, all in that update. A function that
+:ref:`waits <server-side-functions-waits>` spans several updates. Python and JavaScript compile the
+function from code. A C# lambda cannot assign to a property, so C# compiles the computation and
+builds the assignment with the :ref:`expression API <server-side-functions-api>`. The other clients
+build the whole function with it:
 
 .. tabs::
 
@@ -297,6 +344,22 @@ so C# compiles the computation and builds the assignment with the :ref:`expressi
          :start-after: [docs]
          :end-before: [/docs]
 
+   .. group-tab:: Go
+
+      .. literalinclude:: /scripts/user-guide/control-loops/CompiledStep.go
+         :language: go
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
+   .. group-tab:: Rust
+
+      .. literalinclude:: /scripts/user-guide/control-loops/CompiledStep.rs
+         :language: rust
+         :start-after: [docs]
+         :end-before: [/docs]
+         :dedent:
+
 Each iteration is one call, and runs in whichever tick the call lands on. The game can run ticks
 between the iterations, so a loop that has to act on every tick still uses
 :meth:`KRPC.next_tick`. A stream of the function runs it on every tick instead, with no call at
@@ -320,8 +383,8 @@ Limits of a Hold
 ----------------
 
 * A hold ends by itself after the **tick hold timeout**, one second by default, and when the
-  client disconnects. The timeout is a server setting, in the advanced section of the server
-  window, as it bounds how long the server's owner has their game frozen.
+  client disconnects. The timeout is a server setting, in the settings window, as it bounds
+  how long the server's owner has their game frozen.
 * One client holds the tick at a time, and only a client making a call can hold it. A second
   client's attempt is refused, as is a hold attempted from a stream or an event.
 * Streams do not update while a tick is held, as the server sends stream updates once it has

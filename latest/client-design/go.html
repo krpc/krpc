@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Go Client Design &#8212; kRPC v0.9.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/lua.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7abfd983" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=39bb1c6d"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'client-design/go';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://krpc.github.io/krpc/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.9.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/external-links.js?v=e8892020"></script>
+    <script src="../_static/build-info.js?v=19ceb065"></script>
+    <link rel="canonical" href="https://krpc.github.io/krpc/0.9.0/client-design/go.html" />
+    <link rel="icon" href="../_static/logo-mark.svg"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Rust Client Design" href="rust.html" />
+    <link rel="prev" title="JavaScript Client Design" href="js.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.9.0" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-on-light.svg" class="logo__image only-light" alt="kRPC"/>
+    <img src="../_static/logo-on-dark.svg" class="logo__image only-dark pst-js-only" alt="kRPC"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started.html">
+    Getting Started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user-guide.html">
+    User Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../clients.html">
+    Clients
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../developer-guide.html">
+    Developer Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../changelog.html">
+    Changelog
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/krpc/krpc" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://discord.gg/bXuaTrj" title="Discord" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-discord fa-lg" aria-hidden="true"></i><span class="visually-hidden">Discord</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://forum.kerbalspaceprogram.com/topic/130742-1125-krpc-control-the-game-using-c-c-java-lua-python-ruby-haskell-c-arduino-v060/" title="Forum" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-comments fa-lg" aria-hidden="true"></i><span class="visually-hidden">Forum</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started.html">
+    Getting Started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user-guide.html">
+    User Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../clients.html">
+    Clients
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../developer-guide.html">
+    Developer Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../changelog.html">
+    Changelog
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/krpc/krpc" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://discord.gg/bXuaTrj" title="Discord" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-discord fa-lg" aria-hidden="true"></i><span class="visually-hidden">Discord</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://forum.kerbalspaceprogram.com/topic/130742-1125-krpc-control-the-game-using-c-c-java-lua-python-ruby-haskell-c-arduino-v060/" title="Forum" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-comments fa-lg" aria-hidden="true"></i><span class="visually-hidden">Forum</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../extending.html">Extending kRPC</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../extending/attributes.html">Attributes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/types.html">Types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/events.html">Events</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/multi-tick.html">Multi-Tick RPCs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/game-scenes.html">Game Scenes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/deprecation.html">Deprecating Service Members</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/extending-other-services.html">Extending Other Services</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/other-mods.html">Wrapping Another Mod</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/documentation.html">Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/errors.html">Errors and Warnings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/clientgen.html">Generating Service Code for Static Clients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/docgen.html">API Reference Pages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/testing.html">In-Game Tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/transports.html">Transports</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../communication-protocols.html">Communication Protocols</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../communication-protocols/tcpip.html">TCP/IP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../communication-protocols/localsocket.html">Local Socket</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../communication-protocols/websockets.html">WebSockets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../communication-protocols/serialio.html">Serial IO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../communication-protocols/messages.html">Messaging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../communication-protocols/http.html">HTTP</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../client-design.html">Client Design</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="python.html">Python Client Design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="csharp.html">C# Client Design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cpp.html">C++ Client Design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cnano.html">C-nano Client Design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="java.html">Java Client Design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lua.html">Lua Client Design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="js.html">JavaScript Client Design</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Go Client Design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rust.html">Rust Client Design</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../client-spec.html">Client Specification</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../client-spec/conformance.html">Conformance Tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../client-spec/testserver.html">Test Server</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../client-spec/connection.html">Connection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../client-spec/calls.html">Calls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../client-spec/values.html">Values</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../client-spec/codec.html">Codec</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../client-spec/errors.html">Errors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../client-spec/objects.html">Objects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../client-spec/streams.html">Streams</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../client-spec/events.html">Events</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../client-spec/concurrency.html">Concurrency</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../client-spec/functions.html">Server Side Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../client-spec/coverage.html">Client Coverage</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../krpctools.html">krpctools</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../krpc-development.html">kRPC Development</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../krpc-development/code-structure.html">Code Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../krpc-development/building.html">Building from Source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../krpc-development/testing.html">Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../krpc-development/benchmarks.html">Benchmarks</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../developer-guide.html" class="nav-link">Developer Guide</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../client-design.html" class="nav-link">Client Design</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Go Client Design</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="go-client-design">
+<h1>Go Client Design<a class="headerlink" href="#go-client-design" title="Link to this heading">#</a></h1>
+<p>The internal design of the Go client. This page builds on the <a class="reference internal" href="../client-design.html"><span class="doc">shared client design</span></a> and the <a class="reference internal" href="../client-spec.html"><span class="doc">client specification</span></a>. Usage is in the <a class="reference internal" href="../go.html"><span class="doc">Go
+guide</span></a>. Paths are relative to <code class="docutils literal notranslate"><span class="pre">client/go/</span></code>.</p>
+<section id="packages-and-generated-stubs">
+<h2>Packages and Generated Stubs<a class="headerlink" href="#packages-and-generated-stubs" title="Link to this heading">#</a></h2>
+<p>The client is the module <code class="docutils literal notranslate"><span class="pre">github.com/krpc/krpc-go</span></code>. Its root package <code class="docutils literal notranslate"><span class="pre">krpc</span></code> is the runtime, with
+the stubs of the <code class="docutils literal notranslate"><span class="pre">KRPC</span></code> service. Each other service is a package of its own, named in lower case.
+The <code class="docutils literal notranslate"><span class="pre">StdLib</span></code> service is <code class="docutils literal notranslate"><span class="pre">stdlib</span></code>, and each KSP service is under <code class="docutils literal notranslate"><span class="pre">ksp/</span></code>, such as
+<code class="docutils literal notranslate"><span class="pre">ksp/spacecenter</span></code>. The protobuf messages are in <code class="docutils literal notranslate"><span class="pre">internal/schema</span></code>, outside the API, so a
+protobuf release changes no API of the client. A call is a <code class="docutils literal notranslate"><span class="pre">Call</span></code> or a <code class="docutils literal notranslate"><span class="pre">CallTemplate</span></code>, the
+types a <code class="docutils literal notranslate"><span class="pre">Procedure</span></code> parameter takes.</p>
+<ul class="simple">
+<li><p><strong>The module lives in a repository of its own.</strong> A Go module is a repository path and a tag, and
+<code class="docutils literal notranslate"><span class="pre">go</span> <span class="pre">get</span></code> runs no generator. The release copies the runtime and the generated code to
+<code class="docutils literal notranslate"><span class="pre">krpc/krpc-go</span></code>. This repository commits no generated code, and builds the packages with Bazel.</p></li>
+<li><p><strong>The KRPC service’s stubs share the runtime’s package.</strong> <code class="docutils literal notranslate"><span class="pre">krpc.New(conn)</span></code> reads as the other
+services do, and the doc comments of <code class="docutils literal notranslate"><span class="pre">New</span></code> and <code class="docutils literal notranslate"><span class="pre">Service</span></code> name the <code class="docutils literal notranslate"><span class="pre">KRPC</span></code> service. The
+runtime’s own names keep clear of the service’s, which is why the base of the client’s errors
+is <code class="docutils literal notranslate"><span class="pre">RemoteError</span></code> and not <code class="docutils literal notranslate"><span class="pre">Error</span></code>, the name of a <code class="docutils literal notranslate"><span class="pre">KRPC</span></code> exception.</p></li>
+<li><p><strong>A type named</strong> <code class="docutils literal notranslate"><span class="pre">Service</span></code> <strong>or</strong> <code class="docutils literal notranslate"><span class="pre">New</span></code> <strong>takes a trailing underscore</strong>, as in
+<code class="docutils literal notranslate"><span class="pre">Service_</span></code>. The package declares both names for the service itself. The names built from a
+type, such as <code class="docutils literal notranslate"><span class="pre">BindService</span></code>, keep the server’s name.</p></li>
+<li><p><strong>A class member named</strong> <code class="docutils literal notranslate"><span class="pre">Object</span></code>, <code class="docutils literal notranslate"><span class="pre">ID</span></code> <strong>or</strong> <code class="docutils literal notranslate"><span class="pre">Connection</span></code> <strong>takes a trailing underscore</strong>, as
+in <code class="docutils literal notranslate"><span class="pre">ID_</span></code>. Each class promotes those names from the <code class="docutils literal notranslate"><span class="pre">krpc.Object</span></code> it embeds.</p></li>
+<li><p><strong>Generation fails on a name the package cannot declare.</strong> These are two declarations of
+one name, a class member named as the base class the class embeds, and a structure field named
+<code class="docutils literal notranslate"><span class="pre">Equal</span></code> or <code class="docutils literal notranslate"><span class="pre">Compare</span></code>. An escape would break the doc links, which name the server’s names. The services
+kRPC ships have none.</p></li>
+<li><p><strong>A deprecated member has a</strong> <code class="docutils literal notranslate"><span class="pre">Deprecated:</span></code> <strong>paragraph in its doc comment</strong>, the Go
+convention. A deprecated service puts it on <code class="docutils literal notranslate"><span class="pre">Service</span></code> and <code class="docutils literal notranslate"><span class="pre">New</span></code>. The compiler ignores the
+paragraph, and the <code class="docutils literal notranslate"><span class="pre">staticcheck</span></code> check <code class="docutils literal notranslate"><span class="pre">SA1019</span></code> reports a use of the member. The testee
+reports the check’s messages, which the build records by running it on
+<code class="docutils literal notranslate"><span class="pre">conformance/deprecations/uses.go</span></code>.</p></li>
+<li><p><strong>The shipped stubs are formatted as gofmt formats them.</strong> The Bazel <code class="docutils literal notranslate"><span class="pre">clientgen</span></code> rule runs
+its Go output through gofmt, as a template cannot align fields as gofmt does.</p></li>
+</ul>
+</section>
+<section id="calls">
+<h2>Calls<a class="headerlink" href="#calls" title="Link to this heading">#</a></h2>
+<p>Every generated method takes a <code class="docutils literal notranslate"><span class="pre">context.Context</span></code> first and returns an <code class="docutils literal notranslate"><span class="pre">error</span></code> last:</p>
+<div class="highlight-go notranslate"><div class="highlight"><pre><span></span><span class="nx">vessel</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">spacecenter</span><span class="p">.</span><span class="nx">New</span><span class="p">(</span><span class="nx">conn</span><span class="p">).</span><span class="nx">ActiveVessel</span><span class="p">(</span><span class="nx">ctx</span><span class="p">)</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>The context bounds the wait.</strong> A canceled or expired context returns its error at once. The
+client abandons the request’s id, and discards the response when it arrives. The server still
+runs the call. A stream that an abandoned call adds is removed, on a goroutine of its own, as
+the reading goroutine makes no writes. A context that ends after the response arrives still
+gives the call its result.</p></li>
+<li><p><strong>The context of</strong> <code class="docutils literal notranslate"><span class="pre">Connect</span></code> <strong>bounds the dial and the handshake only.</strong> The connection
+outlives it. The handshake ends at the earlier of the context’s deadline and
+<code class="docutils literal notranslate"><span class="pre">HandshakeTimeout</span></code>, as <code class="docutils literal notranslate"><span class="pre">net.Dialer</span></code> treats its <code class="docutils literal notranslate"><span class="pre">Timeout</span></code>, so a program that passes
+<code class="docutils literal notranslate"><span class="pre">context.Background()</span></code> still has a limit.</p></li>
+<li><p><strong>A connection is safe for concurrent use.</strong> One goroutine reads the socket and hands each
+response to the call waiting for its id, so calls from several goroutines are in flight at once.</p></li>
+</ul>
+<p>A connection has no timeout of its own, and no <code class="docutils literal notranslate"><span class="pre">NameContext(ctx)</span></code> twin of each method. A timeout
+on the connection would sit in a struct, which Go guidance advises against, and twins would double
+the generated API.</p>
+</section>
+<section id="optional-arguments">
+<h2>Optional Arguments<a class="headerlink" href="#optional-arguments" title="Link to this heading">#</a></h2>
+<p>A parameter with a default is passed as a typed functional option. The required parameters stay
+positional:</p>
+<div class="highlight-go notranslate"><div class="highlight"><pre><span></span><span class="nx">flight</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">vessel</span><span class="p">.</span><span class="nx">Flight</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">spacecenter</span><span class="p">.</span><span class="nx">WithReferenceFrame</span><span class="p">(</span><span class="nx">rf</span><span class="p">))</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>One option per parameter name in a service.</strong> <code class="docutils literal notranslate"><span class="pre">WithReferenceFrame</span></code> serves every procedure with
+that parameter. A name used with two types in one service takes the procedure’s name too.</p></li>
+<li><p><strong>Each procedure has its own option interface</strong>, such as <code class="docutils literal notranslate"><span class="pre">VesselFlightOption</span></code>, implemented by
+the options it takes. An option the procedure does not take fails to compile.</p></li>
+<li><p><strong>An option left out leaves the argument out of the call</strong>, and the server fills in the default.
+The stubs hold no default values, so a default changed on the server needs no new stubs.</p></li>
+<li><p><strong>Adding a parameter with a default breaks no program</strong>, as an options struct or a positional
+parameter would, unless it gives an option’s name a second type in the service.</p></li>
+<li><p><strong>An option type named as an option interface takes an underscore.</strong> The option of a parameter
+<code class="docutils literal notranslate"><span class="pre">divisor</span></code> is <code class="docutils literal notranslate"><span class="pre">Divisor_Option</span></code> in a service with a procedure <code class="docutils literal notranslate"><span class="pre">Divisor</span></code> that has options.</p></li>
+<li><p><strong>The doc comments list the options.</strong> A method’s comment lists its options with their
+defaults, an option interface’s comment its options, and a <code class="docutils literal notranslate"><span class="pre">With</span></code> function’s comment the
+procedures that take it. The Go package site, <code class="docutils literal notranslate"><span class="pre">pkg.go.dev</span></code>, cannot list the
+implementations of an interface.</p></li>
+</ul>
+</section>
+<section id="values">
+<h2>Values<a class="headerlink" href="#values" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>An object</strong> is a struct embedding <code class="docutils literal notranslate"><span class="pre">krpc.Object</span></code>, through its base classes, which holds the
+connection that returned it and the object’s id. The zero value is null. Objects compare with
+<code class="docutils literal notranslate"><span class="pre">==</span></code> and work as map keys. <code class="docutils literal notranslate"><span class="pre">krpc.Object</span></code> promotes <code class="docutils literal notranslate"><span class="pre">IsNull</span></code>, <code class="docutils literal notranslate"><span class="pre">String</span></code>, <code class="docutils literal notranslate"><span class="pre">Equal</span></code> and
+<code class="docutils literal notranslate"><span class="pre">Compare</span></code> to every class, so <code class="docutils literal notranslate"><span class="pre">clientgen</span></code> fails on an instance method or property of one of
+these names, which would hide it.</p></li>
+<li><p><strong>Equal compares ids, as the specification’s equality does.</strong> <code class="docutils literal notranslate"><span class="pre">==</span></code> also compares the
+connection, which no struct can leave out, and an object needs its connection for its calls.
+<code class="docutils literal notranslate"><span class="pre">time.Time</span></code> has an <code class="docutils literal notranslate"><span class="pre">Equal</span></code> for the same reason. <code class="docutils literal notranslate"><span class="pre">Compare</span></code> orders by id, so it agrees with
+<code class="docutils literal notranslate"><span class="pre">Equal</span></code>, and is the ordering, as Go has no operators to overload.</p></li>
+<li><p><strong>A nullable value</strong> is a pointer, apart from an object, whose zero value is null. A program
+writes an argument with <code class="docutils literal notranslate"><span class="pre">new</span></code>, as in <code class="docutils literal notranslate"><span class="pre">new(int32(5))</span></code>, so the runtime has no pointer helper.</p></li>
+<li><p><strong>A null object where the parameter, element or field cannot hold one</strong> is a
+<code class="docutils literal notranslate"><span class="pre">*krpc.UsageError</span></code>, before the request is sent. No other Go type can hold null there.</p></li>
+<li><p><strong>A nil slice or map</strong> encodes as an empty collection, as Go code treats one.</p></li>
+<li><p><strong>An enumeration</strong> is a named <code class="docutils literal notranslate"><span class="pre">int32</span></code> with a constant per value, such as
+<code class="docutils literal notranslate"><span class="pre">spacecenter.VesselSituationOrbiting</span></code>. A flags enumeration combines with <code class="docutils literal notranslate"><span class="pre">|</span></code>, <code class="docutils literal notranslate"><span class="pre">&amp;</span></code> and
+<code class="docutils literal notranslate"><span class="pre">&amp;^</span></code>. Its generated <code class="docutils literal notranslate"><span class="pre">String</span></code> gives the value’s name, or <code class="docutils literal notranslate"><span class="pre">VesselSituation(42)</span></code> for a value
+the package does not declare, as the <code class="docutils literal notranslate"><span class="pre">stringer</span></code> tool prints it.</p></li>
+<li><p><strong>A structure</strong> is a Go struct with a generated <code class="docutils literal notranslate"><span class="pre">Equal</span></code>, as <code class="docutils literal notranslate"><span class="pre">time.Time</span></code> has. A structure
+with a slice or map field has no <code class="docutils literal notranslate"><span class="pre">==</span></code>. <code class="docutils literal notranslate"><span class="pre">Equal</span></code> compares an object field with the object’s
+<code class="docutils literal notranslate"><span class="pre">Equal</span></code>. A structure whose fields each have an order also has a generated <code class="docutils literal notranslate"><span class="pre">Compare</span></code>. A set,
+a dictionary and a structure of another service have no order, and null orders first.</p></li>
+<li><p><strong>A tuple whose values share one type</strong> is an array, such as <code class="docutils literal notranslate"><span class="pre">[3]float64</span></code> for a vector. An
+array indexes, compares with <code class="docutils literal notranslate"><span class="pre">==</span></code> and converts to a vector library’s type. <strong>A tuple of
+mixed types</strong> is a <code class="docutils literal notranslate"><span class="pre">krpc.Tuple2</span></code> to <code class="docutils literal notranslate"><span class="pre">krpc.Tuple6</span></code>, with fields <code class="docutils literal notranslate"><span class="pre">V0</span></code> onward.</p></li>
+<li><p><strong>The type mapping is written once</strong>, in <code class="docutils literal notranslate"><span class="pre">tools/krpctools/krpctools/lang/go.py</span></code>, which
+<code class="docutils literal notranslate"><span class="pre">clientgen</span></code> and <code class="docutils literal notranslate"><span class="pre">docgen</span></code> share, so the reference names the types the stubs have.</p></li>
+<li><p><strong>A codec</strong> is built for each type from the runtime’s codecs, such as
+<code class="docutils literal notranslate"><span class="pre">krpc.List(krpc.Nullable(krpc.Sint32))</span></code>. Each class, enumeration and structure has an
+exported codec, such as <code class="docutils literal notranslate"><span class="pre">spacecenter.VesselCodec</span></code>, which the packages of other services
+use. A package keeps the codecs of the composite types it uses in package variables.</p></li>
+</ul>
+</section>
+<section id="class-hierarchies">
+<h2>Class Hierarchies<a class="headerlink" href="#class-hierarchies" title="Link to this heading">#</a></h2>
+<p>A class embeds its base class, and a class with no base embeds <code class="docutils literal notranslate"><span class="pre">krpc.Object</span></code>:</p>
+<div class="highlight-go notranslate"><div class="highlight"><pre><span></span><span class="kd">type</span><span class="w"> </span><span class="nx">SolarPanel</span><span class="w"> </span><span class="kd">struct</span><span class="w"> </span><span class="p">{</span>
+<span class="w">     </span><span class="nx">DeployablePart</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>The base promotes the members a class inherits.</strong> The stubs leave them out of the class, so
+<code class="docutils literal notranslate"><span class="pre">panel.Deployed(ctx)</span></code> calls <code class="docutils literal notranslate"><span class="pre">DeployablePart_get_Deployed</span></code>.</p></li>
+<li><p><strong>A program passes the embedded field where the base class is expected</strong>, as in
+<code class="docutils literal notranslate"><span class="pre">panel.DeployablePart</span></code>. Go has no conversion between two struct types, and an interface per
+class would double the generated API.</p></li>
+<li><p><strong>A class’s codec reaches the object through the field of each base</strong>, as in
+<code class="docutils literal notranslate"><span class="pre">x.DeployablePart.Object</span></code>. The fields name the path, as a class can embed a base named
+<code class="docutils literal notranslate"><span class="pre">Object</span></code>, such as the <code class="docutils literal notranslate"><span class="pre">UI</span></code> service’s <code class="docutils literal notranslate"><span class="pre">Object</span></code>.</p></li>
+<li><p><strong>A</strong> <code class="docutils literal notranslate"><span class="pre">Call</span></code> <strong>form is named apart from the members of the class’s bases</strong>, and of the
+classes of its service derived from it, as a promoted method of the same name hides it or is
+hidden by it.</p></li>
+<li><p><strong>An object keeps its own class</strong>, as a value of its declared class cannot change its type.
+<code class="docutils literal notranslate"><span class="pre">krpc.Object</span></code> holds the class, and <code class="docutils literal notranslate"><span class="pre">krpc.As</span></code> converts the object to that class or a base
+of it, reporting whether it could, as a type assertion does. <code class="docutils literal notranslate"><span class="pre">==</span></code> compares the class too.
+The server gives an id one class, so two objects with one id are equal, unless the program
+lacks the package of their own class.</p></li>
+<li><p><strong>Each class’s codec registers the class</strong>, by its ids and by its Go type, as the package
+initializes. The codec of a derived class takes the codec of its base, so Go initializes the
+base first. <code class="docutils literal notranslate"><span class="pre">krpc.ClassOf</span></code> names the class, which the testee reports.</p></li>
+</ul>
+</section>
+<section id="streams-and-events">
+<h2>Streams and Events<a class="headerlink" href="#streams-and-events" title="Link to this heading">#</a></h2>
+<p>Each member that can be streamed has a <code class="docutils literal notranslate"><span class="pre">Call</span></code> form, such as <code class="docutils literal notranslate"><span class="pre">flight.MeanAltitudeCall()</span></code>, which
+builds the call without making it. <code class="docutils literal notranslate"><span class="pre">krpc.AddStream</span></code> takes the <code class="docutils literal notranslate"><span class="pre">krpc.Call[T]</span></code>, so a stream’s
+type is the member’s. The call holds its connection, as the method does, and the stream runs over
+it.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">Call</span></code> form of a member <code class="docutils literal notranslate"><span class="pre">Foo</span></code> is <code class="docutils literal notranslate"><span class="pre">Foo_Call</span></code> where its scope has a member named
+<code class="docutils literal notranslate"><span class="pre">FooCall</span></code>. Server names hold only letters and digits, so no member name contains <code class="docutils literal notranslate"><span class="pre">_</span></code>.</p>
+<ul class="simple">
+<li><p><strong>A stream registers on the reading goroutine.</strong> The response to <code class="docutils literal notranslate"><span class="pre">KRPC.AddStream</span></code> runs a hook
+that registers the stream before the goroutine reads the next message. An update in the same
+read as the response then reaches the stream.</p></li>
+<li><p><strong>A value is new to a wait until it is read or waited for.</strong> A stream counts its values, and
+<code class="docutils literal notranslate"><span class="pre">Get</span></code> and <code class="docutils literal notranslate"><span class="pre">Wait</span></code> mark the count seen. Each wait compares with the count when it began, so
+several waits all return on one value. An event counts its firings in the same way.</p></li>
+<li><p><strong>Get waits only for the first value.</strong> Its context bounds that wait. Once the stream has a
+value, <code class="docutils literal notranslate"><span class="pre">Get</span></code> reads it without checking the context.</p></li>
+<li><p><strong>An update channel holds the latest update.</strong> <code class="docutils literal notranslate"><span class="pre">Updates</span></code> returns a channel of <code class="docutils literal notranslate"><span class="pre">Update[T]</span></code>
+with one slot, and a new update replaces one not received, as <code class="docutils literal notranslate"><span class="pre">time.Ticker</span></code> drops ticks for a
+slow receiver. The reading goroutine never blocks on a program. An <code class="docutils literal notranslate"><span class="pre">Update</span></code> carries a value
+or an error, so the channel sees what <code class="docutils literal notranslate"><span class="pre">Get</span></code> would.</p></li>
+<li><p><strong>The channel closes when the stream ends.</strong> An error that ends it is the last update. A close of
+the stream or the connection gives no last update, as the program made it. <code class="docutils literal notranslate"><span class="pre">Updates</span></code> returns
+the same channel on every call, as <code class="docutils literal notranslate"><span class="pre">ctx.Done()</span></code> does, so a <code class="docutils literal notranslate"><span class="pre">select</span></code> in a loop registers
+nothing new.</p></li>
+<li><p><strong>Streams and events are</strong> <code class="docutils literal notranslate"><span class="pre">io.Closer</span></code>s. <code class="docutils literal notranslate"><span class="pre">Close</span></code> removes one, and waits for the server.</p></li>
+<li><p><strong>No callbacks.</strong> A program follows updates through the channel, and a callback API would be a
+second way to do the same.</p></li>
+<li><p><strong>No conditions.</strong> The <code class="docutils literal notranslate"><span class="pre">conditions</span></code> profile tests a lock held across a wait, the monitor idiom
+of Python, Java and C#. A Go program waits with <code class="docutils literal notranslate"><span class="pre">Wait</span></code> or the channel.</p></li>
+<li><p><strong>The scoping construct is</strong> <code class="docutils literal notranslate"><span class="pre">defer</span></code>. A function removes a stream it added with
+<code class="docutils literal notranslate"><span class="pre">defer</span> <span class="pre">stream.Close()</span></code>.</p></li>
+<li><p><strong>No race points.</strong> The client has no hooks to pause its reading goroutine, so it leaves out the
+<code class="docutils literal notranslate"><span class="pre">races</span></code> profile. The race detector runs over the native tests.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">KRPC.StreamRemovedException</span></code> is raised as the client’s <code class="docutils literal notranslate"><span class="pre">*krpc.StreamError</span></code>, so the stubs
+generate no type for it.</p>
+</section>
+<section id="server-side-functions">
+<h2>Server Side Functions<a class="headerlink" href="#server-side-functions" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">krpc.Run[T]</span></code>, <code class="docutils literal notranslate"><span class="pre">krpc.AddFunctionStream[T]</span></code>, <code class="docutils literal notranslate"><span class="pre">krpc.AddEvent</span></code> and <code class="docutils literal notranslate"><span class="pre">krpc.Compile</span></code> are package
+functions, as Go has no generic methods. The type parameter <code class="docutils literal notranslate"><span class="pre">T</span></code> is the Go type of the function’s
+value, as the type of a stream comes from its <code class="docutils literal notranslate"><span class="pre">Call</span></code>.</p>
+<ul class="simple">
+<li><p><strong>The codec comes from</strong> <code class="docutils literal notranslate"><span class="pre">T</span></code> <strong>by reflection.</strong> Each service package registers the codecs of its
+classes, enumerations and structures with the runtime as it initializes, keyed by Go type.</p></li>
+<li><p><strong>The server’s types check</strong> <code class="docutils literal notranslate"><span class="pre">T</span></code>. The client fetches the function’s value and parameter types
+once per function, and caches them on the connection. A <code class="docutils literal notranslate"><span class="pre">T</span></code> that does not describe the value
+is a <code class="docutils literal notranslate"><span class="pre">*krpc.UsageError</span></code>. A nullable item must be a pointer, and the whole value may be one.
+A whole nullable value of a <code class="docutils literal notranslate"><span class="pre">T</span></code> that is not a pointer fails as a null arrives. An argument of
+a class type can be an object of a derived class. An object is never a pointer, as its zero value is the null object. A tuple is an array or a
+<code class="docutils literal notranslate"><span class="pre">TupleN</span></code>, as the stubs pick one by the item types and a program may write either.</p></li>
+<li><p><strong>The arguments of a run are</strong> <code class="docutils literal notranslate"><span class="pre">...any</span></code>. Each is encoded at its parameter’s type, with a
+Go number of a built-in type converted to the parameter’s number type when the value fits.</p></li>
+<li><p><strong>A call template is a package function</strong>, <code class="docutils literal notranslate"><span class="pre">&lt;Class&gt;&lt;Member&gt;CallTemplate()</span></code> or
+<code class="docutils literal notranslate"><span class="pre">&lt;Member&gt;CallTemplate()</span></code> for a service member, as a method needs an object. A name taken by
+another name of the package, or by another template, takes <code class="docutils literal notranslate"><span class="pre">_CallTemplate</span></code>.</p></li>
+<li><p><strong>A call is opaque.</strong> <code class="docutils literal notranslate"><span class="pre">Call</span></code> and <code class="docutils literal notranslate"><span class="pre">CallTemplate</span></code> have no accessors, and <code class="docutils literal notranslate"><span class="pre">Procedure</span></code> has an
+unexported method, so only the client’s two types implement it. <code class="docutils literal notranslate"><span class="pre">Expression.Call</span></code> and
+<code class="docutils literal notranslate"><span class="pre">CallWithArguments</span></code> take a <code class="docutils literal notranslate"><span class="pre">Procedure</span></code>.</p></li>
+</ul>
+<p>A null for a class type the server reports as not nullable reaches the program as a null object,
+as a Go class value can hold one. <code class="docutils literal notranslate"><span class="pre">conformance/unsupported.txt</span></code> lists the tests of the error.</p>
+</section>
+<section id="errors">
+<h2>Errors<a class="headerlink" href="#errors" title="Link to this heading">#</a></h2>
+<p>Every error of the client’s own implements <code class="docutils literal notranslate"><span class="pre">krpc.RemoteError</span></code>, which has an unexported method so
+no other type implements it. A program matches an error with <code class="docutils literal notranslate"><span class="pre">errors.As</span></code>.</p>
+<ul class="simple">
+<li><p>A server error is a <code class="docutils literal notranslate"><span class="pre">*krpc.ServerError</span></code>. Each exception a service lists has a type in the
+service’s package, wrapping the server error. The package registers its types with the runtime
+as it initializes.</p></li>
+<li><p><strong>An exception type’s name ends in</strong> <code class="docutils literal notranslate"><span class="pre">Error</span></code>, as Go’s error types do. A trailing
+<code class="docutils literal notranslate"><span class="pre">Exception</span></code> becomes <code class="docutils literal notranslate"><span class="pre">Error</span></code>, as in <code class="docutils literal notranslate"><span class="pre">*krpc.ArgumentOutOfRangeError</span></code>, and another name gains
+it.</p></li>
+<li><p>Go has no native error type for the .NET exceptions the server maps, so each raises the <code class="docutils literal notranslate"><span class="pre">KRPC</span></code>
+service’s type, such as <code class="docutils literal notranslate"><span class="pre">*krpc.ArgumentError</span></code>.</p></li>
+<li><p>A context that ends returns the context’s own error, as <code class="docutils literal notranslate"><span class="pre">net/http</span></code> and <code class="docutils literal notranslate"><span class="pre">database/sql</span></code> do.</p></li>
+<li><p>A use of a connection after its <code class="docutils literal notranslate"><span class="pre">Close</span></code> returns a <code class="docutils literal notranslate"><span class="pre">*krpc.ConnectionError</span></code> with no cause,
+whose <code class="docutils literal notranslate"><span class="pre">Is</span></code> method matches <code class="docutils literal notranslate"><span class="pre">krpc.ErrClosed</span></code>, as <code class="docutils literal notranslate"><span class="pre">net.ErrClosed</span></code> is matched. A lost
+connection’s error wraps the I/O error. A second <code class="docutils literal notranslate"><span class="pre">Close</span></code> returns nil.</p></li>
+<li><p>Go has no argument error of its own, so the client has <code class="docutils literal notranslate"><span class="pre">*krpc.UsageError</span></code>, for a misuse it
+rejects before a call. It does not implement <code class="docutils literal notranslate"><span class="pre">RemoteError</span></code>.</p></li>
+</ul>
+</section>
+<section id="connections">
+<h2>Connections<a class="headerlink" href="#connections" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Options.HandshakeTimeout</span></code> and <code class="docutils literal notranslate"><span class="pre">Options.StallTimeout</span></code> follow Go’s network settings: zero is
+the default, and a negative value is no limit.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Close</span></code> sends the disconnect, closes the write side, and waits up to a second for the server
+to close. The calls still waiting fail at once. It skips the disconnect when another write
+holds the write lock for a second, as one blocked on a full send buffer does.</p></li>
+<li><p>The reading goroutine writes the disconnect for a protocol failure, with the same limit. It
+reads no further message, so its wait blocks no other read. It then closes the write side and
+discards the bytes that arrive until the server closes, for up to a second. A socket closed
+with unread bytes resets the connection, and on Windows the reset discards the disconnect.</p></li>
+<li><p>The local socket path is checked against the size of a socket address before dialing.</p></li>
+</ul>
+</section>
+<section id="api-reference">
+<h2>API Reference<a class="headerlink" href="#api-reference" title="Link to this heading">#</a></h2>
+<p>The reference is on this site, like the other clients’ references: the client’s own types in the
+guide, and the services’ from <code class="docutils literal notranslate"><span class="pre">docgen</span></code>. <code class="docutils literal notranslate"><span class="pre">pkg.go.dev</span></code> has the module’s doc comments as well.</p>
+<ul class="simple">
+<li><p><strong>The pages use the Go domain of</strong> <a class="reference external" href="https://pypi.org/project/sphinx-go">sphinx-go</a>. It has
+only the directives and roles <code class="docutils literal notranslate"><span class="pre">docgen</span></code> and the guide write: <code class="docutils literal notranslate"><span class="pre">package</span></code>, <code class="docutils literal notranslate"><span class="pre">type</span></code>, <code class="docutils literal notranslate"><span class="pre">func</span></code>,
+<code class="docutils literal notranslate"><span class="pre">method</span></code>, <code class="docutils literal notranslate"><span class="pre">const</span></code>, <code class="docutils literal notranslate"><span class="pre">var</span></code> and <code class="docutils literal notranslate"><span class="pre">field</span></code>.</p></li>
+</ul>
+</section>
+<section id="departures-from-the-specification">
+<h2>Departures From the Specification<a class="headerlink" href="#departures-from-the-specification" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">conformance/unsupported.txt</span></code> lists what Go cannot express:</p>
+<ul class="simple">
+<li><p>A null for a value type, and a skipped argument with no default. A nil slice or map is the empty
+value.</p></li>
+<li><p>A hash of a value or of a stream handle, and an interrupt of a goroutine.</p></li>
+<li><p>A static method called through an object, as a static method is a package function.</p></li>
+<li><p>A negative or NaN wait timeout, as a wait takes a context.</p></li>
+<li><p>A stream of a procedure that returns an event, which has no <code class="docutils literal notranslate"><span class="pre">Call</span></code> form.</p></li>
+<li><p>Zero, negative and NaN timeouts, which a <code class="docutils literal notranslate"><span class="pre">time.Duration</span></code> holds with other meanings or not at
+all.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">conformance/expected-failures.txt</span></code> lists the deprecation of a member a deprecated class
+inherits, as the member is the base class’s, and the extension members, which the bundled stubs
+lack.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="js.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">JavaScript Client Design</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="rust.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Rust Client Design</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#packages-and-generated-stubs">Packages and Generated Stubs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#calls">Calls</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#optional-arguments">Optional Arguments</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#values">Values</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#class-hierarchies">Class Hierarchies</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#streams-and-events">Streams and Events</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#server-side-functions">Server Side Functions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#errors">Errors</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#connections">Connections</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#api-reference">API Reference</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#departures-from-the-specification">Departures From the Specification</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/client-design/go.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2015-2026, kRPC Org.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

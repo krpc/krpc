@@ -5,7 +5,7 @@ vessel = conn.space_center.active_vessel
 flight = vessel.flight()
 expression = conn.krpc.Expression
 types = conn.krpc.Type
-mean_altitude = conn.get_call(getattr, flight, "mean_altitude")
+mean_altitude = conn.get_call(lambda: flight.mean_altitude)
 # [docs]
 # Truncate the altitude to a whole number of meters
 expr = expression.cast(expression.call(mean_altitude), types.int())

@@ -10,6 +10,8 @@ AircraftAutopilot
 
    The Aircraft Autopilot window, which holds a heading, altitude, vertical speed, roll and speed.
 
+   | Base class: :type:`krpc_MechJeb_ComputerModule_t`
+
    .. macro:: KRPC_CLASS_MECHJEB_AIRCRAFTAUTOPILOT
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
@@ -18,6 +20,8 @@ AircraftAutopilot
    .. function:: krpc_error_t krpc_MechJeb_AircraftAutopilot_set_Enabled(krpc_connection_t connection, krpc_MechJeb_AircraftAutopilot_t instance, bool value)
 
       Whether the module is enabled.
+
+      Inherited from :func:`krpc_MechJeb_ComputerModule_Enabled`.
 
       :Game Scenes: Flight
 

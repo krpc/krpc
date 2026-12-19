@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Python &#8212; kRPC v0.8.0 documentation</title>
+    <title>Python &#8212; kRPC v0.9.0 documentation</title>
   
   
   
@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/lua.css" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=ba67256c" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=7abfd983" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=486e5634"></script>
+    <script src="_static/documentation_options.js?v=39bb1c6d"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
@@ -48,14 +48,14 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://krpc.github.io/krpc/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.8.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.9.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="_static/external-links.js?v=e8892020"></script>
     <script src="_static/build-info.js?v=19ceb065"></script>
-    <link rel="canonical" href="https://krpc.github.io/krpc/0.8.0/python.html" />
+    <link rel="canonical" href="https://krpc.github.io/krpc/0.9.0/python.html" />
     <link rel="icon" href="_static/logo-mark.svg"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.8.0" />
+  <meta name="docsearch:version" content="0.9.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -489,6 +489,7 @@
 <li class="toctree-l3"><a class="reference internal" href="python/api/space-center/closest-approach.html">Closest Approach</a></li>
 <li class="toctree-l3"><a class="reference internal" href="python/api/space-center/control.html">Control</a></li>
 <li class="toctree-l3"><a class="reference internal" href="python/api/space-center/comms.html">Communications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python/api/space-center/space-objects.html">Space Objects</a></li>
 <li class="toctree-l3"><a class="reference internal" href="python/api/space-center/parts.html">Parts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="python/api/space-center/resources.html">Resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="python/api/space-center/node.html">Node</a></li>
@@ -502,6 +503,11 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="python/api/drawing.html">Drawing</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="python/api/drawing/drawing.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python/api/drawing/drawable.html">Drawable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python/api/drawing/path.html">Path</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python/api/drawing/framed-path.html">FramedPath</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python/api/drawing/sphere-shape.html">SphereShape</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python/api/drawing/marker.html">Marker</a></li>
 <li class="toctree-l3"><a class="reference internal" href="python/api/drawing/arc.html">Arc</a></li>
 <li class="toctree-l3"><a class="reference internal" href="python/api/drawing/box.html">Box</a></li>
 <li class="toctree-l3"><a class="reference internal" href="python/api/drawing/circle.html">Circle</a></li>
@@ -519,6 +525,10 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="python/api/ui.html">User Interface</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="python/api/ui/ui.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python/api/ui/object.html">Object</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python/api/ui/control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python/api/ui/input-control.html">Input Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python/api/ui/container.html">Container</a></li>
 <li class="toctree-l3"><a class="reference internal" href="python/api/ui/canvas.html">Canvas</a></li>
 <li class="toctree-l3"><a class="reference internal" href="python/api/ui/panel.html">Panel</a></li>
 <li class="toctree-l3"><a class="reference internal" href="python/api/ui/text.html">Text</a></li>
@@ -567,15 +577,12 @@
 <li class="toctree-l3"><a class="reference internal" href="python/api/kerbal-engineer-redux/rendezvous.html">Rendezvous</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="python/api/lidar.html">LIDAR</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="python/api/lidar/lidar.html">Service</a></li>
-<li class="toctree-l3"><a class="reference internal" href="python/api/lidar/laser.html">Laser</a></li>
-</ul>
-</details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="python/api/mechjeb.html">MechJeb</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="python/api/mechjeb/mechjeb.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python/api/mechjeb/computer-module.html">ComputerModule</a></li>
 <li class="toctree-l3"><a class="reference internal" href="python/api/mechjeb/ascent-guidance.html">AscentGuidance</a></li>
 <li class="toctree-l3"><a class="reference internal" href="python/api/mechjeb/utilities.html">Utilities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python/api/mechjeb/stage-stats.html">StageStats</a></li>
 <li class="toctree-l3"><a class="reference internal" href="python/api/mechjeb/maneuver-planner.html">ManeuverPlanner</a></li>
 <li class="toctree-l3"><a class="reference internal" href="python/api/mechjeb/landing-guidance.html">LandingGuidance</a></li>
 <li class="toctree-l3"><a class="reference internal" href="python/api/mechjeb/rendezvous-autopilot.html">RendezvousAutopilot</a></li>
@@ -638,6 +645,7 @@
 <li class="toctree-l3"><a class="reference internal" href="csharp/api/space-center/closest-approach.html">Closest Approach</a></li>
 <li class="toctree-l3"><a class="reference internal" href="csharp/api/space-center/control.html">Control</a></li>
 <li class="toctree-l3"><a class="reference internal" href="csharp/api/space-center/comms.html">Communications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="csharp/api/space-center/space-objects.html">Space Objects</a></li>
 <li class="toctree-l3"><a class="reference internal" href="csharp/api/space-center/parts.html">Parts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="csharp/api/space-center/resources.html">Resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="csharp/api/space-center/node.html">Node</a></li>
@@ -651,6 +659,11 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="csharp/api/drawing.html">Drawing</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="csharp/api/drawing/drawing.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="csharp/api/drawing/drawable.html">Drawable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="csharp/api/drawing/path.html">Path</a></li>
+<li class="toctree-l3"><a class="reference internal" href="csharp/api/drawing/framed-path.html">FramedPath</a></li>
+<li class="toctree-l3"><a class="reference internal" href="csharp/api/drawing/sphere-shape.html">SphereShape</a></li>
+<li class="toctree-l3"><a class="reference internal" href="csharp/api/drawing/marker.html">Marker</a></li>
 <li class="toctree-l3"><a class="reference internal" href="csharp/api/drawing/arc.html">Arc</a></li>
 <li class="toctree-l3"><a class="reference internal" href="csharp/api/drawing/box.html">Box</a></li>
 <li class="toctree-l3"><a class="reference internal" href="csharp/api/drawing/circle.html">Circle</a></li>
@@ -668,6 +681,10 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="csharp/api/ui.html">User Interface</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="csharp/api/ui/ui.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="csharp/api/ui/object.html">Object</a></li>
+<li class="toctree-l3"><a class="reference internal" href="csharp/api/ui/control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="csharp/api/ui/input-control.html">Input Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="csharp/api/ui/container.html">Container</a></li>
 <li class="toctree-l3"><a class="reference internal" href="csharp/api/ui/canvas.html">Canvas</a></li>
 <li class="toctree-l3"><a class="reference internal" href="csharp/api/ui/panel.html">Panel</a></li>
 <li class="toctree-l3"><a class="reference internal" href="csharp/api/ui/text.html">Text</a></li>
@@ -716,15 +733,12 @@
 <li class="toctree-l3"><a class="reference internal" href="csharp/api/kerbal-engineer-redux/rendezvous.html">Rendezvous</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="csharp/api/lidar.html">LIDAR</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="csharp/api/lidar/lidar.html">Service</a></li>
-<li class="toctree-l3"><a class="reference internal" href="csharp/api/lidar/laser.html">Laser</a></li>
-</ul>
-</details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="csharp/api/mechjeb.html">MechJeb</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="csharp/api/mechjeb/mechjeb.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="csharp/api/mechjeb/computer-module.html">ComputerModule</a></li>
 <li class="toctree-l3"><a class="reference internal" href="csharp/api/mechjeb/ascent-guidance.html">AscentGuidance</a></li>
 <li class="toctree-l3"><a class="reference internal" href="csharp/api/mechjeb/utilities.html">Utilities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="csharp/api/mechjeb/stage-stats.html">StageStats</a></li>
 <li class="toctree-l3"><a class="reference internal" href="csharp/api/mechjeb/maneuver-planner.html">ManeuverPlanner</a></li>
 <li class="toctree-l3"><a class="reference internal" href="csharp/api/mechjeb/landing-guidance.html">LandingGuidance</a></li>
 <li class="toctree-l3"><a class="reference internal" href="csharp/api/mechjeb/rendezvous-autopilot.html">RendezvousAutopilot</a></li>
@@ -787,6 +801,7 @@
 <li class="toctree-l3"><a class="reference internal" href="cpp/api/space-center/closest-approach.html">Closest Approach</a></li>
 <li class="toctree-l3"><a class="reference internal" href="cpp/api/space-center/control.html">Control</a></li>
 <li class="toctree-l3"><a class="reference internal" href="cpp/api/space-center/comms.html">Communications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cpp/api/space-center/space-objects.html">Space Objects</a></li>
 <li class="toctree-l3"><a class="reference internal" href="cpp/api/space-center/parts.html">Parts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="cpp/api/space-center/resources.html">Resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="cpp/api/space-center/node.html">Node</a></li>
@@ -800,6 +815,11 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="cpp/api/drawing.html">Drawing</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="cpp/api/drawing/drawing.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cpp/api/drawing/drawable.html">Drawable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cpp/api/drawing/path.html">Path</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cpp/api/drawing/framed-path.html">FramedPath</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cpp/api/drawing/sphere-shape.html">SphereShape</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cpp/api/drawing/marker.html">Marker</a></li>
 <li class="toctree-l3"><a class="reference internal" href="cpp/api/drawing/arc.html">Arc</a></li>
 <li class="toctree-l3"><a class="reference internal" href="cpp/api/drawing/box.html">Box</a></li>
 <li class="toctree-l3"><a class="reference internal" href="cpp/api/drawing/circle.html">Circle</a></li>
@@ -817,6 +837,10 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="cpp/api/ui.html">User Interface</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="cpp/api/ui/ui.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cpp/api/ui/object.html">Object</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cpp/api/ui/control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cpp/api/ui/input-control.html">Input Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cpp/api/ui/container.html">Container</a></li>
 <li class="toctree-l3"><a class="reference internal" href="cpp/api/ui/canvas.html">Canvas</a></li>
 <li class="toctree-l3"><a class="reference internal" href="cpp/api/ui/panel.html">Panel</a></li>
 <li class="toctree-l3"><a class="reference internal" href="cpp/api/ui/text.html">Text</a></li>
@@ -865,15 +889,12 @@
 <li class="toctree-l3"><a class="reference internal" href="cpp/api/kerbal-engineer-redux/rendezvous.html">Rendezvous</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="cpp/api/lidar.html">LIDAR</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="cpp/api/lidar/lidar.html">Service</a></li>
-<li class="toctree-l3"><a class="reference internal" href="cpp/api/lidar/laser.html">Laser</a></li>
-</ul>
-</details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="cpp/api/mechjeb.html">MechJeb</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="cpp/api/mechjeb/mechjeb.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cpp/api/mechjeb/computer-module.html">ComputerModule</a></li>
 <li class="toctree-l3"><a class="reference internal" href="cpp/api/mechjeb/ascent-guidance.html">AscentGuidance</a></li>
 <li class="toctree-l3"><a class="reference internal" href="cpp/api/mechjeb/utilities.html">Utilities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cpp/api/mechjeb/stage-stats.html">StageStats</a></li>
 <li class="toctree-l3"><a class="reference internal" href="cpp/api/mechjeb/maneuver-planner.html">ManeuverPlanner</a></li>
 <li class="toctree-l3"><a class="reference internal" href="cpp/api/mechjeb/landing-guidance.html">LandingGuidance</a></li>
 <li class="toctree-l3"><a class="reference internal" href="cpp/api/mechjeb/rendezvous-autopilot.html">RendezvousAutopilot</a></li>
@@ -936,6 +957,7 @@
 <li class="toctree-l3"><a class="reference internal" href="cnano/api/space-center/closest-approach.html">Closest Approach</a></li>
 <li class="toctree-l3"><a class="reference internal" href="cnano/api/space-center/control.html">Control</a></li>
 <li class="toctree-l3"><a class="reference internal" href="cnano/api/space-center/comms.html">Communications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cnano/api/space-center/space-objects.html">Space Objects</a></li>
 <li class="toctree-l3"><a class="reference internal" href="cnano/api/space-center/parts.html">Parts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="cnano/api/space-center/resources.html">Resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="cnano/api/space-center/node.html">Node</a></li>
@@ -949,6 +971,11 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="cnano/api/drawing.html">Drawing</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="cnano/api/drawing/drawing.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cnano/api/drawing/drawable.html">Drawable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cnano/api/drawing/path.html">Path</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cnano/api/drawing/framed-path.html">FramedPath</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cnano/api/drawing/sphere-shape.html">SphereShape</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cnano/api/drawing/marker.html">Marker</a></li>
 <li class="toctree-l3"><a class="reference internal" href="cnano/api/drawing/arc.html">Arc</a></li>
 <li class="toctree-l3"><a class="reference internal" href="cnano/api/drawing/box.html">Box</a></li>
 <li class="toctree-l3"><a class="reference internal" href="cnano/api/drawing/circle.html">Circle</a></li>
@@ -966,6 +993,10 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="cnano/api/ui.html">User Interface</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="cnano/api/ui/ui.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cnano/api/ui/object.html">Object</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cnano/api/ui/control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cnano/api/ui/input-control.html">Input Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cnano/api/ui/container.html">Container</a></li>
 <li class="toctree-l3"><a class="reference internal" href="cnano/api/ui/canvas.html">Canvas</a></li>
 <li class="toctree-l3"><a class="reference internal" href="cnano/api/ui/panel.html">Panel</a></li>
 <li class="toctree-l3"><a class="reference internal" href="cnano/api/ui/text.html">Text</a></li>
@@ -1014,15 +1045,12 @@
 <li class="toctree-l3"><a class="reference internal" href="cnano/api/kerbal-engineer-redux/rendezvous.html">Rendezvous</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="cnano/api/lidar.html">LIDAR</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="cnano/api/lidar/lidar.html">Service</a></li>
-<li class="toctree-l3"><a class="reference internal" href="cnano/api/lidar/laser.html">Laser</a></li>
-</ul>
-</details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="cnano/api/mechjeb.html">MechJeb</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="cnano/api/mechjeb/mechjeb.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cnano/api/mechjeb/computer-module.html">ComputerModule</a></li>
 <li class="toctree-l3"><a class="reference internal" href="cnano/api/mechjeb/ascent-guidance.html">AscentGuidance</a></li>
 <li class="toctree-l3"><a class="reference internal" href="cnano/api/mechjeb/utilities.html">Utilities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cnano/api/mechjeb/stage-stats.html">StageStats</a></li>
 <li class="toctree-l3"><a class="reference internal" href="cnano/api/mechjeb/maneuver-planner.html">ManeuverPlanner</a></li>
 <li class="toctree-l3"><a class="reference internal" href="cnano/api/mechjeb/landing-guidance.html">LandingGuidance</a></li>
 <li class="toctree-l3"><a class="reference internal" href="cnano/api/mechjeb/rendezvous-autopilot.html">RendezvousAutopilot</a></li>
@@ -1085,6 +1113,7 @@
 <li class="toctree-l3"><a class="reference internal" href="java/api/space-center/closest-approach.html">Closest Approach</a></li>
 <li class="toctree-l3"><a class="reference internal" href="java/api/space-center/control.html">Control</a></li>
 <li class="toctree-l3"><a class="reference internal" href="java/api/space-center/comms.html">Communications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="java/api/space-center/space-objects.html">Space Objects</a></li>
 <li class="toctree-l3"><a class="reference internal" href="java/api/space-center/parts.html">Parts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="java/api/space-center/resources.html">Resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="java/api/space-center/node.html">Node</a></li>
@@ -1098,6 +1127,11 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="java/api/drawing.html">Drawing</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="java/api/drawing/drawing.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="java/api/drawing/drawable.html">Drawable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="java/api/drawing/path.html">Path</a></li>
+<li class="toctree-l3"><a class="reference internal" href="java/api/drawing/framed-path.html">FramedPath</a></li>
+<li class="toctree-l3"><a class="reference internal" href="java/api/drawing/sphere-shape.html">SphereShape</a></li>
+<li class="toctree-l3"><a class="reference internal" href="java/api/drawing/marker.html">Marker</a></li>
 <li class="toctree-l3"><a class="reference internal" href="java/api/drawing/arc.html">Arc</a></li>
 <li class="toctree-l3"><a class="reference internal" href="java/api/drawing/box.html">Box</a></li>
 <li class="toctree-l3"><a class="reference internal" href="java/api/drawing/circle.html">Circle</a></li>
@@ -1115,6 +1149,10 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="java/api/ui.html">User Interface</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="java/api/ui/ui.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="java/api/ui/object.html">Object</a></li>
+<li class="toctree-l3"><a class="reference internal" href="java/api/ui/control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="java/api/ui/input-control.html">Input Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="java/api/ui/container.html">Container</a></li>
 <li class="toctree-l3"><a class="reference internal" href="java/api/ui/canvas.html">Canvas</a></li>
 <li class="toctree-l3"><a class="reference internal" href="java/api/ui/panel.html">Panel</a></li>
 <li class="toctree-l3"><a class="reference internal" href="java/api/ui/text.html">Text</a></li>
@@ -1163,15 +1201,12 @@
 <li class="toctree-l3"><a class="reference internal" href="java/api/kerbal-engineer-redux/rendezvous.html">Rendezvous</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="java/api/lidar.html">LIDAR</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="java/api/lidar/lidar.html">Service</a></li>
-<li class="toctree-l3"><a class="reference internal" href="java/api/lidar/laser.html">Laser</a></li>
-</ul>
-</details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="java/api/mechjeb.html">MechJeb</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="java/api/mechjeb/mechjeb.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="java/api/mechjeb/computer-module.html">ComputerModule</a></li>
 <li class="toctree-l3"><a class="reference internal" href="java/api/mechjeb/ascent-guidance.html">AscentGuidance</a></li>
 <li class="toctree-l3"><a class="reference internal" href="java/api/mechjeb/utilities.html">Utilities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="java/api/mechjeb/stage-stats.html">StageStats</a></li>
 <li class="toctree-l3"><a class="reference internal" href="java/api/mechjeb/maneuver-planner.html">ManeuverPlanner</a></li>
 <li class="toctree-l3"><a class="reference internal" href="java/api/mechjeb/landing-guidance.html">LandingGuidance</a></li>
 <li class="toctree-l3"><a class="reference internal" href="java/api/mechjeb/rendezvous-autopilot.html">RendezvousAutopilot</a></li>
@@ -1234,6 +1269,7 @@
 <li class="toctree-l3"><a class="reference internal" href="lua/api/space-center/closest-approach.html">Closest Approach</a></li>
 <li class="toctree-l3"><a class="reference internal" href="lua/api/space-center/control.html">Control</a></li>
 <li class="toctree-l3"><a class="reference internal" href="lua/api/space-center/comms.html">Communications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lua/api/space-center/space-objects.html">Space Objects</a></li>
 <li class="toctree-l3"><a class="reference internal" href="lua/api/space-center/parts.html">Parts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="lua/api/space-center/resources.html">Resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="lua/api/space-center/node.html">Node</a></li>
@@ -1247,6 +1283,11 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="lua/api/drawing.html">Drawing</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="lua/api/drawing/drawing.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lua/api/drawing/drawable.html">Drawable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lua/api/drawing/path.html">Path</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lua/api/drawing/framed-path.html">FramedPath</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lua/api/drawing/sphere-shape.html">SphereShape</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lua/api/drawing/marker.html">Marker</a></li>
 <li class="toctree-l3"><a class="reference internal" href="lua/api/drawing/arc.html">Arc</a></li>
 <li class="toctree-l3"><a class="reference internal" href="lua/api/drawing/box.html">Box</a></li>
 <li class="toctree-l3"><a class="reference internal" href="lua/api/drawing/circle.html">Circle</a></li>
@@ -1264,6 +1305,10 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="lua/api/ui.html">User Interface</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="lua/api/ui/ui.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lua/api/ui/object.html">Object</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lua/api/ui/control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lua/api/ui/input-control.html">Input Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lua/api/ui/container.html">Container</a></li>
 <li class="toctree-l3"><a class="reference internal" href="lua/api/ui/canvas.html">Canvas</a></li>
 <li class="toctree-l3"><a class="reference internal" href="lua/api/ui/panel.html">Panel</a></li>
 <li class="toctree-l3"><a class="reference internal" href="lua/api/ui/text.html">Text</a></li>
@@ -1312,15 +1357,12 @@
 <li class="toctree-l3"><a class="reference internal" href="lua/api/kerbal-engineer-redux/rendezvous.html">Rendezvous</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="lua/api/lidar.html">LIDAR</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="lua/api/lidar/lidar.html">Service</a></li>
-<li class="toctree-l3"><a class="reference internal" href="lua/api/lidar/laser.html">Laser</a></li>
-</ul>
-</details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="lua/api/mechjeb.html">MechJeb</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="lua/api/mechjeb/mechjeb.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lua/api/mechjeb/computer-module.html">ComputerModule</a></li>
 <li class="toctree-l3"><a class="reference internal" href="lua/api/mechjeb/ascent-guidance.html">AscentGuidance</a></li>
 <li class="toctree-l3"><a class="reference internal" href="lua/api/mechjeb/utilities.html">Utilities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lua/api/mechjeb/stage-stats.html">StageStats</a></li>
 <li class="toctree-l3"><a class="reference internal" href="lua/api/mechjeb/maneuver-planner.html">ManeuverPlanner</a></li>
 <li class="toctree-l3"><a class="reference internal" href="lua/api/mechjeb/landing-guidance.html">LandingGuidance</a></li>
 <li class="toctree-l3"><a class="reference internal" href="lua/api/mechjeb/rendezvous-autopilot.html">RendezvousAutopilot</a></li>
@@ -1383,6 +1425,7 @@
 <li class="toctree-l3"><a class="reference internal" href="js/api/space-center/closest-approach.html">Closest Approach</a></li>
 <li class="toctree-l3"><a class="reference internal" href="js/api/space-center/control.html">Control</a></li>
 <li class="toctree-l3"><a class="reference internal" href="js/api/space-center/comms.html">Communications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="js/api/space-center/space-objects.html">Space Objects</a></li>
 <li class="toctree-l3"><a class="reference internal" href="js/api/space-center/parts.html">Parts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="js/api/space-center/resources.html">Resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="js/api/space-center/node.html">Node</a></li>
@@ -1396,6 +1439,11 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="js/api/drawing.html">Drawing</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="js/api/drawing/drawing.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="js/api/drawing/drawable.html">Drawable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="js/api/drawing/path.html">Path</a></li>
+<li class="toctree-l3"><a class="reference internal" href="js/api/drawing/framed-path.html">FramedPath</a></li>
+<li class="toctree-l3"><a class="reference internal" href="js/api/drawing/sphere-shape.html">SphereShape</a></li>
+<li class="toctree-l3"><a class="reference internal" href="js/api/drawing/marker.html">Marker</a></li>
 <li class="toctree-l3"><a class="reference internal" href="js/api/drawing/arc.html">Arc</a></li>
 <li class="toctree-l3"><a class="reference internal" href="js/api/drawing/box.html">Box</a></li>
 <li class="toctree-l3"><a class="reference internal" href="js/api/drawing/circle.html">Circle</a></li>
@@ -1413,6 +1461,10 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="js/api/ui.html">User Interface</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="js/api/ui/ui.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="js/api/ui/object.html">Object</a></li>
+<li class="toctree-l3"><a class="reference internal" href="js/api/ui/control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="js/api/ui/input-control.html">Input Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="js/api/ui/container.html">Container</a></li>
 <li class="toctree-l3"><a class="reference internal" href="js/api/ui/canvas.html">Canvas</a></li>
 <li class="toctree-l3"><a class="reference internal" href="js/api/ui/panel.html">Panel</a></li>
 <li class="toctree-l3"><a class="reference internal" href="js/api/ui/text.html">Text</a></li>
@@ -1461,15 +1513,12 @@
 <li class="toctree-l3"><a class="reference internal" href="js/api/kerbal-engineer-redux/rendezvous.html">Rendezvous</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="js/api/lidar.html">LIDAR</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="js/api/lidar/lidar.html">Service</a></li>
-<li class="toctree-l3"><a class="reference internal" href="js/api/lidar/laser.html">Laser</a></li>
-</ul>
-</details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="js/api/mechjeb.html">MechJeb</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="js/api/mechjeb/mechjeb.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="js/api/mechjeb/computer-module.html">ComputerModule</a></li>
 <li class="toctree-l3"><a class="reference internal" href="js/api/mechjeb/ascent-guidance.html">AscentGuidance</a></li>
 <li class="toctree-l3"><a class="reference internal" href="js/api/mechjeb/utilities.html">Utilities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="js/api/mechjeb/stage-stats.html">StageStats</a></li>
 <li class="toctree-l3"><a class="reference internal" href="js/api/mechjeb/maneuver-planner.html">ManeuverPlanner</a></li>
 <li class="toctree-l3"><a class="reference internal" href="js/api/mechjeb/landing-guidance.html">LandingGuidance</a></li>
 <li class="toctree-l3"><a class="reference internal" href="js/api/mechjeb/rendezvous-autopilot.html">RendezvousAutopilot</a></li>
@@ -1514,6 +1563,318 @@
 </details></li>
 </ul>
 </details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="go.html">Go</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="go/api/krpc.html">KRPC</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="go/api/krpc/krpc.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/krpc/expressions.html">Expressions</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="go/api/stdlib.html">Standard Library</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="go/api/space-center.html">SpaceCenter</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="go/api/space-center/space-center.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/space-center/vessel.html">Vessel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/space-center/stage.html">Stage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/space-center/editor.html">Editor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/space-center/celestial-body.html">CelestialBody</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/space-center/flight.html">Flight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/space-center/orbit.html">Orbit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/space-center/closest-approach.html">Closest Approach</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/space-center/control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/space-center/comms.html">Communications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/space-center/space-objects.html">Space Objects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/space-center/parts.html">Parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/space-center/resources.html">Resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/space-center/node.html">Node</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/space-center/reference-frame.html">ReferenceFrame</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/space-center/auto-pilot.html">AutoPilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/space-center/camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/space-center/waypoints.html">Waypoints</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/space-center/contracts.html">Contracts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/space-center/alarms.html">Alarms</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="go/api/drawing.html">Drawing</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="go/api/drawing/drawing.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/drawing/drawable.html">Drawable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/drawing/path.html">Path</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/drawing/framed-path.html">FramedPath</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/drawing/sphere-shape.html">SphereShape</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/drawing/marker.html">Marker</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/drawing/arc.html">Arc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/drawing/box.html">Box</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/drawing/circle.html">Circle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/drawing/image.html">Image</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/drawing/line.html">Line</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/drawing/map-marker.html">MapMarker</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/drawing/navball-marker.html">NavballMarker</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/drawing/orbit-path.html">OrbitPath</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/drawing/point.html">Point</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/drawing/polygon.html">Polygon</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/drawing/polyline.html">Polyline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/drawing/sphere.html">Sphere</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/drawing/text.html">Text</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="go/api/ui.html">User Interface</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="go/api/ui/ui.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/ui/object.html">Object</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/ui/control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/ui/input-control.html">Input Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/ui/container.html">Container</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/ui/canvas.html">Canvas</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/ui/panel.html">Panel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/ui/text.html">Text</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/ui/button.html">Button</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/ui/input-field.html">InputField</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/ui/toggle.html">Toggle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/ui/toggle-group.html">Toggle Group</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/ui/slider.html">Slider</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/ui/dropdown.html">Dropdown</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/ui/image.html">Image</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/ui/scroll-view.html">Scroll View</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/ui/layout.html">Layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/ui/layout-element.html">Layout Element</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/ui/size-fitter.html">Size Fitter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/ui/rect-transform.html">Rect Transform</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="go/api/debug.html">Debug</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="go/api/debug/debug.html">Service</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="go/api/docking-camera.html">Docking Camera</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="go/api/docking-camera/docking-camera.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/docking-camera/camera.html">Camera</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="go/api/infernal-robotics.html">InfernalRobotics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="go/api/infernal-robotics/infernal-robotics.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/infernal-robotics/servo-group.html">ServoGroup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/infernal-robotics/servo.html">Servo</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="go/api/kerbal-alarm-clock.html">Kerbal Alarm Clock</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="go/api/kerbal-alarm-clock/kerbal-alarm-clock.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/kerbal-alarm-clock/alarm.html">Alarm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/kerbal-alarm-clock/alarm-type.html">AlarmType</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/kerbal-alarm-clock/alarm-action.html">AlarmAction</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="go/api/kerbal-engineer-redux.html">Kerbal Engineer Redux</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="go/api/kerbal-engineer-redux/kerbal-engineer-redux.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/kerbal-engineer-redux/impact.html">Impact</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/kerbal-engineer-redux/suicide-burn.html">Suicide Burn</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/kerbal-engineer-redux/stage.html">Stage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/kerbal-engineer-redux/burn-time.html">Burn Time</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/kerbal-engineer-redux/rendezvous.html">Rendezvous</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="go/api/mechjeb.html">MechJeb</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="go/api/mechjeb/mechjeb.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/mechjeb/computer-module.html">ComputerModule</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/mechjeb/ascent-guidance.html">AscentGuidance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/mechjeb/utilities.html">Utilities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/mechjeb/stage-stats.html">StageStats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/mechjeb/maneuver-planner.html">ManeuverPlanner</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/mechjeb/landing-guidance.html">LandingGuidance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/mechjeb/rendezvous-autopilot.html">RendezvousAutopilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/mechjeb/docking-autopilot.html">DockingAutopilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/mechjeb/aircraft-autopilot.html">AircraftAutopilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/mechjeb/aircraft-approach.html">AircraftApproach</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/mechjeb/rover-autopilot.html">RoverAutopilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/mechjeb/smart-ass.html">SmartASS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/mechjeb/smart-rcs.html">SmartRCS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/mechjeb/translatron.html">Translatron</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/mechjeb/attitude-adjustment.html">AttitudeAdjustment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/mechjeb/target-controller.html">TargetController</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/mechjeb/migration.html">Migration from KRPC.MechJeb 0.7.1</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="go/api/raster-prop-monitor.html">Raster Prop Monitor</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="go/api/raster-prop-monitor/raster-prop-monitor.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/raster-prop-monitor/computer.html">Computer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/raster-prop-monitor/monitor.html">Monitor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/raster-prop-monitor/display.html">Display</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/raster-prop-monitor/external-camera.html">External Camera</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="go/api/remote-tech.html">RemoteTech</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="go/api/remote-tech/remote-tech.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/remote-tech/comms.html">Comms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/remote-tech/antenna.html">Antenna</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="go/api/scansat.html">SCANsat</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="go/api/scansat/scansat.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/scansat/scanner.html">Scanner</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/scansat/map.html">Map</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="go/api/trajectories.html">Trajectories</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="go/api/trajectories/trajectories.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/trajectories/patch.html">Patch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/trajectories/descent-profile.html">DescentProfile</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/trajectories/descent-profile-node.html">DescentProfileNode</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="rust.html">Rust</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="rust/api/krpc.html">KRPC</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/krpc/krpc.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/krpc/expressions.html">Expressions</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="rust/api/stdlib.html">Standard Library</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="rust/api/space-center.html">SpaceCenter</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/space-center/space-center.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/space-center/vessel.html">Vessel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/space-center/stage.html">Stage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/space-center/editor.html">Editor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/space-center/celestial-body.html">CelestialBody</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/space-center/flight.html">Flight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/space-center/orbit.html">Orbit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/space-center/closest-approach.html">Closest Approach</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/space-center/control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/space-center/comms.html">Communications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/space-center/space-objects.html">Space Objects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/space-center/parts.html">Parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/space-center/resources.html">Resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/space-center/node.html">Node</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/space-center/reference-frame.html">ReferenceFrame</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/space-center/auto-pilot.html">AutoPilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/space-center/camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/space-center/waypoints.html">Waypoints</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/space-center/contracts.html">Contracts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/space-center/alarms.html">Alarms</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="rust/api/drawing.html">Drawing</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/drawing/drawing.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/drawing/drawable.html">Drawable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/drawing/path.html">Path</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/drawing/framed-path.html">FramedPath</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/drawing/sphere-shape.html">SphereShape</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/drawing/marker.html">Marker</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/drawing/arc.html">Arc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/drawing/box.html">Box</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/drawing/circle.html">Circle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/drawing/image.html">Image</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/drawing/line.html">Line</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/drawing/map-marker.html">MapMarker</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/drawing/navball-marker.html">NavballMarker</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/drawing/orbit-path.html">OrbitPath</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/drawing/point.html">Point</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/drawing/polygon.html">Polygon</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/drawing/polyline.html">Polyline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/drawing/sphere.html">Sphere</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/drawing/text.html">Text</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="rust/api/ui.html">User Interface</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/ui/ui.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/ui/object.html">Object</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/ui/control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/ui/input-control.html">Input Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/ui/container.html">Container</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/ui/canvas.html">Canvas</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/ui/panel.html">Panel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/ui/text.html">Text</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/ui/button.html">Button</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/ui/input-field.html">InputField</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/ui/toggle.html">Toggle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/ui/toggle-group.html">Toggle Group</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/ui/slider.html">Slider</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/ui/dropdown.html">Dropdown</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/ui/image.html">Image</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/ui/scroll-view.html">Scroll View</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/ui/layout.html">Layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/ui/layout-element.html">Layout Element</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/ui/size-fitter.html">Size Fitter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/ui/rect-transform.html">Rect Transform</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="rust/api/debug.html">Debug</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/debug/debug.html">Service</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="rust/api/docking-camera.html">Docking Camera</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/docking-camera/docking-camera.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/docking-camera/camera.html">Camera</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="rust/api/infernal-robotics.html">InfernalRobotics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/infernal-robotics/infernal-robotics.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/infernal-robotics/servo-group.html">ServoGroup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/infernal-robotics/servo.html">Servo</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="rust/api/kerbal-alarm-clock.html">Kerbal Alarm Clock</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/kerbal-alarm-clock/kerbal-alarm-clock.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/kerbal-alarm-clock/alarm.html">Alarm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/kerbal-alarm-clock/alarm-type.html">AlarmType</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/kerbal-alarm-clock/alarm-action.html">AlarmAction</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="rust/api/kerbal-engineer-redux.html">Kerbal Engineer Redux</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/kerbal-engineer-redux/kerbal-engineer-redux.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/kerbal-engineer-redux/impact.html">Impact</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/kerbal-engineer-redux/suicide-burn.html">Suicide Burn</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/kerbal-engineer-redux/stage.html">Stage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/kerbal-engineer-redux/burn-time.html">Burn Time</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/kerbal-engineer-redux/rendezvous.html">Rendezvous</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="rust/api/mechjeb.html">MechJeb</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/mechjeb/mechjeb.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/mechjeb/computer-module.html">ComputerModule</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/mechjeb/ascent-guidance.html">AscentGuidance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/mechjeb/utilities.html">Utilities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/mechjeb/stage-stats.html">StageStats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/mechjeb/maneuver-planner.html">ManeuverPlanner</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/mechjeb/landing-guidance.html">LandingGuidance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/mechjeb/rendezvous-autopilot.html">RendezvousAutopilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/mechjeb/docking-autopilot.html">DockingAutopilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/mechjeb/aircraft-autopilot.html">AircraftAutopilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/mechjeb/aircraft-approach.html">AircraftApproach</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/mechjeb/rover-autopilot.html">RoverAutopilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/mechjeb/smart-ass.html">SmartASS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/mechjeb/smart-rcs.html">SmartRCS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/mechjeb/translatron.html">Translatron</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/mechjeb/attitude-adjustment.html">AttitudeAdjustment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/mechjeb/target-controller.html">TargetController</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/mechjeb/migration.html">Migration from KRPC.MechJeb 0.7.1</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="rust/api/raster-prop-monitor.html">Raster Prop Monitor</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/raster-prop-monitor/raster-prop-monitor.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/raster-prop-monitor/computer.html">Computer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/raster-prop-monitor/monitor.html">Monitor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/raster-prop-monitor/display.html">Display</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/raster-prop-monitor/external-camera.html">External Camera</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="rust/api/remote-tech.html">RemoteTech</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/remote-tech/remote-tech.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/remote-tech/comms.html">Comms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/remote-tech/antenna.html">Antenna</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="rust/api/scansat.html">SCANsat</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/scansat/scansat.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/scansat/scanner.html">Scanner</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/scansat/map.html">Map</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="rust/api/trajectories.html">Trajectories</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/trajectories/trajectories.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/trajectories/patch.html">Patch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/trajectories/descent-profile.html">DescentProfile</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/trajectories/descent-profile-node.html">DescentProfileNode</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="http.html">HTTP</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2 has-children"><a class="reference internal" href="http/api/krpc.html">KRPC</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="http/api/krpc/krpc.html">Service</a></li>
@@ -1531,6 +1892,7 @@
 <li class="toctree-l3"><a class="reference internal" href="http/api/space-center/closest-approach.html">Closest Approach</a></li>
 <li class="toctree-l3"><a class="reference internal" href="http/api/space-center/control.html">Control</a></li>
 <li class="toctree-l3"><a class="reference internal" href="http/api/space-center/comms.html">Communications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="http/api/space-center/space-objects.html">Space Objects</a></li>
 <li class="toctree-l3"><a class="reference internal" href="http/api/space-center/parts.html">Parts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="http/api/space-center/resources.html">Resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="http/api/space-center/node.html">Node</a></li>
@@ -1544,6 +1906,11 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="http/api/drawing.html">Drawing</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="http/api/drawing/drawing.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="http/api/drawing/drawable.html">Drawable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="http/api/drawing/path.html">Path</a></li>
+<li class="toctree-l3"><a class="reference internal" href="http/api/drawing/framed-path.html">FramedPath</a></li>
+<li class="toctree-l3"><a class="reference internal" href="http/api/drawing/sphere-shape.html">SphereShape</a></li>
+<li class="toctree-l3"><a class="reference internal" href="http/api/drawing/marker.html">Marker</a></li>
 <li class="toctree-l3"><a class="reference internal" href="http/api/drawing/arc.html">Arc</a></li>
 <li class="toctree-l3"><a class="reference internal" href="http/api/drawing/box.html">Box</a></li>
 <li class="toctree-l3"><a class="reference internal" href="http/api/drawing/circle.html">Circle</a></li>
@@ -1561,6 +1928,10 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="http/api/ui.html">User Interface</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="http/api/ui/ui.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="http/api/ui/object.html">Object</a></li>
+<li class="toctree-l3"><a class="reference internal" href="http/api/ui/control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="http/api/ui/input-control.html">Input Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="http/api/ui/container.html">Container</a></li>
 <li class="toctree-l3"><a class="reference internal" href="http/api/ui/canvas.html">Canvas</a></li>
 <li class="toctree-l3"><a class="reference internal" href="http/api/ui/panel.html">Panel</a></li>
 <li class="toctree-l3"><a class="reference internal" href="http/api/ui/text.html">Text</a></li>
@@ -1609,15 +1980,12 @@
 <li class="toctree-l3"><a class="reference internal" href="http/api/kerbal-engineer-redux/rendezvous.html">Rendezvous</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="http/api/lidar.html">LIDAR</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="http/api/lidar/lidar.html">Service</a></li>
-<li class="toctree-l3"><a class="reference internal" href="http/api/lidar/laser.html">Laser</a></li>
-</ul>
-</details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="http/api/mechjeb.html">MechJeb</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="http/api/mechjeb/mechjeb.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="http/api/mechjeb/computer-module.html">ComputerModule</a></li>
 <li class="toctree-l3"><a class="reference internal" href="http/api/mechjeb/ascent-guidance.html">AscentGuidance</a></li>
 <li class="toctree-l3"><a class="reference internal" href="http/api/mechjeb/utilities.html">Utilities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="http/api/mechjeb/stage-stats.html">StageStats</a></li>
 <li class="toctree-l3"><a class="reference internal" href="http/api/mechjeb/maneuver-planner.html">ManeuverPlanner</a></li>
 <li class="toctree-l3"><a class="reference internal" href="http/api/mechjeb/landing-guidance.html">LandingGuidance</a></li>
 <li class="toctree-l3"><a class="reference internal" href="http/api/mechjeb/rendezvous-autopilot.html">RendezvousAutopilot</a></li>
@@ -1917,6 +2285,17 @@ example, is destroyed by a load.</p>
 itself reads normally, but a call on one of its parts raises
 <code class="docutils literal notranslate"><span class="pre">conn.krpc.ObjectNotLoadedException</span></code>. The part works again once the vessel comes back into
 range.</p>
+<p>A class can derive from a base class. <code class="docutils literal notranslate"><span class="pre">SolarPanel</span></code> and <code class="docutils literal notranslate"><span class="pre">Antenna</span></code> derive from
+<code class="docutils literal notranslate"><span class="pre">DeployablePart</span></code>, the base of the part modules that deploy, so a list can hold both:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">parts</span> <span class="o">=</span> <span class="n">vessel</span><span class="o">.</span><span class="n">parts</span>
+<span class="k">for</span> <span class="n">deployable</span> <span class="ow">in</span> <span class="p">[</span><span class="o">*</span><span class="n">parts</span><span class="o">.</span><span class="n">solar_panels</span><span class="p">,</span> <span class="o">*</span><span class="n">parts</span><span class="o">.</span><span class="n">antennas</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">deployable</span><span class="o">.</span><span class="n">deployed</span><span class="p">)</span>  <span class="c1"># Declared by DeployablePart</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">deployable</span><span class="p">,</span> <span class="n">conn</span><span class="o">.</span><span class="n">space_center</span><span class="o">.</span><span class="n">SolarPanel</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">deployable</span><span class="o">.</span><span class="n">energy_flow</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>An object has the members of the bases of its class, and can be passed where a base class is
+expected. An object held as its base class keeps its own class.</p>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <p><a class="reference internal" href="user-guide/object-lifetime.html"><span class="doc">Object Lifetime</span></a> describes how each kind of object behaves in more
@@ -1970,27 +2349,39 @@ The server runs the call repeatedly, and sends your program the result each time
 <span class="n">conn</span> <span class="o">=</span> <span class="n">krpc</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
 <span class="n">vessel</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">space_center</span><span class="o">.</span><span class="n">active_vessel</span>
 <span class="n">refframe</span> <span class="o">=</span> <span class="n">vessel</span><span class="o">.</span><span class="n">orbit</span><span class="o">.</span><span class="n">body</span><span class="o">.</span><span class="n">reference_frame</span>
-<span class="n">position</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">add_stream</span><span class="p">(</span><span class="n">vessel</span><span class="o">.</span><span class="n">position</span><span class="p">,</span> <span class="n">refframe</span><span class="p">)</span>
+<span class="n">position</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">add_stream</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">vessel</span><span class="o">.</span><span class="n">position</span><span class="p">(</span><span class="n">refframe</span><span class="p">))</span>
 <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">position</span><span class="p">())</span>
 </pre></div>
 </div>
-<p><a class="reference internal" href="#krpc.Connection.add_stream" title="krpc.Connection.add_stream"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_stream()</span></code></a> creates the stream from the method and its arguments, and
-returns a <a class="reference internal" href="#krpc.stream.Stream" title="krpc.stream.Stream"><code class="xref py py-class docutils literal notranslate"><span class="pre">krpc.stream.Stream</span></code></a>. Calling it returns the stream’s latest value.</p>
-<p>A property is streamed with <code class="docutils literal notranslate"><span class="pre">getattr</span></code> and the property’s name:</p>
+<p><a class="reference internal" href="#krpc.Connection.add_stream" title="krpc.Connection.add_stream"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_stream()</span></code></a> takes a lambda of the remote call, and returns a
+<a class="reference internal" href="#krpc.stream.Stream" title="krpc.stream.Stream"><code class="xref py py-class docutils literal notranslate"><span class="pre">krpc.stream.Stream</span></code></a>. Calling it returns the stream’s latest value.</p>
+<p>A property is streamed the same way, with a lambda that reads it:</p>
 <div class="highlight-py notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">krpc</span>
 
 <span class="n">conn</span> <span class="o">=</span> <span class="n">krpc</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
 <span class="n">vessel</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">space_center</span><span class="o">.</span><span class="n">active_vessel</span>
 <span class="n">flight_info</span> <span class="o">=</span> <span class="n">vessel</span><span class="o">.</span><span class="n">flight</span><span class="p">()</span>
-<span class="n">altitude</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">add_stream</span><span class="p">(</span><span class="nb">getattr</span><span class="p">,</span> <span class="n">flight_info</span><span class="p">,</span> <span class="s2">"mean_altitude"</span><span class="p">)</span>
+<span class="n">altitude</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">add_stream</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">flight_info</span><span class="o">.</span><span class="n">mean_altitude</span><span class="p">)</span>
 <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">altitude</span><span class="p">())</span>
 </pre></div>
 </div>
+<p>The lambda is sent as the one remote call it makes, so it must make only one. Read an object into
+a variable first, as <code class="docutils literal notranslate"><span class="pre">flight_info</span></code> above: <code class="docutils literal notranslate"><span class="pre">lambda:</span> <span class="pre">vessel.flight().mean_altitude</span></code> makes two
+calls, and is compiled into a <a class="reference internal" href="#python-client-compiling-functions"><span class="std std-ref">server side function</span></a>
+that makes both on every update. The <code class="docutils literal notranslate"><span class="pre">getattr</span></code> form, <code class="docutils literal notranslate"><span class="pre">conn.add_stream(getattr,</span> <span class="pre">flight_info,</span>
+<span class="pre">&quot;mean_altitude&quot;)</span></code>, also streams a property.</p>
 <p>Each call to <a class="reference internal" href="#krpc.Connection.add_stream" title="krpc.Connection.add_stream"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_stream()</span></code></a> creates another stream. A stream of a
-procedure with no return value, or of a property setter passed with <code class="docutils literal notranslate"><span class="pre">setattr</span></code>, runs the call on
-each update for its effects. Its value is <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+procedure with no return value runs the call on each update for its effects. Its value is
+<code class="docutils literal notranslate"><span class="pre">None</span></code>. A property setter is streamed with a <code class="docutils literal notranslate"><span class="pre">def</span></code> whose body is one assignment to it,
+followed by the value:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">set_throttle</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+    <span class="n">control</span><span class="o">.</span><span class="n">throttle</span> <span class="o">=</span> <span class="n">value</span>
+
+<span class="n">conn</span><span class="o">.</span><span class="n">add_stream</span><span class="p">(</span><span class="n">set_throttle</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span>
+</pre></div>
+</div>
 <p>A stream runs until you remove it with <a class="reference internal" href="#krpc.stream.Stream.remove" title="krpc.stream.Stream.remove"><code class="xref py py-meth docutils literal notranslate"><span class="pre">remove()</span></code></a>, or the connection
 closes. It keeps running after your program drops its last reference to it, so remove a stream you
 no longer need. A <code class="docutils literal notranslate"><span class="pre">with</span></code> statement removes a stream at the end of the block:</p>
@@ -1999,7 +2390,7 @@ no longer need. A <code class="docutils literal notranslate"><span class="pre">w
 <span class="n">conn</span> <span class="o">=</span> <span class="n">krpc</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
 <span class="n">vessel</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">space_center</span><span class="o">.</span><span class="n">active_vessel</span>
 <span class="n">refframe</span> <span class="o">=</span> <span class="n">vessel</span><span class="o">.</span><span class="n">orbit</span><span class="o">.</span><span class="n">body</span><span class="o">.</span><span class="n">reference_frame</span>
-<span class="k">with</span> <span class="n">conn</span><span class="o">.</span><span class="n">add_stream</span><span class="p">(</span><span class="n">vessel</span><span class="o">.</span><span class="n">position</span><span class="p">,</span> <span class="n">refframe</span><span class="p">)</span> <span class="k">as</span> <span class="n">position</span><span class="p">:</span>
+<span class="k">with</span> <span class="n">conn</span><span class="o">.</span><span class="n">add_stream</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">vessel</span><span class="o">.</span><span class="n">position</span><span class="p">(</span><span class="n">refframe</span><span class="p">))</span> <span class="k">as</span> <span class="n">position</span><span class="p">:</span>
     <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span><span class="n">position</span><span class="p">())</span>
 </pre></div>
@@ -2011,7 +2402,7 @@ no longer need. A <code class="docutils literal notranslate"><span class="pre">w
 <span class="n">conn</span> <span class="o">=</span> <span class="n">krpc</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
 <span class="n">vessel</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">space_center</span><span class="o">.</span><span class="n">active_vessel</span>
 <span class="n">flight_info</span> <span class="o">=</span> <span class="n">vessel</span><span class="o">.</span><span class="n">flight</span><span class="p">()</span>
-<span class="n">altitude</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">add_stream</span><span class="p">(</span><span class="nb">getattr</span><span class="p">,</span> <span class="n">flight_info</span><span class="p">,</span> <span class="s2">"mean_altitude"</span><span class="p">)</span>
+<span class="n">altitude</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">add_stream</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">flight_info</span><span class="o">.</span><span class="n">mean_altitude</span><span class="p">)</span>
 <span class="c1"># Update the stream at most 10 times a second</span>
 <span class="n">altitude</span><span class="o">.</span><span class="n">rate</span> <span class="o">=</span> <span class="mi">10</span>
 </pre></div>
@@ -2025,7 +2416,8 @@ the abort button to be pressed:</p>
 
 <span class="n">conn</span> <span class="o">=</span> <span class="n">krpc</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
 <span class="n">vessel</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">space_center</span><span class="o">.</span><span class="n">active_vessel</span>
-<span class="k">with</span> <span class="n">conn</span><span class="o">.</span><span class="n">add_stream</span><span class="p">(</span><span class="nb">getattr</span><span class="p">,</span> <span class="n">vessel</span><span class="o">.</span><span class="n">control</span><span class="p">,</span> <span class="s2">"abort"</span><span class="p">)</span> <span class="k">as</span> <span class="n">abort</span><span class="p">:</span>
+<span class="n">control</span> <span class="o">=</span> <span class="n">vessel</span><span class="o">.</span><span class="n">control</span>
+<span class="k">with</span> <span class="n">conn</span><span class="o">.</span><span class="n">add_stream</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">control</span><span class="o">.</span><span class="n">abort</span><span class="p">)</span> <span class="k">as</span> <span class="n">abort</span><span class="p">:</span>
     <span class="k">with</span> <span class="n">abort</span><span class="o">.</span><span class="n">condition</span><span class="p">:</span>
         <span class="k">while</span> <span class="ow">not</span> <span class="n">abort</span><span class="p">():</span>
             <span class="n">abort</span><span class="o">.</span><span class="n">wait</span><span class="p">()</span>
@@ -2048,7 +2440,8 @@ two callbacks to a stream of the abort button:</p>
 
 <span class="n">conn</span> <span class="o">=</span> <span class="n">krpc</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
 <span class="n">vessel</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">space_center</span><span class="o">.</span><span class="n">active_vessel</span>
-<span class="n">abort</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">add_stream</span><span class="p">(</span><span class="nb">getattr</span><span class="p">,</span> <span class="n">vessel</span><span class="o">.</span><span class="n">control</span><span class="p">,</span> <span class="s2">"abort"</span><span class="p">)</span>
+<span class="n">control</span> <span class="o">=</span> <span class="n">vessel</span><span class="o">.</span><span class="n">control</span>
+<span class="n">abort</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">add_stream</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">control</span><span class="o">.</span><span class="n">abort</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">check_abort1</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
@@ -2086,7 +2479,8 @@ that ended it. The following streams the temperature of a part until the part is
 
 <span class="n">conn</span> <span class="o">=</span> <span class="n">krpc</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
 <span class="n">vessel</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">space_center</span><span class="o">.</span><span class="n">active_vessel</span>
-<span class="n">temperature</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">add_stream</span><span class="p">(</span><span class="nb">getattr</span><span class="p">,</span> <span class="n">vessel</span><span class="o">.</span><span class="n">parts</span><span class="o">.</span><span class="n">root</span><span class="p">,</span> <span class="s2">"temperature"</span><span class="p">)</span>
+<span class="n">root</span> <span class="o">=</span> <span class="n">vessel</span><span class="o">.</span><span class="n">parts</span><span class="o">.</span><span class="n">root</span>
+<span class="n">temperature</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">add_stream</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">root</span><span class="o">.</span><span class="n">temperature</span><span class="p">)</span>
 
 <span class="k">try</span><span class="p">:</span>
     <span class="k">with</span> <span class="n">temperature</span><span class="o">.</span><span class="n">condition</span><span class="p">:</span>
@@ -2120,7 +2514,8 @@ prints the exception when the stream ends:</p>
 
 <span class="n">conn</span> <span class="o">=</span> <span class="n">krpc</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
 <span class="n">vessel</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">space_center</span><span class="o">.</span><span class="n">active_vessel</span>
-<span class="n">temperature</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">add_stream</span><span class="p">(</span><span class="nb">getattr</span><span class="p">,</span> <span class="n">vessel</span><span class="o">.</span><span class="n">parts</span><span class="o">.</span><span class="n">root</span><span class="p">,</span> <span class="s2">"temperature"</span><span class="p">)</span>
+<span class="n">root</span> <span class="o">=</span> <span class="n">vessel</span><span class="o">.</span><span class="n">parts</span><span class="o">.</span><span class="n">root</span>
+<span class="n">temperature</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">add_stream</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">root</span><span class="o">.</span><span class="n">temperature</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">print_temperature</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
@@ -2163,14 +2558,15 @@ side functions guide</span></a> shows how to build larger functions.</p>
 <section id="running-a-function">
 <h3>Running a Function<a class="headerlink" href="#running-a-function" title="Link to this heading">#</a></h3>
 <p><a class="reference internal" href="#krpc.Connection.run" title="krpc.Connection.run"><code class="xref py py-meth docutils literal notranslate"><span class="pre">run()</span></code></a> runs a function once, and returns its value. The server runs the
-whole function within one physics tick, so every value it reads comes from the same moment in the
-game. In the example, the altitude and the speed are consistent with each other, which two
-separate calls cannot guarantee.</p>
+function in one game update, so every value it reads comes from the same moment in the game. A
+function that <a class="reference internal" href="user-guide/server-side-functions.html#server-side-functions-waits"><span class="std std-ref">waits</span></a> spans several updates. In the example, the
+altitude and the speed are consistent with each other, which two separate calls cannot guarantee.</p>
 </section>
 <section id="streaming-a-function">
 <h3>Streaming a Function<a class="headerlink" href="#streaming-a-function" title="Link to this heading">#</a></h3>
-<p>Pass a function to <a class="reference internal" href="#krpc.Connection.add_stream" title="krpc.Connection.add_stream"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_stream()</span></code></a> to stream its value. The server
-evaluates the function on each update, within one physics tick. The following streams the
+<p>Pass a function to <a class="reference internal" href="#krpc.Connection.add_stream" title="krpc.Connection.add_stream"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_stream()</span></code></a> to stream its value. The server evaluates the
+function once per game update. A function that <a class="reference internal" href="user-guide/server-side-functions.html#server-side-functions-waits"><span class="std std-ref">waits</span></a> spans
+several updates, and the stream keeps its last value during a run. The following streams the
 vessel’s altitude in kilometers:</p>
 <div class="highlight-py notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
 
@@ -2190,8 +2586,9 @@ vessel’s altitude in kilometers:</p>
 <p>A function stream ends on an exception its function raises, just like an
 <a class="reference internal" href="#python-client-stream-endings"><span class="std std-ref">ordinary stream</span></a>. Unlike an ordinary stream, it also ends on
 <code class="docutils literal notranslate"><span class="pre">ObjectNotLoadedException</span></code> from the <code class="docutils literal notranslate"><span class="pre">KRPC</span></code> service, raised while the game loads or when a vessel
-unloads. The server cannot pause a function partway through, and running it again would repeat
-its effects. To keep a function running through a load, catch the exception in the function:</p>
+unloads, and on <code class="docutils literal notranslate"><span class="pre">UnsupportedSceneException</span></code>, raised by a call the current game scene does not
+support. The server cannot pause a function partway through, and running it again would repeat its
+effects. To keep a function running through a load, catch the exception in the function:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">altitude_km</span><span class="p">():</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">flight</span><span class="o">.</span><span class="n">mean_altitude</span> <span class="o">/</span> <span class="mi">1000</span>
@@ -2236,9 +2633,7 @@ the block:</p>
 <span class="n">conn</span> <span class="o">=</span> <span class="n">krpc</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
 <span class="n">flight</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">space_center</span><span class="o">.</span><span class="n">active_vessel</span><span class="o">.</span><span class="n">flight</span><span class="p">()</span>
 <span class="n">expr</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">krpc</span><span class="o">.</span><span class="n">Expression</span><span class="o">.</span><span class="n">greater_than</span><span class="p">(</span>
-    <span class="n">conn</span><span class="o">.</span><span class="n">krpc</span><span class="o">.</span><span class="n">Expression</span><span class="o">.</span><span class="n">call</span><span class="p">(</span>
-        <span class="n">conn</span><span class="o">.</span><span class="n">get_call</span><span class="p">(</span><span class="nb">getattr</span><span class="p">,</span> <span class="n">flight</span><span class="p">,</span> <span class="s2">"mean_altitude"</span><span class="p">)</span>
-    <span class="p">),</span>
+    <span class="n">conn</span><span class="o">.</span><span class="n">krpc</span><span class="o">.</span><span class="n">Expression</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="n">conn</span><span class="o">.</span><span class="n">get_call</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">flight</span><span class="o">.</span><span class="n">mean_altitude</span><span class="p">)),</span>
     <span class="n">conn</span><span class="o">.</span><span class="n">krpc</span><span class="o">.</span><span class="n">Expression</span><span class="o">.</span><span class="n">constant_double</span><span class="p">(</span><span class="mi">1000</span><span class="p">),</span>
 <span class="p">)</span>
 <span class="k">with</span> <span class="n">conn</span><span class="o">.</span><span class="n">add_event</span><span class="p">(</span><span class="n">expr</span><span class="p">)</span> <span class="k">as</span> <span class="n">event</span><span class="p">:</span>
@@ -2399,6 +2794,23 @@ result. <code class="docutils literal notranslate"><span class="pre">&amp;</span
 and the ordering comparisons take numbers only.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">==</span></code>, <code class="docutils literal notranslate"><span class="pre">!=</span></code> and <code class="docutils literal notranslate"><span class="pre">in</span></code> take values of the same kind. Numbers of different types widen to a
 common type.</p></li>
+<li><p>An object passes where its base class is expected. <code class="docutils literal notranslate"><span class="pre">isinstance(obj,</span> <span class="pre">cls)</span></code> tests an object’s
+class on the server, and <code class="docutils literal notranslate"><span class="pre">cls</span></code> can be a tuple of classes.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">isinstance</span></code> with a single class narrows <code class="docutils literal notranslate"><span class="pre">obj</span></code> to that class where the test is true, as a
+type checker does: in the branch of an <code class="docutils literal notranslate"><span class="pre">if</span></code>, <code class="docutils literal notranslate"><span class="pre">elif</span></code> or <code class="docutils literal notranslate"><span class="pre">while</span></code>, a conditional
+expression, and the later operands of <code class="docutils literal notranslate"><span class="pre">and</span></code>. <code class="docutils literal notranslate"><span class="pre">not</span></code> and <code class="docutils literal notranslate"><span class="pre">or</span></code> narrow where the test is
+false. A tuple of classes tests the class without narrowing.</p></li>
+<li><p>A name the test or the branch assigns is not narrowed, and an early <code class="docutils literal notranslate"><span class="pre">return</span></code> or <code class="docutils literal notranslate"><span class="pre">assert</span></code>
+does not narrow the code after it.</p></li>
+<li><p>A class pattern in a <code class="docutils literal notranslate"><span class="pre">match</span></code> tests the class as <code class="docutils literal notranslate"><span class="pre">isinstance</span></code> does. It narrows a subject
+that is a name in the case’s guard and body, and <code class="docutils literal notranslate"><span class="pre">case</span> <span class="pre">Circle()</span> <span class="pre">as</span> <span class="pre">c</span></code> binds <code class="docutils literal notranslate"><span class="pre">c</span></code> as a
+<code class="docutils literal notranslate"><span class="pre">Circle</span></code>. An or-pattern, such as <code class="docutils literal notranslate"><span class="pre">case</span> <span class="pre">Circle()</span> <span class="pre">|</span> <span class="pre">Square():</span></code>, tests the classes without
+narrowing.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">typing.cast(Circle,</span> <span class="pre">shape)</span></code> casts explicitly, and fails when the function runs if the object
+is not of that class.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">isinstance</span></code> of a captured object is tested on the server too. A captured object of an
+unrelated class gives <code class="docutils literal notranslate"><span class="pre">False</span></code>. Any other value of an unrelated class raises
+<a class="reference internal" href="#krpc.error.CompilationError" title="krpc.error.CompilationError"><code class="xref py py-class docutils literal notranslate"><span class="pre">krpc.error.CompilationError</span></code></a>.</p></li>
 </ul>
 <p>A function combines and tests the values of a <a class="reference internal" href="#python-client-flags"><span class="std std-ref">flags enumeration</span></a>
 with <code class="docutils literal notranslate"><span class="pre">|</span></code>, <code class="docutils literal notranslate"><span class="pre">&amp;</span></code>, <code class="docutils literal notranslate"><span class="pre">^</span></code>, <code class="docutils literal notranslate"><span class="pre">~</span></code> and <code class="docutils literal notranslate"><span class="pre">in</span></code>:</p>
@@ -2445,10 +2857,10 @@ gives its key and value pairs, <code class="docutils literal notranslate"><span 
 <span id="python-client-builtins"></span><h3>Builtin Functions and Methods<a class="headerlink" href="#builtin-functions-and-methods" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>The builtin functions <code class="docutils literal notranslate"><span class="pre">len</span></code>, <code class="docutils literal notranslate"><span class="pre">sum</span></code>, <code class="docutils literal notranslate"><span class="pre">any</span></code>, <code class="docutils literal notranslate"><span class="pre">all</span></code>, <code class="docutils literal notranslate"><span class="pre">reversed</span></code>, <code class="docutils literal notranslate"><span class="pre">abs</span></code>, <code class="docutils literal notranslate"><span class="pre">round</span></code>,
-<code class="docutils literal notranslate"><span class="pre">int</span></code>, <code class="docutils literal notranslate"><span class="pre">float</span></code>, <code class="docutils literal notranslate"><span class="pre">str</span></code>, <code class="docutils literal notranslate"><span class="pre">range</span></code>, <code class="docutils literal notranslate"><span class="pre">enumerate</span></code> and <code class="docutils literal notranslate"><span class="pre">zip</span></code> of two collections compile
-to server side operations. <code class="docutils literal notranslate"><span class="pre">sorted</span></code>, <code class="docutils literal notranslate"><span class="pre">min</span></code> and <code class="docutils literal notranslate"><span class="pre">max</span></code> take an optional <code class="docutils literal notranslate"><span class="pre">key</span></code> lambda.
-<code class="docutils literal notranslate"><span class="pre">min</span></code> and <code class="docutils literal notranslate"><span class="pre">max</span></code> take a collection or several values, which are numbers unless a <code class="docutils literal notranslate"><span class="pre">key</span></code> is
-given. <code class="docutils literal notranslate"><span class="pre">sorted</span></code> also orders strings and tuples.</p></li>
+<code class="docutils literal notranslate"><span class="pre">int</span></code>, <code class="docutils literal notranslate"><span class="pre">float</span></code>, <code class="docutils literal notranslate"><span class="pre">str</span></code>, <code class="docutils literal notranslate"><span class="pre">range</span></code>, <code class="docutils literal notranslate"><span class="pre">enumerate</span></code>, <code class="docutils literal notranslate"><span class="pre">isinstance</span></code> and <code class="docutils literal notranslate"><span class="pre">zip</span></code> of two
+collections compile to server side operations. <code class="docutils literal notranslate"><span class="pre">sorted</span></code>, <code class="docutils literal notranslate"><span class="pre">min</span></code> and <code class="docutils literal notranslate"><span class="pre">max</span></code> take an
+optional <code class="docutils literal notranslate"><span class="pre">key</span></code> lambda. <code class="docutils literal notranslate"><span class="pre">min</span></code> and <code class="docutils literal notranslate"><span class="pre">max</span></code> take a collection or several values, which are
+numbers unless a <code class="docutils literal notranslate"><span class="pre">key</span></code> is given. <code class="docutils literal notranslate"><span class="pre">sorted</span></code> also orders strings and tuples.</p></li>
 <li><p>The string methods <code class="docutils literal notranslate"><span class="pre">upper</span></code>, <code class="docutils literal notranslate"><span class="pre">lower</span></code>, <code class="docutils literal notranslate"><span class="pre">strip</span></code>, <code class="docutils literal notranslate"><span class="pre">lstrip</span></code>, <code class="docutils literal notranslate"><span class="pre">rstrip</span></code>, <code class="docutils literal notranslate"><span class="pre">replace</span></code>,
 <code class="docutils literal notranslate"><span class="pre">split</span></code>, <code class="docutils literal notranslate"><span class="pre">find</span></code>, <code class="docutils literal notranslate"><span class="pre">startswith</span></code>, <code class="docutils literal notranslate"><span class="pre">endswith</span></code> and <code class="docutils literal notranslate"><span class="pre">join</span></code> compile to server side
 operations. <code class="docutils literal notranslate"><span class="pre">strip</span></code>, <code class="docutils literal notranslate"><span class="pre">lstrip</span></code> and <code class="docutils literal notranslate"><span class="pre">rstrip</span></code> take no argument, and <code class="docutils literal notranslate"><span class="pre">split</span></code> takes a
@@ -2457,6 +2869,8 @@ separator.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">print</span></code> writes a line to the game’s log with <a class="reference internal" href="python/api/stdlib.html#StdLib.print" title="StdLib.print"><code class="xref py py-meth docutils literal notranslate"><span class="pre">StdLib.print()</span></code></a>. An argument computed on the
 server is a string, a number or a bool. A constant argument is formatted on the client, as
 <code class="docutils literal notranslate"><span class="pre">str()</span></code> formats it. <code class="docutils literal notranslate"><span class="pre">sep</span></code> is a constant.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">krpc.wait_ticks</span></code> and <code class="docutils literal notranslate"><span class="pre">krpc.wait_until</span></code> <a class="reference internal" href="user-guide/server-side-functions.html#server-side-functions-waits"><span class="std std-ref">wait on the server</span></a>. The condition of <code class="docutils literal notranslate"><span class="pre">wait_until</span></code> is a lambda, and its optional
+<code class="docutils literal notranslate"><span class="pre">timeout_ticks</span></code> a timeout in ticks.</p></li>
 </ul>
 </section>
 <section id="statements">
@@ -2498,7 +2912,9 @@ set, and <code class="docutils literal notranslate"><span class="pre">clear</spa
 <li><p>Local function definitions with annotated parameter types, and lambdas without parameters
 assigned to names. Calls to them run on the server.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">raise</span></code>, and <code class="docutils literal notranslate"><span class="pre">try</span></code> with <code class="docutils literal notranslate"><span class="pre">except</span></code> and <code class="docutils literal notranslate"><span class="pre">finally</span></code> clauses.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">match</span></code>, with literal, value, capture, wildcard, <code class="docutils literal notranslate"><span class="pre">|</span></code> and <code class="docutils literal notranslate"><span class="pre">as</span></code> patterns, and guards.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">match</span></code>, with literal, value, capture, wildcard, class, <code class="docutils literal notranslate"><span class="pre">|</span></code> and <code class="docutils literal notranslate"><span class="pre">as</span></code> patterns, and
+guards. A class pattern names a class of a service and takes no sub-patterns, as in
+<code class="docutils literal notranslate"><span class="pre">case</span> <span class="pre">Circle():</span></code>.</p></li>
 </ul>
 <p>A function that returns a value must end with a <code class="docutils literal notranslate"><span class="pre">return</span></code> or <code class="docutils literal notranslate"><span class="pre">raise</span></code> statement, an <code class="docutils literal notranslate"><span class="pre">if</span></code>,
 <code class="docutils literal notranslate"><span class="pre">match</span></code> or <code class="docutils literal notranslate"><span class="pre">try</span></code> that returns or raises on every path, or a <code class="docutils literal notranslate"><span class="pre">while</span> <span class="pre">True</span></code> loop with no
@@ -2883,21 +3299,19 @@ to call those. Each of the server’s other services is an attribute too, such a
 <span class="sig-name descname"><span class="pre">add_stream</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">func</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.Connection.add_stream" title="Link to this definition">#</a></dt>
 <dd><p>Creates a stream for the remote procedure <em>func</em> called with arguments <em>args</em> and <em>kwargs</em>,
 and returns a <a class="reference internal" href="#krpc.stream.Stream" title="krpc.stream.Stream"><code class="xref py py-class docutils literal notranslate"><span class="pre">krpc.stream.Stream</span></code></a>. Each call creates a new stream. Stream a property
-by passing <code class="docutils literal notranslate"><span class="pre">getattr</span></code> as <em>func</em>, then the object and the property’s name. Stream a
-property setter by passing <code class="docutils literal notranslate"><span class="pre">setattr</span></code>, then the object, the property’s name and the value.</p>
+with a lambda that reads it, such as <code class="docutils literal notranslate"><span class="pre">lambda:</span> <span class="pre">flight.mean_altitude</span></code>. Stream a property
+setter with a <code class="docutils literal notranslate"><span class="pre">def</span></code> whose body is one assignment to the property, then the value if the
+<code class="docutils literal notranslate"><span class="pre">def</span></code> takes it as its parameter. A lambda of one method call, whose arguments are names,
+constants and values the client holds, such as an enumeration value, streams that call too. <code class="docutils literal notranslate"><span class="pre">getattr</span></code> and <code class="docutils literal notranslate"><span class="pre">setattr</span></code> also name a property,
+followed by the object, the property’s name and, for <code class="docutils literal notranslate"><span class="pre">setattr</span></code>, the value.</p>
 <p><em>func</em> can also be a server side function, which the stream evaluates on each update. It
-is a <code class="docutils literal notranslate"><span class="pre">KRPC.Expression</span></code> object, or a Python function or lambda that is compiled with
-<a class="reference internal" href="#krpc.Connection.compile" title="krpc.Connection.compile"><code class="xref py py-meth docutils literal notranslate"><span class="pre">compile()</span></code></a> on every call. A server side function takes no arguments.</p>
+is a <code class="docutils literal notranslate"><span class="pre">KRPC.Expression</span></code> object, or any other Python function or lambda, which is compiled
+with <a class="reference internal" href="#krpc.Connection.compile" title="krpc.Connection.compile"><code class="xref py py-meth docutils literal notranslate"><span class="pre">compile()</span></code></a> on every call. A server side function takes no arguments.</p>
 <p>A call or function with no value runs on each update for its effects, and the stream’s
 value is <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
 <p>Raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> for arguments passed with a server side function, and for a compiled
-function with parameters. Raises <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> for any other value.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="krpc.Connection.stream">
-<span class="sig-name descname"><span class="pre">stream</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">func</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.Connection.stream" title="Link to this definition">#</a></dt>
-<dd><p>Deprecated. Use <a class="reference internal" href="#krpc.Connection.add_stream" title="krpc.Connection.add_stream"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_stream()</span></code></a> in a <code class="docutils literal notranslate"><span class="pre">with</span></code> statement.</p>
+function with parameters. Raises <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> for arguments a call does not take, and for
+any other value.</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -2911,8 +3325,8 @@ message is processed.</p>
 <dt class="sig sig-object py" id="krpc.Connection.wait_for_stream_update">
 <span class="sig-name descname"><span class="pre">wait_for_stream_update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.Connection.wait_for_stream_update" title="Link to this definition">#</a></dt>
 <dd><p>Blocks until the next stream update message is processed, or the timeout elapses. The
-timeout is in seconds, and <code class="docutils literal notranslate"><span class="pre">None</span></code> waits indefinitely. Hold
-<a class="reference internal" href="#krpc.Connection.stream_update_condition" title="krpc.Connection.stream_update_condition"><code class="xref py py-attr docutils literal notranslate"><span class="pre">stream_update_condition</span></code></a> when calling this method.</p>
+timeout is in seconds, and <code class="docutils literal notranslate"><span class="pre">None</span></code> waits indefinitely. Raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> for a
+negative or NaN timeout. Hold <a class="reference internal" href="#krpc.Connection.stream_update_condition" title="krpc.Connection.stream_update_condition"><code class="xref py py-attr docutils literal notranslate"><span class="pre">stream_update_condition</span></code></a> when calling this method.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -2931,11 +3345,12 @@ It runs on the connection’s callback thread, as the callbacks of a stream do.<
 <dl class="py method">
 <dt class="sig sig-object py" id="krpc.Connection.run">
 <span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">function</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.Connection.run" title="Link to this definition">#</a></dt>
-<dd><p>Runs a function on the server, within a single physics tick, and returns the value it
-produces. The value is <code class="docutils literal notranslate"><span class="pre">None</span></code> when the function has no result or its result is null.
-The function is a <code class="docutils literal notranslate"><span class="pre">KRPC.Expression</span></code> object, or a Python function or lambda, which is
-compiled with <a class="reference internal" href="#krpc.Connection.compile" title="krpc.Connection.compile"><code class="xref py py-meth docutils literal notranslate"><span class="pre">compile()</span></code></a> on every call. The arguments are passed to the function’s
-parameters. A function built with the expression API takes positional arguments only.</p>
+<dd><p>Runs a function on the server, in one game update, and returns the value it produces. A
+function that waits spans several updates. The value is <code class="docutils literal notranslate"><span class="pre">None</span></code> when the function has no
+result or its result is null. The function is a <code class="docutils literal notranslate"><span class="pre">KRPC.Expression</span></code> object, or a Python
+function or lambda, which is compiled with <a class="reference internal" href="#krpc.Connection.compile" title="krpc.Connection.compile"><code class="xref py py-meth docutils literal notranslate"><span class="pre">compile()</span></code></a> on every call. The arguments are
+passed to the function’s parameters. A function built with the expression API takes positional
+arguments only.</p>
 <p>Raises <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> for a value that is not a function, and for an argument its parameter
 cannot take, naming the argument’s position.</p>
 </dd></dl>
@@ -2966,15 +3381,18 @@ returns it.</p>
 <dt class="sig sig-object py" id="krpc.Connection.get_call">
 <span class="sig-name descname"><span class="pre">get_call</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">func</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.Connection.get_call" title="Link to this definition">#</a></dt>
 <dd><p>Converts a call to the remote procedure <em>func</em> with arguments <em>args</em> and <em>kwargs</em> into a
-<code class="docutils literal notranslate"><span class="pre">KRPC.ProcedureCall</span></code> message, for use in a server side function built with the
-expression API. See <a class="reference internal" href="user-guide/server-side-functions.html#server-side-functions-api"><span class="std std-ref">The Expression API</span></a>. Pass <code class="docutils literal notranslate"><span class="pre">getattr</span></code> or <code class="docutils literal notranslate"><span class="pre">setattr</span></code> as
-<em>func</em> for a property, as with <a class="reference internal" href="#krpc.Connection.add_stream" title="krpc.Connection.add_stream"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_stream()</span></code></a>.</p>
+<a class="reference internal" href="#krpc.call.Call" title="krpc.call.Call"><code class="xref py py-class docutils literal notranslate"><span class="pre">krpc.call.Call</span></code></a>, for use in a server side function built with the expression
+API. See <a class="reference internal" href="user-guide/server-side-functions.html#server-side-functions-api"><span class="std std-ref">The Expression API</span></a>. Takes the forms of
+<a class="reference internal" href="#krpc.Connection.add_stream" title="krpc.Connection.add_stream"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_stream()</span></code></a> that are one call: a lambda of one remote call, a <code class="docutils literal notranslate"><span class="pre">def</span></code> of one
+assignment to a property then its value, or <code class="docutils literal notranslate"><span class="pre">getattr</span></code> or <code class="docutils literal notranslate"><span class="pre">setattr</span></code>. Raises
+<code class="docutils literal notranslate"><span class="pre">ValueError</span></code> for a function that is not one call, and <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> for arguments the
+call does not take.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="krpc.Connection.get_call_template">
 <span class="sig-name descname"><span class="pre">get_call_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">func</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.Connection.get_call_template" title="Link to this definition">#</a></dt>
-<dd><p>The call template of the remote procedure <em>func</em>, a <code class="docutils literal notranslate"><span class="pre">KRPC.ProcedureCall</span></code> message that
+<dd><p>The call template of the remote procedure <em>func</em>, a <a class="reference internal" href="#krpc.call.CallTemplate" title="krpc.call.CallTemplate"><code class="xref py py-class docutils literal notranslate"><span class="pre">krpc.call.CallTemplate</span></code></a> that
 names the procedure and carries no arguments, for
 <code class="docutils literal notranslate"><span class="pre">Expression.call_with_arguments</span></code> to supply each one. Takes the forms of
 <a class="reference internal" href="#krpc.Connection.get_call" title="krpc.Connection.get_call"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_call()</span></code></a>, with a class in place of the instance and no arguments, such as
@@ -2986,6 +3404,28 @@ property gives its getter’s. Raises a <code class="docutils literal notranslat
 object. <a class="reference internal" href="user-guide/server-side-functions.html#server-side-functions-collections"><span class="std std-ref">Functions and Collections</span></a> uses a call template.</p>
 </dd></dl>
 
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="krpc.call.Procedure">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">krpc.call.</span></span><span class="sig-name descname"><span class="pre">Procedure</span></span><a class="headerlink" href="#krpc.call.Procedure" title="Link to this definition">#</a></dt>
+<dd><p>A call of a remote procedure, as a <a class="reference internal" href="#krpc.call.Call" title="krpc.call.Call"><code class="xref py py-class docutils literal notranslate"><span class="pre">krpc.call.Call</span></code></a> or a
+<a class="reference internal" href="#krpc.call.CallTemplate" title="krpc.call.CallTemplate"><code class="xref py py-class docutils literal notranslate"><span class="pre">krpc.call.CallTemplate</span></code></a>, which <code class="docutils literal notranslate"><span class="pre">Expression.call</span></code> and
+<code class="docutils literal notranslate"><span class="pre">Expression.call_with_arguments</span></code> take.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="krpc.call.Call">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">krpc.call.</span></span><span class="sig-name descname"><span class="pre">Call</span></span><a class="headerlink" href="#krpc.call.Call" title="Link to this definition">#</a></dt>
+<dd><p>A call of a remote procedure with its arguments, returned by
+<a class="reference internal" href="#krpc.Connection.get_call" title="krpc.Connection.get_call"><code class="xref py py-meth docutils literal notranslate"><span class="pre">krpc.Connection.get_call()</span></code></a>. Derives from <a class="reference internal" href="#krpc.call.Procedure" title="krpc.call.Procedure"><code class="xref py py-class docutils literal notranslate"><span class="pre">krpc.call.Procedure</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="krpc.call.CallTemplate">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">krpc.call.</span></span><span class="sig-name descname"><span class="pre">CallTemplate</span></span><a class="headerlink" href="#krpc.call.CallTemplate" title="Link to this definition">#</a></dt>
+<dd><p>A call of a remote procedure with no arguments, returned by
+<a class="reference internal" href="#krpc.Connection.get_call_template" title="krpc.Connection.get_call_template"><code class="xref py py-meth docutils literal notranslate"><span class="pre">krpc.Connection.get_call_template()</span></code></a>. Derives from <a class="reference internal" href="#krpc.call.Procedure" title="krpc.call.Procedure"><code class="xref py py-class docutils literal notranslate"><span class="pre">krpc.call.Procedure</span></code></a>.</p>
 </dd></dl>
 
 <dl class="py class">
@@ -3256,7 +3696,6 @@ the generated module then names the constant from this module.</p>
 <li class="toctree-l1"><a class="reference internal" href="python/api/infernal-robotics.html">InfernalRobotics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="python/api/kerbal-alarm-clock.html">Kerbal Alarm Clock</a></li>
 <li class="toctree-l1"><a class="reference internal" href="python/api/kerbal-engineer-redux.html">Kerbal Engineer Redux</a></li>
-<li class="toctree-l1"><a class="reference internal" href="python/api/lidar.html">LIDAR</a></li>
 <li class="toctree-l1"><a class="reference internal" href="python/api/mechjeb.html">MechJeb</a></li>
 <li class="toctree-l1"><a class="reference internal" href="python/api/raster-prop-monitor.html">Raster Prop Monitor</a></li>
 <li class="toctree-l1"><a class="reference internal" href="python/api/remote-tech.html">RemoteTech</a></li>

@@ -1,0 +1,69 @@
+.. default-domain:: js
+.. highlight:: js
+.. module:: Drawing
+   :no-index:
+
+OrbitPath
+=========
+
+
+.. class:: OrbitPath
+
+   The path of an orbit. Created using :func:`Drawing.addOrbit`.
+
+   | Base class: :class:`Drawing.Path`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Drawing.Path`: :meth:`getColors <Drawing.Path.getColors>`, :meth:`setColors <Drawing.Path.setColors>`, :meth:`getThickness <Drawing.Path.getThickness>`, :meth:`setThickness <Drawing.Path.setThickness>`, :meth:`getStartArrow <Drawing.Path.getStartArrow>`, :meth:`setStartArrow <Drawing.Path.setStartArrow>`, :meth:`getEndArrow <Drawing.Path.getEndArrow>`, :meth:`setEndArrow <Drawing.Path.setEndArrow>`, :meth:`getArrowSize <Drawing.Path.getArrowSize>`, :meth:`setArrowSize <Drawing.Path.setArrowSize>`, :meth:`getDashed <Drawing.Path.getDashed>`, :meth:`setDashed <Drawing.Path.setDashed>`, :meth:`getLabel <Drawing.Path.getLabel>`, :meth:`setLabel <Drawing.Path.setLabel>`
+      * From :class:`Drawing.Drawable`: :meth:`getVisible <Drawing.Drawable.getVisible>`, :meth:`setVisible <Drawing.Drawable.setVisible>`, :meth:`getColor <Drawing.Drawable.getColor>`, :meth:`setColor <Drawing.Drawable.setColor>`, :meth:`getMaterial <Drawing.Drawable.getMaterial>`, :meth:`setMaterial <Drawing.Drawable.setMaterial>`, :meth:`remove <Drawing.Drawable.remove>`
+
+   .. method:: getOrbit()
+               setOrbit(value)
+
+      The orbit.
+
+      :Property: Can be read or written
+      :rtype: :class:`SpaceCenter.Orbit`
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. method:: getWholeOrbit()
+               setWholeOrbit(value)
+
+      Whether the whole orbit is drawn, up to where it leaves the sphere of influence of
+      its body. When false, the orbit is drawn from :meth:`Drawing.OrbitPath.getStartTrueAnomaly`
+      to :meth:`Drawing.OrbitPath.getEndTrueAnomaly`.
+
+      :Property: Can be read or written
+      :rtype: ``boolean``
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. method:: getStartTrueAnomaly()
+               setStartTrueAnomaly(value)
+
+      The true anomaly at which the path starts, in radians.
+
+      :Property: Can be read or written
+      :rtype: ``number``
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+
+      .. note::
+
+         Setting this sets :meth:`Drawing.OrbitPath.getWholeOrbit` to false.
+
+   .. method:: getEndTrueAnomaly()
+               setEndTrueAnomaly(value)
+
+      The true anomaly at which the path ends, in radians.
+
+      :Property: Can be read or written
+      :rtype: ``number``
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+
+      .. note::
+
+         Setting this sets :meth:`Drawing.OrbitPath.getWholeOrbit` to false.

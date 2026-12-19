@@ -1,0 +1,37 @@
+.. default-domain:: java
+.. highlight:: java
+.. package:: krpc.client.services.Drawing
+
+Line
+====
+
+
+.. type:: public class Line
+
+   A line. Created using :meth:`Drawing.addLine(org.javatuples.Triplet<Double,Double,Double>, org.javatuples.Triplet<Double,Double,Double>, SpaceCenter.ReferenceFrame, boolean)`.
+
+   | Base class: :type:`FramedPath`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :type:`FramedPath`: :meth:`getReferenceFrame <FramedPath.getReferenceFrame()>`, :meth:`setReferenceFrame <FramedPath.setReferenceFrame(SpaceCenter.ReferenceFrame)>`
+      * From :type:`Path`: :meth:`getColors <Path.getColors()>`, :meth:`setColors <Path.setColors(java.util.List<StdLib.ColorRGB>)>`, :meth:`getThickness <Path.getThickness()>`, :meth:`setThickness <Path.setThickness(float)>`, :meth:`getStartArrow <Path.getStartArrow()>`, :meth:`setStartArrow <Path.setStartArrow(boolean)>`, :meth:`getEndArrow <Path.getEndArrow()>`, :meth:`setEndArrow <Path.setEndArrow(boolean)>`, :meth:`getArrowSize <Path.getArrowSize()>`, :meth:`setArrowSize <Path.setArrowSize(float)>`, :meth:`getDashed <Path.getDashed()>`, :meth:`setDashed <Path.setDashed(boolean)>`, :meth:`getLabel <Path.getLabel()>`, :meth:`setLabel <Path.setLabel(String)>`
+      * From :type:`Drawable`: :meth:`getVisible <Drawable.getVisible()>`, :meth:`setVisible <Drawable.setVisible(boolean)>`, :meth:`getColor <Drawable.getColor()>`, :meth:`setColor <Drawable.setColor(StdLib.ColorRGB)>`, :meth:`getMaterial <Drawable.getMaterial()>`, :meth:`setMaterial <Drawable.setMaterial(String)>`, :meth:`remove <Drawable.remove()>`
+
+   .. method:: org.javatuples.Triplet<Double,Double,Double> getStart()
+
+   .. method:: void setStart(org.javatuples.Triplet<Double,Double,Double> value)
+
+      Start position of the line.
+
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. method:: org.javatuples.Triplet<Double,Double,Double> getEnd()
+
+   .. method:: void setEnd(org.javatuples.Triplet<Double,Double,Double> value)
+
+      End position of the line.
+
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph

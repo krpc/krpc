@@ -1,0 +1,48 @@
+.. default-domain:: cpp
+.. highlight:: cpp
+.. namespace:: krpc::services::UI
+
+Object
+======
+
+
+.. class:: Object
+
+   The base class of canvases, panels, controls, text, images, scroll views and toggle groups.
+
+   | Derived classes: :class:`Container`, :class:`Control`, :class:`Image`, :class:`ScrollView`, :class:`Text`, :class:`ToggleGroup`
+
+   .. function:: RectTransform rect_transform()
+
+      The rect transform for the UI object.
+
+   
+
+   .. function:: LayoutElement layout_element()
+
+      How much space the UI object asks a layout for.
+
+   
+
+      .. note::
+
+         Only has an effect when the object is in a panel that has a layout. A canvas is
+         not inside a layout and does not have one.
+
+   .. function:: bool visible()
+   .. function:: void set_visible(bool value)
+
+      Whether the UI object is visible.
+
+   
+
+      .. note::
+
+         This is the object's own setting, which is what it was last set to. An object is
+         only drawn when everything it is inside is visible as well, so an interface can
+         be built with its parts visible, inside a panel that is not, and shown all at
+         once by making that panel visible.
+
+   .. function:: void remove()
+
+      Remove the UI object.

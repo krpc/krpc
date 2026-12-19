@@ -1,0 +1,36 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::kerbal_engineer_redux
+
+Impact
+======
+
+
+.. rust:struct:: Impact
+
+   The point where the vessel's orbit meets the terrain.
+
+
+   .. rust:field:: ut: f64
+
+      The universal time of impact, in seconds.
+
+   .. rust:field:: time_to: f64
+
+      The time until impact, in seconds.
+
+   .. rust:field:: latitude: f64
+
+      The latitude of the impact site, in degrees.
+
+   .. rust:field:: longitude: f64
+
+      The longitude of the impact site, in degrees.
+
+   .. rust:field:: elevation: f64
+
+      The elevation of the terrain at the impact site above sea level, in meters.
+
+   .. rust:field:: biome: String
+
+      The biome of the impact site.

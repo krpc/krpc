@@ -57,7 +57,7 @@ Provides functionality for drawing and interacting with in-game user interface e
    :type position: :class:`UI.MessagePosition`
    :param color: The color of the message. Defaults to ``new StdLib.ColorRGBA({ r: 1.0, g: 0.92, b: 0.016, a: 1.0 })``.
    :type color: :class:`StdLib.ColorRGBA`
-   :param size: Size of the message, differs per position. Defaults to ``2e+01``.
+   :param size: Size of the message, differs per position. Defaults to ``20.0``.
    :type size: ``number``
    
 

@@ -64,6 +64,7 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
    :Attribute: Can be read or written
    :rtype: :class:`Vessel` or None
    
+   :Multi-Tick: Setting it may take more than one game update to complete.
 
 
 
@@ -71,6 +72,17 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
 .. attribute:: vessels
 
    A list of all the vessels in the game.
+
+   :Attribute: Read-only, cannot be set
+   :rtype: list(:class:`Vessel`)
+   
+
+
+
+
+.. attribute:: space_objects
+
+   The asteroids and comets in the game, tracked or not.
 
    :Attribute: Read-only, cannot be set
    :rtype: list(:class:`Vessel`)
@@ -171,6 +183,8 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
    :param bool recover: If true and there is a vessel on the launch site, recover it before launching.
    :param str flag_url: If not ``None``, the asset URL of the mission flag to use for the launch.
    
+   :Multi-Tick: May take more than one game update to complete.
+   :Streamable: No
 
    .. note::
 
@@ -196,6 +210,8 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
    :param str name: Name of the vessel to launch.
    :param bool recover: If true and there is a vessel on the launch pad, recover it before launching.
    
+   :Multi-Tick: May take more than one game update to complete.
+   :Streamable: No
 
    .. note::
 
@@ -213,6 +229,8 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
    :param str name: Name of the vessel to launch.
    :param bool recover: If true and there is a vessel on the runway, recover it before launching.
    
+   :Multi-Tick: May take more than one game update to complete.
+   :Streamable: No
 
    .. note::
 
@@ -255,6 +273,8 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
 
    :param str name: Name of the save.
    
+   :Multi-Tick: May take more than one game update to complete.
+   :Streamable: No
 
 
 
@@ -277,6 +297,8 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
    Load a quicksave.
 
    
+   :Multi-Tick: May take more than one game update to complete.
+   :Streamable: No
 
    .. note::
 
@@ -318,6 +340,8 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
    Revert the current flight to launch.
 
    
+   :Multi-Tick: May take more than one game update to complete.
+   :Streamable: No
 
 
 
@@ -513,7 +537,7 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
 
 
 
-.. staticmethod:: warp_to(ut, [max_rails_rate = 1e+05], [max_physics_rate = 2.0])
+.. staticmethod:: warp_to(ut, [max_rails_rate = 100000.0], [max_physics_rate = 2.0])
 
    Uses time acceleration to warp forward to a time in the future, specified
    by universal time *ut*. This call blocks until the desired
@@ -528,6 +552,7 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
    :param float max_physics_rate: The maximum warp rate in physical time warp.
    :Game Scenes: Space Center, Flight, Tracking Station
 
+   :Multi-Tick: May take more than one game update to complete.
 
    .. note::
 
@@ -773,6 +798,17 @@ the active vessel, managing its resources, planning maneuver nodes and auto-pilo
 .. attribute:: real_antennas_available
 
    Whether RealAntennas is installed.
+
+   :Attribute: Read-only, cannot be set
+   :rtype: bool
+   
+
+
+
+
+.. attribute:: harmony_available
+
+   Whether Harmony is installed, and kRPC has patched the game with it.
 
    :Attribute: Read-only, cannot be set
    :rtype: bool

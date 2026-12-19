@@ -1,0 +1,103 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::mech_jeb
+
+TargetController
+================
+
+
+.. rust:struct:: TargetController
+
+   The target controller, which holds MechJeb's target.
+
+   .. note::
+
+      Positions and directions are in world space, the coordinate system of the game's
+      physics.
+
+   .. rust:fn:: can_align(&self) -> krpc::Result<bool>
+
+      Whether the vessel can align with the target, which it can with a docking port.
+      Throws an exception if there is no target.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: distance(&self) -> krpc::Result<f32>
+
+      The distance to the target, in meters. Throws an exception if there is no target.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: docking_axis(&self) -> krpc::Result<[f64; 3]>
+
+      The world space docking axis of the target. Throws an exception if there is no
+      target.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: normal_target_exists(&self) -> krpc::Result<bool>
+
+      Whether there is a target that is a vessel, a body or a direction target.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: position(&self) -> krpc::Result<[f64; 3]>
+
+      The world space position of the target. Throws an exception if there is no target.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: position_target_exists(&self) -> krpc::Result<bool>
+
+      Whether there is a target that is a position or a vessel.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: relative_position(&self) -> krpc::Result<[f64; 3]>
+
+      The world space position of the vessel relative to the target. Throws an exception
+      if there is no target.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: relative_velocity(&self) -> krpc::Result<[f64; 3]>
+
+      The world space velocity of the vessel relative to the target, in :math:`\mathrm{m/s}`.
+      Throws an exception if there is no target.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: set_direction_target(&self, name: &str) -> krpc::Result<()>
+
+      Set the target to a direction.
+
+      :param name: The name of the target.
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Set the direction with :rust:fn:`~krpc::mech_jeb::TargetController::update_direction_target`.
+
+   .. rust:fn:: target_orbit(&self) -> krpc::Result<krpc::space_center::Orbit>
+
+      The orbit of the target. Throws an exception if there is no target, or the target
+      has no orbit.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: update_direction_target(&self, direction: [f64; 3]) -> krpc::Result<()>
+
+      Set the direction of the direction target.
+
+      :param direction: The world space direction.
+      :Game Scenes: Flight

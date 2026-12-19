@@ -579,36 +579,6 @@ Orbit
       :rtype: float
    
 
-   .. attribute:: orbital_speed
-
-      .. warning:: Deprecated. Use :attr:`Orbit.speed` instead.
-
-      The current orbital speed in :math:`\mathrm{m/s}`.
-
-      :Attribute: Read-only, cannot be set
-      :rtype: float
-   
-
-   .. method:: orbital_speed_at(ut)
-
-      .. warning:: Deprecated. Use :meth:`Orbit.speed_at` instead.
-
-      The orbital speed at the given time, in :math:`\mathrm{m/s}`.
-
-      :param float ut: The universal time to measure the speed at.
-      :rtype: float
-   
-
-   .. attribute:: orbital_energy
-
-      .. warning:: Deprecated. Use :attr:`Orbit.specific_energy` instead.
-
-      The specific orbital energy of the orbit, in :math:`\mathrm{J/kg}`.
-
-      :Attribute: Read-only, cannot be set
-      :rtype: float
-   
-
    .. staticmethod:: reference_plane_normal(reference_frame)
 
       The direction that is normal to the orbits reference plane,

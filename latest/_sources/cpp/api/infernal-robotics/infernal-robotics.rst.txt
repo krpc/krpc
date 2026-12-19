@@ -61,3 +61,11 @@ Service
        * **name** -- Name of the servo to find.
 
       :Game Scenes: Flight
+
+   .. function:: std::optional<Servo> servo(SpaceCenter::Part part)
+
+      The servo on the given *part*, or ``NULL`` if it has none.
+
+      :Parameters:
+
+       * **part** -- The part.

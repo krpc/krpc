@@ -1,0 +1,264 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: mechjeb
+   :no-index:
+
+RoverAutopilot
+==============
+
+
+.. go:type:: RoverAutopilot
+
+   The Rover Autopilot window, which drives a rover at a heading and speed, or along its
+   waypoints.
+
+   .. go:method:: ControlHeading(ctx context.Context) (bool, error)
+                  SetControlHeading(ctx context.Context, value bool) error
+
+      Whether the autopilot holds :go:meth:`~mechjeb.RoverAutopilot.Heading`.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: Heading(ctx context.Context) (float64, error)
+                  SetHeading(ctx context.Context, value float64) error
+
+      The heading to hold, in degrees.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :go:meth:`~mechjeb.RoverAutopilot.ControlHeading`.
+
+   .. go:method:: HeadingError(ctx context.Context) (float64, error)
+
+      The difference between the vessel's heading and the heading to hold, in degrees.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: ControlSpeed(ctx context.Context) (bool, error)
+                  SetControlSpeed(ctx context.Context, value bool) error
+
+      Whether the autopilot holds :go:meth:`~mechjeb.RoverAutopilot.Speed`.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: Speed(ctx context.Context) (float64, error)
+                  SetSpeed(ctx context.Context, value float64) error
+
+      The speed to hold, in :math:`\mathrm{m/s}`.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :go:meth:`~mechjeb.RoverAutopilot.ControlSpeed`.
+
+   .. go:method:: SpeedError(ctx context.Context) (float64, error)
+
+      The difference between the vessel's speed and the speed to hold, in :math:`\mathrm{m/s}`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: TargetSpeed(ctx context.Context) (float64, error)
+
+      The speed the autopilot drives at now, in :math:`\mathrm{m/s}`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: StabilityControl(ctx context.Context) (bool, error)
+                  SetStabilityControl(ctx context.Context, value bool) error
+
+      Whether the autopilot keeps the rover upright.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: BrakeOnEject(ctx context.Context) (bool, error)
+                  SetBrakeOnEject(ctx context.Context, value bool) error
+
+      Whether to brake when the crew leaves the rover.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: BrakeOnEnergyDepletion(ctx context.Context) (bool, error)
+                  SetBrakeOnEnergyDepletion(ctx context.Context, value bool) error
+
+      Whether to brake when the rover runs out of electric charge.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: WarpToDaylight(ctx context.Context) (bool, error)
+                  SetWarpToDaylight(ctx context.Context, value bool) error
+
+      Whether to warp time to daylight after braking for a lack of electric charge.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :go:meth:`~mechjeb.RoverAutopilot.BrakeOnEnergyDepletion`.
+
+   .. go:method:: Waypoints(ctx context.Context) ([]RoverWaypoint, error)
+
+      The waypoints, in the order the rover drives to them.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]RoverWaypoint``
+      :Game Scenes: Flight
+
+   .. go:method:: WaypointIndex(ctx context.Context) (int32, error)
+
+      The index of the waypoint the autopilot drives to, or -1 if there is none.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``int32``
+      :Game Scenes: Flight
+
+   .. go:method:: LoopWaypoints(ctx context.Context) (bool, error)
+                  SetLoopWaypoints(ctx context.Context, value bool) error
+
+      Whether to return to the first waypoint after the last one.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: AddWaypoint(ctx context.Context, latitude float64, longitude float64) (RoverWaypoint, error)
+
+      Add a waypoint at a position on the surface of the body the vessel is at.
+
+      :param latitude: The latitude, in degrees.
+      :param longitude: The longitude, in degrees.
+      :returns: The waypoint.
+      :rtype: :go:type:`~mechjeb.RoverWaypoint`
+      :Game Scenes: Flight
+
+   .. go:method:: ClearWaypoints(ctx context.Context) error
+
+      Remove all the waypoints.
+
+      :Game Scenes: Flight
+
+   .. go:method:: AddTarget(ctx context.Context) (RoverWaypoint, error)
+
+      Add a waypoint at the target. Throws an exception if the target is not a vessel or a
+      position on the surface.
+
+      :returns: The waypoint.
+      :rtype: :go:type:`~mechjeb.RoverWaypoint`
+      :Game Scenes: Flight
+
+   .. go:method:: DriveToTarget(ctx context.Context) error
+
+      Replace the waypoints with the target, and drive to it. Throws an exception if the
+      target is not a vessel or a position on the surface.
+
+      :Game Scenes: Flight
+
+   .. go:method:: Drive(ctx context.Context) error
+
+      Drive along the waypoints. Throws an exception if there are none.
+
+      :Game Scenes: Flight
+
+   .. go:method:: Stop(ctx context.Context) error
+
+      Stop driving along the waypoints.
+
+      :Game Scenes: Flight
+
+
+
+RoverWaypoint
+-------------
+
+
+.. go:type:: RoverWaypoint
+
+   A waypoint of the :go:type:`~mechjeb.RoverAutopilot`, as the Waypoints window shows it.
+
+   .. note::
+
+      The object is destroyed once the waypoints are cleared or replaced, as by
+      :go:meth:`~mechjeb.RoverAutopilot.ClearWaypoints` and :go:meth:`~mechjeb.RoverAutopilot.DriveToTarget`.
+
+   .. go:method:: Latitude(ctx context.Context) (float64, error)
+                  SetLatitude(ctx context.Context, value float64) error
+
+      The latitude of the waypoint, in degrees. Throws an exception when set if the waypoint
+      is at a vessel.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: Longitude(ctx context.Context) (float64, error)
+                  SetLongitude(ctx context.Context, value float64) error
+
+      The longitude of the waypoint, in degrees. Throws an exception when set if the waypoint
+      is at a vessel.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: Radius(ctx context.Context) (float32, error)
+                  SetRadius(ctx context.Context, value float32) error
+
+      The distance from the waypoint at which the rover has reached it, in meters.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+   .. go:method:: Name(ctx context.Context) (string, error)
+                  SetName(ctx context.Context, value string) error
+
+      The name of the waypoint.
+
+      :Property: Can be read or written
+      :rtype: ``string``
+      :Game Scenes: Flight
+
+   .. go:method:: MinSpeed(ctx context.Context) (float32, error)
+                  SetMinSpeed(ctx context.Context, value float32) error
+
+      The lowest speed on the way to the waypoint, in :math:`\mathrm{m/s}`, or 0 for no limit.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+   .. go:method:: MaxSpeed(ctx context.Context) (float32, error)
+                  SetMaxSpeed(ctx context.Context, value float32) error
+
+      The highest speed on the way to the waypoint, in :math:`\mathrm{m/s}`, or 0 for no limit.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+      :Game Scenes: Flight

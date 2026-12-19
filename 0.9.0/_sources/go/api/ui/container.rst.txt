@@ -1,0 +1,108 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: ui
+   :no-index:
+
+Container
+=========
+
+
+.. go:type:: Container
+
+   The base class of canvases and panels, which other objects can be added to.
+
+   | Base class: :go:type:`~ui.Object`
+   | Derived classes: :go:type:`~ui.Canvas`, :go:type:`~ui.Panel`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~ui.Object`: :go:meth:`RectTransform <ui.Object.RectTransform>`, :go:meth:`LayoutElement <ui.Object.LayoutElement>`, :go:meth:`Visible <ui.Object.Visible>`, :go:meth:`SetVisible <ui.Object.SetVisible>`, :go:meth:`Remove <ui.Object.Remove>`
+
+   .. go:method:: AddPanel(ctx context.Context, opts ...ContainerAddPanelOption) (Panel, error)
+
+      Add a panel to this object.
+
+      :param visible: Whether the new panel is visible. Pass it with ``WithVisible``. Defaults to ``true``.
+      :rtype: :go:type:`~ui.Panel`
+   
+
+   .. go:method:: AddText(ctx context.Context, content string, opts ...ContainerAddTextOption) (Text, error)
+
+      Add text to this object.
+
+      :param content: The text.
+      :param visible: Whether the text is visible. Pass it with ``WithVisible``. Defaults to ``true``.
+      :rtype: :go:type:`~ui.Text`
+   
+
+   .. go:method:: AddInputField(ctx context.Context, opts ...ContainerAddInputFieldOption) (InputField, error)
+
+      Add an input field to this object.
+
+      :param visible: Whether the input field is visible. Pass it with ``WithVisible``. Defaults to ``true``.
+      :rtype: :go:type:`~ui.InputField`
+   
+
+   .. go:method:: AddButton(ctx context.Context, content string, opts ...ContainerAddButtonOption) (Button, error)
+
+      Add a button to this object.
+
+      :param content: The label for the button.
+      :param visible: Whether the button is visible. Pass it with ``WithVisible``. Defaults to ``true``.
+      :rtype: :go:type:`~ui.Button`
+   
+
+   .. go:method:: AddToggle(ctx context.Context, content string, opts ...ContainerAddToggleOption) (Toggle, error)
+
+      Add a toggle to this object.
+
+      :param content: The label for the toggle.
+      :param visible: Whether the toggle is visible. Pass it with ``WithVisible``. Defaults to ``true``.
+      :rtype: :go:type:`~ui.Toggle`
+   
+
+   .. go:method:: AddToggleGroup(ctx context.Context) (ToggleGroup, error)
+
+      Add a toggle group to this object, to make a set of toggles into radio buttons.
+
+      :rtype: :go:type:`~ui.ToggleGroup`
+   
+
+      .. note::
+
+         The group is not drawn and does not take up any space. The toggles that belong
+         to it can be added anywhere.
+
+   .. go:method:: AddSlider(ctx context.Context, opts ...ContainerAddSliderOption) (Slider, error)
+
+      Add a slider to this object.
+
+      :param vertical: Whether the slider runs from bottom to top, rather than from left to right. Pass it with ``WithVertical``. Defaults to ``false``.
+      :param visible: Whether the slider is visible. Pass it with ``WithVisible``. Defaults to ``true``.
+      :rtype: :go:type:`~ui.Slider`
+   
+
+   .. go:method:: AddDropdown(ctx context.Context, opts ...ContainerAddDropdownOption) (Dropdown, error)
+
+      Add a dropdown to this object.
+
+      :param visible: Whether the dropdown is visible. Pass it with ``WithVisible``. Defaults to ``true``.
+      :rtype: :go:type:`~ui.Dropdown`
+   
+
+   .. go:method:: AddImage(ctx context.Context, opts ...ContainerAddImageOption) (Image, error)
+
+      Add an image to this object.
+
+      :param visible: Whether the image is visible. Pass it with ``WithVisible``. Defaults to ``true``.
+      :rtype: :go:type:`~ui.Image`
+   
+
+   .. go:method:: AddScrollView(ctx context.Context, opts ...ContainerAddScrollViewOption) (ScrollView, error)
+
+      Add a scroll view to this object.
+
+      :param visible: Whether the scroll view is visible. Pass it with ``WithVisible``. Defaults to ``true``.
+      :rtype: :go:type:`~ui.ScrollView`

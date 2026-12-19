@@ -18,7 +18,7 @@ Service
 
       Whether Trajectories is available.
 
-      :Game Scenes: All
+   
 
    .. function:: Patch ImpactPatch()
 

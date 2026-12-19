@@ -1,0 +1,57 @@
+.. default-domain:: cs
+.. highlight:: csharp
+.. namespace:: KRPC.Client.Services.UI
+
+Toggle
+======
+
+
+.. class:: Toggle
+
+   A control that is either checked or not.
+   Added to a :type:`Canvas` or a :type:`Panel`.
+
+   .. note::
+
+      On its own a toggle is a check box. Put several of them in the same
+      :type:`ToggleGroup` and they become radio buttons, as only one toggle in a
+      group can be checked at a time.
+
+   | Base class: :type:`InputControl`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :type:`InputControl`: :prop:`Changed <InputControl.Changed>`
+      * From :type:`Control`: :prop:`Interactable <Control.Interactable>`, :prop:`Color <Control.Color>`, :prop:`Tooltip <Control.Tooltip>`
+      * From :type:`Object`: :prop:`RectTransform <Object.RectTransform>`, :prop:`LayoutElement <Object.LayoutElement>`, :prop:`Visible <Object.Visible>`, :meth:`Remove <Object.Remove>`
+
+   .. property:: Text Text { get; }
+
+      The text for the toggle.
+
+   
+
+   .. property:: bool Checked { get; set; }
+
+      Whether the toggle is checked.
+
+   
+
+      .. note::
+
+         Checking a toggle that belongs to a :type:`ToggleGroup` unchecks the rest
+         of that group, whether or not it is on the screen.
+
+   .. property:: ToggleGroup Group { get; set; }
+
+      The group that the toggle belongs to, or ``null`` if it does not belong to one.
+
+   
+
+      .. note::
+
+         Only one toggle in a group can be checked at a time, so a group turns a set of
+         toggles into radio buttons. A group does not have to contain the toggles, so
+         they can be grouped independently of how they are laid out.

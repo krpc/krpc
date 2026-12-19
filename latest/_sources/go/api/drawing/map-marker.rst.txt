@@ -1,0 +1,195 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: drawing
+   :no-index:
+
+MapMarker
+=========
+
+
+.. go:type:: MapMarker
+
+   A marker drawn in the map view, with one of the game's own map icons. Created using
+   :go:meth:`~drawing.Service.AddMapMarker`.
+
+   | Base class: :go:type:`~drawing.Marker`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~drawing.Marker`: :go:meth:`ReferenceFrame <drawing.Marker.ReferenceFrame>`, :go:meth:`SetReferenceFrame <drawing.Marker.SetReferenceFrame>`, :go:meth:`Image <drawing.Marker.Image>`, :go:meth:`SetImage <drawing.Marker.SetImage>`
+      * From :go:type:`~drawing.Drawable`: :go:meth:`Visible <drawing.Drawable.Visible>`, :go:meth:`SetVisible <drawing.Drawable.SetVisible>`, :go:meth:`Color <drawing.Drawable.Color>`, :go:meth:`SetColor <drawing.Drawable.SetColor>`, :go:meth:`Material <drawing.Drawable.Material>`, :go:meth:`SetMaterial <drawing.Drawable.SetMaterial>`, :go:meth:`Remove <drawing.Drawable.Remove>`
+
+   .. go:method:: Position(ctx context.Context) ([3]float64, error)
+                  SetPosition(ctx context.Context, value [3]float64) error
+
+      Position of the marker.
+
+      :Property: Can be read or written
+      :rtype: ``[3]float64``
+      :Game Scenes: Flight, Tracking Station
+
+   .. go:method:: Icon(ctx context.Context) (MapMarkerIcon, error)
+                  SetIcon(ctx context.Context, value MapMarkerIcon) error
+
+      The icon that the marker is drawn with.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~drawing.MapMarkerIcon`
+      :Game Scenes: Flight, Tracking Station
+
+   .. go:method:: Caption(ctx context.Context) (string, error)
+                  SetCaption(ctx context.Context, value string) error
+
+      The caption shown when the mouse is over the marker.
+
+      :Property: Can be read or written
+      :rtype: ``string``
+      :Game Scenes: Flight, Tracking Station
+
+
+
+.. go:type:: MapMarkerIcon int32
+
+   The icon a :go:type:`~drawing.MapMarker` is drawn with, from the game's own map icons.
+
+
+.. go:const:: MapMarkerIconGeneric
+
+   A plain marker.
+
+
+.. go:const:: MapMarkerIconCelestialBody
+
+   A celestial body.
+
+
+.. go:const:: MapMarkerIconApoapsis
+
+   An apoapsis.
+
+
+.. go:const:: MapMarkerIconPeriapsis
+
+   A periapsis.
+
+
+.. go:const:: MapMarkerIconAscendingNode
+
+   An ascending node.
+
+
+.. go:const:: MapMarkerIconDescendingNode
+
+   A descending node.
+
+
+.. go:const:: MapMarkerIconManeuverNode
+
+   A maneuver node.
+
+
+.. go:const:: MapMarkerIconEncounter
+
+   An encounter with a sphere of influence.
+
+
+.. go:const:: MapMarkerIconEscape
+
+   An escape from a sphere of influence.
+
+
+.. go:const:: MapMarkerIconImpact
+
+   An impact with the surface.
+
+
+.. go:const:: MapMarkerIconCloseApproach
+
+   A closest approach to a target.
+
+
+.. go:const:: MapMarkerIconIntersect
+
+   An intersection with the orbit of a target.
+
+
+.. go:const:: MapMarkerIconShip
+
+   A ship.
+
+
+.. go:const:: MapMarkerIconProbe
+
+   A probe.
+
+
+.. go:const:: MapMarkerIconRelay
+
+   A relay.
+
+
+.. go:const:: MapMarkerIconStation
+
+   A station.
+
+
+.. go:const:: MapMarkerIconBase
+
+   A base.
+
+
+.. go:const:: MapMarkerIconLander
+
+   A lander.
+
+
+.. go:const:: MapMarkerIconRover
+
+   A rover.
+
+
+.. go:const:: MapMarkerIconPlane
+
+   A plane.
+
+
+.. go:const:: MapMarkerIconEVA
+
+   A kerbal on EVA.
+
+
+.. go:const:: MapMarkerIconFlag
+
+   A flag.
+
+
+.. go:const:: MapMarkerIconDebris
+
+   Debris.
+
+
+.. go:const:: MapMarkerIconSpaceObject
+
+   An asteroid or comet.
+
+
+.. go:const:: MapMarkerIconDeployedScience
+
+   Deployed science equipment.
+
+
+.. go:const:: MapMarkerIconLaunchSite
+
+   A launch site.
+
+
+.. go:const:: MapMarkerIconRunway
+
+   A runway.
+
+
+.. go:const:: MapMarkerIconKSC
+
+   The Kerbal Space Center.

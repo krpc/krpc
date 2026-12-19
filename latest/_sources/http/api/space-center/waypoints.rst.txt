@@ -14,8 +14,9 @@ Waypoints are the location markers you can see on the map view showing you where
 With this structure, you can obtain coordinate data for the locations of these waypoints.
 Obtained by calling :http:get:`/space-center/waypoint-manager`.
 
-A ``WaypointManager`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``WaypointManager`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/waypoint-manager/(id)/waypoints
@@ -99,8 +100,9 @@ an object takes it as ``(id)``.
 
 Represents a waypoint. Can be created using :http:post:`/space-center/waypoint-manager/(id)/add-waypoint`.
 
-A ``Waypoint`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Waypoint`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/waypoint/(id)/body

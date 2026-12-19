@@ -300,6 +300,61 @@ TimeSelector
 Operations
 ----------
 
+Operation
+^^^^^^^^^
+
+
+.. class:: Operation
+
+   The base class of the operations of the maneuver planner.
+
+   | Derived classes: :class:`MechJeb.OperationAdvancedTransfer`, :class:`MechJeb.OperationCourseCorrection`, :class:`MechJeb.OperationInterplanetaryTransfer`, :class:`MechJeb.OperationMoonReturn`, :class:`MechJeb.TimedOperation`
+
+   .. attribute:: error_message: string
+
+      The warning or error from the last call to ``MakeNodes``, or an empty string.
+
+      :Attribute: Read-only, cannot be set
+
+   .. method:: make_nodes(): List
+
+      Make the maneuver nodes of the operation. Throws an :class:`MechJeb.OperationException`
+      if the operation cannot make them.
+
+      :returns: The maneuver nodes.
+
+      .. note::
+
+         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
+         left in ``ErrorMessage``.
+
+
+
+TimedOperation
+^^^^^^^^^^^^^^
+
+
+.. class:: TimedOperation
+
+   The base class of the operations of the maneuver planner that happen at a selected time.
+
+   | Base class: :class:`MechJeb.Operation`
+   | Derived classes: :class:`MechJeb.OperationApoapsis`, :class:`MechJeb.OperationCircularize`, :class:`MechJeb.OperationEccentricity`, :class:`MechJeb.OperationEllipticize`, :class:`MechJeb.OperationInclination`, :class:`MechJeb.OperationKillRelVel`, :class:`MechJeb.OperationLambert`, :class:`MechJeb.OperationLan`, :class:`MechJeb.OperationLongitude`, :class:`MechJeb.OperationPeriapsis`, :class:`MechJeb.OperationPlane`, :class:`MechJeb.OperationResonantOrbit`, :class:`MechJeb.OperationSemiMajor`, :class:`MechJeb.OperationTransfer`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`MechJeb.Operation`: :attr:`error_message <MechJeb.Operation.error_message>`, :meth:`make_nodes <MechJeb.Operation.make_nodes>`
+
+   .. attribute:: time_selector: MechJeb.TimeSelector
+
+      The time of the maneuver.
+
+      :Attribute: Read-only, cannot be set
+
+
+
 OperationAdvancedTransfer
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -314,6 +369,14 @@ OperationAdvancedTransfer
       MechJeb searches for the departure in the background. The first call to
       ``MakeNodes`` starts the search, and throws an :class:`MechJeb.OperationException`
       until it finishes. See :attr:`MechJeb.OperationAdvancedTransfer.searching`.
+
+   | Base class: :class:`MechJeb.Operation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`MechJeb.Operation`: :attr:`error_message <MechJeb.Operation.error_message>`, :meth:`make_nodes <MechJeb.Operation.make_nodes>`
 
    .. attribute:: max_arrival_time: number
 
@@ -345,24 +408,6 @@ OperationAdvancedTransfer
 
       :Attribute: Read-only, cannot be set
 
-   .. attribute:: error_message: string
-
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
-
-      :Attribute: Read-only, cannot be set
-
-   .. method:: make_nodes(): List
-
-      Make the maneuver nodes of the operation. Throws an :class:`MechJeb.OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
-
 
 
 OperationApoapsis
@@ -373,35 +418,20 @@ OperationApoapsis
 
    Change the apoapsis.
 
-   .. attribute:: error_message: string
+   | Base class: :class:`MechJeb.TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
+      .. rubric:: Inherited Members
 
-   .. method:: make_nodes(): List
-
-      Make the maneuver nodes of the operation. Throws an :class:`MechJeb.OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :class:`MechJeb.TimedOperation`: :attr:`time_selector <MechJeb.TimedOperation.time_selector>`
+      * From :class:`MechJeb.Operation`: :attr:`error_message <MechJeb.Operation.error_message>`, :meth:`make_nodes <MechJeb.Operation.make_nodes>`
 
    .. attribute:: new_apoapsis: number
 
       The new apoapsis altitude, in meters.
 
       :Attribute: Can be read or written
-
-   .. attribute:: time_selector: MechJeb.TimeSelector
-
-      The time of the maneuver.
-
-      :Attribute: Read-only, cannot be set
 
 
 
@@ -417,29 +447,14 @@ OperationCircularize
 
       To raise the periapsis to the apoapsis, set the time to :data:`MechJeb.TimeReference.apoapsis`, and to lower the apoapsis to the periapsis, set it to :data:`MechJeb.TimeReference.periapsis`. These are the cheapest.
 
-   .. attribute:: error_message: string
+   | Base class: :class:`MechJeb.TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
+      .. rubric:: Inherited Members
 
-   .. method:: make_nodes(): List
-
-      Make the maneuver nodes of the operation. Throws an :class:`MechJeb.OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
-
-   .. attribute:: time_selector: MechJeb.TimeSelector
-
-      The time of the maneuver.
-
-      :Attribute: Read-only, cannot be set
+      * From :class:`MechJeb.TimedOperation`: :attr:`time_selector <MechJeb.TimedOperation.time_selector>`
+      * From :class:`MechJeb.Operation`: :attr:`error_message <MechJeb.Operation.error_message>`, :meth:`make_nodes <MechJeb.Operation.make_nodes>`
 
 
 
@@ -451,35 +466,25 @@ OperationCourseCorrection
 
    Fine tune the closest approach to the target.
 
+   | Base class: :class:`MechJeb.Operation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`MechJeb.Operation`: :attr:`error_message <MechJeb.Operation.error_message>`, :meth:`make_nodes <MechJeb.Operation.make_nodes>`
+
    .. attribute:: final_periapsis_altitude: number
 
       The periapsis altitude at a target body, in meters.
 
       :Attribute: Can be read or written
 
-   .. attribute:: error_message: string
-
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
-
-      :Attribute: Read-only, cannot be set
-
    .. attribute:: intercept_distance: number
 
       The closest approach distance to a target vessel, in meters.
 
       :Attribute: Can be read or written
-
-   .. method:: make_nodes(): List
-
-      Make the maneuver nodes of the operation. Throws an :class:`MechJeb.OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
 
 
 
@@ -491,35 +496,20 @@ OperationEccentricity
 
    Change the eccentricity.
 
-   .. attribute:: error_message: string
+   | Base class: :class:`MechJeb.TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
+      .. rubric:: Inherited Members
 
-   .. method:: make_nodes(): List
-
-      Make the maneuver nodes of the operation. Throws an :class:`MechJeb.OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :class:`MechJeb.TimedOperation`: :attr:`time_selector <MechJeb.TimedOperation.time_selector>`
+      * From :class:`MechJeb.Operation`: :attr:`error_message <MechJeb.Operation.error_message>`, :meth:`make_nodes <MechJeb.Operation.make_nodes>`
 
    .. attribute:: new_eccentricity: number
 
       The new eccentricity.
 
       :Attribute: Can be read or written
-
-   .. attribute:: time_selector: MechJeb.TimeSelector
-
-      The time of the maneuver.
-
-      :Attribute: Read-only, cannot be set
 
 
 
@@ -531,23 +521,14 @@ OperationEllipticize
 
    Change both the periapsis and the apoapsis.
 
-   .. attribute:: error_message: string
+   | Base class: :class:`MechJeb.TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
+      .. rubric:: Inherited Members
 
-   .. method:: make_nodes(): List
-
-      Make the maneuver nodes of the operation. Throws an :class:`MechJeb.OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :class:`MechJeb.TimedOperation`: :attr:`time_selector <MechJeb.TimedOperation.time_selector>`
+      * From :class:`MechJeb.Operation`: :attr:`error_message <MechJeb.Operation.error_message>`, :meth:`make_nodes <MechJeb.Operation.make_nodes>`
 
    .. attribute:: new_apoapsis: number
 
@@ -561,12 +542,6 @@ OperationEllipticize
 
       :Attribute: Can be read or written
 
-   .. attribute:: time_selector: MechJeb.TimeSelector
-
-      The time of the maneuver.
-
-      :Attribute: Read-only, cannot be set
-
 
 
 OperationInclination
@@ -577,35 +552,20 @@ OperationInclination
 
    Change the inclination.
 
-   .. attribute:: error_message: string
+   | Base class: :class:`MechJeb.TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
+      .. rubric:: Inherited Members
 
-   .. method:: make_nodes(): List
-
-      Make the maneuver nodes of the operation. Throws an :class:`MechJeb.OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :class:`MechJeb.TimedOperation`: :attr:`time_selector <MechJeb.TimedOperation.time_selector>`
+      * From :class:`MechJeb.Operation`: :attr:`error_message <MechJeb.Operation.error_message>`, :meth:`make_nodes <MechJeb.Operation.make_nodes>`
 
    .. attribute:: new_inclination: number
 
       The new inclination, in degrees.
 
       :Attribute: Can be read or written
-
-   .. attribute:: time_selector: MechJeb.TimeSelector
-
-      The time of the maneuver.
-
-      :Attribute: Read-only, cannot be set
 
 
 
@@ -617,23 +577,13 @@ OperationInterplanetaryTransfer
 
    Transfer to another planet.
 
-   .. attribute:: error_message: string
+   | Base class: :class:`MechJeb.Operation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
+      .. rubric:: Inherited Members
 
-   .. method:: make_nodes(): List
-
-      Make the maneuver nodes of the operation. Throws an :class:`MechJeb.OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :class:`MechJeb.Operation`: :attr:`error_message <MechJeb.Operation.error_message>`, :meth:`make_nodes <MechJeb.Operation.make_nodes>`
 
    .. attribute:: wait_for_phase_angle: boolean
 
@@ -651,29 +601,14 @@ OperationKillRelVel
 
    Match velocities with the target.
 
-   .. attribute:: error_message: string
+   | Base class: :class:`MechJeb.TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
+      .. rubric:: Inherited Members
 
-   .. method:: make_nodes(): List
-
-      Make the maneuver nodes of the operation. Throws an :class:`MechJeb.OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
-
-   .. attribute:: time_selector: MechJeb.TimeSelector
-
-      The time of the maneuver.
-
-      :Attribute: Read-only, cannot be set
+      * From :class:`MechJeb.TimedOperation`: :attr:`time_selector <MechJeb.TimedOperation.time_selector>`
+      * From :class:`MechJeb.Operation`: :attr:`error_message <MechJeb.Operation.error_message>`, :meth:`make_nodes <MechJeb.Operation.make_nodes>`
 
 
 
@@ -685,35 +620,20 @@ OperationLambert
 
    Intercept the target at a chosen time.
 
-   .. attribute:: error_message: string
+   | Base class: :class:`MechJeb.TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
+      .. rubric:: Inherited Members
+
+      * From :class:`MechJeb.TimedOperation`: :attr:`time_selector <MechJeb.TimedOperation.time_selector>`
+      * From :class:`MechJeb.Operation`: :attr:`error_message <MechJeb.Operation.error_message>`, :meth:`make_nodes <MechJeb.Operation.make_nodes>`
 
    .. attribute:: intercept_interval: number
 
       The time from the maneuver to the intercept, in seconds.
 
       :Attribute: Can be read or written
-
-   .. method:: make_nodes(): List
-
-      Make the maneuver nodes of the operation. Throws an :class:`MechJeb.OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
-
-   .. attribute:: time_selector: MechJeb.TimeSelector
-
-      The time of the maneuver.
-
-      :Attribute: Read-only, cannot be set
 
 
 
@@ -725,23 +645,14 @@ OperationLan
 
    Change the longitude of the ascending node.
 
-   .. attribute:: error_message: string
+   | Base class: :class:`MechJeb.TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
+      .. rubric:: Inherited Members
 
-   .. method:: make_nodes(): List
-
-      Make the maneuver nodes of the operation. Throws an :class:`MechJeb.OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :class:`MechJeb.TimedOperation`: :attr:`time_selector <MechJeb.TimedOperation.time_selector>`
+      * From :class:`MechJeb.Operation`: :attr:`error_message <MechJeb.Operation.error_message>`, :meth:`make_nodes <MechJeb.Operation.make_nodes>`
 
    .. attribute:: new_lan: number
 
@@ -754,12 +665,6 @@ OperationLan
          MechJeb holds this value in the target controller of each vessel, as the longitude of
          the position target. Setting it also moves the position target.
 
-   .. attribute:: time_selector: MechJeb.TimeSelector
-
-      The time of the maneuver.
-
-      :Attribute: Read-only, cannot be set
-
 
 
 OperationLongitude
@@ -770,23 +675,14 @@ OperationLongitude
 
    Change the surface longitude of the apsis.
 
-   .. attribute:: error_message: string
+   | Base class: :class:`MechJeb.TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
+      .. rubric:: Inherited Members
 
-   .. method:: make_nodes(): List
-
-      Make the maneuver nodes of the operation. Throws an :class:`MechJeb.OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :class:`MechJeb.TimedOperation`: :attr:`time_selector <MechJeb.TimedOperation.time_selector>`
+      * From :class:`MechJeb.Operation`: :attr:`error_message <MechJeb.Operation.error_message>`, :meth:`make_nodes <MechJeb.Operation.make_nodes>`
 
    .. attribute:: new_surface_longitude: number
 
@@ -799,12 +695,6 @@ OperationLongitude
          MechJeb holds this value in the target controller of each vessel, as the longitude of
          the position target. Setting it also moves the position target.
 
-   .. attribute:: time_selector: MechJeb.TimeSelector
-
-      The time of the maneuver.
-
-      :Attribute: Read-only, cannot be set
-
 
 
 OperationMoonReturn
@@ -815,23 +705,13 @@ OperationMoonReturn
 
    Return from a moon to the body it orbits.
 
-   .. attribute:: error_message: string
+   | Base class: :class:`MechJeb.Operation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
+      .. rubric:: Inherited Members
 
-   .. method:: make_nodes(): List
-
-      Make the maneuver nodes of the operation. Throws an :class:`MechJeb.OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :class:`MechJeb.Operation`: :attr:`error_message <MechJeb.Operation.error_message>`, :meth:`make_nodes <MechJeb.Operation.make_nodes>`
 
    .. attribute:: moon_return_altitude: number
 
@@ -849,35 +729,20 @@ OperationPeriapsis
 
    Change the periapsis.
 
-   .. attribute:: error_message: string
+   | Base class: :class:`MechJeb.TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
+      .. rubric:: Inherited Members
 
-   .. method:: make_nodes(): List
-
-      Make the maneuver nodes of the operation. Throws an :class:`MechJeb.OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :class:`MechJeb.TimedOperation`: :attr:`time_selector <MechJeb.TimedOperation.time_selector>`
+      * From :class:`MechJeb.Operation`: :attr:`error_message <MechJeb.Operation.error_message>`, :meth:`make_nodes <MechJeb.Operation.make_nodes>`
 
    .. attribute:: new_periapsis: number
 
       The new periapsis altitude, in meters.
 
       :Attribute: Can be read or written
-
-   .. attribute:: time_selector: MechJeb.TimeSelector
-
-      The time of the maneuver.
-
-      :Attribute: Read-only, cannot be set
 
 
 
@@ -889,29 +754,14 @@ OperationPlane
 
    Match planes with the target.
 
-   .. attribute:: error_message: string
+   | Base class: :class:`MechJeb.TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
+      .. rubric:: Inherited Members
 
-   .. method:: make_nodes(): List
-
-      Make the maneuver nodes of the operation. Throws an :class:`MechJeb.OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
-
-   .. attribute:: time_selector: MechJeb.TimeSelector
-
-      The time of the maneuver.
-
-      :Attribute: Read-only, cannot be set
+      * From :class:`MechJeb.TimedOperation`: :attr:`time_selector <MechJeb.TimedOperation.time_selector>`
+      * From :class:`MechJeb.Operation`: :attr:`error_message <MechJeb.Operation.error_message>`, :meth:`make_nodes <MechJeb.Operation.make_nodes>`
 
 
 
@@ -929,23 +779,14 @@ OperationResonantOrbit
       denominator to their number. A numerator one less than the denominator is the cheapest,
       though not the fastest. The two numbers must have no common factor.
 
-   .. attribute:: error_message: string
+   | Base class: :class:`MechJeb.TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
+      .. rubric:: Inherited Members
 
-   .. method:: make_nodes(): List
-
-      Make the maneuver nodes of the operation. Throws an :class:`MechJeb.OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :class:`MechJeb.TimedOperation`: :attr:`time_selector <MechJeb.TimedOperation.time_selector>`
+      * From :class:`MechJeb.Operation`: :attr:`error_message <MechJeb.Operation.error_message>`, :meth:`make_nodes <MechJeb.Operation.make_nodes>`
 
    .. attribute:: resonance_denominator: number
 
@@ -959,12 +800,6 @@ OperationResonantOrbit
 
       :Attribute: Can be read or written
 
-   .. attribute:: time_selector: MechJeb.TimeSelector
-
-      The time of the maneuver.
-
-      :Attribute: Read-only, cannot be set
-
 
 
 OperationSemiMajor
@@ -975,35 +810,20 @@ OperationSemiMajor
 
    Change the semi-major axis.
 
-   .. attribute:: error_message: string
+   | Base class: :class:`MechJeb.TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
+      .. rubric:: Inherited Members
 
-   .. method:: make_nodes(): List
-
-      Make the maneuver nodes of the operation. Throws an :class:`MechJeb.OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :class:`MechJeb.TimedOperation`: :attr:`time_selector <MechJeb.TimedOperation.time_selector>`
+      * From :class:`MechJeb.Operation`: :attr:`error_message <MechJeb.Operation.error_message>`, :meth:`make_nodes <MechJeb.Operation.make_nodes>`
 
    .. attribute:: new_semi_major_axis: number
 
       The new semi-major axis, in meters.
 
       :Attribute: Can be read or written
-
-   .. attribute:: time_selector: MechJeb.TimeSelector
-
-      The time of the maneuver.
-
-      :Attribute: Read-only, cannot be set
 
 
 
@@ -1021,23 +841,14 @@ OperationTransfer
       Despite the name, the transfer is often uni-impulsive. It happens at the selected time,
       or at the optimum time.
 
-   .. attribute:: error_message: string
+   | Base class: :class:`MechJeb.TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
+      .. rubric:: Inherited Members
 
-   .. method:: make_nodes(): List
-
-      Make the maneuver nodes of the operation. Throws an :class:`MechJeb.OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :class:`MechJeb.TimedOperation`: :attr:`time_selector <MechJeb.TimedOperation.time_selector>`
+      * From :class:`MechJeb.Operation`: :attr:`error_message <MechJeb.Operation.error_message>`, :meth:`make_nodes <MechJeb.Operation.make_nodes>`
 
    .. attribute:: capture: boolean
 
@@ -1077,9 +888,3 @@ OperationTransfer
       Whether the transfer stays in the vessel's orbital plane.
 
       :Attribute: Can be read or written
-
-   .. attribute:: time_selector: MechJeb.TimeSelector
-
-      The time of the maneuver.
-
-      :Attribute: Read-only, cannot be set

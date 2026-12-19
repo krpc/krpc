@@ -1,0 +1,21 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::mech_jeb
+
+ComputerModule
+==============
+
+
+.. rust:struct:: ComputerModule
+
+   The base class of the MechJeb modules that a client can enable and disable.
+
+   | Derived classes: :rust:struct:`~krpc::mech_jeb::AircraftAutopilot`, :rust:struct:`~krpc::mech_jeb::AscentGuidance`, :rust:struct:`~krpc::mech_jeb::Autostaging`, :rust:struct:`~krpc::mech_jeb::DockingAutopilot`, :rust:struct:`~krpc::mech_jeb::LandingGuidance`, :rust:struct:`~krpc::mech_jeb::RendezvousAutopilot`
+
+   .. rust:fn:: enabled(&self) -> krpc::Result<bool>
+              set_enabled(&self, value: bool) -> krpc::Result<()>
+
+      Whether the module is enabled.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight

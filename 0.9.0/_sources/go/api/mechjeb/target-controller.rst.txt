@@ -1,0 +1,113 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: mechjeb
+   :no-index:
+
+TargetController
+================
+
+
+.. go:type:: TargetController
+
+   The target controller, which holds MechJeb's target.
+
+   .. note::
+
+      Positions and directions are in world space, the coordinate system of the game's
+      physics.
+
+   .. go:method:: CanAlign(ctx context.Context) (bool, error)
+
+      Whether the vessel can align with the target, which it can with a docking port.
+      Throws an exception if there is no target.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: Distance(ctx context.Context) (float32, error)
+
+      The distance to the target, in meters. Throws an exception if there is no target.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+   .. go:method:: DockingAxis(ctx context.Context) ([3]float64, error)
+
+      The world space docking axis of the target. Throws an exception if there is no
+      target.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[3]float64``
+      :Game Scenes: Flight
+
+   .. go:method:: NormalTargetExists(ctx context.Context) (bool, error)
+
+      Whether there is a target that is a vessel, a body or a direction target.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: Position(ctx context.Context) ([3]float64, error)
+
+      The world space position of the target. Throws an exception if there is no target.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[3]float64``
+      :Game Scenes: Flight
+
+   .. go:method:: PositionTargetExists(ctx context.Context) (bool, error)
+
+      Whether there is a target that is a position or a vessel.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: RelativePosition(ctx context.Context) ([3]float64, error)
+
+      The world space position of the vessel relative to the target. Throws an exception
+      if there is no target.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[3]float64``
+      :Game Scenes: Flight
+
+   .. go:method:: RelativeVelocity(ctx context.Context) ([3]float64, error)
+
+      The world space velocity of the vessel relative to the target, in :math:`\mathrm{m/s}`.
+      Throws an exception if there is no target.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[3]float64``
+      :Game Scenes: Flight
+
+   .. go:method:: SetDirectionTarget(ctx context.Context, name string) error
+
+      Set the target to a direction.
+
+      :param name: The name of the target.
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Set the direction with :go:meth:`~mechjeb.TargetController.UpdateDirectionTarget`.
+
+   .. go:method:: TargetOrbit(ctx context.Context) (spacecenter.Orbit, error)
+
+      The orbit of the target. Throws an exception if there is no target, or the target
+      has no orbit.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.Orbit`
+      :Game Scenes: Flight
+
+   .. go:method:: UpdateDirectionTarget(ctx context.Context, direction [3]float64) error
+
+      Set the direction of the direction target.
+
+      :param direction: The world space direction.
+      :Game Scenes: Flight

@@ -48,7 +48,7 @@ int main() {
   if (krpc_connect(conn, "My Example Program") != KRPC_OK) return 1;
   krpc_KRPC_ServerStatus_t status = {0};
   krpc_KRPC_GetStatus(conn, &status);
-  fprintf(stderr, "%s\n", status.version);
-  krpc_free(status.version);
+  fprintf(stderr, "%s\n", status.version.data);
+  krpc_free_string(&status.version);
   krpc_disconnect(conn);
 }

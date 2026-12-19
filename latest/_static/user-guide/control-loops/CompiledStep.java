@@ -1,3 +1,4 @@
+import krpc.client.Call;
 import krpc.client.Connection;
 import krpc.client.RemoteObject;
 import krpc.client.services.KRPC.Expression;
@@ -7,7 +8,6 @@ import krpc.client.services.SpaceCenter.Control;
 import krpc.client.services.SpaceCenter.Flight;
 import krpc.client.services.SpaceCenter.Vessel;
 import krpc.client.services.StdLib;
-import krpc.schema.KRPC.ProcedureCall;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -26,7 +26,7 @@ public class CompiledStep {
 
       // control.setPitch(
       //   clamp(0.05 * (targetPitch - flight.getPitch()), -1, 1));
-      ProcedureCall pitch = connection.getCall(flight, "getPitch");
+      Call pitch = connection.getCall(flight, "getPitch");
       Expression error =
           e.subtract(e.constantDouble(targetPitch), e.call(pitch));
       Map<Integer, Expression> clampArgs = new HashMap<>();

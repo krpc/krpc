@@ -1,0 +1,41 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: dockingcamera
+   :no-index:
+
+Service
+=======
+
+
+.. go:package:: dockingcamera
+
+.. go:type:: Service
+
+   Provides functionality to interact with Docking Camera (KURS).
+
+   Made with ``New(conn)`` in package ``dockingcamera``.
+
+   .. go:method:: Available(ctx context.Context) (bool, error)
+
+      Whether Docking Camera (KURS) is available.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: Camera(ctx context.Context, part spacecenter.Part) (Camera, error)
+
+      Get the camera on a part.
+      Throws an exception if the part is not an onboard camera or a docking port.
+
+      :param part: The part.
+      :rtype: :go:type:`~dockingcamera.Camera`
+   
+
+.. go:func:: WithFormat(value stdlib.ImageFormat) FormatOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~dockingcamera.Camera.Image`.
+
+.. go:func:: WithQuality(value int32) QualityOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~dockingcamera.Camera.Image`.

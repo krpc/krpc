@@ -1,0 +1,579 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::std_lib
+
+Standard Library
+================
+
+
+.. rust:struct:: StdLib
+
+   A standard library of mathematics and printing for server side functions, and of the
+   colors other services use.
+
+   Made with ``StdLib::new(&conn)``. A member also has a ``_call`` form, for
+   :ref:`async code <rust-client-async>` and :ref:`streams <rust-client-streams>`, and a
+   ``_call_template`` form for :ref:`server side functions <rust-client-functions>`.
+
+   .. note::
+
+      Vectors are position and direction tuples, and rotations are unit quaternion tuples
+      in the order x, y, z, w the SpaceCenter service uses. Angles are in radians unless
+      stated otherwise.
+
+   .. rust:fn:: pi(&self) -> krpc::Result<f64>
+
+      The constant pi.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: e(&self) -> krpc::Result<f64>
+
+      The constant e, the base of the natural logarithm.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: abs(&self, x: f64) -> krpc::Result<f64>
+
+      The absolute value of a number.
+
+      :param x: The number.
+   
+
+   .. rust:fn:: sign(&self, x: f64) -> krpc::Result<i32>
+
+      The sign of a number: -1 if it is negative, 1 if it is positive,
+      and 0 if it is zero or not a number.
+
+      :param x: The number.
+   
+
+   .. rust:fn:: copy_sign(&self, x: f64, y: f64) -> krpc::Result<f64>
+
+      The magnitude of the first number with the sign of the second.
+
+      :param x: The number giving the magnitude.
+      :param y: The number giving the sign.
+   
+
+   .. rust:fn:: is_nan(&self, x: f64) -> krpc::Result<bool>
+
+      Whether a number is not a number.
+
+      :param x: The number.
+   
+
+   .. rust:fn:: is_finite(&self, x: f64) -> krpc::Result<bool>
+
+      Whether a number is neither infinite nor not a number.
+
+      :param x: The number.
+   
+
+   .. rust:fn:: floor(&self, x: f64) -> krpc::Result<f64>
+
+      The largest whole number less than or equal to the given number.
+
+      :param x: The number.
+   
+
+   .. rust:fn:: ceiling(&self, x: f64) -> krpc::Result<f64>
+
+      The smallest whole number greater than or equal to the given number.
+
+      :param x: The number.
+   
+
+   .. rust:fn:: round(&self, x: f64, digits: Option<i32>) -> krpc::Result<f64>
+
+      The given number rounded to the given number of decimal places,
+      with a halfway value rounded to the nearer even number.
+
+      :param x: The number.
+      :param digits: The number of decimal places to round to. Negative to round to tens, hundreds and beyond. Defaults to ``0``, which ``None`` passes.
+   
+
+      .. note::
+
+         Throws an exception if the rounded value is too large for a double.
+
+   .. rust:fn:: round_half_away_from_zero(&self, x: f64, digits: Option<i32>) -> krpc::Result<f64>
+
+      The given number rounded to the given number of decimal places,
+      with a halfway value rounded away from zero.
+
+      :param x: The number.
+      :param digits: The number of decimal places to round to. Negative to round to tens, hundreds and beyond. Defaults to ``0``, which ``None`` passes.
+   
+
+      .. note::
+
+         Throws an exception if the rounded value is too large for a double.
+
+   .. rust:fn:: round_half_up(&self, x: f64, digits: Option<i32>) -> krpc::Result<f64>
+
+      The given number rounded to the given number of decimal places,
+      with a halfway value rounded toward positive infinity.
+
+      :param x: The number.
+      :param digits: The number of decimal places to round to. Negative to round to tens, hundreds and beyond. Defaults to ``0``, which ``None`` passes.
+   
+
+      .. note::
+
+         Throws an exception if the rounded value is too large for a double.
+
+   .. rust:fn:: sqrt(&self, x: f64) -> krpc::Result<f64>
+
+      The square root of a number.
+
+      :param x: The number.
+   
+
+   .. rust:fn:: hypot(&self, x: f64, y: f64) -> krpc::Result<f64>
+
+      The length of the hypotenuse of a right triangle with the given sides.
+
+      :param x: The first side.
+      :param y: The second side.
+   
+
+   .. rust:fn:: sin(&self, x: f64) -> krpc::Result<f64>
+
+      The sine of an angle, in radians.
+
+      :param x: The angle.
+   
+
+   .. rust:fn:: cos(&self, x: f64) -> krpc::Result<f64>
+
+      The cosine of an angle, in radians.
+
+      :param x: The angle.
+   
+
+   .. rust:fn:: tan(&self, x: f64) -> krpc::Result<f64>
+
+      The tangent of an angle, in radians.
+
+      :param x: The angle.
+   
+
+   .. rust:fn:: asin(&self, x: f64) -> krpc::Result<f64>
+
+      The angle, in radians, whose sine is the given number.
+
+      :param x: The number.
+   
+
+   .. rust:fn:: acos(&self, x: f64) -> krpc::Result<f64>
+
+      The angle, in radians, whose cosine is the given number.
+
+      :param x: The number.
+   
+
+   .. rust:fn:: atan(&self, x: f64) -> krpc::Result<f64>
+
+      The angle, in radians, whose tangent is the given number.
+
+      :param x: The number.
+   
+
+   .. rust:fn:: atan2(&self, y: f64, x: f64) -> krpc::Result<f64>
+
+      The angle, in radians, between the positive x axis and the point ``(x, y)``.
+
+      :param y: The y coordinate.
+      :param x: The x coordinate.
+   
+
+   .. rust:fn:: log(&self, x: f64, new_base: Option<f64>) -> krpc::Result<f64>
+
+      The logarithm of a number, natural unless another base is given.
+
+      :param x: The number.
+      :param new_base: The base of the logarithm. Defaults to ``2.718281828459045``, which ``None`` passes.
+   
+
+   .. rust:fn:: log10(&self, x: f64) -> krpc::Result<f64>
+
+      The base 10 logarithm of a number.
+
+      :param x: The number.
+   
+
+   .. rust:fn:: exp(&self, x: f64) -> krpc::Result<f64>
+
+      The number e raised to the given power.
+
+      :param x: The power.
+   
+
+   .. rust:fn:: min(&self, x: f64, y: f64) -> krpc::Result<f64>
+
+      The smaller of two numbers.
+
+      :param x: The first number.
+      :param y: The second number.
+   
+
+   .. rust:fn:: max(&self, x: f64, y: f64) -> krpc::Result<f64>
+
+      The larger of two numbers.
+
+      :param x: The first number.
+      :param y: The second number.
+   
+
+   .. rust:fn:: clamp(&self, x: f64, min: f64, max: f64) -> krpc::Result<f64>
+
+      The given number limited to the given range.
+
+      :param x: The number.
+      :param min: The minimum of the range.
+      :param max: The maximum of the range.
+   
+
+      .. note::
+
+         Throws an exception if the minimum is greater than the maximum.
+
+   .. rust:fn:: lerp(&self, a: f64, b: f64, t: f64) -> krpc::Result<f64>
+
+      Linear interpolation between two numbers.
+
+      :param a: The number when t is 0.
+      :param b: The number when t is 1.
+      :param t: The interpolation parameter.
+   
+
+      .. note::
+
+         The parameter is not limited to the range 0 to 1, and a value outside it
+         extrapolates.
+
+   .. rust:fn:: inverse_lerp(&self, a: f64, b: f64, x: f64) -> krpc::Result<f64>
+
+      The interpolation parameter of a number between two others,
+      limited to the range 0 to 1.
+
+      :param a: The number at 0.
+      :param b: The number at 1.
+      :param x: The number.
+   
+
+      .. note::
+
+         Returns 0 if the two numbers are equal.
+
+   .. rust:fn:: degrees_to_radians(&self, x: f64) -> krpc::Result<f64>
+
+      The angle in radians of an angle in degrees.
+
+      :param x: The angle in degrees.
+   
+
+   .. rust:fn:: radians_to_degrees(&self, x: f64) -> krpc::Result<f64>
+
+      The angle in degrees of an angle in radians.
+
+      :param x: The angle in radians.
+   
+
+   .. rust:fn:: vector_add(&self, u: [f64; 3], v: [f64; 3]) -> krpc::Result<[f64; 3]>
+
+      The sum of two vectors.
+
+      :param u: The first vector.
+      :param v: The second vector.
+   
+
+   .. rust:fn:: vector_subtract(&self, u: [f64; 3], v: [f64; 3]) -> krpc::Result<[f64; 3]>
+
+      The difference of two vectors.
+
+      :param u: The first vector.
+      :param v: The second vector.
+   
+
+   .. rust:fn:: vector_scale(&self, v: [f64; 3], scale: f64) -> krpc::Result<[f64; 3]>
+
+      A vector scaled by a number.
+
+      :param v: The vector.
+      :param scale: The scaling factor.
+   
+
+   .. rust:fn:: vector_dot(&self, u: [f64; 3], v: [f64; 3]) -> krpc::Result<f64>
+
+      The dot product of two vectors.
+
+      :param u: The first vector.
+      :param v: The second vector.
+   
+
+   .. rust:fn:: vector_cross(&self, u: [f64; 3], v: [f64; 3]) -> krpc::Result<[f64; 3]>
+
+      The cross product of two vectors.
+
+      :param u: The first vector.
+      :param v: The second vector.
+   
+
+   .. rust:fn:: vector_magnitude(&self, v: [f64; 3]) -> krpc::Result<f64>
+
+      The magnitude (length) of a vector.
+
+      :param v: The vector.
+   
+
+   .. rust:fn:: vector_normalize(&self, v: [f64; 3]) -> krpc::Result<[f64; 3]>
+
+      A vector scaled to a magnitude of 1.
+
+      :param v: The vector.
+   
+
+      .. note::
+
+         Throws an exception if the vector is zero.
+
+   .. rust:fn:: vector_distance(&self, u: [f64; 3], v: [f64; 3]) -> krpc::Result<f64>
+
+      The distance between two positions.
+
+      :param u: The first position.
+      :param v: The second position.
+   
+
+   .. rust:fn:: vector_angle(&self, u: [f64; 3], v: [f64; 3]) -> krpc::Result<f64>
+
+      The angle between two vectors, in radians, between 0 and :math:`\pi`.
+
+      :param u: The first vector.
+      :param v: The second vector.
+   
+
+      .. note::
+
+         Throws an exception if either vector is zero.
+
+   .. rust:fn:: vector_lerp(&self, u: [f64; 3], v: [f64; 3], t: f64) -> krpc::Result<[f64; 3]>
+
+      Linear interpolation between two vectors.
+
+      :param u: The vector when t is 0.
+      :param v: The vector when t is 1.
+      :param t: The interpolation parameter.
+   
+
+      .. note::
+
+         The parameter is not limited to the range 0 to 1, and a value outside it
+         extrapolates.
+
+   .. rust:fn:: quaternion_multiply(&self, q: [f64; 4], r: [f64; 4]) -> krpc::Result<[f64; 4]>
+
+      The composition of two rotations: the rotation r followed by the
+      rotation q.
+
+      :param q: The second rotation.
+      :param r: The first rotation.
+   
+
+      .. note::
+
+         Throws an exception if either quaternion is zero.
+
+   .. rust:fn:: quaternion_inverse(&self, q: [f64; 4]) -> krpc::Result<[f64; 4]>
+
+      The inverse of a rotation.
+
+      :param q: The rotation.
+   
+
+      .. note::
+
+         Throws an exception if the quaternion is zero.
+
+   .. rust:fn:: quaternion_rotate_vector(&self, q: [f64; 4], v: [f64; 3]) -> krpc::Result<[f64; 3]>
+
+      A vector rotated by a rotation.
+
+      :param q: The rotation.
+      :param v: The vector.
+   
+
+      .. note::
+
+         Throws an exception if the quaternion is zero.
+
+   .. rust:fn:: quaternion_from_axis_angle(&self, axis: [f64; 3], angle: f64) -> krpc::Result<[f64; 4]>
+
+      The rotation about an axis by an angle.
+
+      :param axis: The axis of rotation.
+      :param angle: The angle of rotation, in radians.
+   
+
+      .. note::
+
+         Throws an exception if the axis is zero.
+
+   .. rust:fn:: quaternion_to_axis_angle(&self, q: [f64; 4]) -> krpc::Result<AxisAngle>
+
+      The axis and angle of a rotation.
+
+      :param q: The rotation.
+   
+
+      .. note::
+
+         Throws an exception if the quaternion is zero.
+
+   .. rust:fn:: quaternion_from_to_rotation(&self, u: [f64; 3], v: [f64; 3]) -> krpc::Result<[f64; 4]>
+
+      The shortest rotation that takes one direction onto another.
+
+      :param u: The direction to rotate from.
+      :param v: The direction to rotate to.
+   
+
+      .. note::
+
+         Opposite directions give a half turn about an arbitrary perpendicular axis.
+         Throws an exception if either vector is zero.
+
+   .. rust:fn:: quaternion_look_rotation(&self, forward: [f64; 3], up: [f64; 3]) -> krpc::Result<[f64; 4]>
+
+      The rotation that takes the z axis onto a forward direction, and the y axis
+      toward an up direction.
+
+      :param forward: The direction of the z axis.
+      :param up: The direction the y axis points toward.
+   
+
+      .. note::
+
+         The up direction need not be perpendicular to the forward direction. Throws an
+         exception if either vector is zero, or if they are parallel.
+
+   .. rust:fn:: quaternion_angle(&self, q: [f64; 4], r: [f64; 4]) -> krpc::Result<f64>
+
+      The angle of the rotation that takes one rotation to another,
+      in radians, between 0 and :math:`\pi`.
+
+      :param q: The first rotation.
+      :param r: The second rotation.
+   
+
+      .. note::
+
+         Throws an exception if either quaternion is zero.
+
+   .. rust:fn:: quaternion_slerp(&self, q: [f64; 4], r: [f64; 4], t: f64) -> krpc::Result<[f64; 4]>
+
+      Spherical linear interpolation between two rotations.
+
+      :param q: The rotation when t is 0.
+      :param r: The rotation when t is 1.
+      :param t: The interpolation parameter.
+   
+
+      .. note::
+
+         The parameter is not limited to the range 0 to 1, and a value outside it
+         extrapolates. Throws an exception if either quaternion is zero.
+
+   .. rust:fn:: print(&self, message: &str) -> krpc::Result<()>
+
+      Writes a message to the game's log, for debugging.
+
+      :param message: The message.
+   
+
+      .. note::
+
+         A function evaluated by a stream or an event prints on every update. The message is
+         written at the Info level, so a server log level of Warning or Error hides it.
+
+
+
+.. rust:struct:: AxisAngle
+
+   A rotation as an axis and an angle.
+
+   .. note::
+
+      See :rust:fn:`~krpc::std_lib::StdLib::quaternion_to_axis_angle`.
+
+
+   .. rust:field:: axis: [f64; 3]
+
+      The axis of the rotation, as a unit vector, or zero for no rotation.
+
+   .. rust:field:: angle: f64
+
+      The angle of the rotation, in radians between 0 and :math:`\pi`.
+
+
+.. rust:struct:: ColorRgb
+
+   A color, as red, green and blue components between 0 and 1.
+
+
+   .. rust:field:: r: f32
+
+      The red component.
+
+   .. rust:field:: g: f32
+
+      The green component.
+
+   .. rust:field:: b: f32
+
+      The blue component.
+
+
+.. rust:struct:: ColorRgba
+
+   A color, as red, green, blue and alpha components between 0 and 1.
+
+   .. note::
+
+      An alpha of 0 is fully transparent and 1 is fully opaque.
+
+
+   .. rust:field:: r: f32
+
+      The red component.
+
+   .. rust:field:: g: f32
+
+      The green component.
+
+   .. rust:field:: b: f32
+
+      The blue component.
+
+   .. rust:field:: a: f32
+
+      The alpha component.
+
+
+.. rust:enum:: ImageFormat
+
+   The file format of an image.
+
+
+   .. rust:variant:: Png
+
+      PNG, which is lossless.
+
+
+   .. rust:variant:: Jpeg
+
+      JPEG, which is lossy, and smaller and faster to encode than PNG.

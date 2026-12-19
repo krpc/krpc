@@ -20,8 +20,9 @@ calling :http:get:`/raster-prop-monitor/monitor/(id)/display` or :http:post:`/ra
    The content is kept while KSP builds the IVA again, but not saved with the game.
 
 
-A ``Display`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Display`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /raster-prop-monitor/display/(id)/name

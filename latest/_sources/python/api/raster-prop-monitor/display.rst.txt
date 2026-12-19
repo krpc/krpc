@@ -69,6 +69,8 @@ Display
       :rtype: :class:`krpc.event.Event`
       :Game Scenes: Flight
 
+      :Streamable: No
+
    .. method:: button_released(id)
 
       An event that fires when a monitor showing the display has a button released.
@@ -77,3 +79,5 @@ Display
       :param int id: The button's index in :attr:`Monitor.buttons`.
       :rtype: :class:`krpc.event.Event`
       :Game Scenes: Flight
+
+      :Streamable: No

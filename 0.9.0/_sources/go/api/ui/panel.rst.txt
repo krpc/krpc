@@ -1,0 +1,146 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: ui
+   :no-index:
+
+Panel
+=====
+
+
+.. go:type:: Panel
+
+   A container for user interface elements.
+   Added to a :go:type:`~ui.Canvas` or another panel.
+
+   | Base class: :go:type:`~ui.Container`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~ui.Container`: :go:meth:`AddPanel <ui.Container.AddPanel>`, :go:meth:`AddText <ui.Container.AddText>`, :go:meth:`AddInputField <ui.Container.AddInputField>`, :go:meth:`AddButton <ui.Container.AddButton>`, :go:meth:`AddToggle <ui.Container.AddToggle>`, :go:meth:`AddToggleGroup <ui.Container.AddToggleGroup>`, :go:meth:`AddSlider <ui.Container.AddSlider>`, :go:meth:`AddDropdown <ui.Container.AddDropdown>`, :go:meth:`AddImage <ui.Container.AddImage>`, :go:meth:`AddScrollView <ui.Container.AddScrollView>`
+      * From :go:type:`~ui.Object`: :go:meth:`RectTransform <ui.Object.RectTransform>`, :go:meth:`LayoutElement <ui.Object.LayoutElement>`, :go:meth:`Visible <ui.Object.Visible>`, :go:meth:`SetVisible <ui.Object.SetVisible>`, :go:meth:`Remove <ui.Object.Remove>`
+
+   .. go:method:: Style(ctx context.Context) (PanelStyle, error)
+                  SetStyle(ctx context.Context, value PanelStyle) error
+
+      How the background of the panel is drawn. A box is the frame to group related
+      controls in, and is how a group box is made.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~ui.PanelStyle`
+   
+
+   .. go:method:: Color(ctx context.Context) (stdlib.ColorRGBA, error)
+                  SetColor(ctx context.Context, value stdlib.ColorRGBA) error
+
+      The color the background of the panel is tinted with.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~stdlib.ColorRGBA`
+   
+
+      .. note::
+
+         Has no effect while the style of the panel is :go:const:`~ui.PanelStyleNone`,
+         as the panel is then not drawn at all.
+
+   .. go:method:: Draggable(ctx context.Context) (bool, error)
+                  SetDraggable(ctx context.Context, value bool) error
+
+      Whether the user can move the panel by dragging it.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+   
+
+      .. note::
+
+         Dragging anywhere on the panel moves it, including over the elements it
+         contains, unless one of them takes the pointer for itself. Give a panel a title
+         bar of its own if only part of it should move it.
+         A panel whose style is :go:const:`~ui.PanelStyleNone` is not drawn, so it takes
+         no pointer events of its own and can only be dragged by the elements it
+         contains.
+
+   .. go:method:: Layout(ctx context.Context) (Layout, error)
+
+      The layout that arranges the elements of the panel, or ``nil`` if they are
+      positioned by hand.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ui.Layout`
+   
+
+   .. go:method:: AddHorizontalLayout(ctx context.Context) (Layout, error)
+
+      Arrange the elements of the panel in a row.
+
+      :rtype: :go:type:`~ui.Layout`
+   
+
+   .. go:method:: AddVerticalLayout(ctx context.Context) (Layout, error)
+
+      Arrange the elements of the panel in a column.
+
+      :rtype: :go:type:`~ui.Layout`
+   
+
+   .. go:method:: AddGridLayout(ctx context.Context) (Layout, error)
+
+      Arrange the elements of the panel in a grid of equally sized cells.
+
+      :rtype: :go:type:`~ui.Layout`
+   
+
+      .. note::
+
+         The number of columns follows from the size of the panel and the size of a cell.
+         Use :go:meth:`~ui.Layout.Constraint` to fix it instead.
+
+   .. go:method:: SizeFitter(ctx context.Context) (SizeFitter, error)
+
+      Sizes the panel to fit what it contains.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ui.SizeFitter`
+   
+
+      .. note::
+
+         Both directions start out unconstrained, which leaves the size of the panel
+         alone.
+
+   .. go:method:: BringToFront(ctx context.Context) error
+
+      Draw the panel in front of the other elements beside it. Elements are drawn
+      in the order they were added, so of two overlapping panels the newer hides
+      part of the older until the older is brought to the front.
+
+   
+
+      .. note::
+
+         A draggable panel also brings itself to the front when the user starts
+         dragging it, the way a window comes to the front when it is clicked.
+
+
+
+.. go:type:: PanelStyle int32
+
+   How the background of a panel is drawn.
+
+
+.. go:const:: PanelStyleWindow
+
+   As a window, the heavier of the two frames the game uses.
+
+
+.. go:const:: PanelStyleBox
+
+   As a box, the lighter frame the game groups related controls in.
+
+
+.. go:const:: PanelStyleNone
+
+   Not drawn at all, leaving whatever is behind the panel showing through.

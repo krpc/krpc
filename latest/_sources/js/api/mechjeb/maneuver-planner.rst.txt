@@ -369,6 +369,68 @@ TimeSelector
 Operations
 ----------
 
+Operation
+^^^^^^^^^
+
+
+.. class:: Operation
+
+   The base class of the operations of the maneuver planner.
+
+   | Derived classes: :class:`MechJeb.OperationAdvancedTransfer`, :class:`MechJeb.OperationCourseCorrection`, :class:`MechJeb.OperationInterplanetaryTransfer`, :class:`MechJeb.OperationMoonReturn`, :class:`MechJeb.TimedOperation`
+
+   .. method:: getErrorMessage()
+
+      The warning or error from the last call to ``MakeNodes``, or an empty string.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``string``
+      :Game Scenes: Flight
+
+   .. method:: makeNodes()
+
+      Make the maneuver nodes of the operation. Throws an :class:`MechJeb.OperationException`
+      if the operation cannot make them.
+
+      :returns: The maneuver nodes.
+      :rtype: ``Array`` of :class:`SpaceCenter.Node`
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
+         left in ``ErrorMessage``.
+
+
+
+TimedOperation
+^^^^^^^^^^^^^^
+
+
+.. class:: TimedOperation
+
+   The base class of the operations of the maneuver planner that happen at a selected time.
+
+   | Base class: :class:`MechJeb.Operation`
+   | Derived classes: :class:`MechJeb.OperationApoapsis`, :class:`MechJeb.OperationCircularize`, :class:`MechJeb.OperationEccentricity`, :class:`MechJeb.OperationEllipticize`, :class:`MechJeb.OperationInclination`, :class:`MechJeb.OperationKillRelVel`, :class:`MechJeb.OperationLambert`, :class:`MechJeb.OperationLan`, :class:`MechJeb.OperationLongitude`, :class:`MechJeb.OperationPeriapsis`, :class:`MechJeb.OperationPlane`, :class:`MechJeb.OperationResonantOrbit`, :class:`MechJeb.OperationSemiMajor`, :class:`MechJeb.OperationTransfer`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`MechJeb.Operation`: :meth:`getErrorMessage <MechJeb.Operation.getErrorMessage>`, :meth:`makeNodes <MechJeb.Operation.makeNodes>`
+
+   .. method:: getTimeSelector()
+
+      The time of the maneuver.
+
+      :Property: Read-only, cannot be set
+      :rtype: :class:`MechJeb.TimeSelector`
+      :Game Scenes: Flight
+
+
+
 OperationAdvancedTransfer
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -383,6 +445,14 @@ OperationAdvancedTransfer
       MechJeb searches for the departure in the background. The first call to
       ``MakeNodes`` starts the search, and throws an :class:`MechJeb.OperationException`
       until it finishes. See :meth:`MechJeb.OperationAdvancedTransfer.getSearching`.
+
+   | Base class: :class:`MechJeb.Operation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`MechJeb.Operation`: :meth:`getErrorMessage <MechJeb.Operation.getErrorMessage>`, :meth:`makeNodes <MechJeb.Operation.makeNodes>`
 
    .. method:: getMaxArrivalTime()
                setMaxArrivalTime(value)
@@ -427,29 +497,6 @@ OperationAdvancedTransfer
       :rtype: ``number``
       :Game Scenes: Flight
 
-   .. method:: getErrorMessage()
-
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``string``
-      :Game Scenes: Flight
-
-   .. method:: makeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`MechJeb.OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :rtype: ``Array`` of :class:`SpaceCenter.Node`
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
-
 
 
 OperationApoapsis
@@ -460,28 +507,14 @@ OperationApoapsis
 
    Change the apoapsis.
 
-   .. method:: getErrorMessage()
+   | Base class: :class:`MechJeb.TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Property: Read-only, cannot be set
-      :rtype: ``string``
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. method:: makeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`MechJeb.OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :rtype: ``Array`` of :class:`SpaceCenter.Node`
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :class:`MechJeb.TimedOperation`: :meth:`getTimeSelector <MechJeb.TimedOperation.getTimeSelector>`
+      * From :class:`MechJeb.Operation`: :meth:`getErrorMessage <MechJeb.Operation.getErrorMessage>`, :meth:`makeNodes <MechJeb.Operation.makeNodes>`
 
    .. method:: getNewApoapsis()
                setNewApoapsis(value)
@@ -490,14 +523,6 @@ OperationApoapsis
 
       :Property: Can be read or written
       :rtype: ``number``
-      :Game Scenes: Flight
-
-   .. method:: getTimeSelector()
-
-      The time of the maneuver.
-
-      :Property: Read-only, cannot be set
-      :rtype: :class:`MechJeb.TimeSelector`
       :Game Scenes: Flight
 
 
@@ -514,36 +539,14 @@ OperationCircularize
 
       To raise the periapsis to the apoapsis, set the time to :attr:`MechJeb.TimeReference.apoapsis`, and to lower the apoapsis to the periapsis, set it to :attr:`MechJeb.TimeReference.periapsis`. These are the cheapest.
 
-   .. method:: getErrorMessage()
+   | Base class: :class:`MechJeb.TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Property: Read-only, cannot be set
-      :rtype: ``string``
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. method:: makeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`MechJeb.OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :rtype: ``Array`` of :class:`SpaceCenter.Node`
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
-
-   .. method:: getTimeSelector()
-
-      The time of the maneuver.
-
-      :Property: Read-only, cannot be set
-      :rtype: :class:`MechJeb.TimeSelector`
-      :Game Scenes: Flight
+      * From :class:`MechJeb.TimedOperation`: :meth:`getTimeSelector <MechJeb.TimedOperation.getTimeSelector>`
+      * From :class:`MechJeb.Operation`: :meth:`getErrorMessage <MechJeb.Operation.getErrorMessage>`, :meth:`makeNodes <MechJeb.Operation.makeNodes>`
 
 
 
@@ -555,6 +558,14 @@ OperationCourseCorrection
 
    Fine tune the closest approach to the target.
 
+   | Base class: :class:`MechJeb.Operation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`MechJeb.Operation`: :meth:`getErrorMessage <MechJeb.Operation.getErrorMessage>`, :meth:`makeNodes <MechJeb.Operation.makeNodes>`
+
    .. method:: getFinalPeriapsisAltitude()
                setFinalPeriapsisAltitude(value)
 
@@ -562,14 +573,6 @@ OperationCourseCorrection
 
       :Property: Can be read or written
       :rtype: ``number``
-      :Game Scenes: Flight
-
-   .. method:: getErrorMessage()
-
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``string``
       :Game Scenes: Flight
 
    .. method:: getInterceptDistance()
@@ -581,21 +584,6 @@ OperationCourseCorrection
       :rtype: ``number``
       :Game Scenes: Flight
 
-   .. method:: makeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`MechJeb.OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :rtype: ``Array`` of :class:`SpaceCenter.Node`
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
-
 
 
 OperationEccentricity
@@ -606,28 +594,14 @@ OperationEccentricity
 
    Change the eccentricity.
 
-   .. method:: getErrorMessage()
+   | Base class: :class:`MechJeb.TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Property: Read-only, cannot be set
-      :rtype: ``string``
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. method:: makeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`MechJeb.OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :rtype: ``Array`` of :class:`SpaceCenter.Node`
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :class:`MechJeb.TimedOperation`: :meth:`getTimeSelector <MechJeb.TimedOperation.getTimeSelector>`
+      * From :class:`MechJeb.Operation`: :meth:`getErrorMessage <MechJeb.Operation.getErrorMessage>`, :meth:`makeNodes <MechJeb.Operation.makeNodes>`
 
    .. method:: getNewEccentricity()
                setNewEccentricity(value)
@@ -636,14 +610,6 @@ OperationEccentricity
 
       :Property: Can be read or written
       :rtype: ``number``
-      :Game Scenes: Flight
-
-   .. method:: getTimeSelector()
-
-      The time of the maneuver.
-
-      :Property: Read-only, cannot be set
-      :rtype: :class:`MechJeb.TimeSelector`
       :Game Scenes: Flight
 
 
@@ -656,28 +622,14 @@ OperationEllipticize
 
    Change both the periapsis and the apoapsis.
 
-   .. method:: getErrorMessage()
+   | Base class: :class:`MechJeb.TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Property: Read-only, cannot be set
-      :rtype: ``string``
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. method:: makeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`MechJeb.OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :rtype: ``Array`` of :class:`SpaceCenter.Node`
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :class:`MechJeb.TimedOperation`: :meth:`getTimeSelector <MechJeb.TimedOperation.getTimeSelector>`
+      * From :class:`MechJeb.Operation`: :meth:`getErrorMessage <MechJeb.Operation.getErrorMessage>`, :meth:`makeNodes <MechJeb.Operation.makeNodes>`
 
    .. method:: getNewApoapsis()
                setNewApoapsis(value)
@@ -697,14 +649,6 @@ OperationEllipticize
       :rtype: ``number``
       :Game Scenes: Flight
 
-   .. method:: getTimeSelector()
-
-      The time of the maneuver.
-
-      :Property: Read-only, cannot be set
-      :rtype: :class:`MechJeb.TimeSelector`
-      :Game Scenes: Flight
-
 
 
 OperationInclination
@@ -715,28 +659,14 @@ OperationInclination
 
    Change the inclination.
 
-   .. method:: getErrorMessage()
+   | Base class: :class:`MechJeb.TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Property: Read-only, cannot be set
-      :rtype: ``string``
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. method:: makeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`MechJeb.OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :rtype: ``Array`` of :class:`SpaceCenter.Node`
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :class:`MechJeb.TimedOperation`: :meth:`getTimeSelector <MechJeb.TimedOperation.getTimeSelector>`
+      * From :class:`MechJeb.Operation`: :meth:`getErrorMessage <MechJeb.Operation.getErrorMessage>`, :meth:`makeNodes <MechJeb.Operation.makeNodes>`
 
    .. method:: getNewInclination()
                setNewInclination(value)
@@ -745,14 +675,6 @@ OperationInclination
 
       :Property: Can be read or written
       :rtype: ``number``
-      :Game Scenes: Flight
-
-   .. method:: getTimeSelector()
-
-      The time of the maneuver.
-
-      :Property: Read-only, cannot be set
-      :rtype: :class:`MechJeb.TimeSelector`
       :Game Scenes: Flight
 
 
@@ -765,28 +687,13 @@ OperationInterplanetaryTransfer
 
    Transfer to another planet.
 
-   .. method:: getErrorMessage()
+   | Base class: :class:`MechJeb.Operation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Property: Read-only, cannot be set
-      :rtype: ``string``
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. method:: makeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`MechJeb.OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :rtype: ``Array`` of :class:`SpaceCenter.Node`
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :class:`MechJeb.Operation`: :meth:`getErrorMessage <MechJeb.Operation.getErrorMessage>`, :meth:`makeNodes <MechJeb.Operation.makeNodes>`
 
    .. method:: getWaitForPhaseAngle()
                setWaitForPhaseAngle(value)
@@ -807,36 +714,14 @@ OperationKillRelVel
 
    Match velocities with the target.
 
-   .. method:: getErrorMessage()
+   | Base class: :class:`MechJeb.TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Property: Read-only, cannot be set
-      :rtype: ``string``
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. method:: makeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`MechJeb.OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :rtype: ``Array`` of :class:`SpaceCenter.Node`
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
-
-   .. method:: getTimeSelector()
-
-      The time of the maneuver.
-
-      :Property: Read-only, cannot be set
-      :rtype: :class:`MechJeb.TimeSelector`
-      :Game Scenes: Flight
+      * From :class:`MechJeb.TimedOperation`: :meth:`getTimeSelector <MechJeb.TimedOperation.getTimeSelector>`
+      * From :class:`MechJeb.Operation`: :meth:`getErrorMessage <MechJeb.Operation.getErrorMessage>`, :meth:`makeNodes <MechJeb.Operation.makeNodes>`
 
 
 
@@ -848,13 +733,14 @@ OperationLambert
 
    Intercept the target at a chosen time.
 
-   .. method:: getErrorMessage()
+   | Base class: :class:`MechJeb.TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Property: Read-only, cannot be set
-      :rtype: ``string``
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
+
+      * From :class:`MechJeb.TimedOperation`: :meth:`getTimeSelector <MechJeb.TimedOperation.getTimeSelector>`
+      * From :class:`MechJeb.Operation`: :meth:`getErrorMessage <MechJeb.Operation.getErrorMessage>`, :meth:`makeNodes <MechJeb.Operation.makeNodes>`
 
    .. method:: getInterceptInterval()
                setInterceptInterval(value)
@@ -863,29 +749,6 @@ OperationLambert
 
       :Property: Can be read or written
       :rtype: ``number``
-      :Game Scenes: Flight
-
-   .. method:: makeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`MechJeb.OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :rtype: ``Array`` of :class:`SpaceCenter.Node`
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
-
-   .. method:: getTimeSelector()
-
-      The time of the maneuver.
-
-      :Property: Read-only, cannot be set
-      :rtype: :class:`MechJeb.TimeSelector`
       :Game Scenes: Flight
 
 
@@ -898,28 +761,14 @@ OperationLan
 
    Change the longitude of the ascending node.
 
-   .. method:: getErrorMessage()
+   | Base class: :class:`MechJeb.TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Property: Read-only, cannot be set
-      :rtype: ``string``
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. method:: makeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`MechJeb.OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :rtype: ``Array`` of :class:`SpaceCenter.Node`
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :class:`MechJeb.TimedOperation`: :meth:`getTimeSelector <MechJeb.TimedOperation.getTimeSelector>`
+      * From :class:`MechJeb.Operation`: :meth:`getErrorMessage <MechJeb.Operation.getErrorMessage>`, :meth:`makeNodes <MechJeb.Operation.makeNodes>`
 
    .. method:: getNewLAN()
                setNewLAN(value)
@@ -936,14 +785,6 @@ OperationLan
          MechJeb holds this value in the target controller of each vessel, as the longitude of
          the position target. Setting it also moves the position target.
 
-   .. method:: getTimeSelector()
-
-      The time of the maneuver.
-
-      :Property: Read-only, cannot be set
-      :rtype: :class:`MechJeb.TimeSelector`
-      :Game Scenes: Flight
-
 
 
 OperationLongitude
@@ -954,28 +795,14 @@ OperationLongitude
 
    Change the surface longitude of the apsis.
 
-   .. method:: getErrorMessage()
+   | Base class: :class:`MechJeb.TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Property: Read-only, cannot be set
-      :rtype: ``string``
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. method:: makeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`MechJeb.OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :rtype: ``Array`` of :class:`SpaceCenter.Node`
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :class:`MechJeb.TimedOperation`: :meth:`getTimeSelector <MechJeb.TimedOperation.getTimeSelector>`
+      * From :class:`MechJeb.Operation`: :meth:`getErrorMessage <MechJeb.Operation.getErrorMessage>`, :meth:`makeNodes <MechJeb.Operation.makeNodes>`
 
    .. method:: getNewSurfaceLongitude()
                setNewSurfaceLongitude(value)
@@ -992,14 +819,6 @@ OperationLongitude
          MechJeb holds this value in the target controller of each vessel, as the longitude of
          the position target. Setting it also moves the position target.
 
-   .. method:: getTimeSelector()
-
-      The time of the maneuver.
-
-      :Property: Read-only, cannot be set
-      :rtype: :class:`MechJeb.TimeSelector`
-      :Game Scenes: Flight
-
 
 
 OperationMoonReturn
@@ -1010,28 +829,13 @@ OperationMoonReturn
 
    Return from a moon to the body it orbits.
 
-   .. method:: getErrorMessage()
+   | Base class: :class:`MechJeb.Operation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Property: Read-only, cannot be set
-      :rtype: ``string``
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. method:: makeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`MechJeb.OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :rtype: ``Array`` of :class:`SpaceCenter.Node`
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :class:`MechJeb.Operation`: :meth:`getErrorMessage <MechJeb.Operation.getErrorMessage>`, :meth:`makeNodes <MechJeb.Operation.makeNodes>`
 
    .. method:: getMoonReturnAltitude()
                setMoonReturnAltitude(value)
@@ -1052,28 +856,14 @@ OperationPeriapsis
 
    Change the periapsis.
 
-   .. method:: getErrorMessage()
+   | Base class: :class:`MechJeb.TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Property: Read-only, cannot be set
-      :rtype: ``string``
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. method:: makeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`MechJeb.OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :rtype: ``Array`` of :class:`SpaceCenter.Node`
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :class:`MechJeb.TimedOperation`: :meth:`getTimeSelector <MechJeb.TimedOperation.getTimeSelector>`
+      * From :class:`MechJeb.Operation`: :meth:`getErrorMessage <MechJeb.Operation.getErrorMessage>`, :meth:`makeNodes <MechJeb.Operation.makeNodes>`
 
    .. method:: getNewPeriapsis()
                setNewPeriapsis(value)
@@ -1082,14 +872,6 @@ OperationPeriapsis
 
       :Property: Can be read or written
       :rtype: ``number``
-      :Game Scenes: Flight
-
-   .. method:: getTimeSelector()
-
-      The time of the maneuver.
-
-      :Property: Read-only, cannot be set
-      :rtype: :class:`MechJeb.TimeSelector`
       :Game Scenes: Flight
 
 
@@ -1102,36 +884,14 @@ OperationPlane
 
    Match planes with the target.
 
-   .. method:: getErrorMessage()
+   | Base class: :class:`MechJeb.TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Property: Read-only, cannot be set
-      :rtype: ``string``
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. method:: makeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`MechJeb.OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :rtype: ``Array`` of :class:`SpaceCenter.Node`
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
-
-   .. method:: getTimeSelector()
-
-      The time of the maneuver.
-
-      :Property: Read-only, cannot be set
-      :rtype: :class:`MechJeb.TimeSelector`
-      :Game Scenes: Flight
+      * From :class:`MechJeb.TimedOperation`: :meth:`getTimeSelector <MechJeb.TimedOperation.getTimeSelector>`
+      * From :class:`MechJeb.Operation`: :meth:`getErrorMessage <MechJeb.Operation.getErrorMessage>`, :meth:`makeNodes <MechJeb.Operation.makeNodes>`
 
 
 
@@ -1149,28 +909,14 @@ OperationResonantOrbit
       denominator to their number. A numerator one less than the denominator is the cheapest,
       though not the fastest. The two numbers must have no common factor.
 
-   .. method:: getErrorMessage()
+   | Base class: :class:`MechJeb.TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Property: Read-only, cannot be set
-      :rtype: ``string``
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. method:: makeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`MechJeb.OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :rtype: ``Array`` of :class:`SpaceCenter.Node`
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :class:`MechJeb.TimedOperation`: :meth:`getTimeSelector <MechJeb.TimedOperation.getTimeSelector>`
+      * From :class:`MechJeb.Operation`: :meth:`getErrorMessage <MechJeb.Operation.getErrorMessage>`, :meth:`makeNodes <MechJeb.Operation.makeNodes>`
 
    .. method:: getResonanceDenominator()
                setResonanceDenominator(value)
@@ -1190,14 +936,6 @@ OperationResonantOrbit
       :rtype: ``number``
       :Game Scenes: Flight
 
-   .. method:: getTimeSelector()
-
-      The time of the maneuver.
-
-      :Property: Read-only, cannot be set
-      :rtype: :class:`MechJeb.TimeSelector`
-      :Game Scenes: Flight
-
 
 
 OperationSemiMajor
@@ -1208,28 +946,14 @@ OperationSemiMajor
 
    Change the semi-major axis.
 
-   .. method:: getErrorMessage()
+   | Base class: :class:`MechJeb.TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Property: Read-only, cannot be set
-      :rtype: ``string``
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. method:: makeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`MechJeb.OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :rtype: ``Array`` of :class:`SpaceCenter.Node`
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :class:`MechJeb.TimedOperation`: :meth:`getTimeSelector <MechJeb.TimedOperation.getTimeSelector>`
+      * From :class:`MechJeb.Operation`: :meth:`getErrorMessage <MechJeb.Operation.getErrorMessage>`, :meth:`makeNodes <MechJeb.Operation.makeNodes>`
 
    .. method:: getNewSemiMajorAxis()
                setNewSemiMajorAxis(value)
@@ -1238,14 +962,6 @@ OperationSemiMajor
 
       :Property: Can be read or written
       :rtype: ``number``
-      :Game Scenes: Flight
-
-   .. method:: getTimeSelector()
-
-      The time of the maneuver.
-
-      :Property: Read-only, cannot be set
-      :rtype: :class:`MechJeb.TimeSelector`
       :Game Scenes: Flight
 
 
@@ -1264,28 +980,14 @@ OperationTransfer
       Despite the name, the transfer is often uni-impulsive. It happens at the selected time,
       or at the optimum time.
 
-   .. method:: getErrorMessage()
+   | Base class: :class:`MechJeb.TimedOperation`
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+   .. container:: inherited-members
 
-      :Property: Read-only, cannot be set
-      :rtype: ``string``
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
 
-   .. method:: makeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :class:`MechJeb.OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :rtype: ``Array`` of :class:`SpaceCenter.Node`
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :class:`MechJeb.TimedOperation`: :meth:`getTimeSelector <MechJeb.TimedOperation.getTimeSelector>`
+      * From :class:`MechJeb.Operation`: :meth:`getErrorMessage <MechJeb.Operation.getErrorMessage>`, :meth:`makeNodes <MechJeb.Operation.makeNodes>`
 
    .. method:: getCapture()
                setCapture(value)
@@ -1341,12 +1043,4 @@ OperationTransfer
 
       :Property: Can be read or written
       :rtype: ``boolean``
-      :Game Scenes: Flight
-
-   .. method:: getTimeSelector()
-
-      The time of the maneuver.
-
-      :Property: Read-only, cannot be set
-      :rtype: :class:`MechJeb.TimeSelector`
       :Game Scenes: Flight

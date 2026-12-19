@@ -1,0 +1,79 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::mech_jeb
+
+Translatron
+===========
+
+
+.. rust:struct:: Translatron
+
+   The Translatron window, which holds a speed.
+
+   .. rust:fn:: mode(&self) -> krpc::Result<TranslatronMode>
+              set_mode(&self, value: TranslatronMode) -> krpc::Result<()>
+
+      The mode. Throws an exception if set to :rust:variant:`~krpc::mech_jeb::TranslatronMode::KeepRelative`
+      or :rust:variant:`~krpc::mech_jeb::TranslatronMode::Direct`.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: translation_speed(&self) -> krpc::Result<f64>
+              set_translation_speed(&self, value: f64) -> krpc::Result<()>
+
+      The speed to hold, in :math:`\mathrm{m/s}`.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: kill_horizontal_speed(&self) -> krpc::Result<bool>
+              set_kill_horizontal_speed(&self, value: bool) -> krpc::Result<()>
+
+      Whether to cancel the horizontal speed.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: panic_switch(&self) -> krpc::Result<()>
+
+      Abort: separate all but the last stage and engage the landing autopilot. A call
+      during an abort cancels it.
+
+      :Game Scenes: Flight
+
+
+
+.. rust:enum:: TranslatronMode
+
+   The mode of Translatron. See :rust:fn:`~krpc::mech_jeb::Translatron::mode`.
+
+
+   .. rust:variant:: Off
+
+      Off.
+
+
+   .. rust:variant:: KeepOrbital
+
+      Hold the orbital speed.
+
+
+   .. rust:variant:: KeepSurface
+
+      Hold the surface speed.
+
+
+   .. rust:variant:: KeepVertical
+
+      Hold the vertical speed.
+
+
+   .. rust:variant:: KeepRelative
+
+      Unused. MechJeb 2.15 has no such mode.
+
+
+   .. rust:variant:: Direct
+
+      Set by MechJeb's autopilots. Cannot be set.

@@ -31,10 +31,14 @@ Each client's ``:test`` suite groups its tests by what they depend on:
 
 * ``:unit`` - encoding and decoding values, without a server or a transport.
 * ``:conformance`` - the conformance tests, described below.
+* ``:conformance-async`` - for the Rust client, the conformance tests through its async API.
 * ``:client-tcpip`` - the client's own API against a ``TestServer``.
 * ``:compiler-test`` - for the JavaScript client, the function compiler against a ``TestServer``.
 * ``:communication-*`` - for the C-nano client, each transport against a server the test listens
   on.
+* ``:stream-test`` and ``:doc-test`` - for the Rust client, its stream API against a server the
+  test runs, and the examples in its documentation comments, which are compiled.
+* ``:crate-test`` - for the Rust client, the manifest and modules of the assembled crate.
 * ``:lint`` - the language's linters, where it has them.
 
 ``//client/http:test`` tests the :doc:`HTTP server </http>` against a ``TestServer``, through a
@@ -45,13 +49,41 @@ the documentation. It needs network access and is in no suite. Run it by name, a
 checks do.
 
 ``//doc:lint`` checks the formatting of the documentation examples at 76 columns, the width of a
-rendered code block. The C# and Java examples are wrapped to that width by hand.
+rendered code block. The C#, Java and Go examples are wrapped to that width by hand, and
+``//doc:gofmt`` checks the Go examples' formatting. The Rust examples are formatted with
+``rustfmt``, with the ``rustfmt.toml`` in ``doc/src/scripts/``.
+
+The ``clientgen`` and ``docgen`` tests compare the generators' output with golden files in
+``tools/krpctools/krpctools/test/``. After a change to ``TestService``, the ``KRPC`` service or a
+generator template, rewrite them and review the diff:
+
+.. code-block:: bash
+
+   bazel run //:update-goldens
+
+The target is tagged ``manual``, so ``bazel build //...`` skips it.
 
 Useful options for ``bazel test`` are:
 
 * ``--cache_test_results=false`` runs tests whose results are cached.
 * ``--test_output=all`` prints the log of every test, not just the failed ones.
 * ``--test_output=streamed`` runs the tests one at a time and prints their output as it comes.
+
+Gates
+-----
+
+Run the gates before opening a pull request:
+
+.. code-block:: bash
+
+   tools/gates.py
+
+The script builds every target, and fails if the build log holds anything other than progress
+messages, such as a compiler warning. It then runs ``//:test``. The last line is the verdict,
+naming the commit it ran on.
+
+Bazel prints an action's warnings only when the action runs, so a cached action hides them.
+``--clean`` starts from an empty output tree and runs every test, as the release does.
 
 Conformance Tests
 -----------------
@@ -128,10 +160,19 @@ The third-party mods the tests install are pinned in ``service/registry.bzl``. T
 with.
 To test against a local build of one, pass ``--mod NAME PATH`` to either command.
 
+On Linux, ``-n`` runs the tests on several games at once:
+
+.. code-block:: bash
+
+   bazel run //tools/game:test-ksp -- -n 4 service/SpaceCenter/test
+
+The games after the first run from copies of the install, beside it in ``KSP_DIR`` with
+``-copies`` appended. :doc:`/extending/testing` describes how the games share the tests.
+
 .. note::
 
-   A test run that is killed, not interrupted, leaves the game running. Stop it with
-   ``pkill -f KSP.x86_64``, or ``taskkill /f /im KSP_x64.exe`` on Windows.
+   A test run without ``-n`` that is killed, not interrupted, leaves the game running. Stop
+   it with ``pkill -f KSP.x86_64``, or ``taskkill /f /im KSP_x64.exe`` on Windows.
 
 Documentation Examples in the Game
 ----------------------------------
@@ -147,6 +188,11 @@ test is marked ``example`` and its language, and the long flights ``slow``. Sele
 A run with no path runs them too, slow flights included, which takes several hours. Pass
 ``-m "not example"`` to run only the tests in ``service/*/test/``. The examples run on Linux
 only, and are skipped on Windows.
+
+The examples connect to the server's default address. With ``-n``, the tests load
+``doc/test/redirect_connect.c`` into each example with ``LD_PRELOAD``, which moves its connections
+to its game. Go connects without the C library, so its examples are built with the
+``krpc_test_redirect`` tag, which compiles the same move into the client.
 
 An example passes when it exits with code 0, or for an example that runs until stopped, when it
 is still running and printing after a few seconds. It must write nothing to its error output.
@@ -171,3 +217,11 @@ craft on the launch pad.
 ``doc/test/unsupported.txt`` lists the examples the tests cannot run. Each line names the
 language, or ``*`` for every language, and the example, with the reason as a comment.
 ``//doc:test`` checks that every example is declared or listed, so a new example needs an entry.
+
+An example in two or more client languages must be in every client language.
+``doc/test/missing.txt`` lists the examples some languages lack, in the same form. Its key can
+hold ``*`` wildcards, which also match across folders.
+
+The parts that do not depend on the game are in ``tools/doc_examples/``: running an example in
+each language, the test classes, the coverage check and the per-example Bazel macros. The kRPC
+for KSA examples use them too, with their own manifest and setups.

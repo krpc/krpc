@@ -1,0 +1,37 @@
+.. default-domain:: py
+.. highlight:: py
+.. currentmodule:: Drawing
+
+Point
+=====
+
+
+.. class:: Point
+
+   A point, drawn as a dot that keeps its size on screen. Created using
+   :meth:`add_point`.
+
+   | Base class: :class:`SphereShape`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`SphereShape`: :attr:`~SphereShape.reference_frame`
+      * From :class:`Drawable`: :attr:`~Drawable.visible`, :attr:`~Drawable.color`, :attr:`~Drawable.material`, :meth:`~Drawable.remove`
+
+   .. attribute:: position
+
+      Position of the point.
+
+      :Attribute: Can be read or written
+      :rtype: tuple(float, float, float)
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. attribute:: size
+
+      Diameter of the point, in pixels.
+
+      :Attribute: Can be read or written
+      :rtype: float
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph

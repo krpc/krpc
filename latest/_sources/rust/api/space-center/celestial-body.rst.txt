@@ -1,0 +1,469 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::space_center
+
+CelestialBody
+=============
+
+
+.. rust:struct:: CelestialBody
+
+   Represents a celestial body (such as a planet or moon).
+   See :rust:fn:`~krpc::space_center::SpaceCenter::bodies`.
+
+   .. rust:fn:: name(&self) -> krpc::Result<String>
+
+      The name of the body.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: satellites(&self) -> krpc::Result<Vec<CelestialBody>>
+
+      A list of celestial bodies that are in orbit around this celestial body.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: orbit(&self) -> krpc::Result<Option<Orbit>>
+
+      The orbit of the body.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: mass(&self) -> krpc::Result<f64>
+
+      The mass of the body, in kilograms.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: gravitational_parameter(&self) -> krpc::Result<f64>
+
+      The `standard gravitational parameter <https://en.wikipedia.org/wiki/Standard_gravitational_parameter>`_ of the body in :math:`\mathrm{m^{3} \cdot s^{-2}}`.
+      This is :math:`GM`, where :math:`G` is the gravitational constant and
+      :math:`M` the mass of the body.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: surface_gravity(&self) -> krpc::Result<f64>
+
+      The acceleration due to gravity at sea level (mean altitude) on the body,
+      in :math:`\mathrm{m/s^{2}}`.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: rotational_period(&self) -> krpc::Result<f64>
+
+      The sidereal rotational period of the body, in seconds.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: rotational_speed(&self) -> krpc::Result<f64>
+
+      The rotational speed of the body, in :math:`\mathrm{rad/s}`.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: rotation_angle(&self) -> krpc::Result<f64>
+
+      The current rotation angle of the body, in radians.
+      A value between 0 and :math:`2\pi`.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: initial_rotation(&self) -> krpc::Result<f64>
+
+      The initial rotation angle of the body (at UT 0), in radians.
+      A value between 0 and :math:`2\pi`.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: equatorial_radius(&self) -> krpc::Result<f64>
+
+      The equatorial radius of the body, in meters.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: surface_height(&self, latitude: f64, longitude: f64) -> krpc::Result<f64>
+
+      The height of the surface relative to mean sea level, in meters,
+      at the given position. When over water this is equal to 0.
+
+      :param latitude: Latitude in degrees.
+      :param longitude: Longitude in degrees.
+   
+
+   .. rust:fn:: bedrock_height(&self, latitude: f64, longitude: f64) -> krpc::Result<f64>
+
+      The height of the surface relative to mean sea level, in meters,
+      at the given position. When over water, this is the height
+      of the sea-bed and is therefore  negative value.
+
+      :param latitude: Latitude in degrees.
+      :param longitude: Longitude in degrees.
+   
+
+   .. rust:fn:: msl_position(&self, latitude: f64, longitude: f64, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      The position at mean sea level at the given latitude and longitude,
+      in the given reference frame.
+
+      :param latitude: Latitude in degrees.
+      :param longitude: Longitude in degrees.
+      :param reference_frame: Reference frame for the returned position vector.
+      :returns: Position as a vector.
+   
+
+   .. rust:fn:: surface_position(&self, latitude: f64, longitude: f64, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      The position of the surface at the given latitude and longitude, in the given
+      reference frame. When over water, this is the position of the surface of the water.
+
+      :param latitude: Latitude in degrees.
+      :param longitude: Longitude in degrees.
+      :param reference_frame: Reference frame for the returned position vector.
+      :returns: Position as a vector.
+   
+
+   .. rust:fn:: bedrock_position(&self, latitude: f64, longitude: f64, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      The position of the surface at the given latitude and longitude, in the given
+      reference frame. When over water, this is the position at the bottom of the sea-bed.
+
+      :param latitude: Latitude in degrees.
+      :param longitude: Longitude in degrees.
+      :param reference_frame: Reference frame for the returned position vector.
+      :returns: Position as a vector.
+   
+
+   .. rust:fn:: position_at_altitude(&self, latitude: f64, longitude: f64, altitude: f64, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      The position at the given latitude, longitude and altitude, in the given reference frame.
+
+      :param latitude: Latitude in degrees.
+      :param longitude: Longitude in degrees.
+      :param altitude: Altitude in meters above sea level.
+      :param reference_frame: Reference frame for the returned position vector.
+      :returns: Position as a vector.
+   
+
+   .. rust:fn:: surface_reference_frame(&self, latitude: f64, longitude: f64, altitude: Option<f64>) -> krpc::Result<ReferenceFrame>
+
+      Create a reference frame fixed to the surface at the given latitude and longitude.
+
+      * The origin is the given altitude above the surface, at the
+        given latitude and longitude.
+      * The axes rotate with the body.
+      * The x-axis points out from the center of the body.
+      * The y-axis points north.
+      * The z-axis points east.
+
+      :param latitude: Latitude in degrees.
+      :param longitude: Longitude in degrees.
+      :param altitude: Altitude of the origin above the surface, in meters. Defaults to ``0.0``, which ``None`` passes.
+   
+
+      .. note::
+
+         Each call returns a new frame, as for :rust:fn:`~krpc::space_center::ReferenceFrame::create_relative`.
+
+   .. rust:fn:: msl_normal(&self, latitude: f64, longitude: f64, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      The normal to the sphere at mean sea level, at the given latitude and longitude,
+      in the given reference frame. This points straight up, away from the center of
+      the body, and takes no account of the shape of the terrain.
+
+      :param latitude: Latitude in degrees.
+      :param longitude: Longitude in degrees.
+      :param reference_frame: Reference frame for the returned normal vector.
+      :returns: The normal as a unit vector.
+   
+
+   .. rust:fn:: surface_normal(&self, latitude: f64, longitude: f64, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      The normal to the surface at the given latitude and longitude, in the given reference
+      frame. This describes the slope of the terrain, and is the normal of the surface of
+      the water when over water.
+
+      :param latitude: Latitude in degrees.
+      :param longitude: Longitude in degrees.
+      :param reference_frame: Reference frame for the returned normal vector.
+      :returns: The normal as a unit vector.
+   
+
+   .. rust:fn:: bedrock_normal(&self, latitude: f64, longitude: f64, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      The normal to the surface at the given latitude and longitude, in the given reference
+      frame. This describes the slope of the terrain, and is the normal of the sea-bed
+      when over water.
+
+      :param latitude: Latitude in degrees.
+      :param longitude: Longitude in degrees.
+      :param reference_frame: Reference frame for the returned normal vector.
+      :returns: The normal as a unit vector.
+   
+
+   .. rust:fn:: altitude_at_position(&self, position: [f64; 3], reference_frame: &ReferenceFrame) -> krpc::Result<f64>
+
+      The altitude, in meters, of the given position in the given reference frame.
+
+      :param position: Position as a vector.
+      :param reference_frame: Reference frame for the position vector.
+   
+
+   .. rust:fn:: latitude_at_position(&self, position: [f64; 3], reference_frame: &ReferenceFrame) -> krpc::Result<f64>
+
+      The latitude of the given position, in the given reference frame.
+
+      :param position: Position as a vector.
+      :param reference_frame: Reference frame for the position vector.
+   
+
+   .. rust:fn:: longitude_at_position(&self, position: [f64; 3], reference_frame: &ReferenceFrame) -> krpc::Result<f64>
+
+      The longitude of the given position, in the given reference frame.
+
+      :param position: Position as a vector.
+      :param reference_frame: Reference frame for the position vector.
+   
+
+   .. rust:fn:: sphere_of_influence(&self) -> krpc::Result<f64>
+
+      The radius of the sphere of influence of the body, in meters.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: is_star(&self) -> krpc::Result<bool>
+
+      Whether or not the body is a star.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: has_solid_surface(&self) -> krpc::Result<bool>
+
+      Whether or not the body has a solid surface.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: has_atmosphere(&self) -> krpc::Result<bool>
+
+      ``true`` if the body has an atmosphere.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: atmosphere_depth(&self) -> krpc::Result<f64>
+
+      The depth of the atmosphere, in meters.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: has_ocean(&self) -> krpc::Result<bool>
+
+      ``true`` if the body has an ocean.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: ocean_density(&self) -> krpc::Result<f64>
+
+      The density of the body's ocean, in :math:`\mathrm{kg/m^{3}}`.
+      Returns zero if the body has no ocean.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: atmospheric_density_at_position(&self, position: [f64; 3], reference_frame: &ReferenceFrame) -> krpc::Result<f64>
+
+      The atmospheric density at the given position, in :math:`\mathrm{kg/m^{3}}`,
+      in the given reference frame.
+
+      :param position: The position vector at which to measure the density.
+      :param reference_frame: Reference frame that the position vector is in.
+   
+
+   .. rust:fn:: has_atmospheric_oxygen(&self) -> krpc::Result<bool>
+
+      ``true`` if there is oxygen in the atmosphere, required for air-breathing engines.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: temperature_at(&self, position: [f64; 3], reference_frame: &ReferenceFrame) -> krpc::Result<f64>
+
+      The temperature on the body at the given position, in the given reference frame.
+
+      :param position: Position as a vector.
+      :param reference_frame: The reference frame that the position is in.
+   
+
+      .. note::
+
+         The atmospheric ephemeris is evaluated at the current universal time.
+
+   .. rust:fn:: density_at(&self, altitude: f64) -> krpc::Result<f64>
+
+      Gets the air density, in :math:`\mathrm{kg/m^{3}}`, for the specified
+      altitude above sea level, in meters.
+
+      :param altitude:
+   
+
+      .. note::
+
+         This is an approximation, because actual calculations, taking sun exposure into account
+         to compute air temperature, require us to know the exact point on the body where the
+         density is to be computed (knowing the altitude is not enough).
+         However, the difference is small for high altitudes, so it makes very little difference
+         for trajectory prediction.
+
+   .. rust:fn:: pressure_at(&self, altitude: f64) -> krpc::Result<f64>
+
+      Gets the static pressure, in Pascals, for the specified
+      altitude above sea level, in meters.
+
+      :param altitude:
+   
+
+      .. note::
+
+         Below sea level on a body with an ocean, this includes the pressure of the water.
+
+   .. rust:fn:: biomes(&self) -> krpc::Result<HashSet<String>>
+
+      The biomes present on this body.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: biome_at(&self, latitude: f64, longitude: f64) -> krpc::Result<String>
+
+      The biome at the given latitude and longitude, in degrees.
+
+      :param latitude:
+      :param longitude:
+   
+
+   .. rust:fn:: flying_high_altitude_threshold(&self) -> krpc::Result<f32>
+
+      The altitude, in meters, above which a vessel is considered to be
+      flying "high" when doing science.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: space_high_altitude_threshold(&self) -> krpc::Result<f32>
+
+      The altitude, in meters, above which a vessel is considered to be
+      in "high" space when doing science.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: reference_frame(&self) -> krpc::Result<ReferenceFrame>
+
+      The reference frame that is fixed relative to the celestial body.
+
+      * The origin is at the center of the body.
+      * The axes rotate with the body.
+      * The x-axis points from the center of the body
+        towards the intersection of the prime meridian and equator (the
+        position at 0° longitude, 0° latitude).
+      * The y-axis points from the center of the body
+        towards the north pole.
+      * The z-axis points from the center of the body
+        towards the equator at 90°E longitude.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. figure:: /images/reference-frames/celestial-body.png
+         :align: center
+
+         Celestial body reference frame origin and axes. The equator is shown in
+         blue, and the prime meridian in red.
+
+   .. rust:fn:: non_rotating_reference_frame(&self) -> krpc::Result<ReferenceFrame>
+
+      The reference frame that is fixed relative to this celestial body, and
+      orientated in a fixed direction (it does not rotate with the body).
+
+      * The origin is at the center of the body.
+      * The axes do not rotate.
+      * The x-axis points in an arbitrary direction through the
+        equator.
+      * The y-axis points from the center of the body towards
+        the north pole.
+      * The z-axis points in an arbitrary direction through the
+        equator.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: orbital_reference_frame(&self) -> krpc::Result<ReferenceFrame>
+
+      The reference frame that is fixed relative to this celestial body, but
+      orientated with the body's orbital prograde/normal/radial directions.
+
+      * The origin is at the center of the body.
+      * The axes rotate with the orbital prograde/normal/radial
+        directions.
+      * The x-axis points in the orbital anti-radial direction.
+      * The y-axis points in the orbital prograde direction.
+      * The z-axis points in the orbital normal direction.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: position(&self, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      The position of the center of the body, in the specified reference frame.
+
+      :param reference_frame: The reference frame that the returned position vector is in.
+      :returns: The position as a vector.
+   
+
+   .. rust:fn:: velocity(&self, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      The linear velocity of the body, in the specified reference frame.
+
+      :param reference_frame: The reference frame that the returned velocity vector is in.
+      :returns: The velocity as a vector. The vector points in the direction of travel, and its magnitude is the speed of the body in :math:`\mathrm{m/s}`.
+   
+
+   .. rust:fn:: rotation(&self, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 4]>
+
+      The rotation of the body, in the specified reference frame.
+
+      :param reference_frame: The reference frame that the returned rotation is in.
+      :returns: The rotation as a quaternion of the form ``(x, y, z, w)``.
+   
+
+   .. rust:fn:: direction(&self, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      The direction in which the north pole of the celestial body is pointing,
+      in the specified reference frame.
+
+      :param reference_frame: The reference frame that the returned direction is in.
+      :returns: The direction as a unit vector.
+   
+
+   .. rust:fn:: angular_velocity(&self, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      The angular velocity of the body in the specified reference frame.
+
+      :param reference_frame: The reference frame the returned angular velocity is in.
+      :returns: The angular velocity as a vector. The magnitude of the vector is the rotational speed of the body, in :math:`\mathrm{rad/s}`. The direction of the vector indicates the axis of rotation, using the right-hand rule.

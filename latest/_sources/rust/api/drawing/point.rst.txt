@@ -1,0 +1,37 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::drawing
+
+Point
+=====
+
+
+.. rust:struct:: Point
+
+   A point, drawn as a dot that keeps its size on screen. Created using
+   :rust:fn:`~krpc::drawing::Drawing::add_point`.
+
+   | Base class: :rust:struct:`~krpc::drawing::SphereShape`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::drawing::SphereShape`: :rust:fn:`reference_frame <krpc::drawing::SphereShape::reference_frame>`, :rust:fn:`set_reference_frame <krpc::drawing::SphereShape::set_reference_frame>`
+      * From :rust:struct:`~krpc::drawing::Drawable`: :rust:fn:`visible <krpc::drawing::Drawable::visible>`, :rust:fn:`set_visible <krpc::drawing::Drawable::set_visible>`, :rust:fn:`color <krpc::drawing::Drawable::color>`, :rust:fn:`set_color <krpc::drawing::Drawable::set_color>`, :rust:fn:`material <krpc::drawing::Drawable::material>`, :rust:fn:`set_material <krpc::drawing::Drawable::set_material>`, :rust:fn:`remove <krpc::drawing::Drawable::remove>`
+
+   .. rust:fn:: position(&self) -> krpc::Result<[f64; 3]>
+              set_position(&self, value: [f64; 3]) -> krpc::Result<()>
+
+      Position of the point.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. rust:fn:: size(&self) -> krpc::Result<f32>
+              set_size(&self, value: f32) -> krpc::Result<()>
+
+      Diameter of the point, in pixels.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph

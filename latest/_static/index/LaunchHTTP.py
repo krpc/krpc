@@ -2,7 +2,7 @@ import json
 import time
 import urllib.request
 
-SERVER = "http://127.0.0.1:50003"
+SERVER = "http://127.0.0.1:50002"
 
 
 def call(method, path, body=None):
@@ -18,7 +18,7 @@ def call(method, path, body=None):
 
 
 def path(cls, obj):
-    return f"/space-center/{cls}/{obj}"
+    return f"/space-center/{cls}/{obj['id']}"
 
 
 vessel = path("vessel", call("GET", "/space-center/active-vessel"))

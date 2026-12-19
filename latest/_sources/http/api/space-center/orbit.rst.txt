@@ -14,8 +14,9 @@ Describes an orbit. For example, the orbit of a vessel, obtained by calling
 :http:get:`/space-center/vessel/(id)/orbit`, or a celestial body, obtained by calling
 :http:get:`/space-center/celestial-body/(id)/orbit`.
 
-A ``Orbit`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Orbit`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:post:: /space-center/orbit/create-from-position-and-velocity
@@ -809,50 +810,6 @@ an object takes it as ``(id)``.
    :reqjson SpaceCenter.Orbit target: Target orbit.
    :resjson double value:
 
-
-
-
-
-.. http:get:: /space-center/orbit/(id)/orbital-speed
-
-   .. warning:: Deprecated. Use :http:get:`/space-center/orbit/(id)/speed` instead.
-
-   The current orbital speed in :math:`\mathrm{m/s}`.
-
-
-   :param id: The identifier of the :ref:`Orbit <http-SpaceCenter.Orbit>` object.
-
-   :resjson double value:
-
-
-
-
-.. http:post:: /space-center/orbit/(id)/orbital-speed-at
-
-   .. warning:: Deprecated. Use :http:post:`/space-center/orbit/(id)/speed-at` instead.
-
-   The orbital speed at the given time, in :math:`\mathrm{m/s}`.
-
-
-   :param id: The identifier of the :ref:`Orbit <http-SpaceCenter.Orbit>` object.
-
-   :reqjson double ut: The universal time to measure the speed at.
-   :resjson double value:
-
-
-
-
-
-.. http:get:: /space-center/orbit/(id)/orbital-energy
-
-   .. warning:: Deprecated. Use :http:get:`/space-center/orbit/(id)/specific-energy` instead.
-
-   The specific orbital energy of the orbit, in :math:`\mathrm{J/kg}`.
-
-
-   :param id: The identifier of the :ref:`Orbit <http-SpaceCenter.Orbit>` object.
-
-   :resjson double value:
 
 
 

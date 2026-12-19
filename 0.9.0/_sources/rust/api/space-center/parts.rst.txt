@@ -1,0 +1,5702 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::space_center
+
+.. _rust-api-parts:
+
+Parts
+=====
+
+The following classes allow interaction with a vessel's individual parts.
+
+.. seealso:: The :std:ref:`parts guide <user-guide-parts>` walks the tree of parts, and explains
+   fuel lines, stage numbers and part modules.
+
+.. contents::
+   :local:
+
+Parts
+-----
+
+
+.. rust:struct:: Parts
+
+   Instances of this class are used to interact with the parts of a vessel.
+   An instance can be obtained by calling :rust:fn:`~krpc::space_center::Vessel::parts`.
+
+   .. rust:fn:: all(&self) -> krpc::Result<Vec<Part>>
+
+      A list of all of the vessels parts.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: root(&self) -> krpc::Result<Part>
+
+      The vessels root part.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note:: See the discussion on :rst:ref:`user-guide-parts-tree`.
+
+   .. rust:fn:: controlling(&self) -> krpc::Result<Option<Part>>
+              set_controlling(&self, value: Option<&Part>) -> krpc::Result<()>
+
+      The part from which the vessel is controlled.
+      Returns ``None`` if the vessel has no control point, in which case it is
+      oriented by its root part.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         A vessel gets no control point when it is created by a decoupler or an undocking
+         and none of its parts is a command module with crew aboard. A probe core does not
+         give it one either. Assign this property to choose the control point, which is
+         equivalent to "Control From Here" in game.
+
+   .. rust:fn:: with_name(&self, name: &str) -> krpc::Result<Vec<Part>>
+
+      A list of parts whose :rust:fn:`~krpc::space_center::Part::name` is *name*.
+
+      :param name: The name of the part.
+   
+
+   .. rust:fn:: with_title(&self, title: &str) -> krpc::Result<Vec<Part>>
+
+      A list of all parts whose :rust:fn:`~krpc::space_center::Part::title` is *title*.
+
+      :param title: The title of the part.
+   
+
+   .. rust:fn:: with_tag(&self, tag: &str) -> krpc::Result<Vec<Part>>
+
+      A list of all parts whose :rust:fn:`~krpc::space_center::Part::tag` is *tag*.
+
+      :param tag: The name tag of the part.
+   
+
+   .. rust:fn:: with_module(&self, module_name: &str) -> krpc::Result<Vec<Part>>
+
+      A list of all parts that contain a :rust:struct:`~krpc::space_center::Module` whose
+      :rust:fn:`~krpc::space_center::Module::name` is *module_name*.
+
+      :param module_name: The name of the module.
+   
+
+   .. rust:fn:: modules_with_name(&self, module_name: &str) -> krpc::Result<Vec<Module>>
+
+      A list of modules (combined across all parts in the vessel) whose
+      :rust:fn:`~krpc::space_center::Module::name` is *module_name*.
+
+      :param module_name: The name of the module.
+   
+
+   .. rust:fn:: antennas(&self) -> krpc::Result<Vec<Antenna>>
+
+      A list of all antennas in the vessel.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         A part with several antennas has an entry for each.
+         If RemoteTech is installed, this will always return an empty list.
+         To interact with RemoteTech antennas, use the RemoteTech service APIs.
+
+   .. rust:fn:: cargo_bays(&self) -> krpc::Result<Vec<CargoBay>>
+
+      A list of all cargo bays in the vessel.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: control_surfaces(&self) -> krpc::Result<Vec<ControlSurface>>
+
+      A list of all control surfaces in the vessel.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: decouplers(&self) -> krpc::Result<Vec<Decoupler>>
+
+      A list of all decouplers in the vessel.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: docking_ports(&self) -> krpc::Result<Vec<DockingPort>>
+
+      A list of all docking ports in the vessel.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: engines(&self) -> krpc::Result<Vec<Engine>>
+
+      A list of all engines in the vessel.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         This includes any part that generates thrust. This covers many different types
+         of engine, including liquid fuel rockets, solid rocket boosters, jet engines and
+         RCS thrusters.
+
+   .. rust:fn:: experiments(&self) -> krpc::Result<Vec<Experiment>>
+
+      A list of all science experiments in the vessel.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: fairings(&self) -> krpc::Result<Vec<Fairing>>
+
+      A list of all fairings in the vessel.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: intakes(&self) -> krpc::Result<Vec<Intake>>
+
+      A list of all intakes in the vessel.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: legs(&self) -> krpc::Result<Vec<Leg>>
+
+      A list of all landing legs attached to the vessel.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: launch_clamps(&self) -> krpc::Result<Vec<LaunchClamp>>
+
+      A list of all launch clamps attached to the vessel.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: lights(&self) -> krpc::Result<Vec<Light>>
+
+      A list of all lights in the vessel.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: parachutes(&self) -> krpc::Result<Vec<Parachute>>
+
+      A list of all parachutes in the vessel.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: radiators(&self) -> krpc::Result<Vec<Radiator>>
+
+      A list of all radiators in the vessel.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: resource_drains(&self) -> krpc::Result<Vec<ResourceDrain>>
+
+      A list of all resource drains in the vessel.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: rcs(&self) -> krpc::Result<Vec<Rcs>>
+
+      A list of all RCS blocks/thrusters in the vessel.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: reaction_wheels(&self) -> krpc::Result<Vec<ReactionWheel>>
+
+      A list of all reaction wheels in the vessel.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: resource_converters(&self) -> krpc::Result<Vec<ResourceConverter>>
+
+      A list of all resource converters in the vessel.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: resource_harvesters(&self) -> krpc::Result<Vec<ResourceHarvester>>
+
+      A list of all resource harvesters in the vessel.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: robotic_controllers(&self) -> krpc::Result<Vec<RoboticController>>
+
+      A list of all robotic controllers in the vessel.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: robotic_hinges(&self) -> krpc::Result<Vec<RoboticHinge>>
+
+      A list of all robotic hinges in the vessel.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: robotic_pistons(&self) -> krpc::Result<Vec<RoboticPiston>>
+
+      A list of all robotic pistons in the vessel.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: robotic_rotations(&self) -> krpc::Result<Vec<RoboticRotation>>
+
+      A list of all robotic rotations in the vessel.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: robotic_rotors(&self) -> krpc::Result<Vec<RoboticRotor>>
+
+      A list of all robotic rotors in the vessel.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: sensors(&self) -> krpc::Result<Vec<Sensor>>
+
+      A list of all sensors in the vessel.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: solar_panels(&self) -> krpc::Result<Vec<SolarPanel>>
+
+      A list of all solar panels in the vessel.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: wheels(&self) -> krpc::Result<Vec<Wheel>>
+
+      A list of all wheels in the vessel.
+
+      :Property: Read-only, cannot be set
+   
+
+
+
+Part
+----
+
+
+.. rust:struct:: Part
+
+   Represents an individual part. Vessels are made up of multiple parts.
+   Instances of this class can be obtained by several methods in :rust:struct:`~krpc::space_center::Parts`.
+
+   .. rust:fn:: name(&self) -> krpc::Result<String>
+
+      Internal name of the part, as used in
+      `part cfg files <https://wiki.kerbalspaceprogram.com/wiki/CFG_File_Documentation>`_.
+      For example "Mark1-2Pod".
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: title(&self) -> krpc::Result<String>
+
+      Title of the part, as shown when the part is right clicked in-game. For example "Mk1-2 Command Pod".
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: config(&self) -> krpc::Result<Option<ConfigNode>>
+
+      The static configuration of the part, as found in its
+      `part cfg file <https://wiki.kerbalspaceprogram.com/wiki/CFG_File_Documentation>`_.
+      This provides access to data that is not exposed elsewhere, such as the
+      configuration of the part's modules. Returns ``None`` if the part has no
+      associated configuration node.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: tag(&self) -> krpc::Result<String>
+              set_tag(&self, value: &str) -> krpc::Result<()>
+
+      The name tag for the part. Can be set to a custom string using the
+      in-game user interface. Throws an exception if no name tag part module is installed.
+
+      :Property: Can be read or written
+   
+      :Requires: |mod KSPCommunityPartModules| or |mod kOS|
+
+      .. note::
+
+         KSPCommunityPartModules must be version 0.5 or later. It shares the name tag with kOS.
+
+   .. rust:fn:: flag_url(&self) -> krpc::Result<String>
+              set_flag_url(&self, value: &str) -> krpc::Result<()>
+
+      The asset URL for the part's flag.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: highlighted(&self) -> krpc::Result<bool>
+              set_highlighted(&self, value: bool) -> krpc::Result<()>
+
+      Whether the part is highlighted.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The highlighting is removed when the client that enabled it disconnects.
+
+   .. rust:fn:: highlight_color(&self) -> krpc::Result<krpc::std_lib::ColorRgb>
+              set_highlight_color(&self, value: &krpc::std_lib::ColorRgb) -> krpc::Result<()>
+
+      The color used to highlight the part.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: cost(&self) -> krpc::Result<f64>
+
+      The cost of the part with its resources full, in units of funds.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: vessel(&self) -> krpc::Result<Vessel>
+
+      The vessel that contains this part.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: parent(&self) -> krpc::Result<Option<Part>>
+
+      The parts parent. Returns ``None`` if the part does not have a parent.
+      This, in combination with :rust:fn:`~krpc::space_center::Part::children`, can be used to traverse the vessels
+      parts tree.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note:: See the discussion on :rst:ref:`user-guide-parts-tree`.
+
+   .. rust:fn:: children(&self) -> krpc::Result<Vec<Part>>
+
+      The parts children. Returns an empty list if the part has no children.
+      This, in combination with :rust:fn:`~krpc::space_center::Part::parent`, can be used to traverse the vessels
+      parts tree.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note:: See the discussion on :rst:ref:`user-guide-parts-tree`.
+
+   .. rust:fn:: axially_attached(&self) -> krpc::Result<bool>
+
+      Whether the part is axially attached to its parent, i.e. on the top
+      or bottom of its parent. If the part has no parent, returns ``false``.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note:: See the discussion on :rst:ref:`user-guide-parts-attachment-modes`.
+
+   .. rust:fn:: radially_attached(&self) -> krpc::Result<bool>
+
+      Whether the part is radially attached to its parent, i.e. on the side of its parent.
+      If the part has no parent, returns ``false``.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note:: See the discussion on :rst:ref:`user-guide-parts-attachment-modes`.
+
+   .. rust:fn:: stage(&self) -> krpc::Result<i32>
+
+      The stage in which this part will be activated. Returns -1 if the part is not
+      activated by staging.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note:: See the discussion on :rst:ref:`user-guide-parts-staging`.
+
+   .. rust:fn:: decouple_stage(&self) -> krpc::Result<i32>
+
+      The stage in which this part will be decoupled. Returns -1 if the part is never
+      decoupled from the vessel.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note:: See the discussion on :rst:ref:`user-guide-parts-staging`.
+
+   .. rust:fn:: massless(&self) -> krpc::Result<bool>
+
+      Whether the part is
+      `massless <https://wiki.kerbalspaceprogram.com/wiki/Massless_part>`_.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: mass(&self) -> krpc::Result<f64>
+
+      The current mass of the part, including resources it contains, in kilograms.
+      Returns zero if the part is massless.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: dry_mass(&self) -> krpc::Result<f64>
+
+      The mass of the part, not including any resources it contains, in kilograms.
+      Returns zero if the part is massless.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: shielded(&self) -> krpc::Result<bool>
+
+      Whether the part is shielded from the exterior of the vessel, for example by a fairing.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: dynamic_pressure(&self) -> krpc::Result<f32>
+
+      The dynamic pressure acting on the part, in Pascals.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: static_pressure(&self) -> krpc::Result<f32>
+
+      The static pressure acting on the part, in Pascals. Below the waterline this
+      includes the pressure of the water.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: displacement(&self) -> krpc::Result<f64>
+
+      The volume of water the part displaces when fully submerged, in :math:`\mathrm{m^{3}}`.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         See :rust:fn:`~krpc::space_center::Part::displaced_volume` for the volume it is displacing now.
+
+   .. rust:fn:: buoyancy_multiplier(&self) -> krpc::Result<f32>
+
+      The multiplier applied to the buoyant force on the part. One for most parts.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: buoyant_force_at(&self, density: f64, gravity: f64) -> krpc::Result<f64>
+
+      The buoyant force on the part when fully submerged in a fluid of the given
+      density, in Newtons.
+
+      :param density: The density of the fluid, in :math:`\mathrm{kg/m^{3}}`.
+      :param gravity: The acceleration due to gravity, in :math:`\mathrm{m/s^{2}}`.
+   
+
+      .. note::
+
+         Applies :rust:fn:`~krpc::space_center::SpaceCenter::buoyancy_scalar` and
+         :rust:fn:`~krpc::space_center::Part::buoyancy_multiplier`, so the result is what the game would do to the
+         part rather than what
+         `Archimedes' principle <https://en.wikipedia.org/wiki/Archimedes%27_principle>`_ alone gives.
+
+   .. rust:fn:: splashed(&self) -> krpc::Result<bool>
+
+      Whether the part is in contact with water.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: submerged_portion(&self) -> krpc::Result<f64>
+
+      The fraction of the part below the waterline, between 0 and 1.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: displaced_volume(&self) -> krpc::Result<f64>
+
+      The volume of water the part is displacing, in :math:`\mathrm{m^{3}}`.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: depth(&self) -> krpc::Result<f64>
+
+      The depth of the part below the waterline, in meters, measured at
+      :rust:fn:`~krpc::space_center::Part::center_of_displacement`. Negative above the waterline. Returns zero
+      if the body the vessel is at has no ocean.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: min_depth(&self) -> krpc::Result<f64>
+
+      The depth of the shallowest point of the part below the waterline, in meters.
+      Returns zero if the body the vessel is at has no ocean.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: max_depth(&self) -> krpc::Result<f64>
+
+      The depth of the deepest point of the part below the waterline, in meters.
+      Returns zero if the body the vessel is at has no ocean.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The game ramps the buoyant force in over the first fraction of a meter of this
+         depth.
+
+   .. rust:fn:: submerged_dynamic_pressure(&self) -> krpc::Result<f32>
+
+      The dynamic pressure of the water acting on the part, in Pascals.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: submerged_drag_multiplier(&self) -> krpc::Result<f64>
+
+      The multiplier applied to the drag on the part while it is submerged.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The game sets this high on splashdown and eases it down as the part moves through
+         the water. It climbs back once the part slows to a crawl, so a hull under way
+         reads lower than one lying still.
+
+   .. rust:fn:: submerged_lift_multiplier(&self) -> krpc::Result<f64>
+
+      The multiplier applied to the lift on the part while it is submerged.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: water_angular_drag_multiplier(&self) -> krpc::Result<f32>
+
+      The multiplier applied to the angular drag on the part while it is submerged.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         Part of the part's configuration rather than a live readout, so it reads the same
+         in the editor and at a body with no ocean.
+
+   .. rust:fn:: impact_tolerance(&self) -> krpc::Result<f64>
+
+      The crash tolerance of the part, in :math:`\mathrm{m/s}`.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: breaking_force(&self) -> krpc::Result<f32>
+
+      The breaking force of the part's attachments, in :math:`\mathrm{kN}`.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         The joint to the parent part takes the lower breaking force of the two parts,
+         scaled by the size of the attachment node. See :rust:fn:`~krpc::space_center::Part::joint_break_force`.
+
+   .. rust:fn:: breaking_torque(&self) -> krpc::Result<f32>
+
+      The breaking torque of the part's attachments, in :math:`\mathrm{kN \cdot m}`.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         The joint to the parent part takes the lower breaking torque of the two parts,
+         scaled by the size of the attachment node. See :rust:fn:`~krpc::space_center::Part::joint_break_torque`.
+
+   .. rust:fn:: joint_break_force(&self) -> krpc::Result<f32>
+
+      The force that breaks the joint to the parent part, in :math:`\mathrm{kN}`.
+      Throws an exception if the part has no joint to its parent part.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The sum over the joint's physics joints. It is infinite for a short time after
+         the vessel loads, such as just after launch. The root part and a physicsless
+         part have no joint to their parent.
+
+   .. rust:fn:: joint_break_torque(&self) -> krpc::Result<f32>
+
+      The torque that breaks the joint to the parent part, in :math:`\mathrm{kN \cdot m}`.
+      Throws an exception if the part has no joint to its parent part.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The sum over the joint's physics joints. It is infinite for a short time after
+         the vessel loads. On a stack node of size 2 or more, the physics joints sit apart
+         around the node. A bending moment then breaks the joint when one physics joint's
+         force exceeds its share of :rust:fn:`~krpc::space_center::Part::joint_break_force`, usually at a much
+         larger moment than this torque.
+
+   .. rust:fn:: joint_spring(&self) -> krpc::Result<f32>
+
+      The spring constant of the joint to the parent part against translation, in
+      :math:`\mathrm{kN/m}`.
+      Throws an exception if the part has no joint to its parent part.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The sum over the joint's physics joints. A rigid attachment locks the joint, and
+         this spring then has no effect.
+
+   .. rust:fn:: joint_damper(&self) -> krpc::Result<f32>
+
+      The damping constant of the joint to the parent part against translation, in
+      :math:`\mathrm{kN \cdot s/m}`.
+      Throws an exception if the part has no joint to its parent part.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The sum over the joint's physics joints. The stock game sets it to zero, and
+         mods such as Kerbal Joint Reinforcement change it.
+
+   .. rust:fn:: joint_angular_spring(&self) -> krpc::Result<f32>
+
+      The spring constant of the joint to the parent part against bending, in
+      :math:`\mathrm{kN \cdot m/rad}`.
+      Throws an exception if the part has no joint to its parent part.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The sum over the joint's physics joints, about the two axes perpendicular to the
+         joint axis. The joint is far stiffer against twisting about its axis. On a stack
+         node of size 2 or more, the physics joints sit apart around the node, and the joint
+         bends much less than this spring gives. A rigid attachment makes it infinite.
+
+   .. rust:fn:: joint_angular_damper(&self) -> krpc::Result<f32>
+
+      The damping constant of the joint to the parent part against bending, in
+      :math:`\mathrm{kN \cdot m \cdot s/rad}`.
+      Throws an exception if the part has no joint to its parent part.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The sum over the joint's physics joints. The stock game sets it to zero, and
+         mods such as Kerbal Joint Reinforcement change it.
+
+   .. rust:fn:: temperature(&self) -> krpc::Result<f64>
+
+      Temperature of the part, in Kelvin.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: skin_temperature(&self) -> krpc::Result<f64>
+
+      Temperature of the skin of the part, in Kelvin.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: max_temperature(&self) -> krpc::Result<f64>
+
+      Maximum temperature that the part can survive, in Kelvin.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: max_skin_temperature(&self) -> krpc::Result<f64>
+
+      Maximum temperature that the skin of the part can survive, in Kelvin.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: max_pressure(&self) -> krpc::Result<f64>
+
+      Maximum pressure that the part can survive, in Pascals.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         With part pressure limits enabled in the difficulty settings, the part is destroyed
+         when :rust:fn:`~krpc::space_center::Part::static_pressure` plus :rust:fn:`~krpc::space_center::Part::dynamic_pressure` exceeds this.
+
+   .. rust:fn:: thermal_mass(&self) -> krpc::Result<f32>
+
+      A measure of how much energy it takes to increase the internal temperature of the part,
+      in Joules per Kelvin.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: thermal_skin_mass(&self) -> krpc::Result<f32>
+
+      A measure of how much energy it takes to increase the skin temperature of the part,
+      in Joules per Kelvin.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: thermal_resource_mass(&self) -> krpc::Result<f32>
+
+      A measure of how much energy it takes to increase the temperature of the resources
+      contained in the part, in Joules per Kelvin.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: thermal_conduction_flux(&self) -> krpc::Result<f32>
+
+      The rate at which heat energy is conducting into or out of the part via contact with
+      other parts. Measured in energy per unit time, or power, in Watts.
+      A positive value means the part is gaining heat energy, and negative means it is
+      losing heat energy.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: thermal_convection_flux(&self) -> krpc::Result<f32>
+
+      The rate at which heat energy is convecting into or out of the part from the
+      surrounding atmosphere. Measured in energy per unit time, or power, in Watts.
+      A positive value means the part is gaining heat energy, and negative means it is
+      losing heat energy.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: thermal_radiation_flux(&self) -> krpc::Result<f32>
+
+      The rate at which heat energy is radiating into or out of the part from the surrounding
+      environment. Measured in energy per unit time, or power, in Watts.
+      A positive value means the part is gaining heat energy, and negative means it is
+      losing heat energy.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: thermal_internal_flux(&self) -> krpc::Result<f32>
+
+      The rate at which heat energy is begin generated by the part.
+      For example, some engines generate heat by combusting fuel.
+      Measured in energy per unit time, or power, in Watts.
+      A positive value means the part is gaining heat energy, and negative means it is losing
+      heat energy.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: thermal_skin_to_internal_flux(&self) -> krpc::Result<f32>
+
+      The rate at which heat energy is transferring between the part's skin and its internals.
+      Measured in energy per unit time, or power, in Watts.
+      A positive value means the part's internals are gaining heat energy,
+      and negative means its skin is gaining heat energy.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: crew_capacity(&self) -> krpc::Result<i32>
+
+      The number of crew members that can occupy the part.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: crew(&self) -> krpc::Result<Vec<CrewMember>>
+
+      The crew members occupying the part.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: available_seats(&self) -> krpc::Result<u32>
+
+      How many open seats the part has.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: resources(&self) -> krpc::Result<Resources>
+
+      A :rust:fn:`~krpc::space_center::Part::resources` object for the part.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: crossfeed(&self) -> krpc::Result<bool>
+
+      Whether this part is crossfeed capable.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: is_fuel_line(&self) -> krpc::Result<bool>
+
+      Whether this part is a fuel line.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: fuel_lines_from(&self) -> krpc::Result<Vec<Part>>
+
+      The parts that are connected to this part via fuel lines, where the direction of the
+      fuel line is into this part.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+
+      .. note:: See the discussion on :rst:ref:`user-guide-parts-fuel-lines`.
+
+   .. rust:fn:: fuel_lines_to(&self) -> krpc::Result<Vec<Part>>
+
+      The parts that are connected to this part via fuel lines, where the direction of the
+      fuel line is out of this part.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+
+      .. note:: See the discussion on :rst:ref:`user-guide-parts-fuel-lines`.
+
+   .. rust:fn:: modules(&self) -> krpc::Result<Vec<Module>>
+
+      The modules for this part.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         A module that a service exposes as a class of its own, such as ``ScanSat.Scanner``,
+         is returned as that class.
+
+   .. rust:fn:: antenna(&self) -> krpc::Result<Option<Antenna>>
+
+      An :rust:fn:`~krpc::space_center::Part::antenna` if the part is an antenna, otherwise ``None``.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         For a part with several antennas, this is the first. :rust:fn:`~krpc::space_center::Parts::antennas`
+         lists them all.
+         If RemoteTech is installed, this will always return ``None``.
+         To interact with RemoteTech antennas, use the RemoteTech service APIs.
+
+   .. rust:fn:: cargo_bay(&self) -> krpc::Result<Option<CargoBay>>
+
+      A :rust:fn:`~krpc::space_center::Part::cargo_bay` if the part is a cargo bay, otherwise ``None``.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: control_surface(&self) -> krpc::Result<Option<ControlSurface>>
+
+      A :rust:fn:`~krpc::space_center::Part::control_surface` if the part is an aerodynamic control surface,
+      otherwise ``None``.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: decoupler(&self) -> krpc::Result<Option<Decoupler>>
+
+      A :rust:fn:`~krpc::space_center::Part::decoupler` if the part is a decoupler, otherwise ``None``.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: docking_port(&self) -> krpc::Result<Option<DockingPort>>
+
+      A :rust:fn:`~krpc::space_center::Part::docking_port` if the part is a docking port, otherwise ``None``.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: engine(&self) -> krpc::Result<Option<Engine>>
+
+      An :rust:fn:`~krpc::space_center::Part::engine` if the part is an engine, otherwise ``None``.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: experiment(&self) -> krpc::Result<Option<Experiment>>
+
+      An :rust:fn:`~krpc::space_center::Part::experiment` if the part contains a
+      single science experiment, otherwise ``None``.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         Throws an exception if the part contains more than one experiment.
+         In that case, use :rust:fn:`~krpc::space_center::Part::experiments` to get the list of experiments in the part.
+
+   .. rust:fn:: experiments(&self) -> krpc::Result<Option<Vec<Experiment>>>
+
+      A list of :rust:fn:`~krpc::space_center::Part::experiment` objects that the part contains.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: fairing(&self) -> krpc::Result<Option<Fairing>>
+
+      A :rust:fn:`~krpc::space_center::Part::fairing` if the part is a fairing, otherwise ``None``.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: intake(&self) -> krpc::Result<Option<Intake>>
+
+      An :rust:fn:`~krpc::space_center::Part::intake` if the part is an intake, otherwise ``None``.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         This includes any part that generates thrust. This covers many different types
+         of engine, including liquid fuel rockets, solid rocket boosters and jet engines.
+         For RCS thrusters see :rust:fn:`~krpc::space_center::Part::rcs`.
+
+   .. rust:fn:: leg(&self) -> krpc::Result<Option<Leg>>
+
+      A :rust:fn:`~krpc::space_center::Part::leg` if the part is a landing leg, otherwise ``None``.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: launch_clamp(&self) -> krpc::Result<Option<LaunchClamp>>
+
+      A :rust:fn:`~krpc::space_center::Part::launch_clamp` if the part is a launch clamp, otherwise ``None``.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: light(&self) -> krpc::Result<Option<Light>>
+
+      A :rust:fn:`~krpc::space_center::Part::light` if the part is a light, otherwise ``None``.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: parachute(&self) -> krpc::Result<Option<Parachute>>
+
+      A :rust:fn:`~krpc::space_center::Part::parachute` if the part is a parachute, otherwise ``None``.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: radiator(&self) -> krpc::Result<Option<Radiator>>
+
+      A :rust:fn:`~krpc::space_center::Part::radiator` if the part is a radiator, otherwise ``None``.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: resource_drain(&self) -> krpc::Result<Option<ResourceDrain>>
+
+      A :rust:fn:`~krpc::space_center::Part::resource_drain` if the part is a resource drain, otherwise ``None``.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: rcs(&self) -> krpc::Result<Option<Rcs>>
+
+      A :rust:fn:`~krpc::space_center::Part::rcs` if the part is an RCS block/thruster, otherwise ``None``.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: reaction_wheel(&self) -> krpc::Result<Option<ReactionWheel>>
+
+      A :rust:fn:`~krpc::space_center::Part::reaction_wheel` if the part is a reaction wheel, otherwise ``None``.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: resource_converter(&self) -> krpc::Result<Option<ResourceConverter>>
+
+      A :rust:fn:`~krpc::space_center::Part::resource_converter` if the part is a resource converter,
+      otherwise ``None``.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: resource_harvester(&self) -> krpc::Result<Option<ResourceHarvester>>
+
+      A :rust:fn:`~krpc::space_center::Part::resource_harvester` if the part is a resource harvester,
+      otherwise ``None``.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: robotic_controller(&self) -> krpc::Result<Option<RoboticController>>
+
+      A :rust:fn:`~krpc::space_center::Part::robotic_controller` if the part is a robotic controller,
+      otherwise ``None``.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: robotic_hinge(&self) -> krpc::Result<Option<RoboticHinge>>
+
+      A :rust:fn:`~krpc::space_center::Part::robotic_hinge` if the part is a robotic hinge, otherwise ``None``.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: robotic_piston(&self) -> krpc::Result<Option<RoboticPiston>>
+
+      A :rust:fn:`~krpc::space_center::Part::robotic_piston` if the part is a robotic piston, otherwise ``None``.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: robotic_rotation(&self) -> krpc::Result<Option<RoboticRotation>>
+
+      A :rust:fn:`~krpc::space_center::Part::robotic_rotation` if the part is a robotic rotation servo, otherwise ``None``.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: robotic_rotor(&self) -> krpc::Result<Option<RoboticRotor>>
+
+      A :rust:fn:`~krpc::space_center::Part::robotic_rotor` if the part is a robotic rotor, otherwise ``None``.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: sensor(&self) -> krpc::Result<Option<Sensor>>
+
+      A :rust:fn:`~krpc::space_center::Part::sensor` if the part is a sensor, otherwise ``None``.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: solar_panel(&self) -> krpc::Result<Option<SolarPanel>>
+
+      A :rust:fn:`~krpc::space_center::Part::solar_panel` if the part is a solar panel, otherwise ``None``.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: wheel(&self) -> krpc::Result<Option<Wheel>>
+
+      A :rust:fn:`~krpc::space_center::Part::wheel` if the part is a wheel, otherwise ``None``.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: position(&self, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      The position of the part in the given reference frame.
+
+      :param reference_frame: The reference frame that the returned position vector is in.
+      :returns: The position as a vector.
+   
+
+      .. note::
+
+         This is a fixed position in the part, defined by the parts model.
+         It s not necessarily the same as the parts center of mass.
+         Use :rust:fn:`~krpc::space_center::Part::center_of_mass` to get the parts center of mass.
+
+   .. rust:fn:: center_of_mass(&self, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      The position of the parts center of mass in the given reference frame.
+      If the part is physicsless in flight, this is equivalent to :rust:fn:`~krpc::space_center::Part::position`.
+
+      :param reference_frame: The reference frame that the returned position vector is in.
+      :returns: The position as a vector.
+   
+
+   .. rust:fn:: bounding_box(&self, reference_frame: &ReferenceFrame) -> krpc::Result<BoundingBox>
+
+      The axis-aligned bounding box of the part in the given reference frame.
+
+      :param reference_frame: The reference frame that the returned position vectors are in.
+      :returns: The positions of the minimum and maximum vertices of the box.
+   
+
+      .. note::
+
+         This is computed from the meshes that make up the parts model, and covers only
+         this part - the models of any child parts are excluded.
+         If the part has no visible model, the box has zero volume and is centered on
+         the :rust:fn:`~krpc::space_center::Part::center_of_mass` of the part.
+
+   .. rust:fn:: direction(&self, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      The direction the part points in, in the given reference frame.
+
+      :param reference_frame: The reference frame that the returned direction is in.
+      :returns: The direction as a unit vector.
+   
+
+   .. rust:fn:: velocity(&self, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      The linear velocity of the part in the given reference frame.
+
+      :param reference_frame: The reference frame that the returned velocity vector is in.
+      :returns: The velocity as a vector. The vector points in the direction of travel, and its magnitude is the speed of the body in :math:`\mathrm{m/s}`.
+      :Game Scenes: Flight
+
+   .. rust:fn:: rotation(&self, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 4]>
+
+      The rotation of the part, in the given reference frame.
+
+      :param reference_frame: The reference frame that the returned rotation is in.
+      :returns: The rotation as a quaternion of the form ``(x, y, z, w)``.
+   
+
+   .. rust:fn:: lift(&self, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      The aerodynamic `lift <https://en.wikipedia.org/wiki/Aerodynamic_force>`_
+      currently acting on the part.
+
+      :param reference_frame: The reference frame that the returned vector is in.
+      :returns: A vector pointing in the direction that the force acts, with its magnitude equal to the strength of the force in Newtons.
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Not available when Ferram Aerospace Research is installed.
+
+   .. rust:fn:: drag(&self, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      The aerodynamic `drag <https://en.wikipedia.org/wiki/Aerodynamic_force>`_
+      currently acting on the part.
+
+      :param reference_frame: The reference frame that the returned vector is in.
+      :returns: A vector pointing in the direction that the force acts, with its magnitude equal to the strength of the force in Newtons.
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Not available when Ferram Aerospace Research is installed.
+
+   .. rust:fn:: center_of_buoyancy(&self, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      The point the buoyant force on the part acts at, in the given reference frame.
+
+      :param reference_frame: The reference frame that the returned position vector is in.
+      :returns: The position as a vector.
+   
+
+      .. note::
+
+         A submerged part reports the point the game applied the force at, which it shifts
+         towards the submerged part of the hull. Any other part reports its configured
+         center of buoyancy.
+
+   .. rust:fn:: center_of_displacement(&self, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      The point the depth of the part is measured at, in the given reference frame.
+
+      :param reference_frame: The reference frame that the returned position vector is in.
+      :returns: The position as a vector.
+   
+
+   .. rust:fn:: buoyant_force(&self, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      The buoyant force currently acting on the part.
+
+      :param reference_frame: The reference frame that the returned vector is in.
+      :returns: A vector pointing in the direction that the force acts, with its magnitude equal to the strength of the force in Newtons.
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The buoyant force on its own. The water drag and lift the game applies alongside
+         it are reported by :rust:fn:`~krpc::space_center::Part::submerged_drag_multiplier` and
+         :rust:fn:`~krpc::space_center::Part::submerged_lift_multiplier`.
+
+   .. rust:fn:: moment_of_inertia(&self) -> krpc::Result<[f64; 3]>
+
+      The moment of inertia of the part in :math:`\mathrm{kg \cdot m^{2}}` around its center of mass
+      in the parts center of mass reference frame (:rust:fn:`~krpc::space_center::Part::center_of_mass_reference_frame`).
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: inertia_tensor(&self) -> krpc::Result<Vec<f64>>
+
+      The inertia tensor of the part around its center of mass, in the parts center of
+      mass reference frame (:rust:fn:`~krpc::space_center::Part::center_of_mass_reference_frame`).
+      Returns the 3x3 matrix as a list of elements, in row-major order.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: reference_frame(&self) -> krpc::Result<ReferenceFrame>
+
+      The reference frame that is fixed relative to this part, and centered on a fixed
+      position within the part, defined by the parts model.
+
+      * The origin is at the position of the part, as returned by
+        :rust:fn:`~krpc::space_center::Part::position`.
+      * The axes rotate with the part.
+      * The x, y and z axis directions depend on the design of the part.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         For docking port parts, this reference frame is not necessarily equivalent to the
+         reference frame for the docking port, returned by
+         :rust:fn:`~krpc::space_center::DockingPort::reference_frame`.
+
+      .. figure:: /images/reference-frames/part.png
+         :align: center
+
+         Mk1 Command Pod reference frame origin and axes
+
+   .. rust:fn:: center_of_mass_reference_frame(&self) -> krpc::Result<ReferenceFrame>
+
+      The reference frame that is fixed relative to this part, and centered on its
+      center of mass.
+
+      * The origin is at the center of mass of the part, as returned by
+        :rust:fn:`~krpc::space_center::Part::center_of_mass`.
+      * The axes rotate with the part.
+      * The x, y and z axis directions depend on the design of the part.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         For docking port parts, this reference frame is not necessarily equivalent to the
+         reference frame for the docking port, returned by
+         :rust:fn:`~krpc::space_center::DockingPort::reference_frame`.
+
+   .. rust:fn:: set_glow(&self, value: bool) -> krpc::Result<()>
+
+      Whether the part is glowing.
+
+      :Property: Write-only, cannot be read
+      :Game Scenes: Flight
+
+   .. rust:fn:: auto_strut_mode(&self) -> krpc::Result<AutoStrutMode>
+
+      Auto-strut mode.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: has_real_fuels_tank(&self) -> krpc::Result<bool>
+
+      Whether the part is a fuel tank managed by RealFuels.
+      The remaining properties in this section are only available when it is.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: highly_pressurized(&self) -> krpc::Result<bool>
+
+      Whether the tank is highly pressurized, which is what a pressure-fed engine needs to
+      draw from (see :rust:fn:`~krpc::space_center::Engine::pressure_fed`). Throws an exception if the part is
+      not a RealFuels fuel tank (see :rust:fn:`~krpc::space_center::Part::has_real_fuels_tank`).
+
+      :Property: Read-only, cannot be set
+   
+      :Requires: |mod RealFuels|
+
+   .. rust:fn:: boiloff_rate(&self) -> krpc::Result<f64>
+
+      The rate at which the tank's cryogenic contents are boiling off, in kilograms per
+      second of in-game time, measured over the last update RealFuels computed it in.
+      The contents keep boiling off under time warp, where that update covers a much
+      longer span of in-game time than a physics frame does. The rate is zero for a
+      tank holding nothing cryogenic, and for one still being fed by a launch clamp, whose
+      temperature RealFuels holds down instead. Throws an exception
+      if the part is not a RealFuels fuel tank (see :rust:fn:`~krpc::space_center::Part::has_real_fuels_tank`).
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+      :Requires: |mod RealFuels|
+
+
+
+.. rust:enum:: AutoStrutMode
+
+   The state of an auto-strut. :rust:fn:`~krpc::space_center::Part::auto_strut_mode`
+
+
+   .. rust:variant:: Off
+
+      Off
+
+
+   .. rust:variant:: Root
+
+      Root
+
+
+   .. rust:variant:: Heaviest
+
+      Heaviest
+
+
+   .. rust:variant:: Grandparent
+
+      Grandparent
+
+
+   .. rust:variant:: ForceRoot
+
+      ForceRoot
+
+
+   .. rust:variant:: ForceHeaviest
+
+      ForceHeaviest
+
+
+   .. rust:variant:: ForceGrandparent
+
+      ForceGrandparent
+
+
+
+.. rust:struct:: Force
+
+   Obtained by calling ``Debug.AddForce``.
+
+   .. rust:fn:: part(&self) -> krpc::Result<Part>
+
+      The part that this force is applied to.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: force_vector(&self) -> krpc::Result<[f64; 3]>
+              set_force_vector(&self, value: [f64; 3]) -> krpc::Result<()>
+
+      The force vector, in Newtons.
+
+      :Property: Can be read or written
+      :returns: A vector pointing in the direction that the force acts, with its magnitude equal to the strength of the force in Newtons.
+      :Game Scenes: Flight
+
+   .. rust:fn:: position(&self) -> krpc::Result<[f64; 3]>
+              set_position(&self, value: [f64; 3]) -> krpc::Result<()>
+
+      The position at which the force acts, in reference frame :rust:fn:`~krpc::space_center::Force::reference_frame`.
+
+      :Property: Can be read or written
+      :returns: The position as a vector.
+      :Game Scenes: Flight
+
+   .. rust:fn:: reference_frame(&self) -> krpc::Result<ReferenceFrame>
+              set_reference_frame(&self, value: &ReferenceFrame) -> krpc::Result<()>
+
+      The reference frame of the force vector and position.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: remove(&self) -> krpc::Result<()>
+
+      Remove the force.
+
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Any further use of this object throws an exception.
+
+
+
+Module
+------
+
+
+.. rust:struct:: Module
+
+   This can be used to interact with a specific part module. This includes part modules in
+   stock KSP, and those added by mods.
+
+   In KSP, each part has zero or more
+   `PartModules <https://wiki.kerbalspaceprogram.com/wiki/CFG_File_Documentation#MODULES>`_
+   associated with it. Each one contains some of the functionality of the part.
+   For example, an engine has a "ModuleEngines" part module that contains all the
+   functionality of an engine.
+
+   | Derived classes: :rust:struct:`~krpc::docking_camera::Camera`, :rust:struct:`~krpc::remote_tech::Antenna`, :rust:struct:`~krpc::scan_sat::Scanner`
+
+   .. rust:fn:: name(&self) -> krpc::Result<String>
+
+      Name of the PartModule. For example, "ModuleEngines".
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: part(&self) -> krpc::Result<Part>
+
+      The part that contains this module.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: config(&self) -> krpc::Result<Option<ConfigNode>>
+
+      The static configuration of the module, as found in the part's
+      `cfg file <https://wiki.kerbalspaceprogram.com/wiki/CFG_File_Documentation#MODULES>`_.
+      This provides access to data that is not exposed as a field, such as the
+      resources produced by a generator. Returns ``None`` if the module's
+      configuration node cannot be found.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: field_list(&self) -> krpc::Result<Vec<PartField>>
+
+      A list of all the fields of the module, including those not visible in the right-click
+      menu of the part. Filter by :rust:fn:`~krpc::space_center::PartField::visible` to get just the visible ones.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: event_list(&self) -> krpc::Result<Vec<PartEvent>>
+
+      A list of all the events of the module, including those not currently visible or active.
+      Events are the clickable buttons visible in the right-click menu of the part. Filter by
+      :rust:fn:`~krpc::space_center::PartEvent::visible` and :rust:fn:`~krpc::space_center::PartEvent::active` to get just the ones
+      shown in the menu.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: action_list(&self) -> krpc::Result<Vec<PartAction>>
+
+      A list of all the actions of the module. These are the parts actions that can be assigned
+      to action groups in the in-game editor.
+
+      :Property: Read-only, cannot be set
+   
+
+
+
+.. rust:struct:: PartField
+
+   A field of a part module. Obtained by calling :rust:fn:`~krpc::space_center::Module::field_list`.
+
+   .. note::
+
+      Setting a field runs the callbacks that the right-click menu of the part runs.
+      Setting a field in flight throws an exception if the menu changes it only in the editor.
+
+   .. rust:fn:: module(&self) -> krpc::Result<Module>
+
+      The part module that contains this field.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: name(&self) -> krpc::Result<String>
+
+      The identifier of the field. This is stable and does not change between game versions,
+      unlike :rust:fn:`~krpc::space_center::PartField::gui_name`.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: gui_name(&self) -> krpc::Result<String>
+
+      The name of the field, as displayed in the right-click menu of the part. This may be
+      empty for fields that are not visible in the menu.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: visible(&self) -> krpc::Result<bool>
+
+      Whether the field is visible in the right-click menu of the part, in the current scene
+      (flight or editor).
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: type_(&self) -> krpc::Result<FieldType>
+
+      The type of the field.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: value(&self) -> krpc::Result<String>
+              set_value(&self, value: &str) -> krpc::Result<()>
+
+      The value of the field, as a string. This works for fields of any type, and returns the
+      same string that is shown in the right-click menu of the part.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         Setting the value using this property is only permitted for string fields. Use the typed
+         properties (:rust:fn:`~krpc::space_center::PartField::bool_value`, :rust:fn:`~krpc::space_center::PartField::int_value`, :rust:fn:`~krpc::space_center::PartField::float_value`,
+         :rust:fn:`~krpc::space_center::PartField::double_value`) to set fields of other types.
+
+   .. rust:fn:: bool_value(&self) -> krpc::Result<bool>
+              set_bool_value(&self, value: bool) -> krpc::Result<()>
+
+      The value of a boolean field.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         The getter throws an exception if the field is not a boolean field
+         (see :rust:fn:`~krpc::space_center::PartField::type_`).
+
+   .. rust:fn:: int_value(&self) -> krpc::Result<i32>
+              set_int_value(&self, value: i32) -> krpc::Result<()>
+
+      The value of an integer field.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         The getter throws an exception if the field is not an integer field
+         (see :rust:fn:`~krpc::space_center::PartField::type_`).
+
+   .. rust:fn:: float_value(&self) -> krpc::Result<f32>
+              set_float_value(&self, value: f32) -> krpc::Result<()>
+
+      The value of a single precision floating point field.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         The getter throws an exception if the field is not a single precision floating point
+         field (see :rust:fn:`~krpc::space_center::PartField::type_`).
+
+   .. rust:fn:: double_value(&self) -> krpc::Result<f64>
+              set_double_value(&self, value: f64) -> krpc::Result<()>
+
+      The value of a double precision floating point field.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         The getter throws an exception if the field is not a double precision floating point
+         field (see :rust:fn:`~krpc::space_center::PartField::type_`).
+
+   .. rust:fn:: reset(&self) -> krpc::Result<()>
+
+      Set the value of the field to its original value.
+
+   
+
+      .. note::
+
+         The original value is the value the field had when the part was loaded.
+         Works for any field, including those not visible in the right-click menu.
+
+
+
+.. rust:enum:: FieldType
+
+   The type of a part module field. See :rust:fn:`~krpc::space_center::PartField::type_`.
+
+
+   .. rust:variant:: Boolean
+
+      A boolean field. Access using :rust:fn:`~krpc::space_center::PartField::bool_value`.
+
+
+   .. rust:variant:: Integer
+
+      An integer field. Access using :rust:fn:`~krpc::space_center::PartField::int_value`.
+
+
+   .. rust:variant:: Float
+
+      A single precision floating point field. Access using :rust:fn:`~krpc::space_center::PartField::float_value`.
+
+
+   .. rust:variant:: Double
+
+      A double precision floating point field. Access using :rust:fn:`~krpc::space_center::PartField::double_value`.
+
+
+   .. rust:variant:: String
+
+      A string field. Access using :rust:fn:`~krpc::space_center::PartField::value`.
+
+
+   .. rust:variant:: Unknown
+
+      A field whose type is not one of the above. Its value can still be read as a
+      string using :rust:fn:`~krpc::space_center::PartField::value`.
+
+
+
+.. rust:struct:: PartEvent
+
+   An event of a part module. Events are the clickable buttons visible in the right-click menu
+   of the part. Obtained by calling :rust:fn:`~krpc::space_center::Module::event_list`.
+
+   .. rust:fn:: module(&self) -> krpc::Result<Module>
+
+      The part module that contains this event.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: name(&self) -> krpc::Result<String>
+
+      The identifier of the event. This is stable and does not change between game versions,
+      unlike :rust:fn:`~krpc::space_center::PartEvent::gui_name`.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: gui_name(&self) -> krpc::Result<String>
+
+      The name of the event, as displayed in the right-click menu of the part.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: visible(&self) -> krpc::Result<bool>
+
+      Whether the event is visible in the right-click menu of the part, in the current scene
+      (flight or editor).
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: active(&self) -> krpc::Result<bool>
+
+      Whether the event is currently active.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: trigger(&self) -> krpc::Result<()>
+
+      Trigger the event. Equivalent to clicking the button in the right-click menu of the part.
+
+   
+
+
+
+.. rust:struct:: PartAction
+
+   An action of a part module. These are the part actions that can be assigned to action groups
+   in the in-game editor. Obtained by calling :rust:fn:`~krpc::space_center::Module::action_list`.
+
+   .. rust:fn:: module(&self) -> krpc::Result<Module>
+
+      The part module that contains this action.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: name(&self) -> krpc::Result<String>
+
+      The identifier of the action. This is stable and does not change between game versions,
+      unlike :rust:fn:`~krpc::space_center::PartAction::gui_name`.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: gui_name(&self) -> krpc::Result<String>
+
+      The name of the action, as displayed in the in-game editor.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: set_activated(&self, value: bool) -> krpc::Result<()>
+
+      Activate or deactivate the action. Equivalent to triggering the action from an action
+      group. Set to ``true`` to activate the action, or ``false`` to deactivate it.
+
+      :Property: Write-only, cannot be read
+   
+
+
+
+Config Node
+-----------
+
+
+.. rust:struct:: ConfigNode
+
+   Represents a configuration node, as found in a part's configuration file. A node has a
+   name, a set of named values and a set of child nodes. This is used to access the
+   static configuration of a part or part module, for example via
+   :rust:fn:`~krpc::space_center::Part::config` and :rust:fn:`~krpc::space_center::Module::config`.
+
+   .. rust:fn:: name(&self) -> krpc::Result<String>
+
+      The name of the configuration node. For example "MODULE".
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: values(&self) -> krpc::Result<HashMap<String, String>>
+
+      The values stored in the node, as a dictionary mapping names to values.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         If a name appears more than once, only the first value is included. Use
+         :rust:fn:`~krpc::space_center::ConfigNode::find_values` to get all of the values with a given name.
+
+   .. rust:fn:: has_value(&self, name: &str) -> krpc::Result<bool>
+
+      Returns ``true`` if the node has a value with the given name.
+
+      :param name: Name of the value.
+   
+
+   .. rust:fn:: get_value(&self, name: &str) -> krpc::Result<String>
+
+      Returns the value with the given name. If there is more than one value with
+      the given name, the first is returned. Throws an exception if there is no
+      value with the given name.
+
+      :param name: Name of the value.
+   
+
+   .. rust:fn:: find_values(&self, name: &str) -> krpc::Result<Vec<String>>
+
+      Returns all of the values with the given name, as a list.
+
+      :param name: Name of the values.
+   
+
+   .. rust:fn:: nodes(&self) -> krpc::Result<Vec<ConfigNode>>
+
+      The child nodes contained in this node.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: has_node(&self, name: &str) -> krpc::Result<bool>
+
+      Returns ``true`` if the node has a child node with the given name.
+
+      :param name: Name of the child node.
+   
+
+   .. rust:fn:: get_node(&self, name: &str) -> krpc::Result<ConfigNode>
+
+      Returns the child node with the given name. If there is more than one child
+      node with the given name, the first is returned. Throws an exception if there
+      is no child node with the given name.
+
+      :param name: Name of the child node.
+   
+
+   .. rust:fn:: find_nodes(&self, name: &str) -> krpc::Result<Vec<ConfigNode>>
+
+      Returns all of the child nodes with the given name, as a list.
+
+      :param name: Name of the child nodes.
+   
+
+
+
+Specific Types of Part
+----------------------
+
+The following classes provide functionality for specific types of part.
+
+.. contents::
+   :local:
+
+Antenna
+^^^^^^^
+
+.. note:: If RemoteTech is installed, use the RemoteTech service APIs to interact with antennas.
+          This class covers stock and RealAntennas antennas.
+
+
+.. rust:struct:: Antenna
+
+   An antenna. Obtained by calling :rust:fn:`~krpc::space_center::Part::antenna`.
+
+   | Base class: :rust:struct:`~krpc::space_center::DeployablePart`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::space_center::DeployablePart`: :rust:fn:`part <krpc::space_center::DeployablePart::part>`, :rust:fn:`state <krpc::space_center::DeployablePart::state>`, :rust:fn:`deployable <krpc::space_center::DeployablePart::deployable>`, :rust:fn:`deployed <krpc::space_center::DeployablePart::deployed>`, :rust:fn:`set_deployed <krpc::space_center::DeployablePart::set_deployed>`
+
+   .. rust:fn:: can_transmit(&self) -> krpc::Result<bool>
+
+      Whether data can be transmitted by this antenna.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: transmit(&self) -> krpc::Result<()>
+
+      Transmit data.
+
+      :Game Scenes: Flight
+
+   .. rust:fn:: cancel(&self) -> krpc::Result<()>
+
+      Cancel current transmission of data.
+
+      :Game Scenes: Flight
+
+   .. rust:fn:: allow_partial(&self) -> krpc::Result<bool>
+              set_allow_partial(&self, value: bool) -> krpc::Result<()>
+
+      Whether partial data transmission is permitted.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: power(&self) -> krpc::Result<f64>
+
+      The power of the antenna.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         Not used by RealAntennas, which replaces the stock range model.
+
+   .. rust:fn:: combinable(&self) -> krpc::Result<bool>
+
+      Whether the antenna can be combined with other antennae on the vessel
+      to boost the power.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         Not used by RealAntennas, which replaces the stock range model.
+
+   .. rust:fn:: combinable_exponent(&self) -> krpc::Result<f64>
+
+      Exponent used to calculate the combined power of multiple antennae on a vessel.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         Not used by RealAntennas, which replaces the stock range model.
+
+   .. rust:fn:: packet_interval(&self) -> krpc::Result<f32>
+
+      Interval between sending packets in seconds.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         RealAntennas sets it from the antenna's link in flight. In the editor it is the
+         stock configuration.
+
+   .. rust:fn:: packet_size(&self) -> krpc::Result<f32>
+
+      Amount of data sent per packet in Mits.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         RealAntennas sets it from the antenna's link in flight. In the editor it is the
+         stock configuration.
+
+   .. rust:fn:: packet_resource_cost(&self) -> krpc::Result<f64>
+
+      Units of electric charge consumed per packet sent.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         RealAntennas sets it from the antenna's link in flight. In the editor it is the
+         stock configuration.
+
+   .. rust:fn:: gain(&self) -> krpc::Result<f32>
+
+      The gain of the antenna, in :math:`\mathrm{dBi}`.
+
+      :Property: Read-only, cannot be set
+   
+      :Requires: |mod RealAntennas|
+
+   .. rust:fn:: transmit_power(&self) -> krpc::Result<f32>
+              set_transmit_power(&self, value: f32) -> krpc::Result<()>
+
+      Returns the transmit power of the antenna, in :math:`\mathrm{dBm}`, and sets it in the editor.
+      Throws an exception if set in flight, or outside zero to :rust:fn:`~krpc::space_center::Antenna::max_transmit_power`.
+
+      :Property: Can be read or written
+   
+      :Requires: |mod RealAntennas|
+
+   .. rust:fn:: max_transmit_power(&self) -> krpc::Result<f32>
+
+      The largest transmit power the antenna can be set to, in :math:`\mathrm{dBm}`.
+
+      :Property: Read-only, cannot be set
+   
+      :Requires: |mod RealAntennas|
+
+   .. rust:fn:: tech_level(&self) -> krpc::Result<i32>
+              set_tech_level(&self, value: i32) -> krpc::Result<()>
+
+      Returns the tech level of the antenna, and sets it in the editor. Throws an
+      exception if set in flight, or outside zero to :rust:fn:`~krpc::space_center::Antenna::max_tech_level`.
+
+      :Property: Can be read or written
+   
+      :Requires: |mod RealAntennas|
+
+   .. rust:fn:: max_tech_level(&self) -> krpc::Result<i32>
+
+      The highest tech level the antenna can be set to.
+
+      :Property: Read-only, cannot be set
+   
+      :Requires: |mod RealAntennas|
+
+   .. rust:fn:: band(&self) -> krpc::Result<String>
+
+      The name of the radio frequency band the antenna uses, e.g. ``"S"``.
+
+      :Property: Read-only, cannot be set
+   
+      :Requires: |mod RealAntennas|
+
+   .. rust:fn:: frequency(&self) -> krpc::Result<f64>
+
+      The frequency of the antenna's band, in Hz.
+
+      :Property: Read-only, cannot be set
+   
+      :Requires: |mod RealAntennas|
+
+   .. rust:fn:: data_rate(&self) -> krpc::Result<f64>
+
+      The highest data rate the antenna supports, in bits per second.
+
+      :Property: Read-only, cannot be set
+   
+      :Requires: |mod RealAntennas|
+
+   .. rust:fn:: beamwidth(&self) -> krpc::Result<f64>
+
+      The half-power beamwidth of the antenna, in degrees.
+
+      :Property: Read-only, cannot be set
+   
+      :Requires: |mod RealAntennas|
+
+   .. rust:fn:: idle_power_draw(&self) -> krpc::Result<f64>
+
+      The power the antenna draws while idle, in watts.
+
+      :Property: Read-only, cannot be set
+   
+      :Requires: |mod RealAntennas|
+
+   .. rust:fn:: active_power_draw(&self) -> krpc::Result<f64>
+
+      The power the antenna draws while transmitting, in watts. This includes
+      :rust:fn:`~krpc::space_center::Antenna::idle_power_draw`.
+
+      :Property: Read-only, cannot be set
+   
+      :Requires: |mod RealAntennas|
+
+   .. rust:fn:: enabled(&self) -> krpc::Result<bool>
+              set_enabled(&self, value: bool) -> krpc::Result<()>
+
+      Returns whether the antenna is enabled, and sets it in the editor. Throws an
+      exception if set in flight.
+
+      :Property: Can be read or written
+   
+      :Requires: |mod RealAntennas|
+
+      .. note::
+
+         A disabled antenna does not communicate and draws no power.
+
+   .. rust:fn:: disable_permanently(&self) -> krpc::Result<()>
+
+      Disable the antenna for the rest of the flight. It then draws no power.
+
+      :Game Scenes: Flight
+
+      :Requires: |mod RealAntennas|
+
+   .. rust:fn:: can_target(&self) -> krpc::Result<bool>
+
+      Whether the antenna can be pointed at a target. Omnidirectional antennas
+      cannot.
+
+      :Property: Read-only, cannot be set
+   
+      :Requires: |mod RealAntennas|
+
+   .. rust:fn:: target_mode(&self) -> krpc::Result<AntennaTargetMode>
+
+      The kind of target the antenna points at.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+      :Requires: |mod RealAntennas|
+
+   .. rust:fn:: target_vessel(&self) -> krpc::Result<Option<Vessel>>
+              set_target_vessel(&self, value: Option<&Vessel>) -> krpc::Result<()>
+
+      Returns the vessel the antenna points at, and sets the vessel to point at.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+      :Requires: |mod RealAntennas|
+
+   .. rust:fn:: target_body(&self) -> krpc::Result<Option<CelestialBody>>
+              set_target_body(&self, value: Option<&CelestialBody>) -> krpc::Result<()>
+
+      Returns the body the antenna points at, and sets the body to point at the center of.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+      :Requires: |mod RealAntennas|
+
+      .. note::
+
+         Also the body of a position the antenna points at, or ``None`` if it points at
+         neither. Throws an exception if set to ``None``, or if the antenna cannot be pointed
+         (see :rust:fn:`~krpc::space_center::Antenna::can_target`).
+
+   .. rust:fn:: target_direction(&self, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      The direction the antenna points in, in the given reference frame. Throws an
+      exception if the antenna has no target (see :rust:fn:`~krpc::space_center::Antenna::target_mode`).
+
+      :param reference_frame: The reference frame that the returned direction is in.
+      :returns: The direction as a unit vector.
+      :Game Scenes: Flight
+
+      :Requires: |mod RealAntennas|
+
+   .. rust:fn:: set_target_position(&self, body: &CelestialBody, latitude: f64, longitude: f64, altitude: f64) -> krpc::Result<()>
+
+      Point the antenna at a position on or above a body.
+
+      :param body: The body.
+      :param latitude: The latitude, in degrees.
+      :param longitude: The longitude, in degrees.
+      :param altitude: The altitude above sea level, in meters.
+      :Game Scenes: Flight
+
+      :Requires: |mod RealAntennas|
+
+      .. note::
+
+         Throws an exception if the antenna cannot be pointed (see :rust:fn:`~krpc::space_center::Antenna::can_target`).
+
+   .. rust:fn:: set_target_azimuth_elevation(&self, azimuth: f64, elevation: f64) -> krpc::Result<()>
+
+      Point the antenna in a direction relative to the vessel's position on the surface.
+
+      :param azimuth: The azimuth, in degrees clockwise from north, from 0 to 360.
+      :param elevation: The elevation above the horizon, in degrees, from -90 to 90.
+      :Game Scenes: Flight
+
+      :Requires: |mod RealAntennas|
+
+      .. note::
+
+         Throws an exception if the antenna cannot be pointed (see :rust:fn:`~krpc::space_center::Antenna::can_target`).
+
+   .. rust:fn:: set_target_orbit_relative(&self, deflection: f64, elevation: f64) -> krpc::Result<()>
+
+      Point the antenna in a direction relative to the vessel's orbital velocity.
+
+      :param deflection: The angle from the orbital velocity in the orbital plane, in degrees, from -180 to 180.
+      :param elevation: The angle out of the orbital plane, in degrees, from -90 to 90.
+      :Game Scenes: Flight
+
+      :Requires: |mod RealAntennas|
+
+      .. note::
+
+         Throws an exception if the antenna cannot be pointed (see :rust:fn:`~krpc::space_center::Antenna::can_target`).
+
+
+
+
+.. rust:enum:: AntennaTargetMode
+
+   The kind of target a RealAntennas antenna points at. See :rust:fn:`~krpc::space_center::Antenna::target_mode`.
+
+
+   .. rust:variant:: None
+
+      The antenna has no target. Omnidirectional antennas have none.
+
+
+   .. rust:variant:: Vessel
+
+      A vessel. See :rust:fn:`~krpc::space_center::Antenna::target_vessel`.
+
+
+   .. rust:variant:: Body
+
+      The center of a body. See :rust:fn:`~krpc::space_center::Antenna::target_body`.
+
+
+   .. rust:variant:: Position
+
+      A position on or above a body. See :rust:fn:`~krpc::space_center::Antenna::set_target_position`.
+
+
+   .. rust:variant:: AzimuthElevation
+
+      An azimuth and elevation from the vessel's position. See
+      :rust:fn:`~krpc::space_center::Antenna::set_target_azimuth_elevation`.
+
+
+   .. rust:variant:: OrbitRelative
+
+      A direction relative to the vessel's orbital velocity. See
+      :rust:fn:`~krpc::space_center::Antenna::set_target_orbit_relative`.
+
+
+
+Cargo Bay
+^^^^^^^^^
+
+
+.. rust:struct:: CargoBay
+
+   A cargo bay. Obtained by calling :rust:fn:`~krpc::space_center::Part::cargo_bay`.
+
+   .. rust:fn:: part(&self) -> krpc::Result<Part>
+
+      The part object for this cargo bay.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: state(&self) -> krpc::Result<DeployableState>
+
+      The state of the cargo bay.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         This describes where the bay's doors are, which is not the same as whether the parts
+         inside are sheltered: a bay whose open end has nothing attached to it never shelters
+         anything, however tightly shut it is. Use :rust:fn:`~krpc::space_center::Part::shielded` for that.
+
+         A cargo bay is never :rust:variant:`~krpc::space_center::DeployableState::Broken`, as the game
+         does not track damage for them.
+
+   .. rust:fn:: open(&self) -> krpc::Result<bool>
+              set_open(&self, value: bool) -> krpc::Result<()>
+
+      Whether the cargo bay is open.
+
+      :Property: Can be read or written
+   
+
+
+
+Control Surface
+^^^^^^^^^^^^^^^
+
+
+.. rust:struct:: ControlSurface
+
+   An aerodynamic control surface. Obtained by calling :rust:fn:`~krpc::space_center::Part::control_surface`.
+
+   .. rust:fn:: part(&self) -> krpc::Result<Part>
+
+      The part object for this control surface.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: pitch_enabled(&self) -> krpc::Result<bool>
+              set_pitch_enabled(&self, value: bool) -> krpc::Result<()>
+
+      Whether the control surface has pitch control enabled.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: yaw_enabled(&self) -> krpc::Result<bool>
+              set_yaw_enabled(&self, value: bool) -> krpc::Result<()>
+
+      Whether the control surface has yaw control enabled.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: roll_enabled(&self) -> krpc::Result<bool>
+              set_roll_enabled(&self, value: bool) -> krpc::Result<()>
+
+      Whether the control surface has roll control enabled.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: authority_limiter(&self) -> krpc::Result<f32>
+              set_authority_limiter(&self, value: f32) -> krpc::Result<()>
+
+      The authority limiter for the control surface, which controls how far the
+      control surface will move.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: inverted(&self) -> krpc::Result<bool>
+              set_inverted(&self, value: bool) -> krpc::Result<()>
+
+      Whether the control surface movement is inverted.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: deployed(&self) -> krpc::Result<bool>
+              set_deployed(&self, value: bool) -> krpc::Result<()>
+
+      Whether the control surface has been fully deployed. Throws an exception if set
+      while :rust:fn:`~krpc::space_center::ControlSurface::deflection_override` is enabled, which holds the surface deployed.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: deploy_angle(&self) -> krpc::Result<f32>
+              set_deploy_angle(&self, value: f32) -> krpc::Result<()>
+
+      The deploy angle of the control surface, in degrees.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         Applied when :rust:fn:`~krpc::space_center::ControlSurface::deployed` is true, and clamped to the range given by
+         :rust:fn:`~krpc::space_center::ControlSurface::min_deploy_angle` and :rust:fn:`~krpc::space_center::ControlSurface::max_deploy_angle`. While
+         :rust:fn:`~krpc::space_center::ControlSurface::deflection_override` is enabled, :rust:fn:`~krpc::space_center::ControlSurface::deflection` drives the
+         angle. A value set here takes effect when the override is released.
+
+   .. rust:fn:: min_deploy_angle(&self) -> krpc::Result<f32>
+
+      The minimum :rust:fn:`~krpc::space_center::ControlSurface::deploy_angle` of the control surface, in degrees.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: max_deploy_angle(&self) -> krpc::Result<f32>
+
+      The maximum :rust:fn:`~krpc::space_center::ControlSurface::deploy_angle` of the control surface, in degrees.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: deflection_override(&self) -> krpc::Result<bool>
+              set_deflection_override(&self, value: bool) -> krpc::Result<()>
+
+      Whether the control surface deflection is being set directly, bypassing the vessel's
+      normal flight control. When enabled, the surface holds the deflection set by
+      :rust:fn:`~krpc::space_center::ControlSurface::deflection` instead of responding to pitch, yaw and roll control inputs.
+      The prior state is restored when the override is released, when the
+      controlling client disconnects, or when the vessel changes.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: deflection(&self) -> krpc::Result<f32>
+              set_deflection(&self, value: f32) -> krpc::Result<()>
+
+      The deflection command applied when :rust:fn:`~krpc::space_center::ControlSurface::deflection_override` is enabled, as a
+      value between -1 and 1, mapped onto the surface's deploy angle range.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: deflection_angle(&self) -> krpc::Result<f32>
+
+      The current angle of the control surface from its neutral position, in degrees.
+      Includes the :rust:fn:`~krpc::space_center::ControlSurface::deploy_angle` while the surface is deployed.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: control_range(&self) -> krpc::Result<f32>
+
+      The angle the control surface deflects by for a full control input, in degrees,
+      before the :rust:fn:`~krpc::space_center::ControlSurface::authority_limiter` is applied.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: actuator_speed(&self) -> krpc::Result<f32>
+
+      The rate the control surface deflects at, in degrees per second.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: surface_area(&self) -> krpc::Result<f32>
+
+      Surface area of the control surface in :math:`\mathrm{m^{2}}`.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: available_torque(&self) -> krpc::Result<AxisRange>
+
+      The available torque, in :math:`\mathrm{N \cdot m}`, that can be produced by this control surface,
+      in the positive and negative pitch, roll and yaw axes of the vessel. These axes
+      correspond to the coordinate axes of the :rust:fn:`~krpc::space_center::Vessel::reference_frame`.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+
+
+Decoupler
+^^^^^^^^^
+
+
+.. rust:struct:: Decoupler
+
+   A decoupler. Obtained by calling :rust:fn:`~krpc::space_center::Part::decoupler`
+
+   .. rust:fn:: part(&self) -> krpc::Result<Part>
+
+      The part object for this decoupler.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: decouple(&self) -> krpc::Result<Vessel>
+
+      Fires the decoupler. Returns the new vessel created when the decoupler fires.
+      Throws an exception if the decoupler has already fired.
+
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         When called, the active vessel may change. It is therefore possible that,
+         after calling this function, the object(s) returned by previous call(s) to
+         :rust:fn:`~krpc::space_center::SpaceCenter::active_vessel` no longer refer to the active vessel.
+
+   .. rust:fn:: decoupled(&self) -> krpc::Result<bool>
+
+      Whether the decoupler has fired.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: staged(&self) -> krpc::Result<bool>
+
+      Whether the decoupler is enabled in the staging sequence.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: impulse(&self) -> krpc::Result<f32>
+
+      The impulse that the decoupler imparts when it is fired, in :math:`\mathrm{N \cdot s}`.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: is_omni_decoupler(&self) -> krpc::Result<bool>
+
+      Whether the decoupler is an omni-decoupler (e.g. stack separator)
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: attached_part(&self) -> krpc::Result<Option<Part>>
+
+      The part attached to this decoupler's explosive node.
+
+      :Property: Read-only, cannot be set
+   
+
+
+
+Deployable Part
+^^^^^^^^^^^^^^^
+
+
+.. rust:struct:: DeployablePart
+
+   The base class of antennas, landing legs, radiators, solar panels and wheels.
+
+   | Derived classes: :rust:struct:`~krpc::space_center::Antenna`, :rust:struct:`~krpc::space_center::Radiator`, :rust:struct:`~krpc::space_center::SolarPanel`, :rust:struct:`~krpc::space_center::Undercarriage`
+
+   .. rust:fn:: part(&self) -> krpc::Result<Part>
+
+      The part object for this deployable part.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: state(&self) -> krpc::Result<DeployableState>
+
+      The current state of the part.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         A part that is not deployable is :rust:variant:`~krpc::space_center::DeployableState::Deployed` unless it is
+         broken.
+
+   .. rust:fn:: deployable(&self) -> krpc::Result<bool>
+
+      Whether the part is deployable.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: deployed(&self) -> krpc::Result<bool>
+              set_deployed(&self, value: bool) -> krpc::Result<()>
+
+      Whether the part is fully deployed.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         A part that is not deployable is deployed unless it is broken.
+         Throws :rust:struct:`~krpc::krpc::InvalidOperationError` if set on a part that is not deployable.
+
+
+
+Deployable State
+^^^^^^^^^^^^^^^^
+
+The deployment state shared by antennas, cargo bays, landing legs, radiators,
+resource harvesters, solar panels and wheels.
+
+
+.. rust:enum:: DeployableState
+
+   The state of a deployable part.
+   :rust:fn:`~krpc::space_center::DeployablePart::state`, :rust:fn:`~krpc::space_center::CargoBay::state`,
+   :rust:fn:`~krpc::space_center::ResourceHarvester::state`
+
+
+   .. rust:variant:: Deployed
+
+      The part is fully deployed. A cargo bay in this state is fully open.
+      Parts that cannot be retracted, such as fixed radiators, solar panels,
+      antennas, landing legs and wheels, are always in this state.
+
+
+   .. rust:variant:: Retracted
+
+      The part is fully retracted. A cargo bay in this state is closed and locked.
+
+
+   .. rust:variant:: Deploying
+
+      The part is being deployed. A cargo bay in this state is opening.
+
+
+   .. rust:variant:: Retracting
+
+      The part is being retracted. A cargo bay in this state is closing.
+
+
+   .. rust:variant:: Broken
+
+      The part is broken. Cargo bays and resource harvesters never report
+      this state, as the game does not track damage for them.
+
+
+
+Docking Port
+^^^^^^^^^^^^
+
+
+.. rust:struct:: DockingPort
+
+   A docking port. Obtained by calling :rust:fn:`~krpc::space_center::Part::docking_port`
+
+   .. rust:fn:: part(&self) -> krpc::Result<Part>
+
+      The part object for this docking port.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: state(&self) -> krpc::Result<DockingPortState>
+
+      The current state of the docking port.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: docked_part(&self) -> krpc::Result<Option<Part>>
+
+      The part that this docking port is docked to. Returns ``None`` if this
+      docking port is not docked to anything.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: undock(&self) -> krpc::Result<Vessel>
+
+      Undocks the docking port and returns the new :rust:struct:`~krpc::space_center::Vessel` that is created.
+      This method can be called for either docking port in a docked pair.
+      Throws an exception if the docking port is not docked to anything.
+
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         When called, the active vessel may change. It is therefore possible that,
+         after calling this function, the object(s) returned by previous call(s) to
+         :rust:fn:`~krpc::space_center::SpaceCenter::active_vessel` no longer refer to the active vessel.
+
+   .. rust:fn:: reengage_distance(&self) -> krpc::Result<f32>
+
+      The distance a docking port must move away when it undocks before it
+      becomes ready to dock with another port, in meters.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: has_shield(&self) -> krpc::Result<bool>
+
+      Whether the docking port has a shield.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: shielded(&self) -> krpc::Result<bool>
+              set_shielded(&self, value: bool) -> krpc::Result<()>
+
+      The state of the docking ports shield, if it has one.
+
+      Returns ``true`` if the docking port has a shield, and the shield is
+      closed. Otherwise returns ``false``. When set to ``true``, the shield is
+      closed, and when set to ``false`` the shield is opened. If the docking
+      port does not have a shield, setting this attribute has no effect.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: can_rotate(&self) -> krpc::Result<bool>
+
+      Whether the docking port can be commanded to rotate while docked.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: maximum_rotation(&self) -> krpc::Result<f32>
+
+      Maximum rotation angle in degrees.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: minimum_rotation(&self) -> krpc::Result<f32>
+
+      Minimum rotation angle in degrees.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: rotation_target(&self) -> krpc::Result<f32>
+              set_rotation_target(&self, value: f32) -> krpc::Result<()>
+
+      Rotation target angle in degrees.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: rotation_locked(&self) -> krpc::Result<bool>
+              set_rotation_locked(&self, value: bool) -> krpc::Result<()>
+
+      Lock rotation. When locked, allows auto-strut to work across the joint.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: position(&self, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      The position of the docking port, in the given reference frame.
+
+      :param reference_frame: The reference frame that the returned position vector is in.
+      :returns: The position as a vector.
+   
+
+   .. rust:fn:: direction(&self, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      The direction that docking port points in, in the given reference frame.
+
+      :param reference_frame: The reference frame that the returned direction is in.
+      :returns: The direction as a unit vector.
+   
+
+   .. rust:fn:: rotation(&self, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 4]>
+
+      The rotation of the docking port, in the given reference frame.
+
+      :param reference_frame: The reference frame that the returned rotation is in.
+      :returns: The rotation as a quaternion of the form ``(x, y, z, w)``.
+   
+
+   .. rust:fn:: reference_frame(&self) -> krpc::Result<ReferenceFrame>
+
+      The reference frame that is fixed relative to this docking port, and
+      oriented with the port.
+
+      * The origin is at the position of the docking port.
+      * The axes rotate with the docking port.
+      * The x-axis points out to the right side of the docking port.
+      * The y-axis points in the direction the docking port is facing.
+      * The z-axis points out of the bottom off the docking port.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         This reference frame is not necessarily equivalent to the reference frame
+         for the part, returned by :rust:fn:`~krpc::space_center::Part::reference_frame`.
+
+      .. figure:: /images/reference-frames/docking-port.png
+         :align: center
+
+         Docking port reference frame origin and axes
+
+      .. figure:: /images/reference-frames/docking-port-inline.png
+         :align: center
+
+         Inline docking port reference frame origin and axes
+
+
+
+.. rust:enum:: DockingPortState
+
+   The state of a docking port. See :rust:fn:`~krpc::space_center::DockingPort::state`.
+
+
+   .. rust:variant:: Ready
+
+      The docking port is ready to dock to another docking port.
+
+
+   .. rust:variant:: Docked
+
+      The docking port is docked to another docking port, or docked to
+      another part (from the VAB/SPH).
+
+
+   .. rust:variant:: Docking
+
+      The docking port is very close to another docking port,
+      but has not docked. It is using magnetic force to acquire a solid dock.
+
+
+   .. rust:variant:: Undocking
+
+      The docking port has just been undocked from another docking port,
+      and is disabled until it moves away by a sufficient distance
+      (:rust:fn:`~krpc::space_center::DockingPort::reengage_distance`).
+
+
+   .. rust:variant:: Shielded
+
+      The docking port has a shield, and the shield is closed.
+
+
+   .. rust:variant:: Moving
+
+      The docking ports shield is currently opening/closing.
+
+
+
+Engine
+^^^^^^
+
+
+.. rust:struct:: Engine
+
+   An engine, including ones of various types.
+   For example liquid fuelled gimballed engines, solid rocket boosters and jet engines.
+   Obtained by calling :rust:fn:`~krpc::space_center::Part::engine`.
+
+   .. note::
+
+      For RCS thrusters :rust:fn:`~krpc::space_center::Part::rcs`.
+
+   .. rust:fn:: part(&self) -> krpc::Result<Part>
+
+      The part object for this engine.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: active(&self) -> krpc::Result<bool>
+              set_active(&self, value: bool) -> krpc::Result<()>
+
+      Whether the engine is active. Setting this attribute may have no effect,
+      depending on :rust:fn:`~krpc::space_center::Engine::can_shutdown` and :rust:fn:`~krpc::space_center::Engine::can_restart`.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: thrust(&self) -> krpc::Result<f32>
+
+      The current amount of thrust being produced by the engine, in Newtons.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: available_thrust(&self) -> krpc::Result<f32>
+
+      The amount of thrust, in Newtons, that would be produced by the engine
+      when activated and with its throttle set to 100%.
+      Returns zero if the engine does not have any fuel.
+      Takes the engine's current :rust:fn:`~krpc::space_center::Engine::thrust_limit` and atmospheric conditions
+      into account.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: available_thrust_at(&self, pressure: f64) -> krpc::Result<f32>
+
+      The amount of thrust, in Newtons, that would be produced by the engine
+      when activated and with its throttle set to 100%.
+      Returns zero if the engine does not have any fuel.
+      Takes the given pressure into account.
+
+      :param pressure: Atmospheric pressure in atmospheres
+      :Game Scenes: Flight
+
+   .. rust:fn:: max_thrust(&self) -> krpc::Result<f32>
+
+      The amount of thrust, in Newtons, that would be produced by the engine
+      when activated and fueled, with its throttle and throttle limiter set to 100%.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: max_thrust_at(&self, pressure: f64) -> krpc::Result<f32>
+
+      The amount of thrust, in Newtons, that would be produced by the engine
+      when activated and fueled, with its throttle and throttle limiter set to 100%.
+      Takes the given pressure into account.
+
+      :param pressure: Atmospheric pressure in atmospheres
+   
+
+      .. note::
+
+         In the editor, an air-breathing engine has no air flow, and its thrust is close to zero.
+
+   .. rust:fn:: max_vacuum_thrust(&self) -> krpc::Result<f32>
+
+      The maximum amount of thrust that can be produced by the engine in a
+      vacuum, in Newtons. This is the amount of thrust produced by the engine
+      when activated, :rust:fn:`~krpc::space_center::Engine::thrust_limit` is set to 100%, the main
+      vessel's throttle is set to 100% and the engine is in a vacuum.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: thrust_limit(&self) -> krpc::Result<f32>
+              set_thrust_limit(&self, value: f32) -> krpc::Result<()>
+
+      The thrust limiter of the engine. A value between 0 and 1. Setting this
+      attribute may have no effect, for example the thrust limit for a solid
+      rocket booster cannot be changed in flight.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: thrusters(&self) -> krpc::Result<Vec<Thruster>>
+
+      The components of the engine that generate thrust.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         For example, this corresponds to the rocket nozzel on a solid rocket booster,
+         or the individual nozzels on a RAPIER engine.
+         The overall thrust produced by the engine, as reported by :rust:fn:`~krpc::space_center::Engine::available_thrust`,
+         :rust:fn:`~krpc::space_center::Engine::max_thrust` and others, is the sum of the thrust generated by each thruster.
+
+   .. rust:fn:: specific_impulse(&self) -> krpc::Result<f32>
+
+      The current specific impulse of the engine, in seconds. Returns zero
+      if the engine is not active.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: specific_impulse_at(&self, pressure: f64) -> krpc::Result<f32>
+
+      The specific impulse of the engine under the given pressure, in seconds. Returns zero
+      if the engine is not active.
+
+      :param pressure: Atmospheric pressure in atmospheres
+   
+
+   .. rust:fn:: vacuum_specific_impulse(&self) -> krpc::Result<f32>
+
+      The vacuum specific impulse of the engine, in seconds.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: kerbin_sea_level_specific_impulse(&self) -> krpc::Result<f32>
+
+      The specific impulse of the engine at sea level on Kerbin, in seconds.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: propellant_names(&self) -> krpc::Result<Vec<String>>
+
+      The names of the propellants that the engine consumes.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: propellant_ratios(&self) -> krpc::Result<HashMap<String, f32>>
+
+      The ratio of resources that the engine consumes. A dictionary mapping resource names
+      to the ratio at which they are consumed by the engine.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         For example, if the ratios are 0.6 for LiquidFuel and 0.4 for Oxidizer, then for every
+         0.6 units of LiquidFuel that the engine burns, it will burn 0.4 units of Oxidizer.
+
+   .. rust:fn:: propellants(&self) -> krpc::Result<Vec<Propellant>>
+
+      The propellants that the engine consumes.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: has_fuel(&self) -> krpc::Result<bool>
+
+      Whether the engine has any fuel available.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: flameout(&self) -> krpc::Result<bool>
+
+      Whether the engine has flamed out - it is active but has run out of
+      propellant, so it is producing no thrust. This is the signal a client
+      can use to decide when to activate the next stage. Note that on a
+      vessel with drop tanks or asparagus staging some engines can flame out
+      while others keep burning.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: throttle(&self) -> krpc::Result<f32>
+              set_throttle(&self, value: f32) -> krpc::Result<()>
+
+      The current throttle setting for the engine. A value between 0 and 1.
+      This is not necessarily the same as the vessel's main throttle
+      setting, as some engines take time to adjust their throttle
+      (such as jet engines), or independent throttle may be enabled.
+
+      When the engine's independent throttle is enabled
+      (see :rust:fn:`~krpc::space_center::Engine::independent_throttle`), can be used to set the throttle percentage.
+
+      :Property: Can be read or written
+      :Game Scenes: getter: Flight; setter: All
+
+   .. rust:fn:: throttle_locked(&self) -> krpc::Result<bool>
+
+      Whether the :rust:fn:`~krpc::space_center::Control::throttle` affects the engine. For example,
+      this is ``true`` for liquid fueled rockets, and ``false`` for solid rocket
+      boosters.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: independent_throttle(&self) -> krpc::Result<bool>
+              set_independent_throttle(&self, value: bool) -> krpc::Result<()>
+
+      Whether the independent throttle is enabled for the engine.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: can_restart(&self) -> krpc::Result<bool>
+
+      Whether the engine can be restarted once shutdown. If the engine cannot be shutdown,
+      returns ``false``. For example, this is ``true`` for liquid fueled rockets
+      and ``false`` for solid rocket boosters.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: can_shutdown(&self) -> krpc::Result<bool>
+
+      Whether the engine can be shutdown once activated. For example, this is
+      ``true`` for liquid fueled rockets and ``false`` for solid rocket boosters.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: has_modes(&self) -> krpc::Result<bool>
+
+      Whether the engine has multiple modes of operation.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: mode(&self) -> krpc::Result<String>
+              set_mode(&self, value: &str) -> krpc::Result<()>
+
+      The name of the current engine mode.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: modes(&self) -> krpc::Result<HashMap<String, Engine>>
+
+      The available modes for the engine.
+      A dictionary mapping mode names to :rust:struct:`~krpc::space_center::Engine` objects.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: toggle_mode(&self) -> krpc::Result<()>
+
+      Toggle the current engine mode.
+
+   
+
+   .. rust:fn:: auto_mode_switch(&self) -> krpc::Result<bool>
+              set_auto_mode_switch(&self, value: bool) -> krpc::Result<()>
+
+      Whether the engine will automatically switch modes.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: gimballed(&self) -> krpc::Result<bool>
+
+      Whether the engine is gimballed.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: gimbal_range(&self) -> krpc::Result<f32>
+
+      The range over which the gimbal can move, in degrees.
+      Returns 0 if the engine is not gimballed.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: gimbal_locked(&self) -> krpc::Result<bool>
+              set_gimbal_locked(&self, value: bool) -> krpc::Result<()>
+
+      Whether the engines gimbal is locked in place. Setting this attribute has
+      no effect if the engine is not gimballed.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: gimbal_limit(&self) -> krpc::Result<f32>
+              set_gimbal_limit(&self, value: f32) -> krpc::Result<()>
+
+      The gimbal limiter of the engine. A value between 0 and 1.
+      Returns 0 if the gimbal is locked.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: gimbal_response_speed_enabled(&self) -> krpc::Result<bool>
+
+      Whether the gimbal moves toward its commanded deflection at
+      :rust:fn:`~krpc::space_center::Engine::gimbal_response_speed`. When ``false``, the gimbal reaches its
+      commanded deflection in one physics tick.
+      Throws an exception if the engine is not gimballed.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: gimbal_response_speed(&self) -> krpc::Result<f32>
+
+      The response speed of the gimbal, in :math:`\mathrm{s^{-1}}`.
+      Throws an exception if the engine is not gimballed.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         Each physics tick of length :math:`\Delta t`, the gimbal moves a fraction
+         :math:`v \Delta t` of the way from its deflection to the commanded deflection,
+         where :math:`v` is the response speed. The fraction is at most 1, so at high
+         physics warp the gimbal can reach its commanded deflection in one tick. This lag
+         only applies when :rust:fn:`~krpc::space_center::Engine::gimbal_response_speed_enabled` is ``true``.
+
+   .. rust:fn:: gimbal_pitch_enabled(&self) -> krpc::Result<bool>
+              set_gimbal_pitch_enabled(&self, value: bool) -> krpc::Result<()>
+
+      Whether the gimbal responds to pitch control input.
+      Throws an exception if the engine is not gimballed.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: gimbal_yaw_enabled(&self) -> krpc::Result<bool>
+              set_gimbal_yaw_enabled(&self, value: bool) -> krpc::Result<()>
+
+      Whether the gimbal responds to yaw control input.
+      Throws an exception if the engine is not gimballed.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: gimbal_roll_enabled(&self) -> krpc::Result<bool>
+              set_gimbal_roll_enabled(&self, value: bool) -> krpc::Result<()>
+
+      Whether the gimbal responds to roll control input.
+      Throws an exception if the engine is not gimballed.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: gimbal_override(&self) -> krpc::Result<bool>
+              set_gimbal_override(&self, value: bool) -> krpc::Result<()>
+
+      Whether the gimbal is being controlled directly, bypassing the vessel's normal
+      flight controls. When enabled, the gimbal deflection is set by
+      :rust:fn:`~krpc::space_center::Engine::gimbal_actuation` instead of the normal control inputs.
+      The override is automatically released if the controlling client disconnects or the
+      vessel changes. Has no effect if the engine is not gimballed.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: gimbal_actuation(&self) -> krpc::Result<[f64; 3]>
+              set_gimbal_actuation(&self, value: [f64; 3]) -> krpc::Result<()>
+
+      The gimbal actuation command applied when :rust:fn:`~krpc::space_center::Engine::gimbal_override` is enabled, in
+      the pitch, roll and yaw axes. Each component is a normalized control input between -1
+      and 1. The physical deflection is scaled by :rust:fn:`~krpc::space_center::Engine::gimbal_range`
+      and :rust:fn:`~krpc::space_center::Engine::gimbal_limit`. When the gimbal is not being overridden,
+      returns the current actuation.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The gimbal ignores the component for an axis it is disabled for, such as pitch when
+         :rust:fn:`~krpc::space_center::Engine::gimbal_pitch_enabled` is ``false``.
+
+   .. rust:fn:: available_torque(&self) -> krpc::Result<AxisRange>
+
+      The available torque, in :math:`\mathrm{N \cdot m}`, that can be produced by this engine,
+      in the positive and negative pitch, roll and yaw axes of the vessel. These axes
+      correspond to the coordinate axes of the :rust:fn:`~krpc::space_center::Vessel::reference_frame`.
+      Returns zero if the engine is inactive, or not gimballed.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The torque is zero about an axis the gimbal is disabled for, such as pitch when
+         :rust:fn:`~krpc::space_center::Engine::gimbal_pitch_enabled` is ``false``.
+
+   .. rust:fn:: can_reverse_thrust(&self) -> krpc::Result<bool>
+
+      Whether the engine has a recognized thrust reverser. This is ``true`` for
+      stock engines with a thrust reverser (such as the J-33 "Wheesley" and
+      J-90 "Goliath" turbofan engines) and for supported mod engines. It is
+      ``false`` for engines whose reverser is not recognized, as KSP provides no
+      standard way to detect one.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         Recognizes the thrust reversers of Firespitter and KerbalActuators.
+
+   .. rust:fn:: thrust_reversed(&self) -> krpc::Result<bool>
+              set_thrust_reversed(&self, value: bool) -> krpc::Result<()>
+
+      Whether the engine's thrust reverser is engaged, reversing the
+      direction of thrust. While the reverser is still moving, this reports
+      the state it is moving to, so a read immediately after a set returns
+      the value that was set and setting the same value again has no effect.
+      Throws an exception if the engine does not have a thrust reverser
+      (see :rust:fn:`~krpc::space_center::Engine::can_reverse_thrust`).
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: toggle_thrust_reversal(&self) -> krpc::Result<()>
+
+      Toggle the engine's thrust reverser. Throws an exception if the engine
+      does not have a thrust reverser (see :rust:fn:`~krpc::space_center::Engine::can_reverse_thrust`).
+
+   
+
+   .. rust:fn:: has_real_fuels(&self) -> krpc::Result<bool>
+
+      Whether the engine is managed by RealFuels.
+      The remaining properties in this section are only available when it is.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: ignitions(&self) -> krpc::Result<i32>
+
+      The number of times the engine can still be ignited, or -1 if it can be ignited an
+      unlimited number of times. Throws an exception if the engine is not managed by
+      RealFuels (see :rust:fn:`~krpc::space_center::Engine::has_real_fuels`).
+
+      :Property: Read-only, cannot be set
+   
+      :Requires: |mod RealFuels|
+
+   .. rust:fn:: ignition_resources(&self) -> krpc::Result<HashMap<String, f64>>
+
+      The resources the engine consumes each time it ignites, keyed by resource name, with
+      the amount of each that is required. The engine uses up an ignition and fails to
+      light if they are not available. Throws an exception if the engine is not managed by
+      RealFuels (see :rust:fn:`~krpc::space_center::Engine::has_real_fuels`).
+
+      :Property: Read-only, cannot be set
+   
+      :Requires: |mod RealFuels|
+
+   .. rust:fn:: has_ullage(&self) -> krpc::Result<bool>
+
+      Whether the engine's propellant is subject to ullage, so that it must be settled
+      before the engine will run reliably. Throws an exception if the engine is not
+      managed by RealFuels (see :rust:fn:`~krpc::space_center::Engine::has_real_fuels`).
+
+      :Property: Read-only, cannot be set
+   
+      :Requires: |mod RealFuels|
+
+   .. rust:fn:: propellant_stability(&self) -> krpc::Result<f64>
+
+      How settled the propellant feeding the engine is, from 0 (fully unsettled) to 1
+      (fully settled). Acceleration along the engine's thrust axis settles it, and
+      coasting and rotation unsettle it. Throws an exception if the engine is not managed
+      by RealFuels (see :rust:fn:`~krpc::space_center::Engine::has_real_fuels`).
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+      :Requires: |mod RealFuels|
+
+   .. rust:fn:: propellant_reliability(&self) -> krpc::Result<f64>
+
+      The probability that the propellant feeding the engine behaves normally, from 0 to 1.
+      This is :rust:fn:`~krpc::space_center::Engine::propellant_stability` scaled by the game's ullage difficulty
+      setting, and is the value RealFuels itself tests against when deciding whether the
+      engine runs. Throws an exception if the engine is not managed by RealFuels
+      (see :rust:fn:`~krpc::space_center::Engine::has_real_fuels`).
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+      :Requires: |mod RealFuels|
+
+   .. rust:fn:: pressure_fed(&self) -> krpc::Result<bool>
+
+      Whether the engine is fed by tank pressure rather than by a pump, and so needs to
+      draw from a highly pressurized tank. Throws an exception if the engine is not
+      managed by RealFuels (see :rust:fn:`~krpc::space_center::Engine::has_real_fuels`).
+
+      :Property: Read-only, cannot be set
+   
+      :Requires: |mod RealFuels|
+
+   .. rust:fn:: has_feed_pressure(&self) -> krpc::Result<bool>
+
+      Whether the tanks feeding the engine supply the pressure it needs. Always
+      ``true`` for an engine that is not pressure fed. Throws an exception if the
+      engine is not managed by RealFuels (see :rust:fn:`~krpc::space_center::Engine::has_real_fuels`).
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+      :Requires: |mod RealFuels|
+
+
+
+.. rust:struct:: Propellant
+
+   A propellant for an engine. Obtains by calling :rust:fn:`~krpc::space_center::Engine::propellants`.
+
+   .. rust:fn:: name(&self) -> krpc::Result<String>
+
+      The name of the propellant.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: current_amount(&self) -> krpc::Result<f64>
+
+      The current amount of propellant consumed in the current physics update.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: current_requirement(&self) -> krpc::Result<f64>
+
+      The required amount of propellant for the current physics update.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: total_resource_available(&self) -> krpc::Result<f64>
+
+      The total amount of the underlying resource currently reachable given
+      resource flow rules.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: total_resource_capacity(&self) -> krpc::Result<f64>
+
+      The total vehicle capacity for the underlying propellant resource,
+      restricted by resource flow rules.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: ignore_for_isp(&self) -> krpc::Result<bool>
+
+      If this propellant should be ignored when calculating required mass flow
+      given specific impulse.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: ignore_for_thrust_curve(&self) -> krpc::Result<bool>
+
+      If this propellant should be ignored for thrust curve calculations.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: draw_stack_gauge(&self) -> krpc::Result<bool>
+
+      If this propellant has a stack gauge or not.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: is_deprived(&self) -> krpc::Result<bool>
+
+      If this propellant is deprived.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: ratio(&self) -> krpc::Result<f32>
+
+      The propellant ratio.
+
+      :Property: Read-only, cannot be set
+   
+
+
+
+Experiment
+^^^^^^^^^^
+
+
+.. rust:struct:: Experiment
+
+   Obtained by calling :rust:fn:`~krpc::space_center::Part::experiment`.
+
+   .. note::
+
+      Includes the experiments of DMagic's DMModuleScienceAnimateGeneric.
+
+   .. rust:fn:: part(&self) -> krpc::Result<Part>
+
+      The part object for this experiment.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: name(&self) -> krpc::Result<String>
+
+      Internal name of the experiment, as used in
+      `part cfg files <https://wiki.kerbalspaceprogram.com/wiki/CFG_File_Documentation>`_.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: title(&self) -> krpc::Result<String>
+
+      Title of the experiment, as shown on the in-game UI.
+      Throws an exception if the game has no definition of the experiment, as for the
+      scanning arms of Breaking Ground.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: run(&self) -> krpc::Result<()>
+
+      Run the experiment.
+
+      :Game Scenes: Flight
+
+   .. rust:fn:: transmit(&self) -> krpc::Result<()>
+
+      Transmit all experimental data contained by this part.
+
+      :Game Scenes: Flight
+
+   .. rust:fn:: dump(&self) -> krpc::Result<()>
+
+      Dump the experimental data contained by the experiment.
+
+      :Game Scenes: Flight
+
+   .. rust:fn:: reset(&self) -> krpc::Result<()>
+
+      Reset the experiment.
+
+      :Game Scenes: Flight
+
+   .. rust:fn:: deployed(&self) -> krpc::Result<bool>
+
+      Whether the experiment has been deployed.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: rerunnable(&self) -> krpc::Result<bool>
+
+      Whether the experiment can be re-run.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: inoperable(&self) -> krpc::Result<bool>
+
+      Whether the experiment is inoperable.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: has_data(&self) -> krpc::Result<bool>
+
+      Whether the experiment contains data.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: data(&self) -> krpc::Result<Vec<ScienceData>>
+
+      The data contained in this experiment.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: biome(&self) -> krpc::Result<String>
+
+      The name of the biome the experiment is currently in.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: available(&self) -> krpc::Result<bool>
+
+      Determines if the experiment is available given the current conditions.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: science_subject(&self) -> krpc::Result<Option<ScienceSubject>>
+
+      Containing information on the corresponding specific science result for the current
+      conditions. Returns ``None`` if the experiment is unavailable.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+
+
+.. rust:struct:: ScienceData
+
+   Obtained by calling :rust:fn:`~krpc::space_center::Experiment::data`.
+
+
+   .. rust:field:: data_amount: f32
+
+      Data amount.
+
+   .. rust:field:: science_value: f32
+
+      Science value.
+
+   .. rust:field:: transmit_value: f32
+
+      Transmit value.
+
+
+.. rust:struct:: ScienceSubject
+
+   Obtained by calling :rust:fn:`~krpc::space_center::Experiment::science_subject`.
+
+
+   .. rust:field:: id: String
+
+      The identifier of the subject, e.g. ``crewReport@KerbinSrfLandedLaunchPad``.
+
+   .. rust:field:: title: String
+
+      The title of the subject, as shown in the science archives.
+
+   .. rust:field:: is_complete: bool
+
+      Whether the subject has been fully researched. This is true once the science banked for
+      the subject reaches the science cap. As the banked science (see :rust:field:`~krpc::space_center::ScienceSubject::science`) is
+      only updated after transmission/recovery, this reflects fully mining the subject over
+      repeated experiments, not whether a single run has produced data. To check whether a run
+      has produced data, and how valuable it is, use :rust:fn:`~krpc::space_center::Experiment::has_data` and
+      :rust:field:`~krpc::space_center::ScienceData::transmit_value`.
+
+   .. rust:field:: science: f32
+
+      Amount of science already earned from this subject, not updated until after
+      transmission/recovery.
+
+   .. rust:field:: science_cap: f32
+
+      Total science allowable for this subject.
+
+   .. rust:field:: data_scale: f32
+
+      Multiply science value by this to determine data amount in mits.
+
+   .. rust:field:: subject_value: f32
+
+      Multiplier for specific Celestial Body/Experiment Situation combination.
+
+   .. rust:field:: scientific_value: f32
+
+      Diminishing value multiplier for decreasing the science value returned from repeated
+      experiments.
+
+
+Fairing
+^^^^^^^
+
+
+.. rust:struct:: Fairing
+
+   A fairing. Obtained by calling :rust:fn:`~krpc::space_center::Part::fairing`.
+
+   .. note::
+
+      Includes the fairings of ProceduralFairings.
+
+   .. rust:fn:: part(&self) -> krpc::Result<Part>
+
+      The part object for this fairing.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: jettison(&self) -> krpc::Result<()>
+
+      Jettison the fairing. Has no effect if it has already been jettisoned.
+      Throws an exception if the fairing has no decoupler, as for a ProceduralFairings
+      fairing with its "Fairing Decoupler" option off.
+
+      :Game Scenes: Flight
+
+   .. rust:fn:: jettisoned(&self) -> krpc::Result<bool>
+
+      Whether the fairing has been jettisoned.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+
+
+Intake
+^^^^^^
+
+
+.. rust:struct:: Intake
+
+   An air intake. Obtained by calling :rust:fn:`~krpc::space_center::Part::intake`.
+
+   .. rust:fn:: part(&self) -> krpc::Result<Part>
+
+      The part object for this intake.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: open(&self) -> krpc::Result<bool>
+              set_open(&self, value: bool) -> krpc::Result<()>
+
+      Whether the intake is open.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: speed(&self) -> krpc::Result<f32>
+
+      Speed of the flow into the intake, in :math:`\mathrm{m/s}`.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: flow(&self) -> krpc::Result<f32>
+
+      The rate of flow into the intake, in units of resource per second.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: area(&self) -> krpc::Result<f32>
+
+      The area of the intake's opening, in :math:`\mathrm{m^{2}}`.
+
+      :Property: Read-only, cannot be set
+   
+
+
+
+Leg
+^^^
+
+
+.. rust:struct:: Leg
+
+   A landing leg. Obtained by calling :rust:fn:`~krpc::space_center::Part::leg`.
+
+   | Base class: :rust:struct:`~krpc::space_center::Undercarriage`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::space_center::Undercarriage`: :rust:fn:`grounded <krpc::space_center::Undercarriage::grounded>`, :rust:fn:`has_suspension <krpc::space_center::Undercarriage::has_suspension>`, :rust:fn:`suspension_spring_strength <krpc::space_center::Undercarriage::suspension_spring_strength>`, :rust:fn:`suspension_damper_strength <krpc::space_center::Undercarriage::suspension_damper_strength>`, :rust:fn:`suspension_spring <krpc::space_center::Undercarriage::suspension_spring>`, :rust:fn:`suspension_damper <krpc::space_center::Undercarriage::suspension_damper>`, :rust:fn:`suspension_travel <krpc::space_center::Undercarriage::suspension_travel>`, :rust:fn:`load <krpc::space_center::Undercarriage::load>`, :rust:fn:`contact_position <krpc::space_center::Undercarriage::contact_position>`, :rust:fn:`impact_tolerance <krpc::space_center::Undercarriage::impact_tolerance>`, :rust:fn:`explode_multiplier <krpc::space_center::Undercarriage::explode_multiplier>`
+      * From :rust:struct:`~krpc::space_center::DeployablePart`: :rust:fn:`part <krpc::space_center::DeployablePart::part>`, :rust:fn:`state <krpc::space_center::DeployablePart::state>`, :rust:fn:`deployable <krpc::space_center::DeployablePart::deployable>`, :rust:fn:`deployed <krpc::space_center::DeployablePart::deployed>`, :rust:fn:`set_deployed <krpc::space_center::DeployablePart::set_deployed>`
+
+   .. rust:fn:: is_grounded(&self) -> krpc::Result<bool>
+
+      .. warning:: Deprecated. Use :rust:fn:`~krpc::space_center::Undercarriage::grounded` instead.
+
+      Returns whether the leg is touching the ground.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+
+
+Launch Clamp
+^^^^^^^^^^^^
+
+
+.. rust:struct:: LaunchClamp
+
+   A launch clamp. Obtained by calling :rust:fn:`~krpc::space_center::Part::launch_clamp`.
+
+   .. rust:fn:: part(&self) -> krpc::Result<Part>
+
+      The part object for this launch clamp.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: release(&self) -> krpc::Result<()>
+
+      Releases the docking clamp. Has no effect if the clamp has already been released.
+
+      :Game Scenes: Flight
+
+
+
+Light
+^^^^^
+
+
+.. rust:struct:: Light
+
+   A light. Obtained by calling :rust:fn:`~krpc::space_center::Part::light`.
+
+   .. rust:fn:: part(&self) -> krpc::Result<Part>
+
+      The part object for this light.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: active(&self) -> krpc::Result<bool>
+              set_active(&self, value: bool) -> krpc::Result<()>
+
+      Whether the light is switched on.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: color(&self) -> krpc::Result<krpc::std_lib::ColorRgb>
+              set_color(&self, value: &krpc::std_lib::ColorRgb) -> krpc::Result<()>
+
+      The color of the light.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: blink(&self) -> krpc::Result<bool>
+              set_blink(&self, value: bool) -> krpc::Result<()>
+
+      Whether blinking is enabled.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: blink_rate(&self) -> krpc::Result<f32>
+              set_blink_rate(&self, value: f32) -> krpc::Result<()>
+
+      The blink rate of the light.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: power_usage(&self) -> krpc::Result<f32>
+
+      The current power usage, in units of charge per second.
+
+      :Property: Read-only, cannot be set
+   
+
+
+
+Parachute
+^^^^^^^^^
+
+
+.. rust:struct:: Parachute
+
+   A parachute. Obtained by calling :rust:fn:`~krpc::space_center::Part::parachute`.
+
+   .. note::
+
+      Includes the parachutes of RealChute.
+
+   .. rust:fn:: part(&self) -> krpc::Result<Part>
+
+      The part object for this parachute.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: deploy(&self) -> krpc::Result<()>
+
+      Deploys the parachute. This has no effect if the parachute has already
+      been deployed.
+
+      :Game Scenes: Flight
+
+   .. rust:fn:: deployed(&self) -> krpc::Result<bool>
+
+      Whether the parachute has been deployed.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: arm(&self) -> krpc::Result<()>
+
+      Deploys the parachute. This has no effect if the parachute has already
+      been armed or deployed.
+
+      :Game Scenes: Flight
+
+   .. rust:fn:: armed(&self) -> krpc::Result<bool>
+
+      Whether the parachute has been armed or deployed.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: cut(&self) -> krpc::Result<()>
+
+      Cuts the parachute.
+
+      :Game Scenes: Flight
+
+   .. rust:fn:: state(&self) -> krpc::Result<ParachuteState>
+
+      The current state of the parachute.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: deploy_altitude(&self) -> krpc::Result<f32>
+              set_deploy_altitude(&self, value: f32) -> krpc::Result<()>
+
+      The altitude at which the parachute will full deploy, in meters.
+      Only applicable to stock parachutes.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: deploy_min_pressure(&self) -> krpc::Result<f32>
+              set_deploy_min_pressure(&self, value: f32) -> krpc::Result<()>
+
+      The minimum pressure at which the parachute will semi-deploy, in atmospheres.
+      Only applicable to stock parachutes.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: safe_state(&self) -> krpc::Result<ParachuteSafeState>
+
+      Whether it is currently safe to deploy the parachute, given the vessel's
+      flight conditions. Computed by KSP from the current airspeed, pressure and
+      temperature. Only applicable to stock parachutes.
+      Note that KSP reports :rust:variant:`~krpc::space_center::ParachuteSafeState::Unsafe` for the first
+      second after the vessel unpacks, before its thermal data is valid.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+
+
+.. rust:enum:: ParachuteState
+
+   The state of a parachute. See :rust:fn:`~krpc::space_center::Parachute::state`.
+
+
+   .. rust:variant:: Stowed
+
+      The parachute is safely tucked away inside its housing.
+
+
+   .. rust:variant:: Armed
+
+      The parachute is armed for deployment.
+
+
+   .. rust:variant:: SemiDeployed
+
+      The parachute has been deployed and is providing some drag,
+      but is not fully deployed yet. (Stock parachutes only)
+
+
+   .. rust:variant:: Deployed
+
+      The parachute is fully deployed.
+
+
+   .. rust:variant:: Cut
+
+      The parachute has been cut.
+
+
+
+.. rust:enum:: ParachuteSafeState
+
+   The safety state of deploying a parachute. See :rust:fn:`~krpc::space_center::Parachute::safe_state`.
+
+
+   .. rust:variant:: Safe
+
+      The parachute is safe to deploy.
+
+
+   .. rust:variant:: Risky
+
+      Deploying the parachute is risky, and it may break off.
+
+
+   .. rust:variant:: Unsafe
+
+      The parachute is unsafe to deploy, and will break off.
+
+
+   .. rust:variant:: None
+
+      The safety state is not available, because the vessel is not in an
+      atmosphere or the parachute has already been deployed or cut.
+
+
+
+Radiator
+^^^^^^^^
+
+
+.. rust:struct:: Radiator
+
+   A radiator. Obtained by calling :rust:fn:`~krpc::space_center::Part::radiator`.
+
+   | Base class: :rust:struct:`~krpc::space_center::DeployablePart`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::space_center::DeployablePart`: :rust:fn:`part <krpc::space_center::DeployablePart::part>`, :rust:fn:`state <krpc::space_center::DeployablePart::state>`, :rust:fn:`deployable <krpc::space_center::DeployablePart::deployable>`, :rust:fn:`deployed <krpc::space_center::DeployablePart::deployed>`, :rust:fn:`set_deployed <krpc::space_center::DeployablePart::set_deployed>`
+
+
+
+Resource Converter
+^^^^^^^^^^^^^^^^^^
+
+
+.. rust:struct:: ResourceConverter
+
+   A resource converter. Obtained by calling :rust:fn:`~krpc::space_center::Part::resource_converter`.
+
+   .. rust:fn:: part(&self) -> krpc::Result<Part>
+
+      The part object for this converter.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: count(&self) -> krpc::Result<i32>
+
+      The number of converters in the part.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: name(&self, index: i32) -> krpc::Result<String>
+
+      The name of the specified converter.
+
+      :param index: Index of the converter.
+   
+
+   .. rust:fn:: active(&self, index: i32) -> krpc::Result<bool>
+
+      True if the specified converter is active.
+
+      :param index: Index of the converter.
+      :Game Scenes: Flight
+
+   .. rust:fn:: start(&self, index: i32) -> krpc::Result<()>
+
+      Start the specified converter.
+
+      :param index: Index of the converter.
+      :Game Scenes: Flight
+
+   .. rust:fn:: stop(&self, index: i32) -> krpc::Result<()>
+
+      Stop the specified converter.
+
+      :param index: Index of the converter.
+      :Game Scenes: Flight
+
+   .. rust:fn:: state(&self, index: i32) -> krpc::Result<ResourceConverterState>
+
+      The state of the specified converter.
+
+      :param index: Index of the converter.
+      :Game Scenes: Flight
+
+   .. rust:fn:: status_info(&self, index: i32) -> krpc::Result<String>
+
+      Status information for the specified converter.
+      This is the full status message shown in the in-game UI.
+
+      :param index: Index of the converter.
+      :Game Scenes: Flight
+
+   .. rust:fn:: inputs(&self, index: i32) -> krpc::Result<Vec<String>>
+
+      List of the names of resources consumed by the specified converter.
+
+      :param index: Index of the converter.
+   
+
+   .. rust:fn:: outputs(&self, index: i32) -> krpc::Result<Vec<String>>
+
+      List of the names of resources produced by the specified converter.
+
+      :param index: Index of the converter.
+   
+
+   .. rust:fn:: optimum_core_temperature(&self) -> krpc::Result<f32>
+
+      The core temperature at which the converter will operate with peak efficiency, in Kelvin.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: core_temperature(&self) -> krpc::Result<f32>
+
+      The core temperature of the converter, in Kelvin.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: thermal_efficiency(&self) -> krpc::Result<f32>
+
+      The thermal efficiency of the converter, as a percentage of its maximum.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+
+
+.. rust:enum:: ResourceConverterState
+
+   The state of a resource converter. See :rust:fn:`~krpc::space_center::ResourceConverter::state`.
+
+
+   .. rust:variant:: Running
+
+      Converter is running.
+
+
+   .. rust:variant:: Idle
+
+      Converter is idle.
+
+
+   .. rust:variant:: MissingResource
+
+      Converter is missing a required resource.
+
+
+   .. rust:variant:: StorageFull
+
+      No available storage for output resource.
+
+
+   .. rust:variant:: Capacity
+
+      At preset resource capacity.
+
+
+   .. rust:variant:: Unknown
+
+      Unknown state. Possible with modified resource converters.
+      In this case, check :rust:fn:`~krpc::space_center::ResourceConverter::status_info` for more information.
+
+
+
+Resource Harvester
+^^^^^^^^^^^^^^^^^^
+
+
+.. rust:struct:: ResourceHarvester
+
+   A resource harvester (drill). Obtained by calling :rust:fn:`~krpc::space_center::Part::resource_harvester`.
+
+   .. rust:fn:: part(&self) -> krpc::Result<Part>
+
+      The part object for this harvester.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: state(&self) -> krpc::Result<DeployableState>
+
+      The deployment state of the harvester. Whether it is drilling is
+      reported separately by :rust:fn:`~krpc::space_center::ResourceHarvester::active`.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         A harvester is never :rust:variant:`~krpc::space_center::DeployableState::Broken`, as the game
+         does not track damage for them.
+
+   .. rust:fn:: deployed(&self) -> krpc::Result<bool>
+              set_deployed(&self, value: bool) -> krpc::Result<()>
+
+      Whether the harvester is deployed.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: active(&self) -> krpc::Result<bool>
+              set_active(&self, value: bool) -> krpc::Result<()>
+
+      Whether the harvester is actively drilling.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         A value set while the harvester is deploying is applied when the
+         deploy completes, so it can be set immediately after setting
+         :rust:fn:`~krpc::space_center::ResourceHarvester::deployed` without waiting for the deploy animation.
+         Setting it has no effect while the harvester is retracted or
+         retracting.
+
+   .. rust:fn:: extraction_rate(&self) -> krpc::Result<f32>
+
+      The rate at which the drill is extracting ore, in :math:`\mathrm{units/s}`.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: thermal_efficiency(&self) -> krpc::Result<f32>
+
+      The thermal efficiency of the drill, as a percentage of its maximum.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: core_temperature(&self) -> krpc::Result<f32>
+
+      The core temperature of the drill, in Kelvin.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: optimum_core_temperature(&self) -> krpc::Result<f32>
+
+      The core temperature at which the drill will operate with peak efficiency, in Kelvin.
+
+      :Property: Read-only, cannot be set
+   
+
+
+
+Reaction Wheel
+^^^^^^^^^^^^^^
+
+
+.. rust:struct:: ReactionWheel
+
+   A reaction wheel. Obtained by calling :rust:fn:`~krpc::space_center::Part::reaction_wheel`.
+
+   .. rust:fn:: part(&self) -> krpc::Result<Part>
+
+      The part object for this reaction wheel.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: active(&self) -> krpc::Result<bool>
+              set_active(&self, value: bool) -> krpc::Result<()>
+
+      Whether the reaction wheel is active.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: broken(&self) -> krpc::Result<bool>
+
+      Whether the reaction wheel is broken.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: available_torque(&self) -> krpc::Result<AxisRange>
+
+      The available torque, in :math:`\mathrm{N \cdot m}`, that can be produced by this reaction wheel,
+      in the positive and negative pitch, roll and yaw axes of the vessel. These axes
+      correspond to the coordinate axes of the :rust:fn:`~krpc::space_center::Vessel::reference_frame`.
+      Returns zero if the reaction wheel is inactive or broken.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: max_torque(&self) -> krpc::Result<AxisRange>
+
+      The maximum torque, in :math:`\mathrm{N \cdot m}`, that can be produced by this reaction wheel,
+      when it is active, in the positive and negative pitch, roll and yaw axes of the vessel.
+      These axes correspond to the coordinate axes of the :rust:fn:`~krpc::space_center::Vessel::reference_frame`.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: authority_limiter(&self) -> krpc::Result<f32>
+              set_authority_limiter(&self, value: f32) -> krpc::Result<()>
+
+      The authority limiter for the reaction wheel, as a percentage of maximum torque.
+      A value between 0 and 1.
+
+      :Property: Can be read or written
+   
+
+
+
+Resource Drain
+^^^^^^^^^^^^^^
+
+
+.. rust:struct:: ResourceDrain
+
+   A resource drain. Obtained by calling :rust:fn:`~krpc::space_center::Part::resource_drain`.
+
+   .. rust:fn:: part(&self) -> krpc::Result<Part>
+
+      The part object for this resource drain.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: available_resources(&self) -> krpc::Result<Vec<Resource>>
+
+      List of available resources.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: set_resource(&self, resource: &Resource, enabled: bool) -> krpc::Result<()>
+
+      Whether the given resource should be drained.
+
+      :param resource:
+      :param enabled:
+   
+
+   .. rust:fn:: check_resource(&self, resource: &Resource) -> krpc::Result<bool>
+
+      Whether the provided resource is enabled for draining.
+
+      :param resource:
+   
+
+   .. rust:fn:: drain_mode(&self) -> krpc::Result<DrainMode>
+              set_drain_mode(&self, value: DrainMode) -> krpc::Result<()>
+
+      The drain mode.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: min_rate(&self) -> krpc::Result<f32>
+
+      Minimum possible drain rate
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: max_rate(&self) -> krpc::Result<f32>
+
+      Maximum possible drain rate.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: rate(&self) -> krpc::Result<f32>
+              set_rate(&self, value: f32) -> krpc::Result<()>
+
+      Current drain rate.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: start(&self) -> krpc::Result<()>
+
+      Activates resource draining for all enabled parts.
+
+      :Game Scenes: Flight
+
+   .. rust:fn:: stop(&self) -> krpc::Result<()>
+
+      Turns off resource draining.
+
+      :Game Scenes: Flight
+
+
+
+.. rust:enum:: DrainMode
+
+   Resource drain mode.
+   See :rust:fn:`~krpc::space_center::ResourceDrain::drain_mode`.
+
+
+   .. rust:variant:: Part
+
+      Drains from the parent part.
+
+
+   .. rust:variant:: Vessel
+
+      Drains from all available parts.
+
+
+
+Robotic Controller
+^^^^^^^^^^^^^^^^^^
+
+
+.. rust:struct:: RoboticController
+
+   A robotic controller. Obtained by calling :rust:fn:`~krpc::space_center::Part::robotic_controller`.
+
+   .. rust:fn:: part(&self) -> krpc::Result<Part>
+
+      The part object for this controller.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: enabled(&self) -> krpc::Result<bool>
+              set_enabled(&self, value: bool) -> krpc::Result<()>
+
+      Whether the controller is enabled.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: playing(&self) -> krpc::Result<bool>
+
+      Whether the controller's sequence is currently playing.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: position(&self) -> krpc::Result<f32>
+              set_position(&self, value: f32) -> krpc::Result<()>
+
+      The current position along the sequence, in seconds.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: length(&self) -> krpc::Result<f32>
+
+      The length of the sequence, in seconds.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: play_speed(&self) -> krpc::Result<f32>
+
+      The speed at which the sequence is played back, as a multiple of normal speed.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: play(&self) -> krpc::Result<()>
+
+      Start playing the controller's sequence.
+
+   
+
+   .. rust:fn:: stop(&self) -> krpc::Result<()>
+
+      Stop playing the controller's sequence.
+
+   
+
+   .. rust:fn:: has_part(&self, part: &Part) -> krpc::Result<bool>
+
+      Whether the controller has a part.
+
+      :param part:
+   
+
+   .. rust:fn:: axes(&self) -> krpc::Result<Vec<RoboticAxis>>
+
+      The axes for the controller.
+
+   
+
+   .. rust:fn:: add_axis(&self, module: &Module, field_name: &str) -> krpc::Result<bool>
+
+      Add an axis to the controller.
+
+      :param module: The part module that the axis belongs to.
+      :param field_name: The name of the axis field, as returned by :rust:fn:`~krpc::space_center::RoboticController::axes`.
+      :returns: Returns ``true`` if the axis is added successfully.
+   
+
+   .. rust:fn:: add_key_frame(&self, module: &Module, field_name: &str, time: f32, value: f32) -> krpc::Result<bool>
+
+      Add key frame value for controller axis.
+
+      :param module: The part module that the axis belongs to.
+      :param field_name: The name of the axis field, as returned by :rust:fn:`~krpc::space_center::RoboticController::axes`.
+      :param time: The time of the key frame.
+      :param value: The value of the key frame.
+      :returns: Returns ``true`` if the key frame is added successfully.
+   
+
+   .. rust:fn:: clear_axis(&self, module: &Module, field_name: &str) -> krpc::Result<bool>
+
+      Clear axis.
+
+      :param module: The part module that the axis belongs to.
+      :param field_name: The name of the axis field, as returned by :rust:fn:`~krpc::space_center::RoboticController::axes`.
+      :returns: Returns ``true`` if the axis is cleared successfully.
+   
+
+
+
+.. rust:struct:: RoboticAxis
+
+   An axis of a robotic controller.
+
+   .. note::
+
+      See :rust:fn:`~krpc::space_center::RoboticController::axes`.
+
+
+   .. rust:field:: module: Module
+
+      The part module the axis belongs to.
+
+   .. rust:field:: field_name: String
+
+      The name of the field the axis controls.
+
+
+Robotic Hinge
+^^^^^^^^^^^^^
+
+
+.. rust:struct:: RoboticHinge
+
+   A robotic hinge. Obtained by calling :rust:fn:`~krpc::space_center::Part::robotic_hinge`.
+
+   | Base class: :rust:struct:`~krpc::space_center::RoboticPositionServo`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::space_center::RoboticPositionServo`: :rust:fn:`rate <krpc::space_center::RoboticPositionServo::rate>`, :rust:fn:`set_rate <krpc::space_center::RoboticPositionServo::set_rate>`, :rust:fn:`damping <krpc::space_center::RoboticPositionServo::damping>`, :rust:fn:`set_damping <krpc::space_center::RoboticPositionServo::set_damping>`, :rust:fn:`move_home <krpc::space_center::RoboticPositionServo::move_home>`
+      * From :rust:struct:`~krpc::space_center::RoboticServo`: :rust:fn:`part <krpc::space_center::RoboticServo::part>`, :rust:fn:`locked <krpc::space_center::RoboticServo::locked>`, :rust:fn:`set_locked <krpc::space_center::RoboticServo::set_locked>`, :rust:fn:`motor_engaged <krpc::space_center::RoboticServo::motor_engaged>`, :rust:fn:`set_motor_engaged <krpc::space_center::RoboticServo::set_motor_engaged>`, :rust:fn:`is_moving <krpc::space_center::RoboticServo::is_moving>`
+
+   .. rust:fn:: target_angle(&self) -> krpc::Result<f32>
+              set_target_angle(&self, value: f32) -> krpc::Result<()>
+
+      Target angle.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: current_angle(&self) -> krpc::Result<f32>
+
+      Current angle.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: min_angle(&self) -> krpc::Result<f32>
+              set_min_angle(&self, value: f32) -> krpc::Result<()>
+
+      The minimum angle the hinge can move to, in degrees.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: max_angle(&self) -> krpc::Result<f32>
+              set_max_angle(&self, value: f32) -> krpc::Result<()>
+
+      The maximum angle the hinge can move to, in degrees.
+
+      :Property: Can be read or written
+   
+
+
+
+Robotic Piston
+^^^^^^^^^^^^^^
+
+
+.. rust:struct:: RoboticPiston
+
+   A robotic piston part. Obtained by calling :rust:fn:`~krpc::space_center::Part::robotic_piston`.
+
+   | Base class: :rust:struct:`~krpc::space_center::RoboticPositionServo`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::space_center::RoboticPositionServo`: :rust:fn:`rate <krpc::space_center::RoboticPositionServo::rate>`, :rust:fn:`set_rate <krpc::space_center::RoboticPositionServo::set_rate>`, :rust:fn:`damping <krpc::space_center::RoboticPositionServo::damping>`, :rust:fn:`set_damping <krpc::space_center::RoboticPositionServo::set_damping>`, :rust:fn:`move_home <krpc::space_center::RoboticPositionServo::move_home>`
+      * From :rust:struct:`~krpc::space_center::RoboticServo`: :rust:fn:`part <krpc::space_center::RoboticServo::part>`, :rust:fn:`locked <krpc::space_center::RoboticServo::locked>`, :rust:fn:`set_locked <krpc::space_center::RoboticServo::set_locked>`, :rust:fn:`motor_engaged <krpc::space_center::RoboticServo::motor_engaged>`, :rust:fn:`set_motor_engaged <krpc::space_center::RoboticServo::set_motor_engaged>`, :rust:fn:`is_moving <krpc::space_center::RoboticServo::is_moving>`
+
+   .. rust:fn:: target_extension(&self) -> krpc::Result<f32>
+              set_target_extension(&self, value: f32) -> krpc::Result<()>
+
+      Target extension of the piston.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: current_extension(&self) -> krpc::Result<f32>
+
+      Current extension of the piston.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: min_extension(&self) -> krpc::Result<f32>
+              set_min_extension(&self, value: f32) -> krpc::Result<()>
+
+      The minimum extension of the piston, in meters.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: max_extension(&self) -> krpc::Result<f32>
+              set_max_extension(&self, value: f32) -> krpc::Result<()>
+
+      The maximum extension of the piston, in meters.
+
+      :Property: Can be read or written
+   
+
+
+
+Robotic Position Servo
+^^^^^^^^^^^^^^^^^^^^^^
+
+
+.. rust:struct:: RoboticPositionServo
+
+   The base class of robotic hinges, pistons and rotation servos, which move to a target
+   position.
+
+   | Base class: :rust:struct:`~krpc::space_center::RoboticServo`
+   | Derived classes: :rust:struct:`~krpc::space_center::RoboticHinge`, :rust:struct:`~krpc::space_center::RoboticPiston`, :rust:struct:`~krpc::space_center::RoboticRotation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::space_center::RoboticServo`: :rust:fn:`part <krpc::space_center::RoboticServo::part>`, :rust:fn:`locked <krpc::space_center::RoboticServo::locked>`, :rust:fn:`set_locked <krpc::space_center::RoboticServo::set_locked>`, :rust:fn:`motor_engaged <krpc::space_center::RoboticServo::motor_engaged>`, :rust:fn:`set_motor_engaged <krpc::space_center::RoboticServo::set_motor_engaged>`, :rust:fn:`is_moving <krpc::space_center::RoboticServo::is_moving>`
+
+   .. rust:fn:: rate(&self) -> krpc::Result<f32>
+              set_rate(&self, value: f32) -> krpc::Result<()>
+
+      Target movement rate, in :math:`\mathrm{{}^{\circ}/s}` for a hinge or rotation servo and
+      :math:`\mathrm{m/s}` for a piston.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: damping(&self) -> krpc::Result<f32>
+              set_damping(&self, value: f32) -> krpc::Result<()>
+
+      The damping, as a percentage.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: move_home(&self) -> krpc::Result<()>
+
+      Move the servo to its built position.
+
+      :Game Scenes: Flight
+
+
+
+Robotic Rotation
+^^^^^^^^^^^^^^^^
+
+
+.. rust:struct:: RoboticRotation
+
+   A robotic rotation servo. Obtained by calling :rust:fn:`~krpc::space_center::Part::robotic_rotation`.
+
+   | Base class: :rust:struct:`~krpc::space_center::RoboticPositionServo`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::space_center::RoboticPositionServo`: :rust:fn:`rate <krpc::space_center::RoboticPositionServo::rate>`, :rust:fn:`set_rate <krpc::space_center::RoboticPositionServo::set_rate>`, :rust:fn:`damping <krpc::space_center::RoboticPositionServo::damping>`, :rust:fn:`set_damping <krpc::space_center::RoboticPositionServo::set_damping>`, :rust:fn:`move_home <krpc::space_center::RoboticPositionServo::move_home>`
+      * From :rust:struct:`~krpc::space_center::RoboticServo`: :rust:fn:`part <krpc::space_center::RoboticServo::part>`, :rust:fn:`locked <krpc::space_center::RoboticServo::locked>`, :rust:fn:`set_locked <krpc::space_center::RoboticServo::set_locked>`, :rust:fn:`motor_engaged <krpc::space_center::RoboticServo::motor_engaged>`, :rust:fn:`set_motor_engaged <krpc::space_center::RoboticServo::set_motor_engaged>`, :rust:fn:`is_moving <krpc::space_center::RoboticServo::is_moving>`
+
+   .. rust:fn:: target_angle(&self) -> krpc::Result<f32>
+              set_target_angle(&self, value: f32) -> krpc::Result<()>
+
+      Target angle.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: current_angle(&self) -> krpc::Result<f32>
+
+      Current angle.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: min_angle(&self) -> krpc::Result<f32>
+              set_min_angle(&self, value: f32) -> krpc::Result<()>
+
+      The minimum angle the servo can rotate to, in degrees.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: max_angle(&self) -> krpc::Result<f32>
+              set_max_angle(&self, value: f32) -> krpc::Result<()>
+
+      The maximum angle the servo can rotate to, in degrees.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: allow_full_rotation(&self) -> krpc::Result<bool>
+              set_allow_full_rotation(&self, value: bool) -> krpc::Result<()>
+
+      Whether the servo is allowed to rotate freely through a full revolution,
+      ignoring the angle limits.
+
+      :Property: Can be read or written
+   
+
+
+
+Robotic Rotor
+^^^^^^^^^^^^^
+
+
+.. rust:struct:: RoboticRotor
+
+   A robotic rotor. Obtained by calling :rust:fn:`~krpc::space_center::Part::robotic_rotor`.
+
+   | Base class: :rust:struct:`~krpc::space_center::RoboticServo`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::space_center::RoboticServo`: :rust:fn:`part <krpc::space_center::RoboticServo::part>`, :rust:fn:`locked <krpc::space_center::RoboticServo::locked>`, :rust:fn:`set_locked <krpc::space_center::RoboticServo::set_locked>`, :rust:fn:`motor_engaged <krpc::space_center::RoboticServo::motor_engaged>`, :rust:fn:`set_motor_engaged <krpc::space_center::RoboticServo::set_motor_engaged>`, :rust:fn:`is_moving <krpc::space_center::RoboticServo::is_moving>`
+
+   .. rust:fn:: target_rpm(&self) -> krpc::Result<f32>
+              set_target_rpm(&self, value: f32) -> krpc::Result<()>
+
+      Target RPM.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: current_rpm(&self) -> krpc::Result<f32>
+
+      Current RPM.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: inverted(&self) -> krpc::Result<bool>
+              set_inverted(&self, value: bool) -> krpc::Result<()>
+
+      Whether the rotor direction is inverted.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: torque_limit(&self) -> krpc::Result<f32>
+              set_torque_limit(&self, value: f32) -> krpc::Result<()>
+
+      Torque limit percentage.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: max_torque(&self) -> krpc::Result<f32>
+              set_max_torque(&self, value: f32) -> krpc::Result<()>
+
+      The maximum torque the rotor can generate, in kilonewtons.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: brake_percentage(&self) -> krpc::Result<f32>
+              set_brake_percentage(&self, value: f32) -> krpc::Result<()>
+
+      The percentage of braking force applied to the rotor.
+
+      :Property: Can be read or written
+   
+
+
+
+Robotic Servo
+^^^^^^^^^^^^^
+
+
+.. rust:struct:: RoboticServo
+
+   The base class of robotic hinges, pistons, rotation servos and rotors.
+
+   | Derived classes: :rust:struct:`~krpc::space_center::RoboticPositionServo`, :rust:struct:`~krpc::space_center::RoboticRotor`
+
+   .. rust:fn:: part(&self) -> krpc::Result<Part>
+
+      The part object for this servo.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: locked(&self) -> krpc::Result<bool>
+              set_locked(&self, value: bool) -> krpc::Result<()>
+
+      Whether the servo is locked.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: motor_engaged(&self) -> krpc::Result<bool>
+              set_motor_engaged(&self, value: bool) -> krpc::Result<()>
+
+      Whether the motor is engaged.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: is_moving(&self) -> krpc::Result<bool>
+
+      Whether the servo is currently moving.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+
+
+RCS
+^^^
+
+
+.. rust:struct:: Rcs
+
+   An RCS block or thruster. Obtained by calling :rust:fn:`~krpc::space_center::Part::rcs`.
+
+   .. rust:fn:: part(&self) -> krpc::Result<Part>
+
+      The part object for this RCS.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: active(&self) -> krpc::Result<bool>
+
+      Whether the RCS thrusters are active.
+      An RCS thruster is inactive if the RCS action group is disabled
+      (:rust:fn:`~krpc::space_center::Control::rcs`), the RCS thruster itself is not enabled
+      (:rust:fn:`~krpc::space_center::Rcs::enabled`), or it is covered by a fairing
+      (:rust:fn:`~krpc::space_center::Part::shielded`) and cannot thrust while shielded.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: enabled(&self) -> krpc::Result<bool>
+              set_enabled(&self, value: bool) -> krpc::Result<()>
+
+      Whether the RCS thrusters are enabled.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: pitch_enabled(&self) -> krpc::Result<bool>
+              set_pitch_enabled(&self, value: bool) -> krpc::Result<()>
+
+      Whether the RCS thruster will fire when pitch control input is given.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: yaw_enabled(&self) -> krpc::Result<bool>
+              set_yaw_enabled(&self, value: bool) -> krpc::Result<()>
+
+      Whether the RCS thruster will fire when yaw control input is given.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: roll_enabled(&self) -> krpc::Result<bool>
+              set_roll_enabled(&self, value: bool) -> krpc::Result<()>
+
+      Whether the RCS thruster will fire when roll control input is given.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: forward_enabled(&self) -> krpc::Result<bool>
+              set_forward_enabled(&self, value: bool) -> krpc::Result<()>
+
+      Whether the RCS thruster will fire when forward control input is given.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: up_enabled(&self) -> krpc::Result<bool>
+              set_up_enabled(&self, value: bool) -> krpc::Result<()>
+
+      Whether the RCS thruster will fire when up control input is given.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: right_enabled(&self) -> krpc::Result<bool>
+              set_right_enabled(&self, value: bool) -> krpc::Result<()>
+
+      Whether the RCS thruster will fire when right control input is given.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: input_override(&self) -> krpc::Result<bool>
+              set_input_override(&self, value: bool) -> krpc::Result<()>
+
+      Whether the RCS control is being set directly, bypassing the vessel's
+      normal flight controls. When enabled, the rotation and translation demand is set by
+      :rust:fn:`~krpc::space_center::Rcs::rotation_override` and :rust:fn:`~krpc::space_center::Rcs::translation_override` instead of the
+      normal control inputs. The override is automatically released if the
+      controlling client disconnects or the vessel changes.
+      Precision mode leaves an overridden block at full thrust.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: rotation_override(&self) -> krpc::Result<[f64; 3]>
+              set_rotation_override(&self, value: [f64; 3]) -> krpc::Result<()>
+
+      The rotation demand applied when :rust:fn:`~krpc::space_center::Rcs::input_override` is enabled, in the pitch,
+      roll and yaw axes. Each component is a normalized control input between -1 and 1.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The block ignores the component for an axis it is disabled for, such as pitch when
+         :rust:fn:`~krpc::space_center::Rcs::pitch_enabled` is ``false``.
+
+   .. rust:fn:: translation_override(&self) -> krpc::Result<[f64; 3]>
+              set_translation_override(&self, value: [f64; 3]) -> krpc::Result<()>
+
+      The translation demand applied when :rust:fn:`~krpc::space_center::Rcs::input_override` is enabled, in the
+      right, up and forward axes. Each component is a normalized control input between -1
+      and 1.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The block ignores the component for an axis it is disabled for, such as right when
+         :rust:fn:`~krpc::space_center::Rcs::right_enabled` is ``false``.
+
+   .. rust:fn:: thrusters_override(&self) -> krpc::Result<bool>
+              set_thrusters_override(&self, value: bool) -> krpc::Result<()>
+
+      Whether the thrusters are being set individually, bypassing the vessel's normal flight
+      controls and :rust:fn:`~krpc::space_center::Rcs::input_override`. When enabled, each thruster in
+      :rust:fn:`~krpc::space_center::Rcs::thrusters` fires at its :rust:fn:`~krpc::space_center::Thruster::thrust_level`, which starts
+      at zero. The override is automatically released if the controlling client disconnects
+      or the vessel changes.
+      Precision mode and the axis toggles, such as :rust:fn:`~krpc::space_center::Rcs::pitch_enabled`, do not affect
+      an overridden block.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+      :Requires: |mod Harmony|
+
+   .. rust:fn:: min_thrust_level(&self) -> krpc::Result<f32>
+
+      The thrust level at or below which a thruster does not fire, between 0 and 1.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: available_torque(&self) -> krpc::Result<AxisRange>
+
+      The available torque, in :math:`\mathrm{N \cdot m}`, that can be produced by this RCS,
+      in the positive and negative pitch, roll and yaw axes of the vessel. These axes
+      correspond to the coordinate axes of the :rust:fn:`~krpc::space_center::Vessel::reference_frame`.
+      Returns zero if RCS is disable.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Precision mode weakens the block, and the available torque follows it. A block
+         driven by :rust:fn:`~krpc::space_center::Rcs::input_override` or :rust:fn:`~krpc::space_center::Rcs::thrusters_override` is exempt, so
+         :rust:fn:`~krpc::space_center::Rcs::override_wrench` can report the larger torque an override reaches.
+         The axis toggles, such as :rust:fn:`~krpc::space_center::Rcs::pitch_enabled`, remove the torque in their axes,
+         except from a block driven by :rust:fn:`~krpc::space_center::Rcs::thrusters_override`.
+
+   .. rust:fn:: available_force(&self) -> krpc::Result<AxisRange>
+
+      The available force, in Newtons, that can be produced by this RCS,
+      in the positive and negative x, y and z axes of the vessel. These axes
+      correspond to the coordinate axes of the :rust:fn:`~krpc::space_center::Vessel::reference_frame`.
+      Returns zero if RCS is disabled.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Precision mode weakens the block, and the available force follows it. A block
+         driven by :rust:fn:`~krpc::space_center::Rcs::input_override` or :rust:fn:`~krpc::space_center::Rcs::thrusters_override` is exempt, so
+         :rust:fn:`~krpc::space_center::Rcs::override_wrench` can report the larger force an override reaches.
+
+   .. rust:fn:: force(&self) -> krpc::Result<[f64; 3]>
+
+      The force being applied by the RCS thrusters, in Newtons. The vector is in the
+      vessel's reference frame (:rust:fn:`~krpc::space_center::Vessel::reference_frame`).
+      Returns zero if the RCS is inactive.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: torque(&self) -> krpc::Result<[f64; 3]>
+
+      The torque being applied by the RCS thrusters about the vessel's center of mass,
+      in :math:`\mathrm{N \cdot m}`. The vector is in the vessel's reference frame
+      (:rust:fn:`~krpc::space_center::Vessel::reference_frame`). Returns zero if the RCS is inactive.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: override_wrench(&self, rotation: [f64; 3], translation: [f64; 3]) -> krpc::Result<Wrench>
+
+      The force and torque the given demands would produce, in Newtons and :math:`\mathrm{N \cdot m}`.
+
+      :param rotation: A rotation demand, as set by :rust:fn:`~krpc::space_center::Rcs::rotation_override`.
+      :param translation: A translation demand, as set by :rust:fn:`~krpc::space_center::Rcs::translation_override`.
+      :returns: The force, and the torque about the vessel's center of mass, in the vessel's reference frame (:rust:fn:`~krpc::space_center::Vessel::reference_frame`), or zero if the RCS is inactive.
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The demands do not have to be applied. The prediction leaves out full thrust, which
+         :rust:fn:`~krpc::space_center::Rcs::force` and :rust:fn:`~krpc::space_center::Rcs::torque` include.
+
+   .. rust:fn:: available_thrust(&self) -> krpc::Result<f32>
+
+      The amount of thrust, in Newtons, that would be produced by the thruster when activated.
+      Returns zero if the thruster does not have any fuel.
+      Takes the thrusters current :rust:fn:`~krpc::space_center::Rcs::thrust_limit` and atmospheric conditions
+      into account.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: max_thrust(&self) -> krpc::Result<f32>
+
+      The maximum amount of thrust that can be produced by the RCS thrusters when active,
+      in Newtons, with the :rust:fn:`~krpc::space_center::Rcs::thrust_limit` set to 100%.
+      Takes atmospheric conditions into account.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: max_vacuum_thrust(&self) -> krpc::Result<f32>
+
+      The maximum amount of thrust that can be produced by the RCS thrusters when active
+      in a vacuum, in Newtons.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: thrust_limit(&self) -> krpc::Result<f32>
+              set_thrust_limit(&self, value: f32) -> krpc::Result<()>
+
+      The thrust limiter of the thruster. A value between 0 and 1.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: thrusters(&self) -> krpc::Result<Vec<Thruster>>
+
+      A list of thrusters, one of each nozzel in the RCS part.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: specific_impulse(&self) -> krpc::Result<f32>
+
+      The current specific impulse of the RCS, in seconds. Returns zero
+      if the RCS is not active.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: vacuum_specific_impulse(&self) -> krpc::Result<f32>
+
+      The vacuum specific impulse of the RCS, in seconds.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: kerbin_sea_level_specific_impulse(&self) -> krpc::Result<f32>
+
+      The specific impulse of the RCS at sea level on Kerbin, in seconds.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: propellants(&self) -> krpc::Result<Vec<String>>
+
+      The names of resources that the RCS consumes.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: propellant_ratios(&self) -> krpc::Result<HashMap<String, f32>>
+
+      The ratios of resources that the RCS consumes. A dictionary mapping resource names
+      to the ratios at which they are consumed by the RCS.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: has_fuel(&self) -> krpc::Result<bool>
+
+      Whether the RCS has fuel available.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+
+
+Sensor
+^^^^^^
+
+
+.. rust:struct:: Sensor
+
+   A sensor, such as a thermometer. Obtained by calling :rust:fn:`~krpc::space_center::Part::sensor`.
+
+   .. rust:fn:: part(&self) -> krpc::Result<Part>
+
+      The part object for this sensor.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: active(&self) -> krpc::Result<bool>
+              set_active(&self, value: bool) -> krpc::Result<()>
+
+      Whether the sensor is active.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: value(&self) -> krpc::Result<String>
+
+      The current value of the sensor.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         This is the same readout string shown in the part's right-click menu
+         in-game, and is intended for display rather than for parsing. Both its
+         units and the way it formats numbers follow the language the game is
+         running in, so it is not stable across locales. For programmatic access
+         to the underlying quantities, use
+         :rust:fn:`~krpc::space_center::Part::temperature` (temperature sensors),
+         :rust:fn:`~krpc::space_center::Flight::g_force` (accelerometers) or
+         :rust:fn:`~krpc::space_center::Flight::static_pressure` (barometers).
+
+
+
+Solar Panel
+^^^^^^^^^^^
+
+
+.. rust:struct:: SolarPanel
+
+   A solar panel. Obtained by calling :rust:fn:`~krpc::space_center::Part::solar_panel`.
+
+   .. note::
+
+      Includes the curved solar panels of Near Future Solar.
+
+   | Base class: :rust:struct:`~krpc::space_center::DeployablePart`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::space_center::DeployablePart`: :rust:fn:`part <krpc::space_center::DeployablePart::part>`, :rust:fn:`state <krpc::space_center::DeployablePart::state>`, :rust:fn:`deployable <krpc::space_center::DeployablePart::deployable>`, :rust:fn:`deployed <krpc::space_center::DeployablePart::deployed>`, :rust:fn:`set_deployed <krpc::space_center::DeployablePart::set_deployed>`
+
+   .. rust:fn:: energy_flow(&self) -> krpc::Result<f32>
+
+      The current amount of energy being generated by the solar panel, in
+      units of charge per second.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: sun_exposure(&self) -> krpc::Result<f32>
+
+      The current amount of sunlight that is incident on the solar panel,
+      as a percentage. A value between 0 and 1.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+
+
+Thruster
+^^^^^^^^
+
+
+.. rust:struct:: Thruster
+
+   The component of an :rust:struct:`~krpc::space_center::Engine` or :rust:struct:`~krpc::space_center::Rcs` part that generates thrust.
+   Can obtained by calling :rust:fn:`~krpc::space_center::Engine::thrusters` or :rust:fn:`~krpc::space_center::Rcs::thrusters`.
+
+   .. note::
+
+      Engines can consist of multiple thrusters.
+      For example, the S3 KS-25x4 "Mammoth" has four rocket nozzels, and so consists of
+      four thrusters.
+
+   .. rust:fn:: part(&self) -> krpc::Result<Part>
+
+      The :rust:fn:`~krpc::space_center::Thruster::part` that contains this thruster.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: thrust(&self) -> krpc::Result<f32>
+
+      The thrust being produced by the thruster, in Newtons.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: thrust_level(&self) -> krpc::Result<f32>
+              set_thrust_level(&self, value: f32) -> krpc::Result<()>
+
+      The thrust level applied when :rust:fn:`~krpc::space_center::Rcs::thrusters_override` is enabled. A value
+      between 0 and 1, which the block's :rust:fn:`~krpc::space_center::Rcs::thrust_limit` scales. The thruster
+      fires when it is above :rust:fn:`~krpc::space_center::Rcs::min_thrust_level`.
+      Throws an exception if the thruster is part of an engine, whose thrust is set by
+      :rust:fn:`~krpc::space_center::Engine::throttle`.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+      :Requires: |mod Harmony|
+
+   .. rust:fn:: thrust_position(&self, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      The position at which the thruster generates thrust, in the given reference frame.
+      For gimballed engines, this takes into account the current rotation of the gimbal.
+
+      :param reference_frame: The reference frame that the returned position vector is in.
+      :returns: The position as a vector.
+   
+
+   .. rust:fn:: thrust_direction(&self, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      The direction of the force generated by the thruster, in the given reference frame.
+      This is opposite to the direction in which the thruster expels propellant.
+      For gimballed engines, this takes into account the current rotation of the gimbal.
+
+      :param reference_frame: The reference frame that the returned direction is in.
+      :returns: The direction as a unit vector.
+   
+
+   .. rust:fn:: thrust_reference_frame(&self) -> krpc::Result<ReferenceFrame>
+
+      A reference frame that is fixed relative to the thruster and orientated with
+      its thrust direction (:rust:fn:`~krpc::space_center::Thruster::thrust_direction`).
+      For gimballed engines, this takes into account the current rotation of the gimbal.
+
+      * The origin is at the position of thrust for this thruster
+        (:rust:fn:`~krpc::space_center::Thruster::thrust_position`).
+      * The axes rotate with the thrust direction.
+        This is the direction in which the thruster expels propellant, including any gimballing.
+      * The y-axis points along the thrust direction.
+      * The x-axis and z-axis are perpendicular to the thrust direction.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: gimballed(&self) -> krpc::Result<bool>
+
+      Whether the thruster is gimballed.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: gimbal_position(&self, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      Position around which the gimbal pivots.
+
+      :param reference_frame: The reference frame that the returned position vector is in.
+      :returns: The position as a vector.
+   
+
+   .. rust:fn:: gimbal_angle(&self) -> krpc::Result<[f64; 3]>
+
+      The current gimbal angle in the pitch, roll and yaw axes, in degrees.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: initial_thrust_position(&self, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      The position at which the thruster generates thrust, when the engine is in its
+      initial position (no gimballing), in the given reference frame.
+
+      :param reference_frame: The reference frame that the returned position vector is in.
+      :returns: The position as a vector.
+   
+
+      .. note::
+
+         This position can move when the gimbal rotates. This is because the thrust position and
+         gimbal position are not necessarily the same.
+
+   .. rust:fn:: initial_thrust_direction(&self, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      The direction of the force generated by the thruster, when the engine is in its
+      initial position (no gimballing), in the given reference frame.
+      This is opposite to the direction in which the thruster expels propellant.
+
+      :param reference_frame: The reference frame that the returned direction is in.
+      :returns: The direction as a unit vector.
+   
+
+
+
+Undercarriage
+^^^^^^^^^^^^^
+
+
+.. rust:struct:: Undercarriage
+
+   The base class of landing legs and wheels.
+
+   | Base class: :rust:struct:`~krpc::space_center::DeployablePart`
+   | Derived classes: :rust:struct:`~krpc::space_center::Leg`, :rust:struct:`~krpc::space_center::Wheel`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::space_center::DeployablePart`: :rust:fn:`part <krpc::space_center::DeployablePart::part>`, :rust:fn:`state <krpc::space_center::DeployablePart::state>`, :rust:fn:`deployable <krpc::space_center::DeployablePart::deployable>`, :rust:fn:`deployed <krpc::space_center::DeployablePart::deployed>`, :rust:fn:`set_deployed <krpc::space_center::DeployablePart::set_deployed>`
+
+   .. rust:fn:: grounded(&self) -> krpc::Result<bool>
+
+      Whether the part is touching the ground.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: has_suspension(&self) -> krpc::Result<bool>
+
+      Whether the part has suspension.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: suspension_spring_strength(&self) -> krpc::Result<f32>
+
+      Suspension spring strength, as set in the editor.
+      Throws an exception if the part has no suspension.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: suspension_damper_strength(&self) -> krpc::Result<f32>
+
+      Suspension damper strength, as set in the editor.
+      Throws an exception if the part has no suspension.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: suspension_spring(&self) -> krpc::Result<Option<f32>>
+
+      The spring constant of the suspension, in :math:`\mathrm{kN/m}`, or ``None`` while
+      the part is not grounded.
+      Throws an exception if the part has no suspension.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The game updates it while the part is grounded, from
+         :rust:fn:`~krpc::space_center::Undercarriage::suspension_spring_strength`, the vessel's mass, the part's compression and
+         the local gravity.
+
+   .. rust:fn:: suspension_damper(&self) -> krpc::Result<Option<f32>>
+
+      The damping constant of the suspension, in :math:`\mathrm{kN \cdot s/m}`, or ``None``
+      while the part is not grounded.
+      Throws an exception if the part has no suspension.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The game updates it while the part is grounded, from
+         :rust:fn:`~krpc::space_center::Undercarriage::suspension_damper_strength` and :rust:fn:`~krpc::space_center::Undercarriage::suspension_spring`.
+
+   .. rust:fn:: suspension_travel(&self) -> krpc::Result<f32>
+
+      The travel of the suspension, in meters.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: load(&self) -> krpc::Result<f32>
+
+      The force pressing the part into the ground, in :math:`\mathrm{kN}`.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The game raises the load of a grounded landing leg to at least 10 kN, and of a
+         grounded wheel to at least 0.5 kN, or 10 kN with the old friction model.
+         :rust:fn:`~krpc::space_center::Undercarriage::impact_tolerance` applies to the rise in this value.
+
+   .. rust:fn:: contact_position(&self, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      The position of the bottom of the part, in the given reference frame. While the
+      part is grounded, this is where it touches the ground.
+
+      :param reference_frame: The reference frame that the returned position vector is in.
+      :returns: The position as a vector.
+      :Game Scenes: Flight
+
+   .. rust:fn:: impact_tolerance(&self) -> krpc::Result<f32>
+
+      The rise in :rust:fn:`~krpc::space_center::Undercarriage::load` over one physics tick that breaks the part, in
+      :math:`\mathrm{kN}`.
+      Throws an exception if the part is not breakable.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         The game scales the rise by the local gravity divided by standard gravity before
+         comparing it with this tolerance.
+
+   .. rust:fn:: explode_multiplier(&self) -> krpc::Result<f32>
+
+      The multiple of :rust:fn:`~krpc::space_center::Undercarriage::impact_tolerance` that destroys the part, in place of
+      breaking it.
+      Throws an exception if the part is not breakable.
+
+      :Property: Read-only, cannot be set
+   
+
+
+
+Wheel
+^^^^^
+
+
+.. rust:struct:: Wheel
+
+   A wheel. Includes landing gear and rover wheels.
+   Obtained by calling :rust:fn:`~krpc::space_center::Part::wheel`.
+   Can be used to control the motors, steering and deployment of wheels, among other things.
+
+   | Base class: :rust:struct:`~krpc::space_center::Undercarriage`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::space_center::Undercarriage`: :rust:fn:`grounded <krpc::space_center::Undercarriage::grounded>`, :rust:fn:`has_suspension <krpc::space_center::Undercarriage::has_suspension>`, :rust:fn:`suspension_spring_strength <krpc::space_center::Undercarriage::suspension_spring_strength>`, :rust:fn:`suspension_damper_strength <krpc::space_center::Undercarriage::suspension_damper_strength>`, :rust:fn:`suspension_spring <krpc::space_center::Undercarriage::suspension_spring>`, :rust:fn:`suspension_damper <krpc::space_center::Undercarriage::suspension_damper>`, :rust:fn:`suspension_travel <krpc::space_center::Undercarriage::suspension_travel>`, :rust:fn:`load <krpc::space_center::Undercarriage::load>`, :rust:fn:`contact_position <krpc::space_center::Undercarriage::contact_position>`, :rust:fn:`impact_tolerance <krpc::space_center::Undercarriage::impact_tolerance>`, :rust:fn:`explode_multiplier <krpc::space_center::Undercarriage::explode_multiplier>`
+      * From :rust:struct:`~krpc::space_center::DeployablePart`: :rust:fn:`part <krpc::space_center::DeployablePart::part>`, :rust:fn:`state <krpc::space_center::DeployablePart::state>`, :rust:fn:`deployable <krpc::space_center::DeployablePart::deployable>`, :rust:fn:`deployed <krpc::space_center::DeployablePart::deployed>`, :rust:fn:`set_deployed <krpc::space_center::DeployablePart::set_deployed>`
+
+   .. rust:fn:: radius(&self) -> krpc::Result<f32>
+
+      Radius of the wheel, in meters.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: has_brakes(&self) -> krpc::Result<bool>
+
+      Whether the wheel has brakes.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: brakes(&self) -> krpc::Result<f32>
+              set_brakes(&self, value: f32) -> krpc::Result<()>
+
+      The braking force, as a percentage of maximum, when the brakes are applied.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: auto_friction_control(&self) -> krpc::Result<bool>
+              set_auto_friction_control(&self, value: bool) -> krpc::Result<()>
+
+      Whether automatic friction control is enabled.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: manual_friction_control(&self) -> krpc::Result<f32>
+              set_manual_friction_control(&self, value: f32) -> krpc::Result<()>
+
+      Manual friction control value. Only has an effect if automatic friction control is disabled.
+      A value between 0 and 5 inclusive.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: powered(&self) -> krpc::Result<bool>
+
+      Whether the wheel is powered by a motor.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: motor_enabled(&self) -> krpc::Result<bool>
+              set_motor_enabled(&self, value: bool) -> krpc::Result<()>
+
+      Whether the motor is enabled.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: motor_inverted(&self) -> krpc::Result<bool>
+              set_motor_inverted(&self, value: bool) -> krpc::Result<()>
+
+      Whether the direction of the motor is inverted.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: motor_state(&self) -> krpc::Result<MotorState>
+
+      Whether the direction of the motor is inverted.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: motor_output(&self) -> krpc::Result<f32>
+
+      The output of the motor. This is the torque currently being generated, in
+      :math:`\mathrm{N \cdot m}`.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: traction_control_enabled(&self) -> krpc::Result<bool>
+              set_traction_control_enabled(&self, value: bool) -> krpc::Result<()>
+
+      Whether automatic traction control is enabled.
+      A wheel only has traction control if it is powered.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: traction_control(&self) -> krpc::Result<f32>
+              set_traction_control(&self, value: f32) -> krpc::Result<()>
+
+      Setting for the traction control.
+      Only takes effect if the wheel has automatic traction control enabled.
+      A value between 0 and 5 inclusive.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: drive_limiter(&self) -> krpc::Result<f32>
+              set_drive_limiter(&self, value: f32) -> krpc::Result<()>
+
+      Manual setting for the motor limiter.
+      Only takes effect if the wheel has automatic traction control disabled.
+      A value between 0 and 100 inclusive.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: steerable(&self) -> krpc::Result<bool>
+
+      Whether the wheel has steering.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: steering_enabled(&self) -> krpc::Result<bool>
+              set_steering_enabled(&self, value: bool) -> krpc::Result<()>
+
+      Whether the wheel steering is enabled.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: steering_inverted(&self) -> krpc::Result<bool>
+              set_steering_inverted(&self, value: bool) -> krpc::Result<()>
+
+      Whether the wheel steering is inverted.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: steering_angle_auto(&self) -> krpc::Result<bool>
+              set_steering_angle_auto(&self, value: bool) -> krpc::Result<()>
+
+      Whether the steering angle is automatically limited based on the vessel's speed,
+      reducing the maximum angle as the vessel moves faster. See also
+      :rust:fn:`~krpc::space_center::Wheel::steering_angle_limit`.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: steering_angle_limit(&self) -> krpc::Result<f32>
+              set_steering_angle_limit(&self, value: f32) -> krpc::Result<()>
+
+      The steering angle limit.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: steering_response_time(&self) -> krpc::Result<f32>
+              set_steering_response_time(&self, value: f32) -> krpc::Result<()>
+
+      Steering response time.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: broken(&self) -> krpc::Result<bool>
+
+      Whether the wheel is broken.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: repairable(&self) -> krpc::Result<bool>
+
+      Whether the wheel is repairable.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: stress(&self) -> krpc::Result<f32>
+
+      Current stress on the wheel.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: stress_tolerance(&self) -> krpc::Result<f32>
+
+      Stress tolerance of the wheel.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: stress_percentage(&self) -> krpc::Result<f32>
+
+      Current stress on the wheel as a percentage of its stress tolerance.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: deflection(&self) -> krpc::Result<f32>
+
+      Current deflection of the wheel.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: slip(&self) -> krpc::Result<f32>
+
+      Current slip of the wheel.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+
+
+.. rust:enum:: MotorState
+
+   The state of the motor on a powered wheel. See :rust:fn:`~krpc::space_center::Wheel::motor_state`.
+
+
+   .. rust:variant:: Idle
+
+      The motor is idle.
+
+
+   .. rust:variant:: Running
+
+      The motor is running.
+
+
+   .. rust:variant:: Disabled
+
+      The motor is disabled.
+
+
+   .. rust:variant:: Inoperable
+
+      The motor is inoperable.
+
+
+   .. rust:variant:: NotEnoughResources
+
+      The motor does not have enough resources to run.
+
+
+
+.. include:: /mods.inc

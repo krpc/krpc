@@ -7,7 +7,7 @@ int main() {
   if (krpc_open_serial(&conn, "COM0") != KRPC_OK) return 1;
   if (krpc_connect(conn, "Errors example") != KRPC_OK) return 1;
 
-  krpc_error_t error = krpc_SpaceCenter_Load(conn, "missing");
+  krpc_error_t error = krpc_SpaceCenter_Load(conn, KRPC_STR("missing"));
   if (error == KRPC_ERROR_SERVER &&
       KRPC_IS_EXCEPTION(KRPC_EXCEPTION_KRPC_ARGUMENTEXCEPTION))
     printf("No such save\n");

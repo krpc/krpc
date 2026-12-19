@@ -1,0 +1,37 @@
+.. default-domain:: java
+.. highlight:: java
+.. package:: krpc.client.services.Drawing
+
+Marker
+======
+
+
+.. type:: public class Marker
+
+   The base class of map markers and navball markers.
+
+   | Base class: :type:`Drawable`
+   | Derived classes: :type:`MapMarker`, :type:`NavballMarker`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :type:`Drawable`: :meth:`getVisible <Drawable.getVisible()>`, :meth:`setVisible <Drawable.setVisible(boolean)>`, :meth:`getColor <Drawable.getColor()>`, :meth:`setColor <Drawable.setColor(StdLib.ColorRGB)>`, :meth:`getMaterial <Drawable.getMaterial()>`, :meth:`setMaterial <Drawable.setMaterial(String)>`, :meth:`remove <Drawable.remove()>`
+
+   .. method:: SpaceCenter.ReferenceFrame getReferenceFrame()
+
+   .. method:: void setReferenceFrame(SpaceCenter.ReferenceFrame value)
+
+      The reference frame that the position or direction of the marker is in.
+
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. method:: Image getImage()
+
+   .. method:: void setImage(Image value)
+
+      The image that the marker is drawn with in place of its icon, or null to draw the
+      icon.
+
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph

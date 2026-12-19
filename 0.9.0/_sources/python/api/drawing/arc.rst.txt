@@ -1,0 +1,61 @@
+.. default-domain:: py
+.. highlight:: py
+.. currentmodule:: Drawing
+
+Arc
+===
+
+
+.. class:: Arc
+
+   An arc of a circle. Created using :meth:`add_arc`.
+
+   | Base class: :class:`FramedPath`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`FramedPath`: :attr:`~FramedPath.reference_frame`
+      * From :class:`Path`: :attr:`~Path.colors`, :attr:`~Path.thickness`, :attr:`~Path.start_arrow`, :attr:`~Path.end_arrow`, :attr:`~Path.arrow_size`, :attr:`~Path.dashed`, :attr:`~Path.label`
+      * From :class:`Drawable`: :attr:`~Drawable.visible`, :attr:`~Drawable.color`, :attr:`~Drawable.material`, :meth:`~Drawable.remove`
+
+   .. attribute:: center
+
+      Position of the center of the arc.
+
+      :Attribute: Can be read or written
+      :rtype: tuple(float, float, float)
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. attribute:: normal
+
+      Normal of the plane of the arc.
+
+      :Attribute: Can be read or written
+      :rtype: tuple(float, float, float)
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. attribute:: start_direction
+
+      Direction from the center to the start of the arc.
+
+      :Attribute: Can be read or written
+      :rtype: tuple(float, float, float)
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. attribute:: angle
+
+      Angle of the arc, in radians.
+
+      :Attribute: Can be read or written
+      :rtype: float
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. attribute:: radius
+
+      Radius of the arc, in meters.
+
+      :Attribute: Can be read or written
+      :rtype: float
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph

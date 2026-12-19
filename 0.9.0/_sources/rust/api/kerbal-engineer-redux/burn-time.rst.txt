@@ -1,0 +1,20 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::kerbal_engineer_redux
+
+Burn Time
+=========
+
+
+.. rust:struct:: BurnTime
+
+   The time to burn a delta-v at full thrust, staging as each stage runs dry.
+
+
+   .. rust:field:: duration: f64
+
+      The duration of the burn, in seconds.
+
+   .. rust:field:: half_duration: f64
+
+      The time to burn half the delta-v, in seconds.

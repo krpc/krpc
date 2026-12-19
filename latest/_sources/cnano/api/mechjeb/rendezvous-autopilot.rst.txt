@@ -10,6 +10,8 @@ RendezvousAutopilot
 
    The rendezvous autopilot, which brings the vessel close to the target vessel.
 
+   | Base class: :type:`krpc_MechJeb_ComputerModule_t`
+
    .. macro:: KRPC_CLASS_MECHJEB_RENDEZVOUSAUTOPILOT
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
@@ -19,9 +21,11 @@ RendezvousAutopilot
 
       Whether the module is enabled.
 
+      Inherited from :func:`krpc_MechJeb_ComputerModule_Enabled`.
+
       :Game Scenes: Flight
 
-   .. function:: krpc_error_t krpc_MechJeb_RendezvousAutopilot_Status(krpc_connection_t connection, char * * returnValue, krpc_MechJeb_RendezvousAutopilot_t instance)
+   .. function:: krpc_error_t krpc_MechJeb_RendezvousAutopilot_Status(krpc_connection_t connection, krpc_string_t * returnValue, krpc_MechJeb_RendezvousAutopilot_t instance)
 
       The status of the autopilot.
 

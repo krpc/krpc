@@ -173,6 +173,24 @@ This service provides functionality to interact with MechJeb 2.
 
 
 
+.. function:: getStageStats()
+
+   The delta-v, burn time, thrust and mass of the vessel's stages.
+
+   :Property: Read-only, cannot be set
+   :rtype: :class:`MechJeb.StageStats`
+   :Game Scenes: Flight
+
+   :Multi-Tick: May take more than one game update to complete.
+
+   .. note::
+
+      Waits for a simulation that starts after the call, so the result includes any change
+      made before it, such as staging. MechJeb starts a simulation at most every 0.1 seconds.
+
+
+
+
 .. function:: getTargetController()
 
    The target controller, which holds MechJeb's target.
@@ -204,14 +222,3 @@ This service provides functionality to interact with MechJeb 2.
    :Property: Read-only, cannot be set
    :rtype: :class:`MechJeb.Utilities`
    :Game Scenes: Flight
-
-
-
-
-
-
-.. class:: MJServiceException
-
-   A general error in the service.
-
-   A subclass of :class:`~@krpc-org/krpc.ServerError`.

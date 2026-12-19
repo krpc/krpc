@@ -1,0 +1,56 @@
+.. default-domain:: cs
+.. highlight:: csharp
+.. namespace:: KRPC.Client.Services.Drawing
+
+OrbitPath
+=========
+
+
+.. class:: OrbitPath
+
+   The path of an orbit. Created using :meth:`Drawing.AddOrbit <Drawing.Drawing.AddOrbit>`.
+
+   | Base class: :type:`Path`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :type:`Path`: :prop:`Colors <Path.Colors>`, :prop:`Thickness <Path.Thickness>`, :prop:`StartArrow <Path.StartArrow>`, :prop:`EndArrow <Path.EndArrow>`, :prop:`ArrowSize <Path.ArrowSize>`, :prop:`Dashed <Path.Dashed>`, :prop:`Label <Path.Label>`
+      * From :type:`Drawable`: :prop:`Visible <Drawable.Visible>`, :prop:`Color <Drawable.Color>`, :prop:`Material <Drawable.Material>`, :meth:`Remove <Drawable.Remove>`
+
+   .. property:: SpaceCenter.Orbit Orbit { get; set; }
+
+      The orbit.
+
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. property:: bool WholeOrbit { get; set; }
+
+      Whether the whole orbit is drawn, up to where it leaves the sphere of influence of
+      its body. When false, the orbit is drawn from :prop:`OrbitPath.StartTrueAnomaly`
+      to :prop:`OrbitPath.EndTrueAnomaly`.
+
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. property:: double StartTrueAnomaly { get; set; }
+
+      The true anomaly at which the path starts, in radians.
+
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+
+      .. note::
+
+         Setting this sets :prop:`OrbitPath.WholeOrbit` to false.
+
+   .. property:: double EndTrueAnomaly { get; set; }
+
+      The true anomaly at which the path ends, in radians.
+
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+
+      .. note::
+
+         Setting this sets :prop:`OrbitPath.WholeOrbit` to false.

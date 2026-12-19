@@ -1,0 +1,54 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: scansat
+   :no-index:
+
+Map
+===
+
+
+.. go:type:: MapType int32
+
+   The type of a map. See :go:meth:`~scansat.Service.Map`.
+
+
+.. go:const:: MapTypeAltimetry
+
+   Terrain height, from the altimetry scans.
+
+
+.. go:const:: MapTypeSlope
+
+   Terrain slope, from the altimetry scans.
+
+
+.. go:const:: MapTypeBiome
+
+   Biomes, from the biome scan, over the terrain height.
+
+
+.. go:const:: MapTypeVisual
+
+   The surface as seen from orbit, from the visual scans.
+
+
+
+
+.. go:type:: MapProjection int32
+
+   The projection of a map. See :go:meth:`~scansat.Service.Map`.
+
+
+.. go:const:: MapProjectionRectangular
+
+   Equirectangular: longitude and latitude map linearly to the horizontal and vertical.
+
+
+.. go:const:: MapProjectionKavrayskiyVII
+
+   Kavrayskiy VII, a compromise projection with less distortion at the poles.
+
+
+.. go:const:: MapProjectionPolar
+
+   Two polar views side by side, the southern hemisphere on the left.

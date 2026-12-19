@@ -45,12 +45,13 @@ Autostaging
 
    The autostaging settings, which the Utilities and Ascent Settings windows show.
 
-   .. function:: bool enabled()
-   .. function:: void set_enabled(bool value)
+   | Base class: :class:`ComputerModule`
 
-      Whether the module is enabled.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
+
+      * From :class:`ComputerModule`: :func:`enabled <ComputerModule::enabled>`, :func:`set_enabled <ComputerModule::set_enabled>`
 
    .. function:: bool autostaging_once()
 

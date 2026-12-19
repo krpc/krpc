@@ -1,0 +1,153 @@
+.. default-domain:: lua
+.. highlight:: lua
+.. currentmodule:: SpaceCenter
+
+Space Objects
+=============
+
+The following example tracks every asteroid and comet that the tracking station is not yet
+tracking:
+
+.. literalinclude:: /scripts/api/space-center/SpaceObjectsExample.lua
+
+
+.. class:: SpaceObject
+
+   An asteroid or comet, and its tracking by the tracking station.
+   Obtained by calling :attr:`SpaceCenter.Vessel.space_object`.
+
+   .. attribute:: vessel: SpaceCenter.Vessel
+
+      The vessel.
+
+      :Attribute: Read-only, cannot be set
+
+   .. attribute:: kind: SpaceCenter.SpaceObjectKind
+
+      Whether the space object is an asteroid or a comet.
+
+      :Attribute: Read-only, cannot be set
+
+   .. attribute:: size_class: SpaceCenter.SpaceObjectSizeClass
+
+      The size class.
+
+      :Attribute: Read-only, cannot be set
+
+   .. attribute:: comet_type: string | nil
+
+      The comet's orbit type, e.g. ``"short"``, or ``nil`` for an asteroid.
+
+      :Attribute: Read-only, cannot be set
+
+   .. attribute:: tracked: boolean
+
+      Whether the tracking station is tracking the space object.
+
+      :Attribute: Read-only, cannot be set
+
+      .. note::
+
+         The members of :class:`SpaceCenter.Vessel`, such as its orbit, give the space object's
+         state while it is untracked too.
+
+   .. method:: start_tracking()
+
+      Starts tracking the space object.
+
+
+      .. note::
+
+         Throws an exception if the tracking station cannot yet track space objects.
+
+   .. method:: stop_tracking()
+
+      Stops tracking the space object.
+
+
+      .. note::
+
+         The space object is lost after :attr:`SpaceCenter.SpaceObject.time_to_signal_loss`. Does nothing if
+         the space object is not tracked.
+
+   .. attribute:: signal_strength: number
+
+      The tracking station's signal strength, between 0 and 1.
+
+      :Attribute: Read-only, cannot be set
+
+   .. attribute:: time_to_signal_loss: number
+
+      The time until an untracked space object is lost, in seconds, or ``NaN`` while it
+      is tracked.
+
+      :Attribute: Read-only, cannot be set
+
+
+
+.. class:: SpaceObjectKind
+
+   The kind of a space object.
+   See :attr:`SpaceCenter.SpaceObject.kind`.
+
+
+   .. data:: asteroid
+
+      An asteroid.
+
+
+   .. data:: comet
+
+      A comet.
+
+
+
+.. class:: SpaceObjectSizeClass
+
+   The size class of an asteroid or comet, from A for the smallest to I for the largest.
+   See :attr:`SpaceCenter.SpaceObject.size_class`.
+
+
+   .. data:: a
+
+      Class A, the smallest.
+
+
+   .. data:: b
+
+      Class B.
+
+
+   .. data:: c
+
+      Class C.
+
+
+   .. data:: d
+
+      Class D.
+
+
+   .. data:: e
+
+      Class E.
+
+
+   .. data:: f
+
+      Class F.
+
+
+   .. data:: g
+
+      Class G.
+
+
+   .. data:: h
+
+      Class H.
+
+
+   .. data:: i
+
+      Class I, the largest.

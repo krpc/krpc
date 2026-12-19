@@ -1,0 +1,1046 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: mechjeb
+   :no-index:
+
+ManeuverPlanner
+===============
+
+
+.. go:type:: ManeuverPlanner
+
+   The Maneuver Planner window, which makes maneuver nodes for its operations, and
+   executes them.
+
+   .. note::
+
+      MechJeb shares the operations, and most of their settings, between vessels.
+
+   .. go:method:: OperationAdvancedTransfer(ctx context.Context) (OperationAdvancedTransfer, error)
+
+      The operation that transfers to another planet, at the departure that needs the
+      least delta-v.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~mechjeb.OperationAdvancedTransfer`
+      :Game Scenes: Flight
+
+   .. go:method:: OperationApoapsis(ctx context.Context) (OperationApoapsis, error)
+
+      The operation that changes the apoapsis.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~mechjeb.OperationApoapsis`
+      :Game Scenes: Flight
+
+   .. go:method:: OperationCircularize(ctx context.Context) (OperationCircularize, error)
+
+      The operation that circularizes the orbit.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~mechjeb.OperationCircularize`
+      :Game Scenes: Flight
+
+   .. go:method:: OperationCourseCorrection(ctx context.Context) (OperationCourseCorrection, error)
+
+      The operation that fine tunes the closest approach to the target.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~mechjeb.OperationCourseCorrection`
+      :Game Scenes: Flight
+
+   .. go:method:: OperationEccentricity(ctx context.Context) (OperationEccentricity, error)
+
+      The operation that changes the eccentricity.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~mechjeb.OperationEccentricity`
+      :Game Scenes: Flight
+
+   .. go:method:: OperationEllipticize(ctx context.Context) (OperationEllipticize, error)
+
+      The operation that changes both the periapsis and the apoapsis.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~mechjeb.OperationEllipticize`
+      :Game Scenes: Flight
+
+   .. go:method:: OperationInclination(ctx context.Context) (OperationInclination, error)
+
+      The operation that changes the inclination.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~mechjeb.OperationInclination`
+      :Game Scenes: Flight
+
+   .. go:method:: OperationInterplanetaryTransfer(ctx context.Context) (OperationInterplanetaryTransfer, error)
+
+      The operation that transfers to another planet.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~mechjeb.OperationInterplanetaryTransfer`
+      :Game Scenes: Flight
+
+   .. go:method:: OperationKillRelVel(ctx context.Context) (OperationKillRelVel, error)
+
+      The operation that matches velocities with the target.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~mechjeb.OperationKillRelVel`
+      :Game Scenes: Flight
+
+   .. go:method:: OperationLambert(ctx context.Context) (OperationLambert, error)
+
+      The operation that intercepts the target at a chosen time.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~mechjeb.OperationLambert`
+      :Game Scenes: Flight
+
+   .. go:method:: OperationLan(ctx context.Context) (OperationLan, error)
+
+      The operation that changes the longitude of the ascending node.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~mechjeb.OperationLan`
+      :Game Scenes: Flight
+
+   .. go:method:: OperationLongitude(ctx context.Context) (OperationLongitude, error)
+
+      The operation that changes the surface longitude of the apsis.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~mechjeb.OperationLongitude`
+      :Game Scenes: Flight
+
+   .. go:method:: OperationMoonReturn(ctx context.Context) (OperationMoonReturn, error)
+
+      The operation that returns from a moon.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~mechjeb.OperationMoonReturn`
+      :Game Scenes: Flight
+
+   .. go:method:: OperationPeriapsis(ctx context.Context) (OperationPeriapsis, error)
+
+      The operation that changes the periapsis.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~mechjeb.OperationPeriapsis`
+      :Game Scenes: Flight
+
+   .. go:method:: OperationPlane(ctx context.Context) (OperationPlane, error)
+
+      The operation that matches planes with the target.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~mechjeb.OperationPlane`
+      :Game Scenes: Flight
+
+   .. go:method:: OperationResonantOrbit(ctx context.Context) (OperationResonantOrbit, error)
+
+      The operation that changes to a resonant orbit.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~mechjeb.OperationResonantOrbit`
+      :Game Scenes: Flight
+
+   .. go:method:: OperationSemiMajor(ctx context.Context) (OperationSemiMajor, error)
+
+      The operation that changes the semi-major axis.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~mechjeb.OperationSemiMajor`
+      :Game Scenes: Flight
+
+   .. go:method:: OperationTransfer(ctx context.Context) (OperationTransfer, error)
+
+      The operation that transfers to the target.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~mechjeb.OperationTransfer`
+      :Game Scenes: Flight
+
+   .. go:method:: AbortNodeExecution(ctx context.Context) error
+
+      Stop executing the maneuver nodes.
+
+      :Game Scenes: Flight
+
+   .. go:method:: ExecuteAllNodes(ctx context.Context) error
+
+      Execute all the maneuver nodes. Throws an exception if the vessel has no maneuver
+      node.
+
+      :Game Scenes: Flight
+
+   .. go:method:: ExecuteNextNode(ctx context.Context) error
+
+      Execute the next maneuver node. Throws an exception if the vessel has no maneuver
+      node.
+
+      :Game Scenes: Flight
+
+   .. go:method:: Autowarp(ctx context.Context) (bool, error)
+                  SetAutowarp(ctx context.Context, value bool) error
+
+      Whether to warp time to the burn.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The same setting as :go:meth:`~mechjeb.AscentSettings.Autowarp`,
+         :go:meth:`~mechjeb.LandingGuidance.Autowarp` and :go:meth:`~mechjeb.RendezvousAutopilot.Autowarp`.
+
+   .. go:method:: ExecutingNode(ctx context.Context) (bool, error)
+
+      Whether a maneuver node is being executed.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: LeadTime(ctx context.Context) (float64, error)
+                  SetLeadTime(ctx context.Context, value float64) error
+
+      The time before the burn at which time warp stops, in seconds.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: RCSOnly(ctx context.Context) (bool, error)
+                  SetRCSOnly(ctx context.Context, value bool) error
+
+      Whether to burn with the RCS thrusters in place of the engines.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: KillRollRotation(ctx context.Context) (bool, error)
+                  SetKillRollRotation(ctx context.Context, value bool) error
+
+      Whether to stop the vessel's roll before the burn.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+
+
+.. go:type:: OperationError struct
+
+   Thrown when an operation cannot make its nodes, such as when it needs a target and
+   there is none.
+
+   Wraps :go:type:`krpc.ServerError`, which ``errors.As`` also matches.
+
+
+
+TimeSelector
+------------
+
+
+.. go:type:: TimeSelector
+
+   The time of a maneuver.
+
+   .. go:method:: CircularizeAltitude(ctx context.Context) (float64, error)
+                  SetCircularizeAltitude(ctx context.Context, value float64) error
+
+      The altitude, in meters.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Applies to :go:const:`~mechjeb.TimeReferenceAltitude`.
+
+   .. go:method:: LeadTime(ctx context.Context) (float64, error)
+                  SetLeadTime(ctx context.Context, value float64) error
+
+      The time from now, in seconds.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Applies to :go:const:`~mechjeb.TimeReferenceXFromNow`.
+
+   .. go:method:: TimeReference(ctx context.Context) (TimeReference, error)
+                  SetTimeReference(ctx context.Context, value TimeReference) error
+
+      The time reference. Throws an exception if set to a reference the operation does
+      not allow.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~mechjeb.TimeReference`
+      :Game Scenes: Flight
+
+
+
+.. go:type:: TimeReference int32
+
+   The time reference of a maneuver. See :go:meth:`~mechjeb.TimeSelector.TimeReference`.
+
+
+.. go:const:: TimeReferenceComputed
+
+   At the optimum time.
+
+
+.. go:const:: TimeReferenceXFromNow
+
+   After :go:meth:`~mechjeb.TimeSelector.LeadTime`.
+
+
+.. go:const:: TimeReferenceApoapsis
+
+   At the next apoapsis.
+
+
+.. go:const:: TimeReferencePeriapsis
+
+   At the next periapsis.
+
+
+.. go:const:: TimeReferenceAltitude
+
+   At :go:meth:`~mechjeb.TimeSelector.CircularizeAltitude`.
+
+
+.. go:const:: TimeReferenceEqAscending
+
+   At the equatorial ascending node.
+
+
+.. go:const:: TimeReferenceEqDescending
+
+   At the equatorial descending node.
+
+
+.. go:const:: TimeReferenceRelAscending
+
+   At the next ascending node with the target.
+
+
+.. go:const:: TimeReferenceRelDescending
+
+   At the next descending node with the target.
+
+
+.. go:const:: TimeReferenceClosestApproach
+
+   At the closest approach to the target.
+
+
+.. go:const:: TimeReferenceEqHighestAd
+
+   At the cheaper of the equatorial ascending and descending nodes.
+
+
+.. go:const:: TimeReferenceEqNearestAd
+
+   At the nearer of the equatorial ascending and descending nodes.
+
+
+.. go:const:: TimeReferenceRelHighestAd
+
+   At the cheaper of the ascending and descending nodes with the target.
+
+
+.. go:const:: TimeReferenceRelNearestAd
+
+   At the nearer of the ascending and descending nodes with the target.
+
+
+
+Operations
+----------
+
+Operation
+^^^^^^^^^
+
+
+.. go:type:: Operation
+
+   The base class of the operations of the maneuver planner.
+
+   | Derived classes: :go:type:`~mechjeb.OperationAdvancedTransfer`, :go:type:`~mechjeb.OperationCourseCorrection`, :go:type:`~mechjeb.OperationInterplanetaryTransfer`, :go:type:`~mechjeb.OperationMoonReturn`, :go:type:`~mechjeb.TimedOperation`
+
+   .. go:method:: ErrorMessage(ctx context.Context) (string, error)
+
+      The warning or error from the last call to ``MakeNodes``, or an empty string.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``string``
+      :Game Scenes: Flight
+
+   .. go:method:: MakeNodes(ctx context.Context) ([]spacecenter.Node, error)
+
+      Make the maneuver nodes of the operation. Throws an :go:type:`~mechjeb.OperationError`
+      if the operation cannot make them.
+
+      :returns: The maneuver nodes.
+      :rtype: ``[]spacecenter.Node``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
+         left in ``ErrorMessage``.
+
+
+
+TimedOperation
+^^^^^^^^^^^^^^
+
+
+.. go:type:: TimedOperation
+
+   The base class of the operations of the maneuver planner that happen at a selected time.
+
+   | Base class: :go:type:`~mechjeb.Operation`
+   | Derived classes: :go:type:`~mechjeb.OperationApoapsis`, :go:type:`~mechjeb.OperationCircularize`, :go:type:`~mechjeb.OperationEccentricity`, :go:type:`~mechjeb.OperationEllipticize`, :go:type:`~mechjeb.OperationInclination`, :go:type:`~mechjeb.OperationKillRelVel`, :go:type:`~mechjeb.OperationLambert`, :go:type:`~mechjeb.OperationLan`, :go:type:`~mechjeb.OperationLongitude`, :go:type:`~mechjeb.OperationPeriapsis`, :go:type:`~mechjeb.OperationPlane`, :go:type:`~mechjeb.OperationResonantOrbit`, :go:type:`~mechjeb.OperationSemiMajor`, :go:type:`~mechjeb.OperationTransfer`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~mechjeb.Operation`: :go:meth:`ErrorMessage <mechjeb.Operation.ErrorMessage>`, :go:meth:`MakeNodes <mechjeb.Operation.MakeNodes>`
+
+   .. go:method:: TimeSelector(ctx context.Context) (TimeSelector, error)
+
+      The time of the maneuver.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~mechjeb.TimeSelector`
+      :Game Scenes: Flight
+
+
+
+OperationAdvancedTransfer
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+.. go:type:: OperationAdvancedTransfer
+
+   An interplanetary transfer to the target body, at the departure that needs the least
+   delta-v before :go:meth:`~mechjeb.OperationAdvancedTransfer.MaxArrivalTime`.
+
+   .. note::
+
+      MechJeb searches for the departure in the background. The first call to
+      ``MakeNodes`` starts the search, and throws an :go:type:`~mechjeb.OperationError`
+      until it finishes. See :go:meth:`~mechjeb.OperationAdvancedTransfer.Searching`.
+
+   | Base class: :go:type:`~mechjeb.Operation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~mechjeb.Operation`: :go:meth:`ErrorMessage <mechjeb.Operation.ErrorMessage>`, :go:meth:`MakeNodes <mechjeb.Operation.MakeNodes>`
+
+   .. go:method:: MaxArrivalTime(ctx context.Context) (float64, error)
+                  SetMaxArrivalTime(ctx context.Context, value float64) error
+
+      The latest arrival time, as a time from now, in seconds.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: IncludeCaptureBurn(ctx context.Context) (bool, error)
+                  SetIncludeCaptureBurn(ctx context.Context, value bool) error
+
+      Whether to plan a capture burn at the destination.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: PeriapsisHeight(ctx context.Context) (float64, error)
+                  SetPeriapsisHeight(ctx context.Context, value float64) error
+
+      The altitude of the periapsis at the destination, in meters.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: Searching(ctx context.Context) (bool, error)
+
+      Whether MechJeb is searching for the departure.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: SearchProgress(ctx context.Context) (int32, error)
+
+      The progress of the search for the departure, as a percentage.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``int32``
+      :Game Scenes: Flight
+
+
+
+OperationApoapsis
+^^^^^^^^^^^^^^^^^
+
+
+.. go:type:: OperationApoapsis
+
+   Change the apoapsis.
+
+   | Base class: :go:type:`~mechjeb.TimedOperation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~mechjeb.TimedOperation`: :go:meth:`TimeSelector <mechjeb.TimedOperation.TimeSelector>`
+      * From :go:type:`~mechjeb.Operation`: :go:meth:`ErrorMessage <mechjeb.Operation.ErrorMessage>`, :go:meth:`MakeNodes <mechjeb.Operation.MakeNodes>`
+
+   .. go:method:: NewApoapsis(ctx context.Context) (float64, error)
+                  SetNewApoapsis(ctx context.Context, value float64) error
+
+      The new apoapsis altitude, in meters.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+
+
+OperationCircularize
+^^^^^^^^^^^^^^^^^^^^
+
+
+.. go:type:: OperationCircularize
+
+   Circularize the orbit.
+
+   .. note::
+
+      To raise the periapsis to the apoapsis, set the time to :go:const:`~mechjeb.TimeReferenceApoapsis`, and to lower the apoapsis to the periapsis, set it to :go:const:`~mechjeb.TimeReferencePeriapsis`. These are the cheapest.
+
+   | Base class: :go:type:`~mechjeb.TimedOperation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~mechjeb.TimedOperation`: :go:meth:`TimeSelector <mechjeb.TimedOperation.TimeSelector>`
+      * From :go:type:`~mechjeb.Operation`: :go:meth:`ErrorMessage <mechjeb.Operation.ErrorMessage>`, :go:meth:`MakeNodes <mechjeb.Operation.MakeNodes>`
+
+
+
+OperationCourseCorrection
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+.. go:type:: OperationCourseCorrection
+
+   Fine tune the closest approach to the target.
+
+   | Base class: :go:type:`~mechjeb.Operation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~mechjeb.Operation`: :go:meth:`ErrorMessage <mechjeb.Operation.ErrorMessage>`, :go:meth:`MakeNodes <mechjeb.Operation.MakeNodes>`
+
+   .. go:method:: FinalPeriapsisAltitude(ctx context.Context) (float64, error)
+                  SetFinalPeriapsisAltitude(ctx context.Context, value float64) error
+
+      The periapsis altitude at a target body, in meters.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: InterceptDistance(ctx context.Context) (float64, error)
+                  SetInterceptDistance(ctx context.Context, value float64) error
+
+      The closest approach distance to a target vessel, in meters.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+
+
+OperationEccentricity
+^^^^^^^^^^^^^^^^^^^^^
+
+
+.. go:type:: OperationEccentricity
+
+   Change the eccentricity.
+
+   | Base class: :go:type:`~mechjeb.TimedOperation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~mechjeb.TimedOperation`: :go:meth:`TimeSelector <mechjeb.TimedOperation.TimeSelector>`
+      * From :go:type:`~mechjeb.Operation`: :go:meth:`ErrorMessage <mechjeb.Operation.ErrorMessage>`, :go:meth:`MakeNodes <mechjeb.Operation.MakeNodes>`
+
+   .. go:method:: NewEccentricity(ctx context.Context) (float64, error)
+                  SetNewEccentricity(ctx context.Context, value float64) error
+
+      The new eccentricity.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+
+
+OperationEllipticize
+^^^^^^^^^^^^^^^^^^^^
+
+
+.. go:type:: OperationEllipticize
+
+   Change both the periapsis and the apoapsis.
+
+   | Base class: :go:type:`~mechjeb.TimedOperation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~mechjeb.TimedOperation`: :go:meth:`TimeSelector <mechjeb.TimedOperation.TimeSelector>`
+      * From :go:type:`~mechjeb.Operation`: :go:meth:`ErrorMessage <mechjeb.Operation.ErrorMessage>`, :go:meth:`MakeNodes <mechjeb.Operation.MakeNodes>`
+
+   .. go:method:: NewApoapsis(ctx context.Context) (float64, error)
+                  SetNewApoapsis(ctx context.Context, value float64) error
+
+      The new apoapsis altitude, in meters.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: NewPeriapsis(ctx context.Context) (float64, error)
+                  SetNewPeriapsis(ctx context.Context, value float64) error
+
+      The new periapsis altitude, in meters.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+
+
+OperationInclination
+^^^^^^^^^^^^^^^^^^^^
+
+
+.. go:type:: OperationInclination
+
+   Change the inclination.
+
+   | Base class: :go:type:`~mechjeb.TimedOperation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~mechjeb.TimedOperation`: :go:meth:`TimeSelector <mechjeb.TimedOperation.TimeSelector>`
+      * From :go:type:`~mechjeb.Operation`: :go:meth:`ErrorMessage <mechjeb.Operation.ErrorMessage>`, :go:meth:`MakeNodes <mechjeb.Operation.MakeNodes>`
+
+   .. go:method:: NewInclination(ctx context.Context) (float64, error)
+                  SetNewInclination(ctx context.Context, value float64) error
+
+      The new inclination, in degrees.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+
+
+OperationInterplanetaryTransfer
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+.. go:type:: OperationInterplanetaryTransfer
+
+   Transfer to another planet.
+
+   | Base class: :go:type:`~mechjeb.Operation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~mechjeb.Operation`: :go:meth:`ErrorMessage <mechjeb.Operation.ErrorMessage>`, :go:meth:`MakeNodes <mechjeb.Operation.MakeNodes>`
+
+   .. go:method:: WaitForPhaseAngle(ctx context.Context) (bool, error)
+                  SetWaitForPhaseAngle(ctx context.Context, value bool) error
+
+      Whether to wait for the optimal phase angle. Otherwise the transfer happens now.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+
+
+OperationKillRelVel
+^^^^^^^^^^^^^^^^^^^
+
+
+.. go:type:: OperationKillRelVel
+
+   Match velocities with the target.
+
+   | Base class: :go:type:`~mechjeb.TimedOperation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~mechjeb.TimedOperation`: :go:meth:`TimeSelector <mechjeb.TimedOperation.TimeSelector>`
+      * From :go:type:`~mechjeb.Operation`: :go:meth:`ErrorMessage <mechjeb.Operation.ErrorMessage>`, :go:meth:`MakeNodes <mechjeb.Operation.MakeNodes>`
+
+
+
+OperationLambert
+^^^^^^^^^^^^^^^^
+
+
+.. go:type:: OperationLambert
+
+   Intercept the target at a chosen time.
+
+   | Base class: :go:type:`~mechjeb.TimedOperation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~mechjeb.TimedOperation`: :go:meth:`TimeSelector <mechjeb.TimedOperation.TimeSelector>`
+      * From :go:type:`~mechjeb.Operation`: :go:meth:`ErrorMessage <mechjeb.Operation.ErrorMessage>`, :go:meth:`MakeNodes <mechjeb.Operation.MakeNodes>`
+
+   .. go:method:: InterceptInterval(ctx context.Context) (float64, error)
+                  SetInterceptInterval(ctx context.Context, value float64) error
+
+      The time from the maneuver to the intercept, in seconds.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+
+
+OperationLan
+^^^^^^^^^^^^
+
+
+.. go:type:: OperationLan
+
+   Change the longitude of the ascending node.
+
+   | Base class: :go:type:`~mechjeb.TimedOperation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~mechjeb.TimedOperation`: :go:meth:`TimeSelector <mechjeb.TimedOperation.TimeSelector>`
+      * From :go:type:`~mechjeb.Operation`: :go:meth:`ErrorMessage <mechjeb.Operation.ErrorMessage>`, :go:meth:`MakeNodes <mechjeb.Operation.MakeNodes>`
+
+   .. go:method:: NewLAN(ctx context.Context) (float64, error)
+                  SetNewLAN(ctx context.Context, value float64) error
+
+      The new longitude of the ascending node, in degrees.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         MechJeb holds this value in the target controller of each vessel, as the longitude of
+         the position target. Setting it also moves the position target.
+
+
+
+OperationLongitude
+^^^^^^^^^^^^^^^^^^
+
+
+.. go:type:: OperationLongitude
+
+   Change the surface longitude of the apsis.
+
+   | Base class: :go:type:`~mechjeb.TimedOperation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~mechjeb.TimedOperation`: :go:meth:`TimeSelector <mechjeb.TimedOperation.TimeSelector>`
+      * From :go:type:`~mechjeb.Operation`: :go:meth:`ErrorMessage <mechjeb.Operation.ErrorMessage>`, :go:meth:`MakeNodes <mechjeb.Operation.MakeNodes>`
+
+   .. go:method:: NewSurfaceLongitude(ctx context.Context) (float64, error)
+                  SetNewSurfaceLongitude(ctx context.Context, value float64) error
+
+      The new surface longitude of the apsis after one orbit, in degrees.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         MechJeb holds this value in the target controller of each vessel, as the longitude of
+         the position target. Setting it also moves the position target.
+
+
+
+OperationMoonReturn
+^^^^^^^^^^^^^^^^^^^
+
+
+.. go:type:: OperationMoonReturn
+
+   Return from a moon to the body it orbits.
+
+   | Base class: :go:type:`~mechjeb.Operation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~mechjeb.Operation`: :go:meth:`ErrorMessage <mechjeb.Operation.ErrorMessage>`, :go:meth:`MakeNodes <mechjeb.Operation.MakeNodes>`
+
+   .. go:method:: MoonReturnAltitude(ctx context.Context) (float64, error)
+                  SetMoonReturnAltitude(ctx context.Context, value float64) error
+
+      The approximate periapsis altitude at the body, in meters.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+
+
+OperationPeriapsis
+^^^^^^^^^^^^^^^^^^
+
+
+.. go:type:: OperationPeriapsis
+
+   Change the periapsis.
+
+   | Base class: :go:type:`~mechjeb.TimedOperation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~mechjeb.TimedOperation`: :go:meth:`TimeSelector <mechjeb.TimedOperation.TimeSelector>`
+      * From :go:type:`~mechjeb.Operation`: :go:meth:`ErrorMessage <mechjeb.Operation.ErrorMessage>`, :go:meth:`MakeNodes <mechjeb.Operation.MakeNodes>`
+
+   .. go:method:: NewPeriapsis(ctx context.Context) (float64, error)
+                  SetNewPeriapsis(ctx context.Context, value float64) error
+
+      The new periapsis altitude, in meters.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+
+
+OperationPlane
+^^^^^^^^^^^^^^
+
+
+.. go:type:: OperationPlane
+
+   Match planes with the target.
+
+   | Base class: :go:type:`~mechjeb.TimedOperation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~mechjeb.TimedOperation`: :go:meth:`TimeSelector <mechjeb.TimedOperation.TimeSelector>`
+      * From :go:type:`~mechjeb.Operation`: :go:meth:`ErrorMessage <mechjeb.Operation.ErrorMessage>`, :go:meth:`MakeNodes <mechjeb.Operation.MakeNodes>`
+
+
+
+OperationResonantOrbit
+^^^^^^^^^^^^^^^^^^^^^^
+
+
+.. go:type:: OperationResonantOrbit
+
+   Change to a resonant orbit, to place satellites in a constellation.
+
+   .. note::
+
+      Start from an orbit in the plane of the constellation. To deploy satellites, set the
+      denominator to their number. A numerator one less than the denominator is the cheapest,
+      though not the fastest. The two numbers must have no common factor.
+
+   | Base class: :go:type:`~mechjeb.TimedOperation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~mechjeb.TimedOperation`: :go:meth:`TimeSelector <mechjeb.TimedOperation.TimeSelector>`
+      * From :go:type:`~mechjeb.Operation`: :go:meth:`ErrorMessage <mechjeb.Operation.ErrorMessage>`, :go:meth:`MakeNodes <mechjeb.Operation.MakeNodes>`
+
+   .. go:method:: ResonanceDenominator(ctx context.Context) (int32, error)
+                  SetResonanceDenominator(ctx context.Context, value int32) error
+
+      The denominator of the ratio of the new orbital period to the current one.
+
+      :Property: Can be read or written
+      :rtype: ``int32``
+      :Game Scenes: Flight
+
+   .. go:method:: ResonanceNumerator(ctx context.Context) (int32, error)
+                  SetResonanceNumerator(ctx context.Context, value int32) error
+
+      The numerator of the ratio of the new orbital period to the current one.
+
+      :Property: Can be read or written
+      :rtype: ``int32``
+      :Game Scenes: Flight
+
+
+
+OperationSemiMajor
+^^^^^^^^^^^^^^^^^^
+
+
+.. go:type:: OperationSemiMajor
+
+   Change the semi-major axis.
+
+   | Base class: :go:type:`~mechjeb.TimedOperation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~mechjeb.TimedOperation`: :go:meth:`TimeSelector <mechjeb.TimedOperation.TimeSelector>`
+      * From :go:type:`~mechjeb.Operation`: :go:meth:`ErrorMessage <mechjeb.Operation.ErrorMessage>`, :go:meth:`MakeNodes <mechjeb.Operation.MakeNodes>`
+
+   .. go:method:: NewSemiMajorAxis(ctx context.Context) (float64, error)
+                  SetNewSemiMajorAxis(ctx context.Context, value float64) error
+
+      The new semi-major axis, in meters.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+
+
+OperationTransfer
+^^^^^^^^^^^^^^^^^
+
+
+.. go:type:: OperationTransfer
+
+   A bi-impulsive (Hohmann) transfer to the target, within one sphere of influence. It
+   suits a rendezvous with a vessel or a transfer to a moon.
+
+   .. note::
+
+      Despite the name, the transfer is often uni-impulsive. It happens at the selected time,
+      or at the optimum time.
+
+   | Base class: :go:type:`~mechjeb.TimedOperation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~mechjeb.TimedOperation`: :go:meth:`TimeSelector <mechjeb.TimedOperation.TimeSelector>`
+      * From :go:type:`~mechjeb.Operation`: :go:meth:`ErrorMessage <mechjeb.Operation.ErrorMessage>`, :go:meth:`MakeNodes <mechjeb.Operation.MakeNodes>`
+
+   .. go:method:: Capture(ctx context.Context) (bool, error)
+                  SetCapture(ctx context.Context, value bool) error
+
+      Whether the transfer ends in the target's orbit. Without capture, it is an impact or
+      a flyby.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: PlanCapture(ctx context.Context) (bool, error)
+                  SetPlanCapture(ctx context.Context, value bool) error
+
+      Whether to make a second node for the capture burn.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :go:meth:`~mechjeb.OperationTransfer.Capture`.
+
+   .. go:method:: Rendezvous(ctx context.Context) (bool, error)
+                  SetRendezvous(ctx context.Context, value bool) error
+
+      Whether to meet the target, rather than reach its orbit.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: LagTime(ctx context.Context) (float64, error)
+                  SetLagTime(ctx context.Context, value float64) error
+
+      The time by which the vessel arrives behind the target, in seconds.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :go:meth:`~mechjeb.OperationTransfer.Rendezvous`.
+
+   .. go:method:: Coplanar(ctx context.Context) (bool, error)
+                  SetCoplanar(ctx context.Context, value bool) error
+
+      Whether the transfer stays in the vessel's orbital plane.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight

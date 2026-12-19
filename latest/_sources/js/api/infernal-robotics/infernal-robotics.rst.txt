@@ -69,3 +69,15 @@ Provides functionality to interact with Infernal Robotics Next.
    :type name: ``string``
    :rtype: :class:`InfernalRobotics.Servo` or ``null``
    :Game Scenes: Flight
+
+
+
+
+
+.. function:: servo(part)
+
+   The servo on the given *part*, or ``null`` if it has none.
+
+   :param part: The part.
+   :type part: :class:`SpaceCenter.Part`
+   :rtype: :class:`InfernalRobotics.Servo` or ``null``

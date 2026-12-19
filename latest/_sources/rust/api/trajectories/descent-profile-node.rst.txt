@@ -1,0 +1,43 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::trajectories
+
+DescentProfileNode
+==================
+
+
+.. rust:struct:: DescentProfileNode
+
+   A node of the descent profile.
+
+   .. rust:fn:: angle(&self) -> krpc::Result<f64>
+              set_angle(&self, value: f64) -> krpc::Result<()>
+
+      The angle in degrees, from -180 to 180.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: mode(&self) -> krpc::Result<DescentProfileMode>
+              set_mode(&self, value: DescentProfileMode) -> krpc::Result<()>
+
+      Whether :rust:fn:`~krpc::trajectories::DescentProfileNode::angle` is the angle of attack or the angle from the horizon.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+
+.. rust:enum:: DescentProfileMode
+
+   The reference for the angle of a descent profile node.
+
+
+   .. rust:variant:: AngleOfAttack
+
+      The angle of attack, from prograde.
+
+
+   .. rust:variant:: Horizon
+
+      The angle from the horizon.

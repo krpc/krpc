@@ -1,0 +1,438 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: spacecenter
+   :no-index:
+
+Contracts
+=========
+
+
+.. go:type:: ContractManager
+
+   Contracts manager.
+   Obtained by calling :go:meth:`~spacecenter.Service.ContractManager`.
+
+   .. go:method:: Types(ctx context.Context) (map[string]struct{}, error)
+
+      A list of all contract types.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``map[string]struct{}``
+   
+
+   .. go:method:: AllContracts(ctx context.Context) ([]Contract, error)
+
+      A list of all contracts.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Contract``
+   
+
+   .. go:method:: ActiveContracts(ctx context.Context) ([]Contract, error)
+
+      A list of all active contracts.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Contract``
+   
+
+   .. go:method:: OfferedContracts(ctx context.Context) ([]Contract, error)
+
+      A list of all offered, but unaccepted, contracts.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Contract``
+   
+
+   .. go:method:: CompletedContracts(ctx context.Context) ([]Contract, error)
+
+      A list of all completed contracts.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Contract``
+   
+
+   .. go:method:: FailedContracts(ctx context.Context) ([]Contract, error)
+
+      A list of all failed contracts.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Contract``
+   
+
+
+
+.. go:type:: Contract
+
+   A contract. Can be accessed using :go:meth:`~spacecenter.Service.ContractManager`.
+
+   .. go:method:: Type(ctx context.Context) (string, error)
+
+      Type of the contract.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``string``
+   
+
+   .. go:method:: Title(ctx context.Context) (string, error)
+
+      Title of the contract.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``string``
+   
+
+   .. go:method:: Description(ctx context.Context) (string, error)
+
+      Description of the contract.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``string``
+   
+
+   .. go:method:: Notes(ctx context.Context) (string, error)
+
+      Notes for the contract.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``string``
+   
+
+   .. go:method:: Synopsis(ctx context.Context) (string, error)
+
+      Synopsis for the contract.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``string``
+   
+
+   .. go:method:: Keywords(ctx context.Context) ([]string, error)
+
+      Keywords for the contract.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]string``
+   
+
+   .. go:method:: State(ctx context.Context) (ContractState, error)
+
+      State of the contract.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.ContractState`
+   
+
+   .. go:method:: Seen(ctx context.Context) (bool, error)
+
+      Whether the contract has been seen.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: Read(ctx context.Context) (bool, error)
+
+      Whether the contract has been read.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: Active(ctx context.Context) (bool, error)
+
+      Whether the contract is active.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: Failed(ctx context.Context) (bool, error)
+
+      Whether the contract has been failed.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: CanBeCanceled(ctx context.Context) (bool, error)
+
+      Whether the contract can be canceled.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: CanBeDeclined(ctx context.Context) (bool, error)
+
+      Whether the contract can be declined.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: CanBeFailed(ctx context.Context) (bool, error)
+
+      Whether the contract can be failed.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: Accept(ctx context.Context) error
+
+      Accept an offered contract.
+
+   
+
+   .. go:method:: Cancel(ctx context.Context) error
+
+      Cancel an active contract.
+
+   
+
+   .. go:method:: Decline(ctx context.Context) error
+
+      Decline an offered contract.
+
+   
+
+   .. go:method:: FundsAdvance(ctx context.Context) (float64, error)
+
+      Funds received when accepting the contract.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: FundsCompletion(ctx context.Context) (float64, error)
+
+      Funds received on completion of the contract.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: FundsFailure(ctx context.Context) (float64, error)
+
+      Funds lost if the contract is failed.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: ReputationCompletion(ctx context.Context) (float64, error)
+
+      Reputation gained on completion of the contract.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: ReputationFailure(ctx context.Context) (float64, error)
+
+      Reputation lost if the contract is failed.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: ScienceCompletion(ctx context.Context) (float64, error)
+
+      Science gained on completion of the contract.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: Parameters(ctx context.Context) ([]ContractParameter, error)
+
+      Parameters for the contract.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]ContractParameter``
+   
+
+   .. go:method:: DateAccepted(ctx context.Context) (float64, error)
+
+      Universal time at which the contract was accepted, in seconds.
+      Zero if the contract has not been accepted.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: DateDeadline(ctx context.Context) (float64, error)
+
+      Universal time by which the contract must be completed, in seconds.
+      Zero if the contract has no deadline.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: DateExpire(ctx context.Context) (float64, error)
+
+      Universal time at which the contract offer expires, in seconds.
+      Zero if the contract has no expiry date.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: DateFinished(ctx context.Context) (float64, error)
+
+      Universal time at which the contract was completed or failed, in seconds.
+      Zero if the contract has not finished or KSP did not record a finish time.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+
+
+.. go:type:: ContractState int32
+
+   The state of a contract. See :go:meth:`~spacecenter.Contract.State`.
+
+
+.. go:const:: ContractStateActive
+
+   The contract is active.
+
+
+.. go:const:: ContractStateCanceled
+
+   The contract has been canceled.
+
+
+.. go:const:: ContractStateCompleted
+
+   The contract has been completed.
+
+
+.. go:const:: ContractStateDeadlineExpired
+
+   The deadline for the contract has expired.
+
+
+.. go:const:: ContractStateDeclined
+
+   The contract has been declined.
+
+
+.. go:const:: ContractStateFailed
+
+   The contract has been failed.
+
+
+.. go:const:: ContractStateGenerated
+
+   The contract has been generated.
+
+
+.. go:const:: ContractStateOffered
+
+   The contract has been offered to the player.
+
+
+.. go:const:: ContractStateOfferExpired
+
+   The contract was offered to the player, but the offer expired.
+
+
+.. go:const:: ContractStateWithdrawn
+
+   The contract has been withdrawn.
+
+
+
+.. go:type:: ContractParameter
+
+   A contract parameter. See :go:meth:`~spacecenter.Contract.Parameters`.
+
+   .. go:method:: Title(ctx context.Context) (string, error)
+
+      Title of the parameter.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``string``
+   
+
+   .. go:method:: Notes(ctx context.Context) (string, error)
+
+      Notes for the parameter.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``string``
+   
+
+   .. go:method:: Children(ctx context.Context) ([]ContractParameter, error)
+
+      Child contract parameters.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]ContractParameter``
+   
+
+   .. go:method:: Completed(ctx context.Context) (bool, error)
+
+      Whether the parameter has been completed.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: Failed(ctx context.Context) (bool, error)
+
+      Whether the parameter has been failed.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: Optional(ctx context.Context) (bool, error)
+
+      Whether the contract parameter is optional.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: FundsCompletion(ctx context.Context) (float64, error)
+
+      Funds received on completion of the contract parameter.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: FundsFailure(ctx context.Context) (float64, error)
+
+      Funds lost if the contract parameter is failed.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: ReputationCompletion(ctx context.Context) (float64, error)
+
+      Reputation gained on completion of the contract parameter.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: ReputationFailure(ctx context.Context) (float64, error)
+
+      Reputation lost if the contract parameter is failed.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: ScienceCompletion(ctx context.Context) (float64, error)
+
+      Science gained on completion of the contract parameter.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``

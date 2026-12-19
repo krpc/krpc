@@ -1,0 +1,37 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::kerbal_engineer_redux
+
+Suicide Burn
+============
+
+
+.. rust:struct:: SuicideBurn
+
+   The latest burn at full thrust, against the surface velocity, that stops the vessel at
+   the terrain.
+
+
+   .. rust:field:: ut: f64
+
+      The universal time at which the burn starts, in seconds.
+
+   .. rust:field:: time_to: f64
+
+      The time until the burn starts, in seconds.
+
+   .. rust:field:: altitude: f64
+
+      The altitude above sea level at which the burn starts, in meters.
+
+   .. rust:field:: delta_v: f64
+
+      The delta-v of the burn, in :math:`\mathrm{m/s}`.
+
+   .. rust:field:: distance: f64
+
+      The distance along the orbit to the start of the burn, in meters.
+
+   .. rust:field:: duration: f64
+
+      The duration of the burn, in seconds.

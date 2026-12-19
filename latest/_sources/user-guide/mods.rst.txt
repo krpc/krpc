@@ -25,10 +25,13 @@ The SpaceCenter service supports these mods:
 * ``Engine.ThrustReversed`` supports the thrust reversers of `Firespitter`_ and
   `KerbalActuators`_.
 * `KSPCommunityPartModules`_ 0.5 or later, or `kOS`_, provides the name tag in ``Part.Tag``.
-* `B9PartSwitch`_ switches a part's subtype when its field is set through ``PartField``.
+* `B9PartSwitch`_ switches a part's subtype in the editor when its field is set through
+  ``PartField``.
 * `TweakScale Rescaled`_ parts report their scaled masses, resources, thrust, torque and cost.
 * `RealAntennas`_ adds the link budget and targeting to ``Antenna``, and data rates to
   ``CommLink``.
+* `Harmony`_ patches the game at run time. With it, ``RCS.ThrustersOverride`` sets the thrust
+  of each thruster of an RCS block.
 * The :doc:`RemoteTech service </python/api/remote-tech>` covers RemoteTech antennas.
 
 kRPC is tested with these versions:
@@ -41,6 +44,10 @@ Mod Services
 These services cover other mods:
 
 .. include:: /mod-services.inc
+
+The MechJeb service supports MechJeb's releases. For MechJeb's development builds,
+`krpc-mechjeb-dev <https://krpc.github.io/krpc-mechjeb-dev/>`_ is a best-effort replacement of
+it, released on its own.
 
 Other Tested Mods
 -----------------

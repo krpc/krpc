@@ -58,6 +58,7 @@ Stage
       Delta-v for this stage in the current situation, in :math:`\mathrm{m/s}`.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note:: Delta-v is only defined for **activation** stages (``decouple`` is ``false``).
                 Calling this on a decouple stage raises an error.
@@ -67,90 +68,105 @@ Stage
       Vacuum delta-v for this stage, in :math:`\mathrm{m/s}`.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. function:: krpc_error_t krpc_SpaceCenter_Stage_SeaLevelDeltaV(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Stage_t instance)
 
       Sea-level delta-v for this stage, in :math:`\mathrm{m/s}`.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. function:: krpc_error_t krpc_SpaceCenter_Stage_Thrust(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Stage_t instance)
 
       Thrust in the current situation, in newtons.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. function:: krpc_error_t krpc_SpaceCenter_Stage_VacuumThrust(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Stage_t instance)
 
       Vacuum thrust, in newtons.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. function:: krpc_error_t krpc_SpaceCenter_Stage_SeaLevelThrust(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Stage_t instance)
 
       Sea-level thrust, in newtons.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. function:: krpc_error_t krpc_SpaceCenter_Stage_TWR(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Stage_t instance)
 
       Thrust-to-weight ratio in the current situation.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. function:: krpc_error_t krpc_SpaceCenter_Stage_VacuumTWR(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Stage_t instance)
 
       Vacuum thrust-to-weight ratio.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. function:: krpc_error_t krpc_SpaceCenter_Stage_SeaLevelTWR(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Stage_t instance)
 
       Sea-level thrust-to-weight ratio.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. function:: krpc_error_t krpc_SpaceCenter_Stage_SpecificImpulse(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Stage_t instance)
 
       Specific impulse in the current situation, in seconds.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. function:: krpc_error_t krpc_SpaceCenter_Stage_VacuumSpecificImpulse(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Stage_t instance)
 
       Vacuum specific impulse, in seconds.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. function:: krpc_error_t krpc_SpaceCenter_Stage_SeaLevelSpecificImpulse(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Stage_t instance)
 
       Sea-level specific impulse, in seconds.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. function:: krpc_error_t krpc_SpaceCenter_Stage_BurnTime(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Stage_t instance)
 
       Burn time for this stage, in seconds.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. function:: krpc_error_t krpc_SpaceCenter_Stage_StartMass(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Stage_t instance)
 
       The mass of the vessel after the stage activates, in :math:`\mathrm{kg}`.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. function:: krpc_error_t krpc_SpaceCenter_Stage_EndMass(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Stage_t instance)
 
       The mass of the vessel when the stage burns out, in :math:`\mathrm{kg}`.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. function:: krpc_error_t krpc_SpaceCenter_Stage_DryMass(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Stage_t instance)
 
       The dry mass of the vessel after the stage activates, in :math:`\mathrm{kg}`.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -161,6 +177,7 @@ Stage
       The fuel mass of the vessel when the stage activates, in :math:`\mathrm{kg}`.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 

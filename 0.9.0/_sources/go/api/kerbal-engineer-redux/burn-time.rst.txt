@@ -1,0 +1,21 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: kerbalengineerredux
+   :no-index:
+
+Burn Time
+=========
+
+
+.. go:type:: BurnTime struct
+
+   The time to burn a delta-v at full thrust, staging as each stage runs dry.
+
+
+   .. go:field:: Duration float64
+
+      The duration of the burn, in seconds.
+
+   .. go:field:: HalfDuration float64
+
+      The time to burn half the delta-v, in seconds.

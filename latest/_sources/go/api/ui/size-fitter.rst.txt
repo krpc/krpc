@@ -1,0 +1,52 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: ui
+   :no-index:
+
+Size Fitter
+===========
+
+
+.. go:type:: SizeFitter
+
+   Sizes a panel to fit what it contains, rather than the other way round.
+   See :go:meth:`~ui.Panel.SizeFitter`.
+
+   .. go:method:: HorizontalFit(ctx context.Context) (ContentSizeFit, error)
+                  SetHorizontalFit(ctx context.Context, value ContentSizeFit) error
+
+      How the width of the panel is chosen.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~ui.ContentSizeFit`
+   
+
+   .. go:method:: VerticalFit(ctx context.Context) (ContentSizeFit, error)
+                  SetVerticalFit(ctx context.Context, value ContentSizeFit) error
+
+      How the height of the panel is chosen.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~ui.ContentSizeFit`
+   
+
+
+
+.. go:type:: ContentSizeFit int32
+
+   How a size fitter sizes a panel along one direction.
+
+
+.. go:const:: ContentSizeFitUnconstrained
+
+   Leave the size alone.
+
+
+.. go:const:: ContentSizeFitMinSize
+
+   Use the smallest size the contents will fit in.
+
+
+.. go:const:: ContentSizeFitPreferredSize
+
+   Use the size the contents ask for.

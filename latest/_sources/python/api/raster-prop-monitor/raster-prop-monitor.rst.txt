@@ -107,6 +107,7 @@ This service provides the IVA screens, variables and external cameras of
    :rtype: :class:`krpc.event.Event`
    :Game Scenes: Flight
 
+   :Streamable: No
 
 
 

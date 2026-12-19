@@ -201,6 +201,7 @@ This service provides the scan data, scanners and maps of
    :rtype: ``Uint8Array``
    :Game Scenes: Space Center, Flight, Tracking Station
 
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -213,8 +214,7 @@ This service provides the scan data, scanners and maps of
    :param part: The part.
    :type part: :class:`SpaceCenter.Part`
    :rtype: :class:`ScanSat.Scanner`
-   :Game Scenes: Flight
-
+   
 
 
 

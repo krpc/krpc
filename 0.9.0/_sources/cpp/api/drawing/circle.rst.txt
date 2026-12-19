@@ -1,0 +1,42 @@
+.. default-domain:: cpp
+.. highlight:: cpp
+.. namespace:: krpc::services::Drawing
+
+Circle
+======
+
+
+.. class:: Circle
+
+   A circle. Created using :func:`add_circle`.
+
+   | Base class: :class:`FramedPath`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`FramedPath`: :func:`reference_frame <FramedPath::reference_frame>`, :func:`set_reference_frame <FramedPath::set_reference_frame>`
+      * From :class:`Path`: :func:`colors <Path::colors>`, :func:`set_colors <Path::set_colors>`, :func:`thickness <Path::thickness>`, :func:`set_thickness <Path::set_thickness>`, :func:`start_arrow <Path::start_arrow>`, :func:`set_start_arrow <Path::set_start_arrow>`, :func:`end_arrow <Path::end_arrow>`, :func:`set_end_arrow <Path::set_end_arrow>`, :func:`arrow_size <Path::arrow_size>`, :func:`set_arrow_size <Path::set_arrow_size>`, :func:`dashed <Path::dashed>`, :func:`set_dashed <Path::set_dashed>`, :func:`label <Path::label>`, :func:`set_label <Path::set_label>`
+      * From :class:`Drawable`: :func:`visible <Drawable::visible>`, :func:`set_visible <Drawable::set_visible>`, :func:`color <Drawable::color>`, :func:`set_color <Drawable::set_color>`, :func:`material <Drawable::material>`, :func:`set_material <Drawable::set_material>`, :func:`remove <Drawable::remove>`
+
+   .. function:: std::tuple<double, double, double> center()
+   .. function:: void set_center(std::tuple<double, double, double> value)
+
+      Position of the center of the circle.
+
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. function:: std::tuple<double, double, double> normal()
+   .. function:: void set_normal(std::tuple<double, double, double> value)
+
+      Normal of the plane of the circle.
+
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. function:: double radius()
+   .. function:: void set_radius(double value)
+
+      Radius of the circle, in meters.
+
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph

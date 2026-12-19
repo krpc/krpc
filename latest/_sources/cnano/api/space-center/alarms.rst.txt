@@ -31,7 +31,7 @@ Alarms
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_AlarmManager_AlarmWithName(krpc_connection_t connection, krpc_SpaceCenter_Alarm_t * returnValue, krpc_SpaceCenter_AlarmManager_t instance, const char * name)
+   .. function:: krpc_error_t krpc_SpaceCenter_AlarmManager_AlarmWithName(krpc_connection_t connection, krpc_SpaceCenter_Alarm_t * returnValue, krpc_SpaceCenter_AlarmManager_t instance, krpc_string_t name)
 
       Returns the first alarm with the given title, or ``nullptr`` if no such
       alarm exists. Alarm titles are not guaranteed to be unique; if more than
@@ -43,7 +43,7 @@ Alarms
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_AlarmManager_AddAlarm(krpc_connection_t connection, krpc_SpaceCenter_Alarm_t * returnValue, double time, const char * title, const char * description)
+   .. function:: krpc_error_t krpc_SpaceCenter_AlarmManager_AddAlarm(krpc_connection_t connection, krpc_SpaceCenter_Alarm_t * returnValue, double time, krpc_string_t title, krpc_string_t description)
 
       Create an alarm.
 
@@ -55,7 +55,7 @@ Alarms
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_AlarmManager_AddVesselAlarm(krpc_connection_t connection, krpc_SpaceCenter_Alarm_t * returnValue, double time, krpc_SpaceCenter_Vessel_t vessel, const char * title, const char * description)
+   .. function:: krpc_error_t krpc_SpaceCenter_AlarmManager_AddVesselAlarm(krpc_connection_t connection, krpc_SpaceCenter_Alarm_t * returnValue, double time, krpc_SpaceCenter_Vessel_t vessel, krpc_string_t title, krpc_string_t description)
 
       Create an alarm linked to a vessel.
 
@@ -68,7 +68,7 @@ Alarms
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_AlarmManager_AddApoapsisAlarm(krpc_connection_t connection, krpc_SpaceCenter_Alarm_t * returnValue, krpc_SpaceCenter_Vessel_t vessel, double offset, const char * title, const char * description)
+   .. function:: krpc_error_t krpc_SpaceCenter_AlarmManager_AddApoapsisAlarm(krpc_connection_t connection, krpc_SpaceCenter_Alarm_t * returnValue, krpc_SpaceCenter_Vessel_t vessel, double offset, krpc_string_t title, krpc_string_t description)
 
       Create an alarm for the given vessel's next apoapsis.
 
@@ -81,7 +81,7 @@ Alarms
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_AlarmManager_AddPeriapsisAlarm(krpc_connection_t connection, krpc_SpaceCenter_Alarm_t * returnValue, krpc_SpaceCenter_Vessel_t vessel, double offset, const char * title, const char * description)
+   .. function:: krpc_error_t krpc_SpaceCenter_AlarmManager_AddPeriapsisAlarm(krpc_connection_t connection, krpc_SpaceCenter_Alarm_t * returnValue, krpc_SpaceCenter_Vessel_t vessel, double offset, krpc_string_t title, krpc_string_t description)
 
       Create an alarm for the given vessel's next periapsis.
 
@@ -94,7 +94,7 @@ Alarms
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_AlarmManager_AddManeuverNodeAlarm(krpc_connection_t connection, krpc_SpaceCenter_Alarm_t * returnValue, krpc_SpaceCenter_Vessel_t vessel, krpc_SpaceCenter_Node_t node, double offset, bool addBurnTime, const char * title, const char * description)
+   .. function:: krpc_error_t krpc_SpaceCenter_AlarmManager_AddManeuverNodeAlarm(krpc_connection_t connection, krpc_SpaceCenter_Alarm_t * returnValue, krpc_SpaceCenter_Vessel_t vessel, krpc_SpaceCenter_Node_t node, double offset, bool addBurnTime, krpc_string_t title, krpc_string_t description)
 
       Create an alarm for the given vessel and maneuver node.
 
@@ -109,7 +109,7 @@ Alarms
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_AlarmManager_AddSOIAlarm(krpc_connection_t connection, krpc_SpaceCenter_Alarm_t * returnValue, krpc_SpaceCenter_Vessel_t vessel, double offset, const char * title, const char * description)
+   .. function:: krpc_error_t krpc_SpaceCenter_AlarmManager_AddSOIAlarm(krpc_connection_t connection, krpc_SpaceCenter_Alarm_t * returnValue, krpc_SpaceCenter_Vessel_t vessel, double offset, krpc_string_t title, krpc_string_t description)
 
       Create an alarm for the given vessel's next sphere of influence change.
 
@@ -122,7 +122,7 @@ Alarms
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_AlarmManager_AddTransferWindowAlarm(krpc_connection_t connection, krpc_SpaceCenter_Alarm_t * returnValue, krpc_SpaceCenter_Vessel_t vessel, krpc_SpaceCenter_CelestialBody_t target, const char * title, const char * description)
+   .. function:: krpc_error_t krpc_SpaceCenter_AlarmManager_AddTransferWindowAlarm(krpc_connection_t connection, krpc_SpaceCenter_Alarm_t * returnValue, krpc_SpaceCenter_Vessel_t vessel, krpc_SpaceCenter_CelestialBody_t target, krpc_string_t title, krpc_string_t description)
 
       Create an alarm for the next planetary transfer window from the vessel's
       current parent body to the target body.
@@ -167,15 +167,15 @@ Alarms
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Alarm_Title(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_Alarm_t instance)
-   .. function:: krpc_error_t krpc_SpaceCenter_Alarm_set_Title(krpc_connection_t connection, krpc_SpaceCenter_Alarm_t instance, const char * value)
+   .. function:: krpc_error_t krpc_SpaceCenter_Alarm_Title(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_Alarm_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_Alarm_set_Title(krpc_connection_t connection, krpc_SpaceCenter_Alarm_t instance, krpc_string_t value)
 
       Title of the alarm.
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Alarm_Description(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_Alarm_t instance)
-   .. function:: krpc_error_t krpc_SpaceCenter_Alarm_set_Description(krpc_connection_t connection, krpc_SpaceCenter_Alarm_t instance, const char * value)
+   .. function:: krpc_error_t krpc_SpaceCenter_Alarm_Description(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_Alarm_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_Alarm_set_Description(krpc_connection_t connection, krpc_SpaceCenter_Alarm_t instance, krpc_string_t value)
 
       Description of the alarm.
 

@@ -1,0 +1,150 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: spacecenter
+   :no-index:
+
+Closest Approach
+================
+
+
+.. go:type:: ClosestApproach
+
+   A close approach between an orbit and a target orbit. Obtained by calling
+   :go:meth:`~spacecenter.Orbit.NextClosestApproach` or :go:meth:`~spacecenter.Orbit.ClosestApproaches`.
+
+   .. note::
+
+      The object names the approach rather than describing it once: each member
+      estimates the time of closest approach from where the two orbits are now, and
+      describes the state at that time. The estimate moves as the game runs, so
+      members read at different moments can differ a little; members read in one
+      physics tick all describe the same estimate. Relative quantities are the target
+      relative to the orbiting object (target minus self).
+
+      The search runs forward over one orbital period from the current time. Once an
+      approach has passed and the two orbits are moving apart, the closest point in
+      that period is the current one, so the object reports the approach as now, at
+      the present separation, until the orbits bring another one within range.
+
+   .. go:method:: UT(ctx context.Context) (float64, error)
+
+      The universal time of the closest approach, in seconds.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: TimeTo(ctx context.Context) (float64, error)
+
+      The time until the closest approach, in seconds.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: Distance(ctx context.Context) (float64, error)
+
+      The distance between the objects at the closest approach, in meters.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: RelativeSpeed(ctx context.Context) (float64, error)
+
+      The relative speed of the objects at the closest approach, in :math:`\mathrm{m/s}`.
+      This is the magnitude of :go:meth:`~spacecenter.ClosestApproach.RelativeVelocity`, and does
+      not depend on the choice of reference frame.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: Vessel(ctx context.Context) (Vessel, error)
+
+      The vessel doing the approaching, or ``nil`` if it is not a vessel.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.Vessel`
+   
+
+   .. go:method:: Body(ctx context.Context) (CelestialBody, error)
+
+      The celestial body doing the approaching, or ``nil`` if it is not a
+      celestial body.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.CelestialBody`
+   
+
+   .. go:method:: TargetVessel(ctx context.Context) (Vessel, error)
+
+      The vessel being approached, or ``nil`` if the target is not a vessel.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.Vessel`
+   
+
+   .. go:method:: TargetBody(ctx context.Context) (CelestialBody, error)
+
+      The celestial body being approached, or ``nil`` if the target is not a
+      celestial body.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.CelestialBody`
+   
+
+   .. go:method:: Position(ctx context.Context, opts ...ClosestApproachPositionOption) ([3]float64, error)
+
+      The position of the orbiting object at the closest approach.
+
+      :param referenceFrame: The reference frame that the returned position vector is in. Defaults to the orbital reference frame of the object the orbit belongs to. Pass it with ``WithReferenceFrame``. Defaults to ``nil``.
+      :returns: The position as a vector.
+      :rtype: ``[3]float64``
+   
+
+   .. go:method:: TargetPosition(ctx context.Context, opts ...ClosestApproachTargetPositionOption) ([3]float64, error)
+
+      The position of the target object at the closest approach.
+
+      :param referenceFrame: The reference frame that the returned position vector is in. Defaults to the orbital reference frame of the object the orbit belongs to. Pass it with ``WithReferenceFrame``. Defaults to ``nil``.
+      :returns: The position as a vector.
+      :rtype: ``[3]float64``
+   
+
+   .. go:method:: Velocity(ctx context.Context, opts ...ClosestApproachVelocityOption) ([3]float64, error)
+
+      The velocity of the orbiting object at the closest approach.
+
+      :param referenceFrame: The reference frame that the returned velocity vector is in. Defaults to the orbital reference frame of the object the orbit belongs to. Pass it with ``WithReferenceFrame``. Defaults to ``nil``.
+      :returns: The velocity as a vector.
+      :rtype: ``[3]float64``
+   
+
+   .. go:method:: TargetVelocity(ctx context.Context, opts ...ClosestApproachTargetVelocityOption) ([3]float64, error)
+
+      The velocity of the target object at the closest approach.
+
+      :param referenceFrame: The reference frame that the returned velocity vector is in. Defaults to the orbital reference frame of the object the orbit belongs to. Pass it with ``WithReferenceFrame``. Defaults to ``nil``.
+      :returns: The velocity as a vector.
+      :rtype: ``[3]float64``
+   
+
+   .. go:method:: RelativePosition(ctx context.Context, opts ...ClosestApproachRelativePositionOption) ([3]float64, error)
+
+      The position of the target relative to the orbiting object at the closest
+      approach.
+
+      :param referenceFrame: The reference frame whose axes the returned vector is expressed in. Defaults to the orbital reference frame of the object the orbit belongs to. Pass it with ``WithReferenceFrame``. Defaults to ``nil``.
+      :returns: The relative position as a vector.
+      :rtype: ``[3]float64``
+   
+
+   .. go:method:: RelativeVelocity(ctx context.Context, opts ...ClosestApproachRelativeVelocityOption) ([3]float64, error)
+
+      The velocity of the target relative to the orbiting object at the closest
+      approach.
+
+      :param referenceFrame: The reference frame whose axes the returned vector is expressed in. Defaults to the orbital reference frame of the object the orbit belongs to. Pass it with ``WithReferenceFrame``. Defaults to ``nil``.
+      :returns: The relative velocity as a vector.
+      :rtype: ``[3]float64``

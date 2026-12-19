@@ -1,0 +1,117 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::scan_sat
+
+Scanner
+=======
+
+
+.. rust:struct:: Scanner
+
+   A SCANsat scanner on a part. Obtained by calling :rust:fn:`~krpc::scan_sat::ScanSat::scanner` or
+   :rust:fn:`~krpc::scan_sat::ScanSat::scanners`.
+
+   | Base class: :rust:struct:`~krpc::space_center::Module`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::space_center::Module`: :rust:fn:`name <krpc::space_center::Module::name>`, :rust:fn:`part <krpc::space_center::Module::part>`, :rust:fn:`config <krpc::space_center::Module::config>`, :rust:fn:`field_list <krpc::space_center::Module::field_list>`, :rust:fn:`event_list <krpc::space_center::Module::event_list>`, :rust:fn:`action_list <krpc::space_center::Module::action_list>`
+
+   .. rust:fn:: scan_types(&self) -> krpc::Result<ScanType>
+
+      The scan types of the scanner.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: active(&self) -> krpc::Result<bool>
+              set_active(&self, value: bool) -> krpc::Result<()>
+
+      Returns whether the scanner is switched on, and switches it on or off, as the buttons
+      of the part do.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         A resource scanner only switches on when :rust:fn:`~krpc::scan_sat::ScanSat::instant_resource_scan`
+         is off, or :rust:fn:`~krpc::scan_sat::ScanSat::stock_resource_scan` is off.
+
+   .. rust:fn:: field_of_view(&self) -> krpc::Result<f32>
+
+      The field of view of the scanner at its best altitude, in degrees.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: min_altitude(&self) -> krpc::Result<f32>
+
+      The lowest altitude the scanner scans at, in meters.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: best_altitude(&self) -> krpc::Result<f32>
+
+      The lowest altitude for the full field of view, in meters.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: max_altitude(&self) -> krpc::Result<f32>
+
+      The highest altitude the scanner scans at, in meters.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: requires_light(&self) -> krpc::Result<bool>
+
+      Whether the scanner only scans in daylight, when :rust:fn:`~krpc::scan_sat::ScanSat::daylight_check`
+      is on.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: state(&self) -> krpc::Result<ScannerState>
+
+      The state of the scanner.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+
+
+
+.. rust:enum:: ScannerState
+
+   The state of a scanner. See :rust:fn:`~krpc::scan_sat::Scanner::state`.
+
+
+   .. rust:variant:: Off
+
+      Switched off.
+
+
+   .. rust:variant:: OutOfRange
+
+      Switched on, and outside its minimum and maximum altitudes.
+
+
+   .. rust:variant:: InDarkness
+
+      Switched on, and paused as it needs light and the ground below it is in darkness.
+
+
+   .. rust:variant:: InRange
+
+      Scanning between its minimum and best altitudes, with a reduced field of view.
+
+
+   .. rust:variant:: InBestRange
+
+      Scanning between its best and maximum altitudes, with its full field of view.

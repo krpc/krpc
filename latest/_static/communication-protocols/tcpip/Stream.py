@@ -52,7 +52,7 @@ conn.connect(("127.0.0.1", 50000))
 
 # Send a connection request
 message = KRPC.Message()
-message.connection_request.protocol_version = 2
+message.connection_request.protocol_version = 3
 message.connection_request.client_name = "Example"
 send_message(conn, message)
 
@@ -62,8 +62,8 @@ response = recv_message(conn).connection_response
 # Check the connection was successful
 if response.status != KRPC.ConnectionResponse.OK:
     raise RuntimeError("Connection failed: " + response.message)
-if response.protocol_version != 2:
-    raise RuntimeError("The server does not support protocol version 2")
+if response.protocol_version != 3:
+    raise RuntimeError("The server does not support protocol version 3")
 print("Connected to the server")
 
 # Build a KRPC.GetStatus call to be streamed

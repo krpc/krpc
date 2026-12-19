@@ -15,8 +15,9 @@ Represents an alarm. Obtained by calling
 :http:post:`/kerbal-alarm-clock/alarm-with-name` or
 :http:post:`/kerbal-alarm-clock/alarms-with-type`.
 
-A ``Alarm`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Alarm`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /kerbal-alarm-clock/alarm/(id)/action

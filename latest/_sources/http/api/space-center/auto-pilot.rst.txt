@@ -19,8 +19,9 @@ Created by calling :http:get:`/space-center/vessel/(id)/auto-pilot`.
    the auto-pilot will be disengaged. Its configuration and target are left unchanged.
 
 
-A ``AutoPilot`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``AutoPilot`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/auto-pilot/(id)/sas
@@ -650,6 +651,7 @@ an object takes it as ``(id)``.
    :param id: The identifier of the :ref:`AutoPilot <http-SpaceCenter.AutoPilot>` object.
 
    :reqjson double timeout: Maximum time to wait in seconds. If not specified, waits indefinitely. Optional, defaults to ``-1.0``.
+   :Multi-Tick: May take more than one game update to complete.
 
 
 

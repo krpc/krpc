@@ -41,7 +41,7 @@ int main() {
   krpc_tuple_double_double_double_t value;
   pb_istream_t stream = pb_istream_from_buffer(data.data, data.size);
   krpc_decode_tuple_double_double_double(&stream, &value);
-  KRPC_FREE_BYTES(data);
+  krpc_free_bytes(&data);
   printf("Altitude: %.1f m, speed: %.1f m/s, vertical speed: %.1f m/s\n",
          value.e0, value.e1, value.e2);
 

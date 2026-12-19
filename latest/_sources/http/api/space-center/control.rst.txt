@@ -38,8 +38,9 @@ Obtained by calling :http:get:`/space-center/vessel/(id)/control`.
    passes on the way.
 
 
-A ``Control`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Control`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/control/(id)/source
@@ -340,7 +341,7 @@ an object takes it as ``(id)``.
    Returns whether all landing legs on the vessel are deployed,
    and sets the deployment state of all landing legs.
    Does not include wheels (for example landing gear).
-   See :http:get:`/space-center/leg/(id)/deployed`.
+   See :http:get:`/space-center/deployable-part/(id)/deployed`.
 
 
    :param id: The identifier of the :ref:`Control <http-SpaceCenter.Control>` object.
@@ -352,7 +353,7 @@ an object takes it as ``(id)``.
    Returns whether all landing legs on the vessel are deployed,
    and sets the deployment state of all landing legs.
    Does not include wheels (for example landing gear).
-   See :http:get:`/space-center/leg/(id)/deployed`.
+   See :http:get:`/space-center/deployable-part/(id)/deployed`.
 
 
    :param id: The identifier of the :ref:`Control <http-SpaceCenter.Control>` object.
@@ -367,7 +368,7 @@ an object takes it as ``(id)``.
    Returns whether all wheels on the vessel are deployed,
    and sets the deployment state of all wheels.
    Does not include landing legs.
-   See :http:get:`/space-center/wheel/(id)/deployed`.
+   See :http:get:`/space-center/deployable-part/(id)/deployed`.
 
 
    :param id: The identifier of the :ref:`Control <http-SpaceCenter.Control>` object.
@@ -379,7 +380,7 @@ an object takes it as ``(id)``.
    Returns whether all wheels on the vessel are deployed,
    and sets the deployment state of all wheels.
    Does not include landing legs.
-   See :http:get:`/space-center/wheel/(id)/deployed`.
+   See :http:get:`/space-center/deployable-part/(id)/deployed`.
 
 
    :param id: The identifier of the :ref:`Control <http-SpaceCenter.Control>` object.
@@ -445,7 +446,7 @@ an object takes it as ``(id)``.
 
    Returns whether all antennas on the vessel are deployed,
    and sets the deployment state of all antennas.
-   See :http:get:`/space-center/antenna/(id)/deployed`.
+   See :http:get:`/space-center/deployable-part/(id)/deployed`.
 
 
    :param id: The identifier of the :ref:`Control <http-SpaceCenter.Control>` object.
@@ -456,7 +457,7 @@ an object takes it as ``(id)``.
 
    Returns whether all antennas on the vessel are deployed,
    and sets the deployment state of all antennas.
-   See :http:get:`/space-center/antenna/(id)/deployed`.
+   See :http:get:`/space-center/deployable-part/(id)/deployed`.
 
 
    :param id: The identifier of the :ref:`Control <http-SpaceCenter.Control>` object.
@@ -547,7 +548,7 @@ an object takes it as ``(id)``.
 
    Returns whether all radiators on the vessel are deployed,
    and sets the deployment state of all radiators.
-   See :http:get:`/space-center/radiator/(id)/deployed`.
+   See :http:get:`/space-center/deployable-part/(id)/deployed`.
 
 
    :param id: The identifier of the :ref:`Control <http-SpaceCenter.Control>` object.
@@ -558,7 +559,7 @@ an object takes it as ``(id)``.
 
    Returns whether all radiators on the vessel are deployed,
    and sets the deployment state of all radiators.
-   See :http:get:`/space-center/radiator/(id)/deployed`.
+   See :http:get:`/space-center/deployable-part/(id)/deployed`.
 
 
    :param id: The identifier of the :ref:`Control <http-SpaceCenter.Control>` object.
@@ -622,7 +623,7 @@ an object takes it as ``(id)``.
 
    Returns whether all solar panels on the vessel are deployed,
    and sets the deployment state of all solar panels.
-   See :http:get:`/space-center/solar-panel/(id)/deployed`.
+   See :http:get:`/space-center/deployable-part/(id)/deployed`.
 
 
    :param id: The identifier of the :ref:`Control <http-SpaceCenter.Control>` object.
@@ -633,7 +634,7 @@ an object takes it as ``(id)``.
 
    Returns whether all solar panels on the vessel are deployed,
    and sets the deployment state of all solar panels.
-   See :http:get:`/space-center/solar-panel/(id)/deployed`.
+   See :http:get:`/space-center/deployable-part/(id)/deployed`.
 
 
    :param id: The identifier of the :ref:`Control <http-SpaceCenter.Control>` object.
@@ -962,7 +963,8 @@ an object takes it as ``(id)``.
    .. note::
 
       Precision mode weakens the RCS thrust that the control inputs produce. A block
-      driven by :http:get:`/space-center/rcs/(id)/input-override` is exempt.
+      driven by :http:get:`/space-center/rcs/(id)/input-override` or
+      :http:get:`/space-center/rcs/(id)/thrusters-override` is exempt.
 
 
    :param id: The identifier of the :ref:`Control <http-SpaceCenter.Control>` object.
@@ -981,7 +983,8 @@ an object takes it as ``(id)``.
    .. note::
 
       Precision mode weakens the RCS thrust that the control inputs produce. A block
-      driven by :http:get:`/space-center/rcs/(id)/input-override` is exempt.
+      driven by :http:get:`/space-center/rcs/(id)/input-override` or
+      :http:get:`/space-center/rcs/(id)/thrusters-override` is exempt.
 
 
    :param id: The identifier of the :ref:`Control <http-SpaceCenter.Control>` object.
@@ -1308,6 +1311,7 @@ an object takes it as ``(id)``.
    :param id: The identifier of the :ref:`Control <http-SpaceCenter.Control>` object.
 
    :resjson list<SpaceCenter.Vessel> value: A list of vessel objects that are jettisoned from the active vessel.
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -1481,6 +1485,7 @@ an object takes it as ``(id)``.
 
    :param id: The identifier of the :ref:`Control <http-SpaceCenter.Control>` object.
 
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -1531,6 +1536,7 @@ an object takes it as ``(id)``.
 
    :param id: The identifier of the :ref:`Control <http-SpaceCenter.Control>` object.
 
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -1547,22 +1553,22 @@ Obtained by calling :http:post:`/space-center/control/(id)/get-action-group-acti
 Passed and returned as an object with these fields:
 
 
-``part`` (SpaceCenter.Part)
+``part`` (``SpaceCenter.Part``)
    The part that the action acts on.
 
 
-``module`` (SpaceCenter.Module?)
+``module`` (``SpaceCenter.Module?``)
    The part module that the action belongs to. Returns ``null`` for a
    part-level action that is not associated with a module. This only occurs when
    Extended Action Groups is installed, as it can assign actions defined
    directly on a part, rather than on one of its modules, to an action group.
 
 
-``name`` (string)
+``name`` (``string``)
    The human-readable name of the action, as shown in the action group editor.
 
 
-``id`` (string)
+``id`` (``string``)
    The non-localized identifier for the action.
 
 

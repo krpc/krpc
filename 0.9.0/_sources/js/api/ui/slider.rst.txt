@@ -1,0 +1,52 @@
+.. default-domain:: js
+.. highlight:: js
+.. module:: UI
+   :no-index:
+
+Slider
+======
+
+
+.. class:: Slider
+
+   A control for choosing a number by dragging a handle along a track.
+   Added to a :class:`UI.Canvas` or a :class:`UI.Panel`.
+
+   | Base class: :class:`UI.InputControl`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`UI.InputControl`: :meth:`getChanged <UI.InputControl.getChanged>`, :meth:`setChanged <UI.InputControl.setChanged>`
+      * From :class:`UI.Control`: :meth:`getInteractable <UI.Control.getInteractable>`, :meth:`setInteractable <UI.Control.setInteractable>`, :meth:`getColor <UI.Control.getColor>`, :meth:`setColor <UI.Control.setColor>`, :meth:`getTooltip <UI.Control.getTooltip>`, :meth:`setTooltip <UI.Control.setTooltip>`
+      * From :class:`UI.Object`: :meth:`getRectTransform <UI.Object.getRectTransform>`, :meth:`getLayoutElement <UI.Object.getLayoutElement>`, :meth:`getVisible <UI.Object.getVisible>`, :meth:`setVisible <UI.Object.setVisible>`, :meth:`remove <UI.Object.remove>`
+
+   .. method:: getValue()
+               setValue(value)
+
+      The value of the slider, between :meth:`UI.Slider.getMin` and :meth:`UI.Slider.getMax`.
+      Setting a value outside the range is refused.
+
+      :Property: Can be read or written
+      :rtype: ``number``
+   
+
+   .. method:: getMin()
+               setMin(value)
+
+      The value at the low end of the slider, which is its left hand end, or the
+      bottom of a vertical slider. Must not be greater than :meth:`UI.Slider.getMax`.
+
+      :Property: Can be read or written
+      :rtype: ``number``
+   
+
+   .. method:: getMax()
+               setMax(value)
+
+      The value at the high end of the slider, which is its right hand end, or the
+      top of a vertical slider. Must not be less than :meth:`UI.Slider.getMin`.
+
+      :Property: Can be read or written
+      :rtype: ``number``

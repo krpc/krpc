@@ -57,7 +57,7 @@ int main() {
   while (true) {
     float liquid_fuel;
     krpc_SpaceCenter_Resources_Amount(conn, &liquid_fuel, resources,
-                                      "LiquidFuel");
+                                      KRPC_STR("LiquidFuel"));
     if (liquid_fuel < 0.1) break;
     sleep_ms(100);
   }
@@ -112,7 +112,7 @@ int main() {
   krpc_SpaceCenter_Parts_Parachutes(conn, &parachutes, parts);
   krpc_SpaceCenter_Parachute_set_DeployAltitude(conn, parachutes.items[0],
                                                 550);
-  KRPC_FREE_LIST(parachutes);
+  krpc_free_list_object(&parachutes);
   krpc_SpaceCenter_Control_ActivateNextStage(conn, NULL, control);
 
   krpc_SpaceCenter_VesselSituation_t situation;

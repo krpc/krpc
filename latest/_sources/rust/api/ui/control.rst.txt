@@ -1,0 +1,59 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::ui
+
+Control
+=======
+
+
+.. rust:struct:: Control
+
+   The base class of buttons, input fields, dropdowns, sliders and toggles.
+
+   | Base class: :rust:struct:`~krpc::ui::Object`
+   | Derived classes: :rust:struct:`~krpc::ui::Button`, :rust:struct:`~krpc::ui::InputControl`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::ui::Object`: :rust:fn:`rect_transform <krpc::ui::Object::rect_transform>`, :rust:fn:`layout_element <krpc::ui::Object::layout_element>`, :rust:fn:`visible <krpc::ui::Object::visible>`, :rust:fn:`set_visible <krpc::ui::Object::set_visible>`, :rust:fn:`remove <krpc::ui::Object::remove>`
+
+   .. rust:fn:: interactable(&self) -> krpc::Result<bool>
+              set_interactable(&self, value: bool) -> krpc::Result<()>
+
+      Whether the control responds to the user.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         A control that is not interactable is drawn grayed out and ignores the user,
+         but is still visible. Set its visibility to false to hide it instead.
+
+   .. rust:fn:: color(&self) -> krpc::Result<krpc::std_lib::ColorRgba>
+              set_color(&self, value: &krpc::std_lib::ColorRgba) -> krpc::Result<()>
+
+      The color the control is tinted with. White, the default, leaves the control drawn
+      as the skin has it.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         The tint multiplies the sprite the control is drawn with, in every state, so
+         a control can show a state of its own, an engaged autopilot for instance, by
+         color. It is applied to the part of the control that responds to the user:
+         the body of a button, dropdown or input field, the box of a toggle, and the
+         handle of a slider. A control's label is tinted through the color of its
+         text.
+
+   .. rust:fn:: tooltip(&self) -> krpc::Result<String>
+              set_tooltip(&self, value: &str) -> krpc::Result<()>
+
+      A short piece of text shown beside the pointer while it rests on the
+      control. Empty, the default, shows nothing.
+
+      :Property: Can be read or written

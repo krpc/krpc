@@ -73,6 +73,8 @@ Display
       :rtype: :class:`~@krpc-org/krpc.Event`
       :Game Scenes: Flight
 
+      :Streamable: No
+
    .. method:: buttonReleased(id)
 
       An event that fires when a monitor showing the display has a button released.
@@ -82,3 +84,5 @@ Display
       :type id: ``number``
       :rtype: :class:`~@krpc-org/krpc.Event`
       :Game Scenes: Flight
+
+      :Streamable: No

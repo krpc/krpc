@@ -20,8 +20,8 @@ AircraftApproach
 
       :Game Scenes: Flight
 
-   .. function:: krpc_error_t krpc_MechJeb_AircraftApproach_Runway(krpc_connection_t connection, char * * returnValue, krpc_MechJeb_AircraftApproach_t instance)
-   .. function:: krpc_error_t krpc_MechJeb_AircraftApproach_set_Runway(krpc_connection_t connection, krpc_MechJeb_AircraftApproach_t instance, const char * value)
+   .. function:: krpc_error_t krpc_MechJeb_AircraftApproach_Runway(krpc_connection_t connection, krpc_string_t * returnValue, krpc_MechJeb_AircraftApproach_t instance)
+   .. function:: krpc_error_t krpc_MechJeb_AircraftApproach_set_Runway(krpc_connection_t connection, krpc_MechJeb_AircraftApproach_t instance, krpc_string_t value)
 
       The name of the runway to land on. Throws an exception if there is no runway on the
       body the vessel is at, or when set to the name of no such runway.
@@ -55,7 +55,7 @@ AircraftApproach
 
       :Game Scenes: Flight
 
-   .. function:: krpc_error_t krpc_MechJeb_AircraftApproach_State(krpc_connection_t connection, char * * returnValue, krpc_MechJeb_AircraftApproach_t instance)
+   .. function:: krpc_error_t krpc_MechJeb_AircraftApproach_State(krpc_connection_t connection, krpc_string_t * returnValue, krpc_MechJeb_AircraftApproach_t instance)
 
       The stage of the approach, as MechJeb's window describes it.
 

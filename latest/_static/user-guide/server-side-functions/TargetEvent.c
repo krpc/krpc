@@ -26,9 +26,9 @@ int main() {
   bool is_target;
   pb_istream_t stream = pb_istream_from_buffer(data.data, data.size);
   krpc_decode_bool(&stream, &is_target);
-  KRPC_FREE_BYTES(data);
+  krpc_free_bytes(&data);
   // [/docs]
 
-  KRPC_FREE_LIST(vessels);
+  krpc_free_list_object(&vessels);
   krpc_disconnect(conn);
 }

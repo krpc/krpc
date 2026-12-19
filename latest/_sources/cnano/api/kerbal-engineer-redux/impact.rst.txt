@@ -60,7 +60,7 @@ Impact
          The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
 
 
-   .. member:: char * biome
+   .. member:: krpc_string_t biome
 
       The biome of the impact site.
 

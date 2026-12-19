@@ -13,8 +13,11 @@ MapMarker
 A marker drawn in the map view, with one of the game's own map icons. Created using
 :http:post:`/drawing/add-map-marker`.
 
-A ``MapMarker`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+| Base class: :ref:`Marker <http-Drawing.Marker>`
+
+A ``MapMarker`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /drawing/map-marker/(id)/position
@@ -40,7 +43,9 @@ an object takes it as ``(id)``.
 
 .. http:get:: /drawing/map-marker/(id)/reference-frame
 
-   Reference frame that the position of the marker is in.
+   The reference frame that the position or direction of the marker is in.
+
+   Inherited from :ref:`Marker <http-Drawing.Marker>`.
 
 
    :param id: The identifier of the :ref:`MapMarker <http-Drawing.MapMarker>` object.
@@ -49,7 +54,9 @@ an object takes it as ``(id)``.
 
 .. http:put:: /drawing/map-marker/(id)/reference-frame
 
-   Reference frame that the position of the marker is in.
+   The reference frame that the position or direction of the marker is in.
+
+   Inherited from :ref:`Marker <http-Drawing.Marker>`.
 
 
    :param id: The identifier of the :ref:`MapMarker <http-Drawing.MapMarker>` object.
@@ -61,7 +68,9 @@ an object takes it as ``(id)``.
 
 .. http:get:: /drawing/map-marker/(id)/visible
 
-   Whether the marker is visible.
+   Whether the object is visible.
+
+   Inherited from :ref:`Drawable <http-Drawing.Drawable>`.
 
 
    :param id: The identifier of the :ref:`MapMarker <http-Drawing.MapMarker>` object.
@@ -70,7 +79,9 @@ an object takes it as ``(id)``.
 
 .. http:put:: /drawing/map-marker/(id)/visible
 
-   Whether the marker is visible.
+   Whether the object is visible.
+
+   Inherited from :ref:`Drawable <http-Drawing.Drawable>`.
 
 
    :param id: The identifier of the :ref:`MapMarker <http-Drawing.MapMarker>` object.
@@ -106,6 +117,8 @@ an object takes it as ``(id)``.
    The image that the marker is drawn with in place of its icon, or null to draw the
    icon.
 
+   Inherited from :ref:`Marker <http-Drawing.Marker>`.
+
 
    :param id: The identifier of the :ref:`MapMarker <http-Drawing.MapMarker>` object.
 
@@ -115,6 +128,8 @@ an object takes it as ``(id)``.
 
    The image that the marker is drawn with in place of its icon, or null to draw the
    icon.
+
+   Inherited from :ref:`Marker <http-Drawing.Marker>`.
 
 
    :param id: The identifier of the :ref:`MapMarker <http-Drawing.MapMarker>` object.
@@ -147,7 +162,13 @@ an object takes it as ``(id)``.
 
 .. http:get:: /drawing/map-marker/(id)/color
 
-   The color of the marker.
+   The color of the object.
+
+   Inherited from :ref:`Drawable <http-Drawing.Drawable>`.
+
+   .. note::
+
+      For a path drawn with more than one color, this is the color at its start.
 
 
    :param id: The identifier of the :ref:`MapMarker <http-Drawing.MapMarker>` object.
@@ -156,7 +177,13 @@ an object takes it as ``(id)``.
 
 .. http:put:: /drawing/map-marker/(id)/color
 
-   The color of the marker.
+   The color of the object.
+
+   Inherited from :ref:`Drawable <http-Drawing.Drawable>`.
+
+   .. note::
+
+      For a path drawn with more than one color, this is the color at its start.
 
 
    :param id: The identifier of the :ref:`MapMarker <http-Drawing.MapMarker>` object.
@@ -166,9 +193,42 @@ an object takes it as ``(id)``.
 
 
 
+.. http:get:: /drawing/map-marker/(id)/material
+
+   The material used to render the object.
+   Creates the material from a shader with the given name.
+   Throws an exception if the object is a marker, which the game draws with its own
+   material.
+
+   Inherited from :ref:`Drawable <http-Drawing.Drawable>`.
+
+
+   :param id: The identifier of the :ref:`MapMarker <http-Drawing.MapMarker>` object.
+
+   :resjson string value:
+
+.. http:put:: /drawing/map-marker/(id)/material
+
+   The material used to render the object.
+   Creates the material from a shader with the given name.
+   Throws an exception if the object is a marker, which the game draws with its own
+   material.
+
+   Inherited from :ref:`Drawable <http-Drawing.Drawable>`.
+
+
+   :param id: The identifier of the :ref:`MapMarker <http-Drawing.MapMarker>` object.
+
+   :reqjson string value: The new value.
+
+
+
+
 .. http:post:: /drawing/map-marker/(id)/remove
 
-   Remove the marker.
+   Remove the object.
+
+   Inherited from :ref:`Drawable <http-Drawing.Drawable>`.
 
 
    :param id: The identifier of the :ref:`MapMarker <http-Drawing.MapMarker>` object.

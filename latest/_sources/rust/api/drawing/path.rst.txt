@@ -1,0 +1,81 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::drawing
+
+Path
+====
+
+
+.. rust:struct:: Path
+
+   The base class of orbit paths and of the paths whose points are in a reference frame.
+
+   | Base class: :rust:struct:`~krpc::drawing::Drawable`
+   | Derived classes: :rust:struct:`~krpc::drawing::FramedPath`, :rust:struct:`~krpc::drawing::OrbitPath`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::drawing::Drawable`: :rust:fn:`visible <krpc::drawing::Drawable::visible>`, :rust:fn:`set_visible <krpc::drawing::Drawable::set_visible>`, :rust:fn:`color <krpc::drawing::Drawable::color>`, :rust:fn:`set_color <krpc::drawing::Drawable::set_color>`, :rust:fn:`material <krpc::drawing::Drawable::material>`, :rust:fn:`set_material <krpc::drawing::Drawable::set_material>`, :rust:fn:`remove <krpc::drawing::Drawable::remove>`
+
+   .. rust:fn:: colors(&self) -> krpc::Result<Vec<krpc::std_lib::ColorRgb>>
+              set_colors(&self, value: &[krpc::std_lib::ColorRgb]) -> krpc::Result<()>
+
+      The colors of the path, blended evenly from its start to its end.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+
+      .. note::
+
+         Throws an exception if the list is empty or holds more than 8 colors.
+
+   .. rust:fn:: thickness(&self) -> krpc::Result<f32>
+              set_thickness(&self, value: f32) -> krpc::Result<()>
+
+      The thickness of the path.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. rust:fn:: start_arrow(&self) -> krpc::Result<bool>
+              set_start_arrow(&self, value: bool) -> krpc::Result<()>
+
+      Whether an arrow head is drawn at the start.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. rust:fn:: end_arrow(&self) -> krpc::Result<bool>
+              set_end_arrow(&self, value: bool) -> krpc::Result<()>
+
+      Whether an arrow head is drawn at the end.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. rust:fn:: arrow_size(&self) -> krpc::Result<f32>
+              set_arrow_size(&self, value: f32) -> krpc::Result<()>
+
+      The size of the arrow heads, relative to the thickness.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. rust:fn:: dashed(&self) -> krpc::Result<bool>
+              set_dashed(&self, value: bool) -> krpc::Result<()>
+
+      Whether the path is drawn as a dashed line.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. rust:fn:: label(&self) -> krpc::Result<String>
+              set_label(&self, value: &str) -> krpc::Result<()>
+
+      The text drawn halfway along the path, facing the camera. Empty for no label.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph

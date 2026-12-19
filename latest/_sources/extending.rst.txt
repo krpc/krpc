@@ -64,6 +64,8 @@ The following pages cover each part of the Service API:
 * :doc:`extending/clientgen`, the stubs for clients that need them.
 * :doc:`extending/docgen` for a service, in each client language.
 
+:doc:`extending/transports` covers adding a way for clients to reach the server.
+
 :doc:`extending/testing` covers testing a service against a live copy of the game.
 
 .. toctree::
@@ -82,3 +84,4 @@ The following pages cover each part of the Service API:
    extending/clientgen
    extending/docgen
    extending/testing
+   extending/transports

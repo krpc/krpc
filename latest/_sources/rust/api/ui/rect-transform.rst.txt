@@ -1,0 +1,98 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::ui
+
+Rect Transform
+==============
+
+
+.. rust:struct:: RectTransform
+
+   A Unity engine Rect Transform for a UI object.
+   See the `Unity manual <https://docs.unity3d.com/Manual/class-RectTransform.html>`_ for more details.
+
+   .. rust:fn:: position(&self) -> krpc::Result<[f64; 2]>
+              set_position(&self, value: [f64; 2]) -> krpc::Result<()>
+
+      Position of the rectangles pivot point relative to the anchors.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: local_position(&self) -> krpc::Result<[f64; 3]>
+              set_local_position(&self, value: [f64; 3]) -> krpc::Result<()>
+
+      Position of the rectangles pivot point relative to the anchors.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: size(&self) -> krpc::Result<[f64; 2]>
+              set_size(&self, value: [f64; 2]) -> krpc::Result<()>
+
+      Width and height of the rectangle.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: upper_right(&self) -> krpc::Result<[f64; 2]>
+              set_upper_right(&self, value: [f64; 2]) -> krpc::Result<()>
+
+      Position of the rectangles upper right corner relative to the anchors.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: lower_left(&self) -> krpc::Result<[f64; 2]>
+              set_lower_left(&self, value: [f64; 2]) -> krpc::Result<()>
+
+      Position of the rectangles lower left corner relative to the anchors.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: set_anchor(&self, value: [f64; 2]) -> krpc::Result<()>
+
+      Set the minimum and maximum anchor points as a fraction of the size of the parent rectangle.
+
+      :Property: Write-only, cannot be read
+   
+
+   .. rust:fn:: anchor_max(&self) -> krpc::Result<[f64; 2]>
+              set_anchor_max(&self, value: [f64; 2]) -> krpc::Result<()>
+
+      The anchor point for the lower left corner of the rectangle defined as a fraction of the size of the parent rectangle.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: anchor_min(&self) -> krpc::Result<[f64; 2]>
+              set_anchor_min(&self, value: [f64; 2]) -> krpc::Result<()>
+
+      The anchor point for the upper right corner of the rectangle defined as a fraction of the size of the parent rectangle.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: pivot(&self) -> krpc::Result<[f64; 2]>
+              set_pivot(&self, value: [f64; 2]) -> krpc::Result<()>
+
+      Location of the pivot point around which the rectangle rotates, defined as a fraction of the size of the rectangle itself.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: rotation(&self) -> krpc::Result<[f64; 4]>
+              set_rotation(&self, value: [f64; 4]) -> krpc::Result<()>
+
+      Rotation, as a quaternion, of the object around its pivot point.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: scale(&self) -> krpc::Result<[f64; 3]>
+              set_scale(&self, value: [f64; 3]) -> krpc::Result<()>
+
+      Scale factor applied to the object in the x, y and z dimensions.
+
+      :Property: Can be read or written

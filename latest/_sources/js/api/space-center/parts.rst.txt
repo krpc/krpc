@@ -375,7 +375,7 @@ Part
       associated configuration node.
 
       :Property: Read-only, cannot be set
-      :rtype: :class:`SpaceCenter.ConfigNode`
+      :rtype: :class:`SpaceCenter.ConfigNode` or ``null``
    
 
    .. method:: getTag()
@@ -387,10 +387,11 @@ Part
       :Property: Can be read or written
       :rtype: ``string``
    
+      :Requires: |mod KSPCommunityPartModules| or |mod kOS|
 
       .. note::
 
-         Requires KSPCommunityPartModules 0.5 or later, or kOS, which share one name tag.
+         KSPCommunityPartModules must be version 0.5 or later. It shares the name tag with kOS.
 
    .. method:: getFlagURL()
                setFlagURL(value)
@@ -566,8 +567,7 @@ Part
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -579,7 +579,7 @@ Part
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: buoyantForceAt(density, gravity)
 
@@ -591,8 +591,7 @@ Part
       :param gravity: The acceleration due to gravity, in :math:`\mathrm{m/s^{2}}`.
       :type gravity: ``number``
       :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -696,8 +695,7 @@ Part
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -718,8 +716,7 @@ Part
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -732,8 +729,7 @@ Part
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -1048,6 +1044,11 @@ Part
       :rtype: ``Array`` of :class:`SpaceCenter.Module`
    
 
+      .. note::
+
+         A module that a service exposes as a class of its own, such as ``ScanSat.Scanner``,
+         is returned as that class.
+
    .. method:: getAntenna()
 
       An :meth:`SpaceCenter.Part.getAntenna` if the part is an antenna, otherwise ``null``.
@@ -1303,8 +1304,7 @@ Part
       :type referenceFrame: :class:`SpaceCenter.ReferenceFrame`
       :returns: The position as a vector.
       :rtype: ``[number, number, number]``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -1321,7 +1321,7 @@ Part
       :type referenceFrame: :class:`SpaceCenter.ReferenceFrame`
       :returns: The position as a vector.
       :rtype: ``[number, number, number]``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: boundingBox(referenceFrame)
 
@@ -1331,8 +1331,7 @@ Part
       :type referenceFrame: :class:`SpaceCenter.ReferenceFrame`
       :returns: The positions of the minimum and maximum vertices of the box.
       :rtype: :class:`SpaceCenter.BoundingBox`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -1349,7 +1348,7 @@ Part
       :type referenceFrame: :class:`SpaceCenter.ReferenceFrame`
       :returns: The direction as a unit vector.
       :rtype: ``[number, number, number]``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: velocity(referenceFrame)
 
@@ -1369,7 +1368,7 @@ Part
       :type referenceFrame: :class:`SpaceCenter.ReferenceFrame`
       :returns: The rotation as a quaternion of the form ``(x, y, z, w)``.
       :rtype: ``[number, number, number, number]``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: lift(referenceFrame)
 
@@ -1411,8 +1410,7 @@ Part
       :type referenceFrame: :class:`SpaceCenter.ReferenceFrame`
       :returns: The position as a vector.
       :rtype: ``[number, number, number]``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -1428,7 +1426,7 @@ Part
       :type referenceFrame: :class:`SpaceCenter.ReferenceFrame`
       :returns: The position as a vector.
       :rtype: ``[number, number, number]``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: buoyantForce(referenceFrame)
 
@@ -1454,7 +1452,7 @@ Part
 
       :Property: Read-only, cannot be set
       :rtype: ``[number, number, number]``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getInertiaTensor()
 
@@ -1464,7 +1462,7 @@ Part
 
       :Property: Read-only, cannot be set
       :rtype: ``Array`` of ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getReferenceFrame()
 
@@ -1478,8 +1476,7 @@ Part
 
       :Property: Read-only, cannot be set
       :rtype: :class:`SpaceCenter.ReferenceFrame`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -1504,54 +1501,13 @@ Part
 
       :Property: Read-only, cannot be set
       :rtype: :class:`SpaceCenter.ReferenceFrame`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
          For docking port parts, this reference frame is not necessarily equivalent to the
          reference frame for the docking port, returned by
          :meth:`SpaceCenter.DockingPort.getReferenceFrame`.
-
-   .. method:: addForce(force, position, referenceFrame)
-
-      .. warning:: Deprecated. Use ``Debug.AddForce`` instead.
-
-      Exert a constant force on the part, acting at the given position.
-
-      :param force: A vector pointing in the direction that the force acts, with its magnitude equal to the strength of the force in Newtons.
-      :type force: ``[number, number, number]``
-      :param position: The position at which the force acts, as a vector.
-      :type position: ``[number, number, number]``
-      :param referenceFrame: The reference frame that the force and position are in.
-      :type referenceFrame: :class:`SpaceCenter.ReferenceFrame`
-      :returns: An object that can be used to remove or modify the force.
-      :rtype: :class:`SpaceCenter.Force`
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The force is removed when the client that added it disconnects.
-
-   .. method:: instantaneousForce(force, position, referenceFrame)
-
-      .. warning:: Deprecated. Use ``Debug.InstantaneousForce`` instead.
-
-      Exert an instantaneous force on the part, acting at the given position.
-
-      :param force: A vector pointing in the direction that the force acts, with its magnitude equal to the strength of the force in Newtons.
-      :type force: ``[number, number, number]``
-      :param position: The position at which the force acts, as a vector.
-      :type position: ``[number, number, number]``
-      :param referenceFrame: The reference frame that the force and position are in.
-      :type referenceFrame: :class:`SpaceCenter.ReferenceFrame`
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The force is applied instantaneously in a single physics update.
 
    .. method:: setGlow(value)
 
@@ -1587,10 +1543,7 @@ Part
       :Property: Read-only, cannot be set
       :rtype: ``boolean``
    
-
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
    .. method:: getBoiloffRate()
 
@@ -1598,17 +1551,15 @@ Part
       second of in-game time, measured over the last update RealFuels computed it in.
       The contents keep boiling off under time warp, where that update covers a much
       longer span of in-game time than a physics frame does. The rate is zero for a
-      tank holding nothing cryogenic, for one still being fed by a launch clamp, whose
-      temperature RealFuels holds down instead, and in the editor. Throws an exception
+      tank holding nothing cryogenic, and for one still being fed by a launch clamp, whose
+      temperature RealFuels holds down instead. Throws an exception
       if the part is not a RealFuels fuel tank (see :meth:`SpaceCenter.Part.getHasRealFuelsTank`).
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-   
+      :Game Scenes: Flight
 
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
 
 
@@ -1722,6 +1673,8 @@ Module
    For example, an engine has a "ModuleEngines" part module that contains all the
    functionality of an engine.
 
+   | Derived classes: :class:`DockingCamera.Camera`, :class:`RemoteTech.Antenna`, :class:`ScanSat.Scanner`
+
    .. method:: getName()
 
       Name of the PartModule. For example, "ModuleEngines".
@@ -1747,7 +1700,7 @@ Module
       configuration node cannot be found.
 
       :Property: Read-only, cannot be set
-      :rtype: :class:`SpaceCenter.ConfigNode`
+      :rtype: :class:`SpaceCenter.ConfigNode` or ``null``
    
 
    .. method:: getFieldList()
@@ -1788,6 +1741,7 @@ Module
    .. note::
 
       Setting a field runs the callbacks that the right-click menu of the part runs.
+      Setting a field in flight throws an exception if the menu changes it only in the editor.
 
    .. method:: getModule()
 
@@ -2169,44 +2123,13 @@ Antenna
 
    An antenna. Obtained by calling :meth:`SpaceCenter.Part.getAntenna`.
 
-   .. method:: getPart()
+   | Base class: :class:`SpaceCenter.DeployablePart`
 
-      The part object for this antenna.
+   .. container:: inherited-members
 
-      :Property: Read-only, cannot be set
-      :rtype: :class:`SpaceCenter.Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      .. rubric:: Inherited Members
 
-   .. method:: getState()
-
-      The current state of the antenna.
-
-      :Property: Read-only, cannot be set
-      :rtype: :class:`SpaceCenter.DeployableState`
-      :Game Scenes: Flight
-
-   .. method:: getDeployable()
-
-      Whether the antenna is deployable.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``boolean``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-   .. method:: getDeployed()
-               setDeployed(value)
-
-      Whether the antenna is deployed.
-
-      :Property: Can be read or written
-      :rtype: ``boolean``
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         Fixed antennas are always deployed.
-         Throws :class:`KRPC.InvalidOperationException` if set on a fixed antenna.
+      * From :class:`SpaceCenter.DeployablePart`: :meth:`getPart <SpaceCenter.DeployablePart.getPart>`, :meth:`getState <SpaceCenter.DeployablePart.getState>`, :meth:`getDeployable <SpaceCenter.DeployablePart.getDeployable>`, :meth:`getDeployed <SpaceCenter.DeployablePart.getDeployed>`, :meth:`setDeployed <SpaceCenter.DeployablePart.setDeployed>`
 
    .. method:: getCanTransmit()
 
@@ -2243,8 +2166,7 @@ Antenna
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -2257,8 +2179,7 @@ Antenna
 
       :Property: Read-only, cannot be set
       :rtype: ``boolean``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -2270,8 +2191,7 @@ Antenna
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -2283,7 +2203,12 @@ Antenna
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
+
+      .. note::
+
+         RealAntennas sets it from the antenna's link in flight. In the editor it is the
+         stock configuration.
 
    .. method:: getPacketSize()
 
@@ -2291,7 +2216,12 @@ Antenna
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
+
+      .. note::
+
+         RealAntennas sets it from the antenna's link in flight. In the editor it is the
+         stock configuration.
 
    .. method:: getPacketResourceCost()
 
@@ -2299,7 +2229,12 @@ Antenna
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
+
+      .. note::
+
+         RealAntennas sets it from the antenna's link in flight. In the editor it is the
+         stock configuration.
 
    .. method:: getGain()
 
@@ -2307,12 +2242,8 @@ Antenna
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-
-      .. note::
-
-         Requires RealAntennas.
+   
+      :Requires: |mod RealAntennas|
 
    .. method:: getTransmitPower()
                setTransmitPower(value)
@@ -2322,12 +2253,8 @@ Antenna
 
       :Property: Can be read or written
       :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-
-      .. note::
-
-         Requires RealAntennas.
+   
+      :Requires: |mod RealAntennas|
 
    .. method:: getMaxTransmitPower()
 
@@ -2335,12 +2262,8 @@ Antenna
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-
-      .. note::
-
-         Requires RealAntennas.
+   
+      :Requires: |mod RealAntennas|
 
    .. method:: getTechLevel()
                setTechLevel(value)
@@ -2350,12 +2273,8 @@ Antenna
 
       :Property: Can be read or written
       :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-
-      .. note::
-
-         Requires RealAntennas.
+   
+      :Requires: |mod RealAntennas|
 
    .. method:: getMaxTechLevel()
 
@@ -2363,12 +2282,8 @@ Antenna
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-
-      .. note::
-
-         Requires RealAntennas.
+   
+      :Requires: |mod RealAntennas|
 
    .. method:: getBand()
 
@@ -2376,12 +2291,8 @@ Antenna
 
       :Property: Read-only, cannot be set
       :rtype: ``string``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-
-      .. note::
-
-         Requires RealAntennas.
+   
+      :Requires: |mod RealAntennas|
 
    .. method:: getFrequency()
 
@@ -2389,12 +2300,8 @@ Antenna
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-
-      .. note::
-
-         Requires RealAntennas.
+   
+      :Requires: |mod RealAntennas|
 
    .. method:: getDataRate()
 
@@ -2402,12 +2309,8 @@ Antenna
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-
-      .. note::
-
-         Requires RealAntennas.
+   
+      :Requires: |mod RealAntennas|
 
    .. method:: getBeamwidth()
 
@@ -2415,12 +2318,8 @@ Antenna
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-
-      .. note::
-
-         Requires RealAntennas.
+   
+      :Requires: |mod RealAntennas|
 
    .. method:: getIdlePowerDraw()
 
@@ -2428,12 +2327,8 @@ Antenna
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-
-      .. note::
-
-         Requires RealAntennas.
+   
+      :Requires: |mod RealAntennas|
 
    .. method:: getActivePowerDraw()
 
@@ -2442,12 +2337,8 @@ Antenna
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-
-      .. note::
-
-         Requires RealAntennas.
+   
+      :Requires: |mod RealAntennas|
 
    .. method:: getEnabled()
                setEnabled(value)
@@ -2457,12 +2348,12 @@ Antenna
 
       :Property: Can be read or written
       :rtype: ``boolean``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
+      :Requires: |mod RealAntennas|
 
       .. note::
 
-         Requires RealAntennas. A disabled antenna does not communicate and draws no power.
+         A disabled antenna does not communicate and draws no power.
 
    .. method:: disablePermanently()
 
@@ -2470,10 +2361,7 @@ Antenna
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. method:: getCanTarget()
 
@@ -2482,12 +2370,8 @@ Antenna
 
       :Property: Read-only, cannot be set
       :rtype: ``boolean``
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         Requires RealAntennas.
+   
+      :Requires: |mod RealAntennas|
 
    .. method:: getTargetMode()
 
@@ -2497,10 +2381,7 @@ Antenna
       :rtype: :class:`SpaceCenter.AntennaTargetMode`
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. method:: getTargetVessel()
                setTargetVessel(value)
@@ -2511,12 +2392,7 @@ Antenna
       :rtype: :class:`SpaceCenter.Vessel` or ``null``
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealAntennas. ``null`` if the antenna does not point at a vessel. Throws an
-         exception if set to ``null``, or if the antenna cannot be pointed
-         (see :meth:`SpaceCenter.Antenna.getCanTarget`).
+      :Requires: |mod RealAntennas|
 
    .. method:: getTargetBody()
                setTargetBody(value)
@@ -2527,12 +2403,13 @@ Antenna
       :rtype: :class:`SpaceCenter.CelestialBody` or ``null``
       :Game Scenes: Flight
 
+      :Requires: |mod RealAntennas|
 
       .. note::
 
-         Requires RealAntennas. Also the body of a position the antenna points at, or
-         ``null`` if it points at neither. Throws an exception if set to ``null``, or if
-         the antenna cannot be pointed (see :meth:`SpaceCenter.Antenna.getCanTarget`).
+         Also the body of a position the antenna points at, or ``null`` if it points at
+         neither. Throws an exception if set to ``null``, or if the antenna cannot be pointed
+         (see :meth:`SpaceCenter.Antenna.getCanTarget`).
 
    .. method:: targetDirection(referenceFrame)
 
@@ -2545,10 +2422,7 @@ Antenna
       :rtype: ``[number, number, number]``
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. method:: setTargetPosition(body, latitude, longitude, altitude)
 
@@ -2564,11 +2438,11 @@ Antenna
       :type altitude: ``number``
       :Game Scenes: Flight
 
+      :Requires: |mod RealAntennas|
 
       .. note::
 
-         Requires RealAntennas. Throws an exception if the antenna cannot be pointed
-         (see :meth:`SpaceCenter.Antenna.getCanTarget`).
+         Throws an exception if the antenna cannot be pointed (see :meth:`SpaceCenter.Antenna.getCanTarget`).
 
    .. method:: setTargetAzimuthElevation(azimuth, elevation)
 
@@ -2580,11 +2454,11 @@ Antenna
       :type elevation: ``number``
       :Game Scenes: Flight
 
+      :Requires: |mod RealAntennas|
 
       .. note::
 
-         Requires RealAntennas. Throws an exception if the antenna cannot be pointed
-         (see :meth:`SpaceCenter.Antenna.getCanTarget`).
+         Throws an exception if the antenna cannot be pointed (see :meth:`SpaceCenter.Antenna.getCanTarget`).
 
    .. method:: setTargetOrbitRelative(deflection, elevation)
 
@@ -2596,11 +2470,11 @@ Antenna
       :type elevation: ``number``
       :Game Scenes: Flight
 
+      :Requires: |mod RealAntennas|
 
       .. note::
 
-         Requires RealAntennas. Throws an exception if the antenna cannot be pointed
-         (see :meth:`SpaceCenter.Antenna.getCanTarget`).
+         Throws an exception if the antenna cannot be pointed (see :meth:`SpaceCenter.Antenna.getCanTarget`).
 
 
 
@@ -2657,7 +2531,7 @@ Cargo Bay
 
       :Property: Read-only, cannot be set
       :rtype: :class:`SpaceCenter.Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getState()
 
@@ -2665,8 +2539,7 @@ Cargo Bay
 
       :Property: Read-only, cannot be set
       :rtype: :class:`SpaceCenter.DeployableState`
-      :Game Scenes: Flight
-
+   
 
       .. note::
 
@@ -2684,7 +2557,7 @@ Cargo Bay
 
       :Property: Can be read or written
       :rtype: ``boolean``
-      :Game Scenes: Flight
+   
 
 
 
@@ -2702,7 +2575,7 @@ Control Surface
 
       :Property: Read-only, cannot be set
       :rtype: :class:`SpaceCenter.Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getPitchEnabled()
                setPitchEnabled(value)
@@ -2711,7 +2584,7 @@ Control Surface
 
       :Property: Can be read or written
       :rtype: ``boolean``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getYawEnabled()
                setYawEnabled(value)
@@ -2720,7 +2593,7 @@ Control Surface
 
       :Property: Can be read or written
       :rtype: ``boolean``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getRollEnabled()
                setRollEnabled(value)
@@ -2729,7 +2602,7 @@ Control Surface
 
       :Property: Can be read or written
       :rtype: ``boolean``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getAuthorityLimiter()
                setAuthorityLimiter(value)
@@ -2739,7 +2612,7 @@ Control Surface
 
       :Property: Can be read or written
       :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getInverted()
                setInverted(value)
@@ -2748,7 +2621,7 @@ Control Surface
 
       :Property: Can be read or written
       :rtype: ``boolean``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getDeployed()
                setDeployed(value)
@@ -2758,7 +2631,7 @@ Control Surface
 
       :Property: Can be read or written
       :rtype: ``boolean``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getDeployAngle()
                setDeployAngle(value)
@@ -2767,8 +2640,7 @@ Control Surface
 
       :Property: Can be read or written
       :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -2783,7 +2655,7 @@ Control Surface
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getMaxDeployAngle()
 
@@ -2791,7 +2663,7 @@ Control Surface
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getDeflectionOverride()
                setDeflectionOverride(value)
@@ -2832,7 +2704,7 @@ Control Surface
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getActuatorSpeed()
 
@@ -2840,7 +2712,7 @@ Control Surface
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getSurfaceArea()
 
@@ -2848,7 +2720,7 @@ Control Surface
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getAvailableTorque()
 
@@ -2876,7 +2748,7 @@ Decoupler
 
       :Property: Read-only, cannot be set
       :rtype: :class:`SpaceCenter.Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: decouple()
 
@@ -2886,6 +2758,7 @@ Decoupler
       :rtype: :class:`SpaceCenter.Vessel`
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -2907,7 +2780,7 @@ Decoupler
 
       :Property: Read-only, cannot be set
       :rtype: ``boolean``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getImpulse()
 
@@ -2915,7 +2788,7 @@ Decoupler
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getIsOmniDecoupler()
 
@@ -2923,7 +2796,7 @@ Decoupler
 
       :Property: Read-only, cannot be set
       :rtype: ``boolean``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getAttachedPart()
 
@@ -2931,7 +2804,62 @@ Decoupler
 
       :Property: Read-only, cannot be set
       :rtype: :class:`SpaceCenter.Part` or ``null``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
+
+
+
+Deployable Part
+^^^^^^^^^^^^^^^
+
+
+.. class:: DeployablePart
+
+   The base class of antennas, landing legs, radiators, solar panels and wheels.
+
+   | Derived classes: :class:`SpaceCenter.Antenna`, :class:`SpaceCenter.Radiator`, :class:`SpaceCenter.SolarPanel`, :class:`SpaceCenter.Undercarriage`
+
+   .. method:: getPart()
+
+      The part object for this deployable part.
+
+      :Property: Read-only, cannot be set
+      :rtype: :class:`SpaceCenter.Part`
+   
+
+   .. method:: getState()
+
+      The current state of the part.
+
+      :Property: Read-only, cannot be set
+      :rtype: :class:`SpaceCenter.DeployableState`
+   
+
+      .. note::
+
+         A part that is not deployable is :attr:`SpaceCenter.DeployableState.deployed` unless it is
+         broken.
+
+   .. method:: getDeployable()
+
+      Whether the part is deployable.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``boolean``
+   
+
+   .. method:: getDeployed()
+               setDeployed(value)
+
+      Whether the part is fully deployed.
+
+      :Property: Can be read or written
+      :rtype: ``boolean``
+   
+
+      .. note::
+
+         A part that is not deployable is deployed unless it is broken.
+         Throws :class:`KRPC.InvalidOperationException` if set on a part that is not deployable.
 
 
 
@@ -2945,10 +2873,8 @@ resource harvesters, solar panels and wheels.
 .. class:: DeployableState
 
    The state of a deployable part.
-   :meth:`SpaceCenter.Antenna.getState`, :meth:`SpaceCenter.CargoBay.getState`,
-   :meth:`SpaceCenter.Leg.getState`, :meth:`SpaceCenter.Radiator.getState`,
-   :meth:`SpaceCenter.ResourceHarvester.getState`, :meth:`SpaceCenter.SolarPanel.getState`,
-   :meth:`SpaceCenter.Wheel.getState`
+   :meth:`SpaceCenter.DeployablePart.getState`, :meth:`SpaceCenter.CargoBay.getState`,
+   :meth:`SpaceCenter.ResourceHarvester.getState`
 
 
    .. attribute:: deployed
@@ -2994,7 +2920,7 @@ Docking Port
 
       :Property: Read-only, cannot be set
       :rtype: :class:`SpaceCenter.Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getState()
 
@@ -3022,6 +2948,7 @@ Docking Port
       :rtype: :class:`SpaceCenter.Vessel`
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -3036,7 +2963,7 @@ Docking Port
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight
+   
 
    .. method:: getHasShield()
 
@@ -3044,7 +2971,7 @@ Docking Port
 
       :Property: Read-only, cannot be set
       :rtype: ``boolean``
-      :Game Scenes: Flight
+   
 
    .. method:: getShielded()
                setShielded(value)
@@ -3058,7 +2985,7 @@ Docking Port
 
       :Property: Can be read or written
       :rtype: ``boolean``
-      :Game Scenes: Flight
+   
 
    .. method:: getCanRotate()
 
@@ -3066,7 +2993,7 @@ Docking Port
 
       :Property: Read-only, cannot be set
       :rtype: ``boolean``
-      :Game Scenes: Flight
+   
 
    .. method:: getMaximumRotation()
 
@@ -3074,7 +3001,7 @@ Docking Port
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight
+   
 
    .. method:: getMinimumRotation()
 
@@ -3082,7 +3009,7 @@ Docking Port
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight
+   
 
    .. method:: getRotationTarget()
                setRotationTarget(value)
@@ -3091,7 +3018,7 @@ Docking Port
 
       :Property: Can be read or written
       :rtype: ``number``
-      :Game Scenes: Flight
+   
 
    .. method:: getRotationLocked()
                setRotationLocked(value)
@@ -3100,7 +3027,7 @@ Docking Port
 
       :Property: Can be read or written
       :rtype: ``boolean``
-      :Game Scenes: Flight
+   
 
    .. method:: position(referenceFrame)
 
@@ -3110,7 +3037,7 @@ Docking Port
       :type referenceFrame: :class:`SpaceCenter.ReferenceFrame`
       :returns: The position as a vector.
       :rtype: ``[number, number, number]``
-      :Game Scenes: Flight
+   
 
    .. method:: direction(referenceFrame)
 
@@ -3120,7 +3047,7 @@ Docking Port
       :type referenceFrame: :class:`SpaceCenter.ReferenceFrame`
       :returns: The direction as a unit vector.
       :rtype: ``[number, number, number]``
-      :Game Scenes: Flight
+   
 
    .. method:: rotation(referenceFrame)
 
@@ -3130,7 +3057,7 @@ Docking Port
       :type referenceFrame: :class:`SpaceCenter.ReferenceFrame`
       :returns: The rotation as a quaternion of the form ``(x, y, z, w)``.
       :rtype: ``[number, number, number, number]``
-      :Game Scenes: Flight
+   
 
    .. method:: getReferenceFrame()
 
@@ -3145,8 +3072,7 @@ Docking Port
 
       :Property: Read-only, cannot be set
       :rtype: :class:`SpaceCenter.ReferenceFrame`
-      :Game Scenes: Flight
-
+   
 
       .. note::
 
@@ -3225,7 +3151,7 @@ Engine
 
       :Property: Read-only, cannot be set
       :rtype: :class:`SpaceCenter.Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getActive()
                setActive(value)
@@ -3287,7 +3213,11 @@ Engine
       :param pressure: Atmospheric pressure in atmospheres
       :type pressure: ``number``
       :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
+
+      .. note::
+
+         In the editor, an air-breathing engine has no air flow, and its thrust is close to zero.
 
    .. method:: getMaxVacuumThrust()
 
@@ -3298,7 +3228,7 @@ Engine
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getThrustLimit()
                setThrustLimit(value)
@@ -3309,7 +3239,7 @@ Engine
 
       :Property: Can be read or written
       :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getThrusters()
 
@@ -3317,8 +3247,7 @@ Engine
 
       :Property: Read-only, cannot be set
       :rtype: ``Array`` of :class:`SpaceCenter.Thruster`
-      :Game Scenes: Flight
-
+   
 
       .. note::
 
@@ -3344,7 +3273,7 @@ Engine
       :param pressure: Atmospheric pressure in atmospheres
       :type pressure: ``number``
       :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getVacuumSpecificImpulse()
 
@@ -3352,7 +3281,7 @@ Engine
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getKerbinSeaLevelSpecificImpulse()
 
@@ -3360,7 +3289,7 @@ Engine
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getPropellantNames()
 
@@ -3368,7 +3297,7 @@ Engine
 
       :Property: Read-only, cannot be set
       :rtype: ``Array`` of ``string``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getPropellantRatios()
 
@@ -3377,8 +3306,7 @@ Engine
 
       :Property: Read-only, cannot be set
       :rtype: ``Map`` from ``string`` to ``number``
-      :Game Scenes: Flight
-
+   
 
       .. note::
 
@@ -3391,7 +3319,7 @@ Engine
 
       :Property: Read-only, cannot be set
       :rtype: ``Array`` of :class:`SpaceCenter.Propellant`
-      :Game Scenes: Flight
+   
 
    .. method:: getHasFuel()
 
@@ -3426,7 +3354,7 @@ Engine
 
       :Property: Can be read or written
       :rtype: ``number``
-      :Game Scenes: Flight
+      :Game Scenes: getter: Flight; setter: All
 
    .. method:: getThrottleLocked()
 
@@ -3436,7 +3364,7 @@ Engine
 
       :Property: Read-only, cannot be set
       :rtype: ``boolean``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getIndependentThrottle()
                setIndependentThrottle(value)
@@ -3445,7 +3373,7 @@ Engine
 
       :Property: Can be read or written
       :rtype: ``boolean``
-      :Game Scenes: Flight
+   
 
    .. method:: getCanRestart()
 
@@ -3455,7 +3383,7 @@ Engine
 
       :Property: Read-only, cannot be set
       :rtype: ``boolean``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getCanShutdown()
 
@@ -3464,7 +3392,7 @@ Engine
 
       :Property: Read-only, cannot be set
       :rtype: ``boolean``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getHasModes()
 
@@ -3472,7 +3400,7 @@ Engine
 
       :Property: Read-only, cannot be set
       :rtype: ``boolean``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getMode()
                setMode(value)
@@ -3481,7 +3409,7 @@ Engine
 
       :Property: Can be read or written
       :rtype: ``string``
-      :Game Scenes: Flight
+   
 
    .. method:: getModes()
 
@@ -3490,13 +3418,13 @@ Engine
 
       :Property: Read-only, cannot be set
       :rtype: ``Map`` from ``string`` to :class:`SpaceCenter.Engine`
-      :Game Scenes: Flight
+   
 
    .. method:: toggleMode()
 
       Toggle the current engine mode.
 
-      :Game Scenes: Flight
+   
 
    .. method:: getAutoModeSwitch()
                setAutoModeSwitch(value)
@@ -3505,7 +3433,7 @@ Engine
 
       :Property: Can be read or written
       :rtype: ``boolean``
-      :Game Scenes: Flight
+   
 
    .. method:: getGimballed()
 
@@ -3513,7 +3441,7 @@ Engine
 
       :Property: Read-only, cannot be set
       :rtype: ``boolean``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getGimbalRange()
 
@@ -3522,7 +3450,7 @@ Engine
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getGimbalLocked()
                setGimbalLocked(value)
@@ -3532,7 +3460,7 @@ Engine
 
       :Property: Can be read or written
       :rtype: ``boolean``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getGimbalLimit()
                setGimbalLimit(value)
@@ -3542,7 +3470,7 @@ Engine
 
       :Property: Can be read or written
       :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getGimbalResponseSpeedEnabled()
 
@@ -3553,7 +3481,7 @@ Engine
 
       :Property: Read-only, cannot be set
       :rtype: ``boolean``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getGimbalResponseSpeed()
 
@@ -3562,8 +3490,7 @@ Engine
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -3581,7 +3508,7 @@ Engine
 
       :Property: Can be read or written
       :rtype: ``boolean``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getGimbalYawEnabled()
                setGimbalYawEnabled(value)
@@ -3591,7 +3518,7 @@ Engine
 
       :Property: Can be read or written
       :rtype: ``boolean``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getGimbalRollEnabled()
                setGimbalRollEnabled(value)
@@ -3601,7 +3528,7 @@ Engine
 
       :Property: Can be read or written
       :rtype: ``boolean``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getGimbalOverride()
                setGimbalOverride(value)
@@ -3662,8 +3589,7 @@ Engine
 
       :Property: Read-only, cannot be set
       :rtype: ``boolean``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -3681,14 +3607,14 @@ Engine
 
       :Property: Can be read or written
       :rtype: ``boolean``
-      :Game Scenes: Flight
+   
 
    .. method:: toggleThrustReversal()
 
       Toggle the engine's thrust reverser. Throws an exception if the engine
       does not have a thrust reverser (see :meth:`SpaceCenter.Engine.getCanReverseThrust`).
 
-      :Game Scenes: Flight
+   
 
    .. method:: getHasRealFuels()
 
@@ -3697,7 +3623,7 @@ Engine
 
       :Property: Read-only, cannot be set
       :rtype: ``boolean``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getIgnitions()
 
@@ -3707,12 +3633,8 @@ Engine
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-
-      .. note::
-
-         Requires RealFuels.
+   
+      :Requires: |mod RealFuels|
 
    .. method:: getIgnitionResources()
 
@@ -3723,12 +3645,8 @@ Engine
 
       :Property: Read-only, cannot be set
       :rtype: ``Map`` from ``string`` to ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-
-      .. note::
-
-         Requires RealFuels.
+   
+      :Requires: |mod RealFuels|
 
    .. method:: getHasUllage()
 
@@ -3738,12 +3656,8 @@ Engine
 
       :Property: Read-only, cannot be set
       :rtype: ``boolean``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-
-      .. note::
-
-         Requires RealFuels.
+   
+      :Requires: |mod RealFuels|
 
    .. method:: getPropellantStability()
 
@@ -3756,10 +3670,7 @@ Engine
       :rtype: ``number``
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
    .. method:: getPropellantReliability()
 
@@ -3773,10 +3684,7 @@ Engine
       :rtype: ``number``
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
    .. method:: getPressureFed()
 
@@ -3786,12 +3694,8 @@ Engine
 
       :Property: Read-only, cannot be set
       :rtype: ``boolean``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-
-      .. note::
-
-         Requires RealFuels.
+   
+      :Requires: |mod RealFuels|
 
    .. method:: getHasFeedPressure()
 
@@ -3803,10 +3707,7 @@ Engine
       :rtype: ``boolean``
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
 
 
@@ -3820,7 +3721,7 @@ Engine
 
       :Property: Read-only, cannot be set
       :rtype: ``string``
-      :Game Scenes: Flight
+   
 
    .. method:: getCurrentAmount()
 
@@ -3863,7 +3764,7 @@ Engine
 
       :Property: Read-only, cannot be set
       :rtype: ``boolean``
-      :Game Scenes: Flight
+   
 
    .. method:: getIgnoreForThrustCurve()
 
@@ -3871,7 +3772,7 @@ Engine
 
       :Property: Read-only, cannot be set
       :rtype: ``boolean``
-      :Game Scenes: Flight
+   
 
    .. method:: getDrawStackGauge()
 
@@ -3879,7 +3780,7 @@ Engine
 
       :Property: Read-only, cannot be set
       :rtype: ``boolean``
-      :Game Scenes: Flight
+   
 
    .. method:: getIsDeprived()
 
@@ -3895,7 +3796,7 @@ Engine
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight
+   
 
 
 
@@ -3917,7 +3818,7 @@ Experiment
 
       :Property: Read-only, cannot be set
       :rtype: :class:`SpaceCenter.Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getName()
 
@@ -3926,15 +3827,17 @@ Experiment
 
       :Property: Read-only, cannot be set
       :rtype: ``string``
-      :Game Scenes: Flight
+   
 
    .. method:: getTitle()
 
       Title of the experiment, as shown on the in-game UI.
+      Throws an exception if the game has no definition of the experiment, as for the
+      scanning arms of Breaking Ground.
 
       :Property: Read-only, cannot be set
       :rtype: ``string``
-      :Game Scenes: Flight
+   
 
    .. method:: run()
 
@@ -3974,7 +3877,7 @@ Experiment
 
       :Property: Read-only, cannot be set
       :rtype: ``boolean``
-      :Game Scenes: Flight
+   
 
    .. method:: getInoperable()
 
@@ -4130,11 +4033,13 @@ Fairing
 
       :Property: Read-only, cannot be set
       :rtype: :class:`SpaceCenter.Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: jettison()
 
       Jettison the fairing. Has no effect if it has already been jettisoned.
+      Throws an exception if the fairing has no decoupler, as for a ProceduralFairings
+      fairing with its "Fairing Decoupler" option off.
 
       :Game Scenes: Flight
 
@@ -4162,7 +4067,7 @@ Intake
 
       :Property: Read-only, cannot be set
       :rtype: :class:`SpaceCenter.Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getOpen()
                setOpen(value)
@@ -4171,7 +4076,7 @@ Intake
 
       :Property: Can be read or written
       :rtype: ``boolean``
-      :Game Scenes: Flight
+   
 
    .. method:: getSpeed()
 
@@ -4195,7 +4100,7 @@ Intake
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
 
 
@@ -4207,160 +4112,24 @@ Leg
 
    A landing leg. Obtained by calling :meth:`SpaceCenter.Part.getLeg`.
 
-   .. method:: getPart()
+   | Base class: :class:`SpaceCenter.Undercarriage`
 
-      The part object for this landing leg.
+   .. container:: inherited-members
 
-      :Property: Read-only, cannot be set
-      :rtype: :class:`SpaceCenter.Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      .. rubric:: Inherited Members
 
-   .. method:: getState()
-
-      The current state of the landing leg.
-
-      :Property: Read-only, cannot be set
-      :rtype: :class:`SpaceCenter.DeployableState`
-      :Game Scenes: Flight
-
-   .. method:: getDeployable()
-
-      Whether the leg is deployable.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``boolean``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-   .. method:: getDeployed()
-               setDeployed(value)
-
-      Whether the landing leg is deployed.
-
-      :Property: Can be read or written
-      :rtype: ``boolean``
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         Fixed landing legs are always deployed.
-         Throws :class:`KRPC.InvalidOperationException` if set on a fixed landing leg.
+      * From :class:`SpaceCenter.Undercarriage`: :meth:`getGrounded <SpaceCenter.Undercarriage.getGrounded>`, :meth:`getHasSuspension <SpaceCenter.Undercarriage.getHasSuspension>`, :meth:`getSuspensionSpringStrength <SpaceCenter.Undercarriage.getSuspensionSpringStrength>`, :meth:`getSuspensionDamperStrength <SpaceCenter.Undercarriage.getSuspensionDamperStrength>`, :meth:`getSuspensionSpring <SpaceCenter.Undercarriage.getSuspensionSpring>`, :meth:`getSuspensionDamper <SpaceCenter.Undercarriage.getSuspensionDamper>`, :meth:`getSuspensionTravel <SpaceCenter.Undercarriage.getSuspensionTravel>`, :meth:`getLoad <SpaceCenter.Undercarriage.getLoad>`, :meth:`contactPosition <SpaceCenter.Undercarriage.contactPosition>`, :meth:`getImpactTolerance <SpaceCenter.Undercarriage.getImpactTolerance>`, :meth:`getExplodeMultiplier <SpaceCenter.Undercarriage.getExplodeMultiplier>`
+      * From :class:`SpaceCenter.DeployablePart`: :meth:`getPart <SpaceCenter.DeployablePart.getPart>`, :meth:`getState <SpaceCenter.DeployablePart.getState>`, :meth:`getDeployable <SpaceCenter.DeployablePart.getDeployable>`, :meth:`getDeployed <SpaceCenter.DeployablePart.getDeployed>`, :meth:`setDeployed <SpaceCenter.DeployablePart.setDeployed>`
 
    .. method:: getIsGrounded()
+
+      .. warning:: Deprecated. Use :meth:`SpaceCenter.Undercarriage.getGrounded` instead.
 
       Returns whether the leg is touching the ground.
 
       :Property: Read-only, cannot be set
       :rtype: ``boolean``
       :Game Scenes: Flight
-
-   .. method:: getLoad()
-
-      The force pressing the leg's foot into the ground, in :math:`\mathrm{kN}`.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``number``
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The game raises the load of a grounded leg to at least 10 kN.
-         :meth:`SpaceCenter.Leg.getImpactTolerance` applies to the rise in this value.
-
-   .. method:: contactPosition(referenceFrame)
-
-      The position of the bottom of the leg's foot, in the given reference frame. While
-      the leg is grounded, this is where it touches the ground.
-
-      :param referenceFrame: The reference frame that the returned position vector is in.
-      :type referenceFrame: :class:`SpaceCenter.ReferenceFrame`
-      :returns: The position as a vector.
-      :rtype: ``[number, number, number]``
-      :Game Scenes: Flight
-
-   .. method:: getSuspensionSpringStrength()
-
-      Suspension spring strength, as set in the editor.
-      Throws an exception if the leg has no suspension.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-   .. method:: getSuspensionDamperStrength()
-
-      Suspension damper strength, as set in the editor.
-      Throws an exception if the leg has no suspension.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-   .. method:: getSuspensionSpring()
-
-      The spring constant of the suspension, in :math:`\mathrm{kN/m}`, or ``null`` while
-      the leg is not grounded.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``number`` or ``null``
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The game updates it while the leg is grounded, from
-         :meth:`SpaceCenter.Leg.getSuspensionSpringStrength`, the vessel's mass, the leg's compression and
-         the local gravity.
-
-   .. method:: getSuspensionDamper()
-
-      The damping constant of the suspension, in :math:`\mathrm{kN \cdot s/m}`, or ``null``
-      while the leg is not grounded.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``number`` or ``null``
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The game updates it while the leg is grounded, from
-         :meth:`SpaceCenter.Leg.getSuspensionDamperStrength` and :meth:`SpaceCenter.Leg.getSuspensionSpring`.
-
-   .. method:: getSuspensionTravel()
-
-      The travel of the suspension, in meters.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``number``
-      :Game Scenes: Flight
-
-   .. method:: getImpactTolerance()
-
-      The rise in :meth:`SpaceCenter.Leg.getLoad` over one physics tick that breaks the leg, in
-      :math:`\mathrm{kN}`.
-      Throws an exception if the leg is not breakable.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-
-      .. note::
-
-         The game scales the rise by the local gravity divided by standard gravity before
-         comparing it with this tolerance.
-
-   .. method:: getExplodeMultiplier()
-
-      The multiple of :meth:`SpaceCenter.Leg.getImpactTolerance` that destroys the leg, in place of
-      breaking it.
-      Throws an exception if the leg is not breakable.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
 
 
 
@@ -4378,7 +4147,7 @@ Launch Clamp
 
       :Property: Read-only, cannot be set
       :rtype: :class:`SpaceCenter.Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: release()
 
@@ -4402,7 +4171,7 @@ Light
 
       :Property: Read-only, cannot be set
       :rtype: :class:`SpaceCenter.Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getActive()
                setActive(value)
@@ -4411,7 +4180,7 @@ Light
 
       :Property: Can be read or written
       :rtype: ``boolean``
-      :Game Scenes: Flight
+   
 
    .. method:: getColor()
                setColor(value)
@@ -4420,7 +4189,7 @@ Light
 
       :Property: Can be read or written
       :rtype: :class:`StdLib.ColorRGB`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getBlink()
                setBlink(value)
@@ -4429,7 +4198,7 @@ Light
 
       :Property: Can be read or written
       :rtype: ``boolean``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getBlinkRate()
                setBlinkRate(value)
@@ -4438,7 +4207,7 @@ Light
 
       :Property: Can be read or written
       :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getPowerUsage()
 
@@ -4446,7 +4215,7 @@ Light
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight
+   
 
 
 
@@ -4468,7 +4237,7 @@ Parachute
 
       :Property: Read-only, cannot be set
       :rtype: :class:`SpaceCenter.Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: deploy()
 
@@ -4522,7 +4291,7 @@ Parachute
 
       :Property: Can be read or written
       :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getDeployMinPressure()
                setDeployMinPressure(value)
@@ -4532,7 +4301,7 @@ Parachute
 
       :Property: Can be read or written
       :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getSafeState()
 
@@ -4615,44 +4384,13 @@ Radiator
 
    A radiator. Obtained by calling :meth:`SpaceCenter.Part.getRadiator`.
 
-   .. method:: getPart()
+   | Base class: :class:`SpaceCenter.DeployablePart`
 
-      The part object for this radiator.
+   .. container:: inherited-members
 
-      :Property: Read-only, cannot be set
-      :rtype: :class:`SpaceCenter.Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      .. rubric:: Inherited Members
 
-   .. method:: getDeployable()
-
-      Whether the radiator is deployable.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``boolean``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-   .. method:: getDeployed()
-               setDeployed(value)
-
-      For a deployable radiator, ``true`` if the radiator is extended.
-      If the radiator is not deployable, this is always ``true``.
-
-      :Property: Can be read or written
-      :rtype: ``boolean``
-      :Game Scenes: Flight
-
-   .. method:: getState()
-
-      The current state of the radiator.
-
-      :Property: Read-only, cannot be set
-      :rtype: :class:`SpaceCenter.DeployableState`
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         A fixed radiator is always :attr:`SpaceCenter.DeployableState.deployed`.
+      * From :class:`SpaceCenter.DeployablePart`: :meth:`getPart <SpaceCenter.DeployablePart.getPart>`, :meth:`getState <SpaceCenter.DeployablePart.getState>`, :meth:`getDeployable <SpaceCenter.DeployablePart.getDeployable>`, :meth:`getDeployed <SpaceCenter.DeployablePart.getDeployed>`, :meth:`setDeployed <SpaceCenter.DeployablePart.setDeployed>`
 
 
 
@@ -4670,7 +4408,7 @@ Resource Converter
 
       :Property: Read-only, cannot be set
       :rtype: :class:`SpaceCenter.Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getCount()
 
@@ -4678,7 +4416,7 @@ Resource Converter
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight
+   
 
    .. method:: name(index)
 
@@ -4687,7 +4425,7 @@ Resource Converter
       :param index: Index of the converter.
       :type index: ``number``
       :rtype: ``string``
-      :Game Scenes: Flight
+   
 
    .. method:: active(index)
 
@@ -4740,7 +4478,7 @@ Resource Converter
       :param index: Index of the converter.
       :type index: ``number``
       :rtype: ``Array`` of ``string``
-      :Game Scenes: Flight
+   
 
    .. method:: outputs(index)
 
@@ -4749,7 +4487,7 @@ Resource Converter
       :param index: Index of the converter.
       :type index: ``number``
       :rtype: ``Array`` of ``string``
-      :Game Scenes: Flight
+   
 
    .. method:: getOptimumCoreTemperature()
 
@@ -4757,7 +4495,7 @@ Resource Converter
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight
+   
 
    .. method:: getCoreTemperature()
 
@@ -4828,7 +4566,7 @@ Resource Harvester
 
       :Property: Read-only, cannot be set
       :rtype: :class:`SpaceCenter.Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getState()
 
@@ -4837,8 +4575,7 @@ Resource Harvester
 
       :Property: Read-only, cannot be set
       :rtype: :class:`SpaceCenter.DeployableState`
-      :Game Scenes: Flight
-
+   
 
       .. note::
 
@@ -4852,7 +4589,7 @@ Resource Harvester
 
       :Property: Can be read or written
       :rtype: ``boolean``
-      :Game Scenes: Flight
+   
 
    .. method:: getActive()
                setActive(value)
@@ -4902,7 +4639,7 @@ Resource Harvester
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight
+   
 
 
 
@@ -4920,7 +4657,7 @@ Reaction Wheel
 
       :Property: Read-only, cannot be set
       :rtype: :class:`SpaceCenter.Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getActive()
                setActive(value)
@@ -4929,7 +4666,7 @@ Reaction Wheel
 
       :Property: Can be read or written
       :rtype: ``boolean``
-      :Game Scenes: Flight
+   
 
    .. method:: getBroken()
 
@@ -4937,7 +4674,7 @@ Reaction Wheel
 
       :Property: Read-only, cannot be set
       :rtype: ``boolean``
-      :Game Scenes: Flight
+   
 
    .. method:: getAvailableTorque()
 
@@ -4948,7 +4685,7 @@ Reaction Wheel
 
       :Property: Read-only, cannot be set
       :rtype: :class:`SpaceCenter.AxisRange`
-      :Game Scenes: Flight
+   
 
    .. method:: getMaxTorque()
 
@@ -4958,7 +4695,7 @@ Reaction Wheel
 
       :Property: Read-only, cannot be set
       :rtype: :class:`SpaceCenter.AxisRange`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getAuthorityLimiter()
                setAuthorityLimiter(value)
@@ -4968,7 +4705,7 @@ Reaction Wheel
 
       :Property: Can be read or written
       :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
 
 
@@ -4986,7 +4723,7 @@ Resource Drain
 
       :Property: Read-only, cannot be set
       :rtype: :class:`SpaceCenter.Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getAvailableResources()
 
@@ -4994,7 +4731,7 @@ Resource Drain
 
       :Property: Read-only, cannot be set
       :rtype: ``Array`` of :class:`SpaceCenter.Resource`
-      :Game Scenes: Flight
+   
 
    .. method:: setResource(resource, enabled)
 
@@ -5004,7 +4741,7 @@ Resource Drain
       :type resource: :class:`SpaceCenter.Resource`
       :param enabled:
       :type enabled: ``boolean``
-      :Game Scenes: Flight
+   
 
    .. method:: checkResource(resource)
 
@@ -5013,7 +4750,7 @@ Resource Drain
       :param resource:
       :type resource: :class:`SpaceCenter.Resource`
       :rtype: ``boolean``
-      :Game Scenes: Flight
+   
 
    .. method:: getDrainMode()
                setDrainMode(value)
@@ -5022,7 +4759,7 @@ Resource Drain
 
       :Property: Can be read or written
       :rtype: :class:`SpaceCenter.DrainMode`
-      :Game Scenes: Flight
+   
 
    .. method:: getMinRate()
 
@@ -5030,7 +4767,7 @@ Resource Drain
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight
+   
 
    .. method:: getMaxRate()
 
@@ -5038,7 +4775,7 @@ Resource Drain
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight
+   
 
    .. method:: getRate()
                setRate(value)
@@ -5047,7 +4784,7 @@ Resource Drain
 
       :Property: Can be read or written
       :rtype: ``number``
-      :Game Scenes: Flight
+   
 
    .. method:: start()
 
@@ -5094,7 +4831,7 @@ Robotic Controller
 
       :Property: Read-only, cannot be set
       :rtype: :class:`SpaceCenter.Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getEnabled()
                setEnabled(value)
@@ -5103,7 +4840,7 @@ Robotic Controller
 
       :Property: Can be read or written
       :rtype: ``boolean``
-      :Game Scenes: Flight
+   
 
    .. method:: getPlaying()
 
@@ -5111,7 +4848,7 @@ Robotic Controller
 
       :Property: Read-only, cannot be set
       :rtype: ``boolean``
-      :Game Scenes: Flight
+   
 
    .. method:: getPosition()
                setPosition(value)
@@ -5120,7 +4857,7 @@ Robotic Controller
 
       :Property: Can be read or written
       :rtype: ``number``
-      :Game Scenes: Flight
+   
 
    .. method:: getLength()
 
@@ -5128,7 +4865,7 @@ Robotic Controller
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight
+   
 
    .. method:: getPlaySpeed()
 
@@ -5136,19 +4873,19 @@ Robotic Controller
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight
+   
 
    .. method:: play()
 
       Start playing the controller's sequence.
 
-      :Game Scenes: Flight
+   
 
    .. method:: stop()
 
       Stop playing the controller's sequence.
 
-      :Game Scenes: Flight
+   
 
    .. method:: hasPart(part)
 
@@ -5157,14 +4894,14 @@ Robotic Controller
       :param part:
       :type part: :class:`SpaceCenter.Part`
       :rtype: ``boolean``
-      :Game Scenes: Flight
+   
 
    .. method:: axes()
 
       The axes for the controller.
 
       :rtype: ``Array`` of :class:`SpaceCenter.RoboticAxis`
-      :Game Scenes: Flight
+   
 
    .. method:: addAxis(module, fieldName)
 
@@ -5176,7 +4913,7 @@ Robotic Controller
       :type fieldName: ``string``
       :returns: Returns ``true`` if the axis is added successfully.
       :rtype: ``boolean``
-      :Game Scenes: Flight
+   
 
    .. method:: addKeyFrame(module, fieldName, time, value)
 
@@ -5192,7 +4929,7 @@ Robotic Controller
       :type value: ``number``
       :returns: Returns ``true`` if the key frame is added successfully.
       :rtype: ``boolean``
-      :Game Scenes: Flight
+   
 
    .. method:: clearAxis(module, fieldName)
 
@@ -5204,7 +4941,7 @@ Robotic Controller
       :type fieldName: ``string``
       :returns: Returns ``true`` if the axis is cleared successfully.
       :rtype: ``boolean``
-      :Game Scenes: Flight
+   
 
 
 
@@ -5236,13 +4973,14 @@ Robotic Hinge
 
    A robotic hinge. Obtained by calling :meth:`SpaceCenter.Part.getRoboticHinge`.
 
-   .. method:: getPart()
+   | Base class: :class:`SpaceCenter.RoboticPositionServo`
 
-      The part object for this robotic hinge.
+   .. container:: inherited-members
 
-      :Property: Read-only, cannot be set
-      :rtype: :class:`SpaceCenter.Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      .. rubric:: Inherited Members
+
+      * From :class:`SpaceCenter.RoboticPositionServo`: :meth:`getRate <SpaceCenter.RoboticPositionServo.getRate>`, :meth:`setRate <SpaceCenter.RoboticPositionServo.setRate>`, :meth:`getDamping <SpaceCenter.RoboticPositionServo.getDamping>`, :meth:`setDamping <SpaceCenter.RoboticPositionServo.setDamping>`, :meth:`moveHome <SpaceCenter.RoboticPositionServo.moveHome>`
+      * From :class:`SpaceCenter.RoboticServo`: :meth:`getPart <SpaceCenter.RoboticServo.getPart>`, :meth:`getLocked <SpaceCenter.RoboticServo.getLocked>`, :meth:`setLocked <SpaceCenter.RoboticServo.setLocked>`, :meth:`getMotorEngaged <SpaceCenter.RoboticServo.getMotorEngaged>`, :meth:`setMotorEngaged <SpaceCenter.RoboticServo.setMotorEngaged>`, :meth:`getIsMoving <SpaceCenter.RoboticServo.getIsMoving>`
 
    .. method:: getTargetAngle()
                setTargetAngle(value)
@@ -5251,7 +4989,7 @@ Robotic Hinge
 
       :Property: Can be read or written
       :rtype: ``number``
-      :Game Scenes: Flight
+   
 
    .. method:: getCurrentAngle()
 
@@ -5268,7 +5006,7 @@ Robotic Hinge
 
       :Property: Can be read or written
       :rtype: ``number``
-      :Game Scenes: Flight
+   
 
    .. method:: getMaxAngle()
                setMaxAngle(value)
@@ -5277,57 +5015,7 @@ Robotic Hinge
 
       :Property: Can be read or written
       :rtype: ``number``
-      :Game Scenes: Flight
-
-   .. method:: getRate()
-               setRate(value)
-
-      Target movement rate in :math:`\mathrm{{}^{\circ}/s}`.
-
-      :Property: Can be read or written
-      :rtype: ``number``
-      :Game Scenes: Flight
-
-   .. method:: getDamping()
-               setDamping(value)
-
-      Damping percentage.
-
-      :Property: Can be read or written
-      :rtype: ``number``
-      :Game Scenes: Flight
-
-   .. method:: getLocked()
-               setLocked(value)
-
-      Lock movement.
-
-      :Property: Can be read or written
-      :rtype: ``boolean``
-      :Game Scenes: Flight
-
-   .. method:: getMotorEngaged()
-               setMotorEngaged(value)
-
-      Whether the motor is engaged.
-
-      :Property: Can be read or written
-      :rtype: ``boolean``
-      :Game Scenes: Flight
-
-   .. method:: getIsMoving()
-
-      Whether the servo is currently moving.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``boolean``
-      :Game Scenes: Flight
-
-   .. method:: moveHome()
-
-      Move hinge to its built position.
-
-      :Game Scenes: Flight
+   
 
 
 
@@ -5339,13 +5027,14 @@ Robotic Piston
 
    A robotic piston part. Obtained by calling :meth:`SpaceCenter.Part.getRoboticPiston`.
 
-   .. method:: getPart()
+   | Base class: :class:`SpaceCenter.RoboticPositionServo`
 
-      The part object for this robotic piston.
+   .. container:: inherited-members
 
-      :Property: Read-only, cannot be set
-      :rtype: :class:`SpaceCenter.Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      .. rubric:: Inherited Members
+
+      * From :class:`SpaceCenter.RoboticPositionServo`: :meth:`getRate <SpaceCenter.RoboticPositionServo.getRate>`, :meth:`setRate <SpaceCenter.RoboticPositionServo.setRate>`, :meth:`getDamping <SpaceCenter.RoboticPositionServo.getDamping>`, :meth:`setDamping <SpaceCenter.RoboticPositionServo.setDamping>`, :meth:`moveHome <SpaceCenter.RoboticPositionServo.moveHome>`
+      * From :class:`SpaceCenter.RoboticServo`: :meth:`getPart <SpaceCenter.RoboticServo.getPart>`, :meth:`getLocked <SpaceCenter.RoboticServo.getLocked>`, :meth:`setLocked <SpaceCenter.RoboticServo.setLocked>`, :meth:`getMotorEngaged <SpaceCenter.RoboticServo.getMotorEngaged>`, :meth:`setMotorEngaged <SpaceCenter.RoboticServo.setMotorEngaged>`, :meth:`getIsMoving <SpaceCenter.RoboticServo.getIsMoving>`
 
    .. method:: getTargetExtension()
                setTargetExtension(value)
@@ -5354,7 +5043,7 @@ Robotic Piston
 
       :Property: Can be read or written
       :rtype: ``number``
-      :Game Scenes: Flight
+   
 
    .. method:: getCurrentExtension()
 
@@ -5371,7 +5060,7 @@ Robotic Piston
 
       :Property: Can be read or written
       :rtype: ``number``
-      :Game Scenes: Flight
+   
 
    .. method:: getMaxExtension()
                setMaxExtension(value)
@@ -5380,55 +5069,50 @@ Robotic Piston
 
       :Property: Can be read or written
       :rtype: ``number``
-      :Game Scenes: Flight
+   
+
+
+
+Robotic Position Servo
+^^^^^^^^^^^^^^^^^^^^^^
+
+
+.. class:: RoboticPositionServo
+
+   The base class of robotic hinges, pistons and rotation servos, which move to a target
+   position.
+
+   | Base class: :class:`SpaceCenter.RoboticServo`
+   | Derived classes: :class:`SpaceCenter.RoboticHinge`, :class:`SpaceCenter.RoboticPiston`, :class:`SpaceCenter.RoboticRotation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`SpaceCenter.RoboticServo`: :meth:`getPart <SpaceCenter.RoboticServo.getPart>`, :meth:`getLocked <SpaceCenter.RoboticServo.getLocked>`, :meth:`setLocked <SpaceCenter.RoboticServo.setLocked>`, :meth:`getMotorEngaged <SpaceCenter.RoboticServo.getMotorEngaged>`, :meth:`setMotorEngaged <SpaceCenter.RoboticServo.setMotorEngaged>`, :meth:`getIsMoving <SpaceCenter.RoboticServo.getIsMoving>`
 
    .. method:: getRate()
                setRate(value)
 
-      Target movement rate in :math:`\mathrm{m/s}`.
+      Target movement rate, in :math:`\mathrm{{}^{\circ}/s}` for a hinge or rotation servo and
+      :math:`\mathrm{m/s}` for a piston.
 
       :Property: Can be read or written
       :rtype: ``number``
-      :Game Scenes: Flight
+   
 
    .. method:: getDamping()
                setDamping(value)
 
-      Damping percentage.
+      The damping, as a percentage.
 
       :Property: Can be read or written
       :rtype: ``number``
-      :Game Scenes: Flight
-
-   .. method:: getLocked()
-               setLocked(value)
-
-      Lock movement.
-
-      :Property: Can be read or written
-      :rtype: ``boolean``
-      :Game Scenes: Flight
-
-   .. method:: getMotorEngaged()
-               setMotorEngaged(value)
-
-      Whether the motor is engaged.
-
-      :Property: Can be read or written
-      :rtype: ``boolean``
-      :Game Scenes: Flight
-
-   .. method:: getIsMoving()
-
-      Whether the servo is currently moving.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``boolean``
-      :Game Scenes: Flight
+   
 
    .. method:: moveHome()
 
-      Move piston to its built position.
+      Move the servo to its built position.
 
       :Game Scenes: Flight
 
@@ -5442,13 +5126,14 @@ Robotic Rotation
 
    A robotic rotation servo. Obtained by calling :meth:`SpaceCenter.Part.getRoboticRotation`.
 
-   .. method:: getPart()
+   | Base class: :class:`SpaceCenter.RoboticPositionServo`
 
-      The part object for this robotic rotation servo.
+   .. container:: inherited-members
 
-      :Property: Read-only, cannot be set
-      :rtype: :class:`SpaceCenter.Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      .. rubric:: Inherited Members
+
+      * From :class:`SpaceCenter.RoboticPositionServo`: :meth:`getRate <SpaceCenter.RoboticPositionServo.getRate>`, :meth:`setRate <SpaceCenter.RoboticPositionServo.setRate>`, :meth:`getDamping <SpaceCenter.RoboticPositionServo.getDamping>`, :meth:`setDamping <SpaceCenter.RoboticPositionServo.setDamping>`, :meth:`moveHome <SpaceCenter.RoboticPositionServo.moveHome>`
+      * From :class:`SpaceCenter.RoboticServo`: :meth:`getPart <SpaceCenter.RoboticServo.getPart>`, :meth:`getLocked <SpaceCenter.RoboticServo.getLocked>`, :meth:`setLocked <SpaceCenter.RoboticServo.setLocked>`, :meth:`getMotorEngaged <SpaceCenter.RoboticServo.getMotorEngaged>`, :meth:`setMotorEngaged <SpaceCenter.RoboticServo.setMotorEngaged>`, :meth:`getIsMoving <SpaceCenter.RoboticServo.getIsMoving>`
 
    .. method:: getTargetAngle()
                setTargetAngle(value)
@@ -5457,7 +5142,7 @@ Robotic Rotation
 
       :Property: Can be read or written
       :rtype: ``number``
-      :Game Scenes: Flight
+   
 
    .. method:: getCurrentAngle()
 
@@ -5474,7 +5159,7 @@ Robotic Rotation
 
       :Property: Can be read or written
       :rtype: ``number``
-      :Game Scenes: Flight
+   
 
    .. method:: getMaxAngle()
                setMaxAngle(value)
@@ -5483,7 +5168,7 @@ Robotic Rotation
 
       :Property: Can be read or written
       :rtype: ``number``
-      :Game Scenes: Flight
+   
 
    .. method:: getAllowFullRotation()
                setAllowFullRotation(value)
@@ -5493,57 +5178,7 @@ Robotic Rotation
 
       :Property: Can be read or written
       :rtype: ``boolean``
-      :Game Scenes: Flight
-
-   .. method:: getRate()
-               setRate(value)
-
-      Target movement rate in :math:`\mathrm{{}^{\circ}/s}`.
-
-      :Property: Can be read or written
-      :rtype: ``number``
-      :Game Scenes: Flight
-
-   .. method:: getDamping()
-               setDamping(value)
-
-      Damping percentage.
-
-      :Property: Can be read or written
-      :rtype: ``number``
-      :Game Scenes: Flight
-
-   .. method:: getLocked()
-               setLocked(value)
-
-      Lock Movement
-
-      :Property: Can be read or written
-      :rtype: ``boolean``
-      :Game Scenes: Flight
-
-   .. method:: getMotorEngaged()
-               setMotorEngaged(value)
-
-      Whether the motor is engaged.
-
-      :Property: Can be read or written
-      :rtype: ``boolean``
-      :Game Scenes: Flight
-
-   .. method:: getIsMoving()
-
-      Whether the servo is currently moving.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``boolean``
-      :Game Scenes: Flight
-
-   .. method:: moveHome()
-
-      Move rotation servo to its built position.
-
-      :Game Scenes: Flight
+   
 
 
 
@@ -5555,13 +5190,13 @@ Robotic Rotor
 
    A robotic rotor. Obtained by calling :meth:`SpaceCenter.Part.getRoboticRotor`.
 
-   .. method:: getPart()
+   | Base class: :class:`SpaceCenter.RoboticServo`
 
-      The part object for this robotic rotor.
+   .. container:: inherited-members
 
-      :Property: Read-only, cannot be set
-      :rtype: :class:`SpaceCenter.Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      .. rubric:: Inherited Members
+
+      * From :class:`SpaceCenter.RoboticServo`: :meth:`getPart <SpaceCenter.RoboticServo.getPart>`, :meth:`getLocked <SpaceCenter.RoboticServo.getLocked>`, :meth:`setLocked <SpaceCenter.RoboticServo.setLocked>`, :meth:`getMotorEngaged <SpaceCenter.RoboticServo.getMotorEngaged>`, :meth:`setMotorEngaged <SpaceCenter.RoboticServo.setMotorEngaged>`, :meth:`getIsMoving <SpaceCenter.RoboticServo.getIsMoving>`
 
    .. method:: getTargetRPM()
                setTargetRPM(value)
@@ -5570,7 +5205,7 @@ Robotic Rotor
 
       :Property: Can be read or written
       :rtype: ``number``
-      :Game Scenes: Flight
+   
 
    .. method:: getCurrentRPM()
 
@@ -5587,7 +5222,7 @@ Robotic Rotor
 
       :Property: Can be read or written
       :rtype: ``boolean``
-      :Game Scenes: Flight
+   
 
    .. method:: getTorqueLimit()
                setTorqueLimit(value)
@@ -5596,7 +5231,7 @@ Robotic Rotor
 
       :Property: Can be read or written
       :rtype: ``number``
-      :Game Scenes: Flight
+   
 
    .. method:: getMaxTorque()
                setMaxTorque(value)
@@ -5605,7 +5240,7 @@ Robotic Rotor
 
       :Property: Can be read or written
       :rtype: ``number``
-      :Game Scenes: Flight
+   
 
    .. method:: getBrakePercentage()
                setBrakePercentage(value)
@@ -5614,16 +5249,36 @@ Robotic Rotor
 
       :Property: Can be read or written
       :rtype: ``number``
-      :Game Scenes: Flight
+   
+
+
+
+Robotic Servo
+^^^^^^^^^^^^^
+
+
+.. class:: RoboticServo
+
+   The base class of robotic hinges, pistons, rotation servos and rotors.
+
+   | Derived classes: :class:`SpaceCenter.RoboticPositionServo`, :class:`SpaceCenter.RoboticRotor`
+
+   .. method:: getPart()
+
+      The part object for this servo.
+
+      :Property: Read-only, cannot be set
+      :rtype: :class:`SpaceCenter.Part`
+   
 
    .. method:: getLocked()
                setLocked(value)
 
-      Lock movement.
+      Whether the servo is locked.
 
       :Property: Can be read or written
       :rtype: ``boolean``
-      :Game Scenes: Flight
+   
 
    .. method:: getMotorEngaged()
                setMotorEngaged(value)
@@ -5632,11 +5287,11 @@ Robotic Rotor
 
       :Property: Can be read or written
       :rtype: ``boolean``
-      :Game Scenes: Flight
+   
 
    .. method:: getIsMoving()
 
-      Whether the rotor is currently moving.
+      Whether the servo is currently moving.
 
       :Property: Read-only, cannot be set
       :rtype: ``boolean``
@@ -5658,7 +5313,7 @@ RCS
 
       :Property: Read-only, cannot be set
       :rtype: :class:`SpaceCenter.Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getActive()
 
@@ -5679,7 +5334,7 @@ RCS
 
       :Property: Can be read or written
       :rtype: ``boolean``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getPitchEnabled()
                setPitchEnabled(value)
@@ -5688,7 +5343,7 @@ RCS
 
       :Property: Can be read or written
       :rtype: ``boolean``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getYawEnabled()
                setYawEnabled(value)
@@ -5697,7 +5352,7 @@ RCS
 
       :Property: Can be read or written
       :rtype: ``boolean``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getRollEnabled()
                setRollEnabled(value)
@@ -5706,7 +5361,7 @@ RCS
 
       :Property: Can be read or written
       :rtype: ``boolean``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getForwardEnabled()
                setForwardEnabled(value)
@@ -5715,7 +5370,7 @@ RCS
 
       :Property: Can be read or written
       :rtype: ``boolean``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getUpEnabled()
                setUpEnabled(value)
@@ -5724,7 +5379,7 @@ RCS
 
       :Property: Can be read or written
       :rtype: ``boolean``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getRightEnabled()
                setRightEnabled(value)
@@ -5733,7 +5388,7 @@ RCS
 
       :Property: Can be read or written
       :rtype: ``boolean``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getInputOverride()
                setInputOverride(value)
@@ -5782,6 +5437,31 @@ RCS
          The block ignores the component for an axis it is disabled for, such as right when
          :meth:`SpaceCenter.RCS.getRightEnabled` is ``false``.
 
+   .. method:: getThrustersOverride()
+               setThrustersOverride(value)
+
+      Whether the thrusters are being set individually, bypassing the vessel's normal flight
+      controls and :meth:`SpaceCenter.RCS.getInputOverride`. When enabled, each thruster in
+      :meth:`SpaceCenter.RCS.getThrusters` fires at its :meth:`SpaceCenter.Thruster.getThrustLevel`, which starts
+      at zero. The override is automatically released if the controlling client disconnects
+      or the vessel changes.
+      Precision mode and the axis toggles, such as :meth:`SpaceCenter.RCS.getPitchEnabled`, do not affect
+      an overridden block.
+
+      :Property: Can be read or written
+      :rtype: ``boolean``
+      :Game Scenes: Flight
+
+      :Requires: |mod Harmony|
+
+   .. method:: getMinThrustLevel()
+
+      The thrust level at or below which a thruster does not fire, between 0 and 1.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+   
+
    .. method:: getAvailableTorque()
 
       The available torque, in :math:`\mathrm{N \cdot m}`, that can be produced by this RCS,
@@ -5797,8 +5477,10 @@ RCS
       .. note::
 
          Precision mode weakens the block, and the available torque follows it. A block
-         driven by :meth:`SpaceCenter.RCS.getInputOverride` is exempt, so :meth:`SpaceCenter.RCS.overrideWrench`
-         can report the larger torque an override reaches.
+         driven by :meth:`SpaceCenter.RCS.getInputOverride` or :meth:`SpaceCenter.RCS.getThrustersOverride` is exempt, so
+         :meth:`SpaceCenter.RCS.overrideWrench` can report the larger torque an override reaches.
+         The axis toggles, such as :meth:`SpaceCenter.RCS.getPitchEnabled`, remove the torque in their axes,
+         except from a block driven by :meth:`SpaceCenter.RCS.getThrustersOverride`.
 
    .. method:: getAvailableForce()
 
@@ -5815,8 +5497,8 @@ RCS
       .. note::
 
          Precision mode weakens the block, and the available force follows it. A block
-         driven by :meth:`SpaceCenter.RCS.getInputOverride` is exempt, so :meth:`SpaceCenter.RCS.overrideWrench`
-         can report the larger force an override reaches.
+         driven by :meth:`SpaceCenter.RCS.getInputOverride` or :meth:`SpaceCenter.RCS.getThrustersOverride` is exempt, so
+         :meth:`SpaceCenter.RCS.overrideWrench` can report the larger force an override reaches.
 
    .. method:: getForce()
 
@@ -5884,7 +5566,7 @@ RCS
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getThrustLimit()
                setThrustLimit(value)
@@ -5893,7 +5575,7 @@ RCS
 
       :Property: Can be read or written
       :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getThrusters()
 
@@ -5918,7 +5600,7 @@ RCS
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getKerbinSeaLevelSpecificImpulse()
 
@@ -5926,7 +5608,7 @@ RCS
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getPropellants()
 
@@ -5934,7 +5616,7 @@ RCS
 
       :Property: Read-only, cannot be set
       :rtype: ``Array`` of ``string``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getPropellantRatios()
 
@@ -5943,7 +5625,7 @@ RCS
 
       :Property: Read-only, cannot be set
       :rtype: ``Map`` from ``string`` to ``number``
-      :Game Scenes: Flight
+   
 
    .. method:: getHasFuel()
 
@@ -5969,7 +5651,7 @@ Sensor
 
       :Property: Read-only, cannot be set
       :rtype: :class:`SpaceCenter.Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. method:: getActive()
                setActive(value)
@@ -6014,38 +5696,13 @@ Solar Panel
 
       Includes the curved solar panels of Near Future Solar.
 
-   .. method:: getPart()
+   | Base class: :class:`SpaceCenter.DeployablePart`
 
-      The part object for this solar panel.
+   .. container:: inherited-members
 
-      :Property: Read-only, cannot be set
-      :rtype: :class:`SpaceCenter.Part`
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      .. rubric:: Inherited Members
 
-   .. method:: getDeployable()
-
-      Whether the solar panel is deployable.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``boolean``
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-   .. method:: getDeployed()
-               setDeployed(value)
-
-      Whether the solar panel is extended.
-
-      :Property: Can be read or written
-      :rtype: ``boolean``
-      :Game Scenes: Flight
-
-   .. method:: getState()
-
-      The current state of the solar panel.
-
-      :Property: Read-only, cannot be set
-      :rtype: :class:`SpaceCenter.DeployableState`
-      :Game Scenes: Flight
+      * From :class:`SpaceCenter.DeployablePart`: :meth:`getPart <SpaceCenter.DeployablePart.getPart>`, :meth:`getState <SpaceCenter.DeployablePart.getState>`, :meth:`getDeployable <SpaceCenter.DeployablePart.getDeployable>`, :meth:`getDeployed <SpaceCenter.DeployablePart.getDeployed>`, :meth:`setDeployed <SpaceCenter.DeployablePart.setDeployed>`
 
    .. method:: getEnergyFlow()
 
@@ -6088,7 +5745,7 @@ Thruster
 
       :Property: Read-only, cannot be set
       :rtype: :class:`SpaceCenter.Part`
-      :Game Scenes: Flight
+   
 
    .. method:: getThrust()
 
@@ -6097,6 +5754,21 @@ Thruster
       :Property: Read-only, cannot be set
       :rtype: ``number``
       :Game Scenes: Flight
+
+   .. method:: getThrustLevel()
+               setThrustLevel(value)
+
+      The thrust level applied when :meth:`SpaceCenter.RCS.getThrustersOverride` is enabled. A value
+      between 0 and 1, which the block's :meth:`SpaceCenter.RCS.getThrustLimit` scales. The thruster
+      fires when it is above :meth:`SpaceCenter.RCS.getMinThrustLevel`.
+      Throws an exception if the thruster is part of an engine, whose thrust is set by
+      :meth:`SpaceCenter.Engine.getThrottle`.
+
+      :Property: Can be read or written
+      :rtype: ``number``
+      :Game Scenes: Flight
+
+      :Requires: |mod Harmony|
 
    .. method:: thrustPosition(referenceFrame)
 
@@ -6107,7 +5779,7 @@ Thruster
       :type referenceFrame: :class:`SpaceCenter.ReferenceFrame`
       :returns: The position as a vector.
       :rtype: ``[number, number, number]``
-      :Game Scenes: Flight
+   
 
    .. method:: thrustDirection(referenceFrame)
 
@@ -6119,7 +5791,7 @@ Thruster
       :type referenceFrame: :class:`SpaceCenter.ReferenceFrame`
       :returns: The direction as a unit vector.
       :rtype: ``[number, number, number]``
-      :Game Scenes: Flight
+   
 
    .. method:: getThrustReferenceFrame()
 
@@ -6136,7 +5808,7 @@ Thruster
 
       :Property: Read-only, cannot be set
       :rtype: :class:`SpaceCenter.ReferenceFrame`
-      :Game Scenes: Flight
+   
 
    .. method:: getGimballed()
 
@@ -6144,7 +5816,7 @@ Thruster
 
       :Property: Read-only, cannot be set
       :rtype: ``boolean``
-      :Game Scenes: Flight
+   
 
    .. method:: gimbalPosition(referenceFrame)
 
@@ -6154,7 +5826,7 @@ Thruster
       :type referenceFrame: :class:`SpaceCenter.ReferenceFrame`
       :returns: The position as a vector.
       :rtype: ``[number, number, number]``
-      :Game Scenes: Flight
+   
 
    .. method:: getGimbalAngle()
 
@@ -6173,8 +5845,7 @@ Thruster
       :type referenceFrame: :class:`SpaceCenter.ReferenceFrame`
       :returns: The position as a vector.
       :rtype: ``[number, number, number]``
-      :Game Scenes: Flight
-
+   
 
       .. note::
 
@@ -6191,7 +5862,152 @@ Thruster
       :type referenceFrame: :class:`SpaceCenter.ReferenceFrame`
       :returns: The direction as a unit vector.
       :rtype: ``[number, number, number]``
+   
+
+
+
+Undercarriage
+^^^^^^^^^^^^^
+
+
+.. class:: Undercarriage
+
+   The base class of landing legs and wheels.
+
+   | Base class: :class:`SpaceCenter.DeployablePart`
+   | Derived classes: :class:`SpaceCenter.Leg`, :class:`SpaceCenter.Wheel`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`SpaceCenter.DeployablePart`: :meth:`getPart <SpaceCenter.DeployablePart.getPart>`, :meth:`getState <SpaceCenter.DeployablePart.getState>`, :meth:`getDeployable <SpaceCenter.DeployablePart.getDeployable>`, :meth:`getDeployed <SpaceCenter.DeployablePart.getDeployed>`, :meth:`setDeployed <SpaceCenter.DeployablePart.setDeployed>`
+
+   .. method:: getGrounded()
+
+      Whether the part is touching the ground.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``boolean``
       :Game Scenes: Flight
+
+   .. method:: getHasSuspension()
+
+      Whether the part has suspension.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``boolean``
+   
+
+   .. method:: getSuspensionSpringStrength()
+
+      Suspension spring strength, as set in the editor.
+      Throws an exception if the part has no suspension.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+   
+
+   .. method:: getSuspensionDamperStrength()
+
+      Suspension damper strength, as set in the editor.
+      Throws an exception if the part has no suspension.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+   
+
+   .. method:: getSuspensionSpring()
+
+      The spring constant of the suspension, in :math:`\mathrm{kN/m}`, or ``null`` while
+      the part is not grounded.
+      Throws an exception if the part has no suspension.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number`` or ``null``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The game updates it while the part is grounded, from
+         :meth:`SpaceCenter.Undercarriage.getSuspensionSpringStrength`, the vessel's mass, the part's compression and
+         the local gravity.
+
+   .. method:: getSuspensionDamper()
+
+      The damping constant of the suspension, in :math:`\mathrm{kN \cdot s/m}`, or ``null``
+      while the part is not grounded.
+      Throws an exception if the part has no suspension.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number`` or ``null``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The game updates it while the part is grounded, from
+         :meth:`SpaceCenter.Undercarriage.getSuspensionDamperStrength` and :meth:`SpaceCenter.Undercarriage.getSuspensionSpring`.
+
+   .. method:: getSuspensionTravel()
+
+      The travel of the suspension, in meters.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+      :Game Scenes: Flight
+
+   .. method:: getLoad()
+
+      The force pressing the part into the ground, in :math:`\mathrm{kN}`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The game raises the load of a grounded landing leg to at least 10 kN, and of a
+         grounded wheel to at least 0.5 kN, or 10 kN with the old friction model.
+         :meth:`SpaceCenter.Undercarriage.getImpactTolerance` applies to the rise in this value.
+
+   .. method:: contactPosition(referenceFrame)
+
+      The position of the bottom of the part, in the given reference frame. While the
+      part is grounded, this is where it touches the ground.
+
+      :param referenceFrame: The reference frame that the returned position vector is in.
+      :type referenceFrame: :class:`SpaceCenter.ReferenceFrame`
+      :returns: The position as a vector.
+      :rtype: ``[number, number, number]``
+      :Game Scenes: Flight
+
+   .. method:: getImpactTolerance()
+
+      The rise in :meth:`SpaceCenter.Undercarriage.getLoad` over one physics tick that breaks the part, in
+      :math:`\mathrm{kN}`.
+      Throws an exception if the part is not breakable.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+   
+
+      .. note::
+
+         The game scales the rise by the local gravity divided by standard gravity before
+         comparing it with this tolerance.
+
+   .. method:: getExplodeMultiplier()
+
+      The multiple of :meth:`SpaceCenter.Undercarriage.getImpactTolerance` that destroys the part, in place of
+      breaking it.
+      Throws an exception if the part is not breakable.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+   
 
 
 
@@ -6205,21 +6021,14 @@ Wheel
    Obtained by calling :meth:`SpaceCenter.Part.getWheel`.
    Can be used to control the motors, steering and deployment of wheels, among other things.
 
-   .. method:: getPart()
+   | Base class: :class:`SpaceCenter.Undercarriage`
 
-      The part object for this wheel.
+   .. container:: inherited-members
 
-      :Property: Read-only, cannot be set
-      :rtype: :class:`SpaceCenter.Part`
-   
+      .. rubric:: Inherited Members
 
-   .. method:: getState()
-
-      The current state of the wheel.
-
-      :Property: Read-only, cannot be set
-      :rtype: :class:`SpaceCenter.DeployableState`
-   
+      * From :class:`SpaceCenter.Undercarriage`: :meth:`getGrounded <SpaceCenter.Undercarriage.getGrounded>`, :meth:`getHasSuspension <SpaceCenter.Undercarriage.getHasSuspension>`, :meth:`getSuspensionSpringStrength <SpaceCenter.Undercarriage.getSuspensionSpringStrength>`, :meth:`getSuspensionDamperStrength <SpaceCenter.Undercarriage.getSuspensionDamperStrength>`, :meth:`getSuspensionSpring <SpaceCenter.Undercarriage.getSuspensionSpring>`, :meth:`getSuspensionDamper <SpaceCenter.Undercarriage.getSuspensionDamper>`, :meth:`getSuspensionTravel <SpaceCenter.Undercarriage.getSuspensionTravel>`, :meth:`getLoad <SpaceCenter.Undercarriage.getLoad>`, :meth:`contactPosition <SpaceCenter.Undercarriage.contactPosition>`, :meth:`getImpactTolerance <SpaceCenter.Undercarriage.getImpactTolerance>`, :meth:`getExplodeMultiplier <SpaceCenter.Undercarriage.getExplodeMultiplier>`
+      * From :class:`SpaceCenter.DeployablePart`: :meth:`getPart <SpaceCenter.DeployablePart.getPart>`, :meth:`getState <SpaceCenter.DeployablePart.getState>`, :meth:`getDeployable <SpaceCenter.DeployablePart.getDeployable>`, :meth:`getDeployed <SpaceCenter.DeployablePart.getDeployed>`, :meth:`setDeployed <SpaceCenter.DeployablePart.setDeployed>`
 
    .. method:: getRadius()
 
@@ -6227,14 +6036,6 @@ Wheel
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-   
-
-   .. method:: getGrounded()
-
-      Whether the wheel is touching the ground.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``boolean``
    
 
    .. method:: getHasBrakes()
@@ -6273,23 +6074,6 @@ Wheel
       :rtype: ``number``
    
 
-   .. method:: getDeployable()
-
-      Whether the wheel is deployable.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``boolean``
-   
-
-   .. method:: getDeployed()
-               setDeployed(value)
-
-      Whether the wheel is deployed.
-
-      :Property: Can be read or written
-      :rtype: ``boolean``
-   
-
    .. method:: getPowered()
 
       Whether the wheel is powered by a motor.
@@ -6322,7 +6106,7 @@ Wheel
 
       :Property: Read-only, cannot be set
       :rtype: :class:`SpaceCenter.MotorState`
-   
+      :Game Scenes: Flight
 
    .. method:: getMotorOutput()
 
@@ -6331,7 +6115,7 @@ Wheel
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-   
+      :Game Scenes: Flight
 
    .. method:: getTractionControlEnabled()
                setTractionControlEnabled(value)
@@ -6420,104 +6204,13 @@ Wheel
       :rtype: ``number``
    
 
-   .. method:: getHasSuspension()
-
-      Whether the wheel has suspension.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``boolean``
-   
-
-   .. method:: getSuspensionSpringStrength()
-
-      Suspension spring strength, as set in the editor.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``number``
-   
-
-   .. method:: getSuspensionDamperStrength()
-
-      Suspension damper strength, as set in the editor.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``number``
-   
-
-   .. method:: getSuspensionSpring()
-
-      The spring constant of the suspension, in :math:`\mathrm{kN/m}`, or ``null`` while
-      the wheel is not grounded.
-      Throws an exception if the wheel has no suspension.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``number`` or ``null``
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The game updates it while the wheel is grounded, from
-         :meth:`SpaceCenter.Wheel.getSuspensionSpringStrength`, the vessel's mass, the wheel's compression and
-         the local gravity.
-
-   .. method:: getSuspensionDamper()
-
-      The damping constant of the suspension, in :math:`\mathrm{kN \cdot s/m}`, or ``null``
-      while the wheel is not grounded.
-      Throws an exception if the wheel has no suspension.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``number`` or ``null``
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The game updates it while the wheel is grounded, from
-         :meth:`SpaceCenter.Wheel.getSuspensionDamperStrength` and :meth:`SpaceCenter.Wheel.getSuspensionSpring`.
-
-   .. method:: getSuspensionTravel()
-
-      The travel of the suspension, in meters.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``number``
-      :Game Scenes: Flight
-
-   .. method:: getLoad()
-
-      The force pressing the wheel into the ground, in :math:`\mathrm{kN}`.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``number``
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The game raises the load of a grounded wheel to at least 0.5 kN, or 10 kN for a wheel
-         with the old friction model. :meth:`SpaceCenter.Wheel.getImpactTolerance` applies to the rise in
-         this value.
-
-   .. method:: contactPosition(referenceFrame)
-
-      The position of the bottom of the wheel, in the given reference frame. While the
-      wheel is grounded, this is where it touches the ground.
-
-      :param referenceFrame: The reference frame that the returned position vector is in.
-      :type referenceFrame: :class:`SpaceCenter.ReferenceFrame`
-      :returns: The position as a vector.
-      :rtype: ``[number, number, number]``
-      :Game Scenes: Flight
-
    .. method:: getBroken()
 
       Whether the wheel is broken.
 
       :Property: Read-only, cannot be set
       :rtype: ``boolean``
-   
+      :Game Scenes: Flight
 
    .. method:: getRepairable()
 
@@ -6533,36 +6226,11 @@ Wheel
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-   
+      :Game Scenes: Flight
 
    .. method:: getStressTolerance()
 
       Stress tolerance of the wheel.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``number``
-   
-
-   .. method:: getImpactTolerance()
-
-      The rise in :meth:`SpaceCenter.Wheel.getLoad` over one physics tick that breaks the wheel, in
-      :math:`\mathrm{kN}`.
-      Throws an exception if the wheel is not breakable.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``number``
-   
-
-      .. note::
-
-         The game scales the rise by the local gravity divided by standard gravity before
-         comparing it with this tolerance.
-
-   .. method:: getExplodeMultiplier()
-
-      The multiple of :meth:`SpaceCenter.Wheel.getImpactTolerance` that destroys the wheel, in place of
-      breaking it.
-      Throws an exception if the wheel is not breakable.
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
@@ -6574,7 +6242,7 @@ Wheel
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-   
+      :Game Scenes: Flight
 
    .. method:: getDeflection()
 
@@ -6582,7 +6250,7 @@ Wheel
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-   
+      :Game Scenes: Flight
 
    .. method:: getSlip()
 
@@ -6590,7 +6258,7 @@ Wheel
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
-   
+      :Game Scenes: Flight
 
 
 
@@ -6622,3 +6290,7 @@ Wheel
    .. attribute:: notEnoughResources
 
       The motor does not have enough resources to run.
+
+
+
+.. include:: /mods.inc

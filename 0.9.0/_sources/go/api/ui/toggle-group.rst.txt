@@ -1,0 +1,52 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: ui
+   :no-index:
+
+Toggle Group
+============
+
+
+.. go:type:: ToggleGroup
+
+   A set of toggles of which only one can be checked at a time, which is what turns
+   a set of :go:type:`~ui.Toggle` controls into radio buttons.
+   Added to a :go:type:`~ui.Canvas` or a :go:type:`~ui.Panel`.
+
+   .. note::
+
+      A group does not contain its toggles, it only refers to them, so toggles can be
+      grouped independently of how they are laid out. A column of radio buttons in a grid
+      of them is one group, even though each row is laid out separately.
+
+   | Base class: :go:type:`~ui.Object`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~ui.Object`: :go:meth:`RectTransform <ui.Object.RectTransform>`, :go:meth:`LayoutElement <ui.Object.LayoutElement>`, :go:meth:`Visible <ui.Object.Visible>`, :go:meth:`SetVisible <ui.Object.SetVisible>`, :go:meth:`Remove <ui.Object.Remove>`
+
+   .. go:method:: Selected(ctx context.Context) (Toggle, error)
+
+      The toggle in the group that is checked, or ``nil`` if none of them are.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ui.Toggle`
+   
+
+   .. go:method:: AllowSwitchOff(ctx context.Context) (bool, error)
+                  SetAllowSwitchOff(ctx context.Context, value bool) error
+
+      Whether all of the toggles in the group are allowed to be unchecked at once.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+   
+
+      .. note::
+
+         When this is false, the user cannot clear the checked toggle, they can only
+         check a different one. It does not stop a client setting
+         :go:meth:`~ui.Toggle.Checked`, which is obeyed either way.
+         A group starts out with no toggle checked either way.

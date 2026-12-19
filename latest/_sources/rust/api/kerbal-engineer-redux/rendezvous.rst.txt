@@ -1,0 +1,45 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::kerbal_engineer_redux
+
+Rendezvous
+==========
+
+
+.. rust:struct:: Rendezvous
+
+   Angles and times for a transfer to the vessel's target.
+
+   .. note::
+
+      When the vessel and target orbit different bodies, these are for the orbits of the bodies
+      that share a parent.
+
+
+   .. rust:field:: phase_angle: f64
+
+      The angle from the vessel to the target, around the vessel's orbit, in radians.
+
+   .. rust:field:: intercept_angle: f64
+
+      The phase angle at which to start a Hohmann transfer to the target, in radians.
+
+   .. rust:field:: time_to_intercept_angle: f64
+
+      The time until the phase angle equals the intercept angle, in seconds.
+
+   .. rust:field:: angle_to_ascending_node: f64
+
+      The angle to the ascending node with the target's orbit, in radians.
+
+   .. rust:field:: angle_to_descending_node: f64
+
+      The angle to the descending node with the target's orbit, in radians.
+
+   .. rust:field:: time_to_ascending_node: f64
+
+      The time until the ascending node with the target's orbit, in seconds.
+
+   .. rust:field:: time_to_descending_node: f64
+
+      The time until the descending node with the target's orbit, in seconds.

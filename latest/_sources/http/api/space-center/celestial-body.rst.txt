@@ -13,8 +13,9 @@ CelestialBody
 Represents a celestial body (such as a planet or moon).
 See :http:get:`/space-center/bodies`.
 
-A ``CelestialBody`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``CelestialBody`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/celestial-body/(id)/name

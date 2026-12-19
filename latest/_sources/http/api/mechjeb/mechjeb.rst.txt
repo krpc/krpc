@@ -147,6 +147,22 @@ This service provides functionality to interact with MechJeb 2.
 
 
 
+.. http:get:: /mech-jeb/stage-stats
+
+   The delta-v, burn time, thrust and mass of the vessel's stages.
+
+   .. note::
+
+      Waits for a simulation that starts after the call, so the result includes any change
+      made before it, such as staging. MechJeb starts a simulation at most every 0.1 seconds.
+
+
+   :resjson MechJeb.StageStats value:
+   :Multi-Tick: May take more than one game update to complete.
+
+
+
+
 .. http:get:: /mech-jeb/target-controller
 
    The target controller, which holds MechJeb's target.
@@ -173,15 +189,3 @@ This service provides functionality to interact with MechJeb 2.
 
 
    :resjson MechJeb.Utilities value:
-
-
-
-
-
-.. _http-MechJeb.MJServiceException:
-
-.. rubric:: MJServiceException
-
-A general error in the service.
-
-Returned as an error whose ``service`` and ``name`` are ``"MechJeb"`` and ``"MJServiceException"``.

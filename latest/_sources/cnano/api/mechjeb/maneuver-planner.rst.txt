@@ -333,6 +333,91 @@ TimeSelector
 Operations
 ----------
 
+Operation
+^^^^^^^^^
+
+
+.. type:: krpc_MechJeb_Operation_t
+
+   The base class of the operations of the maneuver planner.
+
+   | Derived classes: :type:`krpc_MechJeb_OperationAdvancedTransfer_t`, :type:`krpc_MechJeb_OperationCourseCorrection_t`, :type:`krpc_MechJeb_OperationInterplanetaryTransfer_t`, :type:`krpc_MechJeb_OperationMoonReturn_t`, :type:`krpc_MechJeb_TimedOperation_t`
+
+   .. macro:: KRPC_CLASS_MECHJEB_OPERATION
+
+      The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
+
+   .. function:: krpc_error_t krpc_MechJeb_Operation_ErrorMessage(krpc_connection_t connection, krpc_string_t * returnValue, krpc_MechJeb_Operation_t instance)
+
+      The warning or error from the last call to ``MakeNodes``, or an empty string.
+
+      :Game Scenes: Flight
+
+   .. function:: krpc_error_t krpc_MechJeb_Operation_MakeNodes(krpc_connection_t connection, krpc_list_object_t * returnValue, krpc_MechJeb_Operation_t instance)
+
+      Make the maneuver nodes of the operation. Throws an :macro:`KRPC_EXCEPTION_MECHJEB_OPERATIONEXCEPTION`
+      if the operation cannot make them.
+
+
+      :returns: The maneuver nodes.
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
+         left in ``ErrorMessage``.
+
+
+
+TimedOperation
+^^^^^^^^^^^^^^
+
+
+.. type:: krpc_MechJeb_TimedOperation_t
+
+   The base class of the operations of the maneuver planner that happen at a selected time.
+
+   | Base class: :type:`krpc_MechJeb_Operation_t`
+   | Derived classes: :type:`krpc_MechJeb_OperationApoapsis_t`, :type:`krpc_MechJeb_OperationCircularize_t`, :type:`krpc_MechJeb_OperationEccentricity_t`, :type:`krpc_MechJeb_OperationEllipticize_t`, :type:`krpc_MechJeb_OperationInclination_t`, :type:`krpc_MechJeb_OperationKillRelVel_t`, :type:`krpc_MechJeb_OperationLambert_t`, :type:`krpc_MechJeb_OperationLan_t`, :type:`krpc_MechJeb_OperationLongitude_t`, :type:`krpc_MechJeb_OperationPeriapsis_t`, :type:`krpc_MechJeb_OperationPlane_t`, :type:`krpc_MechJeb_OperationResonantOrbit_t`, :type:`krpc_MechJeb_OperationSemiMajor_t`, :type:`krpc_MechJeb_OperationTransfer_t`
+
+   .. macro:: KRPC_CLASS_MECHJEB_TIMEDOPERATION
+
+      The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
+
+   .. function:: krpc_error_t krpc_MechJeb_TimedOperation_ErrorMessage(krpc_connection_t connection, krpc_string_t * returnValue, krpc_MechJeb_TimedOperation_t instance)
+
+      The warning or error from the last call to ``MakeNodes``, or an empty string.
+
+      Inherited from :func:`krpc_MechJeb_Operation_ErrorMessage`.
+
+      :Game Scenes: Flight
+
+   .. function:: krpc_error_t krpc_MechJeb_TimedOperation_MakeNodes(krpc_connection_t connection, krpc_list_object_t * returnValue, krpc_MechJeb_TimedOperation_t instance)
+
+      Make the maneuver nodes of the operation. Throws an :macro:`KRPC_EXCEPTION_MECHJEB_OPERATIONEXCEPTION`
+      if the operation cannot make them.
+
+      Inherited from :func:`krpc_MechJeb_Operation_MakeNodes`.
+
+
+      :returns: The maneuver nodes.
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
+         left in ``ErrorMessage``.
+
+   .. function:: krpc_error_t krpc_MechJeb_TimedOperation_TimeSelector(krpc_connection_t connection, krpc_MechJeb_TimeSelector_t * returnValue, krpc_MechJeb_TimedOperation_t instance)
+
+      The time of the maneuver.
+
+      :Game Scenes: Flight
+
+
+
 OperationAdvancedTransfer
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -347,6 +432,8 @@ OperationAdvancedTransfer
       MechJeb searches for the departure in the background. The first call to
       ``MakeNodes`` starts the search, and throws an :macro:`KRPC_EXCEPTION_MECHJEB_OPERATIONEXCEPTION`
       until it finishes. See :func:`krpc_MechJeb_OperationAdvancedTransfer_Searching`.
+
+   | Base class: :type:`krpc_MechJeb_Operation_t`
 
    .. macro:: KRPC_CLASS_MECHJEB_OPERATIONADVANCEDTRANSFER
 
@@ -385,9 +472,11 @@ OperationAdvancedTransfer
 
       :Game Scenes: Flight
 
-   .. function:: krpc_error_t krpc_MechJeb_OperationAdvancedTransfer_ErrorMessage(krpc_connection_t connection, char * * returnValue, krpc_MechJeb_OperationAdvancedTransfer_t instance)
+   .. function:: krpc_error_t krpc_MechJeb_OperationAdvancedTransfer_ErrorMessage(krpc_connection_t connection, krpc_string_t * returnValue, krpc_MechJeb_OperationAdvancedTransfer_t instance)
 
       The warning or error from the last call to ``MakeNodes``, or an empty string.
+
+      Inherited from :func:`krpc_MechJeb_Operation_ErrorMessage`.
 
       :Game Scenes: Flight
 
@@ -395,6 +484,8 @@ OperationAdvancedTransfer
 
       Make the maneuver nodes of the operation. Throws an :macro:`KRPC_EXCEPTION_MECHJEB_OPERATIONEXCEPTION`
       if the operation cannot make them.
+
+      Inherited from :func:`krpc_MechJeb_Operation_MakeNodes`.
 
 
       :returns: The maneuver nodes.
@@ -416,13 +507,17 @@ OperationApoapsis
 
    Change the apoapsis.
 
+   | Base class: :type:`krpc_MechJeb_TimedOperation_t`
+
    .. macro:: KRPC_CLASS_MECHJEB_OPERATIONAPOAPSIS
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_MechJeb_OperationApoapsis_ErrorMessage(krpc_connection_t connection, char * * returnValue, krpc_MechJeb_OperationApoapsis_t instance)
+   .. function:: krpc_error_t krpc_MechJeb_OperationApoapsis_ErrorMessage(krpc_connection_t connection, krpc_string_t * returnValue, krpc_MechJeb_OperationApoapsis_t instance)
 
       The warning or error from the last call to ``MakeNodes``, or an empty string.
+
+      Inherited from :func:`krpc_MechJeb_Operation_ErrorMessage`.
 
       :Game Scenes: Flight
 
@@ -430,6 +525,8 @@ OperationApoapsis
 
       Make the maneuver nodes of the operation. Throws an :macro:`KRPC_EXCEPTION_MECHJEB_OPERATIONEXCEPTION`
       if the operation cannot make them.
+
+      Inherited from :func:`krpc_MechJeb_Operation_MakeNodes`.
 
 
       :returns: The maneuver nodes.
@@ -452,6 +549,8 @@ OperationApoapsis
 
       The time of the maneuver.
 
+      Inherited from :func:`krpc_MechJeb_TimedOperation_TimeSelector`.
+
       :Game Scenes: Flight
 
 
@@ -468,13 +567,17 @@ OperationCircularize
 
       To raise the periapsis to the apoapsis, set the time to :macro:`KRPC_MECHJEB_TIMEREFERENCE_APOAPSIS`, and to lower the apoapsis to the periapsis, set it to :macro:`KRPC_MECHJEB_TIMEREFERENCE_PERIAPSIS`. These are the cheapest.
 
+   | Base class: :type:`krpc_MechJeb_TimedOperation_t`
+
    .. macro:: KRPC_CLASS_MECHJEB_OPERATIONCIRCULARIZE
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_MechJeb_OperationCircularize_ErrorMessage(krpc_connection_t connection, char * * returnValue, krpc_MechJeb_OperationCircularize_t instance)
+   .. function:: krpc_error_t krpc_MechJeb_OperationCircularize_ErrorMessage(krpc_connection_t connection, krpc_string_t * returnValue, krpc_MechJeb_OperationCircularize_t instance)
 
       The warning or error from the last call to ``MakeNodes``, or an empty string.
+
+      Inherited from :func:`krpc_MechJeb_Operation_ErrorMessage`.
 
       :Game Scenes: Flight
 
@@ -482,6 +585,8 @@ OperationCircularize
 
       Make the maneuver nodes of the operation. Throws an :macro:`KRPC_EXCEPTION_MECHJEB_OPERATIONEXCEPTION`
       if the operation cannot make them.
+
+      Inherited from :func:`krpc_MechJeb_Operation_MakeNodes`.
 
 
       :returns: The maneuver nodes.
@@ -497,6 +602,8 @@ OperationCircularize
 
       The time of the maneuver.
 
+      Inherited from :func:`krpc_MechJeb_TimedOperation_TimeSelector`.
+
       :Game Scenes: Flight
 
 
@@ -509,6 +616,8 @@ OperationCourseCorrection
 
    Fine tune the closest approach to the target.
 
+   | Base class: :type:`krpc_MechJeb_Operation_t`
+
    .. macro:: KRPC_CLASS_MECHJEB_OPERATIONCOURSECORRECTION
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
@@ -520,9 +629,11 @@ OperationCourseCorrection
 
       :Game Scenes: Flight
 
-   .. function:: krpc_error_t krpc_MechJeb_OperationCourseCorrection_ErrorMessage(krpc_connection_t connection, char * * returnValue, krpc_MechJeb_OperationCourseCorrection_t instance)
+   .. function:: krpc_error_t krpc_MechJeb_OperationCourseCorrection_ErrorMessage(krpc_connection_t connection, krpc_string_t * returnValue, krpc_MechJeb_OperationCourseCorrection_t instance)
 
       The warning or error from the last call to ``MakeNodes``, or an empty string.
+
+      Inherited from :func:`krpc_MechJeb_Operation_ErrorMessage`.
 
       :Game Scenes: Flight
 
@@ -537,6 +648,8 @@ OperationCourseCorrection
 
       Make the maneuver nodes of the operation. Throws an :macro:`KRPC_EXCEPTION_MECHJEB_OPERATIONEXCEPTION`
       if the operation cannot make them.
+
+      Inherited from :func:`krpc_MechJeb_Operation_MakeNodes`.
 
 
       :returns: The maneuver nodes.
@@ -558,13 +671,17 @@ OperationEccentricity
 
    Change the eccentricity.
 
+   | Base class: :type:`krpc_MechJeb_TimedOperation_t`
+
    .. macro:: KRPC_CLASS_MECHJEB_OPERATIONECCENTRICITY
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_MechJeb_OperationEccentricity_ErrorMessage(krpc_connection_t connection, char * * returnValue, krpc_MechJeb_OperationEccentricity_t instance)
+   .. function:: krpc_error_t krpc_MechJeb_OperationEccentricity_ErrorMessage(krpc_connection_t connection, krpc_string_t * returnValue, krpc_MechJeb_OperationEccentricity_t instance)
 
       The warning or error from the last call to ``MakeNodes``, or an empty string.
+
+      Inherited from :func:`krpc_MechJeb_Operation_ErrorMessage`.
 
       :Game Scenes: Flight
 
@@ -572,6 +689,8 @@ OperationEccentricity
 
       Make the maneuver nodes of the operation. Throws an :macro:`KRPC_EXCEPTION_MECHJEB_OPERATIONEXCEPTION`
       if the operation cannot make them.
+
+      Inherited from :func:`krpc_MechJeb_Operation_MakeNodes`.
 
 
       :returns: The maneuver nodes.
@@ -594,6 +713,8 @@ OperationEccentricity
 
       The time of the maneuver.
 
+      Inherited from :func:`krpc_MechJeb_TimedOperation_TimeSelector`.
+
       :Game Scenes: Flight
 
 
@@ -606,13 +727,17 @@ OperationEllipticize
 
    Change both the periapsis and the apoapsis.
 
+   | Base class: :type:`krpc_MechJeb_TimedOperation_t`
+
    .. macro:: KRPC_CLASS_MECHJEB_OPERATIONELLIPTICIZE
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_MechJeb_OperationEllipticize_ErrorMessage(krpc_connection_t connection, char * * returnValue, krpc_MechJeb_OperationEllipticize_t instance)
+   .. function:: krpc_error_t krpc_MechJeb_OperationEllipticize_ErrorMessage(krpc_connection_t connection, krpc_string_t * returnValue, krpc_MechJeb_OperationEllipticize_t instance)
 
       The warning or error from the last call to ``MakeNodes``, or an empty string.
+
+      Inherited from :func:`krpc_MechJeb_Operation_ErrorMessage`.
 
       :Game Scenes: Flight
 
@@ -620,6 +745,8 @@ OperationEllipticize
 
       Make the maneuver nodes of the operation. Throws an :macro:`KRPC_EXCEPTION_MECHJEB_OPERATIONEXCEPTION`
       if the operation cannot make them.
+
+      Inherited from :func:`krpc_MechJeb_Operation_MakeNodes`.
 
 
       :returns: The maneuver nodes.
@@ -649,6 +776,8 @@ OperationEllipticize
 
       The time of the maneuver.
 
+      Inherited from :func:`krpc_MechJeb_TimedOperation_TimeSelector`.
+
       :Game Scenes: Flight
 
 
@@ -661,13 +790,17 @@ OperationInclination
 
    Change the inclination.
 
+   | Base class: :type:`krpc_MechJeb_TimedOperation_t`
+
    .. macro:: KRPC_CLASS_MECHJEB_OPERATIONINCLINATION
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_MechJeb_OperationInclination_ErrorMessage(krpc_connection_t connection, char * * returnValue, krpc_MechJeb_OperationInclination_t instance)
+   .. function:: krpc_error_t krpc_MechJeb_OperationInclination_ErrorMessage(krpc_connection_t connection, krpc_string_t * returnValue, krpc_MechJeb_OperationInclination_t instance)
 
       The warning or error from the last call to ``MakeNodes``, or an empty string.
+
+      Inherited from :func:`krpc_MechJeb_Operation_ErrorMessage`.
 
       :Game Scenes: Flight
 
@@ -675,6 +808,8 @@ OperationInclination
 
       Make the maneuver nodes of the operation. Throws an :macro:`KRPC_EXCEPTION_MECHJEB_OPERATIONEXCEPTION`
       if the operation cannot make them.
+
+      Inherited from :func:`krpc_MechJeb_Operation_MakeNodes`.
 
 
       :returns: The maneuver nodes.
@@ -697,6 +832,8 @@ OperationInclination
 
       The time of the maneuver.
 
+      Inherited from :func:`krpc_MechJeb_TimedOperation_TimeSelector`.
+
       :Game Scenes: Flight
 
 
@@ -709,13 +846,17 @@ OperationInterplanetaryTransfer
 
    Transfer to another planet.
 
+   | Base class: :type:`krpc_MechJeb_Operation_t`
+
    .. macro:: KRPC_CLASS_MECHJEB_OPERATIONINTERPLANETARYTRANSFER
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_MechJeb_OperationInterplanetaryTransfer_ErrorMessage(krpc_connection_t connection, char * * returnValue, krpc_MechJeb_OperationInterplanetaryTransfer_t instance)
+   .. function:: krpc_error_t krpc_MechJeb_OperationInterplanetaryTransfer_ErrorMessage(krpc_connection_t connection, krpc_string_t * returnValue, krpc_MechJeb_OperationInterplanetaryTransfer_t instance)
 
       The warning or error from the last call to ``MakeNodes``, or an empty string.
+
+      Inherited from :func:`krpc_MechJeb_Operation_ErrorMessage`.
 
       :Game Scenes: Flight
 
@@ -723,6 +864,8 @@ OperationInterplanetaryTransfer
 
       Make the maneuver nodes of the operation. Throws an :macro:`KRPC_EXCEPTION_MECHJEB_OPERATIONEXCEPTION`
       if the operation cannot make them.
+
+      Inherited from :func:`krpc_MechJeb_Operation_MakeNodes`.
 
 
       :returns: The maneuver nodes.
@@ -751,13 +894,17 @@ OperationKillRelVel
 
    Match velocities with the target.
 
+   | Base class: :type:`krpc_MechJeb_TimedOperation_t`
+
    .. macro:: KRPC_CLASS_MECHJEB_OPERATIONKILLRELVEL
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_MechJeb_OperationKillRelVel_ErrorMessage(krpc_connection_t connection, char * * returnValue, krpc_MechJeb_OperationKillRelVel_t instance)
+   .. function:: krpc_error_t krpc_MechJeb_OperationKillRelVel_ErrorMessage(krpc_connection_t connection, krpc_string_t * returnValue, krpc_MechJeb_OperationKillRelVel_t instance)
 
       The warning or error from the last call to ``MakeNodes``, or an empty string.
+
+      Inherited from :func:`krpc_MechJeb_Operation_ErrorMessage`.
 
       :Game Scenes: Flight
 
@@ -765,6 +912,8 @@ OperationKillRelVel
 
       Make the maneuver nodes of the operation. Throws an :macro:`KRPC_EXCEPTION_MECHJEB_OPERATIONEXCEPTION`
       if the operation cannot make them.
+
+      Inherited from :func:`krpc_MechJeb_Operation_MakeNodes`.
 
 
       :returns: The maneuver nodes.
@@ -780,6 +929,8 @@ OperationKillRelVel
 
       The time of the maneuver.
 
+      Inherited from :func:`krpc_MechJeb_TimedOperation_TimeSelector`.
+
       :Game Scenes: Flight
 
 
@@ -792,13 +943,17 @@ OperationLambert
 
    Intercept the target at a chosen time.
 
+   | Base class: :type:`krpc_MechJeb_TimedOperation_t`
+
    .. macro:: KRPC_CLASS_MECHJEB_OPERATIONLAMBERT
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_MechJeb_OperationLambert_ErrorMessage(krpc_connection_t connection, char * * returnValue, krpc_MechJeb_OperationLambert_t instance)
+   .. function:: krpc_error_t krpc_MechJeb_OperationLambert_ErrorMessage(krpc_connection_t connection, krpc_string_t * returnValue, krpc_MechJeb_OperationLambert_t instance)
 
       The warning or error from the last call to ``MakeNodes``, or an empty string.
+
+      Inherited from :func:`krpc_MechJeb_Operation_ErrorMessage`.
 
       :Game Scenes: Flight
 
@@ -814,6 +969,8 @@ OperationLambert
       Make the maneuver nodes of the operation. Throws an :macro:`KRPC_EXCEPTION_MECHJEB_OPERATIONEXCEPTION`
       if the operation cannot make them.
 
+      Inherited from :func:`krpc_MechJeb_Operation_MakeNodes`.
+
 
       :returns: The maneuver nodes.
       :Game Scenes: Flight
@@ -828,6 +985,8 @@ OperationLambert
 
       The time of the maneuver.
 
+      Inherited from :func:`krpc_MechJeb_TimedOperation_TimeSelector`.
+
       :Game Scenes: Flight
 
 
@@ -840,13 +999,17 @@ OperationLan
 
    Change the longitude of the ascending node.
 
+   | Base class: :type:`krpc_MechJeb_TimedOperation_t`
+
    .. macro:: KRPC_CLASS_MECHJEB_OPERATIONLAN
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_MechJeb_OperationLan_ErrorMessage(krpc_connection_t connection, char * * returnValue, krpc_MechJeb_OperationLan_t instance)
+   .. function:: krpc_error_t krpc_MechJeb_OperationLan_ErrorMessage(krpc_connection_t connection, krpc_string_t * returnValue, krpc_MechJeb_OperationLan_t instance)
 
       The warning or error from the last call to ``MakeNodes``, or an empty string.
+
+      Inherited from :func:`krpc_MechJeb_Operation_ErrorMessage`.
 
       :Game Scenes: Flight
 
@@ -854,6 +1017,8 @@ OperationLan
 
       Make the maneuver nodes of the operation. Throws an :macro:`KRPC_EXCEPTION_MECHJEB_OPERATIONEXCEPTION`
       if the operation cannot make them.
+
+      Inherited from :func:`krpc_MechJeb_Operation_MakeNodes`.
 
 
       :returns: The maneuver nodes.
@@ -882,6 +1047,8 @@ OperationLan
 
       The time of the maneuver.
 
+      Inherited from :func:`krpc_MechJeb_TimedOperation_TimeSelector`.
+
       :Game Scenes: Flight
 
 
@@ -894,13 +1061,17 @@ OperationLongitude
 
    Change the surface longitude of the apsis.
 
+   | Base class: :type:`krpc_MechJeb_TimedOperation_t`
+
    .. macro:: KRPC_CLASS_MECHJEB_OPERATIONLONGITUDE
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_MechJeb_OperationLongitude_ErrorMessage(krpc_connection_t connection, char * * returnValue, krpc_MechJeb_OperationLongitude_t instance)
+   .. function:: krpc_error_t krpc_MechJeb_OperationLongitude_ErrorMessage(krpc_connection_t connection, krpc_string_t * returnValue, krpc_MechJeb_OperationLongitude_t instance)
 
       The warning or error from the last call to ``MakeNodes``, or an empty string.
+
+      Inherited from :func:`krpc_MechJeb_Operation_ErrorMessage`.
 
       :Game Scenes: Flight
 
@@ -908,6 +1079,8 @@ OperationLongitude
 
       Make the maneuver nodes of the operation. Throws an :macro:`KRPC_EXCEPTION_MECHJEB_OPERATIONEXCEPTION`
       if the operation cannot make them.
+
+      Inherited from :func:`krpc_MechJeb_Operation_MakeNodes`.
 
 
       :returns: The maneuver nodes.
@@ -936,6 +1109,8 @@ OperationLongitude
 
       The time of the maneuver.
 
+      Inherited from :func:`krpc_MechJeb_TimedOperation_TimeSelector`.
+
       :Game Scenes: Flight
 
 
@@ -948,13 +1123,17 @@ OperationMoonReturn
 
    Return from a moon to the body it orbits.
 
+   | Base class: :type:`krpc_MechJeb_Operation_t`
+
    .. macro:: KRPC_CLASS_MECHJEB_OPERATIONMOONRETURN
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_MechJeb_OperationMoonReturn_ErrorMessage(krpc_connection_t connection, char * * returnValue, krpc_MechJeb_OperationMoonReturn_t instance)
+   .. function:: krpc_error_t krpc_MechJeb_OperationMoonReturn_ErrorMessage(krpc_connection_t connection, krpc_string_t * returnValue, krpc_MechJeb_OperationMoonReturn_t instance)
 
       The warning or error from the last call to ``MakeNodes``, or an empty string.
+
+      Inherited from :func:`krpc_MechJeb_Operation_ErrorMessage`.
 
       :Game Scenes: Flight
 
@@ -962,6 +1141,8 @@ OperationMoonReturn
 
       Make the maneuver nodes of the operation. Throws an :macro:`KRPC_EXCEPTION_MECHJEB_OPERATIONEXCEPTION`
       if the operation cannot make them.
+
+      Inherited from :func:`krpc_MechJeb_Operation_MakeNodes`.
 
 
       :returns: The maneuver nodes.
@@ -990,13 +1171,17 @@ OperationPeriapsis
 
    Change the periapsis.
 
+   | Base class: :type:`krpc_MechJeb_TimedOperation_t`
+
    .. macro:: KRPC_CLASS_MECHJEB_OPERATIONPERIAPSIS
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_MechJeb_OperationPeriapsis_ErrorMessage(krpc_connection_t connection, char * * returnValue, krpc_MechJeb_OperationPeriapsis_t instance)
+   .. function:: krpc_error_t krpc_MechJeb_OperationPeriapsis_ErrorMessage(krpc_connection_t connection, krpc_string_t * returnValue, krpc_MechJeb_OperationPeriapsis_t instance)
 
       The warning or error from the last call to ``MakeNodes``, or an empty string.
+
+      Inherited from :func:`krpc_MechJeb_Operation_ErrorMessage`.
 
       :Game Scenes: Flight
 
@@ -1004,6 +1189,8 @@ OperationPeriapsis
 
       Make the maneuver nodes of the operation. Throws an :macro:`KRPC_EXCEPTION_MECHJEB_OPERATIONEXCEPTION`
       if the operation cannot make them.
+
+      Inherited from :func:`krpc_MechJeb_Operation_MakeNodes`.
 
 
       :returns: The maneuver nodes.
@@ -1026,6 +1213,8 @@ OperationPeriapsis
 
       The time of the maneuver.
 
+      Inherited from :func:`krpc_MechJeb_TimedOperation_TimeSelector`.
+
       :Game Scenes: Flight
 
 
@@ -1038,13 +1227,17 @@ OperationPlane
 
    Match planes with the target.
 
+   | Base class: :type:`krpc_MechJeb_TimedOperation_t`
+
    .. macro:: KRPC_CLASS_MECHJEB_OPERATIONPLANE
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_MechJeb_OperationPlane_ErrorMessage(krpc_connection_t connection, char * * returnValue, krpc_MechJeb_OperationPlane_t instance)
+   .. function:: krpc_error_t krpc_MechJeb_OperationPlane_ErrorMessage(krpc_connection_t connection, krpc_string_t * returnValue, krpc_MechJeb_OperationPlane_t instance)
 
       The warning or error from the last call to ``MakeNodes``, or an empty string.
+
+      Inherited from :func:`krpc_MechJeb_Operation_ErrorMessage`.
 
       :Game Scenes: Flight
 
@@ -1052,6 +1245,8 @@ OperationPlane
 
       Make the maneuver nodes of the operation. Throws an :macro:`KRPC_EXCEPTION_MECHJEB_OPERATIONEXCEPTION`
       if the operation cannot make them.
+
+      Inherited from :func:`krpc_MechJeb_Operation_MakeNodes`.
 
 
       :returns: The maneuver nodes.
@@ -1066,6 +1261,8 @@ OperationPlane
    .. function:: krpc_error_t krpc_MechJeb_OperationPlane_TimeSelector(krpc_connection_t connection, krpc_MechJeb_TimeSelector_t * returnValue, krpc_MechJeb_OperationPlane_t instance)
 
       The time of the maneuver.
+
+      Inherited from :func:`krpc_MechJeb_TimedOperation_TimeSelector`.
 
       :Game Scenes: Flight
 
@@ -1085,13 +1282,17 @@ OperationResonantOrbit
       denominator to their number. A numerator one less than the denominator is the cheapest,
       though not the fastest. The two numbers must have no common factor.
 
+   | Base class: :type:`krpc_MechJeb_TimedOperation_t`
+
    .. macro:: KRPC_CLASS_MECHJEB_OPERATIONRESONANTORBIT
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_MechJeb_OperationResonantOrbit_ErrorMessage(krpc_connection_t connection, char * * returnValue, krpc_MechJeb_OperationResonantOrbit_t instance)
+   .. function:: krpc_error_t krpc_MechJeb_OperationResonantOrbit_ErrorMessage(krpc_connection_t connection, krpc_string_t * returnValue, krpc_MechJeb_OperationResonantOrbit_t instance)
 
       The warning or error from the last call to ``MakeNodes``, or an empty string.
+
+      Inherited from :func:`krpc_MechJeb_Operation_ErrorMessage`.
 
       :Game Scenes: Flight
 
@@ -1099,6 +1300,8 @@ OperationResonantOrbit
 
       Make the maneuver nodes of the operation. Throws an :macro:`KRPC_EXCEPTION_MECHJEB_OPERATIONEXCEPTION`
       if the operation cannot make them.
+
+      Inherited from :func:`krpc_MechJeb_Operation_MakeNodes`.
 
 
       :returns: The maneuver nodes.
@@ -1128,6 +1331,8 @@ OperationResonantOrbit
 
       The time of the maneuver.
 
+      Inherited from :func:`krpc_MechJeb_TimedOperation_TimeSelector`.
+
       :Game Scenes: Flight
 
 
@@ -1140,13 +1345,17 @@ OperationSemiMajor
 
    Change the semi-major axis.
 
+   | Base class: :type:`krpc_MechJeb_TimedOperation_t`
+
    .. macro:: KRPC_CLASS_MECHJEB_OPERATIONSEMIMAJOR
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_MechJeb_OperationSemiMajor_ErrorMessage(krpc_connection_t connection, char * * returnValue, krpc_MechJeb_OperationSemiMajor_t instance)
+   .. function:: krpc_error_t krpc_MechJeb_OperationSemiMajor_ErrorMessage(krpc_connection_t connection, krpc_string_t * returnValue, krpc_MechJeb_OperationSemiMajor_t instance)
 
       The warning or error from the last call to ``MakeNodes``, or an empty string.
+
+      Inherited from :func:`krpc_MechJeb_Operation_ErrorMessage`.
 
       :Game Scenes: Flight
 
@@ -1154,6 +1363,8 @@ OperationSemiMajor
 
       Make the maneuver nodes of the operation. Throws an :macro:`KRPC_EXCEPTION_MECHJEB_OPERATIONEXCEPTION`
       if the operation cannot make them.
+
+      Inherited from :func:`krpc_MechJeb_Operation_MakeNodes`.
 
 
       :returns: The maneuver nodes.
@@ -1176,6 +1387,8 @@ OperationSemiMajor
 
       The time of the maneuver.
 
+      Inherited from :func:`krpc_MechJeb_TimedOperation_TimeSelector`.
+
       :Game Scenes: Flight
 
 
@@ -1194,13 +1407,17 @@ OperationTransfer
       Despite the name, the transfer is often uni-impulsive. It happens at the selected time,
       or at the optimum time.
 
+   | Base class: :type:`krpc_MechJeb_TimedOperation_t`
+
    .. macro:: KRPC_CLASS_MECHJEB_OPERATIONTRANSFER
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_MechJeb_OperationTransfer_ErrorMessage(krpc_connection_t connection, char * * returnValue, krpc_MechJeb_OperationTransfer_t instance)
+   .. function:: krpc_error_t krpc_MechJeb_OperationTransfer_ErrorMessage(krpc_connection_t connection, krpc_string_t * returnValue, krpc_MechJeb_OperationTransfer_t instance)
 
       The warning or error from the last call to ``MakeNodes``, or an empty string.
+
+      Inherited from :func:`krpc_MechJeb_Operation_ErrorMessage`.
 
       :Game Scenes: Flight
 
@@ -1208,6 +1425,8 @@ OperationTransfer
 
       Make the maneuver nodes of the operation. Throws an :macro:`KRPC_EXCEPTION_MECHJEB_OPERATIONEXCEPTION`
       if the operation cannot make them.
+
+      Inherited from :func:`krpc_MechJeb_Operation_MakeNodes`.
 
 
       :returns: The maneuver nodes.
@@ -1268,5 +1487,7 @@ OperationTransfer
    .. function:: krpc_error_t krpc_MechJeb_OperationTransfer_TimeSelector(krpc_connection_t connection, krpc_MechJeb_TimeSelector_t * returnValue, krpc_MechJeb_OperationTransfer_t instance)
 
       The time of the maneuver.
+
+      Inherited from :func:`krpc_MechJeb_TimedOperation_TimeSelector`.
 
       :Game Scenes: Flight

@@ -1,0 +1,87 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::ui
+
+Service
+=======
+
+
+.. rust:struct:: Ui
+
+   Provides functionality for drawing and interacting with in-game user interface elements.
+
+   Made with ``Ui::new(&conn)``. A member also has a ``_call`` form, for
+   :ref:`async code <rust-client-async>` and :ref:`streams <rust-client-streams>`, and a
+   ``_call_template`` form for :ref:`server side functions <rust-client-functions>`.
+
+   .. note::
+
+      For drawing 3D objects in the flight scene, see the Drawing service.
+      User interface elements created by a client are removed when that client
+      disconnects, and when the game scene changes. A client that needs its
+      interface in more than one scene must create it again in each of them.
+
+   .. rust:fn:: stock_canvas(&self) -> krpc::Result<Canvas>
+
+      The stock UI canvas.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: add_canvas(&self) -> krpc::Result<Canvas>
+
+      Add a new canvas.
+
+   
+
+      .. note::
+
+         If you want to add UI elements to KSPs stock UI canvas, use :rust:fn:`~krpc::ui::Ui::stock_canvas`.
+
+   .. rust:fn:: message(&self, content: &str, duration: Option<f32>, position: Option<MessagePosition>, color: Option<&krpc::std_lib::ColorRgba>, size: Option<f32>) -> krpc::Result<()>
+
+      Display a message on the screen.
+
+      :param content: Message content.
+      :param duration: Duration before the message disappears, in seconds. Defaults to ``1.0``, which ``None`` passes.
+      :param position: Position to display the message. Defaults to ``MessagePosition::TopCenter``, which ``None`` passes.
+      :param color: The color of the message. Defaults to ``krpc::std_lib::ColorRgba { .. }``, which ``None`` passes.
+      :param size: Size of the message, differs per position. Defaults to ``20.0``, which ``None`` passes.
+   
+
+      .. note::
+
+         The message appears just like a stock message, for example quicksave or quickload messages.
+
+   .. rust:fn:: clear(&self, client_only: Option<bool>) -> krpc::Result<()>
+
+      Remove all user interface elements.
+
+      :param client_only: If true, only remove objects created by the calling client. Defaults to ``false``, which ``None`` passes.
+   
+
+
+
+.. rust:enum:: MessagePosition
+
+   Message position.
+
+
+   .. rust:variant:: TopLeft
+
+      Top left.
+
+
+   .. rust:variant:: TopCenter
+
+      Top center.
+
+
+   .. rust:variant:: TopRight
+
+      Top right.
+
+
+   .. rust:variant:: BottomCenter
+
+      Bottom center.

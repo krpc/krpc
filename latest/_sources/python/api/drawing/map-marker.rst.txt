@@ -11,28 +11,21 @@ MapMarker
    A marker drawn in the map view, with one of the game's own map icons. Created using
    :meth:`add_map_marker`.
 
+   | Base class: :class:`Marker`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Marker`: :attr:`~Marker.reference_frame`, :attr:`~Marker.image`
+      * From :class:`Drawable`: :attr:`~Drawable.visible`, :attr:`~Drawable.color`, :attr:`~Drawable.material`, :meth:`~Drawable.remove`
+
    .. attribute:: position
 
       Position of the marker.
 
       :Attribute: Can be read or written
       :rtype: tuple(float, float, float)
-      :Game Scenes: Flight, Tracking Station
-
-   .. attribute:: reference_frame
-
-      Reference frame that the position of the marker is in.
-
-      :Attribute: Can be read or written
-      :rtype: :class:`SpaceCenter.ReferenceFrame`
-      :Game Scenes: Flight, Tracking Station
-
-   .. attribute:: visible
-
-      Whether the marker is visible.
-
-      :Attribute: Can be read or written
-      :rtype: bool
       :Game Scenes: Flight, Tracking Station
 
    .. attribute:: icon
@@ -43,35 +36,12 @@ MapMarker
       :rtype: :class:`MapMarkerIcon`
       :Game Scenes: Flight, Tracking Station
 
-   .. attribute:: image
-
-      The image that the marker is drawn with in place of its icon, or null to draw the
-      icon.
-
-      :Attribute: Can be read or written
-      :rtype: :class:`Image` or None
-      :Game Scenes: Flight, Tracking Station
-
    .. attribute:: caption
 
       The caption shown when the mouse is over the marker.
 
       :Attribute: Can be read or written
       :rtype: str
-      :Game Scenes: Flight, Tracking Station
-
-   .. attribute:: color
-
-      The color of the marker.
-
-      :Attribute: Can be read or written
-      :rtype: :class:`StdLib.ColorRGB`
-      :Game Scenes: Flight, Tracking Station
-
-   .. method:: remove()
-
-      Remove the marker.
-
       :Game Scenes: Flight, Tracking Station
 
 

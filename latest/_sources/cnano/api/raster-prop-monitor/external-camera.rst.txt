@@ -22,7 +22,7 @@ External Camera
 
       :Game Scenes: Flight
 
-   .. function:: krpc_error_t krpc_RasterPropMonitor_ExternalCamera_Name(krpc_connection_t connection, char * * returnValue, krpc_RasterPropMonitor_ExternalCamera_t instance)
+   .. function:: krpc_error_t krpc_RasterPropMonitor_ExternalCamera_Name(krpc_connection_t connection, krpc_string_t * returnValue, krpc_RasterPropMonitor_ExternalCamera_t instance)
 
       The camera's identifier, e.g. ``ExtCam1``, which the MFD camera pages select it
       by. The player sets the number in the part's menu.

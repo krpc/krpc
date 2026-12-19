@@ -39,6 +39,9 @@ integer. The client sends the version it uses, and the server replies with the v
    * - 2
      - 0.8
      - 2
+   * - 3
+     - 0.9
+     - 3
 
 A client that connects with a protocol version the server does not accept may be refused with the
 status ``WRONG_PROTOCOL_VERSION`` in its connection response, or may fail to connect.

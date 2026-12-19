@@ -1,0 +1,51 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::ui
+
+Object
+======
+
+
+.. rust:struct:: Object
+
+   The base class of canvases, panels, controls, text, images, scroll views and toggle groups.
+
+   | Derived classes: :rust:struct:`~krpc::ui::Container`, :rust:struct:`~krpc::ui::Control`, :rust:struct:`~krpc::ui::Image`, :rust:struct:`~krpc::ui::ScrollView`, :rust:struct:`~krpc::ui::Text`, :rust:struct:`~krpc::ui::ToggleGroup`
+
+   .. rust:fn:: rect_transform(&self) -> krpc::Result<RectTransform>
+
+      The rect transform for the UI object.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: layout_element(&self) -> krpc::Result<LayoutElement>
+
+      How much space the UI object asks a layout for.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         Only has an effect when the object is in a panel that has a layout. A canvas is
+         not inside a layout and does not have one.
+
+   .. rust:fn:: visible(&self) -> krpc::Result<bool>
+              set_visible(&self, value: bool) -> krpc::Result<()>
+
+      Whether the UI object is visible.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         This is the object's own setting, which is what it was last set to. An object is
+         only drawn when everything it is inside is visible as well, so an interface can
+         be built with its parts visible, inside a panel that is not, and shown all at
+         once by making that panel visible.
+
+   .. rust:fn:: remove(&self) -> krpc::Result<()>
+
+      Remove the UI object.

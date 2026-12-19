@@ -18,6 +18,8 @@ Toggle Group
       grouped independently of how they are laid out. A column of radio buttons in a grid
       of them is one group, even though each row is laid out separately.
 
+   | Base class: :type:`krpc_UI_Object_t`
+
    .. macro:: KRPC_CLASS_UI_TOGGLEGROUP
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
@@ -26,11 +28,15 @@ Toggle Group
 
       The rect transform for the UI object.
 
+      Inherited from :func:`krpc_UI_Object_RectTransform`.
+
    
 
    .. function:: krpc_error_t krpc_UI_ToggleGroup_LayoutElement(krpc_connection_t connection, krpc_UI_LayoutElement_t * returnValue, krpc_UI_ToggleGroup_t instance)
 
       How much space the UI object asks a layout for.
+
+      Inherited from :func:`krpc_UI_Object_LayoutElement`.
 
    
 
@@ -43,6 +49,8 @@ Toggle Group
    .. function:: krpc_error_t krpc_UI_ToggleGroup_set_Visible(krpc_connection_t connection, krpc_UI_ToggleGroup_t instance, bool value)
 
       Whether the UI object is visible.
+
+      Inherited from :func:`krpc_UI_Object_Visible`.
 
    
 
@@ -76,3 +84,5 @@ Toggle Group
    .. function:: krpc_error_t krpc_UI_ToggleGroup_Remove(krpc_connection_t connection, krpc_UI_ToggleGroup_t instance)
 
       Remove the UI object.
+
+      Inherited from :func:`krpc_UI_Object_Remove`.

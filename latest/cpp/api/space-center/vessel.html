@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Vessel &#8212; kRPC v0.8.0 documentation</title>
+    <title>Vessel &#8212; kRPC v0.9.0 documentation</title>
   
   
   
@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../_static/lua.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=ba67256c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=7abfd983" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=486e5634"></script>
+    <script src="../../../_static/documentation_options.js?v=39bb1c6d"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
@@ -49,14 +49,14 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://krpc.github.io/krpc/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.8.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.9.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../../../_static/external-links.js?v=e8892020"></script>
     <script src="../../../_static/build-info.js?v=19ceb065"></script>
-    <link rel="canonical" href="https://krpc.github.io/krpc/0.8.0/cpp/api/space-center/vessel.html" />
+    <link rel="canonical" href="https://krpc.github.io/krpc/0.9.0/cpp/api/space-center/vessel.html" />
     <link rel="icon" href="../../../_static/logo-mark.svg"/>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
@@ -65,7 +65,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.8.0" />
+  <meta name="docsearch:version" content="0.9.0" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -490,6 +490,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../python/api/space-center/closest-approach.html">Closest Approach</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../python/api/space-center/control.html">Control</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../python/api/space-center/comms.html">Communications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/space-center/space-objects.html">Space Objects</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../python/api/space-center/parts.html">Parts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../python/api/space-center/resources.html">Resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../python/api/space-center/node.html">Node</a></li>
@@ -503,6 +504,11 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../python/api/drawing.html">Drawing</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../python/api/drawing/drawing.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/drawing/drawable.html">Drawable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/drawing/path.html">Path</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/drawing/framed-path.html">FramedPath</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/drawing/sphere-shape.html">SphereShape</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/drawing/marker.html">Marker</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../python/api/drawing/arc.html">Arc</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../python/api/drawing/box.html">Box</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../python/api/drawing/circle.html">Circle</a></li>
@@ -520,6 +526,10 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../python/api/ui.html">User Interface</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../python/api/ui/ui.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/ui/object.html">Object</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/ui/control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/ui/input-control.html">Input Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/ui/container.html">Container</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../python/api/ui/canvas.html">Canvas</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../python/api/ui/panel.html">Panel</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../python/api/ui/text.html">Text</a></li>
@@ -568,15 +578,12 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../python/api/kerbal-engineer-redux/rendezvous.html">Rendezvous</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../../python/api/lidar.html">LIDAR</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../python/api/lidar/lidar.html">Service</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../python/api/lidar/laser.html">Laser</a></li>
-</ul>
-</details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../python/api/mechjeb.html">MechJeb</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../python/api/mechjeb/mechjeb.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/mechjeb/computer-module.html">ComputerModule</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../python/api/mechjeb/ascent-guidance.html">AscentGuidance</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../python/api/mechjeb/utilities.html">Utilities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/mechjeb/stage-stats.html">StageStats</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../python/api/mechjeb/maneuver-planner.html">ManeuverPlanner</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../python/api/mechjeb/landing-guidance.html">LandingGuidance</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../python/api/mechjeb/rendezvous-autopilot.html">RendezvousAutopilot</a></li>
@@ -639,6 +646,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/space-center/closest-approach.html">Closest Approach</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/space-center/control.html">Control</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/space-center/comms.html">Communications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/space-center/space-objects.html">Space Objects</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/space-center/parts.html">Parts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/space-center/resources.html">Resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/space-center/node.html">Node</a></li>
@@ -652,6 +660,11 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../csharp/api/drawing.html">Drawing</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/drawing/drawing.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/drawing/drawable.html">Drawable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/drawing/path.html">Path</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/drawing/framed-path.html">FramedPath</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/drawing/sphere-shape.html">SphereShape</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/drawing/marker.html">Marker</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/drawing/arc.html">Arc</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/drawing/box.html">Box</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/drawing/circle.html">Circle</a></li>
@@ -669,6 +682,10 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../csharp/api/ui.html">User Interface</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ui/ui.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ui/object.html">Object</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ui/control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ui/input-control.html">Input Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ui/container.html">Container</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ui/canvas.html">Canvas</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ui/panel.html">Panel</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ui/text.html">Text</a></li>
@@ -717,15 +734,12 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/kerbal-engineer-redux/rendezvous.html">Rendezvous</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../../csharp/api/lidar.html">LIDAR</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/lidar/lidar.html">Service</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/lidar/laser.html">Laser</a></li>
-</ul>
-</details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../csharp/api/mechjeb.html">MechJeb</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/mechjeb/mechjeb.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/mechjeb/computer-module.html">ComputerModule</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/mechjeb/ascent-guidance.html">AscentGuidance</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/mechjeb/utilities.html">Utilities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/mechjeb/stage-stats.html">StageStats</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/mechjeb/maneuver-planner.html">ManeuverPlanner</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/mechjeb/landing-guidance.html">LandingGuidance</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/mechjeb/rendezvous-autopilot.html">RendezvousAutopilot</a></li>
@@ -788,6 +802,7 @@
 <li class="toctree-l3"><a class="reference internal" href="closest-approach.html">Closest Approach</a></li>
 <li class="toctree-l3"><a class="reference internal" href="control.html">Control</a></li>
 <li class="toctree-l3"><a class="reference internal" href="comms.html">Communications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="space-objects.html">Space Objects</a></li>
 <li class="toctree-l3"><a class="reference internal" href="parts.html">Parts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="resources.html">Resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="node.html">Node</a></li>
@@ -801,6 +816,11 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../drawing.html">Drawing</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../drawing/drawing.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../drawing/drawable.html">Drawable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../drawing/path.html">Path</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../drawing/framed-path.html">FramedPath</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../drawing/sphere-shape.html">SphereShape</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../drawing/marker.html">Marker</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../drawing/arc.html">Arc</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../drawing/box.html">Box</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../drawing/circle.html">Circle</a></li>
@@ -818,6 +838,10 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../ui.html">User Interface</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../ui/ui.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ui/object.html">Object</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ui/control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ui/input-control.html">Input Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ui/container.html">Container</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../ui/canvas.html">Canvas</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../ui/panel.html">Panel</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../ui/text.html">Text</a></li>
@@ -866,15 +890,12 @@
 <li class="toctree-l3"><a class="reference internal" href="../kerbal-engineer-redux/rendezvous.html">Rendezvous</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../lidar.html">LIDAR</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="../lidar/lidar.html">Service</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../lidar/laser.html">Laser</a></li>
-</ul>
-</details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../mechjeb.html">MechJeb</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../mechjeb/mechjeb.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../mechjeb/computer-module.html">ComputerModule</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../mechjeb/ascent-guidance.html">AscentGuidance</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../mechjeb/utilities.html">Utilities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../mechjeb/stage-stats.html">StageStats</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../mechjeb/maneuver-planner.html">ManeuverPlanner</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../mechjeb/landing-guidance.html">LandingGuidance</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../mechjeb/rendezvous-autopilot.html">RendezvousAutopilot</a></li>
@@ -937,6 +958,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/space-center/closest-approach.html">Closest Approach</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/space-center/control.html">Control</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/space-center/comms.html">Communications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/space-center/space-objects.html">Space Objects</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/space-center/parts.html">Parts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/space-center/resources.html">Resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/space-center/node.html">Node</a></li>
@@ -950,6 +972,11 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../cnano/api/drawing.html">Drawing</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/drawing/drawing.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/drawing/drawable.html">Drawable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/drawing/path.html">Path</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/drawing/framed-path.html">FramedPath</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/drawing/sphere-shape.html">SphereShape</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/drawing/marker.html">Marker</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/drawing/arc.html">Arc</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/drawing/box.html">Box</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/drawing/circle.html">Circle</a></li>
@@ -967,6 +994,10 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../cnano/api/ui.html">User Interface</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ui/ui.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ui/object.html">Object</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ui/control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ui/input-control.html">Input Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ui/container.html">Container</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ui/canvas.html">Canvas</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ui/panel.html">Panel</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ui/text.html">Text</a></li>
@@ -1015,15 +1046,12 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/kerbal-engineer-redux/rendezvous.html">Rendezvous</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../../cnano/api/lidar.html">LIDAR</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/lidar/lidar.html">Service</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/lidar/laser.html">Laser</a></li>
-</ul>
-</details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../cnano/api/mechjeb.html">MechJeb</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/mechjeb/mechjeb.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/mechjeb/computer-module.html">ComputerModule</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/mechjeb/ascent-guidance.html">AscentGuidance</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/mechjeb/utilities.html">Utilities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/mechjeb/stage-stats.html">StageStats</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/mechjeb/maneuver-planner.html">ManeuverPlanner</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/mechjeb/landing-guidance.html">LandingGuidance</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/mechjeb/rendezvous-autopilot.html">RendezvousAutopilot</a></li>
@@ -1086,6 +1114,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../java/api/space-center/closest-approach.html">Closest Approach</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../java/api/space-center/control.html">Control</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../java/api/space-center/comms.html">Communications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/space-center/space-objects.html">Space Objects</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../java/api/space-center/parts.html">Parts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../java/api/space-center/resources.html">Resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../java/api/space-center/node.html">Node</a></li>
@@ -1099,6 +1128,11 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../java/api/drawing.html">Drawing</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../java/api/drawing/drawing.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/drawing/drawable.html">Drawable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/drawing/path.html">Path</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/drawing/framed-path.html">FramedPath</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/drawing/sphere-shape.html">SphereShape</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/drawing/marker.html">Marker</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../java/api/drawing/arc.html">Arc</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../java/api/drawing/box.html">Box</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../java/api/drawing/circle.html">Circle</a></li>
@@ -1116,6 +1150,10 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../java/api/ui.html">User Interface</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../java/api/ui/ui.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/ui/object.html">Object</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/ui/control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/ui/input-control.html">Input Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/ui/container.html">Container</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../java/api/ui/canvas.html">Canvas</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../java/api/ui/panel.html">Panel</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../java/api/ui/text.html">Text</a></li>
@@ -1164,15 +1202,12 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../java/api/kerbal-engineer-redux/rendezvous.html">Rendezvous</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../../java/api/lidar.html">LIDAR</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../java/api/lidar/lidar.html">Service</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../java/api/lidar/laser.html">Laser</a></li>
-</ul>
-</details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../java/api/mechjeb.html">MechJeb</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../java/api/mechjeb/mechjeb.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/mechjeb/computer-module.html">ComputerModule</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../java/api/mechjeb/ascent-guidance.html">AscentGuidance</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../java/api/mechjeb/utilities.html">Utilities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/mechjeb/stage-stats.html">StageStats</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../java/api/mechjeb/maneuver-planner.html">ManeuverPlanner</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../java/api/mechjeb/landing-guidance.html">LandingGuidance</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../java/api/mechjeb/rendezvous-autopilot.html">RendezvousAutopilot</a></li>
@@ -1235,6 +1270,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../lua/api/space-center/closest-approach.html">Closest Approach</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../lua/api/space-center/control.html">Control</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../lua/api/space-center/comms.html">Communications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/space-center/space-objects.html">Space Objects</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../lua/api/space-center/parts.html">Parts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../lua/api/space-center/resources.html">Resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../lua/api/space-center/node.html">Node</a></li>
@@ -1248,6 +1284,11 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../lua/api/drawing.html">Drawing</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../lua/api/drawing/drawing.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/drawing/drawable.html">Drawable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/drawing/path.html">Path</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/drawing/framed-path.html">FramedPath</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/drawing/sphere-shape.html">SphereShape</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/drawing/marker.html">Marker</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../lua/api/drawing/arc.html">Arc</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../lua/api/drawing/box.html">Box</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../lua/api/drawing/circle.html">Circle</a></li>
@@ -1265,6 +1306,10 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../lua/api/ui.html">User Interface</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ui/ui.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ui/object.html">Object</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ui/control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ui/input-control.html">Input Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ui/container.html">Container</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ui/canvas.html">Canvas</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ui/panel.html">Panel</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ui/text.html">Text</a></li>
@@ -1313,15 +1358,12 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../lua/api/kerbal-engineer-redux/rendezvous.html">Rendezvous</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../../lua/api/lidar.html">LIDAR</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/lidar/lidar.html">Service</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/lidar/laser.html">Laser</a></li>
-</ul>
-</details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../lua/api/mechjeb.html">MechJeb</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../lua/api/mechjeb/mechjeb.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/mechjeb/computer-module.html">ComputerModule</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../lua/api/mechjeb/ascent-guidance.html">AscentGuidance</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../lua/api/mechjeb/utilities.html">Utilities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/mechjeb/stage-stats.html">StageStats</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../lua/api/mechjeb/maneuver-planner.html">ManeuverPlanner</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../lua/api/mechjeb/landing-guidance.html">LandingGuidance</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../lua/api/mechjeb/rendezvous-autopilot.html">RendezvousAutopilot</a></li>
@@ -1384,6 +1426,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../js/api/space-center/closest-approach.html">Closest Approach</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../js/api/space-center/control.html">Control</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../js/api/space-center/comms.html">Communications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/space-center/space-objects.html">Space Objects</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../js/api/space-center/parts.html">Parts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../js/api/space-center/resources.html">Resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../js/api/space-center/node.html">Node</a></li>
@@ -1397,6 +1440,11 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../js/api/drawing.html">Drawing</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../js/api/drawing/drawing.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/drawing/drawable.html">Drawable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/drawing/path.html">Path</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/drawing/framed-path.html">FramedPath</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/drawing/sphere-shape.html">SphereShape</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/drawing/marker.html">Marker</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../js/api/drawing/arc.html">Arc</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../js/api/drawing/box.html">Box</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../js/api/drawing/circle.html">Circle</a></li>
@@ -1414,6 +1462,10 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../js/api/ui.html">User Interface</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../js/api/ui/ui.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/ui/object.html">Object</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/ui/control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/ui/input-control.html">Input Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/ui/container.html">Container</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../js/api/ui/canvas.html">Canvas</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../js/api/ui/panel.html">Panel</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../js/api/ui/text.html">Text</a></li>
@@ -1462,15 +1514,12 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../js/api/kerbal-engineer-redux/rendezvous.html">Rendezvous</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../../js/api/lidar.html">LIDAR</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../js/api/lidar/lidar.html">Service</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../js/api/lidar/laser.html">Laser</a></li>
-</ul>
-</details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../js/api/mechjeb.html">MechJeb</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../js/api/mechjeb/mechjeb.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/mechjeb/computer-module.html">ComputerModule</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../js/api/mechjeb/ascent-guidance.html">AscentGuidance</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../js/api/mechjeb/utilities.html">Utilities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/mechjeb/stage-stats.html">StageStats</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../js/api/mechjeb/maneuver-planner.html">ManeuverPlanner</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../js/api/mechjeb/landing-guidance.html">LandingGuidance</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../js/api/mechjeb/rendezvous-autopilot.html">RendezvousAutopilot</a></li>
@@ -1515,6 +1564,318 @@
 </details></li>
 </ul>
 </details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../go.html">Go</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../go/api/krpc.html">KRPC</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/krpc/krpc.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/krpc/expressions.html">Expressions</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../go/api/stdlib.html">Standard Library</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../go/api/space-center.html">SpaceCenter</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/space-center/space-center.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/space-center/vessel.html">Vessel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/space-center/stage.html">Stage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/space-center/editor.html">Editor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/space-center/celestial-body.html">CelestialBody</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/space-center/flight.html">Flight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/space-center/orbit.html">Orbit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/space-center/closest-approach.html">Closest Approach</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/space-center/control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/space-center/comms.html">Communications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/space-center/space-objects.html">Space Objects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/space-center/parts.html">Parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/space-center/resources.html">Resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/space-center/node.html">Node</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/space-center/reference-frame.html">ReferenceFrame</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/space-center/auto-pilot.html">AutoPilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/space-center/camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/space-center/waypoints.html">Waypoints</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/space-center/contracts.html">Contracts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/space-center/alarms.html">Alarms</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../go/api/drawing.html">Drawing</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/drawing/drawing.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/drawing/drawable.html">Drawable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/drawing/path.html">Path</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/drawing/framed-path.html">FramedPath</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/drawing/sphere-shape.html">SphereShape</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/drawing/marker.html">Marker</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/drawing/arc.html">Arc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/drawing/box.html">Box</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/drawing/circle.html">Circle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/drawing/image.html">Image</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/drawing/line.html">Line</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/drawing/map-marker.html">MapMarker</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/drawing/navball-marker.html">NavballMarker</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/drawing/orbit-path.html">OrbitPath</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/drawing/point.html">Point</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/drawing/polygon.html">Polygon</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/drawing/polyline.html">Polyline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/drawing/sphere.html">Sphere</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/drawing/text.html">Text</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../go/api/ui.html">User Interface</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ui/ui.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ui/object.html">Object</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ui/control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ui/input-control.html">Input Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ui/container.html">Container</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ui/canvas.html">Canvas</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ui/panel.html">Panel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ui/text.html">Text</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ui/button.html">Button</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ui/input-field.html">InputField</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ui/toggle.html">Toggle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ui/toggle-group.html">Toggle Group</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ui/slider.html">Slider</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ui/dropdown.html">Dropdown</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ui/image.html">Image</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ui/scroll-view.html">Scroll View</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ui/layout.html">Layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ui/layout-element.html">Layout Element</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ui/size-fitter.html">Size Fitter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ui/rect-transform.html">Rect Transform</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../go/api/debug.html">Debug</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/debug/debug.html">Service</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../go/api/docking-camera.html">Docking Camera</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/docking-camera/docking-camera.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/docking-camera/camera.html">Camera</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../go/api/infernal-robotics.html">InfernalRobotics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/infernal-robotics/infernal-robotics.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/infernal-robotics/servo-group.html">ServoGroup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/infernal-robotics/servo.html">Servo</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../go/api/kerbal-alarm-clock.html">Kerbal Alarm Clock</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/kerbal-alarm-clock/kerbal-alarm-clock.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/kerbal-alarm-clock/alarm.html">Alarm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/kerbal-alarm-clock/alarm-type.html">AlarmType</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/kerbal-alarm-clock/alarm-action.html">AlarmAction</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../go/api/kerbal-engineer-redux.html">Kerbal Engineer Redux</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/kerbal-engineer-redux/kerbal-engineer-redux.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/kerbal-engineer-redux/impact.html">Impact</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/kerbal-engineer-redux/suicide-burn.html">Suicide Burn</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/kerbal-engineer-redux/stage.html">Stage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/kerbal-engineer-redux/burn-time.html">Burn Time</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/kerbal-engineer-redux/rendezvous.html">Rendezvous</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../go/api/mechjeb.html">MechJeb</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/mechjeb/mechjeb.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/mechjeb/computer-module.html">ComputerModule</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/mechjeb/ascent-guidance.html">AscentGuidance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/mechjeb/utilities.html">Utilities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/mechjeb/stage-stats.html">StageStats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/mechjeb/maneuver-planner.html">ManeuverPlanner</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/mechjeb/landing-guidance.html">LandingGuidance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/mechjeb/rendezvous-autopilot.html">RendezvousAutopilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/mechjeb/docking-autopilot.html">DockingAutopilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/mechjeb/aircraft-autopilot.html">AircraftAutopilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/mechjeb/aircraft-approach.html">AircraftApproach</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/mechjeb/rover-autopilot.html">RoverAutopilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/mechjeb/smart-ass.html">SmartASS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/mechjeb/smart-rcs.html">SmartRCS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/mechjeb/translatron.html">Translatron</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/mechjeb/attitude-adjustment.html">AttitudeAdjustment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/mechjeb/target-controller.html">TargetController</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/mechjeb/migration.html">Migration from KRPC.MechJeb 0.7.1</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../go/api/raster-prop-monitor.html">Raster Prop Monitor</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/raster-prop-monitor/raster-prop-monitor.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/raster-prop-monitor/computer.html">Computer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/raster-prop-monitor/monitor.html">Monitor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/raster-prop-monitor/display.html">Display</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/raster-prop-monitor/external-camera.html">External Camera</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../go/api/remote-tech.html">RemoteTech</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/remote-tech/remote-tech.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/remote-tech/comms.html">Comms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/remote-tech/antenna.html">Antenna</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../go/api/scansat.html">SCANsat</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/scansat/scansat.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/scansat/scanner.html">Scanner</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/scansat/map.html">Map</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../go/api/trajectories.html">Trajectories</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/trajectories/trajectories.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/trajectories/patch.html">Patch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/trajectories/descent-profile.html">DescentProfile</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/trajectories/descent-profile-node.html">DescentProfileNode</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../rust.html">Rust</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../rust/api/krpc.html">KRPC</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/krpc/krpc.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/krpc/expressions.html">Expressions</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../rust/api/stdlib.html">Standard Library</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../rust/api/space-center.html">SpaceCenter</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/space-center/space-center.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/space-center/vessel.html">Vessel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/space-center/stage.html">Stage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/space-center/editor.html">Editor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/space-center/celestial-body.html">CelestialBody</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/space-center/flight.html">Flight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/space-center/orbit.html">Orbit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/space-center/closest-approach.html">Closest Approach</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/space-center/control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/space-center/comms.html">Communications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/space-center/space-objects.html">Space Objects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/space-center/parts.html">Parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/space-center/resources.html">Resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/space-center/node.html">Node</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/space-center/reference-frame.html">ReferenceFrame</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/space-center/auto-pilot.html">AutoPilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/space-center/camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/space-center/waypoints.html">Waypoints</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/space-center/contracts.html">Contracts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/space-center/alarms.html">Alarms</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../rust/api/drawing.html">Drawing</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/drawing/drawing.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/drawing/drawable.html">Drawable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/drawing/path.html">Path</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/drawing/framed-path.html">FramedPath</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/drawing/sphere-shape.html">SphereShape</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/drawing/marker.html">Marker</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/drawing/arc.html">Arc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/drawing/box.html">Box</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/drawing/circle.html">Circle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/drawing/image.html">Image</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/drawing/line.html">Line</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/drawing/map-marker.html">MapMarker</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/drawing/navball-marker.html">NavballMarker</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/drawing/orbit-path.html">OrbitPath</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/drawing/point.html">Point</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/drawing/polygon.html">Polygon</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/drawing/polyline.html">Polyline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/drawing/sphere.html">Sphere</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/drawing/text.html">Text</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../rust/api/ui.html">User Interface</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ui/ui.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ui/object.html">Object</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ui/control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ui/input-control.html">Input Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ui/container.html">Container</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ui/canvas.html">Canvas</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ui/panel.html">Panel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ui/text.html">Text</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ui/button.html">Button</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ui/input-field.html">InputField</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ui/toggle.html">Toggle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ui/toggle-group.html">Toggle Group</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ui/slider.html">Slider</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ui/dropdown.html">Dropdown</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ui/image.html">Image</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ui/scroll-view.html">Scroll View</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ui/layout.html">Layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ui/layout-element.html">Layout Element</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ui/size-fitter.html">Size Fitter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ui/rect-transform.html">Rect Transform</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../rust/api/debug.html">Debug</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/debug/debug.html">Service</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../rust/api/docking-camera.html">Docking Camera</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/docking-camera/docking-camera.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/docking-camera/camera.html">Camera</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../rust/api/infernal-robotics.html">InfernalRobotics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/infernal-robotics/infernal-robotics.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/infernal-robotics/servo-group.html">ServoGroup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/infernal-robotics/servo.html">Servo</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../rust/api/kerbal-alarm-clock.html">Kerbal Alarm Clock</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/kerbal-alarm-clock/kerbal-alarm-clock.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/kerbal-alarm-clock/alarm.html">Alarm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/kerbal-alarm-clock/alarm-type.html">AlarmType</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/kerbal-alarm-clock/alarm-action.html">AlarmAction</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../rust/api/kerbal-engineer-redux.html">Kerbal Engineer Redux</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/kerbal-engineer-redux/kerbal-engineer-redux.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/kerbal-engineer-redux/impact.html">Impact</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/kerbal-engineer-redux/suicide-burn.html">Suicide Burn</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/kerbal-engineer-redux/stage.html">Stage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/kerbal-engineer-redux/burn-time.html">Burn Time</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/kerbal-engineer-redux/rendezvous.html">Rendezvous</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../rust/api/mechjeb.html">MechJeb</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/mechjeb/mechjeb.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/mechjeb/computer-module.html">ComputerModule</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/mechjeb/ascent-guidance.html">AscentGuidance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/mechjeb/utilities.html">Utilities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/mechjeb/stage-stats.html">StageStats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/mechjeb/maneuver-planner.html">ManeuverPlanner</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/mechjeb/landing-guidance.html">LandingGuidance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/mechjeb/rendezvous-autopilot.html">RendezvousAutopilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/mechjeb/docking-autopilot.html">DockingAutopilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/mechjeb/aircraft-autopilot.html">AircraftAutopilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/mechjeb/aircraft-approach.html">AircraftApproach</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/mechjeb/rover-autopilot.html">RoverAutopilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/mechjeb/smart-ass.html">SmartASS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/mechjeb/smart-rcs.html">SmartRCS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/mechjeb/translatron.html">Translatron</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/mechjeb/attitude-adjustment.html">AttitudeAdjustment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/mechjeb/target-controller.html">TargetController</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/mechjeb/migration.html">Migration from KRPC.MechJeb 0.7.1</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../rust/api/raster-prop-monitor.html">Raster Prop Monitor</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/raster-prop-monitor/raster-prop-monitor.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/raster-prop-monitor/computer.html">Computer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/raster-prop-monitor/monitor.html">Monitor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/raster-prop-monitor/display.html">Display</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/raster-prop-monitor/external-camera.html">External Camera</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../rust/api/remote-tech.html">RemoteTech</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/remote-tech/remote-tech.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/remote-tech/comms.html">Comms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/remote-tech/antenna.html">Antenna</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../rust/api/scansat.html">SCANsat</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/scansat/scansat.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/scansat/scanner.html">Scanner</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/scansat/map.html">Map</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../rust/api/trajectories.html">Trajectories</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/trajectories/trajectories.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/trajectories/patch.html">Patch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/trajectories/descent-profile.html">DescentProfile</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/trajectories/descent-profile-node.html">DescentProfileNode</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../../http.html">HTTP</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../http/api/krpc.html">KRPC</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../http/api/krpc/krpc.html">Service</a></li>
@@ -1532,6 +1893,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../http/api/space-center/closest-approach.html">Closest Approach</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../http/api/space-center/control.html">Control</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../http/api/space-center/comms.html">Communications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/space-center/space-objects.html">Space Objects</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../http/api/space-center/parts.html">Parts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../http/api/space-center/resources.html">Resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../http/api/space-center/node.html">Node</a></li>
@@ -1545,6 +1907,11 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../http/api/drawing.html">Drawing</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../http/api/drawing/drawing.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/drawing/drawable.html">Drawable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/drawing/path.html">Path</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/drawing/framed-path.html">FramedPath</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/drawing/sphere-shape.html">SphereShape</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/drawing/marker.html">Marker</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../http/api/drawing/arc.html">Arc</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../http/api/drawing/box.html">Box</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../http/api/drawing/circle.html">Circle</a></li>
@@ -1562,6 +1929,10 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../http/api/ui.html">User Interface</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../http/api/ui/ui.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/ui/object.html">Object</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/ui/control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/ui/input-control.html">Input Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/ui/container.html">Container</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../http/api/ui/canvas.html">Canvas</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../http/api/ui/panel.html">Panel</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../http/api/ui/text.html">Text</a></li>
@@ -1610,15 +1981,12 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../http/api/kerbal-engineer-redux/rendezvous.html">Rendezvous</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../../http/api/lidar.html">LIDAR</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../../http/api/lidar/lidar.html">Service</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../http/api/lidar/laser.html">Laser</a></li>
-</ul>
-</details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../http/api/mechjeb.html">MechJeb</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../http/api/mechjeb/mechjeb.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/mechjeb/computer-module.html">ComputerModule</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../http/api/mechjeb/ascent-guidance.html">AscentGuidance</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../http/api/mechjeb/utilities.html">Utilities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/mechjeb/stage-stats.html">StageStats</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../http/api/mechjeb/maneuver-planner.html">ManeuverPlanner</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../http/api/mechjeb/landing-guidance.html">LandingGuidance</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../http/api/mechjeb/rendezvous-autopilot.html">RendezvousAutopilot</a></li>
@@ -1939,6 +2307,12 @@ with CommNet for this vessel.</p>
 </dd></dl>
 
 <dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services11SpaceCenter6Vessel12space_objectEv">
+<span id="_CPPv3N4krpc8services11SpaceCenter6Vessel12space_objectEv"></span><span id="_CPPv2N4krpc8services11SpaceCenter6Vessel12space_objectEv"></span><span id="krpc::services::SpaceCenter::Vessel::space_object"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">optional</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="space-objects.html#_CPPv4N4krpc8services11SpaceCenter11SpaceObjectE" title="krpc::services::SpaceCenter::SpaceObject"><span class="n"><span class="pre">SpaceObject</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">space_object</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services11SpaceCenter6Vessel12space_objectEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>The asteroid or comet data, or <code class="docutils literal notranslate"><span class="pre">NULL</span></code> if the vessel is not a space object.</p>
+</dd></dl>
+
+<dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services11SpaceCenter6Vessel10auto_pilotEv">
 <span id="_CPPv3N4krpc8services11SpaceCenter6Vessel10auto_pilotEv"></span><span id="_CPPv2N4krpc8services11SpaceCenter6Vessel10auto_pilotEv"></span><span id="krpc::services::SpaceCenter::Vessel::auto_pilot"></span><a class="reference internal" href="auto-pilot.html#_CPPv4N4krpc8services11SpaceCenter9AutoPilotE" title="krpc::services::SpaceCenter::AutoPilot"><span class="n"><span class="pre">AutoPilot</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">auto_pilot</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services11SpaceCenter6Vessel10auto_pilotEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>An <a class="reference internal" href="#_CPPv4N4krpc8services11SpaceCenter6Vessel10auto_pilotEv" title="krpc::services::SpaceCenter::Vessel::auto_pilot"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">Vessel::auto_pilot()</span></code></a> object, that can be used to perform
@@ -2075,6 +2449,9 @@ Throws an exception if the vessel is not the active vessel.</p>
 <dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Flight</p>
 </dd>
+<dt class="field-even">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-even"><p>May take more than one game update to complete.</p>
+</dd>
 </dl>
 </dd></dl>
 
@@ -2085,6 +2462,9 @@ Throws an exception if the vessel is not the active vessel.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Flight</p>
+</dd>
+<dt class="field-even">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-even"><p>May take more than one game update to complete.</p>
 </dd>
 </dl>
 <div class="admonition note">
@@ -2101,6 +2481,9 @@ Throws an exception if the vessel is not the active vessel.</p>
 <dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Flight</p>
 </dd>
+<dt class="field-even">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-even"><p>May take more than one game update to complete.</p>
+</dd>
 </dl>
 </dd></dl>
 
@@ -2112,6 +2495,9 @@ Throws an exception if the vessel is not the active vessel.</p>
 <dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Flight</p>
 </dd>
+<dt class="field-even">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-even"><p>May take more than one game update to complete.</p>
+</dd>
 </dl>
 </dd></dl>
 
@@ -2122,6 +2508,9 @@ Throws an exception if the vessel is not the active vessel.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Flight</p>
+</dd>
+<dt class="field-even">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-even"><p>May take more than one game update to complete.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -3301,6 +3690,9 @@ hatch, if there is one.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Flight</p>
+</dd>
+<dt class="field-even">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-even"><p>May take more than one game update to complete.</p>
 </dd>
 </dl>
 <div class="admonition note">

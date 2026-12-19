@@ -178,7 +178,7 @@ assembled and run.
 
       An RPC call.
 
-      :param krpc.schema.KRPC.ProcedureCall call: The procedure call.
+      :param krpc.call.Procedure call: The procedure call.
       :rtype: :class:`Expression`
    
 
@@ -193,7 +193,7 @@ assembled and run.
 
       An RPC call, with its arguments computed by expressions.
 
-      :param krpc.schema.KRPC.ProcedureCall call: The call template.
+      :param krpc.call.Procedure call: The call template.
       :param dict args: Expressions computing the call's arguments, by position.
       :rtype: :class:`Expression`
    
@@ -464,7 +464,24 @@ assembled and run.
 
       .. note::
 
-         A tuple or collection is cast element by element.
+         A tuple or collection is cast element by element, and each object in it to its own
+         class or a base class. A single object cast to a class derived from its class throws
+         an exception when the function runs, unless it is an object of that class or of a class
+         derived from it.
+
+   .. staticmethod:: is_instance(value, type)
+
+      Whether a value is an object of a class, or of a class derived from it.
+
+      :param Expression value: The value.
+      :param Type type: The class.
+      :rtype: :class:`Expression`
+   
+
+      .. note::
+
+         A null value is not. Throws an exception if the value is not an object, or if no object
+         of its class can be an object of the given class.
 
    .. staticmethod:: parameter(name, type)
 
@@ -548,6 +565,7 @@ assembled and run.
       :returns: A state variable.
       :rtype: :class:`Expression`
    
+      :Streamable: No
 
       .. note::
 
@@ -683,6 +701,33 @@ assembled and run.
 
       :rtype: :class:`Expression`
    
+
+   .. staticmethod:: wait_ticks(ticks)
+
+      A statement that waits for the given number of ticks.
+
+      :param Expression ticks: The number of ticks, an integer.
+      :rtype: :class:`Expression`
+   
+
+      .. note::
+
+         A paused update does not count. Throws an exception if the number of ticks is
+         negative.
+
+   .. staticmethod:: wait_until(condition, timeout_ticks)
+
+      A statement that waits until a condition holds.
+
+      :param Expression condition: The boolean condition, evaluated at once and then in each update. It cannot itself wait.
+      :param Expression timeout_ticks: The number of ticks to wait before failing, an integer, or 0 for no timeout.
+      :rtype: :class:`Expression`
+   
+
+      .. note::
+
+         The timeout is evaluated once, when the wait starts. Throws an exception if the
+         condition has not held within the timeout.
 
    .. staticmethod:: throw(service, name, message)
 
@@ -1873,7 +1918,7 @@ assembled and run.
       A sequence of bytes.
 
 
-   .. data:: class
+   .. data:: class_
 
       A class defined by a service.
 
@@ -1886,6 +1931,16 @@ assembled and run.
    .. data:: struct
 
       A structure defined by a service.
+
+
+   .. data:: event
+
+      An event.
+
+
+   .. data:: procedure_call
+
+      A call of a procedure.
 
 
    .. data:: tuple

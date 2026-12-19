@@ -1,0 +1,46 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: kerbalengineerredux
+   :no-index:
+
+Rendezvous
+==========
+
+
+.. go:type:: Rendezvous struct
+
+   Angles and times for a transfer to the vessel's target.
+
+   .. note::
+
+      When the vessel and target orbit different bodies, these are for the orbits of the bodies
+      that share a parent.
+
+
+   .. go:field:: PhaseAngle float64
+
+      The angle from the vessel to the target, around the vessel's orbit, in radians.
+
+   .. go:field:: InterceptAngle float64
+
+      The phase angle at which to start a Hohmann transfer to the target, in radians.
+
+   .. go:field:: TimeToInterceptAngle float64
+
+      The time until the phase angle equals the intercept angle, in seconds.
+
+   .. go:field:: AngleToAscendingNode float64
+
+      The angle to the ascending node with the target's orbit, in radians.
+
+   .. go:field:: AngleToDescendingNode float64
+
+      The angle to the descending node with the target's orbit, in radians.
+
+   .. go:field:: TimeToAscendingNode float64
+
+      The time until the ascending node with the target's orbit, in seconds.
+
+   .. go:field:: TimeToDescendingNode float64
+
+      The time until the descending node with the target's orbit, in seconds.

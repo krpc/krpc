@@ -168,8 +168,7 @@ Resources
        * **resource** -- The name of the resource to transfer.
        * **maxAmount** -- The maximum amount of resource to transfer.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -185,7 +184,7 @@ Resources
       :prop:`ResourceTransfer.Complete` becomes true.
 
 
-      :Game Scenes: All
+   
 
    .. function:: void Remove()
 
@@ -193,8 +192,7 @@ Resources
       transfer is canceled if it has not finished.
 
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -207,14 +205,14 @@ Resources
 
       The amount of the resource that has been transferred.
 
-      :Game Scenes: All
+   
 
    .. property:: bool Complete { get; }
 
       Whether the transfer has completed. Also becomes true if the transfer is
       canceled by calling :meth:`ResourceTransfer.Cancel`.
 
-      :Game Scenes: All
+   
 
 
 

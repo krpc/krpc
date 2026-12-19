@@ -31,6 +31,13 @@ Service
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         Throws an exception if the vessel is not ready to move, or does not come off rails,
+         within a minute.
+
    .. function:: void SetOrbit(SpaceCenter.CelestialBody body, double semiMajorAxis, double eccentricity, double inclination, double longitudeOfAscendingNode, double argumentOfPeriapsis, double meanAnomalyAtEpoch, double epoch)
 
       Move the active vessel onto the orbit with the given orbital elements. The angles use
@@ -49,6 +56,13 @@ Service
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         Throws an exception if the vessel is not ready to move, or does not come off rails,
+         within a minute.
+
    .. function:: void SetLanded(SpaceCenter.CelestialBody body, double latitude, double longitude, double altitude = 0.0)
 
       Place the active vessel on the surface of a body at the given latitude and longitude,
@@ -62,6 +76,8 @@ Service
        * **altitude** -- Height above the terrain to settle at, in meters. Defaults to 0, resting on the surface.
 
       :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
 
    .. function:: void SetFlight(SpaceCenter.CelestialBody body, double latitude, double longitude, double altitude, double speed, double heading, double pitch = 0.0, double roll = 0.0, double angleOfAttack = 0.0)
 
@@ -84,11 +100,13 @@ Service
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
          The pitch, heading and roll match those reported by the vessel's
          :type:`SpaceCenter.Flight`.
+         Throws an exception if the vessel does not come off rails within a minute of the move.
 
    .. function:: void SetPosition(System.Tuple<double,double,double> position, SpaceCenter.ReferenceFrame referenceFrame = null)
 
@@ -102,11 +120,13 @@ Service
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
          This is the inverse of :meth:`SpaceCenter.Vessel.Position` in the same
          reference frame.
+         Throws an exception if the vessel does not come off rails within a minute of the move.
 
    .. function:: void SetVelocity(System.Tuple<double,double,double> velocity, SpaceCenter.ReferenceFrame referenceFrame = null)
 
@@ -121,11 +141,13 @@ Service
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
          This is the inverse of :meth:`SpaceCenter.Vessel.Velocity` in the same
          reference frame.
+         Throws an exception if the vessel does not come off rails within a minute of the move.
 
    .. function:: void SetPitchHeadingRoll(double pitch, double heading, double roll, SpaceCenter.ReferenceFrame referenceFrame = null, SpaceCenter.Vessel vessel = null)
 
@@ -258,100 +280,100 @@ Service
 
       Whether engines and RCS thrusters draw no propellant.
 
-      :Game Scenes: All
+   
 
    .. property:: bool InfiniteElectricity { get; set; }
 
       Whether parts draw no electric charge.
 
-      :Game Scenes: All
+   
 
    .. property:: bool NoCrashDamage { get; set; }
 
       Whether parts survive collisions that would otherwise destroy them.
 
-      :Game Scenes: All
+   
 
    .. property:: bool UnbreakableJoints { get; set; }
 
       Whether the joints between parts are rigid and cannot break.
 
-      :Game Scenes: All
+   
 
    .. property:: bool IgnoreMaxTemperature { get; set; }
 
       Whether parts survive temperatures above their maximum, instead of exploding.
 
-      :Game Scenes: All
+   
 
    .. property:: bool AllowPartClipping { get; set; }
 
       Whether parts may be placed so that they intersect one another in the editor.
 
-      :Game Scenes: All
+   
 
    .. property:: bool NonStrictAttachmentOrientation { get; set; }
 
       Whether parts may be attached in any orientation, rather than only the ones their
       attachment nodes allow.
 
-      :Game Scenes: All
+   
 
    .. property:: bool IgnoreKerbalInventoryLimits { get; set; }
 
       Whether a kerbal's inventory may hold more than its slot and mass limits allow.
 
-      :Game Scenes: All
+   
 
    .. property:: bool IgnoreEVAConstructionMassLimit { get; set; }
 
       Whether EVA construction may move parts heavier than a kerbal can normally carry.
 
-      :Game Scenes: All
+   
 
    .. property:: bool IgnoreAgencyMindsetOnContracts { get; set; }
 
       Whether contracts are offered regardless of the agency mindset that normally
       restricts which ones appear.
 
-      :Game Scenes: All
+   
 
    .. property:: bool PauseOnVesselUnpack { get; set; }
 
       Whether the game pauses whenever a vessel comes off rails.
 
-      :Game Scenes: All
+   
 
    .. property:: bool BiomesVisible { get; set; }
 
       Whether biome boundaries are drawn on the surface of bodies.
 
-      :Game Scenes: All
+   
 
    .. property:: double GravityMultiplier { get; set; }
 
       Multiplier applied to the force of gravity on every vessel. 1 is normal gravity,
       0 is weightlessness.
 
-      :Game Scenes: All
+   
 
    .. property:: double Funds { get; set; }
 
       The number of funds the player has. Only available in career mode.
 
-      :Game Scenes: All
+   
 
    .. property:: float Science { get; set; }
 
       The amount of science the player has. Only available in career and science mode.
 
-      :Game Scenes: All
+   
 
    .. property:: float Reputation { get; set; }
 
       The player's reputation. Only available in career mode.
 
-      :Game Scenes: All
+   
 
    .. function:: void UnlockTechnologyTree()
 
@@ -359,7 +381,7 @@ Service
       Only available in career and science mode.
 
 
-      :Game Scenes: All
+   
 
    .. function:: void UpgradeFacilities()
 
@@ -367,11 +389,67 @@ Service
       Only available in career mode.
 
 
-      :Game Scenes: All
+   
 
    .. function:: void MaxKerbalExperience()
 
       Raise every kerbal in the roster to the highest experience level.
 
 
-      :Game Scenes: All
+   
+
+   .. function:: SpaceCenter.Vessel SpawnAsteroid(SpaceCenter.CelestialBody body, double semiMajorAxis, double eccentricity, double inclination, double longitudeOfAscendingNode, double argumentOfPeriapsis, double meanAnomalyAtEpoch, double epoch, SpaceCenter.SpaceObjectSizeClass sizeClass)
+
+      Spawn an asteroid on the orbit with the given orbital elements.
+
+      :parameters:
+
+       * **body** -- Body to orbit.
+       * **semiMajorAxis** -- Semi-major axis of the orbit, in meters.
+       * **eccentricity** -- Eccentricity of the orbit.
+       * **inclination** -- Inclination of the orbit, in radians.
+       * **longitudeOfAscendingNode** -- Longitude of the ascending node, in radians.
+       * **argumentOfPeriapsis** -- Argument of periapsis, in radians.
+       * **meanAnomalyAtEpoch** -- Mean anomaly at epoch, in radians.
+       * **epoch** -- Universal time of the epoch, in seconds.
+       * **sizeClass** -- Size class of the asteroid.
+
+      :returns: The asteroid.
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         The angles use the same units and conventions as
+         :type:`SpaceCenter.Orbit`. The asteroid is untracked, as one the
+         game spawns, and is lost once its signal fades.
+
+   .. function:: SpaceCenter.Vessel SpawnComet(SpaceCenter.CelestialBody body, double semiMajorAxis, double eccentricity, double inclination, double longitudeOfAscendingNode, double argumentOfPeriapsis, double meanAnomalyAtEpoch, double epoch, SpaceCenter.SpaceObjectSizeClass sizeClass, string cometType)
+
+      Spawn a comet on the orbit with the given orbital elements.
+
+      :parameters:
+
+       * **body** -- Body to orbit.
+       * **semiMajorAxis** -- Semi-major axis of the orbit, in meters.
+       * **eccentricity** -- Eccentricity of the orbit.
+       * **inclination** -- Inclination of the orbit, in radians.
+       * **longitudeOfAscendingNode** -- Longitude of the ascending node, in radians.
+       * **argumentOfPeriapsis** -- Argument of periapsis, in radians.
+       * **meanAnomalyAtEpoch** -- Mean anomaly at epoch, in radians.
+       * **epoch** -- Universal time of the epoch, in seconds.
+       * **sizeClass** -- Size class of the comet.
+       * **cometType** -- The comet's orbit type, in stock ``"short"``, ``"intermediate"``, ``"long"`` or ``"interstellar"``.
+
+      :returns: The comet.
+      :Game Scenes: Space Center, Flight, Tracking Station
+
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         The angles use the same units and conventions as
+         :type:`SpaceCenter.Orbit`. The comet is untracked, as one the game
+         spawns, and is lost once its signal fades.
+         Throws an exception if the game has no comet orbit type with the given name.

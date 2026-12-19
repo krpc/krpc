@@ -17,36 +17,15 @@ Toggle
       :class:`ToggleGroup` and they become radio buttons, as only one toggle in a
       group can be checked at a time.
 
-   .. function:: RectTransform rect_transform()
+   | Base class: :class:`InputControl`
 
-      The rect transform for the UI object.
+   .. container:: inherited-members
 
-   
+      .. rubric:: Inherited Members
 
-   .. function:: LayoutElement layout_element()
-
-      How much space the UI object asks a layout for.
-
-   
-
-      .. note::
-
-         Only has an effect when the object is in a panel that has a layout. A canvas is
-         not inside a layout and does not have one.
-
-   .. function:: bool visible()
-   .. function:: void set_visible(bool value)
-
-      Whether the UI object is visible.
-
-   
-
-      .. note::
-
-         This is the object's own setting, which is what it was last set to. An object is
-         only drawn when everything it is inside is visible as well, so an interface can
-         be built with its parts visible, inside a panel that is not, and shown all at
-         once by making that panel visible.
+      * From :class:`InputControl`: :func:`changed <InputControl::changed>`, :func:`set_changed <InputControl::set_changed>`
+      * From :class:`Control`: :func:`interactable <Control::interactable>`, :func:`set_interactable <Control::set_interactable>`, :func:`color <Control::color>`, :func:`set_color <Control::set_color>`, :func:`tooltip <Control::tooltip>`, :func:`set_tooltip <Control::set_tooltip>`
+      * From :class:`Object`: :func:`rect_transform <Object::rect_transform>`, :func:`layout_element <Object::layout_element>`, :func:`visible <Object::visible>`, :func:`set_visible <Object::set_visible>`, :func:`remove <Object::remove>`
 
    .. function:: Text text()
 
@@ -78,57 +57,3 @@ Toggle
          Only one toggle in a group can be checked at a time, so a group turns a set of
          toggles into radio buttons. A group does not have to contain the toggles, so
          they can be grouped independently of how they are laid out.
-
-   .. function:: bool changed()
-   .. function:: void set_changed(bool value)
-
-      Whether the toggle has been changed.
-
-   
-
-      .. note::
-
-         This property is set to true when the user changes the toggle, and not when a
-         client checks or unchecks it.
-         A client script should reset the property to false in order to detect subsequent changes.
-
-   .. function:: bool interactable()
-   .. function:: void set_interactable(bool value)
-
-      Whether the control responds to the user.
-
-   
-
-      .. note::
-
-         A control that is not interactable is drawn grayed out and ignores the user,
-         but is still visible. Set its visibility to false to hide it instead.
-
-   .. function:: StdLib::ColorRGBA color()
-   .. function:: void set_color(StdLib::ColorRGBA value)
-
-      The color the control is tinted with. White, the default, leaves the control drawn
-      as the skin has it.
-
-   
-
-      .. note::
-
-         The tint multiplies the sprite the control is drawn with, in every state, so
-         a control can show a state of its own, an engaged autopilot for instance, by
-         color. It is applied to the part of the control that responds to the user:
-         the body of a button, dropdown or input field, the box of a toggle, and the
-         handle of a slider. A control's label is tinted through the color of its
-         text.
-
-   .. function:: std::string tooltip()
-   .. function:: void set_tooltip(std::string value)
-
-      A short piece of text shown beside the pointer while it rests on the
-      control. Empty, the default, shows nothing.
-
-   
-
-   .. function:: void remove()
-
-      Remove the UI object.

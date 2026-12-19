@@ -1,0 +1,135 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::mech_jeb
+
+LandingGuidance
+===============
+
+
+.. rust:struct:: LandingGuidance
+
+   The Landing Guidance window, which lands at a target or wherever the vessel comes down.
+
+   | Base class: :rust:struct:`~krpc::mech_jeb::ComputerModule`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::mech_jeb::ComputerModule`: :rust:fn:`enabled <krpc::mech_jeb::ComputerModule::enabled>`, :rust:fn:`set_enabled <krpc::mech_jeb::ComputerModule::set_enabled>`
+
+   .. rust:fn:: status(&self) -> krpc::Result<String>
+
+      The status of the autopilot.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: deploy_chutes(&self) -> krpc::Result<bool>
+              set_deploy_chutes(&self, value: bool) -> krpc::Result<()>
+
+      Whether the autopilot deploys the parachutes.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: deploy_gears(&self) -> krpc::Result<bool>
+              set_deploy_gears(&self, value: bool) -> krpc::Result<()>
+
+      Whether the autopilot deploys the landing gear.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: land_at_target(&self) -> krpc::Result<()>
+
+      Land at the target. See :rust:fn:`~krpc::mech_jeb::LandingGuidance::set_target`.
+      Throws an exception if there is no target, or the vessel is landed or splashed down.
+
+      :Game Scenes: Flight
+
+   .. rust:fn:: land_somewhere(&self) -> krpc::Result<()>
+
+      Land wherever the vessel comes down. Throws an exception if the vessel is landed or
+      splashed down.
+
+      :Game Scenes: Flight
+
+   .. rust:fn:: limit_chutes_stage(&self) -> krpc::Result<i32>
+              set_limit_chutes_stage(&self, value: i32) -> krpc::Result<()>
+
+      The last stage in which the autopilot deploys the parachutes.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: limit_gears_stage(&self) -> krpc::Result<i32>
+              set_limit_gears_stage(&self, value: i32) -> krpc::Result<()>
+
+      The last stage in which the autopilot deploys the landing gear.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: rcs_adjustment(&self) -> krpc::Result<bool>
+              set_rcs_adjustment(&self, value: bool) -> krpc::Result<()>
+
+      Whether the autopilot corrects its course with RCS.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: abort_autoland(&self) -> krpc::Result<()>
+
+      Stop the landing.
+
+      :Game Scenes: Flight
+
+   .. rust:fn:: touchdown_speed(&self) -> krpc::Result<f64>
+              set_touchdown_speed(&self, value: f64) -> krpc::Result<()>
+
+      The speed at touchdown, in :math:`\mathrm{m/s}`.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: get_target_position(&self) -> krpc::Result<[f64; 3]>
+
+      The world space position of the landing target. Throws an exception if there is no
+      landing target.
+
+      :Game Scenes: Flight
+
+   .. rust:fn:: get_target_string(&self) -> krpc::Result<String>
+
+      The landing target as text.
+
+      :Game Scenes: Flight
+
+   .. rust:fn:: pick_target_on_map(&self) -> krpc::Result<()>
+
+      Let the player pick the landing target on the map.
+
+      :Game Scenes: Flight
+
+   .. rust:fn:: set_target(&self, body: &krpc::space_center::CelestialBody, latitude: f64, longitude: f64) -> krpc::Result<()>
+
+      Set the landing target to a position on the surface of a body.
+
+      :param body: The body.
+      :param latitude: The latitude, in degrees.
+      :param longitude: The longitude, in degrees.
+      :Game Scenes: Flight
+
+   .. rust:fn:: autowarp(&self) -> krpc::Result<bool>
+              set_autowarp(&self, value: bool) -> krpc::Result<()>
+
+      Whether to warp time during the landing.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The same setting as :rust:fn:`~krpc::mech_jeb::ManeuverPlanner::autowarp`.

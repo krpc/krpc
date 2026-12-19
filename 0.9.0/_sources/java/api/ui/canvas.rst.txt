@@ -1,0 +1,20 @@
+.. default-domain:: java
+.. highlight:: java
+.. package:: krpc.client.services.UI
+
+Canvas
+======
+
+
+.. type:: public class Canvas
+
+   A canvas for user interface elements. See :meth:`UI.getStockCanvas()` and :meth:`UI.addCanvas()`.
+
+   | Base class: :type:`Container`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :type:`Container`: :meth:`addPanel <Container.addPanel(boolean)>`, :meth:`addText <Container.addText(String, boolean)>`, :meth:`addInputField <Container.addInputField(boolean)>`, :meth:`addButton <Container.addButton(String, boolean)>`, :meth:`addToggle <Container.addToggle(String, boolean)>`, :meth:`addToggleGroup <Container.addToggleGroup()>`, :meth:`addSlider <Container.addSlider(boolean, boolean)>`, :meth:`addDropdown <Container.addDropdown(boolean)>`, :meth:`addImage <Container.addImage(boolean)>`, :meth:`addScrollView <Container.addScrollView(boolean)>`
+      * From :type:`Object`: :meth:`getRectTransform <Object.getRectTransform()>`, :meth:`getLayoutElement <Object.getLayoutElement()>`, :meth:`getVisible <Object.getVisible()>`, :meth:`setVisible <Object.setVisible(boolean)>`, :meth:`remove <Object.remove()>`

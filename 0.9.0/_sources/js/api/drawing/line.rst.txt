@@ -1,0 +1,40 @@
+.. default-domain:: js
+.. highlight:: js
+.. module:: Drawing
+   :no-index:
+
+Line
+====
+
+
+.. class:: Line
+
+   A line. Created using :func:`Drawing.addLine`.
+
+   | Base class: :class:`Drawing.FramedPath`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Drawing.FramedPath`: :meth:`getReferenceFrame <Drawing.FramedPath.getReferenceFrame>`, :meth:`setReferenceFrame <Drawing.FramedPath.setReferenceFrame>`
+      * From :class:`Drawing.Path`: :meth:`getColors <Drawing.Path.getColors>`, :meth:`setColors <Drawing.Path.setColors>`, :meth:`getThickness <Drawing.Path.getThickness>`, :meth:`setThickness <Drawing.Path.setThickness>`, :meth:`getStartArrow <Drawing.Path.getStartArrow>`, :meth:`setStartArrow <Drawing.Path.setStartArrow>`, :meth:`getEndArrow <Drawing.Path.getEndArrow>`, :meth:`setEndArrow <Drawing.Path.setEndArrow>`, :meth:`getArrowSize <Drawing.Path.getArrowSize>`, :meth:`setArrowSize <Drawing.Path.setArrowSize>`, :meth:`getDashed <Drawing.Path.getDashed>`, :meth:`setDashed <Drawing.Path.setDashed>`, :meth:`getLabel <Drawing.Path.getLabel>`, :meth:`setLabel <Drawing.Path.setLabel>`
+      * From :class:`Drawing.Drawable`: :meth:`getVisible <Drawing.Drawable.getVisible>`, :meth:`setVisible <Drawing.Drawable.setVisible>`, :meth:`getColor <Drawing.Drawable.getColor>`, :meth:`setColor <Drawing.Drawable.setColor>`, :meth:`getMaterial <Drawing.Drawable.getMaterial>`, :meth:`setMaterial <Drawing.Drawable.setMaterial>`, :meth:`remove <Drawing.Drawable.remove>`
+
+   .. method:: getStart()
+               setStart(value)
+
+      Start position of the line.
+
+      :Property: Can be read or written
+      :rtype: ``[number, number, number]``
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. method:: getEnd()
+               setEnd(value)
+
+      End position of the line.
+
+      :Property: Can be read or written
+      :rtype: ``[number, number, number]``
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph

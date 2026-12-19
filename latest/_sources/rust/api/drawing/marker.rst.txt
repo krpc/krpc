@@ -1,0 +1,37 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::drawing
+
+Marker
+======
+
+
+.. rust:struct:: Marker
+
+   The base class of map markers and navball markers.
+
+   | Base class: :rust:struct:`~krpc::drawing::Drawable`
+   | Derived classes: :rust:struct:`~krpc::drawing::MapMarker`, :rust:struct:`~krpc::drawing::NavballMarker`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::drawing::Drawable`: :rust:fn:`visible <krpc::drawing::Drawable::visible>`, :rust:fn:`set_visible <krpc::drawing::Drawable::set_visible>`, :rust:fn:`color <krpc::drawing::Drawable::color>`, :rust:fn:`set_color <krpc::drawing::Drawable::set_color>`, :rust:fn:`material <krpc::drawing::Drawable::material>`, :rust:fn:`set_material <krpc::drawing::Drawable::set_material>`, :rust:fn:`remove <krpc::drawing::Drawable::remove>`
+
+   .. rust:fn:: reference_frame(&self) -> krpc::Result<krpc::space_center::ReferenceFrame>
+              set_reference_frame(&self, value: &krpc::space_center::ReferenceFrame) -> krpc::Result<()>
+
+      The reference frame that the position or direction of the marker is in.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. rust:fn:: image(&self) -> krpc::Result<Option<Image>>
+              set_image(&self, value: Option<&Image>) -> krpc::Result<()>
+
+      The image that the marker is drawn with in place of its icon, or null to draw the
+      icon.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph

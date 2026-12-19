@@ -615,37 +615,6 @@ Orbit
       :rtype: ``number``
    
 
-   .. method:: getOrbitalSpeed()
-
-      .. warning:: Deprecated. Use :meth:`SpaceCenter.Orbit.getSpeed` instead.
-
-      The current orbital speed in :math:`\mathrm{m/s}`.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``number``
-   
-
-   .. method:: orbitalSpeedAt(ut)
-
-      .. warning:: Deprecated. Use :meth:`SpaceCenter.Orbit.speedAt` instead.
-
-      The orbital speed at the given time, in :math:`\mathrm{m/s}`.
-
-      :param ut: The universal time to measure the speed at.
-      :type ut: ``number``
-      :rtype: ``number``
-   
-
-   .. method:: getOrbitalEnergy()
-
-      .. warning:: Deprecated. Use :meth:`SpaceCenter.Orbit.getSpecificEnergy` instead.
-
-      The specific orbital energy of the orbit, in :math:`\mathrm{J/kg}`.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``number``
-   
-
    .. function:: referencePlaneNormal(referenceFrame)
 
       The direction that is normal to the orbits reference plane,

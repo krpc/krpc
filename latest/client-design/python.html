@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Python Client Design &#8212; kRPC v0.8.0 documentation</title>
+    <title>Python Client Design &#8212; kRPC v0.9.0 documentation</title>
   
   
   
@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/lua.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=ba67256c" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7abfd983" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=486e5634"></script>
+    <script src="../_static/documentation_options.js?v=39bb1c6d"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
@@ -48,14 +48,14 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://krpc.github.io/krpc/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.8.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.9.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../_static/external-links.js?v=e8892020"></script>
     <script src="../_static/build-info.js?v=19ceb065"></script>
-    <link rel="canonical" href="https://krpc.github.io/krpc/0.8.0/client-design/python.html" />
+    <link rel="canonical" href="https://krpc.github.io/krpc/0.9.0/client-design/python.html" />
     <link rel="icon" href="../_static/logo-mark.svg"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.8.0" />
+  <meta name="docsearch:version" content="0.9.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -485,6 +485,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../extending/clientgen.html">Generating Service Code for Static Clients</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../extending/docgen.html">API Reference Pages</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../extending/testing.html">In-Game Tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/transports.html">Transports</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../communication-protocols.html">Communication Protocols</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -504,6 +505,8 @@
 <li class="toctree-l2"><a class="reference internal" href="java.html">Java Client Design</a></li>
 <li class="toctree-l2"><a class="reference internal" href="lua.html">Lua Client Design</a></li>
 <li class="toctree-l2"><a class="reference internal" href="js.html">JavaScript Client Design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="go.html">Go Client Design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rust.html">Rust Client Design</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../client-spec.html">Client Specification</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -600,8 +603,11 @@ the <a class="reference internal" href="../python.html"><span class="doc">Python
 <section id="services-and-declarations">
 <h2>Services and Declarations<a class="headerlink" href="#services-and-declarations" title="Link to this heading">#</a></h2>
 <p>Every service is built at connect from <code class="docutils literal notranslate"><span class="pre">GetServices</span></code>, by <code class="docutils literal notranslate"><span class="pre">create_service</span></code>. The client then has
-the members of the server it connects to, including those another mod adds to a shipped class.
-Each client has its own classes, in its <code class="docutils literal notranslate"><span class="pre">Types</span></code>, so a static method is a closure over its client.</p>
+the members of the server it connects to, including those another mod adds to a shipped class. It
+takes each method, static method and property from its group in the <code class="docutils literal notranslate"><span class="pre">Services</span></code> message. One walk
+of each service’s groups lists its members, and the deprecation pass, the class hierarchy and the
+builders read that list. Each client has its own classes, in its <code class="docutils literal notranslate"><span class="pre">Types</span></code>, so a static method is a
+closure over its client.</p>
 <ul class="simple">
 <li><p>A connect registers the types of every service, then builds the services. The types come first as
 a procedure can use a type from any service. A parameter’s default value can also be an
@@ -631,6 +637,8 @@ catches a server error.</p></li>
 <li><p>A built class does not derive from its declaration, which would show members a server lacks.
 <code class="docutils literal notranslate"><span class="pre">DeclaredClass</span></code>, the metaclass of a declaration, compares the service and class names for
 <code class="docutils literal notranslate"><span class="pre">isinstance</span></code> and <code class="docutils literal notranslate"><span class="pre">issubclass</span></code>.</p></li>
+<li><p>A class, generated or built, derives from its base class. The client builds each base before
+the classes derived from it, whatever service holds it.</p></li>
 <li><p>Python has no declaration merging, so a module cannot add its service to <code class="docutils literal notranslate"><span class="pre">Connection</span></code>. It
 declares <code class="docutils literal notranslate"><span class="pre">&lt;Service&gt;Connection</span></code>, a subclass of <code class="docutils literal notranslate"><span class="pre">Connection</span></code> with the service as an attribute. A
 program combines them, and <code class="docutils literal notranslate"><span class="pre">connect[T]</span></code> builds the connection as <code class="docutils literal notranslate"><span class="pre">T</span></code>.
@@ -646,6 +654,28 @@ type checks with no connection type. It imports <code class="docutils literal no
 <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">krpc</span></code> free of generated modules.</p></li>
 </ul>
 </section>
+<section id="call-forms">
+<h2>Call Forms<a class="headerlink" href="#call-forms" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">add_stream</span></code> and <code class="docutils literal notranslate"><span class="pre">get_call</span></code> take a lambda or a <code class="docutils literal notranslate"><span class="pre">def</span></code> that is one remote procedure call, and
+send it as that call, with nothing compiled. <code class="docutils literal notranslate"><span class="pre">krpc/callforms.py</span></code> recognizes three shapes:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">lambda:</span> <span class="pre">flight.mean_altitude</span></code>, a property read from a captured name. The name can be followed
+by attributes the client holds, such as a service of a captured connection.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">lambda:</span> <span class="pre">vessel.position(frame)</span></code>, a method call whose arguments are names, constants and
+attributes the client holds, such as an enumeration value.</p></li>
+<li><p>A <code class="docutils literal notranslate"><span class="pre">def</span></code> whose body is one assignment to a property, which is the setter. Its one parameter, if
+it has one, is the value, passed after the <code class="docutils literal notranslate"><span class="pre">def</span></code>.</p></li>
+</ul>
+<p>The <code class="docutils literal notranslate"><span class="pre">getattr</span></code> form was the only way to name a property, and reads oddly. A lambda compiled into
+a server side function cost a round trip per node and an interpreter on each update, and shared no
+stream with an identical call. Recognizing the lambda gives it the cost of the <code class="docutils literal notranslate"><span class="pre">getattr</span></code> form.
+Captured names are read once, when the call is built, as a compiled function reads them.</p>
+<p>Any other function stays a compiled function. <code class="docutils literal notranslate"><span class="pre">lambda:</span> <span class="pre">vessel.flight().mean_altitude</span></code> makes two
+calls, so it keeps running <code class="docutils literal notranslate"><span class="pre">flight()</span></code> on each update. Remote properties and methods are
+descriptors, and the recognizer reads only attributes that are not, so recognizing a function
+never makes a remote procedure call. The
+recognized shape is cached per code object, as finding it parses the function’s source file.</p>
+</section>
 <section id="server-side-functions">
 <h2>Server Side Functions<a class="headerlink" href="#server-side-functions" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">compile</span></code>, <code class="docutils literal notranslate"><span class="pre">run</span></code>, <code class="docutils literal notranslate"><span class="pre">add_stream</span></code> and <code class="docutils literal notranslate"><span class="pre">add_event</span></code> take a Python function.
@@ -653,6 +683,17 @@ type checks with no connection type. It imports <code class="docutils literal no
 <code class="docutils literal notranslate"><span class="pre">inspect</span></code> and <code class="docutils literal notranslate"><span class="pre">ast</span></code>, into a <code class="docutils literal notranslate"><span class="pre">KRPC.Expression</span></code>.</p>
 <p>A function passed directly to <code class="docutils literal notranslate"><span class="pre">run</span></code> or <code class="docutils literal notranslate"><span class="pre">add_stream</span></code> compiles on every call, as a cached function
 would keep the values it first captured.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">isinstance</span></code> narrows a name in the regions a type checker narrows it in most often: branches,
+conditional expressions and the operands of <code class="docutils literal notranslate"><span class="pre">and</span></code> and <code class="docutils literal notranslate"><span class="pre">or</span></code>. A class pattern narrows the
+subject in its case. It takes no sub-patterns, as a service class has no <code class="docutils literal notranslate"><span class="pre">__match_args__</span></code>
+and a keyword pattern would read a property in each case it tests. A narrowed read is a checked
+<code class="docutils literal notranslate"><span class="pre">Cast</span></code>. The compiler finds the regions from the syntax tree without following the flow of
+values. So a name the test or the region assigns is not narrowed, and neither is an early exit.</p></li>
+<li><p>A local function compiles at its definition, or at its first call when it reads a variable
+assigned after it. Either way its body takes the narrowing around its definition, as the region
+cannot assign the name, and never the narrowing at a call.</p></li>
+</ul>
 </section>
 <section id="deprecated-members">
 <h2>Deprecated Members<a class="headerlink" href="#deprecated-members" title="Link to this heading">#</a></h2>
@@ -664,6 +705,9 @@ member or the <code class="docutils literal notranslate"><span class="pre">named
 so a value from the server gives no warning. A generated module sets these on its own classes.</p></li>
 <li><p>A deprecated class, enumeration, structure or exception is a descriptor on the service class, in
 place of the type.</p></li>
+<li><p>A member a deprecated class inherits is a descriptor on that class. Read through that class, it
+gives the member wrapped to warn. Read through a class below it, it gives the member the
+deprecated class inherits, so a call, a <code class="docutils literal notranslate"><span class="pre">get_call</span></code> and a call template warn alike.</p></li>
 </ul>
 <p>A read is the use that warns for a structure field, as the decoder and a program build a structure
 through one constructor.</p>
@@ -766,7 +810,10 @@ The function compiler finds the server exception from the class, so each keeps i
 <td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>Member names</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">snake_case</span></code>, with <code class="docutils literal notranslate"><span class="pre">_</span></code> appended to a Python keyword</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">snake_case</span></code>, with <code class="docutils literal notranslate"><span class="pre">_</span></code> appended to a Python keyword, a parameter named <code class="docutils literal notranslate"><span class="pre">self</span></code> or
+<code class="docutils literal notranslate"><span class="pre">cls</span></code>, an enumeration value named <code class="docutils literal notranslate"><span class="pre">mro</span></code> and a service named as a member of the
+connection, as in <code class="docutils literal notranslate"><span class="pre">conn.close_</span></code>. A type named as a keyword or as the module’s
+<code class="docutils literal notranslate"><span class="pre">&lt;Service&gt;Connection</span></code> takes one too, as in <code class="docutils literal notranslate"><span class="pre">None_</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Waiting</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">threading.Condition</span></code>, held by the caller of <code class="docutils literal notranslate"><span class="pre">wait</span></code></p></td>
@@ -831,6 +878,7 @@ The function compiler finds the server exception from the class, so each keeps i
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#services-and-declarations">Services and Declarations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#call-forms">Call Forms</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#server-side-functions">Server Side Functions</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deprecated-members">Deprecated Members</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ownership">Ownership</a><ul class="nav section-nav flex-column">

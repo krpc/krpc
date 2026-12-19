@@ -4,8 +4,8 @@ Wrapping Another Mod
 ====================
 
 A service that wraps another mod binds to it by name as the game starts, and so runs whether or not
-the mod is installed. A subclass of ``KRPC.Utils.ModAPI`` holds the binding, and
-:cs:attr:`RequiresMod` names it on the service:
+the mod is installed. A subclass of ``KRPC.Mods.ModAPI`` holds the binding, and
+:cs:attr:`KRPCRequiresMod` names it on the service:
 
 .. literalinclude:: /scripts/extending/other-mods/WindService.lib.cs
    :language: csharp
@@ -31,7 +31,7 @@ log, and the kRPC Problems window names it.
 ``NotReady`` gives the reason the mod cannot serve a call yet, such as before it creates its
 instance in a scene, or null once it can. Each call checks it once the integration is available.
 
-.. cs:attribute:: RequiresMod (params System.Type[] Types)
+.. cs:attribute:: KRPCRequiresMod (params System.Type[] Types)
 
    The ``ModAPI`` types a service, class, method or property needs, which must all be
    available. A call fails while a mod it needs is not installed, its integration failed to load
@@ -41,12 +41,16 @@ instance in a scene, or null once it can. Each call checks it once the integrati
    Several attributes on one member mean any one of them will do, for a member that works with
    either of two mods.
 
-   A class inherits the attributes of its service, and a method or property those of its class.
-   The nearest attributes apply. An extension member takes them from the member, then from the
-   class that declares it, then from the class it extends.
+   The nearest attributes apply, as :ref:`service-api-availability` describes. On a property
+   they apply to both accessors, and on one accessor to that accessor alone, as
+   :ref:`service-api-property-accessors` describes. The service definitions report the mods each
+   procedure needs, and the API reference lists them.
 
    A static property of the service named ``Available`` is exempt, as it reports whether the mod
    can be used. Give it ``GameScene = GameScene.All`` to report this in every game scene.
+
+   .. note::
+      The former name of this attribute, ``RequiresMod``, still works and is deprecated.
 
 A member with a fallback for when the mod is missing calls ``ModAPI.Get<WindAPI> ().CheckInstalled
 ()`` in place of the attribute. It returns false when the mod is not installed, and throws when the

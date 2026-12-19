@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>C# Client Design &#8212; kRPC v0.8.0 documentation</title>
+    <title>C# Client Design &#8212; kRPC v0.9.0 documentation</title>
   
   
   
@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/lua.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=ba67256c" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7abfd983" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=486e5634"></script>
+    <script src="../_static/documentation_options.js?v=39bb1c6d"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
@@ -48,14 +48,14 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://krpc.github.io/krpc/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.8.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.9.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../_static/external-links.js?v=e8892020"></script>
     <script src="../_static/build-info.js?v=19ceb065"></script>
-    <link rel="canonical" href="https://krpc.github.io/krpc/0.8.0/client-design/csharp.html" />
+    <link rel="canonical" href="https://krpc.github.io/krpc/0.9.0/client-design/csharp.html" />
     <link rel="icon" href="../_static/logo-mark.svg"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.8.0" />
+  <meta name="docsearch:version" content="0.9.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -485,6 +485,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../extending/clientgen.html">Generating Service Code for Static Clients</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../extending/docgen.html">API Reference Pages</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../extending/testing.html">In-Game Tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extending/transports.html">Transports</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../communication-protocols.html">Communication Protocols</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -504,6 +505,8 @@
 <li class="toctree-l2"><a class="reference internal" href="java.html">Java Client Design</a></li>
 <li class="toctree-l2"><a class="reference internal" href="lua.html">Lua Client Design</a></li>
 <li class="toctree-l2"><a class="reference internal" href="js.html">JavaScript Client Design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="go.html">Go Client Design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rust.html">Rust Client Design</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../client-spec.html">Client Specification</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -606,11 +609,28 @@ passes the local socket tests on .NET 10, so the client has no separate <code cl
 The tests run on .NET 10, and none run on .NET Framework or Mono.</p>
 <ul class="simple">
 <li><p>A service is an extension method of <code class="docutils literal notranslate"><span class="pre">IConnection</span></code>. Stubs use only that interface.</p></li>
+<li><p>A service named as a member of <code class="docutils literal notranslate"><span class="pre">Connection</span></code> that takes no arguments, such as <code class="docutils literal notranslate"><span class="pre">Dispose</span></code>,
+takes a trailing <code class="docutils literal notranslate"><span class="pre">_</span></code>, as <code class="docutils literal notranslate"><span class="pre">conn.Dispose_</span> <span class="pre">()</span></code>. So does a type named as a class the stubs
+declare beside it, such as <code class="docutils literal notranslate"><span class="pre">Service</span></code>. <code class="docutils literal notranslate"><span class="pre">FunctionCompiler</span></code> maps an escaped name back to the
+server’s.</p></li>
 <li><p>Constructing a service registers its exception types on that connection. <code class="docutils literal notranslate"><span class="pre">Connection</span></code> registers
 the <code class="docutils literal notranslate"><span class="pre">KRPC</span></code> ones itself. Types with a <code class="docutils literal notranslate"><span class="pre">System</span></code> equivalent are a table in <code class="docutils literal notranslate"><span class="pre">GetException</span></code>,
 which adds no public member to <code class="docutils literal notranslate"><span class="pre">IConnection</span></code>. The argument exceptions also take their arguments
 in different orders.</p></li>
 </ul>
+</section>
+<section id="class-hierarchies">
+<h2>Class Hierarchies<a class="headerlink" href="#class-hierarchies" title="Link to this heading">#</a></h2>
+<p>A generated class derives from its base class. A class with static methods declares its <code class="docutils literal notranslate"><span class="pre">Bind</span></code>
+and <code class="docutils literal notranslate"><span class="pre">Bound</span></code> with <code class="docutils literal notranslate"><span class="pre">new</span></code> where a base has them too, as C# warns of a member that hides one
+unmarked.</p>
+<p>Each generated class carries <code class="docutils literal notranslate"><span class="pre">[KRPCClass]</span></code>, with its names and its service and class ids. The
+decoder finds the classes by the attribute, in the assemblies that reference <code class="docutils literal notranslate"><span class="pre">KRPC.Client</span></code>, so
+an object is of its own class. A lookup after an assembly loads, or for a pair of ids with no
+class, scans the assemblies loaded since the last scan, so generated code loaded later is found
+too. It records a pair still without a class, and scans again only once another assembly loads.
+With two copies of the generated code loaded, it takes the copy that derives from the declared
+class.</p>
 </section>
 <section id="streams-from-expressions">
 <h2>Streams from Expressions<a class="headerlink" href="#streams-from-expressions" title="Link to this heading">#</a></h2>
@@ -625,7 +645,7 @@ one, which F# units of measure add, still count as a single call.</p></li>
 <p>A C# type cannot say that a reference-typed parameter, or a reference-typed position inside a
 collection, is nullable. The stubs name each in a <code class="docutils literal notranslate"><span class="pre">TypeSpec</span></code>, and the encoder throws
 <code class="docutils literal notranslate"><span class="pre">ArgumentNullException</span></code> for a null where the spec says the position cannot hold one. <code class="docutils literal notranslate"><span class="pre">GetCall</span></code>
-reads the spec from <code class="docutils literal notranslate"><span class="pre">RPCAttribute.Types</span></code>, the service’s generated <code class="docutils literal notranslate"><span class="pre">TypeSpecs</span></code> class. A compiled
+reads the spec from <code class="docutils literal notranslate"><span class="pre">RPCAttribute.Types</span></code>, the service’s generated <code class="docutils literal notranslate"><span class="pre">_TypeSpecs</span></code> class. A compiled
 lambda holding a reference inside a collection or tuple asks the server for its return type.</p>
 <p>Connections carried by the lambda’s objects, its services, a static method’s argument and a
 <code class="docutils literal notranslate"><span class="pre">Bound</span></code> object are not used or checked.</p>
@@ -637,9 +657,17 @@ lambda holding a reference inside a collection or tuple asks the server for its 
 must be read or called on the lambda’s parameter. A member of a service and a static method take a
 lambda with no parameter, such as <code class="docutils literal notranslate"><span class="pre">()</span> <span class="pre">=&gt;</span> <span class="pre">connection.SpaceCenter</span> <span class="pre">().UT</span></code>, and a member of an object
 is an error there.</p>
-<p>A setter is named by its property, as <code class="docutils literal notranslate"><span class="pre">GetSetCallTemplate&lt;Engine&gt;</span> <span class="pre">(nameof</span> <span class="pre">(Engine.Throttle))</span></code>.
-An expression tree cannot assign, and cannot read a property with no getter, such as
-<code class="docutils literal notranslate"><span class="pre">Part.Glow</span></code>. The stub’s property carries the setter’s procedure in an <code class="docutils literal notranslate"><span class="pre">RPCSetterAttribute</span></code>.</p>
+<p>An expression tree cannot assign, so a setter is named by a read of its property, as
+<code class="docutils literal notranslate"><span class="pre">GetSetCallTemplate</span> <span class="pre">((Engine</span> <span class="pre">x)</span> <span class="pre">=&gt;</span> <span class="pre">x.Throttle)</span></code>. <code class="docutils literal notranslate"><span class="pre">GetSetCall</span> <span class="pre">(()</span> <span class="pre">=&gt;</span> <span class="pre">engine.Throttle,</span> <span class="pre">0.5f)</span></code>
+and <code class="docutils literal notranslate"><span class="pre">AddSetStream</span> <span class="pre">(()</span> <span class="pre">=&gt;</span> <span class="pre">control.Throttle,</span> <span class="pre">0.5f)</span></code> take the value as a second argument. They are
+named apart from <code class="docutils literal notranslate"><span class="pre">GetCall</span></code> and <code class="docutils literal notranslate"><span class="pre">AddStream</span></code>, which would otherwise differ only by the value.
+The stub’s property carries the setter’s procedure in an <code class="docutils literal notranslate"><span class="pre">RPCSetterAttribute</span></code>, with the
+service’s <code class="docutils literal notranslate"><span class="pre">_TypeSpecs</span></code> class for the value’s spec.</p>
+<p>A lambda cannot read a property with no getter, such as <code class="docutils literal notranslate"><span class="pre">Part.Glow</span></code>. Each lambda form has a
+<code class="docutils literal notranslate"><span class="pre">nameof</span></code> twin, checked at run time only: <code class="docutils literal notranslate"><span class="pre">GetSetCallTemplate&lt;Part&gt;</span> <span class="pre">(nameof</span> <span class="pre">(Part.Glow))</span></code>,
+<code class="docutils literal notranslate"><span class="pre">GetSetCall</span> <span class="pre">(part,</span> <span class="pre">nameof</span> <span class="pre">(Part.Glow),</span> <span class="pre">true)</span></code> and <code class="docutils literal notranslate"><span class="pre">AddSetStream</span></code> for a setter, and
+<code class="docutils literal notranslate"><span class="pre">AddStream&lt;double&gt;</span> <span class="pre">(flight,</span> <span class="pre">nameof</span> <span class="pre">(Flight.MeanAltitude))</span></code>, <code class="docutils literal notranslate"><span class="pre">AddEvent</span></code> and <code class="docutils literal notranslate"><span class="pre">GetCall</span></code> for a
+getter.</p>
 </section>
 <section id="ownership">
 <h2>Ownership<a class="headerlink" href="#ownership" title="Link to this heading">#</a></h2>
@@ -721,8 +749,9 @@ and <code class="docutils literal notranslate"><span class="pre">AddCallback</sp
 <td><p><code class="docutils literal notranslate"><span class="pre">ServerException</span></code>, the base of each exception class a service declares</p></td>
 </tr>
 <tr class="row-even"><td><p>Server exception with a mapped type</p></td>
-<td><p>The .NET exception itself, from the table in <code class="docutils literal notranslate"><span class="pre">lang/csharp.py</span></code> in <code class="docutils literal notranslate"><span class="pre">krpctools</span></code>. The stubs
-generate no class for it, and register a function that creates it</p></td>
+<td><p>A generated class deriving the .NET exception, from the table in <code class="docutils literal notranslate"><span class="pre">lang/csharp.py</span></code> in
+<code class="docutils literal notranslate"><span class="pre">krpctools</span></code>. <code class="docutils literal notranslate"><span class="pre">System.IndexOutOfRangeException</span></code> is sealed, so the client throws it
+with no class of its own</p></td>
 </tr>
 <tr class="row-odd"><td><p>Nullable value</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">T?</span></code> for a value type, and a reference type holds null. A generated <code class="docutils literal notranslate"><span class="pre">TypeSpec</span></code> names the position</p></td>
@@ -797,6 +826,7 @@ bits too</p></td>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generated-stubs-and-target-framework">Generated Stubs and Target Framework</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#class-hierarchies">Class Hierarchies</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#streams-from-expressions">Streams from Expressions</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#call-templates">Call Templates</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ownership">Ownership</a><ul class="nav section-nav flex-column">

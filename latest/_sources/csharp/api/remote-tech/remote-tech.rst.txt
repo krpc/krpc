@@ -14,13 +14,13 @@ Service
 
       Whether RemoteTech is installed.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<string> GroundStations { get; }
 
       The names of the ground stations.
 
-      :Game Scenes: All
+   
 
    .. function:: Antenna Antenna(SpaceCenter.Part part)
 
@@ -30,7 +30,7 @@ Service
 
 
 
-      :Game Scenes: All
+   
 
    .. function:: Comms Comms(SpaceCenter.Vessel vessel)
 
@@ -40,4 +40,4 @@ Service
 
 
 
-      :Game Scenes: All
+      :Game Scenes: Space Center, Flight, Tracking Station

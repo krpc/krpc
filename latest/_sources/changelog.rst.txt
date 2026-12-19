@@ -8,12 +8,641 @@ Changelog
 =========
 
 
+v0.9.0
+------
+
+
+Server
+^^^^^^
+
+* Servers and settings
+
+  * Start a new install with an HTTP server on port 50002, besides the TCP/IP and WebSockets servers (:issue:`1534`)
+  * :breaking:`Breaking` Change the default port of an HTTP server from 50003 to 50002. A saved server keeps its port (:issue:`1534`)
+  * :breaking:`Breaking` Replace the ``logLevel`` setting in ``settings.cfg`` with ``debugLogging``, which the "Debug logging" option sets (:issue:`1454`)
+  * Start the servers when a game starts, a save loads or a flight reverts, and leave a server stopped by hand stopped across scene changes (:issue:`1454`)
+  * Accept an IPv6 address for a TCP/IP, WebSockets or HTTP server (:issue:`1454`)
+  * Ask whether to retry or use the defaults when ``settings.cfg`` cannot be read, such as while a sync tool holds it open, where the server failed to start (:issue:`1398`)
+  * Load the rest of ``settings.cfg`` when a setting or a server in it is not valid, with a warning in the log (:issue:`1454`)
+  * Keep a server in ``settings.cfg`` whose protocol is not available, where it became a TCP/IP server (:issue:`1431`)
+  * Keep a server's saved settings when its edited settings fail to create a server (:issue:`1451`)
+  * Keep a ``%`` in a server setting as written, in place of reading ``%2F`` back as ``/`` (:issue:`1451`)
+  * Refuse to create a serial server with an invalid setting, in place of falling back to a default (:issue:`1441`)
+  * Stop reloading ``settings.cfg`` when a window is shown, hidden or moved (:issue:`1451`)
+
+* Windows
+
+  * Show the game's pause menu, settings and dialogs in front of the kRPC windows, and hide the windows with the rest of the game's interface (:issue:`1456`)
+  * Stop the mouse over a kRPC window from moving the game's camera, and the keys typed in its text fields from controlling the vessel (:issue:`1456`)
+  * Show the prompts to accept or disconnect a client as kRPC windows (:issue:`1456`)
+  * Show a connection prompt again after a scene change, and keep it open when a server other than its client's stops (:issue:`1452`, :issue:`1454`)
+  * Fit the windows to their content, wrap error text, add a border, and bring a window to the front when clicked (:issue:`1456`)
+
+* Server window
+
+  * Move the advanced settings to their own window, which the "Settings" button opens (:issue:`1456`)
+  * Open the info and problems windows with the "Info" and "Problems" buttons, in place of the "Show info" and "Show problems" toggles (:issue:`1456`)
+  * Reorder the servers by dragging their header rows (:issue:`1456`)
+  * Edit a server's name in its edit form, and add a "Cancel" button to the form (:issue:`1454`, :issue:`1456`)
+  * Open a new server's edit form when you add it (:issue:`1454`)
+  * Show the error of a setting that is not valid as you type, and disable "Save" until it is fixed (:issue:`1454`)
+  * Show the error from starting or editing a server under it, and a failed save of the settings (:issue:`1398`, :issue:`1431`, :issue:`1451`, :issue:`1454`)
+  * Show a server whose protocol is not available, or that failed to create, to be removed (:issue:`1431`)
+  * Rename "Start server" and "Stop server" to "Start all servers" and "Stop all servers", and move the button beside "Add server", below the servers (:issue:`1456`)
+  * Show the start, edit and remove buttons of a server only while it is expanded (:issue:`1456`)
+  * Show "Any client" for a TCP/IP server on address 0.0.0.0 (:issue:`1441`)
+  * Fix the address showing "Manual" after a server's protocol changes (:issue:`1398`)
+
+* Settings, info and problems windows
+
+  * Rename "Auto-start server" to "Auto-start servers", "Preset" to "Performance preset", and "Pause the server when the game pauses" to "Pause the server with the game" (:issue:`1454`, :issue:`1456`)
+  * Edit the settings a performance preset sets only after choosing "Custom" (:issue:`1456`)
+  * Fix a huge read or write rate in the info window after a server is removed (:issue:`1454`)
+  * Keep the info window and the client activity lights updating when the system clock goes back (:issue:`1451`)
+  * Scroll the list of problems once it fills half the screen (:issue:`1456`)
+  * Show the problems window when the game is not KSP 1.12.5, the version kRPC is built and tested for (:issue:`1454`)
+
+* Performance
+
+  * Build the server and services with compiler optimizations, which released builds left off (:issue:`1442`)
+
+* Protocol
+
+  * :breaking:`Breaking` Move to protocol version 3, which a client of an earlier version fails to connect with (:issue:`1459`)
+  * Send each object as an ``Object`` message, which names the object's own class when it is not the declared class (:issue:`1459`)
+  * :breaking:`Breaking` Remove the ``STREAM`` and ``SERVICES`` type codes, and add ``Event`` and ``ProcedureCall`` to ``KRPC.TypeCode`` (:issue:`1488`, :issue:`1489`)
+  * :breaking:`Breaking` Return a stream id from ``KRPC.AddStream`` and ``KRPC.AddFunctionStream`` as a ``uint64`` (:issue:`1489`)
+
+* Service definitions
+
+  * :breaking:`Breaking` Add ``KRPC.Services``, which returns the service definitions as structures, and make ``KRPC.GetServices`` internal, returning the bytes of a ``Services`` message (:issue:`1488`, :issue:`1489`)
+  * :breaking:`Breaking` Group the members of each service in the ``Services`` message into procedures, properties and the members of each class, and give a class's base as a ``Type`` (:issue:`1459`, :issue:`1489`)
+  * Report a procedure that may take more than one game update, the mods a procedure requires, and whether a stream can call it, as ``MultiTick``, ``RequiredMods`` and ``NotStreamable`` (:issue:`1472`, :issue:`1474`, :issue:`1495`)
+
+* Connections
+
+  * Run the requests a client sends just before it closes its connection (:issue:`1441`)
+  * Refuse a connection request over 64 KiB (:issue:`1441`)
+  * Keep accepting clients after a client resets as it connects (:issue:`1441`)
+  * Stop a server whose listener fails, in place of showing it running (:issue:`1441`)
+  * Report a local socket path in a directory the game cannot write as a server start error (:issue:`1441`)
+
+* HTTP and WebSockets
+
+  * :breaking:`Breaking` Return status 409 from a JSON over HTTP server for a call the game state does not allow, and 404 for an object that no longer exists, where both were 500 (:issue:`1429`)
+  * :breaking:`Breaking` Return an object from a JSON over HTTP server as ``{"id", "class"}``, so a program reads the object's id from ``id`` (:issue:`1459`)
+  * Refuse a repeated set element, flags name or dictionary key in an HTTP call (:issue:`1440`)
+  * Refuse a request whose header field name is not a token, such as one holding whitespace (:issue:`1440`)
+  * Close an HTTP connection only when its ``Connection`` field holds the ``close`` token, and send ``100 Continue`` for an ``Expect`` field that lists it among other values (:issue:`1440`)
+  * Parse a WebSockets upgrade request with the HTTP server's rules, refuse one whose header is over 16 KiB, and give the reason for a refusal in the body of the response (:issue:`1440`)
+  * Refuse a WebSockets text message at its first frame, with status 1003, and a close frame with a one-byte payload, with status 1002 (:issue:`1440`)
+  * Read a large WebSockets frame that arrives in many pieces without re-reading it each time (:issue:`1440`)
+
+* Calls and streams
+
+  * Fail only the call that throws an exception type left out of its service, or throws after waiting for a later update, in place of the whole request (:issue:`1445`)
+  * Fix the calls of an update running a second time after sending a response fails (:issue:`1448`)
+  * Advance a stream of a call that takes several ticks in every update, whatever the stream's rate (:issue:`1468`)
+  * Refuse a stream rate that is negative or not a number (:issue:`1447`)
+  * Fix rate limiting of a stream whose rate was once set close to zero (:issue:`1514`)
+
+* Server side functions
+
+  * Let a function wait for a procedure that takes several ticks, such as ``WarpTo`` (:issue:`1470`)
+  * Add ``Expression.WaitTicks`` and ``Expression.WaitUntil`` (:issue:`1470`)
+  * Add ``Expression.IsInstance``, which tests whether an object is an object of a class (:issue:`1459`)
+  * Check an ``Expression.Cast`` of an object to a derived class when the function runs (:issue:`1459`)
+  * :breaking:`Breaking` Throw ``KRPC.UnsupportedSceneException`` for a call outside its game scenes, which a function can now catch by name (:issue:`1508`)
+  * Fix the errors for a null value in a function, and for an event whose nullable boolean function evaluates to null (:issue:`1447`, :issue:`1523`)
+
+* Writing services
+
+  * Support class inheritance, where a ``KRPCClass`` derives from another ``KRPCClass`` and takes the game scenes and required mods it does not set from its base classes and services (:issue:`1459`)
+  * Report an error for a generic ``KRPCClass``, a member that overrides, hides or shares its name with a member of a base class, and a base class whose service derives classes from the class's own service (:issue:`1459`)
+  * :breaking:`Breaking` Write a procedure that takes several ticks as an ``Operation``, an iterator of steps the server runs, in place of throwing ``YieldException`` (:issue:`1468`)
+  * Write a property getter that takes several ticks as an ``Operation<T>``, and a setter with ``KRPCPropertySetter`` (:issue:`1468`)
+  * Run the ``finally`` blocks of an operation when its client disconnects (:issue:`1468`)
+  * :breaking:`Breaking` Return ``KRPC.Service.Event`` from a procedure that returns an event, in place of ``Event.Message``, and take a call from a client as a ``KRPC.Service.Call`` (:issue:`1485`)
+  * :breaking:`Breaking` Reject a procedure or structure field that takes or returns a type from ``KRPC.Service.Messages`` (:issue:`1489`)
+  * Allow a structure to contain itself through a list, as a tree does (:issue:`1487`)
+  * Add the ``KRPCNotStreamable`` attribute, which marks a procedure, method or property that a stream cannot call (:issue:`1495`)
+  * Add ``Category`` to ``KRPCException``, which sets the HTTP status code for the exception (:issue:`1429`)
+  * Add an API for a mod to add a transport, as a protocol the server window offers (:issue:`1433`)
+  * Accept a service declared inside a class that is not a service (:issue:`1445`)
+  * Refuse a tuple of more than seven items as a parameter or return type (:issue:`1445`)
+  * ``KRPC.Utils.Equatable`` objects of different runtime types are never equal (:issue:`1460`)
+
+* Service attributes
+
+  * :deprecated:`Deprecated` Rename the ``RequiresMod`` attribute to ``KRPCRequiresMod`` (:issue:`1494`)
+  * :breaking:`Breaking` Report an error for a ``KRPCRequiresMod`` that no availability check reads, such as one on a method without ``KRPCMethod`` (:issue:`1459`)
+  * :breaking:`Breaking` Move ``ModAPI``, ``ModBinder``, ``MemberBinder`` and the other mod integration types from the ``KRPC.Utils`` namespace to ``KRPC.Mods`` (:issue:`1439`)
+  * Add ``GetterGameScene`` and ``SetterGameScene`` to ``KRPCProperty``, for an accessor available in other game scenes than its property (:issue:`1496`)
+  * Allow ``KRPCRequiresMod`` on a property accessor, and take the reason for an accessor's deprecation from its own ``Obsolete`` (:issue:`1496`)
+  * :breaking:`Breaking` Refuse ``KRPCNullable`` on a property accessor, and an extension property whose getter and setter differ in nullability (:issue:`1496`)
+
+* Service errors
+
+  * Disable only the service that throws an unexpected exception as the services load, in place of disabling kRPC (:issue:`1454`)
+  * Leave out only the member with a ``KRPCDefaultValue`` that cannot be created or CDATA in its documentation, in place of failing to load every service (:issue:`1445`)
+  * Resolve a documentation reference to a procedure that shares its name with another method, in place of failing to load every service (:issue:`1445`)
+  * Leave out every copy of a class declared more than once in a service, also when one copy has an invalid ``KRPCProcedureId`` (:issue:`1445`)
+  * Name an enumeration, in place of a class, in the error for an enumeration that names its service from inside a service (:issue:`1445`)
+
+
+
+SpaceCenter service
+^^^^^^^^^^^^^^^^^^^
+
+* Auto-pilot and control
+
+  * Fix ``Control.Throttle`` being undone by MechJeb with "Module disabling does not kill throttle" enabled (:issue:`1475`)
+  * Restyle the auto-pilot info window to match the server windows, with the vessel's name at the top and most sections collapsed at first (:issue:`1456`)
+  * Show the game's pause menu, settings and dialogs in front of the info window (:issue:`1456`)
+
+* Parts
+
+  * Support the part classes in the editor, for settings such as a servo's target angle (:issue:`1499`)
+  * :breaking:`Breaking` Limit ``Part.BoiloffRate``, and ``Wheel.Grounded``, ``MotorState``, ``MotorOutput``, ``Broken``, ``Stress``, ``StressPercentage``, ``Deflection`` and ``Slip``, to flight (:issue:`1499`)
+  * Add ``RCS.ThrustersOverride`` and ``Thruster.ThrustLevel``, which set the thrust of each thruster of an RCS block and need the Harmony mod, and ``SpaceCenter.HarmonyAvailable`` (:issue:`1506`)
+  * Add ``RCS.MinThrustLevel``, the level at or below which a thruster does not fire (:issue:`1506`)
+  * :breaking:`Breaking` Report ``Radiator.Deployed``, ``SolarPanel.Deployed``, ``Control.Radiators`` and ``Control.SolarPanels`` as false until the parts are fully deployed (:issue:`1461`)
+  * Add ``Leg.Grounded`` and ``Leg.HasSuspension`` (:issue:`1461`)
+  * :deprecated:`Deprecated` ``Leg.IsGrounded``, superseded by ``Leg.Grounded`` (:issue:`1461`)
+  * :breaking:`Breaking` Remove ``Part.AddForce`` and ``Part.InstantaneousForce``. Use ``Debug.AddForce`` and ``Debug.InstantaneousForce`` (:issue:`1502`)
+  * Stop a client removing a force that another client added (:issue:`1507`)
+  * Throw when setting a ``PartField`` in flight that the part menu changes only in the editor, such as a B9PartSwitch subtype (:issue:`1436`)
+  * Make ``Experiment.Title`` throw a clear error for an experiment with no definition, such as a Breaking Ground scanning arm (:issue:`1436`)
+  * Update the right-click menu slider when setting ``ControlSurface.AuthorityLimiter`` (:issue:`1436`)
+  * Run the docking port's own handler when setting ``DockingPort.RotationLocked`` (:issue:`1436`)
+  * Fix ``Engine.Mode`` and ``Engine.AutoModeSwitch`` returning the old value straight after they are set (:issue:`1497`)
+  * Fix ``Engine.MaxThrustAt`` for an air-breathing engine, and the velocity of a part's reference frames, throwing in the editor (:issue:`1436`, :issue:`1497`)
+  * Fix ``Thruster.InitialThrustPosition`` and ``InitialThrustDirection`` throwing on a thruster with no gimbal (:issue:`1436`)
+  * Fix ``Part.Config`` and ``Module.Config`` failing when there is no configuration, as they return ``null`` (:issue:`1497`)
+
+* Base classes
+
+  * Add ``Module<T>`` and ``NamedModule<TNames>`` for a mod's part module classes, which ``Part.modules`` returns (:issue:`1460`)
+  * Add ``DeployablePart`` for antennas, landing legs, radiators, solar panels and wheels, and ``Undercarriage`` for landing legs and wheels (:issue:`1461`)
+  * Add ``RoboticServo`` and ``RoboticPositionServo`` for the robotic hinges, pistons, rotation servos and rotors (:issue:`1461`)
+
+* Vessels and crew
+
+  * Add ``SpaceCenter.SpaceObjects``, the asteroids and comets in the game, and ``Vessel.SpaceObject``, with their kind, size class and comet type (:issue:`1455`)
+  * Start and stop tracking an asteroid or comet, and read its signal strength and time to signal loss (:issue:`1455`)
+  * :breaking:`Breaking` Remove ``Orbit.OrbitalSpeed``, ``Orbit.OrbitalSpeedAt`` and ``Orbit.OrbitalEnergy``. Use ``Orbit.Speed``, ``Orbit.SpeedAt`` and ``Orbit.SpecificEnergy`` (:issue:`1502`)
+  * Make ``CrewMember.EVA`` throw at once with the reason when the game fails to spawn the kerbal (:issue:`1454`)
+
+* Game
+
+  * :breaking:`Breaking` Fail with a timeout error when a kerbal does not board, leave the vessel or let go of a ladder in time, or the camera does not switch to IVA (:issue:`1468`)
+  * :breaking:`Breaking` Make the procedures that load a game or launch a vessel, such as ``SpaceCenter.Load``, ``SpaceCenter.LaunchVessel`` and ``Editor.LoadVessel``, not streamable (:issue:`1495`)
+  * Stop the time warp of ``WarpTo`` when its client disconnects (:issue:`1468`)
+
+* Mods
+
+  * Fix ``Fairing.Jettisoned`` reading true for a ProceduralFairings fairing with its decoupler option off, and make ``Fairing.Jettison`` throw for one (:issue:`1436`, :issue:`1449`)
+  * Fix ``Engine.ThrustReversed`` and ``ToggleThrustReversal`` also reversing the symmetry counterparts of a KerbalActuators propeller (:issue:`1501`)
+
+
+
+Drawing service
+^^^^^^^^^^^^^^^
+
+* Add the base classes ``Drawable``, ``Path``, ``FramedPath``, ``SphereShape`` and ``Marker`` (:issue:`1461`)
+* :breaking:`Breaking` Add a class named ``Path``, which C# code importing both ``System.IO`` and the service must qualify (:issue:`1461`)
+* Throw an exception when setting the color of a removed map marker, as for the other drawing objects (:issue:`1461`)
+
+
+User Interface service
+^^^^^^^^^^^^^^^^^^^^^^
+
+* Add the base classes ``Object``, ``Control`` and ``Container`` (:issue:`1461`)
+* :breaking:`Breaking` Add classes named ``Object`` and ``Container``, which C# or Java code importing the whole service must qualify where another ``Object`` or ``Container`` is in scope (:issue:`1461`)
+* Add the base class ``InputControl`` for dropdowns, input fields, sliders and toggles (:issue:`1461`)
+
+
+Debug service
+^^^^^^^^^^^^^
+
+* Fix ``SetCircularOrbit`` and ``SetOrbit`` never returning when called just after a launch (:issue:`1427`)
+* Add ``SpawnAsteroid`` and ``SpawnComet``, which spawn an untracked asteroid or comet on a given orbit (:issue:`1455`)
+
+
+DockingCamera service
+^^^^^^^^^^^^^^^^^^^^^
+
+* Derive ``Camera`` from ``SpaceCenter.Module``, and return a camera module from ``SpaceCenter.Part.modules`` as a ``Camera`` (:issue:`1461`)
+* :breaking:`Breaking` Limit ``Camera.Image`` to flight (:issue:`1501`)
+
+
+InfernalRobotics service
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+* Add ``Servo``, which gives the servo on a part, for servos in the editor (:issue:`1501`)
+
+
+Kerbal Engineer Redux service
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+* :breaking:`Breaking` Fail with a timeout error when Kerbal Engineer Redux does not simulate the vessel in time (:issue:`1468`)
+
+
+MechJeb service
+^^^^^^^^^^^^^^^
+
+* :breaking:`Breaking` Remove ``MJServiceException``. An invalid mode now throws ``ArgumentException``, and a module or operation missing from the installed MechJeb throws the same error as any other missing member (:issue:`1435`)
+* Add the base class ``ComputerModule`` for the modules a client can enable and disable, and the base classes ``Operation`` and ``TimedOperation`` for the maneuver planner's operations (:issue:`1461`)
+* Add ``StageStats``, the delta-v, burn time, thrust and mass of each stage from MechJeb's fuel flow simulation (:issue:`1518`)
+
+
+Raster Prop Monitor service
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+* Release the button of ``PressButton`` and ``PressPageButton`` when the client disconnects during the call (:issue:`1468`)
+
+
+RemoteTech service
+^^^^^^^^^^^^^^^^^^
+
+* Derive ``Antenna`` from ``SpaceCenter.Module``, and return an antenna module from ``SpaceCenter.Part.modules`` as an ``Antenna`` (:issue:`1461`)
+* :breaking:`Breaking` Limit ``Antenna.HasConnection`` and ``Antenna.TargetVessel`` to flight (:issue:`1501`)
+* :breaking:`Breaking` Limit ``Comms`` to flight, the space center and the tracking station (:issue:`1501`)
+
+
+SCANsat service
+^^^^^^^^^^^^^^^
+
+* Derive ``Scanner`` from ``SpaceCenter.Module``, and return a scanner module from ``SpaceCenter.Part.modules`` as a ``Scanner`` (:issue:`1461`)
+* Make ``Scanner`` and ``ScanSat.Scanner`` available in the editor, except ``Scanner.Active`` and ``Scanner.State`` (:issue:`1461`)
+* Free the map of ``Map`` when its client disconnects during the call (:issue:`1468`)
+
+
+LIDAR service
+^^^^^^^^^^^^^
+
+* :breaking:`Breaking` Remove the ``LIDAR`` service. Use ``SpaceCenter.RaycastDistance``, and delete ``GameData/kRPC/KRPC.LiDAR.dll`` from an install upgraded by hand (:issue:`1502`)
+
+
+C-nano client
+^^^^^^^^^^^^^
+
+* Connections
+
+  * :breaking:`Breaking` Use protocol version 3, so the client fails to connect to an earlier server (:issue:`1459`)
+  * Fix the connection ending when an event that a call returned fires (:issue:`1523`)
+  * Fix a crash in ``krpc_connect`` given a null name, which now connects with no name (:issue:`1523`)
+  * Fix ``krpc_disconnect`` closing a connection a second time, after a failed ``krpc_connect`` or an earlier ``krpc_disconnect`` (:issue:`1523`)
+  * Fix calls over a serial port failing on Linux and macOS when a signal interrupts them (:issue:`1516`)
+
+* Strings, bytes and collections
+
+  * :breaking:`Breaking` Pass and return strings as ``krpc_string_t``, which carries its length. Wrap a literal argument in ``KRPC_STR``, and a ``char *`` in ``krpc_string_from_cstr`` (:issue:`1526`)
+  * :breaking:`Breaking` Initialize a string result to ``KRPC_STRING_NULL``, read it from its ``data`` field, and free it with ``krpc_free_string`` (:issue:`1526`)
+  * :breaking:`Breaking` Replace the ``KRPC_FREE_*`` macros with ``krpc_free_string``, ``krpc_free_bytes`` and a free function per collection, tuple and structure type, such as ``krpc_free_list_string``, which also frees the values it holds (:issue:`1526`)
+  * :breaking:`Breaking` Add ``capacity`` and ``owned`` fields to ``krpc_bytes_t``, lists, sets and dictionaries. The library frees only data it allocated (:issue:`1526`)
+  * Return a string, bytes or a collection in a buffer or array of yours, such as from ``KRPC_STRING``, ``KRPC_BYTES`` or ``KRPC_LIST_FROM_BUFFER`` (:issue:`1526`)
+  * Add ``needed_size`` to ``krpc_error_info_t``, the size a value needs when it does not fit in your buffer or array (:issue:`1526`)
+  * Reuse the memory of a variable when a call decodes into it again, including the strings and collections inside a collection (:issue:`1526`)
+  * Empty the variable on a null result, and set the ``size`` of returned bytes to the length of the value, or to 0 when it fails to decode (:issue:`1526`)
+  * Fix a heap overflow when a call decodes into a string, bytes or collection from an earlier call (:issue:`1526`)
+  * Fix a crash when an allocation for a returned string or collection fails, which now returns ``KRPC_ERROR_NO_MEMORY`` (:issue:`1517`)
+  * Fix a memory leak when a call fails after its result arrives, such as with ``KRPC_ERROR_BUFFER_TOO_SMALL`` (:issue:`1517`)
+
+* Services
+
+  * :breaking:`Breaking` Regenerate the headers of other services, which send an object as an ``Object`` message (:issue:`1459`)
+
+* Building
+
+  * Build the library optimized, as a Release build, when CMake is given no build type (:issue:`1442`)
+  * Make ``KRPC_CHECK`` work as the body of an ``if`` with an ``else`` (:issue:`1526`)
+  * Fix the build with ``KRPC_ERROR_CHECK_ASSERT`` or ``KRPC_ERROR_CHECK_EXIT`` defined and no include of ``assert.h`` or ``stdlib.h``, and with both ``KRPC_PRINT_ERRORS_TO_STDERR`` and ``PB_NO_ERRMSG`` defined (:issue:`1514`, :issue:`1519`)
+
+
+
+C# client
+^^^^^^^^^
+
+* Connections
+
+  * :breaking:`Breaking` Use protocol version 3, so the client fails to connect to an earlier server (:issue:`1459`)
+  * :breaking:`Breaking` Give ``ConnectionException.Status`` and ``Reason`` the client's own ``ConnectionStatus`` and ``DisconnectReason`` enumerations (:issue:`1484`)
+  * :breaking:`Breaking` Take the connect timeout as a ``TimeSpan?``, with null or ``Timeout.InfiniteTimeSpan`` for no timeout. A zero timeout throws ``ArgumentOutOfRangeException`` (:issue:`1525`)
+  * Close the socket when a connection fails (:issue:`1509`)
+
+* Services and types
+
+  * Derive each class from its base class, which carries the members it inherits (:issue:`1459`)
+  * Give an object returned as its base class its own class (:issue:`1459`)
+  * :breaking:`Breaking` Throw a class of the ``KRPC`` service for a standard error, derived from the .NET exception. A file using both ``System`` and ``KRPC.Client.Services.KRPC`` qualifies the names they share (:issue:`1524`)
+  * Hide the API that generated code calls, such as ``Connection.Invoke``, ``Encoder`` and ``Decoder``, from IntelliSense (:issue:`1484`)
+  * Build the client with compiler optimizations, which released builds left off (:issue:`1442`)
+
+* Streams and events
+
+  * Add ``Connection.GetSetCall``, the call of a property setter, such as ``GetSetCall (() => control.Pitch, 0.1f)``, and ``Connection.AddSetStream``, to stream one (:issue:`1465`, :issue:`1479`)
+  * Name a property with ``nameof`` in ``AddStream``, ``AddEvent``, ``GetCall`` and ``GetSetCall`` (:issue:`1465`)
+  * Keep a stream's rate unchanged when setting it fails (:issue:`1447`)
+  * Fix a stream value that arrives during a callback's first call being dropped when the stream ends soon after (:issue:`1503`)
+  * Fix a wait on a stream skipping a value when values arrive quickly (:issue:`1503`)
+
+* Server side functions
+
+  * :breaking:`Breaking` Return a ``Call`` from ``Connection.GetCall``, and a ``CallTemplate`` from ``GetCallTemplate`` and ``GetSetCallTemplate``, in place of the ``ProcedureCall`` message (:issue:`1486`)
+  * :breaking:`Breaking` Take a ``Procedure``, which ``Call`` and ``CallTemplate`` derive, in ``KRPC.Expression.Call`` and ``CallWithArguments`` (:issue:`1486`)
+  * Add ``Function.WaitTicks`` and ``Function.WaitUntil``, for a function to wait on the server (:issue:`1470`)
+  * Compile ``is`` and ``as`` of an object and a class, and a cast of an object to a derived class, which the server checks (:issue:`1459`)
+  * Take a lambda reading the property in ``GetSetCallTemplate`` (:issue:`1465`)
+
+
+
+C++ client
+^^^^^^^^^^
+
+* Connections
+
+  * :breaking:`Breaking` Use protocol version 3, so the client fails to connect to an earlier server (:issue:`1459`)
+  * :breaking:`Breaking` Take the ``connect`` timeouts as ``std::optional``, with ``std::nullopt`` for no timeout. A zero timeout throws ``std::invalid_argument`` (:issue:`1525`)
+
+* Services and types
+
+  * Derive each class from its base class, which carries the members it inherits (:issue:`1459`)
+  * Keep the own class of an object returned as its base class, which ``krpc::is_a`` tests and ``krpc::cast`` converts to (:issue:`1459`)
+  * :breaking:`Breaking` Throw a class of the ``KRPC`` service for a standard error, derived from the standard exception, in place of the standard exception itself (:issue:`1524`)
+
+* Streams and events
+
+  * :breaking:`Breaking` Replace the ``_stream`` function of each member with ``stream()`` on the ``krpc::Call<T>`` its ``_call`` function returns (:issue:`1464`)
+  * :breaking:`Breaking` Wait indefinitely by default in ``Connection::wait_for_stream_update``, and throw ``std::invalid_argument`` for a negative or NaN timeout (:issue:`1525`)
+  * Keep a stream's rate unchanged when setting it fails (:issue:`1447`)
+  * Fix a stream value that arrives during a callback's first call being dropped when the stream ends soon after (:issue:`1503`)
+  * Fix a wait on a stream skipping a value when values arrive quickly (:issue:`1503`)
+
+* Server side functions
+
+  * :breaking:`Breaking` Return a ``CallTemplate`` from the ``_call_template`` functions, in place of the ``ProcedureCall`` message (:issue:`1486`)
+  * :breaking:`Breaking` Take a ``Procedure``, which ``Call<T>`` and ``CallTemplate`` derive, in ``KRPC::Expression::call`` and ``call_with_arguments``. ``Call<T>`` no longer converts to the message (:issue:`1486`)
+
+* Building
+
+  * Build the library optimized, as a Release build, when CMake is given no build type (:issue:`1442`)
+  * Fix the build with ``KRPC_FETCH_PROTOBUF`` failing with ``utf8_validity.h: No such file or directory`` when protobuf is not installed (:issue:`1396`)
+
+
+
+Go client
+^^^^^^^^^
+
+* Add a Go client, which connects over TCP/IP or a local socket, with a package of stubs for each service (:issue:`1504`)
+* Pass the arguments that have defaults as options, such as ``WithReferenceFrame`` (:issue:`1504`)
+* Embed the base class of each class, which carries the members the class inherits (:issue:`1504`)
+* Convert an object returned as a base class to its own class with ``krpc.As`` (:issue:`1504`)
+* Return each exception a service lists as a type of its package, such as ``krpc.InvalidOperationError`` (:issue:`1504`)
+* Add streams, with ``krpc.AddStream`` and the ``Call`` form of each member, and events, each with a channel of its updates (:issue:`1504`)
+* Add server side functions, built with the ``KRPC.Expression`` API and run, streamed or turned into an event with ``krpc.Run``, ``krpc.AddFunctionStream`` and ``krpc.AddEvent`` (:issue:`1504`)
+
+
+Java client
+^^^^^^^^^^^
+
+* Connections
+
+  * :breaking:`Breaking` Use protocol version 3, so the client fails to connect to an earlier server (:issue:`1459`)
+  * :breaking:`Breaking` Give ``ConnectionException.getStatus`` and ``getReason`` the client's own ``ConnectionStatus`` and ``DisconnectReason`` enumerations (:issue:`1484`)
+  * :breaking:`Breaking` Take ``null`` for no timeout in ``Connection.newInstance`` and ``newLocalInstance``. A zero timeout throws ``IllegalArgumentException`` (:issue:`1525`)
+
+* Services and types
+
+  * Derive each class from its base class, which carries the members it inherits (:issue:`1459`)
+  * Give an object returned as its base class its own class (:issue:`1459`)
+  * Compare an object of a class and an object of its base class with the same id as equal (:issue:`1459`)
+  * Derive the ``Bound`` of a class from the ``Bound`` of its nearest base class with static methods (:issue:`1459`)
+  * Throw a class of the ``KRPC`` service for a standard error, extending the Java exception (:issue:`1524`)
+
+* Streams and events
+
+  * :breaking:`Breaking` Stop accepting the connection as the first argument to ``addStream`` and ``getCall`` for a static method (:issue:`1502`)
+  * Fix the hash code of equal streams on two connections differing (:issue:`1523`)
+  * Fix a stream value that arrives during a callback's first call being dropped when the stream ends soon after (:issue:`1503`)
+  * Fix a wait on a stream skipping a value when values arrive quickly (:issue:`1503`)
+
+* Server side functions
+
+  * :breaking:`Breaking` Return a ``Call`` from ``Connection.getCall``, and a ``CallTemplate`` from ``getCallTemplate``, in place of the ``ProcedureCall`` message (:issue:`1486`)
+  * :breaking:`Breaking` Take a ``Procedure``, which ``Call`` and ``CallTemplate`` extend, in ``KRPC.Expression.call`` and ``callWithArguments`` (:issue:`1486`)
+
+
+
+JavaScript client
+^^^^^^^^^^^^^^^^^
+
+* Connections
+
+  * :breaking:`Breaking` Use protocol version 3, so the client fails to connect to an earlier server (:issue:`1459`)
+  * Raise ``ConnectionError`` when the service definitions do not parse (:issue:`1489`)
+
+* Services and types
+
+  * Derive each class from its base class, which carries the members it inherits (:issue:`1459`)
+  * Give an object returned as its base class its own class (:issue:`1459`)
+  * :breaking:`Breaking` Stop exporting the ``schema`` protobuf types (:issue:`1488`)
+  * Suffix a member named after a member of ``Object``, such as ``toString``, and a static method named ``name``, ``length`` or ``prototype``, with an underscore (:issue:`1413`)
+  * Suffix a type named ``Service``, ``Server`` or ``ClientService`` with an underscore (:issue:`1413`)
+  * Suffix a service named as a member of the connection, such as ``Close``, with an underscore, as ``conn.close_`` (:issue:`1413`)
+
+* Server side functions
+
+  * :breaking:`Breaking` Return a ``Call`` from ``Connection.getCall``, and a ``CallTemplate`` from ``getCallTemplate``, in place of the ``ProcedureCall`` message (:issue:`1486`)
+  * :breaking:`Breaking` Take a ``Procedure``, which ``Call`` and ``CallTemplate`` extend, in ``KRPC.Expression.call`` and ``callWithArguments`` (:issue:`1486`)
+  * Add ``waitTicks`` and ``waitUntil``, for a function to wait on the server (:issue:`1470`)
+  * Compile ``instanceof`` of an object and a class, narrowing the object where the test is true (:issue:`1459`)
+  * Compare objects of a class and its base class (:issue:`1459`)
+
+
+
+Lua client
+^^^^^^^^^^
+
+* Connections
+
+  * :breaking:`Breaking` Use protocol version 3, so the client fails to connect to an earlier server (:issue:`1459`)
+  * Close a connection held in a to-be-closed variable, on Lua 5.4 (:issue:`1523`)
+  * Fix the connection ending when an event that a call returned fires (:issue:`1523`)
+
+* Services and types
+
+  * Derive each class from its base class, which carries the members it inherits (:issue:`1459`)
+  * Give an object returned as its base class its own class (:issue:`1459`)
+  * Raise an error when assigning to a property that has no setter, which stored the value in the client (:issue:`1523`)
+  * Suffix a member named ``is_a`` or ``class_of`` with an underscore (:issue:`1413`)
+  * Suffix a service named as a member of the connection, such as ``Close``, with an underscore, as ``conn.close_`` (:issue:`1413`)
+
+* Server side functions
+
+  * :breaking:`Breaking` Return a ``krpc.Call`` from ``Connection:get_call``, and a ``krpc.CallTemplate`` from ``get_call_template``, in place of the ``ProcedureCall`` message table (:issue:`1486`)
+  * :breaking:`Breaking` Take a ``krpc.Procedure``, which ``Call`` and ``CallTemplate`` derive from, in ``KRPC.Expression.call`` and ``call_with_arguments`` (:issue:`1486`)
+
+* Packaging
+
+  * :breaking:`Breaking` Remove ``krpc.platform.sleep``. Use luasocket's ``socket.sleep`` (:issue:`1502`)
+  * Leave the client's tests out of the package (:issue:`1443`)
+
+
+
+Python client
+^^^^^^^^^^^^^
+
+* Connections
+
+  * :breaking:`Breaking` Use protocol version 3, so the client fails to connect to an earlier server (:issue:`1459`)
+  * Raise ``ValueError`` for a connect timeout that is not positive (:issue:`1525`)
+  * Fix closing a connection on macOS hanging while streams are open (:issue:`1503`)
+
+* Services and types
+
+  * Derive each class from its base class, which carries the members it inherits (:issue:`1459`)
+  * Give an object returned as its base class its own class (:issue:`1459`)
+  * Suffix a service named as a member of the connection, such as ``Close``, with an underscore, as ``conn.close_`` (:issue:`1413`)
+  * Suffix a type named as a keyword, such as ``None``, or as the connection type of its module, such as ``SpaceCenterConnection``, and an enumeration value named ``mro``, with an underscore (:issue:`1413`)
+  * Fix a procedure with a parameter named ``cls``, ``invoke``, ``paramTypes`` or ``returnType`` (:issue:`1413`)
+  * Raise ``TypeError`` when ordering a remote object against another type, in place of ``NotImplementedError`` (:issue:`1514`)
+
+* Streams and events
+
+  * :breaking:`Breaking` Remove ``Connection.stream``. Use ``add_stream`` in a ``with`` statement (:issue:`1502`)
+  * Stream a property or method, or get its call, through a lambda of the one call, such as ``lambda: flight.mean_altitude`` (:issue:`1465`)
+  * Stream or get the call of a property setter through a ``def`` whose body is one assignment to the property, passing the value after it (:issue:`1465`)
+  * Raise ``ValueError`` from ``wait_for_stream_update`` for a negative or NaN timeout (:issue:`1525`)
+  * Keep a stream's rate unchanged when setting it fails (:issue:`1447`)
+  * Fix a stream value that arrives during a callback's first call being dropped when the stream ends soon after (:issue:`1503`)
+  * Fix a wait on a stream skipping a value when values arrive quickly (:issue:`1503`)
+  * Fix streams stopping with no error when a message with a malformed size follows a response (:issue:`1512`)
+  * Fix ``Stream.wait`` returning instead of raising, in a thread that has already read the error that ended the stream (:issue:`1528`)
+
+* Server side functions
+
+  * :breaking:`Breaking` Return a ``Call`` from ``Connection.get_call``, and a ``CallTemplate`` from ``get_call_template``, in place of the ``ProcedureCall`` message (:issue:`1486`)
+  * :breaking:`Breaking` Take a ``Procedure``, which ``Call`` and ``CallTemplate`` derive from, in ``KRPC.Expression.call`` and ``call_with_arguments`` (:issue:`1486`)
+  * Add ``krpc.wait_ticks`` and ``krpc.wait_until``, for a function to wait on the server (:issue:`1470`)
+  * Compile ``isinstance`` of an object and a class, and class patterns in a ``match``, such as ``case Circle():``, narrowing the object where the test is true (:issue:`1459`, :issue:`1466`)
+  * Accept an object where its base class is expected (:issue:`1459`)
+
+* Packaging
+
+  * Leave the client's tests out of the package (:issue:`1443`)
+
+
+
+Rust client
+^^^^^^^^^^^
+
+* Add a Rust client, which connects over TCP/IP or a local socket (:issue:`1505`)
+* Make each call with a member of a service, which blocks until its result arrives and takes an ``Option`` for each argument with a default, such as ``vessel.flight(None)`` (:issue:`1505`)
+* Add streams, which a call adds with ``stream()``, such as ``mean_altitude_call().stream()``, and events (:issue:`1505`)
+* Give each exception a service lists a type in the service's module, matched with ``Error::is`` and ``Error::downcast`` (:issue:`1505`)
+* Add server side functions: an ``Expression`` runs, streams and adds an event at a Rust type that is checked against its value, and each member has a call template (:issue:`1505`)
+* Add an async API on tokio: ``Connection::connect_async``, the ``_call`` form of each member, awaited for its value, and an ``_async`` form of each method of the client that blocks (:issue:`1505`)
+* Reach the members of a base class through ``Deref``, and convert an object to its own class with ``krpc::cast`` (:issue:`1505`)
+* Ship the stubs of every service, each service of the game behind a cargo feature that is on by default (:issue:`1505`)
+
+
+krpctools
+^^^^^^^^^
+
+* Client generation
+
+  * Generate Go and Rust stubs with ``krpc-clientgen go`` and ``krpc-clientgen rust`` (:issue:`1504`, :issue:`1505`)
+  * :breaking:`Breaking` Remove the ``--ksp`` option of ``krpc-clientgen``. Use ``--reference-dir`` (:issue:`1502`)
+  * Report an error for a class whose base class is missing from the definitions (:issue:`1459`)
+  * Add ``java-class-index``, for the class index a jar of generated Java services needs (:issue:`1459`)
+  * Mark each deprecated property accessor with its own reason, in place of the getter's (:issue:`1496`)
+  * Fix generated code for a service that declares a name the code uses, such as a class named ``Object`` or ``String``, or a parameter named ``self`` (:issue:`1413`)
+  * Suffix a name that clashes with the generated code with an underscore, such as a member ``hashCode`` in Java, a type ``Service`` in C# and JavaScript, or a class ``Bound`` with static methods (:issue:`1413`)
+  * Separate the service with a double underscore in a C-nano enumeration value macro whose service is named as a prefix of the library, such as ``KRPC_ERROR__<ENUM>_<VALUE>`` (:issue:`1413`)
+  * Fix the C++ code for a member named as the ``_call`` or ``_call_template`` function of another member, which becomes ``foo__call`` (:issue:`1414`)
+  * Fix the TypeScript generated for a procedure with a parameter named ``options`` and an optional parameter, which did not type-check (:issue:`1399`)
+  * Write a whole-number ``float`` default as ``10.0`` in place of ``1e+01`` (:issue:`1426`)
+
+* Documentation generation
+
+  * Add the ``go`` and ``rust`` languages to ``krpc-docgen`` (:issue:`1504`, :issue:`1505`)
+  * Name the base of each class, and list the members it inherits, with links to their entries on the base class (:issue:`1459`)
+  * Mark a procedure that may take more than one game update as Multi-Tick, and the members a stream cannot call (:issue:`1472`, :issue:`1495`)
+  * List the mods a member requires (:issue:`1474`)
+  * Show a property's deprecation and mods for each accessor when they differ, in place of the getter's alone (:issue:`1496`)
+  * List the game scenes of a C# member only when they are restricted, as for the other languages (:issue:`1473`)
+
+* Service definitions
+
+  * :breaking:`Breaking` Write the service definitions as the HTTP server's JSON form of ``KRPC.Services``, which ``krpc-clientgen`` and ``krpc-docgen`` read (:issue:`1488`)
+
+* Testing
+
+  * Add ``-n`` to the pytest plugin, which runs the tests on several games at once on Linux (:issue:`1427`)
+  * Install low graphics settings and a small window with the game, unless ``--keep-game-settings`` is given (:issue:`1427`)
+  * Launch the game before a test class whose ``setUpClass`` it inherits from a mixin (:issue:`1463`)
+  * Add ``Enum.member`` to the testee protocol, which names an enumeration value by its member (:issue:`1450`)
+
+* Packaging
+
+  * Leave the tools' tests out of the package (:issue:`1443`)
+
+
+
 v0.8.0
 ------
 
 
-Core
-^^^^
+Server
+^^^^^^
+
+* Servers and settings
+
+  * :breaking:`Breaking` Listen on one port or socket path per server, removing the stream port and stream path settings (:issue:`1219`)
+  * :breaking:`Breaking` Reset each existing server's settings to their defaults, so a TCP/IP and a WebSockets server both use port 50000 until one is changed (:issue:`1219`)
+  * :breaking:`Breaking` Turn on "Auto-accept new clients" for new installs. An existing settings file keeps its value (:issue:`1219`)
+  * Start a new install with a TCP/IP server on port 50000 and a WebSockets server on port 50001, each named for its protocol (:issue:`1349`, :issue:`1371`)
+  * Add \*JSON over HTTP\* to the protocols, on port 50003 by default, and the origins whose web pages may connect to WebSockets and HTTP servers (:issue:`1391`, :issue:`1392`)
+  * Add RTS/CTS flow control to serial IO servers (:issue:`1386`)
+  * Keep the server settings on an upgrade, as the release no longer includes ``settings.cfg`` (:issue:`1349`)
+  * Keep each readable setting from a damaged ``settings.cfg``, and back up a file with no readable settings as ``settings.cfg.bak`` (:issue:`1349`)
+  * Build the serial port code into ``KRPC.Core.dll``, in place of a separate ``KRPC.IO.Ports.dll`` (:issue:`1386`)
+
+* Performance
+
+  * :breaking:`Breaking` Replace "Max. time per update" with "Max. time per frame", 10 ms by default, and "Blocking receives" and "Receive timeout" with "Max. call wait", 5 ms by default (:issue:`1376`)
+  * Hold the frame rate at the new "Target frame rate" setting with adaptive rate control, 60 fps by default (:issue:`1376`)
+  * Add presets to the advanced settings: "Game first", "Balanced" and "Calls first" (:issue:`1376`)
+
+* Server windows
+
+  * Show the number of connected clients beside each server, and remember which servers are expanded (:issue:`1385`)
+  * Name a server added in the window "Server", "Server 2" and so on, and default the port of a WebSockets server to 50001 (:issue:`1371`, :issue:`1385`)
+  * Name the TCP/IP protocol "Protobuf over TCP/IP" (:issue:`1225`)
+  * Reorganize the info window around the frame, with deferred calls, stream updates and a "Limited by" row naming what holds down the call rate (:issue:`1244`, :issue:`1376`)
+  * Widen the server window so the advanced settings fit, and line up their labels (:issue:`1349`)
+  * Give the kRPC windows an opaque background, and hide them while the game hides its UI (:issue:`1349`, :issue:`1376`)
+  * Fix the server window keeping its height after clients disconnect (:issue:`1186`)
+  * Fix "Clear statistics" leaving the data read and written (:issue:`1376`)
+
+* Mods and service errors
+
+  * Keep running when a service has errors, and leave out only the members with them and the members that use them (:issue:`1345`)
+  * Load each supported mod whatever its version, and fail only the calls that use a missing member (:issue:`1341`)
+  * Disable only the integration of a mod that fails to load, and give the reason in the errors of its RPCs (:issue:`1341`, :issue:`1342`)
+  * List the members left out, the RPCs that use them, and the mods whose support failed to load, in a window at the main menu (:issue:`1345`)
+
+* Logging
+
+  * Log a connection the player is asked to allow once, naming the client, and an auto-accepted connection at the debug level (:issue:`1235`)
+  * Log auto-starting the servers only when one is stopped (:issue:`1235`)
+  * Fix the game scene in log lines reading ``Inherit, Flight`` (:issue:`1235`)
+  * Fix errors logged on every scene change, and on quitting, when the server fails its startup checks (:issue:`1376`)
+  * Log each request at the debug level as one line naming its calls and their errors, and stop logging each stream update (:issue:`1219`)
+  * Log the transport connection lines and object store sweeps at the debug level (:issue:`1235`)
+  * Log the address and settings of a server when it starts (:issue:`1235`)
+  * Name a client in log lines by its address and the start of its identifier, and leave out the time, which the game log adds (:issue:`1219`, :issue:`1235`)
 
 * Protocol
 
@@ -92,61 +721,6 @@ Core
   * :breaking:`Breaking` Reject a type named after its service, a method ``GetFoo`` or ``SetFoo`` beside a property ``Foo``, or a parameter or value name that is not ASCII letters and digits (:issue:`1325`, :issue:`1338`)
   * :breaking:`Breaking` Reject a service declared by more than one class, or a parameter defaulting to a value its enumeration does not declare (:issue:`1192`, :issue:`1325`)
   * :breaking:`Breaking` Reject a stream or an event outside a return value, or a stream returned by a procedure that is not internal (:issue:`1269`)
-
-* Logging
-
-  * Log each request at the debug level as one line naming its calls and their errors, and stop logging each stream update (:issue:`1219`)
-  * Log the transport connection lines and object store sweeps at the debug level (:issue:`1235`)
-  * Log the address and settings of a server when it starts (:issue:`1235`)
-  * Name a client in log lines by its address and the start of its identifier, and leave out the time, which the game log adds (:issue:`1219`, :issue:`1235`)
-
-
-
-Server
-^^^^^^
-
-* Servers and settings
-
-  * :breaking:`Breaking` Listen on one port or socket path per server, removing the stream port and stream path settings (:issue:`1219`)
-  * :breaking:`Breaking` Reset each existing server's settings to their defaults, so a TCP/IP and a WebSockets server both use port 50000 until one is changed (:issue:`1219`)
-  * :breaking:`Breaking` Turn on "Auto-accept new clients" for new installs. An existing settings file keeps its value (:issue:`1219`)
-  * Start a new install with a TCP/IP server on port 50000 and a WebSockets server on port 50001, each named for its protocol (:issue:`1349`, :issue:`1371`)
-  * Add \*JSON over HTTP\* to the protocols, on port 50003 by default, and the origins whose web pages may connect to WebSockets and HTTP servers (:issue:`1391`, :issue:`1392`)
-  * Add RTS/CTS flow control to serial IO servers (:issue:`1386`)
-  * Keep the server settings on an upgrade, as the release no longer includes ``settings.cfg`` (:issue:`1349`)
-  * Keep each readable setting from a damaged ``settings.cfg``, and back up a file with no readable settings as ``settings.cfg.bak`` (:issue:`1349`)
-  * Build the serial port code into ``KRPC.Core.dll``, in place of a separate ``KRPC.IO.Ports.dll`` (:issue:`1386`)
-
-* Performance
-
-  * :breaking:`Breaking` Replace "Max. time per update" with "Max. time per frame", 10 ms by default, and "Blocking receives" and "Receive timeout" with "Max. call wait", 5 ms by default (:issue:`1376`)
-  * Hold the frame rate at the new "Target frame rate" setting with adaptive rate control, 60 fps by default (:issue:`1376`)
-  * Add presets to the advanced settings: "Game first", "Balanced" and "Calls first" (:issue:`1376`)
-
-* Server windows
-
-  * Show the number of connected clients beside each server, and remember which servers are expanded (:issue:`1385`)
-  * Name a server added in the window "Server", "Server 2" and so on, and default the port of a WebSockets server to 50001 (:issue:`1371`, :issue:`1385`)
-  * Name the TCP/IP protocol "Protobuf over TCP/IP" (:issue:`1225`)
-  * Reorganize the info window around the frame, with deferred calls, stream updates and a "Limited by" row naming what holds down the call rate (:issue:`1244`, :issue:`1376`)
-  * Widen the server window so the advanced settings fit, and line up their labels (:issue:`1349`)
-  * Give the kRPC windows an opaque background, and hide them while the game hides its UI (:issue:`1349`, :issue:`1376`)
-  * Fix the server window keeping its height after clients disconnect (:issue:`1186`)
-  * Fix "Clear statistics" leaving the data read and written (:issue:`1376`)
-
-* Mods and service errors
-
-  * Keep running when a service has errors, and leave out only the members with them and the members that use them (:issue:`1345`)
-  * Load each supported mod whatever its version, and fail only the calls that use a missing member (:issue:`1341`)
-  * Disable only the integration of a mod that fails to load, and give the reason in the errors of its RPCs (:issue:`1341`, :issue:`1342`)
-  * List the members left out, the RPCs that use them, and the mods whose support failed to load, in a window at the main menu (:issue:`1345`)
-
-* Logging
-
-  * Log a connection the player is asked to allow once, naming the client, and an auto-accepted connection at the debug level (:issue:`1235`)
-  * Log auto-starting the servers only when one is stopped (:issue:`1235`)
-  * Fix the game scene in log lines reading ``Inherit, Flight`` (:issue:`1235`)
-  * Fix errors logged on every scene change, and on quitting, when the server fails its startup checks (:issue:`1376`)
 
 
 
@@ -245,12 +819,6 @@ Kerbal Engineer Redux service
 * Add the Kerbal Engineer Redux service, with impact and suicide burn predictions, the staged vessel simulation in flight and the editor, burn times and rendezvous angles (:issue:`1327`)
 
 
-LIDAR service
-^^^^^^^^^^^^^
-
-* :deprecated:`Deprecated` The ``LIDAR`` service, superseded by ``SpaceCenter.RaycastDistance`` (:issue:`1233`)
-
-
 MechJeb service
 ^^^^^^^^^^^^^^^
 
@@ -322,6 +890,12 @@ Trajectories service
 ^^^^^^^^^^^^^^^^^^^^
 
 * Add the Trajectories service, with the predicted trajectory and impact point, the target, and the descent profile (:issue:`1253`)
+
+
+LIDAR service
+^^^^^^^^^^^^^
+
+* :deprecated:`Deprecated` The ``LIDAR`` service, superseded by ``SpaceCenter.RaycastDistance`` (:issue:`1233`)
 
 
 C-nano client
@@ -730,9 +1304,19 @@ v0.7.0
 ------
 
 
-Core
-^^^^
+Server
+^^^^^^
 
+* :breaking:`Breaking` KSP 1.12.5 is the minimum supported version, matching the maximum (:issue:`1048`)
+* Add the local socket protocol to the server window. It opens no network port (:issue:`1065`)
+* Add the ``TickHoldTimeout`` setting, which bounds how long a client may hold the game on one physics tick (:issue:`1070`)
+* Update the server before the game collects control inputs, so a control input takes effect on the tick of its call (:issue:`1070`)
+* Stop the server whenever no game is loaded, disconnecting clients when the player quits to the main menu (:issue:`1041`)
+* Save the game when setting ``KRPC.GameScene`` leaves flight, unless the game cannot be saved (:issue:`1117`)
+* Remove objects whose game objects are gone from the object store when the game loads, changes scene or destroys a part or vessel (:issue:`1051`)
+* Fix setting ``KRPC.GameScene`` from one editor to the other, or back to flight, breaking the flight camera or failing with a null reference (:issue:`1038`, :issue:`1117`)
+* Fix the error from a call that waits on the game being reported as ``Exception has been thrown by the target of an invocation`` (:issue:`1083`)
+* Fix the end of a long serial port name being hidden in the server window (:issue:`1065`)
 * Server side functions
 
   * Extend ``KRPC.Expression`` to build server side functions, which the server evaluates (:issue:`503`, :issue:`517`, :issue:`521`, :issue:`1124`)
@@ -792,21 +1376,6 @@ Core
   * Fix one server stopping emptying the object store that every server shares (:issue:`1020`)
   * Fix a request naming an object the server no longer has leaving the connection stuck (:issue:`1019`)
 
-
-
-Server
-^^^^^^
-
-* :breaking:`Breaking` KSP 1.12.5 is the minimum supported version, matching the maximum (:issue:`1048`)
-* Add the local socket protocol to the server window. It opens no network port (:issue:`1065`)
-* Add the ``TickHoldTimeout`` setting, which bounds how long a client may hold the game on one physics tick (:issue:`1070`)
-* Update the server before the game collects control inputs, so a control input takes effect on the tick of its call (:issue:`1070`)
-* Stop the server whenever no game is loaded, disconnecting clients when the player quits to the main menu (:issue:`1041`)
-* Save the game when setting ``KRPC.GameScene`` leaves flight, unless the game cannot be saved (:issue:`1117`)
-* Remove objects whose game objects are gone from the object store when the game loads, changes scene or destroys a part or vessel (:issue:`1051`)
-* Fix setting ``KRPC.GameScene`` from one editor to the other, or back to flight, breaking the flight camera or failing with a null reference (:issue:`1038`, :issue:`1117`)
-* Fix the error from a call that waits on the game being reported as ``Exception has been thrown by the target of an invocation`` (:issue:`1083`)
-* Fix the end of a long serial port name being hidden in the server window (:issue:`1065`)
 
 
 SpaceCenter service
@@ -1029,17 +1598,17 @@ KerbalAlarmClock service
 * An alarm keeps working across a quickload, and raises ``KRPC.ObjectDestroyedException`` once the mod no longer has an alarm with its id (:issue:`1051`)
 
 
+RemoteTech service
+^^^^^^^^^^^^^^^^^^
+
+* An ``Antenna`` whose part is destroyed, or that is no longer an antenna, and a ``Comms`` whose vessel is gone, raise ``KRPC.ObjectDestroyedException`` (:issue:`1051`)
+
+
 LIDAR service
 ^^^^^^^^^^^^^
 
 * :breaking:`Breaking` Rename the service from ``LiDAR`` to ``LIDAR`` (:issue:`1149`)
 * A ``Laser`` whose part is destroyed, or that is no longer a laser, raises ``KRPC.ObjectDestroyedException`` (:issue:`1051`)
-
-
-RemoteTech service
-^^^^^^^^^^^^^^^^^^
-
-* An ``Antenna`` whose part is destroyed, or that is no longer an antenna, and a ``Comms`` whose vessel is gone, raise ``KRPC.ObjectDestroyedException`` (:issue:`1051`)
 
 
 C-nano client
@@ -1274,22 +1843,6 @@ v0.6.0
 ------
 
 
-Core
-^^^^
-
-* Add ``Version`` property to ``Core``, set by the server plugin on startup (:issue:`848`)
-* Enable ``TCP_NODELAY`` on client TCP connections, reducing RPC round-trip latency (:issue:`879`)
-* Surface deprecated members (annotated with ``[Obsolete]``) in the service definition and over the wire (:issue:`904`)
-* Add ``KRPC.GameScene`` and make it settable to switch the current game scene (:issue:`897`)
-* :deprecated:`Deprecated` ``KRPC.CurrentGameScene``, kept as a read-only alias of ``KRPC.GameScene`` (:issue:`897`)
-* Add ``AstronautComplex``, ``MissionControl``, ``ResearchAndDevelopment``, ``Administration`` and ``MissionBuilder`` game scenes (:issue:`897`)
-* Fix the game scenes a procedure is available in never being sent by ``GetServices``; the ``game_scenes`` field of every procedure was always empty (:issue:`991`)
-* Reduce copying and allocation overhead receiving protobuf messages (:issue:`972`)
-* Fix the websocket servers rejecting connection requests that are split across multiple reads (:issue:`973`)
-* Fix websocket connection URL query parameter parsing (:issue:`973`)
-* Fix locale issues with type codes in the service description, and HTTP and websocket protocol tokens (:issue:`993`)
-
-
 Server
 ^^^^^^
 
@@ -1301,6 +1854,17 @@ Server
 * Fix incorrect unit shown for "max. time per update" and "receive timeout" (:issue:`919`)
 * Support switching the game scene by setting ``KRPC.GameScene`` (:issue:`897`)
 * Fix repeated toolbar icons appearing in some situations (:issue:`939`)
+* Add ``Version`` property to ``Core``, set by the server plugin on startup (:issue:`848`)
+* Enable ``TCP_NODELAY`` on client TCP connections, reducing RPC round-trip latency (:issue:`879`)
+* Surface deprecated members (annotated with ``[Obsolete]``) in the service definition and over the wire (:issue:`904`)
+* Add ``KRPC.GameScene`` and make it settable to switch the current game scene (:issue:`897`)
+* :deprecated:`Deprecated` ``KRPC.CurrentGameScene``, kept as a read-only alias of ``KRPC.GameScene`` (:issue:`897`)
+* Add ``AstronautComplex``, ``MissionControl``, ``ResearchAndDevelopment``, ``Administration`` and ``MissionBuilder`` game scenes (:issue:`897`)
+* Fix the game scenes a procedure is available in never being sent by ``GetServices``; the ``game_scenes`` field of every procedure was always empty (:issue:`991`)
+* Reduce copying and allocation overhead receiving protobuf messages (:issue:`972`)
+* Fix the websocket servers rejecting connection requests that are split across multiple reads (:issue:`973`)
+* Fix websocket connection URL query parameter parsing (:issue:`973`)
+* Fix locale issues with type codes in the service description, and HTTP and websocket protocol tokens (:issue:`993`)
 
 
 SpaceCenter service
@@ -1540,16 +2104,16 @@ KerbalAlarmClock service
 * Fix accessing an alarm after it has been removed; it now fails with an "Alarm does not exist" error (:issue:`982`)
 
 
-LIDAR service
-^^^^^^^^^^^^^
-
-* Fix ``LiDAR.Available`` incorrectly reporting false in game scenes other than flight (:issue:`937`)
-
-
 RemoteTech service
 ^^^^^^^^^^^^^^^^^^
 
 * Fix ``RemoteTech.Available`` incorrectly reporting false in game scenes other than flight (:issue:`937`)
+
+
+LIDAR service
+^^^^^^^^^^^^^
+
+* Fix ``LiDAR.Available`` incorrectly reporting false in game scenes other than flight (:issue:`937`)
 
 
 C-nano client
@@ -1658,12 +2222,6 @@ krpctools
 
 v0.5.4
 ------
-
-
-Core
-^^^^
-
-* Initial version, split off from ``KRPC.dll``
 
 
 Server

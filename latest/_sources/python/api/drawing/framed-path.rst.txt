@@ -1,0 +1,30 @@
+.. default-domain:: py
+.. highlight:: py
+.. currentmodule:: Drawing
+
+FramedPath
+==========
+
+
+.. class:: FramedPath
+
+   The base class of arcs, circles, lines, polygons and polylines, whose points are positions
+   in a reference frame.
+
+   | Base class: :class:`Path`
+   | Derived classes: :class:`Arc`, :class:`Circle`, :class:`Line`, :class:`Polygon`, :class:`Polyline`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Path`: :attr:`~Path.colors`, :attr:`~Path.thickness`, :attr:`~Path.start_arrow`, :attr:`~Path.end_arrow`, :attr:`~Path.arrow_size`, :attr:`~Path.dashed`, :attr:`~Path.label`
+      * From :class:`Drawable`: :attr:`~Drawable.visible`, :attr:`~Drawable.color`, :attr:`~Drawable.material`, :meth:`~Drawable.remove`
+
+   .. attribute:: reference_frame
+
+      The reference frame for the positions of the object.
+
+      :Attribute: Can be read or written
+      :rtype: :class:`SpaceCenter.ReferenceFrame`
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph

@@ -1,0 +1,101 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::mech_jeb
+
+AircraftApproach
+================
+
+
+.. rust:struct:: AircraftApproach
+
+   The Aircraft Approach and Autoland window, which lands a plane on a runway.
+
+   .. rust:fn:: runways(&self) -> krpc::Result<Vec<String>>
+
+      The names of the runways on the body the vessel is at.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: runway(&self) -> krpc::Result<String>
+              set_runway(&self, value: &str) -> krpc::Result<()>
+
+      The name of the runway to land on. Throws an exception if there is no runway on the
+      body the vessel is at, or when set to the name of no such runway.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: distance_to_runway(&self) -> krpc::Result<f64>
+
+      The distance to the start of the runway, in meters.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: autoland(&self) -> krpc::Result<()>
+
+      Land on the runway. Throws an exception if there is no runway on the body the vessel
+      is at.
+
+      :Game Scenes: Flight
+
+   .. rust:fn:: abort(&self) -> krpc::Result<()>
+
+      Stop the autoland.
+
+      :Game Scenes: Flight
+
+   .. rust:fn:: enabled(&self) -> krpc::Result<bool>
+
+      Whether the autoland is running.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: state(&self) -> krpc::Result<String>
+
+      The stage of the approach, as MechJeb's window describes it.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: glideslope(&self) -> krpc::Result<f64>
+              set_glideslope(&self, value: f64) -> krpc::Result<()>
+
+      The glideslope of the approach, in degrees.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: approach_speed(&self) -> krpc::Result<f64>
+              set_approach_speed(&self, value: f64) -> krpc::Result<()>
+
+      The speed of the approach, in :math:`\mathrm{m/s}`.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: touchdown_speed(&self) -> krpc::Result<f64>
+              set_touchdown_speed(&self, value: f64) -> krpc::Result<()>
+
+      The speed at touchdown, in :math:`\mathrm{m/s}`.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: engage_reverse_if_available(&self) -> krpc::Result<bool>
+              set_engage_reverse_if_available(&self, value: bool) -> krpc::Result<()>
+
+      Whether to reverse the thrust at touchdown, on engines that can.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: brake_as_soon_as_landed(&self) -> krpc::Result<bool>
+              set_brake_as_soon_as_landed(&self, value: bool) -> krpc::Result<()>
+
+      Whether to brake as soon as the vessel is landed.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight

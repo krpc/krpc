@@ -1,0 +1,1035 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: spacecenter
+   :no-index:
+
+AutoPilot
+=========
+
+
+.. go:type:: AutoPilot
+
+   Provides basic auto-piloting utilities for a vessel.
+   Created by calling :go:meth:`~spacecenter.Vessel.AutoPilot`.
+
+   .. note::
+
+      If a client engages the auto-pilot and then closes its connection to the server,
+      the auto-pilot will be disengaged. Its configuration and target are left unchanged.
+
+   .. go:method:: SAS(ctx context.Context) (bool, error)
+                  SetSAS(ctx context.Context, value bool) error
+
+      The state of SAS.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Equivalent to :go:meth:`~spacecenter.Control.SAS`.
+         Throws an exception if set to ``true`` while the auto-pilot is engaged, as the
+         auto-pilot holds SAS off for as long as it is flying the vessel.
+
+   .. go:method:: SASMode(ctx context.Context) (SASMode, error)
+                  SetSASMode(ctx context.Context, value SASMode) error
+
+      The current :go:meth:`~spacecenter.AutoPilot.SASMode`.
+      These modes are equivalent to the mode buttons to the left of the navball that appear
+      when SAS is enabled.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~spacecenter.SASMode`
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Equivalent to :go:meth:`~spacecenter.Control.SASMode`.
+         Throws an exception if set to a mode not in :go:meth:`~spacecenter.AutoPilot.AvailableSASModes`.
+
+   .. go:method:: AvailableSASModes(ctx context.Context) (map[SASMode]struct{}, error)
+
+      The SAS modes that :go:meth:`~spacecenter.AutoPilot.SASMode` can be set to.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``map[SASMode]struct{}``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Equivalent to :go:meth:`~spacecenter.Control.AvailableSASModes`. The modes depend on the SAS
+         level of the vessel's pilot or probe core, the navball speed mode, and whether
+         there is a target and a maneuver node.
+
+   .. go:method:: Engaged(ctx context.Context) (bool, error)
+                  SetEngaged(ctx context.Context, value bool) error
+
+      Whether the auto-pilot is engaged.
+      Setting to ``true`` engages the auto-pilot; setting to ``false`` disengages it.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: UpdateMode(ctx context.Context) (AutoPilotUpdateMode, error)
+                  SetUpdateMode(ctx context.Context, value AutoPilotUpdateMode) error
+
+      When the auto-pilot's control loop runs within a server update, relative to the
+      calls the update executes. Defaults to
+      :go:const:`~spacecenter.AutoPilotUpdateModeAfterCalls`.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~spacecenter.AutoPilotUpdateMode`
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The loop runs once per physics tick; this chooses where in the tick that is.
+         Together with ``KRPC.HoldTick`` it lets a program place the loop exactly within
+         its own read, compute and write. When no server is running the loop runs at the
+         point the game takes control inputs at, whatever the mode, so a vessel is never left
+         without control input.
+
+   .. go:method:: Update(ctx context.Context) error
+
+      Run one tick of the auto-pilot's control loop now. Does nothing if it has already run
+      on this physics tick. Throws an exception if the auto-pilot is not engaged.
+
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         For :go:const:`~spacecenter.AutoPilotUpdateModeManual`, where the loop runs only when this is
+         called. In the other modes this runs it early; either way it runs once per tick. On a
+         tick it is not called for, the vessel keeps the control output of the last tick it did
+         run on, and after a tenth of a second of that the auto-pilot stops contributing any
+         control input at all.
+
+   .. go:method:: ShowInfoUI(ctx context.Context) (bool, error)
+                  SetShowInfoUI(ctx context.Context, value bool) error
+
+      Whether an in-game window showing the auto-pilot's state (engagement, attitude error,
+      target, angular rate, inner-loop PID gains and oscillation suppression) is displayed for
+      this vessel. Defaults to ``false``. This is a debugging aid; the window is reset to
+      hidden when the game is restarted.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: Reset(ctx context.Context) error
+
+      Disengages the auto-pilot and resets all configuration parameters to their defaults.
+      Also resets the target pitch, heading and roll, and clears all internal controller
+      state, including the oscillation detector's structural level, which otherwise
+      persists across engagements so that a craft known to be flexible re-latches quickly.
+
+      :Game Scenes: Flight
+
+   .. go:method:: ReferenceFrame(ctx context.Context) (ReferenceFrame, error)
+                  SetReferenceFrame(ctx context.Context, value ReferenceFrame) error
+
+      The reference frame for the target direction (:go:meth:`~spacecenter.AutoPilot.TargetDirection`).
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~spacecenter.ReferenceFrame`
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         An error will be thrown if this property is set to a reference frame that rotates with
+         the vessel being controlled, as it is impossible to rotate the vessel in such a
+         reference frame.
+
+         The target and the :go:meth:`~spacecenter.AutoPilot.UpReference` are held as vectors in this frame, so
+         changing it re-interprets them in the new frame rather than converting them: the
+         orientation the vessel is held in, and what a given :go:meth:`~spacecenter.AutoPilot.TargetRoll` means,
+         both change. Set the frame first, then the target. With a
+         :go:meth:`~spacecenter.AutoPilot.TargetSmoothingTime`, the vessel turns smoothly to the new target from the
+         orientation it was holding.
+
+   .. go:method:: TargetPitch(ctx context.Context) (float32, error)
+                  SetTargetPitch(ctx context.Context, value float32) error
+
+      The target pitch, in degrees, between -90° and +90°.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         A convenience for aiming the nose by angle. Heading (and hence roll) is ill-defined when
+         the nose is near vertical (a pitch near -90° or +90°). Near the vertical prefer
+         :go:meth:`~spacecenter.AutoPilot.TargetDirection` or :go:meth:`~spacecenter.AutoPilot.SetDirectionAndUp`. The setter preserves the
+         current roll relative to :go:meth:`~spacecenter.AutoPilot.UpReference`.
+
+   .. go:method:: TargetHeading(ctx context.Context) (float32, error)
+                  SetTargetHeading(ctx context.Context, value float32) error
+
+      The target heading, in degrees, between 0° and 360°.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         A convenience for aiming the nose by angle, ill-defined when the nose is near vertical
+         (a pitch near -90° or +90°). See :go:meth:`~spacecenter.AutoPilot.TargetPitch`. The setter preserves the
+         current roll
+         relative to :go:meth:`~spacecenter.AutoPilot.UpReference`.
+
+   .. go:method:: TargetRoll(ctx context.Context) (float32, error)
+                  SetTargetRoll(ctx context.Context, value float32) error
+
+      The target roll, in degrees, measured about the vessel's nose relative to the
+      :go:meth:`~spacecenter.AutoPilot.UpReference` (roll 0 aligns the vessel's dorsal/roof axis with the reference;
+      positive roll banks right). ``NaN`` if no target roll is set.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         When left unset (``NaN``) the auto-pilot suppresses roll rotation, driving the roll
+         rate to zero instead of holding a specific roll angle. Setting a value re-rolls the
+         current target to that angle relative to the up reference while keeping the nose direction.
+         With the default reference (the frame's up) this is the roll away from the vertical, and
+         is ill-defined only when the nose points along the reference (near straight up or down).
+         To hold a well-defined roll through the vertical, such as through a gravity turn, set
+         the up reference off the flight path (see
+         :go:meth:`~spacecenter.AutoPilot.SetDirectionAndUp` / :go:meth:`~spacecenter.AutoPilot.UpReference`).
+
+   .. go:method:: UpReference(ctx context.Context) ([3]float64, error)
+                  SetUpReference(ctx context.Context, value [3]float64) error
+
+      The reference direction, in the reference frame specified by :go:meth:`~spacecenter.AutoPilot.ReferenceFrame`,
+      that :go:meth:`~spacecenter.AutoPilot.TargetRoll` is measured against: at roll 0 the vessel's dorsal (roof)
+      axis is aligned with this vector's component perpendicular to the nose. Defaults to the
+      frame's up (the zenith / radial-out direction).
+
+      :Property: Can be read or written
+      :rtype: ``[3]float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Setting this re-anchors how roll is measured without moving the current target, so
+         the reference can be set once and then rolls commanded against it with
+         :go:meth:`~spacecenter.AutoPilot.TargetRoll` while the nose direction changes freely. It is also set as a side
+         effect of :go:meth:`~spacecenter.AutoPilot.SetDirectionAndUp`. Setting the target rotation, target direction,
+         or the scalar pitch/heading leaves it unchanged. Choosing a reference off the flight path
+         keeps roll well-defined through the vertical.
+
+         Because roll is measured against this reference, changing it changes the angle that
+         :go:meth:`~spacecenter.AutoPilot.TargetRoll` and :go:meth:`~spacecenter.AutoPilot.CurrentTargetRoll` report, even though the
+         vessel is still being held in exactly the same orientation. Set the reference first and
+         the roll afterwards, or set both at once with :go:meth:`~spacecenter.AutoPilot.SetDirectionAndUp`.
+
+   .. go:method:: TargetPitchAndHeading(ctx context.Context, pitch float32, heading float32) error
+
+      Set target pitch and heading angles.
+
+      :param pitch: Target pitch angle, in degrees between -90° and +90°.
+      :param heading: Target heading angle, in degrees between 0° and 360°.
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         A convenience for aiming the nose by angle; heading is ill-defined when the nose is near
+         vertical (a pitch near -90° or +90°), so near the vertical prefer
+         :go:meth:`~spacecenter.AutoPilot.TargetDirection` or
+         :go:meth:`~spacecenter.AutoPilot.SetDirectionAndUp`. Preserves the current roll relative to
+         :go:meth:`~spacecenter.AutoPilot.UpReference`.
+
+   .. go:method:: TargetDirection(ctx context.Context) ([3]float64, error)
+                  SetTargetDirection(ctx context.Context, value [3]float64) error
+
+      Direction vector corresponding to the target pitch and heading.
+      This is in the reference frame specified by :go:meth:`~spacecenter.AutoPilot.ReferenceFrame`.
+
+      :Property: Can be read or written
+      :rtype: ``[3]float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The setter re-aims the nose and nothing else: it preserves the current
+         :go:meth:`~spacecenter.AutoPilot.TargetRoll` relative to :go:meth:`~spacecenter.AutoPilot.UpReference`, and leaves roll
+         suppressed if no target roll is set. Point the nose repeatedly and a commanded roll is
+         held throughout.
+
+   .. go:method:: TargetRotation(ctx context.Context) ([4]float64, error)
+                  SetTargetRotation(ctx context.Context, value [4]float64) error
+
+      The target rotation quaternion. Setting this also sets the target roll.
+      This is in the reference frame specified by :go:meth:`~spacecenter.AutoPilot.ReferenceFrame`.
+
+      :Property: Can be read or written
+      :rtype: ``[4]float64``
+      :Game Scenes: Flight
+
+   .. go:method:: SetDirectionAndUp(ctx context.Context, direction [3]float64, up [3]float64, opts ...AutoPilotSetDirectionAndUpOption) error
+
+      Set the target attitude from a nose direction and an up vector: point the nose along
+      *direction* and roll so the vessel's dorsal (roof) axis aligns with
+      *up* (its component perpendicular to the nose), then apply an optional
+      *roll* offset about the nose. Both vectors are in the reference frame
+      specified by :go:meth:`~spacecenter.AutoPilot.ReferenceFrame`.
+
+      :param direction: The direction to point the nose in.
+      :param up: The reference direction the roof is rolled towards. Need not be normalized or perpendicular to *direction*, as its component perpendicular to the nose is used. Stored as the :go:meth:`~spacecenter.AutoPilot.UpReference`.
+      :param roll: An additional roll about the nose, in degrees (positive banks right). Defaults to 0. Pass it with ``WithRoll``. Defaults to ``0.0``.
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         This is the way to hold a well-defined orientation through a maneuver such as a
+         gravity turn: pass a fixed *up* (say north) and the roll stays defined the
+         whole way, with no singularity at the vertical. It is well-defined for every nose direction
+         except *up* parallel to *direction* (asking the roof to
+         point where the nose already points), where it falls back to pointing the nose only.
+         Equivalent to setting :go:meth:`~spacecenter.AutoPilot.UpReference` to *up*, aiming at
+         *direction* and setting :go:meth:`~spacecenter.AutoPilot.TargetRoll` to
+         *roll*.
+
+   .. go:method:: CurrentTargetPitch(ctx context.Context) (float32, error)
+
+      The current target pitch the auto-pilot is tracking, in degrees. When
+      :go:meth:`~spacecenter.AutoPilot.TargetSmoothingTime` is non-zero this lags the commanded
+      :go:meth:`~spacecenter.AutoPilot.TargetPitch` while a change is slewed in; otherwise the two are equal.
+      A convenience scalar, ill-defined near the vertical. See :go:meth:`~spacecenter.AutoPilot.TargetPitch`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+   .. go:method:: CurrentTargetHeading(ctx context.Context) (float32, error)
+
+      The current target heading the auto-pilot is tracking, in degrees. When
+      :go:meth:`~spacecenter.AutoPilot.TargetSmoothingTime` is non-zero this lags the commanded
+      :go:meth:`~spacecenter.AutoPilot.TargetHeading` while a change is slewed in; otherwise the two are equal.
+      A convenience scalar, ill-defined near the vertical. See :go:meth:`~spacecenter.AutoPilot.TargetHeading`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+   .. go:method:: CurrentTargetRoll(ctx context.Context) (float32, error)
+
+      The current target roll the auto-pilot is tracking, in degrees. When
+      :go:meth:`~spacecenter.AutoPilot.TargetSmoothingTime` is non-zero this lags the commanded
+      :go:meth:`~spacecenter.AutoPilot.TargetRoll` while a change is slewed in; otherwise the two are equal.
+      ``NaN`` if no target roll is set.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+   .. go:method:: CurrentTargetDirection(ctx context.Context) ([3]float64, error)
+
+      Direction vector corresponding to the current target pitch and heading
+      (see :go:meth:`~spacecenter.AutoPilot.CurrentTargetPitch`), in the reference frame specified by
+      :go:meth:`~spacecenter.AutoPilot.ReferenceFrame`. Lags :go:meth:`~spacecenter.AutoPilot.TargetDirection` while a change is
+      slewed in when :go:meth:`~spacecenter.AutoPilot.TargetSmoothingTime` is non-zero.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[3]float64``
+      :Game Scenes: Flight
+
+   .. go:method:: CurrentTargetRotation(ctx context.Context) ([4]float64, error)
+
+      The current target rotation quaternion the auto-pilot is tracking, in the reference frame
+      specified by :go:meth:`~spacecenter.AutoPilot.ReferenceFrame`. Lags :go:meth:`~spacecenter.AutoPilot.TargetRotation` while a
+      change is slewed in when :go:meth:`~spacecenter.AutoPilot.TargetSmoothingTime` is non-zero.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[4]float64``
+      :Game Scenes: Flight
+
+   .. go:method:: Wait(ctx context.Context, opts ...AutoPilotWaitOption) error
+
+      Blocks until the vessel is pointing in the target direction and has
+      the target roll (if set). Throws an exception if the auto-pilot has not been engaged.
+
+      :param timeout: Maximum time to wait in seconds. If not specified, waits indefinitely. Pass it with ``WithTimeout``. Defaults to ``-1.0``.
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+   .. go:method:: StoppingAngleThreshold(ctx context.Context) (float32, error)
+                  SetStoppingAngleThreshold(ctx context.Context, value float32) error
+
+      The threshold, in degrees, below which the pointing error must fall for
+      :go:meth:`~spacecenter.AutoPilot.Wait` to return. Defaults to 1 degree.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+   .. go:method:: StoppingVelocityThreshold(ctx context.Context) (float32, error)
+                  SetStoppingVelocityThreshold(ctx context.Context, value float32) error
+
+      The threshold angular velocity, in :math:`\mathrm{rad/s}`, below which the vessel's angular
+      velocity relative to the target must fall for :go:meth:`~spacecenter.AutoPilot.Wait` to return.
+      Defaults to 0.05 :math:`\mathrm{rad/s}`.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+   .. go:method:: Error(ctx context.Context) (float32, error)
+
+      The error, in degrees, between the direction the ship has been asked
+      to point in and the direction it is pointing in. Throws an exception if the auto-pilot
+      has not been engaged and SAS is not enabled or is in stability assist mode.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         This is the error relative to the commanded target. While a change is being slewed in
+         (see :go:meth:`~spacecenter.AutoPilot.TargetSmoothingTime`) it differs from :go:meth:`~spacecenter.AutoPilot.CurrentError`, the
+         error relative to the target the auto-pilot is currently tracking.
+
+   .. go:method:: AttitudeError(ctx context.Context) ([3]float64, error)
+
+      The per-axis attitude error ``(pitch, yaw, roll)``, in degrees, between the vessel's current
+      attitude and the commanded target. All three components come from one singularity-free
+      residual decomposition, so they stay well-defined near the vertical (unlike a subtraction
+      of pitch/heading/roll angles). The scalar :go:meth:`~spacecenter.AutoPilot.PitchError`,
+      :go:meth:`~spacecenter.AutoPilot.HeadingError` and :go:meth:`~spacecenter.AutoPilot.RollError` are the magnitudes of the pitch, yaw
+      and roll components respectively. Throws an exception if the auto-pilot has not been
+      engaged.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[3]float64``
+      :Game Scenes: Flight
+
+   .. go:method:: PitchError(ctx context.Context) (float32, error)
+
+      The error, in degrees, between the vessels current and target pitch.
+      Throws an exception if the auto-pilot has not been engaged.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The pitch component of :go:meth:`~spacecenter.AutoPilot.AttitudeError`, the pitch part of the direction
+         error resolved in the roll-invariant frame, well-defined near the vertical.
+
+   .. go:method:: HeadingError(ctx context.Context) (float32, error)
+
+      The error, in degrees, between the vessels current and target heading.
+      Throws an exception if the auto-pilot has not been engaged.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The yaw component of :go:meth:`~spacecenter.AutoPilot.AttitudeError`, the yaw part of the direction error
+         resolved in the roll-invariant frame, well-defined near the vertical, where the absolute
+         heading is undefined at the pole.
+
+   .. go:method:: RollError(ctx context.Context) (float32, error)
+
+      The error, in degrees, between the vessels current and target roll.
+      Throws an exception if the auto-pilot has not been engaged or no target roll is set.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Measured about the vessel's nose axis, so it stays well-defined near the vertical
+         singularity. A subtraction of pitch, heading and roll angles has a roll term that is
+         ill-conditioned when the vessel points close to straight up or down.
+
+   .. go:method:: CurrentError(ctx context.Context) (float32, error)
+
+      The error, in degrees, between the direction the auto-pilot is currently tracking and the
+      direction the ship is pointing in. Unlike :go:meth:`~spacecenter.AutoPilot.Error` (which is relative to the
+      commanded target), this is relative to the slewed target the auto-pilot is currently
+      holding, so it stays small while a smoothed change (see :go:meth:`~spacecenter.AutoPilot.TargetSmoothingTime`)
+      is fed in. Equal to :go:meth:`~spacecenter.AutoPilot.Error` when smoothing is off. Throws an exception if the
+      auto-pilot has not been engaged.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+   .. go:method:: CurrentAttitudeError(ctx context.Context) ([3]float64, error)
+
+      The per-axis attitude error ``(pitch, yaw, roll)``, in degrees, between the vessel's current
+      attitude and the target the auto-pilot is currently tracking (the slewed target, see
+      :go:meth:`~spacecenter.AutoPilot.CurrentTargetRotation`). Like :go:meth:`~spacecenter.AutoPilot.AttitudeError` but relative to the
+      current target, so it stays small while a smoothed change (see
+      :go:meth:`~spacecenter.AutoPilot.TargetSmoothingTime`) is fed in; equal to :go:meth:`~spacecenter.AutoPilot.AttitudeError` when
+      smoothing is off. Throws an exception if the auto-pilot has not been engaged.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[3]float64``
+      :Game Scenes: Flight
+
+   .. go:method:: CurrentPitchError(ctx context.Context) (float32, error)
+
+      The error, in degrees, between the vessels current pitch and the pitch the auto-pilot is
+      currently tracking (see :go:meth:`~spacecenter.AutoPilot.CurrentTargetPitch`). Throws an exception if the
+      auto-pilot has not been engaged.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The pitch component of :go:meth:`~spacecenter.AutoPilot.CurrentAttitudeError`, well-defined near the vertical.
+
+   .. go:method:: CurrentHeadingError(ctx context.Context) (float32, error)
+
+      The error, in degrees, between the vessels current heading and the heading the auto-pilot
+      is currently tracking (see :go:meth:`~spacecenter.AutoPilot.CurrentTargetHeading`). Throws an exception if the
+      auto-pilot has not been engaged.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The yaw component of :go:meth:`~spacecenter.AutoPilot.CurrentAttitudeError`, well-defined near the vertical.
+
+   .. go:method:: CurrentRollError(ctx context.Context) (float32, error)
+
+      The error, in degrees, between the vessels current roll and the roll the auto-pilot is
+      currently tracking (see :go:meth:`~spacecenter.AutoPilot.CurrentTargetRoll`). Throws an exception if the
+      auto-pilot has not been engaged or no target roll is set.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Measured about the vessel's nose axis, so it stays well-defined near the vertical
+         singularity. See :go:meth:`~spacecenter.AutoPilot.RollError`.
+
+   .. go:method:: RollStartAngle(ctx context.Context) (float64, error)
+                  SetRollStartAngle(ctx context.Context, value float64) error
+
+      The direction error, in degrees, above which roll blending is fully suppressed.
+      Defaults to 20 degrees.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: RollEngageAngle(ctx context.Context) (float64, error)
+                  SetRollEngageAngle(ctx context.Context, value float64) error
+
+      The direction error, in degrees, below which roll is fully engaged.
+      Roll blends linearly between :go:meth:`~spacecenter.AutoPilot.RollStartAngle` and this value.
+      Defaults to 15 degrees.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: MaxAngularVelocity(ctx context.Context) ([3]float64, error)
+                  SetMaxAngularVelocity(ctx context.Context, value [3]float64) error
+
+      The maximum angular velocity of the vessel, in :math:`\mathrm{rad/s}`, for each of the
+      pitch, roll and yaw axes. Limits the target angular velocity computed by the bang-bang
+      profile so that vessels with very high torque availability do not spin faster than
+      desired. Defaults to 1 :math:`\mathrm{rad/s}` for each axis.
+
+      :Property: Can be read or written
+      :rtype: ``[3]float64``
+      :Game Scenes: Flight
+
+   .. go:method:: LimitAngularVelocity(ctx context.Context) (bool, error)
+                  SetLimitAngularVelocity(ctx context.Context, value bool) error
+
+      Whether to also limit the angular velocity to what the control surfaces hold against
+      the aerodynamic forces. Defaults to ``true``.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         When disabled, only :go:meth:`~spacecenter.AutoPilot.MaxAngularVelocity` limits the angular velocity. Not
+         applied when Ferram Aerospace Research is installed.
+
+   .. go:method:: PitchYawAttenuationAngle(ctx context.Context) (float64, error)
+                  SetPitchYawAttenuationAngle(ctx context.Context, value float64) error
+
+      The angle, in degrees, at which the autopilot considers the vessel to be pointing close
+      to the target direction. This sets the high angle of the pitch/yaw pointing deadband: at
+      or above this error the target velocity is at full, and below it the target velocity
+      ramps linearly to zero at half this angle, so the vessel coasts to a stop. Pitch and yaw
+      are controlled jointly, so a single angle applies to both. Defaults to 1°. The angle in
+      use shrinks in proportion to the share of the torque that comes from control surfaces.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: RollAttenuationAngle(ctx context.Context) (float64, error)
+                  SetRollAttenuationAngle(ctx context.Context, value float64) error
+
+      The angle, in degrees, at which the autopilot considers the vessel to be pointing close
+      to the target roll. This sets the high angle of the roll-axis pointing deadband: at or
+      above this error the target velocity is at full, and below it the target velocity ramps
+      linearly to zero at half this angle, so the roll coasts to a stop. Defaults to 1°. The
+      angle in use shrinks in proportion to the share of the torque that comes from control
+      surfaces.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: AutoTune(ctx context.Context) (bool, error)
+                  SetAutoTune(ctx context.Context, value bool) error
+
+      Whether the rotation rate controllers PID parameters should be automatically tuned
+      using the vessels moment of inertia and available torque. Defaults to ``true``.
+      See :go:meth:`~spacecenter.AutoPilot.TimeToPeak` and :go:meth:`~spacecenter.AutoPilot.Overshoot`.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: TimeToPeak(ctx context.Context) ([3]float64, error)
+                  SetTimeToPeak(ctx context.Context, value [3]float64) error
+
+      The target time to peak used to autotune the PID controllers.
+      A vector of three times, in seconds, for each of the pitch, roll and yaw axes.
+      Defaults to 1 second for each axis.
+
+      :Property: Can be read or written
+      :rtype: ``[3]float64``
+      :Game Scenes: Flight
+
+   .. go:method:: SoftStartTime(ctx context.Context) (float64, error)
+                  SetSoftStartTime(ctx context.Context, value float64) error
+
+      The duration, in seconds, over which the control output is faded in when the
+      autopilot is engaged. This soft-start spreads the engagement transient over many
+      physics ticks so engaging (on the pad or mid-flight) does not command a near-maximum
+      control deflection that can excite an oscillation. Defaults to 0.5 seconds.
+      Set to 0 to disable the fade-in.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: TargetSmoothingTime(ctx context.Context) (float64, error)
+                  SetTargetSmoothingTime(ctx context.Context, value float64) error
+
+      The duration, in seconds, over which a change to the target attitude is applied to the
+      control target. When set above zero, changing the target pitch, heading, roll, direction
+      or rotation makes the effective control target ramp smoothly (a constant-rate rotation)
+      from its current value to the new value over this many seconds, rather than jumping
+      instantly. This lets a slow control loop drive a smooth maneuver (for example a gravity
+      turn) without inducing oscillation from stepwise target changes. Defaults to 0
+      (instantaneous).
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: Overshoot(ctx context.Context) ([3]float64, error)
+                  SetOvershoot(ctx context.Context, value [3]float64) error
+
+      The target overshoot percentage used to autotune the PID controllers.
+      A vector of three values, between 0 and 1, for each of the pitch, roll and yaw axes.
+      Defaults to 0.01 for each axis.
+
+      :Property: Can be read or written
+      :rtype: ``[3]float64``
+      :Game Scenes: Flight
+
+   .. go:method:: PitchPIDGains(ctx context.Context) ([3]float64, error)
+                  SetPitchPIDGains(ctx context.Context, value [3]float64) error
+
+      Gains for the pitch PID controller.
+
+      :Property: Can be read or written
+      :rtype: ``[3]float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         When :go:meth:`~spacecenter.AutoPilot.AutoTune` is true, these values are updated automatically,
+         which will overwrite any manual changes.
+
+   .. go:method:: RollPIDGains(ctx context.Context) ([3]float64, error)
+                  SetRollPIDGains(ctx context.Context, value [3]float64) error
+
+      Gains for the roll PID controller.
+
+      :Property: Can be read or written
+      :rtype: ``[3]float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         When :go:meth:`~spacecenter.AutoPilot.AutoTune` is true, these values are updated automatically,
+         which will overwrite any manual changes.
+
+   .. go:method:: YawPIDGains(ctx context.Context) ([3]float64, error)
+                  SetYawPIDGains(ctx context.Context, value [3]float64) error
+
+      Gains for the yaw PID controller.
+
+      :Property: Can be read or written
+      :rtype: ``[3]float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         When :go:meth:`~spacecenter.AutoPilot.AutoTune` is true, these values are updated automatically,
+         which will overwrite any manual changes.
+
+   .. go:method:: PitchYawRateFilterMode(ctx context.Context) (RateFilterMode, error)
+                  SetPitchYawRateFilterMode(ctx context.Context, value RateFilterMode) error
+
+      Controls the rate-feedback filtering (the wobble-suppression filter on the measured
+      angular velocity) for the pitch and yaw axes of a structurally flexible vessel. When
+      :go:const:`~spacecenter.RateFilterModeAutomatic` (the default) the auto-pilot detects the
+      oscillation at runtime, estimates its frequency and routes it to the appropriate tool
+      (a notch filter for a low-frequency mode near the control band, a low-pass for a
+      high-frequency mode). :go:const:`~spacecenter.RateFilterModeOff` disables rate filtering only,
+      leaving the other oscillation mitigations unaffected. :go:const:`~spacecenter.RateFilterModeNotch`
+      and :go:const:`~spacecenter.RateFilterModeLowPass` force the respective tool unconditionally at
+      :go:meth:`~spacecenter.AutoPilot.PitchYawOscillationFrequency`, for a vessel known in advance to be
+      flexible.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~spacecenter.RateFilterMode`
+      :Game Scenes: Flight
+
+   .. go:method:: RollRateFilterMode(ctx context.Context) (RateFilterMode, error)
+                  SetRollRateFilterMode(ctx context.Context, value RateFilterMode) error
+
+      Controls the rate-feedback filtering for the roll axis. Behaves as
+      :go:meth:`~spacecenter.AutoPilot.PitchYawRateFilterMode` but for roll, using
+      :go:meth:`~spacecenter.AutoPilot.RollOscillationFrequency`. Defaults to
+      :go:const:`~spacecenter.RateFilterModeAutomatic`.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~spacecenter.RateFilterMode`
+      :Game Scenes: Flight
+
+   .. go:method:: PitchYawOscillationFrequency(ctx context.Context) (float64, error)
+                  SetPitchYawOscillationFrequency(ctx context.Context, value float64) error
+
+      The structural mode frequency, in Hz, for the pitch/yaw axis group. Used directly as the
+      filter frequency in :go:const:`~spacecenter.RateFilterModeNotch` / :go:const:`~spacecenter.RateFilterModeLowPass`
+      mode, and as the seed for the automatic frequency estimator before it acquires. Defaults
+      to 1.5 Hz.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: RollOscillationFrequency(ctx context.Context) (float64, error)
+                  SetRollOscillationFrequency(ctx context.Context, value float64) error
+
+      The structural mode frequency, in Hz, for the roll axis. Behaves as
+      :go:meth:`~spacecenter.AutoPilot.PitchYawOscillationFrequency` but for roll. Defaults to 1.5 Hz.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: OscillationNotchQ(ctx context.Context) (float64, error)
+                  SetOscillationNotchQ(ctx context.Context, value float64) error
+
+      The quality factor of the notch filter used to suppress a low-frequency structural mode.
+      A higher value gives a narrower notch (less in-band control lag but less tolerance to the
+      mode frequency drifting); a lower value gives a wider notch. Defaults to 2.5. This is an
+      advanced tuning parameter.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: OscillationBandwidthFloorMode(ctx context.Context) (MitigationMode, error)
+                  SetOscillationBandwidthFloorMode(ctx context.Context, value MitigationMode) error
+
+      Controls the bandwidth-floor mitigation: the reduction of the inner control loop
+      bandwidth on a structurally flexible axis, the primary oscillation stabilizer. When
+      :go:const:`~spacecenter.MitigationModeAutomatic` (the default) it engages on a latched axis
+      while holding (and during a detected limit cycle). :go:const:`~spacecenter.MitigationModeOff`
+      never reduces the bandwidth; :go:const:`~spacecenter.MitigationModeForced` keeps it fully
+      reduced at all times.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~spacecenter.MitigationMode`
+      :Game Scenes: Flight
+
+   .. go:method:: OscillationBandwidthFloor(ctx context.Context) (float64, error)
+                  SetOscillationBandwidthFloor(ctx context.Context, value float64) error
+
+      The inner control loop bandwidth, in :math:`\mathrm{rad/s}`, that an axis is reduced
+      towards while the bandwidth-floor mitigation is engaged on it. Lowering it suppresses
+      oscillation more strongly; raising it keeps more control authority at the cost of
+      allowing more wobble. Defaults to 1 :math:`\mathrm{rad/s}`. This is an advanced tuning
+      parameter.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: OscillationFeedforwardMode(ctx context.Context) (MitigationMode, error)
+                  SetOscillationFeedforwardMode(ctx context.Context, value MitigationMode) error
+
+      Controls the feedforward-cut mitigation: removal of the acceleration feedforward on a
+      structurally flexible axis while holding, so it cannot re-excite a residual mode at
+      the reduced bandwidth. When :go:const:`~spacecenter.MitigationModeAutomatic` (the default) it
+      follows the hold gate on a latched axis. :go:const:`~spacecenter.MitigationModeOff` never cuts
+      the feedforward; :go:const:`~spacecenter.MitigationModeForced` always cuts it fully.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~spacecenter.MitigationMode`
+      :Game Scenes: Flight
+
+   .. go:method:: OscillationOutputFilterMode(ctx context.Context) (MitigationMode, error)
+                  SetOscillationOutputFilterMode(ctx context.Context, value MitigationMode) error
+
+      Controls the output-smoothing mitigation: a low-pass on the delivered actuator
+      command that caps residual control chatter. When
+      :go:const:`~spacecenter.MitigationModeAutomatic` (the default) it engages on a latched axis
+      (and, lightly, while the oscillation detector is firing on an unlatched one).
+      :go:const:`~spacecenter.MitigationModeOff` never smooths; :go:const:`~spacecenter.MitigationModeForced`
+      smooths fully at all times.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~spacecenter.MitigationMode`
+      :Game Scenes: Flight
+
+   .. go:method:: PitchYawControlOscillation(ctx context.Context) (float64, error)
+
+      The current amplitude of control-output oscillation on the pitch/yaw axis group, measured as
+      the deviation of the delivered control about its slowly-varying trim. A settled hold sits
+      near zero; a sustained limit cycle drives it toward 1. Read-only.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: RollControlOscillation(ctx context.Context) (float64, error)
+
+      The current amplitude of control-output oscillation on the roll axis, measured as the
+      deviation of the delivered control about its slowly-varying trim. Read-only. See
+      :go:meth:`~spacecenter.AutoPilot.PitchYawControlOscillation`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: OscillationLevel(ctx context.Context) ([3]float64, error)
+
+      A measure, between 0 and 1 for each of the pitch, roll and yaw axes, of how strongly the
+      auto-pilot currently detects structural oscillation (wobble) on that axis. 0 means none
+      detected; values approaching 1 mean a sustained structural oscillation. Read-only.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[3]float64``
+      :Game Scenes: Flight
+
+   .. go:method:: PitchYawOscillationLatched(ctx context.Context) (bool, error)
+
+      Whether the auto-pilot has confirmed the pitch/yaw axes to be structurally flexible and
+      latched oscillation suppression on for them. Read-only. See
+      :go:meth:`~spacecenter.AutoPilot.PitchYawRateFilterMode`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: RollOscillationLatched(ctx context.Context) (bool, error)
+
+      Whether the auto-pilot has confirmed the roll axis to be structurally flexible and latched
+      oscillation suppression on for it. Read-only. See :go:meth:`~spacecenter.AutoPilot.RollRateFilterMode`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: PitchYawOscillationDetectedFrequency(ctx context.Context) (float64, error)
+
+      The structural oscillation frequency, in Hz, estimated by the automatic detector for the
+      pitch/yaw axis group, or ``NaN`` until the estimator acquires. The estimator runs in
+      all modes, so this is observable even when suppression is off or forced. Read-only.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: RollOscillationDetectedFrequency(ctx context.Context) (float64, error)
+
+      The structural oscillation frequency, in Hz, estimated by the automatic detector for the
+      roll axis, or ``NaN`` until the estimator acquires. Read-only. See
+      :go:meth:`~spacecenter.AutoPilot.PitchYawOscillationDetectedFrequency`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+   .. go:method:: DiagnosticLogging(ctx context.Context) (bool, error)
+                  SetDiagnosticLogging(ctx context.Context, value bool) error
+
+      When ``true``, records one row of diagnostic data per physics tick to an
+      in-memory buffer (see :go:meth:`~spacecenter.AutoPilot.DiagnosticLog`), and echoes each row to
+      Player.log prefixed with ``[KRPC.AP]``. The data is CSV: the first row is a
+      header naming every column, and each subsequent row records the auto-pilot's full
+      control-loop state for one tick (setpoints, errors, measured rates, gains,
+      velocity-profile and feedforward internals, control outputs, and the oscillation
+      detector/gate/mitigation state). The buffer is capped at 3000 data rows (one minute
+      at the 50 Hz physics rate); when full, this property switches itself back to
+      ``false`` and the buffer holds the minute following the enable. Setting to
+      ``true`` clears the buffer. Defaults to ``false``.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: DiagnosticLog(ctx context.Context) (string, error)
+
+      The diagnostic log collected since :go:meth:`~spacecenter.AutoPilot.DiagnosticLogging` was last set to
+      ``true``: CSV text whose first line is the column header and each subsequent
+      line records one physics tick. Vector-valued channels use one column per component
+      (suffixed ``.p/.r/.y`` for pitch, roll, yaw); pitch-yaw-group/roll channel pairs
+      are suffixed ``.py/.roll``. Returns an empty string if diagnostic logging has
+      not been enabled or no ticks have occurred.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``string``
+      :Game Scenes: Flight
+
+
+
+
+.. go:type:: AutoPilotUpdateMode int32
+
+   When the auto-pilot's control loop runs within a server update, relative to the calls
+   the update executes. See :go:meth:`~spacecenter.AutoPilot.UpdateMode`.
+
+
+.. go:const:: AutoPilotUpdateModeAfterCalls
+
+   The default. The control loop runs once the update has executed the calls it
+   received, so a target set during a tick is flown on that tick.
+
+
+.. go:const:: AutoPilotUpdateModeBeforeCalls
+
+   The control loop runs before the update executes any calls, so calls made during a
+   tick see the attitude error and control output it computed for that tick.
+
+
+.. go:const:: AutoPilotUpdateModeManual
+
+   The control loop runs only when :go:meth:`~spacecenter.AutoPilot.Update` is called, so a
+   program chooses where among its own calls it runs.
+
+
+
+
+.. go:type:: RateFilterMode int32
+
+   Controls the auto-pilot's rate-feedback filtering for an axis group, the mitigation that
+   removes a structural oscillation (wobble) from the measured angular velocity before the
+   control loops consume it.
+   See :go:meth:`~spacecenter.AutoPilot.PitchYawRateFilterMode` and :go:meth:`~spacecenter.AutoPilot.RollRateFilterMode`.
+
+
+.. go:const:: RateFilterModeAutomatic
+
+   The default. The auto-pilot detects structural oscillation at runtime, estimates its
+   frequency and routes it to the appropriate filter: a notch for a low-frequency mode
+   near the control band, a low-pass for a high-frequency mode, or a broadband low-pass
+   while the frequency is not yet known. Rigid vessels are left untouched.
+
+
+.. go:const:: RateFilterModeOff
+
+   No rate filtering. The other oscillation mitigations are unaffected.
+
+
+.. go:const:: RateFilterModeNotch
+
+   Force a notch filter at the manually set frequency
+   (:go:meth:`~spacecenter.AutoPilot.PitchYawOscillationFrequency` /
+   :go:meth:`~spacecenter.AutoPilot.RollOscillationFrequency`), for a vessel whose structural mode
+   is known in advance.
+
+
+.. go:const:: RateFilterModeLowPass
+
+   Force a low-pass filter derived from the manually set frequency.
+
+
+
+
+.. go:type:: MitigationMode int32
+
+   Controls one of the auto-pilot's individually-toggleable oscillation mitigations
+   (:go:meth:`~spacecenter.AutoPilot.OscillationBandwidthFloorMode`,
+   :go:meth:`~spacecenter.AutoPilot.OscillationFeedforwardMode`,
+   :go:meth:`~spacecenter.AutoPilot.OscillationOutputFilterMode`).
+
+
+.. go:const:: MitigationModeAutomatic
+
+   The default: the mitigation engages automatically, driven by the runtime oscillation
+   detector and the hold gate. Rigid vessels are left untouched.
+
+
+.. go:const:: MitigationModeOff
+
+   The mitigation never engages. The other mitigations are unaffected.
+
+
+.. go:const:: MitigationModeForced
+
+   The mitigation is fully engaged at all times, regardless of what the oscillation
+   detector reports.

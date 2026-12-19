@@ -342,6 +342,65 @@ TimeSelector
 Operations
 ----------
 
+Operation
+^^^^^^^^^
+
+
+.. type:: public class Operation
+
+   The base class of the operations of the maneuver planner.
+
+   | Derived classes: :type:`OperationAdvancedTransfer`, :type:`OperationCourseCorrection`, :type:`OperationInterplanetaryTransfer`, :type:`OperationMoonReturn`, :type:`TimedOperation`
+
+   .. method:: String getErrorMessage()
+
+
+      The warning or error from the last call to ``MakeNodes``, or an empty string.
+
+      :Game Scenes: Flight
+
+   .. method:: java.util.List<SpaceCenter.Node> makeNodes()
+
+      Make the maneuver nodes of the operation. Throws an :type:`OperationException`
+      if the operation cannot make them.
+
+      :returns: The maneuver nodes.
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
+         left in ``ErrorMessage``.
+
+
+
+TimedOperation
+^^^^^^^^^^^^^^
+
+
+.. type:: public class TimedOperation
+
+   The base class of the operations of the maneuver planner that happen at a selected time.
+
+   | Base class: :type:`Operation`
+   | Derived classes: :type:`OperationApoapsis`, :type:`OperationCircularize`, :type:`OperationEccentricity`, :type:`OperationEllipticize`, :type:`OperationInclination`, :type:`OperationKillRelVel`, :type:`OperationLambert`, :type:`OperationLan`, :type:`OperationLongitude`, :type:`OperationPeriapsis`, :type:`OperationPlane`, :type:`OperationResonantOrbit`, :type:`OperationSemiMajor`, :type:`OperationTransfer`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :type:`Operation`: :meth:`getErrorMessage <Operation.getErrorMessage()>`, :meth:`makeNodes <Operation.makeNodes()>`
+
+   .. method:: TimeSelector getTimeSelector()
+
+
+      The time of the maneuver.
+
+      :Game Scenes: Flight
+
+
+
 OperationAdvancedTransfer
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -356,6 +415,14 @@ OperationAdvancedTransfer
       MechJeb searches for the departure in the background. The first call to
       ``MakeNodes`` starts the search, and throws an :type:`OperationException`
       until it finishes. See :meth:`OperationAdvancedTransfer.getSearching()`.
+
+   | Base class: :type:`Operation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :type:`Operation`: :meth:`getErrorMessage <Operation.getErrorMessage()>`, :meth:`makeNodes <Operation.makeNodes()>`
 
    .. method:: double getMaxArrivalTime()
 
@@ -395,27 +462,6 @@ OperationAdvancedTransfer
 
       :Game Scenes: Flight
 
-   .. method:: String getErrorMessage()
-
-
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
-
-      :Game Scenes: Flight
-
-   .. method:: java.util.List<SpaceCenter.Node> makeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :type:`OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
-
 
 
 OperationApoapsis
@@ -426,39 +472,20 @@ OperationApoapsis
 
    Change the apoapsis.
 
-   .. method:: String getErrorMessage()
+   | Base class: :type:`TimedOperation`
 
+   .. container:: inherited-members
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+      .. rubric:: Inherited Members
 
-      :Game Scenes: Flight
-
-   .. method:: java.util.List<SpaceCenter.Node> makeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :type:`OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :type:`TimedOperation`: :meth:`getTimeSelector <TimedOperation.getTimeSelector()>`
+      * From :type:`Operation`: :meth:`getErrorMessage <Operation.getErrorMessage()>`, :meth:`makeNodes <Operation.makeNodes()>`
 
    .. method:: double getNewApoapsis()
 
    .. method:: void setNewApoapsis(double value)
 
       The new apoapsis altitude, in meters.
-
-      :Game Scenes: Flight
-
-   .. method:: TimeSelector getTimeSelector()
-
-
-      The time of the maneuver.
 
       :Game Scenes: Flight
 
@@ -476,33 +503,14 @@ OperationCircularize
 
       To raise the periapsis to the apoapsis, set the time to :field:`TimeReference.APOAPSIS`, and to lower the apoapsis to the periapsis, set it to :field:`TimeReference.PERIAPSIS`. These are the cheapest.
 
-   .. method:: String getErrorMessage()
+   | Base class: :type:`TimedOperation`
 
+   .. container:: inherited-members
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+      .. rubric:: Inherited Members
 
-      :Game Scenes: Flight
-
-   .. method:: java.util.List<SpaceCenter.Node> makeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :type:`OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
-
-   .. method:: TimeSelector getTimeSelector()
-
-
-      The time of the maneuver.
-
-      :Game Scenes: Flight
+      * From :type:`TimedOperation`: :meth:`getTimeSelector <TimedOperation.getTimeSelector()>`
+      * From :type:`Operation`: :meth:`getErrorMessage <Operation.getErrorMessage()>`, :meth:`makeNodes <Operation.makeNodes()>`
 
 
 
@@ -514,18 +522,19 @@ OperationCourseCorrection
 
    Fine tune the closest approach to the target.
 
+   | Base class: :type:`Operation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :type:`Operation`: :meth:`getErrorMessage <Operation.getErrorMessage()>`, :meth:`makeNodes <Operation.makeNodes()>`
+
    .. method:: double getFinalPeriapsisAltitude()
 
    .. method:: void setFinalPeriapsisAltitude(double value)
 
       The periapsis altitude at a target body, in meters.
-
-      :Game Scenes: Flight
-
-   .. method:: String getErrorMessage()
-
-
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
 
       :Game Scenes: Flight
 
@@ -537,20 +546,6 @@ OperationCourseCorrection
 
       :Game Scenes: Flight
 
-   .. method:: java.util.List<SpaceCenter.Node> makeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :type:`OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
-
 
 
 OperationEccentricity
@@ -561,39 +556,20 @@ OperationEccentricity
 
    Change the eccentricity.
 
-   .. method:: String getErrorMessage()
+   | Base class: :type:`TimedOperation`
 
+   .. container:: inherited-members
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+      .. rubric:: Inherited Members
 
-      :Game Scenes: Flight
-
-   .. method:: java.util.List<SpaceCenter.Node> makeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :type:`OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :type:`TimedOperation`: :meth:`getTimeSelector <TimedOperation.getTimeSelector()>`
+      * From :type:`Operation`: :meth:`getErrorMessage <Operation.getErrorMessage()>`, :meth:`makeNodes <Operation.makeNodes()>`
 
    .. method:: double getNewEccentricity()
 
    .. method:: void setNewEccentricity(double value)
 
       The new eccentricity.
-
-      :Game Scenes: Flight
-
-   .. method:: TimeSelector getTimeSelector()
-
-
-      The time of the maneuver.
 
       :Game Scenes: Flight
 
@@ -607,26 +583,14 @@ OperationEllipticize
 
    Change both the periapsis and the apoapsis.
 
-   .. method:: String getErrorMessage()
+   | Base class: :type:`TimedOperation`
 
+   .. container:: inherited-members
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+      .. rubric:: Inherited Members
 
-      :Game Scenes: Flight
-
-   .. method:: java.util.List<SpaceCenter.Node> makeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :type:`OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :type:`TimedOperation`: :meth:`getTimeSelector <TimedOperation.getTimeSelector()>`
+      * From :type:`Operation`: :meth:`getErrorMessage <Operation.getErrorMessage()>`, :meth:`makeNodes <Operation.makeNodes()>`
 
    .. method:: double getNewApoapsis()
 
@@ -644,13 +608,6 @@ OperationEllipticize
 
       :Game Scenes: Flight
 
-   .. method:: TimeSelector getTimeSelector()
-
-
-      The time of the maneuver.
-
-      :Game Scenes: Flight
-
 
 
 OperationInclination
@@ -661,39 +618,20 @@ OperationInclination
 
    Change the inclination.
 
-   .. method:: String getErrorMessage()
+   | Base class: :type:`TimedOperation`
 
+   .. container:: inherited-members
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+      .. rubric:: Inherited Members
 
-      :Game Scenes: Flight
-
-   .. method:: java.util.List<SpaceCenter.Node> makeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :type:`OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :type:`TimedOperation`: :meth:`getTimeSelector <TimedOperation.getTimeSelector()>`
+      * From :type:`Operation`: :meth:`getErrorMessage <Operation.getErrorMessage()>`, :meth:`makeNodes <Operation.makeNodes()>`
 
    .. method:: double getNewInclination()
 
    .. method:: void setNewInclination(double value)
 
       The new inclination, in degrees.
-
-      :Game Scenes: Flight
-
-   .. method:: TimeSelector getTimeSelector()
-
-
-      The time of the maneuver.
 
       :Game Scenes: Flight
 
@@ -707,26 +645,13 @@ OperationInterplanetaryTransfer
 
    Transfer to another planet.
 
-   .. method:: String getErrorMessage()
+   | Base class: :type:`Operation`
 
+   .. container:: inherited-members
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+      .. rubric:: Inherited Members
 
-      :Game Scenes: Flight
-
-   .. method:: java.util.List<SpaceCenter.Node> makeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :type:`OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :type:`Operation`: :meth:`getErrorMessage <Operation.getErrorMessage()>`, :meth:`makeNodes <Operation.makeNodes()>`
 
    .. method:: boolean getWaitForPhaseAngle()
 
@@ -746,33 +671,14 @@ OperationKillRelVel
 
    Match velocities with the target.
 
-   .. method:: String getErrorMessage()
+   | Base class: :type:`TimedOperation`
 
+   .. container:: inherited-members
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+      .. rubric:: Inherited Members
 
-      :Game Scenes: Flight
-
-   .. method:: java.util.List<SpaceCenter.Node> makeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :type:`OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
-
-   .. method:: TimeSelector getTimeSelector()
-
-
-      The time of the maneuver.
-
-      :Game Scenes: Flight
+      * From :type:`TimedOperation`: :meth:`getTimeSelector <TimedOperation.getTimeSelector()>`
+      * From :type:`Operation`: :meth:`getErrorMessage <Operation.getErrorMessage()>`, :meth:`makeNodes <Operation.makeNodes()>`
 
 
 
@@ -784,39 +690,20 @@ OperationLambert
 
    Intercept the target at a chosen time.
 
-   .. method:: String getErrorMessage()
+   | Base class: :type:`TimedOperation`
 
+   .. container:: inherited-members
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+      .. rubric:: Inherited Members
 
-      :Game Scenes: Flight
+      * From :type:`TimedOperation`: :meth:`getTimeSelector <TimedOperation.getTimeSelector()>`
+      * From :type:`Operation`: :meth:`getErrorMessage <Operation.getErrorMessage()>`, :meth:`makeNodes <Operation.makeNodes()>`
 
    .. method:: double getInterceptInterval()
 
    .. method:: void setInterceptInterval(double value)
 
       The time from the maneuver to the intercept, in seconds.
-
-      :Game Scenes: Flight
-
-   .. method:: java.util.List<SpaceCenter.Node> makeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :type:`OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
-
-   .. method:: TimeSelector getTimeSelector()
-
-
-      The time of the maneuver.
 
       :Game Scenes: Flight
 
@@ -830,26 +717,14 @@ OperationLan
 
    Change the longitude of the ascending node.
 
-   .. method:: String getErrorMessage()
+   | Base class: :type:`TimedOperation`
 
+   .. container:: inherited-members
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+      .. rubric:: Inherited Members
 
-      :Game Scenes: Flight
-
-   .. method:: java.util.List<SpaceCenter.Node> makeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :type:`OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :type:`TimedOperation`: :meth:`getTimeSelector <TimedOperation.getTimeSelector()>`
+      * From :type:`Operation`: :meth:`getErrorMessage <Operation.getErrorMessage()>`, :meth:`makeNodes <Operation.makeNodes()>`
 
    .. method:: double getNewLAN()
 
@@ -865,13 +740,6 @@ OperationLan
          MechJeb holds this value in the target controller of each vessel, as the longitude of
          the position target. Setting it also moves the position target.
 
-   .. method:: TimeSelector getTimeSelector()
-
-
-      The time of the maneuver.
-
-      :Game Scenes: Flight
-
 
 
 OperationLongitude
@@ -882,26 +750,14 @@ OperationLongitude
 
    Change the surface longitude of the apsis.
 
-   .. method:: String getErrorMessage()
+   | Base class: :type:`TimedOperation`
 
+   .. container:: inherited-members
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+      .. rubric:: Inherited Members
 
-      :Game Scenes: Flight
-
-   .. method:: java.util.List<SpaceCenter.Node> makeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :type:`OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :type:`TimedOperation`: :meth:`getTimeSelector <TimedOperation.getTimeSelector()>`
+      * From :type:`Operation`: :meth:`getErrorMessage <Operation.getErrorMessage()>`, :meth:`makeNodes <Operation.makeNodes()>`
 
    .. method:: double getNewSurfaceLongitude()
 
@@ -917,13 +773,6 @@ OperationLongitude
          MechJeb holds this value in the target controller of each vessel, as the longitude of
          the position target. Setting it also moves the position target.
 
-   .. method:: TimeSelector getTimeSelector()
-
-
-      The time of the maneuver.
-
-      :Game Scenes: Flight
-
 
 
 OperationMoonReturn
@@ -934,26 +783,13 @@ OperationMoonReturn
 
    Return from a moon to the body it orbits.
 
-   .. method:: String getErrorMessage()
+   | Base class: :type:`Operation`
 
+   .. container:: inherited-members
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+      .. rubric:: Inherited Members
 
-      :Game Scenes: Flight
-
-   .. method:: java.util.List<SpaceCenter.Node> makeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :type:`OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :type:`Operation`: :meth:`getErrorMessage <Operation.getErrorMessage()>`, :meth:`makeNodes <Operation.makeNodes()>`
 
    .. method:: double getMoonReturnAltitude()
 
@@ -973,39 +809,20 @@ OperationPeriapsis
 
    Change the periapsis.
 
-   .. method:: String getErrorMessage()
+   | Base class: :type:`TimedOperation`
 
+   .. container:: inherited-members
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+      .. rubric:: Inherited Members
 
-      :Game Scenes: Flight
-
-   .. method:: java.util.List<SpaceCenter.Node> makeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :type:`OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :type:`TimedOperation`: :meth:`getTimeSelector <TimedOperation.getTimeSelector()>`
+      * From :type:`Operation`: :meth:`getErrorMessage <Operation.getErrorMessage()>`, :meth:`makeNodes <Operation.makeNodes()>`
 
    .. method:: double getNewPeriapsis()
 
    .. method:: void setNewPeriapsis(double value)
 
       The new periapsis altitude, in meters.
-
-      :Game Scenes: Flight
-
-   .. method:: TimeSelector getTimeSelector()
-
-
-      The time of the maneuver.
 
       :Game Scenes: Flight
 
@@ -1019,33 +836,14 @@ OperationPlane
 
    Match planes with the target.
 
-   .. method:: String getErrorMessage()
+   | Base class: :type:`TimedOperation`
 
+   .. container:: inherited-members
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+      .. rubric:: Inherited Members
 
-      :Game Scenes: Flight
-
-   .. method:: java.util.List<SpaceCenter.Node> makeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :type:`OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
-
-   .. method:: TimeSelector getTimeSelector()
-
-
-      The time of the maneuver.
-
-      :Game Scenes: Flight
+      * From :type:`TimedOperation`: :meth:`getTimeSelector <TimedOperation.getTimeSelector()>`
+      * From :type:`Operation`: :meth:`getErrorMessage <Operation.getErrorMessage()>`, :meth:`makeNodes <Operation.makeNodes()>`
 
 
 
@@ -1063,26 +861,14 @@ OperationResonantOrbit
       denominator to their number. A numerator one less than the denominator is the cheapest,
       though not the fastest. The two numbers must have no common factor.
 
-   .. method:: String getErrorMessage()
+   | Base class: :type:`TimedOperation`
 
+   .. container:: inherited-members
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+      .. rubric:: Inherited Members
 
-      :Game Scenes: Flight
-
-   .. method:: java.util.List<SpaceCenter.Node> makeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :type:`OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :type:`TimedOperation`: :meth:`getTimeSelector <TimedOperation.getTimeSelector()>`
+      * From :type:`Operation`: :meth:`getErrorMessage <Operation.getErrorMessage()>`, :meth:`makeNodes <Operation.makeNodes()>`
 
    .. method:: int getResonanceDenominator()
 
@@ -1100,13 +886,6 @@ OperationResonantOrbit
 
       :Game Scenes: Flight
 
-   .. method:: TimeSelector getTimeSelector()
-
-
-      The time of the maneuver.
-
-      :Game Scenes: Flight
-
 
 
 OperationSemiMajor
@@ -1117,39 +896,20 @@ OperationSemiMajor
 
    Change the semi-major axis.
 
-   .. method:: String getErrorMessage()
+   | Base class: :type:`TimedOperation`
 
+   .. container:: inherited-members
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+      .. rubric:: Inherited Members
 
-      :Game Scenes: Flight
-
-   .. method:: java.util.List<SpaceCenter.Node> makeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :type:`OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :type:`TimedOperation`: :meth:`getTimeSelector <TimedOperation.getTimeSelector()>`
+      * From :type:`Operation`: :meth:`getErrorMessage <Operation.getErrorMessage()>`, :meth:`makeNodes <Operation.makeNodes()>`
 
    .. method:: double getNewSemiMajorAxis()
 
    .. method:: void setNewSemiMajorAxis(double value)
 
       The new semi-major axis, in meters.
-
-      :Game Scenes: Flight
-
-   .. method:: TimeSelector getTimeSelector()
-
-
-      The time of the maneuver.
 
       :Game Scenes: Flight
 
@@ -1169,26 +929,14 @@ OperationTransfer
       Despite the name, the transfer is often uni-impulsive. It happens at the selected time,
       or at the optimum time.
 
-   .. method:: String getErrorMessage()
+   | Base class: :type:`TimedOperation`
 
+   .. container:: inherited-members
 
-      The warning or error from the last call to ``MakeNodes``, or an empty string.
+      .. rubric:: Inherited Members
 
-      :Game Scenes: Flight
-
-   .. method:: java.util.List<SpaceCenter.Node> makeNodes()
-
-      Make the maneuver nodes of the operation. Throws an :type:`OperationException`
-      if the operation cannot make them.
-
-      :returns: The maneuver nodes.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
-         left in ``ErrorMessage``.
+      * From :type:`TimedOperation`: :meth:`getTimeSelector <TimedOperation.getTimeSelector()>`
+      * From :type:`Operation`: :meth:`getErrorMessage <Operation.getErrorMessage()>`, :meth:`makeNodes <Operation.makeNodes()>`
 
    .. method:: boolean getCapture()
 
@@ -1238,12 +986,5 @@ OperationTransfer
    .. method:: void setCoplanar(boolean value)
 
       Whether the transfer stays in the vessel's orbital plane.
-
-      :Game Scenes: Flight
-
-   .. method:: TimeSelector getTimeSelector()
-
-
-      The time of the maneuver.
 
       :Game Scenes: Flight

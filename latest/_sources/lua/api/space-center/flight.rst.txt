@@ -610,9 +610,7 @@ Flight
 
       :Attribute: Read-only, cannot be set
 
-      .. note::
-
-         Requires Ferram Aerospace Research.
+      :Requires: |mod FAR|
 
    .. attribute:: true_air_speed: number
 
@@ -669,9 +667,7 @@ Flight
 
       :Attribute: Read-only, cannot be set
 
-      .. note::
-
-         Requires Ferram Aerospace Research.
+      :Requires: |mod FAR|
 
    .. attribute:: drag_coefficient: number
 
@@ -680,9 +676,7 @@ Flight
 
       :Attribute: Read-only, cannot be set
 
-      .. note::
-
-         Requires Ferram Aerospace Research.
+      :Requires: |mod FAR|
 
    .. attribute:: lift_coefficient: number
 
@@ -691,9 +685,7 @@ Flight
 
       :Attribute: Read-only, cannot be set
 
-      .. note::
-
-         Requires Ferram Aerospace Research.
+      :Requires: |mod FAR|
 
    .. attribute:: ballistic_coefficient: number
 
@@ -701,9 +693,7 @@ Flight
 
       :Attribute: Read-only, cannot be set
 
-      .. note::
-
-         Requires Ferram Aerospace Research.
+      :Requires: |mod FAR|
 
    .. attribute:: thrust_specific_fuel_consumption: number
 
@@ -714,9 +704,7 @@ Flight
 
       :Attribute: Read-only, cannot be set
 
-      .. note::
-
-         Requires Ferram Aerospace Research.
+      :Requires: |mod FAR|
 
 
 
@@ -733,3 +721,7 @@ Flight
    .. attribute:: torque: Tuple
 
       The torque, in :math:`\mathrm{N \cdot m}`.
+
+
+
+.. include:: /mods.inc

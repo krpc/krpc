@@ -18,36 +18,13 @@ Toggle Group
       grouped independently of how they are laid out. A column of radio buttons in a grid
       of them is one group, even though each row is laid out separately.
 
-   .. function:: RectTransform rect_transform()
+   | Base class: :class:`Object`
 
-      The rect transform for the UI object.
+   .. container:: inherited-members
 
-   
+      .. rubric:: Inherited Members
 
-   .. function:: LayoutElement layout_element()
-
-      How much space the UI object asks a layout for.
-
-   
-
-      .. note::
-
-         Only has an effect when the object is in a panel that has a layout. A canvas is
-         not inside a layout and does not have one.
-
-   .. function:: bool visible()
-   .. function:: void set_visible(bool value)
-
-      Whether the UI object is visible.
-
-   
-
-      .. note::
-
-         This is the object's own setting, which is what it was last set to. An object is
-         only drawn when everything it is inside is visible as well, so an interface can
-         be built with its parts visible, inside a panel that is not, and shown all at
-         once by making that panel visible.
+      * From :class:`Object`: :func:`rect_transform <Object::rect_transform>`, :func:`layout_element <Object::layout_element>`, :func:`visible <Object::visible>`, :func:`set_visible <Object::set_visible>`, :func:`remove <Object::remove>`
 
    .. function:: std::optional<Toggle> selected()
 
@@ -68,7 +45,3 @@ Toggle Group
          check a different one. It does not stop a client setting
          :func:`Toggle::checked`, which is obeyed either way.
          A group starts out with no toggle checked either way.
-
-   .. function:: void remove()
-
-      Remove the UI object.

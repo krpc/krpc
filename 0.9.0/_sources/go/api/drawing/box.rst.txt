@@ -1,0 +1,65 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: drawing
+   :no-index:
+
+Box
+===
+
+
+.. go:type:: Box
+
+   The edges of a box. Created using :go:meth:`~drawing.Service.AddBox`.
+
+   | Base class: :go:type:`~drawing.Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~drawing.Drawable`: :go:meth:`Visible <drawing.Drawable.Visible>`, :go:meth:`SetVisible <drawing.Drawable.SetVisible>`, :go:meth:`Color <drawing.Drawable.Color>`, :go:meth:`SetColor <drawing.Drawable.SetColor>`, :go:meth:`Material <drawing.Drawable.Material>`, :go:meth:`SetMaterial <drawing.Drawable.SetMaterial>`, :go:meth:`Remove <drawing.Drawable.Remove>`
+
+   .. go:method:: Center(ctx context.Context) ([3]float64, error)
+                  SetCenter(ctx context.Context, value [3]float64) error
+
+      Position of the center of the box.
+
+      :Property: Can be read or written
+      :rtype: ``[3]float64``
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. go:method:: Size(ctx context.Context) ([3]float64, error)
+                  SetSize(ctx context.Context, value [3]float64) error
+
+      Lengths of the sides of the box along its x, y and z axes, in meters.
+
+      :Property: Can be read or written
+      :rtype: ``[3]float64``
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. go:method:: Rotation(ctx context.Context) ([4]float64, error)
+                  SetRotation(ctx context.Context, value [4]float64) error
+
+      Rotation of the box, as a quaternion.
+
+      :Property: Can be read or written
+      :rtype: ``[4]float64``
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. go:method:: ReferenceFrame(ctx context.Context) (spacecenter.ReferenceFrame, error)
+                  SetReferenceFrame(ctx context.Context, value spacecenter.ReferenceFrame) error
+
+      Reference frame for the position and rotation of the box.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~spacecenter.ReferenceFrame`
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. go:method:: Thickness(ctx context.Context) (float32, error)
+                  SetThickness(ctx context.Context, value float32) error
+
+      The thickness of the edges.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph

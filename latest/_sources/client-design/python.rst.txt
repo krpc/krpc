@@ -9,8 +9,11 @@ Services and Declarations
 -------------------------
 
 Every service is built at connect from ``GetServices``, by ``create_service``. The client then has
-the members of the server it connects to, including those another mod adds to a shipped class.
-Each client has its own classes, in its ``Types``, so a static method is a closure over its client.
+the members of the server it connects to, including those another mod adds to a shipped class. It
+takes each method, static method and property from its group in the ``Services`` message. One walk
+of each service's groups lists its members, and the deprecation pass, the class hierarchy and the
+builders read that list. Each client has its own classes, in its ``Types``, so a static method is a
+closure over its client.
 
 * A connect registers the types of every service, then builds the services. The types come first as
   a procedure can use a type from any service. A parameter's default value can also be an
@@ -40,6 +43,8 @@ Each client has its own classes, in its ``Types``, so a static method is a closu
 * A built class does not derive from its declaration, which would show members a server lacks.
   ``DeclaredClass``, the metaclass of a declaration, compares the service and class names for
   ``isinstance`` and ``issubclass``.
+* A class, generated or built, derives from its base class. The client builds each base before
+  the classes derived from it, whatever service holds it.
 * Python has no declaration merging, so a module cannot add its service to ``Connection``. It
   declares ``<Service>Connection``, a subclass of ``Connection`` with the service as an attribute. A
   program combines them, and ``connect[T]`` builds the connection as ``T``.
@@ -54,6 +59,30 @@ Each client has its own classes, in its ``Types``, so a static method is a closu
   type checks with no connection type. It imports ``krpc.ksp`` on the first connect, which keeps
   ``import krpc`` free of generated modules.
 
+Call Forms
+----------
+
+``add_stream`` and ``get_call`` take a lambda or a ``def`` that is one remote procedure call, and
+send it as that call, with nothing compiled. ``krpc/callforms.py`` recognizes three shapes:
+
+* ``lambda: flight.mean_altitude``, a property read from a captured name. The name can be followed
+  by attributes the client holds, such as a service of a captured connection.
+* ``lambda: vessel.position(frame)``, a method call whose arguments are names, constants and
+  attributes the client holds, such as an enumeration value.
+* A ``def`` whose body is one assignment to a property, which is the setter. Its one parameter, if
+  it has one, is the value, passed after the ``def``.
+
+The ``getattr`` form was the only way to name a property, and reads oddly. A lambda compiled into
+a server side function cost a round trip per node and an interpreter on each update, and shared no
+stream with an identical call. Recognizing the lambda gives it the cost of the ``getattr`` form.
+Captured names are read once, when the call is built, as a compiled function reads them.
+
+Any other function stays a compiled function. ``lambda: vessel.flight().mean_altitude`` makes two
+calls, so it keeps running ``flight()`` on each update. Remote properties and methods are
+descriptors, and the recognizer reads only attributes that are not, so recognizing a function
+never makes a remote procedure call. The
+recognized shape is cached per code object, as finding it parses the function's source file.
+
 Server Side Functions
 ---------------------
 
@@ -63,6 +92,16 @@ Server Side Functions
 
 A function passed directly to ``run`` or ``add_stream`` compiles on every call, as a cached function
 would keep the values it first captured.
+
+* ``isinstance`` narrows a name in the regions a type checker narrows it in most often: branches,
+  conditional expressions and the operands of ``and`` and ``or``. A class pattern narrows the
+  subject in its case. It takes no sub-patterns, as a service class has no ``__match_args__``
+  and a keyword pattern would read a property in each case it tests. A narrowed read is a checked
+  ``Cast``. The compiler finds the regions from the syntax tree without following the flow of
+  values. So a name the test or the region assigns is not narrowed, and neither is an early exit.
+* A local function compiles at its definition, or at its first call when it reads a variable
+  assigned after it. Either way its body takes the narrowing around its definition, as the region
+  cannot assign the name, and never the narrowing at a call.
 
 Deprecated Members
 ------------------
@@ -75,6 +114,9 @@ values the client decodes:
   so a value from the server gives no warning. A generated module sets these on its own classes.
 * A deprecated class, enumeration, structure or exception is a descriptor on the service class, in
   place of the type.
+* A member a deprecated class inherits is a descriptor on that class. Read through that class, it
+  gives the member wrapped to warn. Read through a class below it, it gives the member the
+  deprecated class inherits, so a call, a ``get_call`` and a call template warn alike.
 
 A read is the use that warns for a structure field, as the decoder and a program build a structure
 through one constructor.
@@ -179,7 +221,10 @@ Mapping the Spec to Python
    * - Null object, nullable value
      - ``None``
    * - Member names
-     - ``snake_case``, with ``_`` appended to a Python keyword
+     - ``snake_case``, with ``_`` appended to a Python keyword, a parameter named ``self`` or
+       ``cls``, an enumeration value named ``mro`` and a service named as a member of the
+       connection, as in ``conn.close_``. A type named as a keyword or as the module's
+       ``<Service>Connection`` takes one too, as in ``None_``
    * - Waiting
      - ``threading.Condition``, held by the caller of ``wait``
    * - Interrupting a blocked thread

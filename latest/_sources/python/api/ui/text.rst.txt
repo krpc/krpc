@@ -11,41 +11,13 @@ Text
    A text label.
    Added to a :class:`Canvas` or a :class:`Panel`.
 
-   .. attribute:: rect_transform
+   | Base class: :class:`Object`
 
-      The rect transform for the UI object.
+   .. container:: inherited-members
 
-      :Attribute: Read-only, cannot be set
-      :rtype: :class:`RectTransform`
-   
+      .. rubric:: Inherited Members
 
-   .. attribute:: layout_element
-
-      How much space the UI object asks a layout for.
-
-      :Attribute: Read-only, cannot be set
-      :rtype: :class:`LayoutElement`
-   
-
-      .. note::
-
-         Only has an effect when the object is in a panel that has a layout. A canvas is
-         not inside a layout and does not have one.
-
-   .. attribute:: visible
-
-      Whether the UI object is visible.
-
-      :Attribute: Can be read or written
-      :rtype: bool
-   
-
-      .. note::
-
-         This is the object's own setting, which is what it was last set to. An object is
-         only drawn when everything it is inside is visible as well, so an interface can
-         be built with its parts visible, inside a panel that is not, and shown all at
-         once by making that panel visible.
+      * From :class:`Object`: :attr:`~Object.rect_transform`, :attr:`~Object.layout_element`, :attr:`~Object.visible`, :meth:`~Object.remove`
 
    .. attribute:: content
 
@@ -124,12 +96,6 @@ Text
 
       :Attribute: Can be read or written
       :rtype: float
-   
-
-   .. method:: remove()
-
-      Remove the UI object.
-
    
 
 

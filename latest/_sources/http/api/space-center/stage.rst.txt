@@ -25,8 +25,9 @@ A single stage of a vessel. Obtain activation (burn) stages from
    are converted from kilonewtons and tonnes).
 
 
-A ``Stage`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Stage`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/stage/(id)/number
@@ -79,6 +80,7 @@ an object takes it as ``(id)``.
    :param id: The identifier of the :ref:`Stage <http-SpaceCenter.Stage>` object.
 
    :resjson float value:
+   :Multi-Tick: May take more than one game update to complete.
 
 .. note:: Delta-v is only defined for **activation** stages (``decouple`` is ``false``).
           Calling this on a decouple stage raises an error.
@@ -94,6 +96,7 @@ an object takes it as ``(id)``.
    :param id: The identifier of the :ref:`Stage <http-SpaceCenter.Stage>` object.
 
    :resjson float value:
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -106,6 +109,7 @@ an object takes it as ``(id)``.
    :param id: The identifier of the :ref:`Stage <http-SpaceCenter.Stage>` object.
 
    :resjson float value:
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -118,6 +122,7 @@ an object takes it as ``(id)``.
    :param id: The identifier of the :ref:`Stage <http-SpaceCenter.Stage>` object.
 
    :resjson float value:
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -130,6 +135,7 @@ an object takes it as ``(id)``.
    :param id: The identifier of the :ref:`Stage <http-SpaceCenter.Stage>` object.
 
    :resjson float value:
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -142,6 +148,7 @@ an object takes it as ``(id)``.
    :param id: The identifier of the :ref:`Stage <http-SpaceCenter.Stage>` object.
 
    :resjson float value:
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -154,6 +161,7 @@ an object takes it as ``(id)``.
    :param id: The identifier of the :ref:`Stage <http-SpaceCenter.Stage>` object.
 
    :resjson float value:
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -166,6 +174,7 @@ an object takes it as ``(id)``.
    :param id: The identifier of the :ref:`Stage <http-SpaceCenter.Stage>` object.
 
    :resjson float value:
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -178,6 +187,7 @@ an object takes it as ``(id)``.
    :param id: The identifier of the :ref:`Stage <http-SpaceCenter.Stage>` object.
 
    :resjson float value:
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -190,6 +200,7 @@ an object takes it as ``(id)``.
    :param id: The identifier of the :ref:`Stage <http-SpaceCenter.Stage>` object.
 
    :resjson float value:
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -202,6 +213,7 @@ an object takes it as ``(id)``.
    :param id: The identifier of the :ref:`Stage <http-SpaceCenter.Stage>` object.
 
    :resjson float value:
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -214,6 +226,7 @@ an object takes it as ``(id)``.
    :param id: The identifier of the :ref:`Stage <http-SpaceCenter.Stage>` object.
 
    :resjson float value:
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -226,6 +239,7 @@ an object takes it as ``(id)``.
    :param id: The identifier of the :ref:`Stage <http-SpaceCenter.Stage>` object.
 
    :resjson float value:
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -238,6 +252,7 @@ an object takes it as ``(id)``.
    :param id: The identifier of the :ref:`Stage <http-SpaceCenter.Stage>` object.
 
    :resjson float value:
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -250,6 +265,7 @@ an object takes it as ``(id)``.
    :param id: The identifier of the :ref:`Stage <http-SpaceCenter.Stage>` object.
 
    :resjson float value:
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -266,6 +282,7 @@ an object takes it as ``(id)``.
    :param id: The identifier of the :ref:`Stage <http-SpaceCenter.Stage>` object.
 
    :resjson float value:
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -283,3 +300,4 @@ an object takes it as ``(id)``.
    :param id: The identifier of the :ref:`Stage <http-SpaceCenter.Stage>` object.
 
    :resjson float value:
+   :Multi-Tick: May take more than one game update to complete.

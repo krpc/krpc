@@ -1,0 +1,33 @@
+.. default-domain:: lua
+.. highlight:: lua
+.. currentmodule:: Drawing
+
+Point
+=====
+
+
+.. class:: Point
+
+   A point, drawn as a dot that keeps its size on screen. Created using
+   :meth:`Drawing.add_point`.
+
+   | Base class: :class:`Drawing.SphereShape`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Drawing.SphereShape`: :attr:`reference_frame <Drawing.SphereShape.reference_frame>`
+      * From :class:`Drawing.Drawable`: :attr:`visible <Drawing.Drawable.visible>`, :attr:`color <Drawing.Drawable.color>`, :attr:`material <Drawing.Drawable.material>`, :meth:`remove <Drawing.Drawable.remove>`
+
+   .. attribute:: position: Tuple
+
+      Position of the point.
+
+      :Attribute: Can be read or written
+
+   .. attribute:: size: number
+
+      Diameter of the point, in pixels.
+
+      :Attribute: Can be read or written

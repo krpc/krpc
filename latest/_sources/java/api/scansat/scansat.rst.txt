@@ -126,13 +126,15 @@ Service
       :param int quality: The quality of a JPEG image, from 1 to 100.
       :Game Scenes: Space Center, Flight, Tracking Station
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. method:: Scanner scanner(SpaceCenter.Part part)
 
       The scanner on a part.
       Throws an exception if the part has no SCANsat scanner.
 
       :param SpaceCenter.Part part: The part.
-      :Game Scenes: Flight
+   
 
    .. method:: java.util.List<Scanner> scanners(SpaceCenter.Vessel vessel)
 

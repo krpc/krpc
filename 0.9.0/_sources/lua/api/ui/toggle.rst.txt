@@ -1,0 +1,57 @@
+.. default-domain:: lua
+.. highlight:: lua
+.. currentmodule:: UI
+
+Toggle
+======
+
+
+.. class:: Toggle
+
+   A control that is either checked or not.
+   Added to a :class:`UI.Canvas` or a :class:`UI.Panel`.
+
+   .. note::
+
+      On its own a toggle is a check box. Put several of them in the same
+      :class:`UI.ToggleGroup` and they become radio buttons, as only one toggle in a
+      group can be checked at a time.
+
+   | Base class: :class:`UI.InputControl`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`UI.InputControl`: :attr:`changed <UI.InputControl.changed>`
+      * From :class:`UI.Control`: :attr:`interactable <UI.Control.interactable>`, :attr:`color <UI.Control.color>`, :attr:`tooltip <UI.Control.tooltip>`
+      * From :class:`UI.Object`: :attr:`rect_transform <UI.Object.rect_transform>`, :attr:`layout_element <UI.Object.layout_element>`, :attr:`visible <UI.Object.visible>`, :meth:`remove <UI.Object.remove>`
+
+   .. attribute:: text: UI.Text
+
+      The text for the toggle.
+
+      :Attribute: Read-only, cannot be set
+
+   .. attribute:: checked: boolean
+
+      Whether the toggle is checked.
+
+      :Attribute: Can be read or written
+
+      .. note::
+
+         Checking a toggle that belongs to a :class:`UI.ToggleGroup` unchecks the rest
+         of that group, whether or not it is on the screen.
+
+   .. attribute:: group: UI.ToggleGroup | nil
+
+      The group that the toggle belongs to, or ``nil`` if it does not belong to one.
+
+      :Attribute: Can be read or written
+
+      .. note::
+
+         Only one toggle in a group can be checked at a time, so a group turns a set of
+         toggles into radio buttons. A group does not have to contain the toggles, so
+         they can be grouped independently of how they are laid out.

@@ -1,0 +1,36 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::drawing
+
+Image
+=====
+
+
+.. rust:struct:: Image
+
+   An image that markers can be drawn with. Created using :rust:fn:`~krpc::drawing::Drawing::add_image`.
+
+   .. note::
+
+      An image is kept across scene changes, until it is removed or the client that
+      created it disconnects.
+
+   .. rust:fn:: width(&self) -> krpc::Result<i32>
+
+      The width of the image, in pixels.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. rust:fn:: height(&self) -> krpc::Result<i32>
+
+      The height of the image, in pixels.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. rust:fn:: remove(&self) -> krpc::Result<()>
+
+      Remove the image. A marker drawn with it goes back to its own icon.
+
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph

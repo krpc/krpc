@@ -1,0 +1,51 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::ui
+
+Layout Element
+==============
+
+
+.. rust:struct:: LayoutElement
+
+   How much space a user interface element asks a :rust:struct:`~krpc::ui::Layout` for.
+
+   .. note::
+
+      A layout gives every element its minimum size first. Any space left over is shared
+      out to bring elements up to their preferred size, and anything still left over is
+      shared between the elements with a flexible size, in proportion to it.
+
+   .. rust:fn:: min_size(&self) -> krpc::Result<[f64; 2]>
+              set_min_size(&self, value: [f64; 2]) -> krpc::Result<()>
+
+      The smallest size the element can be given, in pixels. A negative value in either
+      direction leaves that direction unconstrained.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: preferred_size(&self) -> krpc::Result<[f64; 2]>
+              set_preferred_size(&self, value: [f64; 2]) -> krpc::Result<()>
+
+      The size the element asks for, in pixels. A negative value in either direction
+      leaves that direction unconstrained.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: flexible_size(&self) -> krpc::Result<[f64; 2]>
+              set_flexible_size(&self, value: [f64; 2]) -> krpc::Result<()>
+
+      The share the element takes of the space left over once every element has its
+      preferred size. A negative value in either direction takes no share.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: ignore_layout(&self) -> krpc::Result<bool>
+              set_ignore_layout(&self, value: bool) -> krpc::Result<()>
+
+      Whether the layout leaves the element out and lets it be positioned by hand.
+
+      :Property: Can be read or written

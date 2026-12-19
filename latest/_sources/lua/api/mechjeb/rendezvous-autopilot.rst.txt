@@ -10,11 +10,13 @@ RendezvousAutopilot
 
    The rendezvous autopilot, which brings the vessel close to the target vessel.
 
-   .. attribute:: enabled: boolean
+   | Base class: :class:`MechJeb.ComputerModule`
 
-      Whether the module is enabled.
+   .. container:: inherited-members
 
-      :Attribute: Can be read or written
+      .. rubric:: Inherited Members
+
+      * From :class:`MechJeb.ComputerModule`: :attr:`enabled <MechJeb.ComputerModule.enabled>`
 
    .. attribute:: status: string
 

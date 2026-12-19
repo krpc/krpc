@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Getting Started &#8212; kRPC v0.8.0 documentation</title>
+    <title>Getting Started &#8212; kRPC v0.9.0 documentation</title>
   
   
   
@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/lua.css" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=ba67256c" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=7abfd983" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=486e5634"></script>
+    <script src="_static/documentation_options.js?v=39bb1c6d"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
@@ -48,14 +48,14 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://krpc.github.io/krpc/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.8.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.9.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="_static/external-links.js?v=e8892020"></script>
     <script src="_static/build-info.js?v=19ceb065"></script>
-    <link rel="canonical" href="https://krpc.github.io/krpc/0.8.0/getting-started.html" />
+    <link rel="canonical" href="https://krpc.github.io/krpc/0.9.0/getting-started.html" />
     <link rel="icon" href="_static/logo-mark.svg"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.8.0" />
+  <meta name="docsearch:version" content="0.9.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -543,14 +543,16 @@
 <p>Copy the <code class="docutils literal notranslate"><span class="pre">GameData</span></code> folder from the zip into your KSP folder. You can also install kRPC with
 <a class="reference external" href="https://github.com/KSP-CKAN/CKAN">CKAN</a>.</p>
 </li>
-<li><p>Start KSP and load a save. The server window appears, with two servers: “TCP/IP Server” on
-port 50000, and “WebSockets Server” on port 50001 for the JavaScript client. The servers start
-when the game loads, and the light next to each turns green:</p>
+<li><p>Start KSP and load a save. The server window appears, with three servers: “TCP/IP Server” on
+port 50000, “WebSockets Server” on port 50001 for the JavaScript client, and “HTTP Server” on
+port 50002 for <a class="reference internal" href="http.html"><span class="doc">HTTP requests</span></a>. The servers start when the game loads, and the
+light next to each turns green:</p>
 <img alt="_images/server-window.png" src="_images/server-window.png" />
 </li>
-<li><p>Click a server’s name to show or hide its details: the protocol, the address and the
-connected clients. Its “Stop” and “Start” buttons stop and start it, and “Stop servers” and
-“Start servers” stop and start them all.</p></li>
+<li><p>Click a server’s name to show or hide its details and buttons. The details are the protocol,
+the address and the connected clients. “Stop” and “Start” stop and start the server, and “Stop
+all servers” and “Start all servers” stop and start them all. Drag a server’s name to move it
+up or down the list.</p></li>
 <li><p>The close button in the top right hides the window. The kRPC button in the toolbar shows and
 hides it again, and turns green while a server is running:</p>
 <img alt="_images/applauncher.png" src="_images/applauncher.png" />
@@ -559,34 +561,38 @@ hides it again, and turns green while a server is running:</p>
 </section>
 <section id="configuration">
 <h3>Configuration<a class="headerlink" href="#configuration" title="Link to this heading">#</a></h3>
-<p>Stop a server, then click its “Edit” button to change its settings. Click “Save” to keep them:</p>
+<p>Stop a server, then click its “Edit” button to change its settings. Click “Save” to keep them,
+or “Cancel” to drop them:</p>
 <ol class="arabic simple">
 <li><p><strong>Protocol</strong>: How clients connect. The Python client connects over “Protobuf over TCP/IP”,
 the default, or “Protobuf over local socket”. Each client guide lists the protocols its client
 supports.</p></li>
 <li><p><strong>Address</strong>: The address the server listens on. “localhost”, the default, accepts connections
 from the same machine only. To accept connections over a network, select one of the machine’s
-addresses, “Any” for all of them, or “Manual” to type one in.</p></li>
-<li><p><strong>Port</strong>: The TCP port, 50000 by default for TCP/IP, 50001 for WebSockets and 50003 for HTTP.
+addresses, “Any” for all of them, or “Manual” to type one in. A typed address can be IPv4 or
+IPv6, such as <code class="docutils literal notranslate"><span class="pre">::</span></code> for any IPv6 address.</p></li>
+<li><p><strong>Port</strong>: The TCP port, 50000 by default for TCP/IP, 50001 for WebSockets and 50002 for HTTP.
 Change it only if another program uses that port.</p></li>
 <li><p><strong>Origins</strong>: For WebSockets and HTTP, the web pages on other sites that may connect. See
 <a class="reference internal" href="communication-protocols/websockets.html#communication-protocol-websockets-origins"><span class="std std-ref">Web Pages</span></a> and <a class="reference internal" href="http.html"><span class="doc">the HTTP guide</span></a>.</p></li>
 </ol>
-<p>“Show advanced settings” reveals these settings:</p>
+<p>“Settings” in the server window opens a window with these settings:</p>
 <ol class="arabic simple">
-<li><p><strong>Auto-start server</strong>: On by default. Starts the servers when the game loads.</p></li>
+<li><p><strong>Auto-start servers</strong>: On by default. Starts the servers when you start a new game or load a
+save.</p></li>
 <li><p><strong>Auto-accept new clients</strong>: On by default. When off, a pop-up asks whether to allow each new
 client. A client stops waiting after its handshake timeout, 5 seconds by default, so connect
 with no handshake timeout to leave time to answer. HTTP requests need no approval.</p></li>
 <li><p><strong>Confirm disconnecting a client</strong>: Asks before the disconnect button next to a client closes
 its connection.</p></li>
-<li><p><strong>Pause the server when the game pauses</strong>: While the game is paused, calls wait until it
+<li><p><strong>Pause the server with the game</strong>: While the game is paused, calls wait until it
 resumes.</p></li>
 <li><p><strong>Debug logging</strong>: Writes more detail to the game’s log file, <code class="docutils literal notranslate"><span class="pre">KSP.log</span></code>.</p></li>
 </ol>
-<p>The other advanced settings control the <a class="reference internal" href="user-guide/server-performance.html#server-performance-settings"><span class="std std-ref">performance of the server</span></a>.</p>
-<p>When a service fails to load, for example after another mod updates, a window lists the problems.
-“Show problems” in the server window opens it again.</p>
+<p>The other settings control the <a class="reference internal" href="user-guide/server-performance.html#server-performance-settings"><span class="std std-ref">performance of the server</span></a>.</p>
+<p>When a service fails to load, for example after another mod updates, or the game is not the
+version kRPC was built for, a window lists the problems.
+“Problems” in the server window opens it again.</p>
 </section>
 </section>
 <section id="the-python-client">
@@ -637,7 +643,7 @@ pip<span class="w"> </span>install<span class="w"> </span>krpc
 <li><p>The <a class="reference internal" href="python.html"><span class="doc">Python guide</span></a> covers the client in depth.</p></li>
 <li><p>The <a class="reference internal" href="tutorials.html"><span class="doc">tutorials</span></a> show more of what kRPC can do.</p></li>
 <li><p>Clients are also available for <a class="reference internal" href="csharp.html"><span class="doc">C#</span></a>, <a class="reference internal" href="cpp.html"><span class="doc">C++</span></a>, <a class="reference internal" href="cnano.html"><span class="doc">C</span></a>,
-<a class="reference internal" href="java.html"><span class="doc">Java</span></a>, <a class="reference internal" href="lua.html"><span class="doc">Lua</span></a> and <a class="reference internal" href="js.html"><span class="doc">JavaScript</span></a>.</p></li>
+<a class="reference internal" href="java.html"><span class="doc">Java</span></a>, <a class="reference internal" href="lua.html"><span class="doc">Lua</span></a>, <a class="reference internal" href="js.html"><span class="doc">JavaScript</span></a> and <a class="reference internal" href="go.html"><span class="doc">Go</span></a>.</p></li>
 <li><p>Other languages can call the server <a class="reference internal" href="http.html"><span class="doc">over HTTP</span></a>, or speak its
 <a class="reference internal" href="communication-protocols.html"><span class="doc">protocol</span></a> directly.</p></li>
 <li><p>Ask for help on the <a class="reference external" href="https://discord.gg/bXuaTrj">kRPC Discord server</a>.</p></li>

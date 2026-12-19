@@ -1,0 +1,40 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: drawing
+   :no-index:
+
+Point
+=====
+
+
+.. go:type:: Point
+
+   A point, drawn as a dot that keeps its size on screen. Created using
+   :go:meth:`~drawing.Service.AddPoint`.
+
+   | Base class: :go:type:`~drawing.SphereShape`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~drawing.SphereShape`: :go:meth:`ReferenceFrame <drawing.SphereShape.ReferenceFrame>`, :go:meth:`SetReferenceFrame <drawing.SphereShape.SetReferenceFrame>`
+      * From :go:type:`~drawing.Drawable`: :go:meth:`Visible <drawing.Drawable.Visible>`, :go:meth:`SetVisible <drawing.Drawable.SetVisible>`, :go:meth:`Color <drawing.Drawable.Color>`, :go:meth:`SetColor <drawing.Drawable.SetColor>`, :go:meth:`Material <drawing.Drawable.Material>`, :go:meth:`SetMaterial <drawing.Drawable.SetMaterial>`, :go:meth:`Remove <drawing.Drawable.Remove>`
+
+   .. go:method:: Position(ctx context.Context) ([3]float64, error)
+                  SetPosition(ctx context.Context, value [3]float64) error
+
+      Position of the point.
+
+      :Property: Can be read or written
+      :rtype: ``[3]float64``
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. go:method:: Size(ctx context.Context) (float32, error)
+                  SetSize(ctx context.Context, value float32) error
+
+      Diameter of the point, in pixels.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph

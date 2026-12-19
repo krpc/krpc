@@ -1,0 +1,395 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::space_center
+
+Contracts
+=========
+
+
+.. rust:struct:: ContractManager
+
+   Contracts manager.
+   Obtained by calling :rust:fn:`~krpc::space_center::SpaceCenter::contract_manager`.
+
+   .. rust:fn:: types(&self) -> krpc::Result<HashSet<String>>
+
+      A list of all contract types.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: all_contracts(&self) -> krpc::Result<Vec<Contract>>
+
+      A list of all contracts.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: active_contracts(&self) -> krpc::Result<Vec<Contract>>
+
+      A list of all active contracts.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: offered_contracts(&self) -> krpc::Result<Vec<Contract>>
+
+      A list of all offered, but unaccepted, contracts.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: completed_contracts(&self) -> krpc::Result<Vec<Contract>>
+
+      A list of all completed contracts.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: failed_contracts(&self) -> krpc::Result<Vec<Contract>>
+
+      A list of all failed contracts.
+
+      :Property: Read-only, cannot be set
+   
+
+
+
+.. rust:struct:: Contract
+
+   A contract. Can be accessed using :rust:fn:`~krpc::space_center::SpaceCenter::contract_manager`.
+
+   .. rust:fn:: type_(&self) -> krpc::Result<String>
+
+      Type of the contract.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: title(&self) -> krpc::Result<String>
+
+      Title of the contract.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: description(&self) -> krpc::Result<String>
+
+      Description of the contract.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: notes(&self) -> krpc::Result<String>
+
+      Notes for the contract.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: synopsis(&self) -> krpc::Result<String>
+
+      Synopsis for the contract.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: keywords(&self) -> krpc::Result<Vec<String>>
+
+      Keywords for the contract.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: state(&self) -> krpc::Result<ContractState>
+
+      State of the contract.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: seen(&self) -> krpc::Result<bool>
+
+      Whether the contract has been seen.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: read(&self) -> krpc::Result<bool>
+
+      Whether the contract has been read.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: active(&self) -> krpc::Result<bool>
+
+      Whether the contract is active.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: failed(&self) -> krpc::Result<bool>
+
+      Whether the contract has been failed.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: can_be_canceled(&self) -> krpc::Result<bool>
+
+      Whether the contract can be canceled.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: can_be_declined(&self) -> krpc::Result<bool>
+
+      Whether the contract can be declined.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: can_be_failed(&self) -> krpc::Result<bool>
+
+      Whether the contract can be failed.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: accept(&self) -> krpc::Result<()>
+
+      Accept an offered contract.
+
+   
+
+   .. rust:fn:: cancel(&self) -> krpc::Result<()>
+
+      Cancel an active contract.
+
+   
+
+   .. rust:fn:: decline(&self) -> krpc::Result<()>
+
+      Decline an offered contract.
+
+   
+
+   .. rust:fn:: funds_advance(&self) -> krpc::Result<f64>
+
+      Funds received when accepting the contract.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: funds_completion(&self) -> krpc::Result<f64>
+
+      Funds received on completion of the contract.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: funds_failure(&self) -> krpc::Result<f64>
+
+      Funds lost if the contract is failed.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: reputation_completion(&self) -> krpc::Result<f64>
+
+      Reputation gained on completion of the contract.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: reputation_failure(&self) -> krpc::Result<f64>
+
+      Reputation lost if the contract is failed.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: science_completion(&self) -> krpc::Result<f64>
+
+      Science gained on completion of the contract.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: parameters(&self) -> krpc::Result<Vec<ContractParameter>>
+
+      Parameters for the contract.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: date_accepted(&self) -> krpc::Result<f64>
+
+      Universal time at which the contract was accepted, in seconds.
+      Zero if the contract has not been accepted.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: date_deadline(&self) -> krpc::Result<f64>
+
+      Universal time by which the contract must be completed, in seconds.
+      Zero if the contract has no deadline.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: date_expire(&self) -> krpc::Result<f64>
+
+      Universal time at which the contract offer expires, in seconds.
+      Zero if the contract has no expiry date.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: date_finished(&self) -> krpc::Result<f64>
+
+      Universal time at which the contract was completed or failed, in seconds.
+      Zero if the contract has not finished or KSP did not record a finish time.
+
+      :Property: Read-only, cannot be set
+   
+
+
+
+.. rust:enum:: ContractState
+
+   The state of a contract. See :rust:fn:`~krpc::space_center::Contract::state`.
+
+
+   .. rust:variant:: Active
+
+      The contract is active.
+
+
+   .. rust:variant:: Canceled
+
+      The contract has been canceled.
+
+
+   .. rust:variant:: Completed
+
+      The contract has been completed.
+
+
+   .. rust:variant:: DeadlineExpired
+
+      The deadline for the contract has expired.
+
+
+   .. rust:variant:: Declined
+
+      The contract has been declined.
+
+
+   .. rust:variant:: Failed
+
+      The contract has been failed.
+
+
+   .. rust:variant:: Generated
+
+      The contract has been generated.
+
+
+   .. rust:variant:: Offered
+
+      The contract has been offered to the player.
+
+
+   .. rust:variant:: OfferExpired
+
+      The contract was offered to the player, but the offer expired.
+
+
+   .. rust:variant:: Withdrawn
+
+      The contract has been withdrawn.
+
+
+
+.. rust:struct:: ContractParameter
+
+   A contract parameter. See :rust:fn:`~krpc::space_center::Contract::parameters`.
+
+   .. rust:fn:: title(&self) -> krpc::Result<String>
+
+      Title of the parameter.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: notes(&self) -> krpc::Result<String>
+
+      Notes for the parameter.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: children(&self) -> krpc::Result<Vec<ContractParameter>>
+
+      Child contract parameters.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: completed(&self) -> krpc::Result<bool>
+
+      Whether the parameter has been completed.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: failed(&self) -> krpc::Result<bool>
+
+      Whether the parameter has been failed.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: optional(&self) -> krpc::Result<bool>
+
+      Whether the contract parameter is optional.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: funds_completion(&self) -> krpc::Result<f64>
+
+      Funds received on completion of the contract parameter.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: funds_failure(&self) -> krpc::Result<f64>
+
+      Funds lost if the contract parameter is failed.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: reputation_completion(&self) -> krpc::Result<f64>
+
+      Reputation gained on completion of the contract parameter.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: reputation_failure(&self) -> krpc::Result<f64>
+
+      Reputation lost if the contract parameter is failed.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: science_completion(&self) -> krpc::Result<f64>
+
+      Science gained on completion of the contract parameter.
+
+      :Property: Read-only, cannot be set

@@ -1,0 +1,38 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: dockingcamera
+   :no-index:
+
+Camera
+======
+
+
+.. go:type:: Camera
+
+   A camera from Docking Camera (KURS), on an onboard camera part or a docking port.
+
+   | Base class: :go:type:`~spacecenter.Module`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~spacecenter.Module`: :go:meth:`Name <spacecenter.Module.Name>`, :go:meth:`Part <spacecenter.Module.Part>`, :go:meth:`Config <spacecenter.Module.Config>`, :go:meth:`FieldList <spacecenter.Module.FieldList>`, :go:meth:`EventList <spacecenter.Module.EventList>`, :go:meth:`ActionList <spacecenter.Module.ActionList>`
+
+   .. go:method:: Image(ctx context.Context, opts ...CameraImageOption) ([]byte, error)
+
+      The image from the camera, 256 by 256 pixels.
+      Throws an exception if the camera is off or not started.
+
+      :param format: The format of the image. Pass it with ``WithFormat``. Defaults to ``stdlib.ImageFormatPNG``.
+      :param quality: The quality of a JPEG image, from 1 to 100. Pass it with ``WithQuality``. Defaults to ``75``.
+      :returns: The image data.
+      :rtype: ``[]byte``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The camera is switched on by setting the ``IsEnabled`` field of its
+         ``PartCameraModule`` or ``DockingCameraModule`` to ``true``, which also opens
+         the camera window.

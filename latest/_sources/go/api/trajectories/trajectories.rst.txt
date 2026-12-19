@@ -1,0 +1,161 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: trajectories
+   :no-index:
+
+Service
+=======
+
+
+.. go:package:: trajectories
+
+.. go:type:: Service
+
+   Provides functionality to interact with Trajectories.
+
+   Made with ``New(conn)`` in package ``trajectories``.
+
+   .. note::
+
+      Trajectories predicts the trajectory of the active vessel only.
+
+   .. go:method:: Available(ctx context.Context) (bool, error)
+
+      Whether Trajectories is available.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: ImpactPatch(ctx context.Context) (Patch, error)
+
+      The patch of the trajectory that ends in an impact.
+
+      :returns: The patch, or ``nil`` without an impact.
+      :rtype: :go:type:`~trajectories.Patch`
+      :Game Scenes: Flight
+
+   .. go:method:: ImpactPosition(ctx context.Context, referenceFrame spacecenter.ReferenceFrame) (*[3]float64, error)
+
+      The position of the impact, or ``nil`` without one.
+
+      :param referenceFrame: The reference frame for the position.
+      :rtype: ``*[3]float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         In a reference frame that rotates with the body, the position includes the
+         rotation of the body until the impact.
+
+   .. go:method:: ImpactVelocity(ctx context.Context, referenceFrame spacecenter.ReferenceFrame) (*[3]float64, error)
+
+      The velocity at the impact, or ``nil`` without one.
+
+      :param referenceFrame: The reference frame for the velocity.
+      :rtype: ``*[3]float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         In a reference frame that rotates with the body, the velocity includes the
+         rotation of the body until the impact.
+
+   .. go:method:: Patches(ctx context.Context) ([]Patch, error)
+
+      The patches of the trajectory.
+
+      :rtype: ``[]Patch``
+      :Game Scenes: Flight
+
+   .. go:method:: PlannedDirection(ctx context.Context, referenceFrame spacecenter.ReferenceFrame) (*[3]float64, error)
+
+      The direction that the descent profile sets for the vessel.
+
+      :param referenceFrame: The reference frame for the direction.
+      :returns: The direction, or ``nil`` without a target.
+      :rtype: ``*[3]float64``
+      :Game Scenes: Flight
+
+   .. go:method:: CorrectedDirection(ctx context.Context, referenceFrame spacecenter.ReferenceFrame) (*[3]float64, error)
+
+      The :go:meth:`~trajectories.Service.PlannedDirection`, corrected to steer towards the target.
+
+      :param referenceFrame: The reference frame for the direction.
+      :returns: The direction, or ``nil`` without a target.
+      :rtype: ``*[3]float64``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Suitable as the target direction of the auto-pilot.
+
+   .. go:method:: SetTarget(ctx context.Context, referenceFrame spacecenter.ReferenceFrame, position [3]float64, opts ...SetTargetOption) error
+
+      Sets the target.
+
+      :param referenceFrame: The reference frame for the position.
+      :param position: The position of the target.
+      :param body: The body of the target, by default the body the active vessel orbits. Pass it with ``WithBody``. Defaults to ``nil``.
+      :Game Scenes: Flight
+
+   .. go:method:: TargetBody(ctx context.Context) (spacecenter.CelestialBody, error)
+
+      The body of the target, or ``nil`` without a target.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.CelestialBody`
+      :Game Scenes: Flight
+
+   .. go:method:: TargetPosition(ctx context.Context, referenceFrame spacecenter.ReferenceFrame) (*[3]float64, error)
+
+      The position of the target, or ``nil`` without a target.
+
+      :param referenceFrame: The reference frame for the position.
+      :rtype: ``*[3]float64``
+      :Game Scenes: Flight
+
+   .. go:method:: ClearTarget(ctx context.Context) error
+
+      Clears the target.
+
+      :Game Scenes: Flight
+
+   .. go:method:: DescentProfile(ctx context.Context) (DescentProfile, error)
+
+      The descent profile.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~trajectories.DescentProfile`
+      :Game Scenes: Flight
+
+   .. go:method:: AlwaysUpdate(ctx context.Context) (bool, error)
+                  SetAlwaysUpdate(ctx context.Context, value bool) error
+
+      Whether Trajectories updates the trajectory continuously.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         When ``false``, :go:meth:`~trajectories.Service.UpdateTrajectory` updates the trajectory.
+
+   .. go:method:: UpdateTrajectory(ctx context.Context) error
+
+      Updates the trajectory.
+
+      :Game Scenes: Flight
+
+.. go:func:: WithAoa(value float64) AoaOption
+
+   Passes an optional argument, in place of its default, to :go:func:`~trajectories.DescentProfileReset`.
+
+.. go:func:: WithBody(value spacecenter.CelestialBody) BodyOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~trajectories.Service.SetTarget`.

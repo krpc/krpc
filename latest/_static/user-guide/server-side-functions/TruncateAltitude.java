@@ -1,3 +1,4 @@
+import krpc.client.Call;
 import krpc.client.Connection;
 import krpc.client.Event;
 import krpc.client.services.KRPC.Expression;
@@ -5,7 +6,6 @@ import krpc.client.services.KRPC.Type;
 import krpc.client.services.SpaceCenter;
 import krpc.client.services.SpaceCenter.Flight;
 import krpc.client.services.SpaceCenter.Vessel;
-import krpc.schema.KRPC.ProcedureCall;
 
 
 public class TruncateAltitude {
@@ -14,7 +14,7 @@ public class TruncateAltitude {
       SpaceCenter spaceCenter = SpaceCenter.newInstance(connection);
       Vessel vessel = spaceCenter.getActiveVessel();
       Flight flight = vessel.flight(null);
-      ProcedureCall meanAltitude =
+      Call meanAltitude =
           connection.getCall(flight, "getMeanAltitude");
       // [docs]
       Expression.Bound e = Expression.bind(connection);

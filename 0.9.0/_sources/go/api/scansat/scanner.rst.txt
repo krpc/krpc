@@ -1,0 +1,126 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: scansat
+   :no-index:
+
+Scanner
+=======
+
+
+.. go:type:: Scanner
+
+   A SCANsat scanner on a part. Obtained by calling :go:meth:`~scansat.Service.Scanner` or
+   :go:meth:`~scansat.Service.Scanners`.
+
+   | Base class: :go:type:`~spacecenter.Module`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~spacecenter.Module`: :go:meth:`Name <spacecenter.Module.Name>`, :go:meth:`Part <spacecenter.Module.Part>`, :go:meth:`Config <spacecenter.Module.Config>`, :go:meth:`FieldList <spacecenter.Module.FieldList>`, :go:meth:`EventList <spacecenter.Module.EventList>`, :go:meth:`ActionList <spacecenter.Module.ActionList>`
+
+   .. go:method:: ScanTypes(ctx context.Context) (ScanType, error)
+
+      The scan types of the scanner.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~scansat.ScanType`
+   
+
+   .. go:method:: Active(ctx context.Context) (bool, error)
+                  SetActive(ctx context.Context, value bool) error
+
+      Returns whether the scanner is switched on, and switches it on or off, as the buttons
+      of the part do.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         A resource scanner only switches on when :go:meth:`~scansat.Service.InstantResourceScan`
+         is off, or :go:meth:`~scansat.Service.StockResourceScan` is off.
+
+   .. go:method:: FieldOfView(ctx context.Context) (float32, error)
+
+      The field of view of the scanner at its best altitude, in degrees.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: MinAltitude(ctx context.Context) (float32, error)
+
+      The lowest altitude the scanner scans at, in meters.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: BestAltitude(ctx context.Context) (float32, error)
+
+      The lowest altitude for the full field of view, in meters.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: MaxAltitude(ctx context.Context) (float32, error)
+
+      The highest altitude the scanner scans at, in meters.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: RequiresLight(ctx context.Context) (bool, error)
+
+      Whether the scanner only scans in daylight, when :go:meth:`~scansat.Service.DaylightCheck`
+      is on.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: State(ctx context.Context) (ScannerState, error)
+
+      The state of the scanner.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~scansat.ScannerState`
+      :Game Scenes: Flight
+
+
+
+
+.. go:type:: ScannerState int32
+
+   The state of a scanner. See :go:meth:`~scansat.Scanner.State`.
+
+
+.. go:const:: ScannerStateOff
+
+   Switched off.
+
+
+.. go:const:: ScannerStateOutOfRange
+
+   Switched on, and outside its minimum and maximum altitudes.
+
+
+.. go:const:: ScannerStateInDarkness
+
+   Switched on, and paused as it needs light and the ground below it is in darkness.
+
+
+.. go:const:: ScannerStateInRange
+
+   Scanning between its minimum and best altitudes, with a reduced field of view.
+
+
+.. go:const:: ScannerStateInBestRange
+
+   Scanning between its best and maximum altitudes, with its full field of view.

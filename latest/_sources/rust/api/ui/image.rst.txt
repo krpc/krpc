@@ -1,0 +1,81 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::ui
+
+Image
+=====
+
+
+.. rust:struct:: Image
+
+   A picture, or a plain colored rectangle.
+   Added to a :rust:struct:`~krpc::ui::Canvas` or a :rust:struct:`~krpc::ui::Panel`.
+
+   | Base class: :rust:struct:`~krpc::ui::Object`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::ui::Object`: :rust:fn:`rect_transform <krpc::ui::Object::rect_transform>`, :rust:fn:`layout_element <krpc::ui::Object::layout_element>`, :rust:fn:`visible <krpc::ui::Object::visible>`, :rust:fn:`set_visible <krpc::ui::Object::set_visible>`, :rust:fn:`remove <krpc::ui::Object::remove>`
+
+   .. rust:fn:: content(&self) -> krpc::Result<Vec<u8>>
+              set_content(&self, value: &[u8]) -> krpc::Result<()>
+
+      The picture to show, as the contents of a PNG or JPEG file. Set it to an empty
+      array to show a plain rectangle instead.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         Reading this returns what was last set, not what is on the screen, and returns
+         an empty array if no picture has been set. A picture drawn with
+         :rust:fn:`~krpc::ui::Image::set_pixels` is not returned here either.
+
+   .. rust:fn:: set_pixels(&self, data: &[u8], width: i32, height: i32) -> krpc::Result<()>
+
+      Draw the picture from raw pixels rather than a file, so that a client can
+      draw whatever it likes, a graph for instance, and redraw it as often as it
+      likes.
+
+      :param data: The pixels, 4 bytes per pixel: red, green, blue and alpha, each 0 to 255. Pixels run left to right and rows run top to bottom, the way image files store them, so the array must hold width times height times 4 bytes.
+      :param width: How many pixels wide the picture is.
+      :param height: How many pixels tall the picture is.
+   
+
+      .. note::
+
+         Redrawing at an unchanged size draws into the picture already there, so a
+         picture redrawn every update does not build a new one each time.
+
+   .. rust:fn:: update_pixels(&self, data: &[u8], x: i32, y: i32, width: i32, height: i32) -> krpc::Result<()>
+
+      Redraw part of a picture drawn with :rust:fn:`~krpc::ui::Image::set_pixels`: a block of the
+      given size, with its top left corner x pixels in from the left edge and y
+      pixels down from the top. The rest of the picture is left as it is, so a
+      change to a small part of a large picture, one new column of a scrolling
+      graph for instance, only sends the part that changed.
+
+      :param data: The pixels of the block, laid out as for :rust:fn:`~krpc::ui::Image::set_pixels`: 4 bytes per pixel, rows top to bottom, width times height times 4 bytes in all.
+      :param x: How many pixels the block sits in from the left edge.
+      :param y: How many pixels the block sits down from the top.
+      :param width: How many pixels wide the block is.
+      :param height: How many pixels tall the block is.
+   
+
+      .. note::
+
+         The image must already be showing a picture drawn from raw pixels, which is
+         what sets the size, and the block must fit inside it. A picture loaded from
+         a file cannot be redrawn this way: the file contents a client reads back
+         would no longer be what is on the screen.
+
+   .. rust:fn:: color(&self) -> krpc::Result<krpc::std_lib::ColorRgba>
+              set_color(&self, value: &krpc::std_lib::ColorRgba) -> krpc::Result<()>
+
+      The color the image is tinted with, or the color of the rectangle when no
+      picture is set.
+
+      :Property: Can be read or written

@@ -1,0 +1,30 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::drawing
+
+FramedPath
+==========
+
+
+.. rust:struct:: FramedPath
+
+   The base class of arcs, circles, lines, polygons and polylines, whose points are positions
+   in a reference frame.
+
+   | Base class: :rust:struct:`~krpc::drawing::Path`
+   | Derived classes: :rust:struct:`~krpc::drawing::Arc`, :rust:struct:`~krpc::drawing::Circle`, :rust:struct:`~krpc::drawing::Line`, :rust:struct:`~krpc::drawing::Polygon`, :rust:struct:`~krpc::drawing::Polyline`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::drawing::Path`: :rust:fn:`colors <krpc::drawing::Path::colors>`, :rust:fn:`set_colors <krpc::drawing::Path::set_colors>`, :rust:fn:`thickness <krpc::drawing::Path::thickness>`, :rust:fn:`set_thickness <krpc::drawing::Path::set_thickness>`, :rust:fn:`start_arrow <krpc::drawing::Path::start_arrow>`, :rust:fn:`set_start_arrow <krpc::drawing::Path::set_start_arrow>`, :rust:fn:`end_arrow <krpc::drawing::Path::end_arrow>`, :rust:fn:`set_end_arrow <krpc::drawing::Path::set_end_arrow>`, :rust:fn:`arrow_size <krpc::drawing::Path::arrow_size>`, :rust:fn:`set_arrow_size <krpc::drawing::Path::set_arrow_size>`, :rust:fn:`dashed <krpc::drawing::Path::dashed>`, :rust:fn:`set_dashed <krpc::drawing::Path::set_dashed>`, :rust:fn:`label <krpc::drawing::Path::label>`, :rust:fn:`set_label <krpc::drawing::Path::set_label>`
+      * From :rust:struct:`~krpc::drawing::Drawable`: :rust:fn:`visible <krpc::drawing::Drawable::visible>`, :rust:fn:`set_visible <krpc::drawing::Drawable::set_visible>`, :rust:fn:`color <krpc::drawing::Drawable::color>`, :rust:fn:`set_color <krpc::drawing::Drawable::set_color>`, :rust:fn:`material <krpc::drawing::Drawable::material>`, :rust:fn:`set_material <krpc::drawing::Drawable::set_material>`, :rust:fn:`remove <krpc::drawing::Drawable::remove>`
+
+   .. rust:fn:: reference_frame(&self) -> krpc::Result<krpc::space_center::ReferenceFrame>
+              set_reference_frame(&self, value: &krpc::space_center::ReferenceFrame) -> krpc::Result<()>
+
+      The reference frame for the positions of the object.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph

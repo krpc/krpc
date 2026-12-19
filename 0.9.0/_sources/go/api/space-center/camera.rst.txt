@@ -1,0 +1,236 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: spacecenter
+   :no-index:
+
+Camera
+======
+
+
+.. go:type:: Camera
+
+   Controls the game's camera.
+   Obtained by calling :go:meth:`~spacecenter.Service.Camera`.
+
+   .. go:method:: Mode(ctx context.Context) (CameraMode, error)
+                  SetMode(ctx context.Context, value CameraMode) error
+
+      The current mode of the camera.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~spacecenter.CameraMode`
+      :Game Scenes: Flight
+
+      :Multi-Tick: Setting it may take more than one game update to complete.
+
+      .. note::
+
+         Setting the mode to :go:const:`~spacecenter.CameraModeIVA` throws an exception if the
+         active vessel has no crew, or none of its crew can be viewed in an interior.
+
+   .. go:method:: NextCamera(ctx context.Context) error
+
+      Switch to the next available camera.
+      In flight, this moves to the next flight camera mode. In IVA, it moves the
+      view to the next crew member in the active vessel.
+
+      :Game Scenes: Flight
+
+   .. go:method:: PreviousCamera(ctx context.Context) error
+
+      Switch to the previous available camera.
+      In flight, this moves to the previous flight camera mode. In IVA, it moves
+      the view to the previous crew member in the active vessel.
+
+      :Game Scenes: Flight
+
+   .. go:method:: Pitch(ctx context.Context) (float32, error)
+                  SetPitch(ctx context.Context, value float32) error
+
+      The pitch of the camera, in degrees.
+      A value between :go:meth:`~spacecenter.Camera.MinPitch` and :go:meth:`~spacecenter.Camera.MaxPitch`
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+   .. go:method:: Heading(ctx context.Context) (float32, error)
+                  SetHeading(ctx context.Context, value float32) error
+
+      The heading of the camera, in degrees.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+   .. go:method:: Distance(ctx context.Context) (float32, error)
+                  SetDistance(ctx context.Context, value float32) error
+
+      The distance from the camera to the subject, in meters.
+      A value between :go:meth:`~spacecenter.Camera.MinDistance` and :go:meth:`~spacecenter.Camera.MaxDistance`.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+   .. go:method:: FoV(ctx context.Context) (float32, error)
+                  SetFoV(ctx context.Context, value float32) error
+
+      The Field of View of the camera, in degrees.
+      A value between :go:meth:`~spacecenter.Camera.MinFoV` and :go:meth:`~spacecenter.Camera.MaxFoV`.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+   .. go:method:: MinPitch(ctx context.Context) (float32, error)
+
+      The minimum pitch of the camera.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+   .. go:method:: MaxPitch(ctx context.Context) (float32, error)
+
+      The maximum pitch of the camera.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+   .. go:method:: MinDistance(ctx context.Context) (float32, error)
+
+      Minimum distance from the camera to the subject, in meters.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+   .. go:method:: MaxDistance(ctx context.Context) (float32, error)
+
+      Maximum distance from the camera to the subject, in meters.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+   .. go:method:: MinFoV(ctx context.Context) (float32, error)
+
+      The minimum field of view the camera in degrees.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+   .. go:method:: MaxFoV(ctx context.Context) (float32, error)
+
+      The maximum field of view the camera in degrees.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+   .. go:method:: DefaultDistance(ctx context.Context) (float32, error)
+
+      Default distance from the camera to the subject, in meters.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+   .. go:method:: DefaultFoV(ctx context.Context) (float32, error)
+
+      The default field of view the camera in degrees.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+   .. go:method:: FocussedBody(ctx context.Context) (CelestialBody, error)
+                  SetFocussedBody(ctx context.Context, value CelestialBody) error
+
+      In map mode, the celestial body that the camera is focussed on.
+      Returns ``nil`` if the camera is not focussed on a celestial body.
+      Throws :go:type:`~krpc.InvalidOperationError` if the camera is not in map mode.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~spacecenter.CelestialBody`
+      :Game Scenes: Flight
+
+   .. go:method:: FocussedVessel(ctx context.Context) (Vessel, error)
+                  SetFocussedVessel(ctx context.Context, value Vessel) error
+
+      In map mode, the vessel that the camera is focussed on.
+      Returns ``nil`` if the camera is not focussed on a vessel.
+      Throws :go:type:`~krpc.InvalidOperationError` if the camera is not in map mode.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~spacecenter.Vessel`
+      :Game Scenes: Flight
+
+   .. go:method:: FocussedNode(ctx context.Context) (Node, error)
+                  SetFocussedNode(ctx context.Context, value Node) error
+
+      In map mode, the maneuver node that the camera is focussed on.
+      Returns ``nil`` if the camera is not focussed on a maneuver node.
+      Throws :go:type:`~krpc.InvalidOperationError` if the camera is not in map mode.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~spacecenter.Node`
+      :Game Scenes: Flight
+
+   .. go:method:: FocussedCrewMember(ctx context.Context) (CrewMember, error)
+                  SetFocussedCrewMember(ctx context.Context, value CrewMember) error
+
+      In IVA mode, the crew member whose view the camera is showing.
+      Returns ``nil`` if no crew member is in view.
+      Throws :go:type:`~krpc.InvalidOperationError` if the camera is not in IVA mode.
+      Setting this moves the view to the given crew member, switching the camera to
+      IVA mode if it is not already. The crew member must be in the active vessel,
+      and in a part whose interior the game has placed them in.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~spacecenter.CrewMember`
+      :Game Scenes: Flight
+
+
+
+.. go:type:: CameraMode int32
+
+   See :go:meth:`~spacecenter.Camera.Mode`.
+
+
+.. go:const:: CameraModeAutomatic
+
+   The camera is showing the active vessel, in "auto" mode.
+
+
+.. go:const:: CameraModeFree
+
+   The camera is showing the active vessel, in "free" mode.
+
+
+.. go:const:: CameraModeChase
+
+   The camera is showing the active vessel, in "chase" mode.
+
+
+.. go:const:: CameraModeLocked
+
+   The camera is showing the active vessel, in "locked" mode.
+
+
+.. go:const:: CameraModeOrbital
+
+   The camera is showing the active vessel, in "orbital" mode.
+
+
+.. go:const:: CameraModeIVA
+
+   The Intra-Vehicular Activity view is being shown.
+
+
+.. go:const:: CameraModeMap
+
+   The map view is being shown.

@@ -1,0 +1,109 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::mech_jeb
+
+StageStats
+==========
+
+
+.. rust:struct:: StageStats
+
+   The stages of the vessel, from MechJeb's fuel flow simulation.
+
+   .. note::
+
+      Each list is in ascending stage order, so the last segment is the next to burn. The two
+      lists can split a stage differently.
+
+
+   .. rust:field:: ut: f64
+
+      The universal time the simulation started at, in seconds.
+
+   .. rust:field:: vacuum: Vec<StageSegment>
+
+      The segments in a vacuum.
+
+   .. rust:field:: atmosphere: Vec<StageSegment>
+
+      The segments in the atmosphere that MechJeb's delta-v window sets, by default that
+      at the vessel's altitude.
+
+
+StageSegment
+------------
+
+
+.. rust:struct:: StageSegment
+
+   A segment of a stage, over which the same engines burn.
+
+   .. note::
+
+      MechJeb splits a stage where its thrust changes, such as when some of its engines run
+      out of fuel.
+
+
+   .. rust:field:: stage: i32
+
+      The number of the stage the segment is part of.
+
+   .. rust:field:: start_time: f64
+
+      The total burn time of the segments before this one, in seconds.
+
+   .. rust:field:: burn_time: f64
+
+      The burn time of the segment at full throttle, in seconds.
+
+   .. rust:field:: delta_v: f64
+
+      The delta-v of the segment, in :math:`\mathrm{m/s}`.
+
+   .. rust:field:: specific_impulse: f64
+
+      The specific impulse of the segment, in seconds.
+
+   .. rust:field:: thrust: f64
+
+      The thrust of the segment at full throttle, in Newtons.
+
+   .. rust:field:: spool_up_time: f64
+
+      The time the engines take to reach full thrust, in seconds.
+
+   .. rust:field:: start_mass: f64
+
+      The mass of the vessel at the start of the segment, in kilograms.
+
+   .. rust:field:: end_mass: f64
+
+      The mass of the vessel at the end of the segment, in kilograms.
+
+   .. rust:field:: staged_mass: f64
+
+      The mass the vessel drops just before the segment, in kilograms.
+
+   .. rust:field:: rcs_start_delta_v: f64
+
+      The RCS delta-v at the start of the segment, in :math:`\mathrm{m/s}`.
+
+   .. rust:field:: rcs_end_delta_v: f64
+
+      The RCS delta-v at the end of the segment, in :math:`\mathrm{m/s}`.
+
+   .. rust:field:: rcs_specific_impulse: f64
+
+      The specific impulse of the RCS thrusters, in seconds.
+
+   .. rust:field:: rcs_thrust: f64
+
+      The thrust of the RCS thrusters, in Newtons.
+
+   .. rust:field:: rcs_burn_time: f64
+
+      The burn time of the RCS thrusters, in seconds.
+
+   .. rust:field:: rcs_propellant_mass: f64
+
+      The mass of the propellant available to the RCS thrusters, in kilograms.

@@ -26,9 +26,15 @@ options.
 
    Move the active vessel onto a circular orbit around a body.
 
+   .. note::
+
+      Throws an exception if the vessel is not ready to move, or does not come off rails,
+      within a minute.
+
 
    :reqjson SpaceCenter.CelestialBody body: Body to orbit.
    :reqjson double altitude: Altitude of the orbit, in meters above sea level.
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -39,6 +45,11 @@ options.
    Move the active vessel onto the orbit with the given orbital elements. The angles use
    the same units and conventions as :ref:`SpaceCenter.Orbit <http-SpaceCenter.Orbit>`.
 
+   .. note::
+
+      Throws an exception if the vessel is not ready to move, or does not come off rails,
+      within a minute.
+
 
    :reqjson SpaceCenter.CelestialBody body: Body to orbit.
    :reqjson double semi_major_axis: Semi-major axis of the orbit, in meters.
@@ -48,6 +59,7 @@ options.
    :reqjson double argument_of_periapsis: Argument of periapsis, in radians.
    :reqjson double mean_anomaly_at_epoch: Mean anomaly at epoch, in radians.
    :reqjson double epoch: Universal time of the epoch, in seconds.
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -63,6 +75,7 @@ options.
    :reqjson double latitude: Latitude in degrees.
    :reqjson double longitude: Longitude in degrees.
    :reqjson double altitude: Height above the terrain to settle at, in meters. Defaults to 0, resting on the surface. Optional, defaults to ``0.0``.
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -79,6 +92,7 @@ options.
 
       The pitch, heading and roll match those reported by the vessel's
       :ref:`SpaceCenter.Flight <http-SpaceCenter.Flight>`.
+      Throws an exception if the vessel does not come off rails within a minute of the move.
 
 
    :reqjson SpaceCenter.CelestialBody body: Body to fly over.
@@ -90,6 +104,7 @@ options.
    :reqjson double pitch: Pitch above the horizon, in degrees. Defaults to 0 (level). Optional, defaults to ``0.0``.
    :reqjson double roll: Roll, in degrees. Defaults to 0 (wings level). Optional, defaults to ``0.0``.
    :reqjson double angle_of_attack: Angle of attack in degrees: how far the airspeed vector sits below the nose, in the pitch plane. 0 (the default) puts the airspeed along the nose; a positive value gives a nose-up attitude relative to the flight path, so the flight-path angle is *pitch* minus this. Optional, defaults to ``0.0``.
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -104,10 +119,12 @@ options.
 
       This is the inverse of :http:post:`/space-center/vessel/(id)/position` in the same
       reference frame.
+      Throws an exception if the vessel does not come off rails within a minute of the move.
 
 
    :reqjson tuple<double, double, double> position: Position of the vessel's center of mass, in meters.
    :reqjson SpaceCenter.ReferenceFrame? reference_frame: Reference frame the position is in. Defaults to the reference frame of the body being orbited. Optional, defaults to ``null``.
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -123,10 +140,12 @@ options.
 
       This is the inverse of :http:post:`/space-center/vessel/(id)/velocity` in the same
       reference frame.
+      Throws an exception if the vessel does not come off rails within a minute of the move.
 
 
    :reqjson tuple<double, double, double> velocity: Velocity in :math:`\mathrm{m/s}`.
    :reqjson SpaceCenter.ReferenceFrame? reference_frame: Reference frame the velocity is in. Defaults to the reference frame of the body being orbited, which rotates with it, so a zero velocity leaves the vessel at rest relative to the ground. Optional, defaults to ``null``.
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -566,3 +585,61 @@ options.
 .. http:post:: /debug/max-kerbal-experience
 
    Raise every kerbal in the roster to the highest experience level.
+
+
+
+
+
+
+
+.. http:post:: /debug/spawn-asteroid
+
+   Spawn an asteroid on the orbit with the given orbital elements.
+
+   .. note::
+
+      The angles use the same units and conventions as
+      :ref:`SpaceCenter.Orbit <http-SpaceCenter.Orbit>`. The asteroid is untracked, as one the
+      game spawns, and is lost once its signal fades.
+
+
+   :reqjson SpaceCenter.CelestialBody body: Body to orbit.
+   :reqjson double semi_major_axis: Semi-major axis of the orbit, in meters.
+   :reqjson double eccentricity: Eccentricity of the orbit.
+   :reqjson double inclination: Inclination of the orbit, in radians.
+   :reqjson double longitude_of_ascending_node: Longitude of the ascending node, in radians.
+   :reqjson double argument_of_periapsis: Argument of periapsis, in radians.
+   :reqjson double mean_anomaly_at_epoch: Mean anomaly at epoch, in radians.
+   :reqjson double epoch: Universal time of the epoch, in seconds.
+   :reqjson SpaceCenter.SpaceObjectSizeClass size_class: Size class of the asteroid.
+   :resjson SpaceCenter.Vessel value: The asteroid.
+   :Multi-Tick: May take more than one game update to complete.
+
+
+
+
+
+.. http:post:: /debug/spawn-comet
+
+   Spawn a comet on the orbit with the given orbital elements.
+
+   .. note::
+
+      The angles use the same units and conventions as
+      :ref:`SpaceCenter.Orbit <http-SpaceCenter.Orbit>`. The comet is untracked, as one the game
+      spawns, and is lost once its signal fades.
+      Throws an exception if the game has no comet orbit type with the given name.
+
+
+   :reqjson SpaceCenter.CelestialBody body: Body to orbit.
+   :reqjson double semi_major_axis: Semi-major axis of the orbit, in meters.
+   :reqjson double eccentricity: Eccentricity of the orbit.
+   :reqjson double inclination: Inclination of the orbit, in radians.
+   :reqjson double longitude_of_ascending_node: Longitude of the ascending node, in radians.
+   :reqjson double argument_of_periapsis: Argument of periapsis, in radians.
+   :reqjson double mean_anomaly_at_epoch: Mean anomaly at epoch, in radians.
+   :reqjson double epoch: Universal time of the epoch, in seconds.
+   :reqjson SpaceCenter.SpaceObjectSizeClass size_class: Size class of the comet.
+   :reqjson string comet_type: The comet's orbit type, in stock ``"short"``, ``"intermediate"``, ``"long"`` or ``"interstellar"``.
+   :resjson SpaceCenter.Vessel value: The comet.
+   :Multi-Tick: May take more than one game update to complete.

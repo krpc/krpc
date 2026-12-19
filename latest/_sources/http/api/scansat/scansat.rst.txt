@@ -169,6 +169,7 @@ This service provides the scan data, scanners and maps of
    :reqjson StdLib.ImageFormat format: The format of the image. Optional, defaults to ``"png"``.
    :reqjson int32 quality: The quality of a JPEG image, from 1 to 100. Optional, defaults to ``75``.
    :resjson bytes value:
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -350,13 +351,13 @@ An anomaly found by either anomaly scan. See :http:post:`/scan-sat/anomalies`.
 Passed and returned as an object with these fields:
 
 
-``name`` (string?)
+``name`` (``string?``)
    The name of the anomaly, or ``null`` until the anomaly detail scan covers it.
 
 
-``latitude`` (double)
+``latitude`` (``double``)
    The latitude of the anomaly, in degrees.
 
 
-``longitude`` (double)
+``longitude`` (``double``)
    The longitude of the anomaly, in degrees.

@@ -45,6 +45,8 @@ Computer
 
       :param name: The name of the variable, without the ``PERSISTENT_`` prefix.
 
+      :Streamable: No
+
    .. method:: variable_type(name: string): RasterPropMonitor.VariableType
 
       The type of a variable's current value.

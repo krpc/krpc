@@ -1,0 +1,72 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: rasterpropmonitor
+   :no-index:
+
+External Camera
+===============
+
+
+.. go:type:: ExternalCamera
+
+   A Raster Prop Monitor external camera: a part that the MFD camera pages show, such as
+   the JSI External Radial-mount Camera. Obtained by calling
+   :go:meth:`~rasterpropmonitor.Service.Cameras`.
+
+   .. go:method:: Part(ctx context.Context) (spacecenter.Part, error)
+
+      The part the camera is on.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~spacecenter.Part`
+      :Game Scenes: Flight
+
+   .. go:method:: Name(ctx context.Context) (string, error)
+
+      The camera's identifier, e.g. ``ExtCam1``, which the MFD camera pages select it
+      by. The player sets the number in the part's menu.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``string``
+      :Game Scenes: Flight
+
+   .. go:method:: MinFoV(ctx context.Context) (float32, error)
+
+      The smallest field of view of the camera, in degrees.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+   .. go:method:: MaxFoV(ctx context.Context) (float32, error)
+
+      The largest field of view of the camera, in degrees.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+   .. go:method:: FoV(ctx context.Context) (float32, error)
+                  SetFoV(ctx context.Context, value float32) error
+
+      The field of view that :go:meth:`~rasterpropmonitor.ExternalCamera.Image` renders at, in degrees. It starts at
+      :go:meth:`~rasterpropmonitor.ExternalCamera.MaxFoV`, as on an MFD camera page, and a value set is clamped
+      to the camera's range.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+   .. go:method:: Image(ctx context.Context, width int32, height int32, opts ...ExternalCameraImageOption) ([]byte, error)
+
+      The camera's view as an image, rendered now. Streamed at a rate, it is a video of
+      the camera, for which JPEG is smaller and faster.
+      Throws an exception if the camera is not on the active vessel.
+
+      :param width: The width of the image, in pixels.
+      :param height: The height of the image, in pixels.
+      :param format: The format of the image. Pass it with ``WithFormat``. Defaults to ``stdlib.ImageFormatPNG``.
+      :param quality: The quality of a JPEG image, from 1 to 100. Pass it with ``WithQuality``. Defaults to ``75``.
+      :returns: The image data.
+      :rtype: ``[]byte``
+      :Game Scenes: Flight

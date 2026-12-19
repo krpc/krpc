@@ -1,0 +1,206 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: ui
+   :no-index:
+
+Text
+====
+
+
+.. go:type:: Text
+
+   A text label.
+   Added to a :go:type:`~ui.Canvas` or a :go:type:`~ui.Panel`.
+
+   | Base class: :go:type:`~ui.Object`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~ui.Object`: :go:meth:`RectTransform <ui.Object.RectTransform>`, :go:meth:`LayoutElement <ui.Object.LayoutElement>`, :go:meth:`Visible <ui.Object.Visible>`, :go:meth:`SetVisible <ui.Object.SetVisible>`, :go:meth:`Remove <ui.Object.Remove>`
+
+   .. go:method:: Content(ctx context.Context) (string, error)
+                  SetContent(ctx context.Context, value string) error
+
+      The text string
+
+      :Property: Can be read or written
+      :rtype: ``string``
+   
+
+   .. go:method:: WordWrap(ctx context.Context) (bool, error)
+                  SetWordWrap(ctx context.Context, value bool) error
+
+      Whether the text wraps onto further lines when it is wider than the space it
+      has. Text that does not wrap carries on past the edge, and its preferred size
+      is that of a single line, so a changing value leaves a layout in place.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+   
+
+   .. go:method:: Font(ctx context.Context) (string, error)
+                  SetFont(ctx context.Context, value string) error
+
+      Name of the font
+
+      :Property: Can be read or written
+      :rtype: ``string``
+   
+
+      .. note::
+
+         Empty if the game provided no font to draw the text with, in which case it is
+         not drawn. See :go:meth:`~ui.Text.AvailableFonts` for the names that can be set.
+
+   .. go:method:: AvailableFonts(ctx context.Context) ([]string, error)
+
+      A list of all available fonts.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]string``
+   
+
+   .. go:method:: Size(ctx context.Context) (int32, error)
+                  SetSize(ctx context.Context, value int32) error
+
+      Font size.
+
+      :Property: Can be read or written
+      :rtype: ``int32``
+   
+
+   .. go:method:: Style(ctx context.Context) (FontStyle, error)
+                  SetStyle(ctx context.Context, value FontStyle) error
+
+      Font style.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~ui.FontStyle`
+   
+
+   .. go:method:: Color(ctx context.Context) (stdlib.ColorRGBA, error)
+                  SetColor(ctx context.Context, value stdlib.ColorRGBA) error
+
+      The color the text is drawn in.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~stdlib.ColorRGBA`
+   
+
+   .. go:method:: Alignment(ctx context.Context) (TextAnchor, error)
+                  SetAlignment(ctx context.Context, value TextAnchor) error
+
+      Alignment.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~ui.TextAnchor`
+   
+
+   .. go:method:: LineSpacing(ctx context.Context) (float32, error)
+                  SetLineSpacing(ctx context.Context, value float32) error
+
+      Line spacing.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+   
+
+
+
+.. go:type:: FontStyle int32
+
+   Font style.
+
+
+.. go:const:: FontStyleNormal
+
+   Normal.
+
+
+.. go:const:: FontStyleBold
+
+   Bold.
+
+
+.. go:const:: FontStyleItalic
+
+   Italic.
+
+
+.. go:const:: FontStyleBoldAndItalic
+
+   Bold and italic.
+
+
+
+.. go:type:: TextAlignment int32
+
+   Text alignment.
+
+
+.. go:const:: TextAlignmentLeft
+
+   Left aligned.
+
+
+.. go:const:: TextAlignmentRight
+
+   Right aligned.
+
+
+.. go:const:: TextAlignmentCenter
+
+   Center aligned.
+
+
+
+.. go:type:: TextAnchor int32
+
+   Text alignment.
+
+
+.. go:const:: TextAnchorLowerCenter
+
+   Lower center.
+
+
+.. go:const:: TextAnchorLowerLeft
+
+   Lower left.
+
+
+.. go:const:: TextAnchorLowerRight
+
+   Lower right.
+
+
+.. go:const:: TextAnchorMiddleCenter
+
+   Middle center.
+
+
+.. go:const:: TextAnchorMiddleLeft
+
+   Middle left.
+
+
+.. go:const:: TextAnchorMiddleRight
+
+   Middle right.
+
+
+.. go:const:: TextAnchorUpperCenter
+
+   Upper center.
+
+
+.. go:const:: TextAnchorUpperLeft
+
+   Upper left.
+
+
+.. go:const:: TextAnchorUpperRight
+
+   Upper right.

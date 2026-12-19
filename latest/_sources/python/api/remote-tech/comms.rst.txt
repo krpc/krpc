@@ -16,7 +16,7 @@ Comms
 
       :Attribute: Read-only, cannot be set
       :rtype: :class:`SpaceCenter.Vessel`
-   
+      :Game Scenes: Space Center, Flight, Tracking Station
 
    .. attribute:: has_local_control
 
@@ -24,7 +24,7 @@ Comms
 
       :Attribute: Read-only, cannot be set
       :rtype: bool
-   
+      :Game Scenes: Space Center, Flight, Tracking Station
 
    .. attribute:: has_flight_computer
 
@@ -32,7 +32,7 @@ Comms
 
       :Attribute: Read-only, cannot be set
       :rtype: bool
-   
+      :Game Scenes: Space Center, Flight, Tracking Station
 
    .. attribute:: has_connection
 
@@ -40,7 +40,7 @@ Comms
 
       :Attribute: Read-only, cannot be set
       :rtype: bool
-   
+      :Game Scenes: Space Center, Flight, Tracking Station
 
    .. attribute:: has_connection_to_ground_station
 
@@ -48,7 +48,7 @@ Comms
 
       :Attribute: Read-only, cannot be set
       :rtype: bool
-   
+      :Game Scenes: Space Center, Flight, Tracking Station
 
    .. attribute:: signal_delay
 
@@ -56,7 +56,7 @@ Comms
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-   
+      :Game Scenes: Space Center, Flight, Tracking Station
 
    .. attribute:: signal_delay_to_ground_station
 
@@ -64,7 +64,7 @@ Comms
 
       :Attribute: Read-only, cannot be set
       :rtype: float
-   
+      :Game Scenes: Space Center, Flight, Tracking Station
 
    .. method:: signal_delay_to_vessel(other)
 
@@ -72,7 +72,7 @@ Comms
 
       :param SpaceCenter.Vessel other:
       :rtype: float
-   
+      :Game Scenes: Space Center, Flight, Tracking Station
 
    .. attribute:: antennas
 
@@ -80,3 +80,4 @@ Comms
 
       :Attribute: Read-only, cannot be set
       :rtype: list(:class:`Antenna`)
+      :Game Scenes: Space Center, Flight, Tracking Station

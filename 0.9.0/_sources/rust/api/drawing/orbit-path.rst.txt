@@ -1,0 +1,64 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::drawing
+
+OrbitPath
+=========
+
+
+.. rust:struct:: OrbitPath
+
+   The path of an orbit. Created using :rust:fn:`~krpc::drawing::Drawing::add_orbit`.
+
+   | Base class: :rust:struct:`~krpc::drawing::Path`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::drawing::Path`: :rust:fn:`colors <krpc::drawing::Path::colors>`, :rust:fn:`set_colors <krpc::drawing::Path::set_colors>`, :rust:fn:`thickness <krpc::drawing::Path::thickness>`, :rust:fn:`set_thickness <krpc::drawing::Path::set_thickness>`, :rust:fn:`start_arrow <krpc::drawing::Path::start_arrow>`, :rust:fn:`set_start_arrow <krpc::drawing::Path::set_start_arrow>`, :rust:fn:`end_arrow <krpc::drawing::Path::end_arrow>`, :rust:fn:`set_end_arrow <krpc::drawing::Path::set_end_arrow>`, :rust:fn:`arrow_size <krpc::drawing::Path::arrow_size>`, :rust:fn:`set_arrow_size <krpc::drawing::Path::set_arrow_size>`, :rust:fn:`dashed <krpc::drawing::Path::dashed>`, :rust:fn:`set_dashed <krpc::drawing::Path::set_dashed>`, :rust:fn:`label <krpc::drawing::Path::label>`, :rust:fn:`set_label <krpc::drawing::Path::set_label>`
+      * From :rust:struct:`~krpc::drawing::Drawable`: :rust:fn:`visible <krpc::drawing::Drawable::visible>`, :rust:fn:`set_visible <krpc::drawing::Drawable::set_visible>`, :rust:fn:`color <krpc::drawing::Drawable::color>`, :rust:fn:`set_color <krpc::drawing::Drawable::set_color>`, :rust:fn:`material <krpc::drawing::Drawable::material>`, :rust:fn:`set_material <krpc::drawing::Drawable::set_material>`, :rust:fn:`remove <krpc::drawing::Drawable::remove>`
+
+   .. rust:fn:: orbit(&self) -> krpc::Result<krpc::space_center::Orbit>
+              set_orbit(&self, value: &krpc::space_center::Orbit) -> krpc::Result<()>
+
+      The orbit.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. rust:fn:: whole_orbit(&self) -> krpc::Result<bool>
+              set_whole_orbit(&self, value: bool) -> krpc::Result<()>
+
+      Whether the whole orbit is drawn, up to where it leaves the sphere of influence of
+      its body. When false, the orbit is drawn from :rust:fn:`~krpc::drawing::OrbitPath::start_true_anomaly`
+      to :rust:fn:`~krpc::drawing::OrbitPath::end_true_anomaly`.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. rust:fn:: start_true_anomaly(&self) -> krpc::Result<f64>
+              set_start_true_anomaly(&self, value: f64) -> krpc::Result<()>
+
+      The true anomaly at which the path starts, in radians.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+
+      .. note::
+
+         Setting this sets :rust:fn:`~krpc::drawing::OrbitPath::whole_orbit` to false.
+
+   .. rust:fn:: end_true_anomaly(&self) -> krpc::Result<f64>
+              set_end_true_anomaly(&self, value: f64) -> krpc::Result<()>
+
+      The true anomaly at which the path ends, in radians.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+
+      .. note::
+
+         Setting this sets :rust:fn:`~krpc::drawing::OrbitPath::whole_orbit` to false.

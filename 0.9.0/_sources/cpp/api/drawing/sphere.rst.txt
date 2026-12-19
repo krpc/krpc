@@ -1,0 +1,39 @@
+.. default-domain:: cpp
+.. highlight:: cpp
+.. namespace:: krpc::services::Drawing
+
+Sphere
+======
+
+
+.. class:: Sphere
+
+   A solid sphere. Created using :func:`add_sphere`.
+
+   .. note::
+
+      The sphere is drawn with an additive material, so a darker color draws it more
+      transparent.
+
+   | Base class: :class:`SphereShape`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`SphereShape`: :func:`reference_frame <SphereShape::reference_frame>`, :func:`set_reference_frame <SphereShape::set_reference_frame>`
+      * From :class:`Drawable`: :func:`visible <Drawable::visible>`, :func:`set_visible <Drawable::set_visible>`, :func:`color <Drawable::color>`, :func:`set_color <Drawable::set_color>`, :func:`material <Drawable::material>`, :func:`set_material <Drawable::set_material>`, :func:`remove <Drawable::remove>`
+
+   .. function:: std::tuple<double, double, double> center()
+   .. function:: void set_center(std::tuple<double, double, double> value)
+
+      Position of the center of the sphere.
+
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. function:: double radius()
+   .. function:: void set_radius(double value)
+
+      Radius of the sphere, in meters.
+
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph

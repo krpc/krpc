@@ -16,8 +16,8 @@ Vessel
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Vessel_Name(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_Vessel_t instance)
-   .. function:: krpc_error_t krpc_SpaceCenter_Vessel_set_Name(krpc_connection_t connection, krpc_SpaceCenter_Vessel_t instance, const char * value)
+   .. function:: krpc_error_t krpc_SpaceCenter_Vessel_Name(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_Vessel_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_Vessel_set_Name(krpc_connection_t connection, krpc_SpaceCenter_Vessel_t instance, krpc_string_t value)
 
       The name of the vessel.
 
@@ -147,7 +147,7 @@ Vessel
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Vessel_Biome(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_Vessel_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_Vessel_Biome(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_Vessel_t instance)
 
       The name of the biome the vessel is currently in.
 
@@ -192,6 +192,12 @@ Vessel
       with CommNet for this vessel.
 
       :Game Scenes: Flight
+
+   .. function:: krpc_error_t krpc_SpaceCenter_Vessel_SpaceObject(krpc_connection_t connection, krpc_SpaceCenter_SpaceObject_t * returnValue, krpc_SpaceCenter_Vessel_t instance)
+
+      The asteroid or comet data, or ``nullptr`` if the vessel is not a space object.
+
+   
 
    .. function:: krpc_error_t krpc_SpaceCenter_Vessel_AutoPilot(krpc_connection_t connection, krpc_SpaceCenter_AutoPilot_t * returnValue, krpc_SpaceCenter_Vessel_t instance)
 
@@ -291,12 +297,15 @@ Vessel
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. function:: krpc_error_t krpc_SpaceCenter_Vessel_DeltaV(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Vessel_t instance)
 
       Total delta-v for the vessel in the current situation, in :math:`\mathrm{m/s}`.
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note:: Requires the stock delta-v display to be ready. Units are meters per second.
 
@@ -306,17 +315,23 @@ Vessel
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. function:: krpc_error_t krpc_SpaceCenter_Vessel_SeaLevelDeltaV(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Vessel_t instance)
 
       Total sea-level delta-v for the vessel, in :math:`\mathrm{m/s}`.
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. function:: krpc_error_t krpc_SpaceCenter_Vessel_BurnTime(krpc_connection_t connection, float * returnValue, krpc_SpaceCenter_Vessel_t instance)
 
       Total burn time for the vessel, in seconds.
 
       :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
 
    .. function:: krpc_error_t krpc_SpaceCenter_Vessel_Parts(krpc_connection_t connection, krpc_SpaceCenter_Parts_t * returnValue, krpc_SpaceCenter_Vessel_t instance)
 
@@ -1095,8 +1110,8 @@ Vessel
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_SpaceCenter_CrewMember_Name(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_CrewMember_t instance)
-   .. function:: krpc_error_t krpc_SpaceCenter_CrewMember_set_Name(krpc_connection_t connection, krpc_SpaceCenter_CrewMember_t instance, const char * value)
+   .. function:: krpc_error_t krpc_SpaceCenter_CrewMember_Name(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_CrewMember_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_CrewMember_set_Name(krpc_connection_t connection, krpc_SpaceCenter_CrewMember_t instance, krpc_string_t value)
 
       The crew members name.
 
@@ -1169,7 +1184,7 @@ Vessel
 
    
 
-   .. function:: krpc_error_t krpc_SpaceCenter_CrewMember_Trait(krpc_connection_t connection, char * * returnValue, krpc_SpaceCenter_CrewMember_t instance)
+   .. function:: krpc_error_t krpc_SpaceCenter_CrewMember_Trait(krpc_connection_t connection, krpc_string_t * returnValue, krpc_SpaceCenter_CrewMember_t instance)
 
       The crew member's job.
 
@@ -1205,6 +1220,7 @@ Vessel
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -1247,7 +1263,7 @@ Vessel
          The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
 
 
-   .. member:: char * type
+   .. member:: krpc_string_t type
 
       The type of the entry, e.g. ``Orbit`` or ``Land``.
 
@@ -1256,7 +1272,7 @@ Vessel
          The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
 
 
-   .. member:: char * target
+   .. member:: krpc_string_t target
 
       The name of the body the entry is for.
 

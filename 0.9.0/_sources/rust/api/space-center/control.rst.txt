@@ -1,0 +1,906 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::space_center
+
+Control
+=======
+
+
+.. rust:struct:: Control
+
+   Used to manipulate the controls of a vessel. This includes adjusting the
+   throttle, enabling/disabling systems such as SAS and RCS, or altering the
+   direction in which the vessel is pointing.
+   Obtained by calling :rust:fn:`~krpc::space_center::Vessel::control`.
+
+   .. note::
+
+      Control inputs (pitch, yaw, roll, translation, wheel throttle, wheel steering
+      and the custom axes) are zeroed when all clients that have set one or more of
+      these inputs are no longer connected. The throttle is an exception: it keeps
+      its value when clients disconnect.
+
+      A kerbal on EVA is a vessel, and is driven by these same controls. The
+      translation inputs move it: :rust:fn:`~krpc::space_center::Control::forward` and :rust:fn:`~krpc::space_center::Control::right` walk
+      it about, relative to the direction it is facing, and all three translate its
+      jetpack once that is deployed. Walking is not throttled by the size of the
+      input, only started by it. The rotation inputs turn it, at a rate proportional
+      to the input: :rust:fn:`~krpc::space_center::Control::yaw` steers it as it walks, and all three turn its
+      jetpack. Turning the jetpack releases the kerbal from the orientation it was
+      holding; it stops and holds its new orientation once the input returns to zero.
+      :rust:fn:`~krpc::space_center::Control::rcs` deploys and stows the jetpack and :rust:fn:`~krpc::space_center::Control::lights`
+      switches the helmet lamp. The remaining controls do nothing for a kerbal.
+      A kerbal is also sent out and brought back in from here: with
+      :rust:fn:`~krpc::space_center::CrewMember::eva` and :rust:fn:`~krpc::space_center::Control::board`, and
+      :rust:fn:`~krpc::space_center::Control::grab_ladder` and :rust:fn:`~krpc::space_center::Control::release_ladder` for the ladders it
+      passes on the way.
+
+   .. rust:fn:: source(&self) -> krpc::Result<ControlSource>
+
+      The source of the vessels control, for example by a kerbal or a probe core.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: state(&self) -> krpc::Result<ControlState>
+
+      The control state of the vessel.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: sas(&self) -> krpc::Result<bool>
+              set_sas(&self, value: bool) -> krpc::Result<()>
+
+      The state of SAS.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Equivalent to :rust:fn:`~krpc::space_center::AutoPilot::sas`.
+         Throws an exception if set to ``true`` while the auto-pilot is engaged, as the
+         auto-pilot holds SAS off for as long as it is flying the vessel.
+
+   .. rust:fn:: sas_mode(&self) -> krpc::Result<SasMode>
+              set_sas_mode(&self, value: SasMode) -> krpc::Result<()>
+
+      The current :rust:fn:`~krpc::space_center::Control::sas_mode`.
+      These modes are equivalent to the mode buttons to
+      the left of the navball that appear when SAS is enabled.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Equivalent to :rust:fn:`~krpc::space_center::AutoPilot::sas_mode`.
+         Throws an exception if set to a mode not in :rust:fn:`~krpc::space_center::Control::available_sas_modes`.
+
+   .. rust:fn:: available_sas_modes(&self) -> krpc::Result<HashSet<SasMode>>
+
+      The SAS modes that :rust:fn:`~krpc::space_center::Control::sas_mode` can be set to.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Equivalent to :rust:fn:`~krpc::space_center::AutoPilot::available_sas_modes`. The modes depend on the SAS
+         level of the vessel's pilot or probe core, the navball speed mode, and whether
+         there is a target and a maneuver node.
+
+   .. rust:fn:: speed_mode(&self) -> krpc::Result<SpeedMode>
+              set_speed_mode(&self, value: SpeedMode) -> krpc::Result<()>
+
+      The current :rust:fn:`~krpc::space_center::Control::speed_mode` of the navball.
+      This is the mode displayed next to the speed at the top of the navball.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: engine_gimbals(&self) -> krpc::Result<bool>
+              set_engine_gimbals(&self, value: bool) -> krpc::Result<()>
+
+      Returns whether all gimballed engines on the vessel have gimbal enabled,
+      and sets the gimbal enabled state of all gimballed engines.
+      See :rust:fn:`~krpc::space_center::Engine::gimbal_locked`.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: thrust_reversers(&self) -> krpc::Result<bool>
+              set_thrust_reversers(&self, value: bool) -> krpc::Result<()>
+
+      Returns whether all engines with a thrust reverser on the vessel have
+      their thrust reverser engaged, and sets the thrust reverser state of all
+      such engines.
+      See :rust:fn:`~krpc::space_center::Engine::thrust_reversed`.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: aero_surfaces(&self) -> krpc::Result<bool>
+              set_aero_surfaces(&self, value: bool) -> krpc::Result<()>
+
+      Returns whether all control surfaces on the vessel have pitch, yaw and roll enabled,
+      and sets the pitch, yaw and roll enabled state of all control surfaces.
+      See :rust:fn:`~krpc::space_center::ControlSurface::pitch_enabled`,
+      :rust:fn:`~krpc::space_center::ControlSurface::yaw_enabled` and
+      :rust:fn:`~krpc::space_center::ControlSurface::roll_enabled`.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: rcs(&self) -> krpc::Result<bool>
+              set_rcs(&self, value: bool) -> krpc::Result<()>
+
+      The state of RCS.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         For a kerbal on EVA this is whether its jetpack is deployed. Deploying it
+         requires the kerbal to have one and to be the active vessel; otherwise
+         setting this does nothing.
+
+   .. rust:fn:: reaction_wheels(&self) -> krpc::Result<bool>
+              set_reaction_wheels(&self, value: bool) -> krpc::Result<()>
+
+      Returns whether all reactive wheels on the vessel are active,
+      and sets the active state of all reaction wheels.
+      See :rust:fn:`~krpc::space_center::ReactionWheel::active`.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: gear(&self) -> krpc::Result<bool>
+              set_gear(&self, value: bool) -> krpc::Result<()>
+
+      The state of the landing gear/legs.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: legs(&self) -> krpc::Result<bool>
+              set_legs(&self, value: bool) -> krpc::Result<()>
+
+      Returns whether all landing legs on the vessel are deployed,
+      and sets the deployment state of all landing legs.
+      Does not include wheels (for example landing gear).
+      See :rust:fn:`~krpc::space_center::DeployablePart::deployed`.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: wheels(&self) -> krpc::Result<bool>
+              set_wheels(&self, value: bool) -> krpc::Result<()>
+
+      Returns whether all wheels on the vessel are deployed,
+      and sets the deployment state of all wheels.
+      Does not include landing legs.
+      See :rust:fn:`~krpc::space_center::DeployablePart::deployed`.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: lights(&self) -> krpc::Result<bool>
+              set_lights(&self, value: bool) -> krpc::Result<()>
+
+      The state of the lights.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         For a kerbal on EVA this is its helmet lamp. Switching it requires the
+         kerbal to be the active vessel; otherwise setting this does nothing.
+
+   .. rust:fn:: brakes(&self) -> krpc::Result<bool>
+              set_brakes(&self, value: bool) -> krpc::Result<()>
+
+      The state of the wheel brakes.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: antennas(&self) -> krpc::Result<bool>
+              set_antennas(&self, value: bool) -> krpc::Result<()>
+
+      Returns whether all antennas on the vessel are deployed,
+      and sets the deployment state of all antennas.
+      See :rust:fn:`~krpc::space_center::DeployablePart::deployed`.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: cargo_bays(&self) -> krpc::Result<bool>
+              set_cargo_bays(&self, value: bool) -> krpc::Result<()>
+
+      Returns whether any of the cargo bays on the vessel are open,
+      and sets the open state of all cargo bays.
+      See :rust:fn:`~krpc::space_center::CargoBay::open`.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: intakes(&self) -> krpc::Result<bool>
+              set_intakes(&self, value: bool) -> krpc::Result<()>
+
+      Returns whether all of the air intakes on the vessel are open,
+      and sets the open state of all air intakes.
+      See :rust:fn:`~krpc::space_center::Intake::open`.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: parachutes(&self) -> krpc::Result<bool>
+              set_parachutes(&self, value: bool) -> krpc::Result<()>
+
+      Returns whether all parachutes on the vessel are deployed,
+      and sets the deployment state of all parachutes.
+      Cannot be set to ``false``.
+      See :rust:fn:`~krpc::space_center::Parachute::deployed`.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: radiators(&self) -> krpc::Result<bool>
+              set_radiators(&self, value: bool) -> krpc::Result<()>
+
+      Returns whether all radiators on the vessel are deployed,
+      and sets the deployment state of all radiators.
+      See :rust:fn:`~krpc::space_center::DeployablePart::deployed`.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: resource_harvesters(&self) -> krpc::Result<bool>
+              set_resource_harvesters(&self, value: bool) -> krpc::Result<()>
+
+      Returns whether all of the resource harvesters on the vessel are deployed,
+      and sets the deployment state of all resource harvesters.
+      See :rust:fn:`~krpc::space_center::ResourceHarvester::deployed`.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: resource_harvesters_active(&self) -> krpc::Result<bool>
+              set_resource_harvesters_active(&self, value: bool) -> krpc::Result<()>
+
+      Returns whether any of the resource harvesters on the vessel are active,
+      and sets the active state of all resource harvesters.
+      See :rust:fn:`~krpc::space_center::ResourceHarvester::active`.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: solar_panels(&self) -> krpc::Result<bool>
+              set_solar_panels(&self, value: bool) -> krpc::Result<()>
+
+      Returns whether all solar panels on the vessel are deployed,
+      and sets the deployment state of all solar panels.
+      See :rust:fn:`~krpc::space_center::DeployablePart::deployed`.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: abort(&self) -> krpc::Result<bool>
+              set_abort(&self, value: bool) -> krpc::Result<()>
+
+      The state of the abort action group.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: throttle(&self) -> krpc::Result<f32>
+              set_throttle(&self, value: f32) -> krpc::Result<()>
+
+      The state of the throttle. A value between 0 and 1.
+      Unlike the other control inputs, the throttle is not zeroed when the
+      clients that set it disconnect.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The getter returns the input currently applied to the vessel, which
+         combines the input set by kRPC with any keyboard, SAS and trim input.
+         It refreshes one physics tick after a set, so a read immediately after
+         a set returns the previously applied value rather than the value just set.
+
+   .. rust:fn:: input_mode(&self) -> krpc::Result<ControlInputMode>
+              set_input_mode(&self, value: ControlInputMode) -> krpc::Result<()>
+
+      Sets the behavior of the pitch, yaw, roll and translation control inputs.
+      When set to additive, these inputs are added to the vessels current inputs.
+      This mode is the default.
+      When set to override, these inputs (if non-zero) override the vessels inputs.
+      This mode prevents keyboard control, or SAS, from interfering with the controls when
+      they are set.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: pitch(&self) -> krpc::Result<f32>
+              set_pitch(&self, value: f32) -> krpc::Result<()>
+
+      The state of the pitch control.
+      A value between -1 and 1.
+      Equivalent to the w and s keys.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The getter returns the input currently applied to the vessel, which
+         combines the input set by kRPC with any keyboard, SAS and trim input.
+         It refreshes one physics tick after a set, so a read immediately after
+         a set returns the previously applied value rather than the value just set.
+
+   .. rust:fn:: yaw(&self) -> krpc::Result<f32>
+              set_yaw(&self, value: f32) -> krpc::Result<()>
+
+      The state of the yaw control.
+      A value between -1 and 1.
+      Equivalent to the a and d keys.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The getter returns the input currently applied to the vessel, which
+         combines the input set by kRPC with any keyboard, SAS and trim input.
+         It refreshes one physics tick after a set, so a read immediately after
+         a set returns the previously applied value rather than the value just set.
+
+   .. rust:fn:: roll(&self) -> krpc::Result<f32>
+              set_roll(&self, value: f32) -> krpc::Result<()>
+
+      The state of the roll control.
+      A value between -1 and 1.
+      Equivalent to the q and e keys.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The getter returns the input currently applied to the vessel, which
+         combines the input set by kRPC with any keyboard, SAS and trim input.
+         It refreshes one physics tick after a set, so a read immediately after
+         a set returns the previously applied value rather than the value just set.
+
+   .. rust:fn:: pitch_trim(&self) -> krpc::Result<f32>
+              set_pitch_trim(&self, value: f32) -> krpc::Result<()>
+
+      The state of the pitch trim.
+      A value between -1 and 1.
+      Equivalent to the Alt+W and Alt+S keys.
+      This is a persistent trim that remains latched until changed or reset,
+      and can only be accessed for the active vessel.
+      Unlike the pitch, yaw and roll control inputs, the trim is not cleared
+      when clients disconnect.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: yaw_trim(&self) -> krpc::Result<f32>
+              set_yaw_trim(&self, value: f32) -> krpc::Result<()>
+
+      The state of the yaw trim.
+      A value between -1 and 1.
+      Equivalent to the Alt+A and Alt+D keys.
+      This is a persistent trim that remains latched until changed or reset,
+      and can only be accessed for the active vessel.
+      Unlike the pitch, yaw and roll control inputs, the trim is not cleared
+      when clients disconnect.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: roll_trim(&self) -> krpc::Result<f32>
+              set_roll_trim(&self, value: f32) -> krpc::Result<()>
+
+      The state of the roll trim.
+      A value between -1 and 1.
+      Equivalent to the Alt+Q and Alt+E keys.
+      This is a persistent trim that remains latched until changed or reset,
+      and can only be accessed for the active vessel.
+      Unlike the pitch, yaw and roll control inputs, the trim is not cleared
+      when clients disconnect.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: precision_mode(&self) -> krpc::Result<bool>
+              set_precision_mode(&self, value: bool) -> krpc::Result<()>
+
+      Whether precision control mode is enabled.
+      Equivalent to the Caps Lock key.
+      This is a game setting rather than a vessel setting,
+      and can only be accessed for the active vessel.
+      Unlike the pitch, yaw and roll control inputs, precision mode is not cleared
+      when clients disconnect.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Precision mode weakens the RCS thrust that the control inputs produce. A block
+         driven by :rust:fn:`~krpc::space_center::Rcs::input_override` or
+         :rust:fn:`~krpc::space_center::Rcs::thrusters_override` is exempt.
+
+   .. rust:fn:: forward(&self) -> krpc::Result<f32>
+              set_forward(&self, value: f32) -> krpc::Result<()>
+
+      The state of the forward translational control.
+      A value between -1 and 1.
+      Equivalent to the h and n keys.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The getter returns the input currently applied to the vessel, which
+         combines the input set by kRPC with any keyboard, SAS and trim input.
+         It refreshes one physics tick after a set, so a read immediately after
+         a set returns the previously applied value rather than the value just set.
+
+   .. rust:fn:: up(&self) -> krpc::Result<f32>
+              set_up(&self, value: f32) -> krpc::Result<()>
+
+      The state of the up translational control.
+      A value between -1 and 1.
+      Equivalent to the i and k keys.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The getter returns the input currently applied to the vessel, which
+         combines the input set by kRPC with any keyboard, SAS and trim input.
+         It refreshes one physics tick after a set, so a read immediately after
+         a set returns the previously applied value rather than the value just set.
+
+   .. rust:fn:: right(&self) -> krpc::Result<f32>
+              set_right(&self, value: f32) -> krpc::Result<()>
+
+      The state of the right translational control.
+      A value between -1 and 1.
+      Equivalent to the j and l keys.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The getter returns the input currently applied to the vessel, which
+         combines the input set by kRPC with any keyboard, SAS and trim input.
+         It refreshes one physics tick after a set, so a read immediately after
+         a set returns the previously applied value rather than the value just set.
+
+   .. rust:fn:: wheel_throttle(&self) -> krpc::Result<f32>
+              set_wheel_throttle(&self, value: f32) -> krpc::Result<()>
+
+      The state of the wheel throttle.
+      A value between -1 and 1.
+      A value of 1 rotates the wheels forwards, a value of -1 rotates
+      the wheels backwards.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The getter returns the input currently applied to the vessel, which
+         combines the input set by kRPC with any keyboard, SAS and trim input.
+         It refreshes one physics tick after a set, so a read immediately after
+         a set returns the previously applied value rather than the value just set.
+
+   .. rust:fn:: wheel_steering(&self) -> krpc::Result<f32>
+              set_wheel_steering(&self, value: f32) -> krpc::Result<()>
+
+      The state of the wheel steering.
+      A value between -1 and 1.
+      A value of 1 steers to the left, and a value of -1 steers to the right.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The getter returns the input currently applied to the vessel, which
+         combines the input set by kRPC with any keyboard, SAS and trim input.
+         It refreshes one physics tick after a set, so a read immediately after
+         a set returns the previously applied value rather than the value just set.
+
+   .. rust:fn:: custom_axis01(&self) -> krpc::Result<f32>
+              set_custom_axis01(&self, value: f32) -> krpc::Result<()>
+
+      The state of CustomAxis01.
+      A value between -1 and 1.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: custom_axis02(&self) -> krpc::Result<f32>
+              set_custom_axis02(&self, value: f32) -> krpc::Result<()>
+
+      The state of CustomAxis02.
+      A value between -1 and 1.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: custom_axis03(&self) -> krpc::Result<f32>
+              set_custom_axis03(&self, value: f32) -> krpc::Result<()>
+
+      The state of CustomAxis03.
+      A value between -1 and 1.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: custom_axis04(&self) -> krpc::Result<f32>
+              set_custom_axis04(&self, value: f32) -> krpc::Result<()>
+
+      The state of CustomAxis04.
+      A value between -1 and 1.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: current_stage(&self) -> krpc::Result<i32>
+
+      The current stage of the vessel. Corresponds to the stage number in
+      the in-game UI.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: activate_next_stage(&self) -> krpc::Result<Vec<Vessel>>
+
+      Activates the next stage. Equivalent to pressing the space bar in-game.
+
+      :returns: A list of vessel objects that are jettisoned from the active vessel.
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         When called, the active vessel may change. It is therefore possible that,
+         after calling this function, the object(s) returned by previous call(s) to
+         :rust:fn:`~krpc::space_center::SpaceCenter::active_vessel` no longer refer to the active vessel.
+         Throws an exception if staging is locked.
+
+   .. rust:fn:: stage_lock(&self) -> krpc::Result<bool>
+              set_stage_lock(&self, value: bool) -> krpc::Result<()>
+
+      Whether staging is locked on the vessel.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         This is equivalent to locking the staging using Alt+L
+
+   .. rust:fn:: get_action_group(&self, group: u32) -> krpc::Result<bool>
+
+      Returns ``true`` if the given action group is enabled.
+
+      :param group: A number between 0 and 9 inclusive, or between 0 and 250 inclusive when Extended Action Groups is installed.
+      :Game Scenes: Flight
+
+   .. rust:fn:: set_action_group(&self, group: u32, state: bool) -> krpc::Result<()>
+
+      Sets the state of the given action group.
+
+      :param group: A number between 0 and 9 inclusive, or between 0 and 250 inclusive when Extended Action Groups is installed.
+      :param state:
+      :Game Scenes: Flight
+
+   .. rust:fn:: toggle_action_group(&self, group: u32) -> krpc::Result<()>
+
+      Toggles the state of the given action group.
+
+      :param group: A number between 0 and 9 inclusive, or between 0 and 250 inclusive when Extended Action Groups is installed.
+      :Game Scenes: Flight
+
+   .. rust:fn:: get_action_group_actions(&self, group: u32) -> krpc::Result<Vec<ActionGroupAction>>
+
+      Returns a list of all the part actions that are assigned to the given action group.
+      Each entry identifies the part, the part module, and the action's name and identifier.
+      Returns an empty list if no actions are assigned to the group.
+
+      :param group: A number between 0 and 9 inclusive, or between 0 and 250 inclusive when Extended Action Groups is installed.
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         For stock action groups, the assignments are read from each part action directly.
+         When Extended Action Groups is installed, the assignments are queried from
+         the mod instead, so that actions assigned to its additional groups are included.
+
+   .. rust:fn:: add_node(&self, ut: f64, prograde: Option<f32>, normal: Option<f32>, radial: Option<f32>) -> krpc::Result<Node>
+
+      Creates a maneuver node at the given universal time, and returns a
+      :rust:struct:`~krpc::space_center::Node` object that can be used to modify it.
+      Optionally sets the magnitude of the delta-v for the maneuver node
+      in the prograde, normal and radial directions.
+
+      :param ut: Universal time of the maneuver node.
+      :param prograde: Delta-v in the prograde direction. Defaults to ``0.0``, which ``None`` passes.
+      :param normal: Delta-v in the normal direction. Defaults to ``0.0``, which ``None`` passes.
+      :param radial: Delta-v in the radial direction. Defaults to ``0.0``, which ``None`` passes.
+      :Game Scenes: Flight
+
+   .. rust:fn:: nodes(&self) -> krpc::Result<Vec<Node>>
+
+      Returns a list of all existing maneuver nodes, ordered by time from first to last.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: remove_nodes(&self) -> krpc::Result<()>
+
+      Remove all maneuver nodes.
+
+      :Game Scenes: Flight
+
+   .. rust:fn:: airlock(&self) -> krpc::Result<Option<Part>>
+
+      The part whose hatch the kerbal is standing at, and so the one
+      :rust:fn:`~krpc::space_center::Control::board` would put it in. ``None`` if it is not at a hatch or the
+      vessel is not a kerbal on EVA.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: board(&self) -> krpc::Result<()>
+
+      Climb into the part whose hatch the kerbal is standing at, ending the EVA. The
+      kerbal takes a seat in that part and its own vessel ceases to exist. If the
+      kerbal was the active vessel, the game switches to the vessel it boarded.
+
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         A kerbal can only board through a hatch it is already at, which
+         :rust:fn:`~krpc::space_center::Control::airlock` reports; it does not walk to one. Throws an exception if
+         the vessel is not a kerbal on EVA, if the kerbal is not at a hatch, if boarding
+         is disabled for the game, if the part has no free seat, or if the kerbal is
+         carrying science data that the part cannot store, as the game asks what to do
+         with it in that case.
+
+   .. rust:fn:: ladder(&self) -> krpc::Result<Option<Part>>
+
+      The ladder the kerbal is holding on to, or ``None`` if it is not holding one
+      or the vessel is not a kerbal on EVA.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: grab_ladder(&self) -> krpc::Result<()>
+
+      Take hold of the ladder the kerbal is standing at, as pressing the grab key
+      in-game does. A kerbal can only take hold of a ladder it is already alongside;
+      it does not walk to one. :rust:fn:`~krpc::space_center::Control::ladder` reports the one it ends up
+      holding. Does nothing if the kerbal is already holding a ladder.
+
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Throws an exception if the vessel is not a kerbal on EVA, if there is no ladder
+         within reach, or if the kerbal is doing something it cannot grab a ladder from.
+
+   .. rust:fn:: release_ladder(&self) -> krpc::Result<()>
+
+      Let go of the ladder the kerbal is holding, as pressing the jump key in-game
+      does. Does nothing if it is not holding one.
+
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         Throws an exception if the vessel is not a kerbal on EVA.
+
+
+
+.. rust:struct:: ActionGroupAction
+
+   An action, belonging to a part module, that is assigned to an action group.
+   Obtained by calling :rust:fn:`~krpc::space_center::Control::get_action_group_actions`.
+
+
+   .. rust:field:: part: Part
+
+      The part that the action acts on.
+
+   .. rust:field:: module: Option<Module>
+
+      The part module that the action belongs to. Returns ``None`` for a
+      part-level action that is not associated with a module. This only occurs when
+      Extended Action Groups is installed, as it can assign actions defined
+      directly on a part, rather than on one of its modules, to an action group.
+
+   .. rust:field:: name: String
+
+      The human-readable name of the action, as shown in the action group editor.
+
+   .. rust:field:: id: String
+
+      The non-localized identifier for the action.
+
+
+.. rust:enum:: ControlState
+
+   The control state of a vessel.
+   See :rust:fn:`~krpc::space_center::Control::state`.
+
+
+   .. rust:variant:: Full
+
+      Full controllable.
+
+
+   .. rust:variant:: Partial
+
+      Partially controllable.
+
+
+   .. rust:variant:: None
+
+      Not controllable.
+
+
+
+.. rust:enum:: ControlSource
+
+   The control source of a vessel.
+   See :rust:fn:`~krpc::space_center::Control::source`.
+
+
+   .. rust:variant:: Kerbal
+
+      Vessel is controlled by a Kerbal.
+
+
+   .. rust:variant:: Probe
+
+      Vessel is controlled by a probe core.
+
+
+   .. rust:variant:: None
+
+      Vessel is not controlled.
+
+
+
+.. rust:enum:: SasMode
+
+   The behavior of the SAS auto-pilot. See :rust:fn:`~krpc::space_center::AutoPilot::sas_mode`.
+
+
+   .. rust:variant:: StabilityAssist
+
+      Stability assist mode. Dampen out any rotation.
+
+
+   .. rust:variant:: Maneuver
+
+      Point in the burn direction of the next maneuver node.
+
+
+   .. rust:variant:: Prograde
+
+      Point in the prograde direction.
+
+
+   .. rust:variant:: Retrograde
+
+      Point in the retrograde direction.
+
+
+   .. rust:variant:: Normal
+
+      Point in the orbit normal direction.
+
+
+   .. rust:variant:: AntiNormal
+
+      Point in the orbit anti-normal direction.
+
+
+   .. rust:variant:: Radial
+
+      Point in the orbit radial direction.
+
+
+   .. rust:variant:: AntiRadial
+
+      Point in the orbit anti-radial direction.
+
+
+   .. rust:variant:: Target
+
+      Point in the direction of the current target.
+
+
+   .. rust:variant:: AntiTarget
+
+      Point away from the current target.
+
+
+
+.. rust:enum:: SpeedMode
+
+   The mode of the speed reported in the navball.
+   See :rust:fn:`~krpc::space_center::Control::speed_mode`.
+
+
+   .. rust:variant:: Orbit
+
+      Speed is relative to the vessel's orbit.
+
+
+   .. rust:variant:: Surface
+
+      Speed is relative to the surface of the body being orbited.
+
+
+   .. rust:variant:: Target
+
+      Speed is relative to the current target.
+
+
+
+.. rust:enum:: ControlInputMode
+
+   See :rust:fn:`~krpc::space_center::Control::input_mode`.
+
+
+   .. rust:variant:: Additive
+
+      Control inputs are added to the vessels current control inputs.
+
+
+   .. rust:variant:: Override
+
+      Control inputs (when they are non-zero) override the vessels current control inputs.

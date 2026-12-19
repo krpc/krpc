@@ -1,0 +1,143 @@
+.. default-domain:: py
+.. highlight:: py
+.. currentmodule:: MechJeb
+
+StageStats
+==========
+
+
+.. class:: StageStats(ut, vacuum, atmosphere)
+
+   The stages of the vessel, from MechJeb's fuel flow simulation.
+
+   .. note::
+
+      Each list is in ascending stage order, so the last segment is the next to burn. The two
+      lists can split a stage differently.
+   .. attribute:: ut
+
+      The universal time the simulation started at, in seconds.
+
+      :rtype: float
+
+   .. attribute:: vacuum
+
+      The segments in a vacuum.
+
+      :rtype: list(:class:`StageSegment`)
+
+   .. attribute:: atmosphere
+
+      The segments in the atmosphere that MechJeb's delta-v window sets, by default that
+      at the vessel's altitude.
+
+      :rtype: list(:class:`StageSegment`)
+
+
+StageSegment
+------------
+
+
+.. class:: StageSegment(stage, start_time, burn_time, delta_v, specific_impulse, thrust, spool_up_time, start_mass, end_mass, staged_mass, rcs_start_delta_v, rcs_end_delta_v, rcs_specific_impulse, rcs_thrust, rcs_burn_time, rcs_propellant_mass)
+
+   A segment of a stage, over which the same engines burn.
+
+   .. note::
+
+      MechJeb splits a stage where its thrust changes, such as when some of its engines run
+      out of fuel.
+   .. attribute:: stage
+
+      The number of the stage the segment is part of.
+
+      :rtype: int
+
+   .. attribute:: start_time
+
+      The total burn time of the segments before this one, in seconds.
+
+      :rtype: float
+
+   .. attribute:: burn_time
+
+      The burn time of the segment at full throttle, in seconds.
+
+      :rtype: float
+
+   .. attribute:: delta_v
+
+      The delta-v of the segment, in :math:`\mathrm{m/s}`.
+
+      :rtype: float
+
+   .. attribute:: specific_impulse
+
+      The specific impulse of the segment, in seconds.
+
+      :rtype: float
+
+   .. attribute:: thrust
+
+      The thrust of the segment at full throttle, in Newtons.
+
+      :rtype: float
+
+   .. attribute:: spool_up_time
+
+      The time the engines take to reach full thrust, in seconds.
+
+      :rtype: float
+
+   .. attribute:: start_mass
+
+      The mass of the vessel at the start of the segment, in kilograms.
+
+      :rtype: float
+
+   .. attribute:: end_mass
+
+      The mass of the vessel at the end of the segment, in kilograms.
+
+      :rtype: float
+
+   .. attribute:: staged_mass
+
+      The mass the vessel drops just before the segment, in kilograms.
+
+      :rtype: float
+
+   .. attribute:: rcs_start_delta_v
+
+      The RCS delta-v at the start of the segment, in :math:`\mathrm{m/s}`.
+
+      :rtype: float
+
+   .. attribute:: rcs_end_delta_v
+
+      The RCS delta-v at the end of the segment, in :math:`\mathrm{m/s}`.
+
+      :rtype: float
+
+   .. attribute:: rcs_specific_impulse
+
+      The specific impulse of the RCS thrusters, in seconds.
+
+      :rtype: float
+
+   .. attribute:: rcs_thrust
+
+      The thrust of the RCS thrusters, in Newtons.
+
+      :rtype: float
+
+   .. attribute:: rcs_burn_time
+
+      The burn time of the RCS thrusters, in seconds.
+
+      :rtype: float
+
+   .. attribute:: rcs_propellant_mass
+
+      The mass of the propellant available to the RCS thrusters, in kilograms.
+
+      :rtype: float

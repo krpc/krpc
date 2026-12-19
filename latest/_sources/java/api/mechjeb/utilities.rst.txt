@@ -49,13 +49,13 @@ Autostaging
 
    The autostaging settings, which the Utilities and Ascent Settings windows show.
 
-   .. method:: boolean getEnabled()
+   | Base class: :type:`ComputerModule`
 
-   .. method:: void setEnabled(boolean value)
+   .. container:: inherited-members
 
-      Whether the module is enabled.
+      .. rubric:: Inherited Members
 
-      :Game Scenes: Flight
+      * From :type:`ComputerModule`: :meth:`getEnabled <ComputerModule.getEnabled()>`, :meth:`setEnabled <ComputerModule.setEnabled(boolean)>`
 
    .. method:: boolean getAutostagingOnce()
 

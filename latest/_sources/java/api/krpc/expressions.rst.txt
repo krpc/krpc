@@ -158,11 +158,11 @@ assembled and run.
 
          The object is given by its object identifier.
 
-   .. method:: static Expression call(Connection connection, krpc.schema.KRPC.ProcedureCall call)
+   .. method:: static Expression call(Connection connection, krpc.client.Procedure call)
 
       An RPC call.
 
-      :param krpc.schema.KRPC.ProcedureCall call: The procedure call.
+      :param krpc.client.Procedure call: The procedure call.
    
 
       .. note::
@@ -172,11 +172,11 @@ assembled and run.
          evaluated for its effects, as a statement in a :meth:`Expression.block(java.util.List<Expression>)`. A collection the
          procedure returns is copied, as a client would receive it.
 
-   .. method:: static Expression callWithArguments(Connection connection, krpc.schema.KRPC.ProcedureCall call, java.util.Map<Integer,Expression> args)
+   .. method:: static Expression callWithArguments(Connection connection, krpc.client.Procedure call, java.util.Map<Integer,Expression> args)
 
       An RPC call, with its arguments computed by expressions.
 
-      :param krpc.schema.KRPC.ProcedureCall call: The call template.
+      :param krpc.client.Procedure call: The call template.
       :param java.util.Map<Integer,Expression> args: Expressions computing the call's arguments, by position.
    
 
@@ -422,7 +422,23 @@ assembled and run.
 
       .. note::
 
-         A tuple or collection is cast element by element.
+         A tuple or collection is cast element by element, and each object in it to its own
+         class or a base class. A single object cast to a class derived from its class throws
+         an exception when the function runs, unless it is an object of that class or of a class
+         derived from it.
+
+   .. method:: static Expression isInstance(Connection connection, Expression value, Type type)
+
+      Whether a value is an object of a class, or of a class derived from it.
+
+      :param Expression value: The value.
+      :param Type type: The class.
+   
+
+      .. note::
+
+         A null value is not. Throws an exception if the value is not an object, or if no object
+         of its class can be an object of the given class.
 
    .. method:: static Expression parameter(Connection connection, String name, Type type)
 
@@ -499,6 +515,7 @@ assembled and run.
       :param Expression initialValue: The initial value of the variable.
       :returns: A state variable.
    
+      :Streamable: No
 
       .. note::
 
@@ -623,6 +640,31 @@ assembled and run.
       A return statement, which ends the enclosing function with no value.
 
    
+
+   .. method:: static Expression waitTicks(Connection connection, Expression ticks)
+
+      A statement that waits for the given number of ticks.
+
+      :param Expression ticks: The number of ticks, an integer.
+   
+
+      .. note::
+
+         A paused update does not count. Throws an exception if the number of ticks is
+         negative.
+
+   .. method:: static Expression waitUntil(Connection connection, Expression condition, Expression timeoutTicks)
+
+      A statement that waits until a condition holds.
+
+      :param Expression condition: The boolean condition, evaluated at once and then in each update. It cannot itself wait.
+      :param Expression timeoutTicks: The number of ticks to wait before failing, an integer, or 0 for no timeout.
+   
+
+      .. note::
+
+         The timeout is evaluated once, when the wait starts. Throws an exception if the
+         condition has not held within the timeout.
 
    .. method:: static Expression throw_(Connection connection, String service, String name, Expression message)
 
@@ -1727,6 +1769,16 @@ assembled and run.
    .. field:: public TypeCode STRUCT
 
       A structure defined by a service.
+
+
+   .. field:: public TypeCode EVENT
+
+      An event.
+
+
+   .. field:: public TypeCode PROCEDURE_CALL
+
+      A call of a procedure.
 
 
    .. field:: public TypeCode TUPLE

@@ -9,7 +9,7 @@ int main() {
   krpc::services::SpaceCenter sc(conn);
   auto flight = sc.active_vessel().value().flight();
 
-  // Get the remote procedure call as a message object,
+  // Get the remote procedure call,
   // so it can be passed to the server
   auto mean_altitude = flight.mean_altitude_call();
 

@@ -1,0 +1,128 @@
+.. default-domain:: js
+.. highlight:: js
+.. module:: UI
+   :no-index:
+
+InputField
+==========
+
+
+.. class:: InputField
+
+   An input field.
+   Added to a :class:`UI.Canvas` or a :class:`UI.Panel`.
+
+   | Base class: :class:`UI.InputControl`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`UI.InputControl`: :meth:`getChanged <UI.InputControl.getChanged>`, :meth:`setChanged <UI.InputControl.setChanged>`
+      * From :class:`UI.Control`: :meth:`getInteractable <UI.Control.getInteractable>`, :meth:`setInteractable <UI.Control.setInteractable>`, :meth:`getColor <UI.Control.getColor>`, :meth:`setColor <UI.Control.setColor>`, :meth:`getTooltip <UI.Control.getTooltip>`, :meth:`setTooltip <UI.Control.setTooltip>`
+      * From :class:`UI.Object`: :meth:`getRectTransform <UI.Object.getRectTransform>`, :meth:`getLayoutElement <UI.Object.getLayoutElement>`, :meth:`getVisible <UI.Object.getVisible>`, :meth:`setVisible <UI.Object.setVisible>`, :meth:`remove <UI.Object.remove>`
+
+   .. method:: getValue()
+               setValue(value)
+
+      The value of the input field.
+
+      :Property: Can be read or written
+      :rtype: ``string``
+   
+
+   .. method:: getText()
+
+      The text component of the input field.
+
+      :Property: Read-only, cannot be set
+      :rtype: :class:`UI.Text`
+   
+
+      .. note::
+
+         Use :meth:`UI.InputField.getValue` to get and set the value in the field.
+         This object can be used to alter the style of the input field's text.
+
+   .. method:: getPlaceholder()
+
+      The placeholder text component of the input field.
+
+      :Property: Read-only, cannot be set
+      :rtype: :class:`UI.Text`
+   
+
+      .. note::
+
+         Set its :meth:`UI.Text.getContent` to the hint to show while the field is empty.
+         The hint is hidden as soon as the field has a value.
+
+   .. method:: getContentType()
+               setContentType(value)
+
+      The content the field accepts from the user. Keystrokes that do not fit are
+      ignored as they are typed, so a numeric field only ever shows a number.
+
+      :Property: Can be read or written
+      :rtype: :class:`UI.InputContentType`
+   
+
+      .. note::
+
+         The filter applies to typing alone. A value set by a client is shown as it is
+         given.
+
+   .. method:: getCharacterLimit()
+               setCharacterLimit(value)
+
+      The most characters the user can type into the field, or 0 for no limit.
+
+      :Property: Can be read or written
+      :rtype: ``number``
+   
+
+   .. method:: getReadOnly()
+               setReadOnly(value)
+
+      Whether the user is stopped from editing the field. The value can still be
+      selected and copied, and a client can still set it.
+
+      :Property: Can be read or written
+      :rtype: ``boolean``
+   
+
+      .. note::
+
+         A read-only field is drawn as normal. Make the field not interactable instead
+         to gray it out and stop the user selecting it.
+
+
+
+.. class:: InputContentType
+
+   What an input field lets the user type into it.
+
+
+   .. attribute:: standard
+
+      Any text.
+
+
+   .. attribute:: integer
+
+      A whole number: digits, with a leading minus sign.
+
+
+   .. attribute:: decimal
+
+      A number: digits, with a decimal separator and a leading minus sign.
+
+
+   .. attribute:: alphanumeric
+
+      Letters and digits.
+
+
+   .. attribute:: password
+
+      Any text, drawn as asterisks so that it cannot be read off the screen.

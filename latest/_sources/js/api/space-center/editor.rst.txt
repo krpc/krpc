@@ -47,6 +47,8 @@ Editor
       :type name: ``string``
       :Game Scenes: Editor Vab, Editor Sph
 
+      :Multi-Tick: May take more than one game update to complete.
+      :Streamable: No
 
       .. note::
 
@@ -68,6 +70,8 @@ Editor
       :type flagUrl: ``string``
       :Game Scenes: Editor Vab, Editor Sph
 
+      :Multi-Tick: May take more than one game update to complete.
+      :Streamable: No
 
       .. note::
 

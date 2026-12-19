@@ -1,0 +1,990 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::mech_jeb
+
+ManeuverPlanner
+===============
+
+
+.. rust:struct:: ManeuverPlanner
+
+   The Maneuver Planner window, which makes maneuver nodes for its operations, and
+   executes them.
+
+   .. note::
+
+      MechJeb shares the operations, and most of their settings, between vessels.
+
+   .. rust:fn:: operation_advanced_transfer(&self) -> krpc::Result<OperationAdvancedTransfer>
+
+      The operation that transfers to another planet, at the departure that needs the
+      least delta-v.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: operation_apoapsis(&self) -> krpc::Result<OperationApoapsis>
+
+      The operation that changes the apoapsis.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: operation_circularize(&self) -> krpc::Result<OperationCircularize>
+
+      The operation that circularizes the orbit.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: operation_course_correction(&self) -> krpc::Result<OperationCourseCorrection>
+
+      The operation that fine tunes the closest approach to the target.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: operation_eccentricity(&self) -> krpc::Result<OperationEccentricity>
+
+      The operation that changes the eccentricity.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: operation_ellipticize(&self) -> krpc::Result<OperationEllipticize>
+
+      The operation that changes both the periapsis and the apoapsis.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: operation_inclination(&self) -> krpc::Result<OperationInclination>
+
+      The operation that changes the inclination.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: operation_interplanetary_transfer(&self) -> krpc::Result<OperationInterplanetaryTransfer>
+
+      The operation that transfers to another planet.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: operation_kill_rel_vel(&self) -> krpc::Result<OperationKillRelVel>
+
+      The operation that matches velocities with the target.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: operation_lambert(&self) -> krpc::Result<OperationLambert>
+
+      The operation that intercepts the target at a chosen time.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: operation_lan(&self) -> krpc::Result<OperationLan>
+
+      The operation that changes the longitude of the ascending node.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: operation_longitude(&self) -> krpc::Result<OperationLongitude>
+
+      The operation that changes the surface longitude of the apsis.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: operation_moon_return(&self) -> krpc::Result<OperationMoonReturn>
+
+      The operation that returns from a moon.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: operation_periapsis(&self) -> krpc::Result<OperationPeriapsis>
+
+      The operation that changes the periapsis.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: operation_plane(&self) -> krpc::Result<OperationPlane>
+
+      The operation that matches planes with the target.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: operation_resonant_orbit(&self) -> krpc::Result<OperationResonantOrbit>
+
+      The operation that changes to a resonant orbit.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: operation_semi_major(&self) -> krpc::Result<OperationSemiMajor>
+
+      The operation that changes the semi-major axis.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: operation_transfer(&self) -> krpc::Result<OperationTransfer>
+
+      The operation that transfers to the target.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: abort_node_execution(&self) -> krpc::Result<()>
+
+      Stop executing the maneuver nodes.
+
+      :Game Scenes: Flight
+
+   .. rust:fn:: execute_all_nodes(&self) -> krpc::Result<()>
+
+      Execute all the maneuver nodes. Throws an exception if the vessel has no maneuver
+      node.
+
+      :Game Scenes: Flight
+
+   .. rust:fn:: execute_next_node(&self) -> krpc::Result<()>
+
+      Execute the next maneuver node. Throws an exception if the vessel has no maneuver
+      node.
+
+      :Game Scenes: Flight
+
+   .. rust:fn:: autowarp(&self) -> krpc::Result<bool>
+              set_autowarp(&self, value: bool) -> krpc::Result<()>
+
+      Whether to warp time to the burn.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The same setting as :rust:fn:`~krpc::mech_jeb::AscentSettings::autowarp`,
+         :rust:fn:`~krpc::mech_jeb::LandingGuidance::autowarp` and :rust:fn:`~krpc::mech_jeb::RendezvousAutopilot::autowarp`.
+
+   .. rust:fn:: executing_node(&self) -> krpc::Result<bool>
+
+      Whether a maneuver node is being executed.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: lead_time(&self) -> krpc::Result<f64>
+              set_lead_time(&self, value: f64) -> krpc::Result<()>
+
+      The time before the burn at which time warp stops, in seconds.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: rcs_only(&self) -> krpc::Result<bool>
+              set_rcs_only(&self, value: bool) -> krpc::Result<()>
+
+      Whether to burn with the RCS thrusters in place of the engines.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: kill_roll_rotation(&self) -> krpc::Result<bool>
+              set_kill_roll_rotation(&self, value: bool) -> krpc::Result<()>
+
+      Whether to stop the vessel's roll before the burn.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+
+.. rust:struct:: OperationError
+
+   Thrown when an operation cannot make its nodes, such as when it needs a target and
+   there is none.
+
+   Returned in a ``krpc::Error``, which ``error.is::<OperationError>()`` matches and ``error.downcast::<OperationError>()`` converts.
+
+
+
+TimeSelector
+------------
+
+
+.. rust:struct:: TimeSelector
+
+   The time of a maneuver.
+
+   .. rust:fn:: circularize_altitude(&self) -> krpc::Result<f64>
+              set_circularize_altitude(&self, value: f64) -> krpc::Result<()>
+
+      The altitude, in meters.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Applies to :rust:variant:`~krpc::mech_jeb::TimeReference::Altitude`.
+
+   .. rust:fn:: lead_time(&self) -> krpc::Result<f64>
+              set_lead_time(&self, value: f64) -> krpc::Result<()>
+
+      The time from now, in seconds.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Applies to :rust:variant:`~krpc::mech_jeb::TimeReference::XFromNow`.
+
+   .. rust:fn:: time_reference(&self) -> krpc::Result<TimeReference>
+              set_time_reference(&self, value: TimeReference) -> krpc::Result<()>
+
+      The time reference. Throws an exception if set to a reference the operation does
+      not allow.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+
+.. rust:enum:: TimeReference
+
+   The time reference of a maneuver. See :rust:fn:`~krpc::mech_jeb::TimeSelector::time_reference`.
+
+
+   .. rust:variant:: Computed
+
+      At the optimum time.
+
+
+   .. rust:variant:: XFromNow
+
+      After :rust:fn:`~krpc::mech_jeb::TimeSelector::lead_time`.
+
+
+   .. rust:variant:: Apoapsis
+
+      At the next apoapsis.
+
+
+   .. rust:variant:: Periapsis
+
+      At the next periapsis.
+
+
+   .. rust:variant:: Altitude
+
+      At :rust:fn:`~krpc::mech_jeb::TimeSelector::circularize_altitude`.
+
+
+   .. rust:variant:: EqAscending
+
+      At the equatorial ascending node.
+
+
+   .. rust:variant:: EqDescending
+
+      At the equatorial descending node.
+
+
+   .. rust:variant:: RelAscending
+
+      At the next ascending node with the target.
+
+
+   .. rust:variant:: RelDescending
+
+      At the next descending node with the target.
+
+
+   .. rust:variant:: ClosestApproach
+
+      At the closest approach to the target.
+
+
+   .. rust:variant:: EqHighestAd
+
+      At the cheaper of the equatorial ascending and descending nodes.
+
+
+   .. rust:variant:: EqNearestAd
+
+      At the nearer of the equatorial ascending and descending nodes.
+
+
+   .. rust:variant:: RelHighestAd
+
+      At the cheaper of the ascending and descending nodes with the target.
+
+
+   .. rust:variant:: RelNearestAd
+
+      At the nearer of the ascending and descending nodes with the target.
+
+
+
+Operations
+----------
+
+Operation
+^^^^^^^^^
+
+
+.. rust:struct:: Operation
+
+   The base class of the operations of the maneuver planner.
+
+   | Derived classes: :rust:struct:`~krpc::mech_jeb::OperationAdvancedTransfer`, :rust:struct:`~krpc::mech_jeb::OperationCourseCorrection`, :rust:struct:`~krpc::mech_jeb::OperationInterplanetaryTransfer`, :rust:struct:`~krpc::mech_jeb::OperationMoonReturn`, :rust:struct:`~krpc::mech_jeb::TimedOperation`
+
+   .. rust:fn:: error_message(&self) -> krpc::Result<String>
+
+      The warning or error from the last call to ``MakeNodes``, or an empty string.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: make_nodes(&self) -> krpc::Result<Vec<krpc::space_center::Node>>
+
+      Make the maneuver nodes of the operation. Throws an :rust:struct:`~krpc::mech_jeb::OperationError`
+      if the operation cannot make them.
+
+      :returns: The maneuver nodes.
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The nodes follow the vessel's last maneuver node, if it has one. A warning may be
+         left in ``ErrorMessage``.
+
+
+
+TimedOperation
+^^^^^^^^^^^^^^
+
+
+.. rust:struct:: TimedOperation
+
+   The base class of the operations of the maneuver planner that happen at a selected time.
+
+   | Base class: :rust:struct:`~krpc::mech_jeb::Operation`
+   | Derived classes: :rust:struct:`~krpc::mech_jeb::OperationApoapsis`, :rust:struct:`~krpc::mech_jeb::OperationCircularize`, :rust:struct:`~krpc::mech_jeb::OperationEccentricity`, :rust:struct:`~krpc::mech_jeb::OperationEllipticize`, :rust:struct:`~krpc::mech_jeb::OperationInclination`, :rust:struct:`~krpc::mech_jeb::OperationKillRelVel`, :rust:struct:`~krpc::mech_jeb::OperationLambert`, :rust:struct:`~krpc::mech_jeb::OperationLan`, :rust:struct:`~krpc::mech_jeb::OperationLongitude`, :rust:struct:`~krpc::mech_jeb::OperationPeriapsis`, :rust:struct:`~krpc::mech_jeb::OperationPlane`, :rust:struct:`~krpc::mech_jeb::OperationResonantOrbit`, :rust:struct:`~krpc::mech_jeb::OperationSemiMajor`, :rust:struct:`~krpc::mech_jeb::OperationTransfer`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::mech_jeb::Operation`: :rust:fn:`error_message <krpc::mech_jeb::Operation::error_message>`, :rust:fn:`make_nodes <krpc::mech_jeb::Operation::make_nodes>`
+
+   .. rust:fn:: time_selector(&self) -> krpc::Result<TimeSelector>
+
+      The time of the maneuver.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+
+
+OperationAdvancedTransfer
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+.. rust:struct:: OperationAdvancedTransfer
+
+   An interplanetary transfer to the target body, at the departure that needs the least
+   delta-v before :rust:fn:`~krpc::mech_jeb::OperationAdvancedTransfer::max_arrival_time`.
+
+   .. note::
+
+      MechJeb searches for the departure in the background. The first call to
+      ``MakeNodes`` starts the search, and throws an :rust:struct:`~krpc::mech_jeb::OperationError`
+      until it finishes. See :rust:fn:`~krpc::mech_jeb::OperationAdvancedTransfer::searching`.
+
+   | Base class: :rust:struct:`~krpc::mech_jeb::Operation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::mech_jeb::Operation`: :rust:fn:`error_message <krpc::mech_jeb::Operation::error_message>`, :rust:fn:`make_nodes <krpc::mech_jeb::Operation::make_nodes>`
+
+   .. rust:fn:: max_arrival_time(&self) -> krpc::Result<f64>
+              set_max_arrival_time(&self, value: f64) -> krpc::Result<()>
+
+      The latest arrival time, as a time from now, in seconds.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: include_capture_burn(&self) -> krpc::Result<bool>
+              set_include_capture_burn(&self, value: bool) -> krpc::Result<()>
+
+      Whether to plan a capture burn at the destination.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: periapsis_height(&self) -> krpc::Result<f64>
+              set_periapsis_height(&self, value: f64) -> krpc::Result<()>
+
+      The altitude of the periapsis at the destination, in meters.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: searching(&self) -> krpc::Result<bool>
+
+      Whether MechJeb is searching for the departure.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: search_progress(&self) -> krpc::Result<i32>
+
+      The progress of the search for the departure, as a percentage.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+
+
+OperationApoapsis
+^^^^^^^^^^^^^^^^^
+
+
+.. rust:struct:: OperationApoapsis
+
+   Change the apoapsis.
+
+   | Base class: :rust:struct:`~krpc::mech_jeb::TimedOperation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::mech_jeb::TimedOperation`: :rust:fn:`time_selector <krpc::mech_jeb::TimedOperation::time_selector>`
+      * From :rust:struct:`~krpc::mech_jeb::Operation`: :rust:fn:`error_message <krpc::mech_jeb::Operation::error_message>`, :rust:fn:`make_nodes <krpc::mech_jeb::Operation::make_nodes>`
+
+   .. rust:fn:: new_apoapsis(&self) -> krpc::Result<f64>
+              set_new_apoapsis(&self, value: f64) -> krpc::Result<()>
+
+      The new apoapsis altitude, in meters.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+
+OperationCircularize
+^^^^^^^^^^^^^^^^^^^^
+
+
+.. rust:struct:: OperationCircularize
+
+   Circularize the orbit.
+
+   .. note::
+
+      To raise the periapsis to the apoapsis, set the time to :rust:variant:`~krpc::mech_jeb::TimeReference::Apoapsis`, and to lower the apoapsis to the periapsis, set it to :rust:variant:`~krpc::mech_jeb::TimeReference::Periapsis`. These are the cheapest.
+
+   | Base class: :rust:struct:`~krpc::mech_jeb::TimedOperation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::mech_jeb::TimedOperation`: :rust:fn:`time_selector <krpc::mech_jeb::TimedOperation::time_selector>`
+      * From :rust:struct:`~krpc::mech_jeb::Operation`: :rust:fn:`error_message <krpc::mech_jeb::Operation::error_message>`, :rust:fn:`make_nodes <krpc::mech_jeb::Operation::make_nodes>`
+
+
+
+OperationCourseCorrection
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+.. rust:struct:: OperationCourseCorrection
+
+   Fine tune the closest approach to the target.
+
+   | Base class: :rust:struct:`~krpc::mech_jeb::Operation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::mech_jeb::Operation`: :rust:fn:`error_message <krpc::mech_jeb::Operation::error_message>`, :rust:fn:`make_nodes <krpc::mech_jeb::Operation::make_nodes>`
+
+   .. rust:fn:: final_periapsis_altitude(&self) -> krpc::Result<f64>
+              set_final_periapsis_altitude(&self, value: f64) -> krpc::Result<()>
+
+      The periapsis altitude at a target body, in meters.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: intercept_distance(&self) -> krpc::Result<f64>
+              set_intercept_distance(&self, value: f64) -> krpc::Result<()>
+
+      The closest approach distance to a target vessel, in meters.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+
+OperationEccentricity
+^^^^^^^^^^^^^^^^^^^^^
+
+
+.. rust:struct:: OperationEccentricity
+
+   Change the eccentricity.
+
+   | Base class: :rust:struct:`~krpc::mech_jeb::TimedOperation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::mech_jeb::TimedOperation`: :rust:fn:`time_selector <krpc::mech_jeb::TimedOperation::time_selector>`
+      * From :rust:struct:`~krpc::mech_jeb::Operation`: :rust:fn:`error_message <krpc::mech_jeb::Operation::error_message>`, :rust:fn:`make_nodes <krpc::mech_jeb::Operation::make_nodes>`
+
+   .. rust:fn:: new_eccentricity(&self) -> krpc::Result<f64>
+              set_new_eccentricity(&self, value: f64) -> krpc::Result<()>
+
+      The new eccentricity.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+
+OperationEllipticize
+^^^^^^^^^^^^^^^^^^^^
+
+
+.. rust:struct:: OperationEllipticize
+
+   Change both the periapsis and the apoapsis.
+
+   | Base class: :rust:struct:`~krpc::mech_jeb::TimedOperation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::mech_jeb::TimedOperation`: :rust:fn:`time_selector <krpc::mech_jeb::TimedOperation::time_selector>`
+      * From :rust:struct:`~krpc::mech_jeb::Operation`: :rust:fn:`error_message <krpc::mech_jeb::Operation::error_message>`, :rust:fn:`make_nodes <krpc::mech_jeb::Operation::make_nodes>`
+
+   .. rust:fn:: new_apoapsis(&self) -> krpc::Result<f64>
+              set_new_apoapsis(&self, value: f64) -> krpc::Result<()>
+
+      The new apoapsis altitude, in meters.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: new_periapsis(&self) -> krpc::Result<f64>
+              set_new_periapsis(&self, value: f64) -> krpc::Result<()>
+
+      The new periapsis altitude, in meters.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+
+OperationInclination
+^^^^^^^^^^^^^^^^^^^^
+
+
+.. rust:struct:: OperationInclination
+
+   Change the inclination.
+
+   | Base class: :rust:struct:`~krpc::mech_jeb::TimedOperation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::mech_jeb::TimedOperation`: :rust:fn:`time_selector <krpc::mech_jeb::TimedOperation::time_selector>`
+      * From :rust:struct:`~krpc::mech_jeb::Operation`: :rust:fn:`error_message <krpc::mech_jeb::Operation::error_message>`, :rust:fn:`make_nodes <krpc::mech_jeb::Operation::make_nodes>`
+
+   .. rust:fn:: new_inclination(&self) -> krpc::Result<f64>
+              set_new_inclination(&self, value: f64) -> krpc::Result<()>
+
+      The new inclination, in degrees.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+
+OperationInterplanetaryTransfer
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+.. rust:struct:: OperationInterplanetaryTransfer
+
+   Transfer to another planet.
+
+   | Base class: :rust:struct:`~krpc::mech_jeb::Operation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::mech_jeb::Operation`: :rust:fn:`error_message <krpc::mech_jeb::Operation::error_message>`, :rust:fn:`make_nodes <krpc::mech_jeb::Operation::make_nodes>`
+
+   .. rust:fn:: wait_for_phase_angle(&self) -> krpc::Result<bool>
+              set_wait_for_phase_angle(&self, value: bool) -> krpc::Result<()>
+
+      Whether to wait for the optimal phase angle. Otherwise the transfer happens now.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+
+OperationKillRelVel
+^^^^^^^^^^^^^^^^^^^
+
+
+.. rust:struct:: OperationKillRelVel
+
+   Match velocities with the target.
+
+   | Base class: :rust:struct:`~krpc::mech_jeb::TimedOperation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::mech_jeb::TimedOperation`: :rust:fn:`time_selector <krpc::mech_jeb::TimedOperation::time_selector>`
+      * From :rust:struct:`~krpc::mech_jeb::Operation`: :rust:fn:`error_message <krpc::mech_jeb::Operation::error_message>`, :rust:fn:`make_nodes <krpc::mech_jeb::Operation::make_nodes>`
+
+
+
+OperationLambert
+^^^^^^^^^^^^^^^^
+
+
+.. rust:struct:: OperationLambert
+
+   Intercept the target at a chosen time.
+
+   | Base class: :rust:struct:`~krpc::mech_jeb::TimedOperation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::mech_jeb::TimedOperation`: :rust:fn:`time_selector <krpc::mech_jeb::TimedOperation::time_selector>`
+      * From :rust:struct:`~krpc::mech_jeb::Operation`: :rust:fn:`error_message <krpc::mech_jeb::Operation::error_message>`, :rust:fn:`make_nodes <krpc::mech_jeb::Operation::make_nodes>`
+
+   .. rust:fn:: intercept_interval(&self) -> krpc::Result<f64>
+              set_intercept_interval(&self, value: f64) -> krpc::Result<()>
+
+      The time from the maneuver to the intercept, in seconds.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+
+OperationLan
+^^^^^^^^^^^^
+
+
+.. rust:struct:: OperationLan
+
+   Change the longitude of the ascending node.
+
+   | Base class: :rust:struct:`~krpc::mech_jeb::TimedOperation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::mech_jeb::TimedOperation`: :rust:fn:`time_selector <krpc::mech_jeb::TimedOperation::time_selector>`
+      * From :rust:struct:`~krpc::mech_jeb::Operation`: :rust:fn:`error_message <krpc::mech_jeb::Operation::error_message>`, :rust:fn:`make_nodes <krpc::mech_jeb::Operation::make_nodes>`
+
+   .. rust:fn:: new_lan(&self) -> krpc::Result<f64>
+              set_new_lan(&self, value: f64) -> krpc::Result<()>
+
+      The new longitude of the ascending node, in degrees.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         MechJeb holds this value in the target controller of each vessel, as the longitude of
+         the position target. Setting it also moves the position target.
+
+
+
+OperationLongitude
+^^^^^^^^^^^^^^^^^^
+
+
+.. rust:struct:: OperationLongitude
+
+   Change the surface longitude of the apsis.
+
+   | Base class: :rust:struct:`~krpc::mech_jeb::TimedOperation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::mech_jeb::TimedOperation`: :rust:fn:`time_selector <krpc::mech_jeb::TimedOperation::time_selector>`
+      * From :rust:struct:`~krpc::mech_jeb::Operation`: :rust:fn:`error_message <krpc::mech_jeb::Operation::error_message>`, :rust:fn:`make_nodes <krpc::mech_jeb::Operation::make_nodes>`
+
+   .. rust:fn:: new_surface_longitude(&self) -> krpc::Result<f64>
+              set_new_surface_longitude(&self, value: f64) -> krpc::Result<()>
+
+      The new surface longitude of the apsis after one orbit, in degrees.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         MechJeb holds this value in the target controller of each vessel, as the longitude of
+         the position target. Setting it also moves the position target.
+
+
+
+OperationMoonReturn
+^^^^^^^^^^^^^^^^^^^
+
+
+.. rust:struct:: OperationMoonReturn
+
+   Return from a moon to the body it orbits.
+
+   | Base class: :rust:struct:`~krpc::mech_jeb::Operation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::mech_jeb::Operation`: :rust:fn:`error_message <krpc::mech_jeb::Operation::error_message>`, :rust:fn:`make_nodes <krpc::mech_jeb::Operation::make_nodes>`
+
+   .. rust:fn:: moon_return_altitude(&self) -> krpc::Result<f64>
+              set_moon_return_altitude(&self, value: f64) -> krpc::Result<()>
+
+      The approximate periapsis altitude at the body, in meters.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+
+OperationPeriapsis
+^^^^^^^^^^^^^^^^^^
+
+
+.. rust:struct:: OperationPeriapsis
+
+   Change the periapsis.
+
+   | Base class: :rust:struct:`~krpc::mech_jeb::TimedOperation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::mech_jeb::TimedOperation`: :rust:fn:`time_selector <krpc::mech_jeb::TimedOperation::time_selector>`
+      * From :rust:struct:`~krpc::mech_jeb::Operation`: :rust:fn:`error_message <krpc::mech_jeb::Operation::error_message>`, :rust:fn:`make_nodes <krpc::mech_jeb::Operation::make_nodes>`
+
+   .. rust:fn:: new_periapsis(&self) -> krpc::Result<f64>
+              set_new_periapsis(&self, value: f64) -> krpc::Result<()>
+
+      The new periapsis altitude, in meters.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+
+OperationPlane
+^^^^^^^^^^^^^^
+
+
+.. rust:struct:: OperationPlane
+
+   Match planes with the target.
+
+   | Base class: :rust:struct:`~krpc::mech_jeb::TimedOperation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::mech_jeb::TimedOperation`: :rust:fn:`time_selector <krpc::mech_jeb::TimedOperation::time_selector>`
+      * From :rust:struct:`~krpc::mech_jeb::Operation`: :rust:fn:`error_message <krpc::mech_jeb::Operation::error_message>`, :rust:fn:`make_nodes <krpc::mech_jeb::Operation::make_nodes>`
+
+
+
+OperationResonantOrbit
+^^^^^^^^^^^^^^^^^^^^^^
+
+
+.. rust:struct:: OperationResonantOrbit
+
+   Change to a resonant orbit, to place satellites in a constellation.
+
+   .. note::
+
+      Start from an orbit in the plane of the constellation. To deploy satellites, set the
+      denominator to their number. A numerator one less than the denominator is the cheapest,
+      though not the fastest. The two numbers must have no common factor.
+
+   | Base class: :rust:struct:`~krpc::mech_jeb::TimedOperation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::mech_jeb::TimedOperation`: :rust:fn:`time_selector <krpc::mech_jeb::TimedOperation::time_selector>`
+      * From :rust:struct:`~krpc::mech_jeb::Operation`: :rust:fn:`error_message <krpc::mech_jeb::Operation::error_message>`, :rust:fn:`make_nodes <krpc::mech_jeb::Operation::make_nodes>`
+
+   .. rust:fn:: resonance_denominator(&self) -> krpc::Result<i32>
+              set_resonance_denominator(&self, value: i32) -> krpc::Result<()>
+
+      The denominator of the ratio of the new orbital period to the current one.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: resonance_numerator(&self) -> krpc::Result<i32>
+              set_resonance_numerator(&self, value: i32) -> krpc::Result<()>
+
+      The numerator of the ratio of the new orbital period to the current one.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+
+OperationSemiMajor
+^^^^^^^^^^^^^^^^^^
+
+
+.. rust:struct:: OperationSemiMajor
+
+   Change the semi-major axis.
+
+   | Base class: :rust:struct:`~krpc::mech_jeb::TimedOperation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::mech_jeb::TimedOperation`: :rust:fn:`time_selector <krpc::mech_jeb::TimedOperation::time_selector>`
+      * From :rust:struct:`~krpc::mech_jeb::Operation`: :rust:fn:`error_message <krpc::mech_jeb::Operation::error_message>`, :rust:fn:`make_nodes <krpc::mech_jeb::Operation::make_nodes>`
+
+   .. rust:fn:: new_semi_major_axis(&self) -> krpc::Result<f64>
+              set_new_semi_major_axis(&self, value: f64) -> krpc::Result<()>
+
+      The new semi-major axis, in meters.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+
+OperationTransfer
+^^^^^^^^^^^^^^^^^
+
+
+.. rust:struct:: OperationTransfer
+
+   A bi-impulsive (Hohmann) transfer to the target, within one sphere of influence. It
+   suits a rendezvous with a vessel or a transfer to a moon.
+
+   .. note::
+
+      Despite the name, the transfer is often uni-impulsive. It happens at the selected time,
+      or at the optimum time.
+
+   | Base class: :rust:struct:`~krpc::mech_jeb::TimedOperation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::mech_jeb::TimedOperation`: :rust:fn:`time_selector <krpc::mech_jeb::TimedOperation::time_selector>`
+      * From :rust:struct:`~krpc::mech_jeb::Operation`: :rust:fn:`error_message <krpc::mech_jeb::Operation::error_message>`, :rust:fn:`make_nodes <krpc::mech_jeb::Operation::make_nodes>`
+
+   .. rust:fn:: capture(&self) -> krpc::Result<bool>
+              set_capture(&self, value: bool) -> krpc::Result<()>
+
+      Whether the transfer ends in the target's orbit. Without capture, it is an impact or
+      a flyby.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: plan_capture(&self) -> krpc::Result<bool>
+              set_plan_capture(&self, value: bool) -> krpc::Result<()>
+
+      Whether to make a second node for the capture burn.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :rust:fn:`~krpc::mech_jeb::OperationTransfer::capture`.
+
+   .. rust:fn:: rendezvous(&self) -> krpc::Result<bool>
+              set_rendezvous(&self, value: bool) -> krpc::Result<()>
+
+      Whether to meet the target, rather than reach its orbit.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: lag_time(&self) -> krpc::Result<f64>
+              set_lag_time(&self, value: f64) -> krpc::Result<()>
+
+      The time by which the vessel arrives behind the target, in seconds.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :rust:fn:`~krpc::mech_jeb::OperationTransfer::rendezvous`.
+
+   .. rust:fn:: coplanar(&self) -> krpc::Result<bool>
+              set_coplanar(&self, value: bool) -> krpc::Result<()>
+
+      Whether the transfer stays in the vessel's orbital plane.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight

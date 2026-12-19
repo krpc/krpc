@@ -188,7 +188,7 @@ Control
       Returns whether all landing legs on the vessel are deployed,
       and sets the deployment state of all landing legs.
       Does not include wheels (for example landing gear).
-      See :meth:`SpaceCenter.Leg.getDeployed`.
+      See :meth:`SpaceCenter.DeployablePart.getDeployed`.
 
       :Property: Can be read or written
       :rtype: ``boolean``
@@ -200,7 +200,7 @@ Control
       Returns whether all wheels on the vessel are deployed,
       and sets the deployment state of all wheels.
       Does not include landing legs.
-      See :meth:`SpaceCenter.Wheel.getDeployed`.
+      See :meth:`SpaceCenter.DeployablePart.getDeployed`.
 
       :Property: Can be read or written
       :rtype: ``boolean``
@@ -235,7 +235,7 @@ Control
 
       Returns whether all antennas on the vessel are deployed,
       and sets the deployment state of all antennas.
-      See :meth:`SpaceCenter.Antenna.getDeployed`.
+      See :meth:`SpaceCenter.DeployablePart.getDeployed`.
 
       :Property: Can be read or written
       :rtype: ``boolean``
@@ -280,7 +280,7 @@ Control
 
       Returns whether all radiators on the vessel are deployed,
       and sets the deployment state of all radiators.
-      See :meth:`SpaceCenter.Radiator.getDeployed`.
+      See :meth:`SpaceCenter.DeployablePart.getDeployed`.
 
       :Property: Can be read or written
       :rtype: ``boolean``
@@ -313,7 +313,7 @@ Control
 
       Returns whether all solar panels on the vessel are deployed,
       and sets the deployment state of all solar panels.
-      See :meth:`SpaceCenter.SolarPanel.getDeployed`.
+      See :meth:`SpaceCenter.DeployablePart.getDeployed`.
 
       :Property: Can be read or written
       :rtype: ``boolean``
@@ -481,7 +481,8 @@ Control
       .. note::
 
          Precision mode weakens the RCS thrust that the control inputs produce. A block
-         driven by :meth:`SpaceCenter.RCS.getInputOverride` is exempt.
+         driven by :meth:`SpaceCenter.RCS.getInputOverride` or
+         :meth:`SpaceCenter.RCS.getThrustersOverride` is exempt.
 
    .. method:: getForward()
                setForward(value)
@@ -636,6 +637,7 @@ Control
       :rtype: ``Array`` of :class:`SpaceCenter.Vessel`
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -753,6 +755,7 @@ Control
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -794,6 +797,7 @@ Control
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 

@@ -14,7 +14,7 @@ Service
 
       Whether Infernal Robotics is installed.
 
-      :Game Scenes: All
+   
 
    .. function:: System.Collections.Generic.IList<ServoGroup> ServoGroups(SpaceCenter.Vessel vessel)
 
@@ -56,3 +56,11 @@ Service
        * **name** -- Name of the servo to find.
 
       :Game Scenes: Flight
+
+   .. function:: Servo Servo(SpaceCenter.Part part)
+
+      The servo on the given *part*, or ``null`` if it has none.
+
+      :parameters:
+
+       * **part** -- The part.

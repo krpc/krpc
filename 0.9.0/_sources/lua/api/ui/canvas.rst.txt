@@ -1,0 +1,20 @@
+.. default-domain:: lua
+.. highlight:: lua
+.. currentmodule:: UI
+
+Canvas
+======
+
+
+.. class:: Canvas
+
+   A canvas for user interface elements. See :attr:`UI.stock_canvas` and :meth:`UI.add_canvas`.
+
+   | Base class: :class:`UI.Container`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`UI.Container`: :meth:`add_panel <UI.Container.add_panel>`, :meth:`add_text <UI.Container.add_text>`, :meth:`add_input_field <UI.Container.add_input_field>`, :meth:`add_button <UI.Container.add_button>`, :meth:`add_toggle <UI.Container.add_toggle>`, :meth:`add_toggle_group <UI.Container.add_toggle_group>`, :meth:`add_slider <UI.Container.add_slider>`, :meth:`add_dropdown <UI.Container.add_dropdown>`, :meth:`add_image <UI.Container.add_image>`, :meth:`add_scroll_view <UI.Container.add_scroll_view>`
+      * From :class:`UI.Object`: :attr:`rect_transform <UI.Object.rect_transform>`, :attr:`layout_element <UI.Object.layout_element>`, :attr:`visible <UI.Object.visible>`, :meth:`remove <UI.Object.remove>`

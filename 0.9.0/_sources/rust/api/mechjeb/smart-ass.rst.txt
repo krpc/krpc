@@ -1,0 +1,451 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::mech_jeb
+
+SmartASS
+========
+
+
+.. rust:struct:: SmartAss
+
+   The Smart A.S.S. window, which points the vessel in a chosen direction.
+
+   .. rust:fn:: interface_mode(&self) -> krpc::Result<SmartAssInterfaceMode>
+              set_interface_mode(&self, value: SmartAssInterfaceMode) -> krpc::Result<()>
+
+      The mode of the window, which selects its buttons and nothing else.
+      Throws an exception if set to :rust:variant:`~krpc::mech_jeb::SmartAssInterfaceMode::Automatic`.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: autopilot_mode(&self) -> krpc::Result<SmartAssAutopilotMode>
+              set_autopilot_mode(&self, value: SmartAssAutopilotMode) -> krpc::Result<()>
+
+      The autopilot mode. Throws an exception if set to
+      :rust:variant:`~krpc::mech_jeb::SmartAssAutopilotMode::Automatic`.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Call :rust:fn:`~krpc::mech_jeb::SmartAss::update` to apply a change.
+
+   .. rust:fn:: update(&self, reset_pid: bool) -> krpc::Result<()>
+
+      Apply the settings.
+
+      :param reset_pid: Whether to reset the attitude controller. Use it only if the vessel does not follow the new settings.
+      :Game Scenes: Flight
+
+   .. rust:fn:: force_yaw(&self) -> krpc::Result<bool>
+              set_force_yaw(&self, value: bool) -> krpc::Result<()>
+
+      Whether the autopilot controls the yaw in the :rust:variant:`~krpc::mech_jeb::SmartAssAutopilotMode::Surface`,
+      :rust:variant:`~krpc::mech_jeb::SmartAssAutopilotMode::SurfacePrograde` and
+      :rust:variant:`~krpc::mech_jeb::SmartAssAutopilotMode::SurfaceRetrograde` modes.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: force_pitch(&self) -> krpc::Result<bool>
+              set_force_pitch(&self, value: bool) -> krpc::Result<()>
+
+      Whether the autopilot controls the pitch in the :rust:variant:`~krpc::mech_jeb::SmartAssAutopilotMode::Surface`,
+      :rust:variant:`~krpc::mech_jeb::SmartAssAutopilotMode::SurfacePrograde` and
+      :rust:variant:`~krpc::mech_jeb::SmartAssAutopilotMode::SurfaceRetrograde` modes.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: force_roll(&self) -> krpc::Result<bool>
+              set_force_roll(&self, value: bool) -> krpc::Result<()>
+
+      Whether the autopilot controls the roll.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: roll(&self) -> krpc::Result<f64>
+              set_roll(&self, value: f64) -> krpc::Result<()>
+
+      The roll, in degrees. 0 is top side up.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :rust:fn:`~krpc::mech_jeb::SmartAss::force_roll`, and applies in every mode but
+         :rust:variant:`~krpc::mech_jeb::SmartAssAutopilotMode::KillRot` and the surface modes.
+
+   .. rust:fn:: surface_heading(&self) -> krpc::Result<f64>
+              set_surface_heading(&self, value: f64) -> krpc::Result<()>
+
+      The heading, in degrees.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :rust:fn:`~krpc::mech_jeb::SmartAss::force_yaw`, and applies in the :rust:variant:`~krpc::mech_jeb::SmartAssAutopilotMode::Surface`
+         mode.
+
+   .. rust:fn:: surface_pitch(&self) -> krpc::Result<f64>
+              set_surface_pitch(&self, value: f64) -> krpc::Result<()>
+
+      The pitch above the horizon, in degrees. 90 is straight up.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :rust:fn:`~krpc::mech_jeb::SmartAss::force_pitch`, and applies in the :rust:variant:`~krpc::mech_jeb::SmartAssAutopilotMode::Surface`
+         mode.
+
+   .. rust:fn:: surface_roll(&self) -> krpc::Result<f64>
+              set_surface_roll(&self, value: f64) -> krpc::Result<()>
+
+      The roll, in degrees. 0 is top side up.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :rust:fn:`~krpc::mech_jeb::SmartAss::force_roll`, and applies in the :rust:variant:`~krpc::mech_jeb::SmartAssAutopilotMode::Surface`
+         mode.
+
+   .. rust:fn:: surface_vel_yaw(&self) -> krpc::Result<f64>
+              set_surface_vel_yaw(&self, value: f64) -> krpc::Result<()>
+
+      The yaw from the surface velocity, in degrees.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :rust:fn:`~krpc::mech_jeb::SmartAss::force_yaw`, and applies in the
+         :rust:variant:`~krpc::mech_jeb::SmartAssAutopilotMode::SurfacePrograde` and
+         :rust:variant:`~krpc::mech_jeb::SmartAssAutopilotMode::SurfaceRetrograde` modes.
+
+   .. rust:fn:: surface_vel_pitch(&self) -> krpc::Result<f64>
+              set_surface_vel_pitch(&self, value: f64) -> krpc::Result<()>
+
+      The pitch from the surface velocity, in degrees.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :rust:fn:`~krpc::mech_jeb::SmartAss::force_pitch`, and applies in the
+         :rust:variant:`~krpc::mech_jeb::SmartAssAutopilotMode::SurfacePrograde` and
+         :rust:variant:`~krpc::mech_jeb::SmartAssAutopilotMode::SurfaceRetrograde` modes.
+
+   .. rust:fn:: surface_vel_roll(&self) -> krpc::Result<f64>
+              set_surface_vel_roll(&self, value: f64) -> krpc::Result<()>
+
+      The roll, in degrees. 0 is top side up.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :rust:fn:`~krpc::mech_jeb::SmartAss::force_roll`, and applies in the
+         :rust:variant:`~krpc::mech_jeb::SmartAssAutopilotMode::SurfacePrograde` and
+         :rust:variant:`~krpc::mech_jeb::SmartAssAutopilotMode::SurfaceRetrograde` modes.
+
+   .. rust:fn:: advanced_reference(&self) -> krpc::Result<AttitudeReference>
+              set_advanced_reference(&self, value: AttitudeReference) -> krpc::Result<()>
+
+      The reference frame of :rust:fn:`~krpc::mech_jeb::SmartAss::advanced_direction`. Throws an exception if
+      MechJeb uses a reference this enumeration lacks.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Applies in the :rust:variant:`~krpc::mech_jeb::SmartAssAutopilotMode::Advanced` mode.
+
+   .. rust:fn:: advanced_direction(&self) -> krpc::Result<Direction>
+              set_advanced_direction(&self, value: Direction) -> krpc::Result<()>
+
+      The direction in :rust:fn:`~krpc::mech_jeb::SmartAss::advanced_reference`.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Applies in the :rust:variant:`~krpc::mech_jeb::SmartAssAutopilotMode::Advanced` mode.
+
+
+
+.. rust:enum:: SmartAssInterfaceMode
+
+   The mode of the Smart A.S.S. window. See :rust:fn:`~krpc::mech_jeb::SmartAss::interface_mode`.
+
+
+   .. rust:variant:: Orbital
+
+      The orbital modes.
+
+
+   .. rust:variant:: Surface
+
+      The surface modes.
+
+
+   .. rust:variant:: Target
+
+      The target modes.
+
+
+   .. rust:variant:: Advanced
+
+      The advanced mode.
+
+
+   .. rust:variant:: Automatic
+
+      Set by MechJeb's autopilots. Cannot be set.
+
+
+
+.. rust:enum:: SmartAssAutopilotMode
+
+   The autopilot mode of Smart A.S.S. See :rust:fn:`~krpc::mech_jeb::SmartAss::autopilot_mode`.
+
+
+   .. rust:variant:: Off
+
+      Off.
+
+
+   .. rust:variant:: KillRot
+
+      Stop the vessel's rotation.
+
+
+   .. rust:variant:: Node
+
+      Point at the next maneuver node.
+
+
+   .. rust:variant:: Surface
+
+      Point in the direction set by :rust:fn:`~krpc::mech_jeb::SmartAss::surface_heading`,
+      :rust:fn:`~krpc::mech_jeb::SmartAss::surface_pitch` and :rust:fn:`~krpc::mech_jeb::SmartAss::surface_roll`.
+
+
+   .. rust:variant:: Prograde
+
+      Point orbital prograde.
+
+
+   .. rust:variant:: Retrograde
+
+      Point orbital retrograde.
+
+
+   .. rust:variant:: NormalPlus
+
+      Point orbit normal.
+
+
+   .. rust:variant:: NormalMinus
+
+      Point orbit anti-normal.
+
+
+   .. rust:variant:: RadialPlus
+
+      Point radially outward.
+
+
+   .. rust:variant:: RadialMinus
+
+      Point radially inward.
+
+
+   .. rust:variant:: RelativePlus
+
+      Point along the velocity relative to the target.
+
+
+   .. rust:variant:: RelativeMinus
+
+      Point against the velocity relative to the target.
+
+
+   .. rust:variant:: TargetPlus
+
+      Point at the target.
+
+
+   .. rust:variant:: TargetMinus
+
+      Point away from the target.
+
+
+   .. rust:variant:: ParallelPlus
+
+      Point parallel to the target's orientation. For a docking port, along its axis
+      and away from it.
+
+
+   .. rust:variant:: ParallelMinus
+
+      Point antiparallel to the target's orientation. For a docking port, along its axis
+      and toward it.
+
+
+   .. rust:variant:: Advanced
+
+      Point in the direction set by :rust:fn:`~krpc::mech_jeb::SmartAss::advanced_reference` and
+      :rust:fn:`~krpc::mech_jeb::SmartAss::advanced_direction`.
+
+
+   .. rust:variant:: Automatic
+
+      Set by MechJeb's autopilots. Cannot be set.
+
+
+   .. rust:variant:: SurfacePrograde
+
+      Point along the surface velocity.
+
+
+   .. rust:variant:: SurfaceRetrograde
+
+      Point against the surface velocity.
+
+
+   .. rust:variant:: HorizontalPlus
+
+      Point along the horizontal surface velocity.
+
+
+   .. rust:variant:: HorizontalMinus
+
+      Point against the horizontal surface velocity.
+
+
+   .. rust:variant:: VerticalPlus
+
+      Point up, normal to the surface.
+
+
+
+.. rust:enum:: AttitudeReference
+
+   A reference frame of Smart A.S.S. See :rust:fn:`~krpc::mech_jeb::SmartAss::advanced_reference`.
+
+
+   .. rust:variant:: Inertial
+
+      The world coordinate system.
+
+
+   .. rust:variant:: Orbit
+
+      Forward is prograde, left is normal and up is radial out.
+
+
+   .. rust:variant:: OrbitHorizontal
+
+      Forward is the orbital velocity projected onto the surface, and up is the surface normal.
+
+
+   .. rust:variant:: SurfaceNorth
+
+      Forward is north, left is west and up is the surface normal.
+
+
+   .. rust:variant:: SurfaceVelocity
+
+      Forward is the surface velocity, and up is the surface normal perpendicular to it.
+
+
+   .. rust:variant:: Target
+
+      Forward is toward the target, and up is the vessel's heading perpendicular to it.
+
+
+   .. rust:variant:: RelativeVelocity
+
+      Forward is the velocity relative to the target.
+
+
+   .. rust:variant:: TargetOrientation
+
+      Forward is the direction the target faces, and up is the target's up.
+
+
+   .. rust:variant:: ManeuverNode
+
+      Forward is the burn direction of the next maneuver node.
+
+
+   .. rust:variant:: Sun
+
+      Forward is the orbital velocity of the body that orbits the sun, and up is radial
+      out of that orbit.
+
+
+   .. rust:variant:: SurfaceHorizontal
+
+      Forward is the horizontal surface velocity, and up is the surface normal.
+
+
+
+.. rust:enum:: Direction
+
+   A direction of Smart A.S.S. See :rust:fn:`~krpc::mech_jeb::SmartAss::advanced_direction`.
+
+
+   .. rust:variant:: Forward
+
+      Forward.
+
+
+   .. rust:variant:: Back
+
+      Back.
+
+
+   .. rust:variant:: Up
+
+      Up.
+
+
+   .. rust:variant:: Down
+
+      Down.
+
+
+   .. rust:variant:: Right
+
+      Right.
+
+
+   .. rust:variant:: Left
+
+      Left.

@@ -9,7 +9,7 @@ int main() {
   krpc::services::SpaceCenter space_center(conn);
   auto flight = space_center.active_vessel().value().flight();
   // [docs]
-  auto altitude = flight.mean_altitude_stream();
+  auto altitude = flight.mean_altitude_call().stream();
   altitude.set_rate(10);
   while (true) {
     std::cout << altitude() << std::endl;

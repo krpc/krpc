@@ -306,7 +306,7 @@ Part
 
    
 
-   .. function:: ConfigNode config()
+   .. function:: std::optional<ConfigNode> config()
 
       The static configuration of the part, as found in its
       `part cfg file <https://wiki.kerbalspaceprogram.com/wiki/CFG_File_Documentation>`_.
@@ -323,10 +323,11 @@ Part
       in-game user interface. Throws an exception if no name tag part module is installed.
 
    
+      :Requires: |mod KSPCommunityPartModules| or |mod kOS|
 
       .. note::
 
-         Requires KSPCommunityPartModules 0.5 or later, or kOS, which share one name tag.
+         KSPCommunityPartModules must be version 0.5 or later. It shares the name tag with kOS.
 
    .. function:: std::string flag_url()
    .. function:: void set_flag_url(std::string value)
@@ -466,8 +467,7 @@ Part
 
       The volume of water the part displaces when fully submerged, in :math:`\mathrm{m^{3}}`.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -477,7 +477,7 @@ Part
 
       The multiplier applied to the buoyant force on the part. One for most parts.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: double buoyant_force_at(double density, double gravity)
 
@@ -489,8 +489,7 @@ Part
        * **density** -- The density of the fluid, in :math:`\mathrm{kg/m^{3}}`.
        * **gravity** -- The acceleration due to gravity, in :math:`\mathrm{m/s^{2}}`.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -574,8 +573,7 @@ Part
 
       The multiplier applied to the angular drag on the part while it is submerged.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -592,8 +590,7 @@ Part
 
       The breaking force of the part's attachments, in :math:`\mathrm{kN}`.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -604,8 +601,7 @@ Part
 
       The breaking torque of the part's attachments, in :math:`\mathrm{kN \cdot m}`.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -864,6 +860,11 @@ Part
 
    
 
+      .. note::
+
+         A module that a service exposes as a class of its own, such as ``ScanSat.Scanner``,
+         is returned as that class.
+
    .. function:: std::optional<Antenna> antenna()
 
       An :func:`Part::antenna` if the part is an antenna, otherwise ``NULL``.
@@ -1064,8 +1065,7 @@ Part
        * **reference_frame** -- The reference frame that the returned position vector is in.
 
       :returns: The position as a vector.
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -1083,7 +1083,7 @@ Part
        * **reference_frame** -- The reference frame that the returned position vector is in.
 
       :returns: The position as a vector.
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: BoundingBox bounding_box(ReferenceFrame reference_frame)
 
@@ -1094,8 +1094,7 @@ Part
        * **reference_frame** -- The reference frame that the returned position vectors are in.
 
       :returns: The positions of the minimum and maximum vertices of the box.
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -1113,7 +1112,7 @@ Part
        * **reference_frame** -- The reference frame that the returned direction is in.
 
       :returns: The direction as a unit vector.
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: std::tuple<double, double, double> velocity(ReferenceFrame reference_frame)
 
@@ -1135,7 +1134,7 @@ Part
        * **reference_frame** -- The reference frame that the returned rotation is in.
 
       :returns: The rotation as a quaternion of the form ``(x, y, z, w)``.
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: std::tuple<double, double, double> lift(ReferenceFrame reference_frame)
 
@@ -1180,8 +1179,7 @@ Part
        * **reference_frame** -- The reference frame that the returned position vector is in.
 
       :returns: The position as a vector.
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -1198,7 +1196,7 @@ Part
        * **reference_frame** -- The reference frame that the returned position vector is in.
 
       :returns: The position as a vector.
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: std::tuple<double, double, double> buoyant_force(ReferenceFrame reference_frame)
 
@@ -1223,7 +1221,7 @@ Part
       The moment of inertia of the part in :math:`\mathrm{kg \cdot m^{2}}` around its center of mass
       in the parts center of mass reference frame (:func:`Part::center_of_mass_reference_frame`).
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: std::vector<double> inertia_tensor()
 
@@ -1231,7 +1229,7 @@ Part
       mass reference frame (:func:`Part::center_of_mass_reference_frame`).
       Returns the 3x3 matrix as a list of elements, in row-major order.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: ReferenceFrame reference_frame()
 
@@ -1243,8 +1241,7 @@ Part
       * The axes rotate with the part.
       * The x, y and z axis directions depend on the design of the part.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -1267,53 +1264,13 @@ Part
       * The axes rotate with the part.
       * The x, y and z axis directions depend on the design of the part.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
          For docking port parts, this reference frame is not necessarily equivalent to the
          reference frame for the docking port, returned by
          :func:`DockingPort::reference_frame`.
-
-   .. function:: Force add_force(std::tuple<double, double, double> force, std::tuple<double, double, double> position, ReferenceFrame reference_frame)
-
-      .. warning:: Deprecated. Use ``Debug.AddForce`` instead.
-
-      Exert a constant force on the part, acting at the given position.
-
-      :Parameters:
-
-       * **force** -- A vector pointing in the direction that the force acts, with its magnitude equal to the strength of the force in Newtons.
-       * **position** -- The position at which the force acts, as a vector.
-       * **reference_frame** -- The reference frame that the force and position are in.
-
-      :returns: An object that can be used to remove or modify the force.
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The force is removed when the client that added it disconnects.
-
-   .. function:: void instantaneous_force(std::tuple<double, double, double> force, std::tuple<double, double, double> position, ReferenceFrame reference_frame)
-
-      .. warning:: Deprecated. Use ``Debug.InstantaneousForce`` instead.
-
-      Exert an instantaneous force on the part, acting at the given position.
-
-      :Parameters:
-
-       * **force** -- A vector pointing in the direction that the force acts, with its magnitude equal to the strength of the force in Newtons.
-       * **position** -- The position at which the force acts, as a vector.
-       * **reference_frame** -- The reference frame that the force and position are in.
-
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The force is applied instantaneously in a single physics update.
 
    .. function:: void set_glow(bool value)
 
@@ -1341,10 +1298,7 @@ Part
       not a RealFuels fuel tank (see :func:`Part::has_real_fuels_tank`).
 
    
-
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
    .. function:: double boiloff_rate()
 
@@ -1352,15 +1306,13 @@ Part
       second of in-game time, measured over the last update RealFuels computed it in.
       The contents keep boiling off under time warp, where that update covers a much
       longer span of in-game time than a physics frame does. The rate is zero for a
-      tank holding nothing cryogenic, for one still being fed by a launch clamp, whose
-      temperature RealFuels holds down instead, and in the editor. Throws an exception
+      tank holding nothing cryogenic, and for one still being fed by a launch clamp, whose
+      temperature RealFuels holds down instead. Throws an exception
       if the part is not a RealFuels fuel tank (see :func:`Part::has_real_fuels_tank`).
 
-   
+      :Game Scenes: Flight
 
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
 
 
@@ -1468,6 +1420,8 @@ Module
    For example, an engine has a "ModuleEngines" part module that contains all the
    functionality of an engine.
 
+   | Derived classes: :class:`DockingCamera::Camera`, :class:`RemoteTech::Antenna`, :class:`ScanSat::Scanner`
+
    .. function:: std::string name()
 
       Name of the PartModule. For example, "ModuleEngines".
@@ -1480,7 +1434,7 @@ Module
 
    
 
-   .. function:: ConfigNode config()
+   .. function:: std::optional<ConfigNode> config()
 
       The static configuration of the module, as found in the part's
       `cfg file <https://wiki.kerbalspaceprogram.com/wiki/CFG_File_Documentation#MODULES>`_.
@@ -1522,6 +1476,7 @@ Module
    .. note::
 
       Setting a field runs the callbacks that the right-click menu of the part runs.
+      Setting a field in flight throws an exception if the menu changes it only in the editor.
 
    .. function:: Module module()
 
@@ -1868,36 +1823,13 @@ Antenna
 
    An antenna. Obtained by calling :func:`Part::antenna`.
 
-   .. function:: Part part()
+   | Base class: :class:`DeployablePart`
 
-      The part object for this antenna.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      .. rubric:: Inherited Members
 
-   .. function:: DeployableState state()
-
-      The current state of the antenna.
-
-      :Game Scenes: Flight
-
-   .. function:: bool deployable()
-
-      Whether the antenna is deployable.
-
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-   .. function:: bool deployed()
-   .. function:: void set_deployed(bool value)
-
-      Whether the antenna is deployed.
-
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         Fixed antennas are always deployed.
-         Throws :class:`KRPC::InvalidOperationException` if set on a fixed antenna.
+      * From :class:`DeployablePart`: :func:`part <DeployablePart::part>`, :func:`state <DeployablePart::state>`, :func:`deployable <DeployablePart::deployable>`, :func:`deployed <DeployablePart::deployed>`, :func:`set_deployed <DeployablePart::set_deployed>`
 
    .. function:: bool can_transmit()
 
@@ -1930,8 +1862,7 @@ Antenna
 
       The power of the antenna.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -1942,8 +1873,7 @@ Antenna
       Whether the antenna can be combined with other antennae on the vessel
       to boost the power.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -1953,8 +1883,7 @@ Antenna
 
       Exponent used to calculate the combined power of multiple antennae on a vessel.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -1964,30 +1893,41 @@ Antenna
 
       Interval between sending packets in seconds.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
+
+      .. note::
+
+         RealAntennas sets it from the antenna's link in flight. In the editor it is the
+         stock configuration.
 
    .. function:: float packet_size()
 
       Amount of data sent per packet in Mits.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
+
+      .. note::
+
+         RealAntennas sets it from the antenna's link in flight. In the editor it is the
+         stock configuration.
 
    .. function:: double packet_resource_cost()
 
       Units of electric charge consumed per packet sent.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
+
+      .. note::
+
+         RealAntennas sets it from the antenna's link in flight. In the editor it is the
+         stock configuration.
 
    .. function:: float gain()
 
       The gain of the antenna, in :math:`\mathrm{dBi}`.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-
-      .. note::
-
-         Requires RealAntennas.
+   
+      :Requires: |mod RealAntennas|
 
    .. function:: float transmit_power()
    .. function:: void set_transmit_power(float value)
@@ -1995,23 +1935,15 @@ Antenna
       Returns the transmit power of the antenna, in :math:`\mathrm{dBm}`, and sets it in the editor.
       Throws an exception if set in flight, or outside zero to :func:`Antenna::max_transmit_power`.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-
-      .. note::
-
-         Requires RealAntennas.
+   
+      :Requires: |mod RealAntennas|
 
    .. function:: float max_transmit_power()
 
       The largest transmit power the antenna can be set to, in :math:`\mathrm{dBm}`.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-
-      .. note::
-
-         Requires RealAntennas.
+   
+      :Requires: |mod RealAntennas|
 
    .. function:: int32_t tech_level()
    .. function:: void set_tech_level(int32_t value)
@@ -2019,90 +1951,58 @@ Antenna
       Returns the tech level of the antenna, and sets it in the editor. Throws an
       exception if set in flight, or outside zero to :func:`Antenna::max_tech_level`.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-
-      .. note::
-
-         Requires RealAntennas.
+   
+      :Requires: |mod RealAntennas|
 
    .. function:: int32_t max_tech_level()
 
       The highest tech level the antenna can be set to.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-
-      .. note::
-
-         Requires RealAntennas.
+   
+      :Requires: |mod RealAntennas|
 
    .. function:: std::string band()
 
       The name of the radio frequency band the antenna uses, e.g. ``"S"``.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-
-      .. note::
-
-         Requires RealAntennas.
+   
+      :Requires: |mod RealAntennas|
 
    .. function:: double frequency()
 
       The frequency of the antenna's band, in Hz.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-
-      .. note::
-
-         Requires RealAntennas.
+   
+      :Requires: |mod RealAntennas|
 
    .. function:: double data_rate()
 
       The highest data rate the antenna supports, in bits per second.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-
-      .. note::
-
-         Requires RealAntennas.
+   
+      :Requires: |mod RealAntennas|
 
    .. function:: double beamwidth()
 
       The half-power beamwidth of the antenna, in degrees.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-
-      .. note::
-
-         Requires RealAntennas.
+   
+      :Requires: |mod RealAntennas|
 
    .. function:: double idle_power_draw()
 
       The power the antenna draws while idle, in watts.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-
-      .. note::
-
-         Requires RealAntennas.
+   
+      :Requires: |mod RealAntennas|
 
    .. function:: double active_power_draw()
 
       The power the antenna draws while transmitting, in watts. This includes
       :func:`Antenna::idle_power_draw`.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-
-      .. note::
-
-         Requires RealAntennas.
+   
+      :Requires: |mod RealAntennas|
 
    .. function:: bool enabled()
    .. function:: void set_enabled(bool value)
@@ -2110,12 +2010,12 @@ Antenna
       Returns whether the antenna is enabled, and sets it in the editor. Throws an
       exception if set in flight.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
+      :Requires: |mod RealAntennas|
 
       .. note::
 
-         Requires RealAntennas. A disabled antenna does not communicate and draws no power.
+         A disabled antenna does not communicate and draws no power.
 
    .. function:: void disable_permanently()
 
@@ -2124,22 +2024,15 @@ Antenna
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. function:: bool can_target()
 
       Whether the antenna can be pointed at a target. Omnidirectional antennas
       cannot.
 
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         Requires RealAntennas.
+   
+      :Requires: |mod RealAntennas|
 
    .. function:: AntennaTargetMode target_mode()
 
@@ -2147,10 +2040,7 @@ Antenna
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. function:: std::optional<Vessel> target_vessel()
    .. function:: void set_target_vessel(std::optional<Vessel> value)
@@ -2159,12 +2049,7 @@ Antenna
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealAntennas. ``NULL`` if the antenna does not point at a vessel. Throws an
-         exception if set to ``NULL``, or if the antenna cannot be pointed
-         (see :func:`Antenna::can_target`).
+      :Requires: |mod RealAntennas|
 
    .. function:: std::optional<CelestialBody> target_body()
    .. function:: void set_target_body(std::optional<CelestialBody> value)
@@ -2173,12 +2058,13 @@ Antenna
 
       :Game Scenes: Flight
 
+      :Requires: |mod RealAntennas|
 
       .. note::
 
-         Requires RealAntennas. Also the body of a position the antenna points at, or
-         ``NULL`` if it points at neither. Throws an exception if set to ``NULL``, or if
-         the antenna cannot be pointed (see :func:`Antenna::can_target`).
+         Also the body of a position the antenna points at, or ``NULL`` if it points at
+         neither. Throws an exception if set to ``NULL``, or if the antenna cannot be pointed
+         (see :func:`Antenna::can_target`).
 
    .. function:: std::tuple<double, double, double> target_direction(ReferenceFrame reference_frame)
 
@@ -2192,10 +2078,7 @@ Antenna
       :returns: The direction as a unit vector.
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealAntennas.
+      :Requires: |mod RealAntennas|
 
    .. function:: void set_target_position(CelestialBody body, double latitude, double longitude, double altitude)
 
@@ -2210,11 +2093,11 @@ Antenna
 
       :Game Scenes: Flight
 
+      :Requires: |mod RealAntennas|
 
       .. note::
 
-         Requires RealAntennas. Throws an exception if the antenna cannot be pointed
-         (see :func:`Antenna::can_target`).
+         Throws an exception if the antenna cannot be pointed (see :func:`Antenna::can_target`).
 
    .. function:: void set_target_azimuth_elevation(double azimuth, double elevation)
 
@@ -2227,11 +2110,11 @@ Antenna
 
       :Game Scenes: Flight
 
+      :Requires: |mod RealAntennas|
 
       .. note::
 
-         Requires RealAntennas. Throws an exception if the antenna cannot be pointed
-         (see :func:`Antenna::can_target`).
+         Throws an exception if the antenna cannot be pointed (see :func:`Antenna::can_target`).
 
    .. function:: void set_target_orbit_relative(double deflection, double elevation)
 
@@ -2244,11 +2127,11 @@ Antenna
 
       :Game Scenes: Flight
 
+      :Requires: |mod RealAntennas|
 
       .. note::
 
-         Requires RealAntennas. Throws an exception if the antenna cannot be pointed
-         (see :func:`Antenna::can_target`).
+         Throws an exception if the antenna cannot be pointed (see :func:`Antenna::can_target`).
 
 
 
@@ -2304,14 +2187,13 @@ Cargo Bay
 
       The part object for this cargo bay.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: DeployableState state()
 
       The state of the cargo bay.
 
-      :Game Scenes: Flight
-
+   
 
       .. note::
 
@@ -2327,7 +2209,7 @@ Cargo Bay
 
       Whether the cargo bay is open.
 
-      :Game Scenes: Flight
+   
 
 
 
@@ -2343,28 +2225,28 @@ Control Surface
 
       The part object for this control surface.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: bool pitch_enabled()
    .. function:: void set_pitch_enabled(bool value)
 
       Whether the control surface has pitch control enabled.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: bool yaw_enabled()
    .. function:: void set_yaw_enabled(bool value)
 
       Whether the control surface has yaw control enabled.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: bool roll_enabled()
    .. function:: void set_roll_enabled(bool value)
 
       Whether the control surface has roll control enabled.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: float authority_limiter()
    .. function:: void set_authority_limiter(float value)
@@ -2372,14 +2254,14 @@ Control Surface
       The authority limiter for the control surface, which controls how far the
       control surface will move.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: bool inverted()
    .. function:: void set_inverted(bool value)
 
       Whether the control surface movement is inverted.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: bool deployed()
    .. function:: void set_deployed(bool value)
@@ -2387,15 +2269,14 @@ Control Surface
       Whether the control surface has been fully deployed. Throws an exception if set
       while :func:`ControlSurface::deflection_override` is enabled, which holds the surface deployed.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: float deploy_angle()
    .. function:: void set_deploy_angle(float value)
 
       The deploy angle of the control surface, in degrees.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -2408,13 +2289,13 @@ Control Surface
 
       The minimum :func:`ControlSurface::deploy_angle` of the control surface, in degrees.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: float max_deploy_angle()
 
       The maximum :func:`ControlSurface::deploy_angle` of the control surface, in degrees.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: bool deflection_override()
    .. function:: void set_deflection_override(bool value)
@@ -2447,19 +2328,19 @@ Control Surface
       The angle the control surface deflects by for a full control input, in degrees,
       before the :func:`ControlSurface::authority_limiter` is applied.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: float actuator_speed()
 
       The rate the control surface deflects at, in degrees per second.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: float surface_area()
 
       Surface area of the control surface in :math:`\mathrm{m^{2}}`.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: AxisRange available_torque()
 
@@ -2483,7 +2364,7 @@ Decoupler
 
       The part object for this decoupler.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: Vessel decouple()
 
@@ -2493,6 +2374,7 @@ Decoupler
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -2510,25 +2392,72 @@ Decoupler
 
       Whether the decoupler is enabled in the staging sequence.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: float impulse()
 
       The impulse that the decoupler imparts when it is fired, in :math:`\mathrm{N \cdot s}`.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: bool is_omni_decoupler()
 
       Whether the decoupler is an omni-decoupler (e.g. stack separator)
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: std::optional<Part> attached_part()
 
       The part attached to this decoupler's explosive node.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
+
+
+
+Deployable Part
+^^^^^^^^^^^^^^^
+
+
+.. class:: DeployablePart
+
+   The base class of antennas, landing legs, radiators, solar panels and wheels.
+
+   | Derived classes: :class:`Antenna`, :class:`Radiator`, :class:`SolarPanel`, :class:`Undercarriage`
+
+   .. function:: Part part()
+
+      The part object for this deployable part.
+
+   
+
+   .. function:: DeployableState state()
+
+      The current state of the part.
+
+   
+
+      .. note::
+
+         A part that is not deployable is :enumerator:`DeployableState::deployed` unless it is
+         broken.
+
+   .. function:: bool deployable()
+
+      Whether the part is deployable.
+
+   
+
+   .. function:: bool deployed()
+   .. function:: void set_deployed(bool value)
+
+      Whether the part is fully deployed.
+
+   
+
+      .. note::
+
+         A part that is not deployable is deployed unless it is broken.
+         Throws :class:`KRPC::InvalidOperationException` if set on a part that is not deployable.
 
 
 
@@ -2543,10 +2472,8 @@ resource harvesters, solar panels and wheels.
 .. enum-struct:: DeployableState
 
    The state of a deployable part.
-   :func:`Antenna::state`, :func:`CargoBay::state`,
-   :func:`Leg::state`, :func:`Radiator::state`,
-   :func:`ResourceHarvester::state`, :func:`SolarPanel::state`,
-   :func:`Wheel::state`
+   :func:`DeployablePart::state`, :func:`CargoBay::state`,
+   :func:`ResourceHarvester::state`
 
 
    .. enumerator:: deployed
@@ -2590,7 +2517,7 @@ Docking Port
 
       The part object for this docking port.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: DockingPortState state()
 
@@ -2614,6 +2541,7 @@ Docking Port
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -2626,13 +2554,13 @@ Docking Port
       The distance a docking port must move away when it undocks before it
       becomes ready to dock with another port, in meters.
 
-      :Game Scenes: Flight
+   
 
    .. function:: bool has_shield()
 
       Whether the docking port has a shield.
 
-      :Game Scenes: Flight
+   
 
    .. function:: bool shielded()
    .. function:: void set_shielded(bool value)
@@ -2644,39 +2572,39 @@ Docking Port
       closed, and when set to ``false`` the shield is opened. If the docking
       port does not have a shield, setting this attribute has no effect.
 
-      :Game Scenes: Flight
+   
 
    .. function:: bool can_rotate()
 
       Whether the docking port can be commanded to rotate while docked.
 
-      :Game Scenes: Flight
+   
 
    .. function:: float maximum_rotation()
 
       Maximum rotation angle in degrees.
 
-      :Game Scenes: Flight
+   
 
    .. function:: float minimum_rotation()
 
       Minimum rotation angle in degrees.
 
-      :Game Scenes: Flight
+   
 
    .. function:: float rotation_target()
    .. function:: void set_rotation_target(float value)
 
       Rotation target angle in degrees.
 
-      :Game Scenes: Flight
+   
 
    .. function:: bool rotation_locked()
    .. function:: void set_rotation_locked(bool value)
 
       Lock rotation. When locked, allows auto-strut to work across the joint.
 
-      :Game Scenes: Flight
+   
 
    .. function:: std::tuple<double, double, double> position(ReferenceFrame reference_frame)
 
@@ -2687,7 +2615,7 @@ Docking Port
        * **reference_frame** -- The reference frame that the returned position vector is in.
 
       :returns: The position as a vector.
-      :Game Scenes: Flight
+   
 
    .. function:: std::tuple<double, double, double> direction(ReferenceFrame reference_frame)
 
@@ -2698,7 +2626,7 @@ Docking Port
        * **reference_frame** -- The reference frame that the returned direction is in.
 
       :returns: The direction as a unit vector.
-      :Game Scenes: Flight
+   
 
    .. function:: std::tuple<double, double, double, double> rotation(ReferenceFrame reference_frame)
 
@@ -2709,7 +2637,7 @@ Docking Port
        * **reference_frame** -- The reference frame that the returned rotation is in.
 
       :returns: The rotation as a quaternion of the form ``(x, y, z, w)``.
-      :Game Scenes: Flight
+   
 
    .. function:: ReferenceFrame reference_frame()
 
@@ -2722,8 +2650,7 @@ Docking Port
       * The y-axis points in the direction the docking port is facing.
       * The z-axis points out of the bottom off the docking port.
 
-      :Game Scenes: Flight
-
+   
 
       .. note::
 
@@ -2801,7 +2728,7 @@ Engine
 
       The part object for this engine.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: bool active()
    .. function:: void set_active(bool value)
@@ -2857,7 +2784,11 @@ Engine
 
        * **pressure** -- Atmospheric pressure in atmospheres
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
+
+      .. note::
+
+         In the editor, an air-breathing engine has no air flow, and its thrust is close to zero.
 
    .. function:: float max_vacuum_thrust()
 
@@ -2866,7 +2797,7 @@ Engine
       when activated, :func:`Engine::thrust_limit` is set to 100%, the main
       vessel's throttle is set to 100% and the engine is in a vacuum.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: float thrust_limit()
    .. function:: void set_thrust_limit(float value)
@@ -2875,14 +2806,13 @@ Engine
       attribute may have no effect, for example the thrust limit for a solid
       rocket booster cannot be changed in flight.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: std::vector<Thruster> thrusters()
 
       The components of the engine that generate thrust.
 
-      :Game Scenes: Flight
-
+   
 
       .. note::
 
@@ -2907,33 +2837,32 @@ Engine
 
        * **pressure** -- Atmospheric pressure in atmospheres
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: float vacuum_specific_impulse()
 
       The vacuum specific impulse of the engine, in seconds.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: float kerbin_sea_level_specific_impulse()
 
       The specific impulse of the engine at sea level on Kerbin, in seconds.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: std::vector<std::string> propellant_names()
 
       The names of the propellants that the engine consumes.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: std::map<std::string, float> propellant_ratios()
 
       The ratio of resources that the engine consumes. A dictionary mapping resource names
       to the ratio at which they are consumed by the engine.
 
-      :Game Scenes: Flight
-
+   
 
       .. note::
 
@@ -2944,7 +2873,7 @@ Engine
 
       The propellants that the engine consumes.
 
-      :Game Scenes: Flight
+   
 
    .. function:: bool has_fuel()
 
@@ -2973,7 +2902,7 @@ Engine
       When the engine's independent throttle is enabled
       (see :func:`Engine::independent_throttle`), can be used to set the throttle percentage.
 
-      :Game Scenes: Flight
+      :Game Scenes: getter: Flight; setter: All
 
    .. function:: bool throttle_locked()
 
@@ -2981,14 +2910,14 @@ Engine
       this is ``true`` for liquid fueled rockets, and ``false`` for solid rocket
       boosters.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: bool independent_throttle()
    .. function:: void set_independent_throttle(bool value)
 
       Whether the independent throttle is enabled for the engine.
 
-      :Game Scenes: Flight
+   
 
    .. function:: bool can_restart()
 
@@ -2996,61 +2925,61 @@ Engine
       returns ``false``. For example, this is ``true`` for liquid fueled rockets
       and ``false`` for solid rocket boosters.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: bool can_shutdown()
 
       Whether the engine can be shutdown once activated. For example, this is
       ``true`` for liquid fueled rockets and ``false`` for solid rocket boosters.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: bool has_modes()
 
       Whether the engine has multiple modes of operation.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: std::string mode()
    .. function:: void set_mode(std::string value)
 
       The name of the current engine mode.
 
-      :Game Scenes: Flight
+   
 
    .. function:: std::map<std::string, Engine> modes()
 
       The available modes for the engine.
       A dictionary mapping mode names to :class:`Engine` objects.
 
-      :Game Scenes: Flight
+   
 
    .. function:: void toggle_mode()
 
       Toggle the current engine mode.
 
 
-      :Game Scenes: Flight
+   
 
    .. function:: bool auto_mode_switch()
    .. function:: void set_auto_mode_switch(bool value)
 
       Whether the engine will automatically switch modes.
 
-      :Game Scenes: Flight
+   
 
    .. function:: bool gimballed()
 
       Whether the engine is gimballed.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: float gimbal_range()
 
       The range over which the gimbal can move, in degrees.
       Returns 0 if the engine is not gimballed.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: bool gimbal_locked()
    .. function:: void set_gimbal_locked(bool value)
@@ -3058,7 +2987,7 @@ Engine
       Whether the engines gimbal is locked in place. Setting this attribute has
       no effect if the engine is not gimballed.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: float gimbal_limit()
    .. function:: void set_gimbal_limit(float value)
@@ -3066,7 +2995,7 @@ Engine
       The gimbal limiter of the engine. A value between 0 and 1.
       Returns 0 if the gimbal is locked.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: bool gimbal_response_speed_enabled()
 
@@ -3075,15 +3004,14 @@ Engine
       commanded deflection in one physics tick.
       Throws an exception if the engine is not gimballed.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: float gimbal_response_speed()
 
       The response speed of the gimbal, in :math:`\mathrm{s^{-1}}`.
       Throws an exception if the engine is not gimballed.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -3099,7 +3027,7 @@ Engine
       Whether the gimbal responds to pitch control input.
       Throws an exception if the engine is not gimballed.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: bool gimbal_yaw_enabled()
    .. function:: void set_gimbal_yaw_enabled(bool value)
@@ -3107,7 +3035,7 @@ Engine
       Whether the gimbal responds to yaw control input.
       Throws an exception if the engine is not gimballed.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: bool gimbal_roll_enabled()
    .. function:: void set_gimbal_roll_enabled(bool value)
@@ -3115,7 +3043,7 @@ Engine
       Whether the gimbal responds to roll control input.
       Throws an exception if the engine is not gimballed.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: bool gimbal_override()
    .. function:: void set_gimbal_override(bool value)
@@ -3168,8 +3096,7 @@ Engine
       ``false`` for engines whose reverser is not recognized, as KSP provides no
       standard way to detect one.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
+   
 
       .. note::
 
@@ -3185,7 +3112,7 @@ Engine
       Throws an exception if the engine does not have a thrust reverser
       (see :func:`Engine::can_reverse_thrust`).
 
-      :Game Scenes: Flight
+   
 
    .. function:: void toggle_thrust_reversal()
 
@@ -3193,14 +3120,14 @@ Engine
       does not have a thrust reverser (see :func:`Engine::can_reverse_thrust`).
 
 
-      :Game Scenes: Flight
+   
 
    .. function:: bool has_real_fuels()
 
       Whether the engine is managed by RealFuels.
       The remaining properties in this section are only available when it is.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: int32_t ignitions()
 
@@ -3208,12 +3135,8 @@ Engine
       unlimited number of times. Throws an exception if the engine is not managed by
       RealFuels (see :func:`Engine::has_real_fuels`).
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-
-      .. note::
-
-         Requires RealFuels.
+   
+      :Requires: |mod RealFuels|
 
    .. function:: std::map<std::string, double> ignition_resources()
 
@@ -3222,12 +3145,8 @@ Engine
       light if they are not available. Throws an exception if the engine is not managed by
       RealFuels (see :func:`Engine::has_real_fuels`).
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-
-      .. note::
-
-         Requires RealFuels.
+   
+      :Requires: |mod RealFuels|
 
    .. function:: bool has_ullage()
 
@@ -3235,12 +3154,8 @@ Engine
       before the engine will run reliably. Throws an exception if the engine is not
       managed by RealFuels (see :func:`Engine::has_real_fuels`).
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-
-      .. note::
-
-         Requires RealFuels.
+   
+      :Requires: |mod RealFuels|
 
    .. function:: double propellant_stability()
 
@@ -3251,10 +3166,7 @@ Engine
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
    .. function:: double propellant_reliability()
 
@@ -3266,10 +3178,7 @@ Engine
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
    .. function:: bool pressure_fed()
 
@@ -3277,12 +3186,8 @@ Engine
       draw from a highly pressurized tank. Throws an exception if the engine is not
       managed by RealFuels (see :func:`Engine::has_real_fuels`).
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-
-      .. note::
-
-         Requires RealFuels.
+   
+      :Requires: |mod RealFuels|
 
    .. function:: bool has_feed_pressure()
 
@@ -3292,10 +3197,7 @@ Engine
 
       :Game Scenes: Flight
 
-
-      .. note::
-
-         Requires RealFuels.
+      :Requires: |mod RealFuels|
 
 
 
@@ -3307,7 +3209,7 @@ Engine
 
       The name of the propellant.
 
-      :Game Scenes: Flight
+   
 
    .. function:: double current_amount()
 
@@ -3340,19 +3242,19 @@ Engine
       If this propellant should be ignored when calculating required mass flow
       given specific impulse.
 
-      :Game Scenes: Flight
+   
 
    .. function:: bool ignore_for_thrust_curve()
 
       If this propellant should be ignored for thrust curve calculations.
 
-      :Game Scenes: Flight
+   
 
    .. function:: bool draw_stack_gauge()
 
       If this propellant has a stack gauge or not.
 
-      :Game Scenes: Flight
+   
 
    .. function:: bool is_deprived()
 
@@ -3364,7 +3266,7 @@ Engine
 
       The propellant ratio.
 
-      :Game Scenes: Flight
+   
 
 
 
@@ -3384,20 +3286,22 @@ Experiment
 
       The part object for this experiment.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: std::string name()
 
       Internal name of the experiment, as used in
       `part cfg files <https://wiki.kerbalspaceprogram.com/wiki/CFG_File_Documentation>`_.
 
-      :Game Scenes: Flight
+   
 
    .. function:: std::string title()
 
       Title of the experiment, as shown on the in-game UI.
+      Throws an exception if the game has no definition of the experiment, as for the
+      scanning arms of Breaking Ground.
 
-      :Game Scenes: Flight
+   
 
    .. function:: void run()
 
@@ -3437,7 +3341,7 @@ Experiment
 
       Whether the experiment can be re-run.
 
-      :Game Scenes: Flight
+   
 
    .. function:: bool inoperable()
 
@@ -3559,11 +3463,13 @@ Fairing
 
       The part object for this fairing.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: void jettison()
 
       Jettison the fairing. Has no effect if it has already been jettisoned.
+      Throws an exception if the fairing has no decoupler, as for a ProceduralFairings
+      fairing with its "Fairing Decoupler" option off.
 
 
       :Game Scenes: Flight
@@ -3588,14 +3494,14 @@ Intake
 
       The part object for this intake.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: bool open()
    .. function:: void set_open(bool value)
 
       Whether the intake is open.
 
-      :Game Scenes: Flight
+   
 
    .. function:: float speed()
 
@@ -3613,7 +3519,7 @@ Intake
 
       The area of the intake's opening, in :math:`\mathrm{m^{2}}`.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
 
 
@@ -3625,135 +3531,22 @@ Leg
 
    A landing leg. Obtained by calling :func:`Part::leg`.
 
-   .. function:: Part part()
+   | Base class: :class:`Undercarriage`
 
-      The part object for this landing leg.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      .. rubric:: Inherited Members
 
-   .. function:: DeployableState state()
-
-      The current state of the landing leg.
-
-      :Game Scenes: Flight
-
-   .. function:: bool deployable()
-
-      Whether the leg is deployable.
-
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-   .. function:: bool deployed()
-   .. function:: void set_deployed(bool value)
-
-      Whether the landing leg is deployed.
-
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         Fixed landing legs are always deployed.
-         Throws :class:`KRPC::InvalidOperationException` if set on a fixed landing leg.
+      * From :class:`Undercarriage`: :func:`grounded <Undercarriage::grounded>`, :func:`has_suspension <Undercarriage::has_suspension>`, :func:`suspension_spring_strength <Undercarriage::suspension_spring_strength>`, :func:`suspension_damper_strength <Undercarriage::suspension_damper_strength>`, :func:`suspension_spring <Undercarriage::suspension_spring>`, :func:`suspension_damper <Undercarriage::suspension_damper>`, :func:`suspension_travel <Undercarriage::suspension_travel>`, :func:`load <Undercarriage::load>`, :func:`contact_position <Undercarriage::contact_position>`, :func:`impact_tolerance <Undercarriage::impact_tolerance>`, :func:`explode_multiplier <Undercarriage::explode_multiplier>`
+      * From :class:`DeployablePart`: :func:`part <DeployablePart::part>`, :func:`state <DeployablePart::state>`, :func:`deployable <DeployablePart::deployable>`, :func:`deployed <DeployablePart::deployed>`, :func:`set_deployed <DeployablePart::set_deployed>`
 
    .. function:: bool is_grounded()
+
+      .. warning:: Deprecated. Use :func:`Undercarriage::grounded` instead.
 
       Returns whether the leg is touching the ground.
 
       :Game Scenes: Flight
-
-   .. function:: float load()
-
-      The force pressing the leg's foot into the ground, in :math:`\mathrm{kN}`.
-
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The game raises the load of a grounded leg to at least 10 kN.
-         :func:`Leg::impact_tolerance` applies to the rise in this value.
-
-   .. function:: std::tuple<double, double, double> contact_position(ReferenceFrame reference_frame)
-
-      The position of the bottom of the leg's foot, in the given reference frame. While
-      the leg is grounded, this is where it touches the ground.
-
-      :Parameters:
-
-       * **reference_frame** -- The reference frame that the returned position vector is in.
-
-      :returns: The position as a vector.
-      :Game Scenes: Flight
-
-   .. function:: float suspension_spring_strength()
-
-      Suspension spring strength, as set in the editor.
-      Throws an exception if the leg has no suspension.
-
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-   .. function:: float suspension_damper_strength()
-
-      Suspension damper strength, as set in the editor.
-      Throws an exception if the leg has no suspension.
-
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-   .. function:: std::optional<float> suspension_spring()
-
-      The spring constant of the suspension, in :math:`\mathrm{kN/m}`, or ``NULL`` while
-      the leg is not grounded.
-
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The game updates it while the leg is grounded, from
-         :func:`Leg::suspension_spring_strength`, the vessel's mass, the leg's compression and
-         the local gravity.
-
-   .. function:: std::optional<float> suspension_damper()
-
-      The damping constant of the suspension, in :math:`\mathrm{kN \cdot s/m}`, or ``NULL``
-      while the leg is not grounded.
-
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The game updates it while the leg is grounded, from
-         :func:`Leg::suspension_damper_strength` and :func:`Leg::suspension_spring`.
-
-   .. function:: float suspension_travel()
-
-      The travel of the suspension, in meters.
-
-      :Game Scenes: Flight
-
-   .. function:: float impact_tolerance()
-
-      The rise in :func:`Leg::load` over one physics tick that breaks the leg, in
-      :math:`\mathrm{kN}`.
-      Throws an exception if the leg is not breakable.
-
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-
-      .. note::
-
-         The game scales the rise by the local gravity divided by standard gravity before
-         comparing it with this tolerance.
-
-   .. function:: float explode_multiplier()
-
-      The multiple of :func:`Leg::impact_tolerance` that destroys the leg, in place of
-      breaking it.
-      Throws an exception if the leg is not breakable.
-
-      :Game Scenes: Flight, Editor Vab, Editor Sph
 
 
 
@@ -3769,7 +3562,7 @@ Launch Clamp
 
       The part object for this launch clamp.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: void release()
 
@@ -3792,41 +3585,41 @@ Light
 
       The part object for this light.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: bool active()
    .. function:: void set_active(bool value)
 
       Whether the light is switched on.
 
-      :Game Scenes: Flight
+   
 
    .. function:: StdLib::ColorRGB color()
    .. function:: void set_color(StdLib::ColorRGB value)
 
       The color of the light.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: bool blink()
    .. function:: void set_blink(bool value)
 
       Whether blinking is enabled.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: float blink_rate()
    .. function:: void set_blink_rate(float value)
 
       The blink rate of the light.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: float power_usage()
 
       The current power usage, in units of charge per second.
 
-      :Game Scenes: Flight
+   
 
 
 
@@ -3846,7 +3639,7 @@ Parachute
 
       The part object for this parachute.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: void deploy()
 
@@ -3895,7 +3688,7 @@ Parachute
       The altitude at which the parachute will full deploy, in meters.
       Only applicable to stock parachutes.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: float deploy_min_pressure()
    .. function:: void set_deploy_min_pressure(float value)
@@ -3903,7 +3696,7 @@ Parachute
       The minimum pressure at which the parachute will semi-deploy, in atmospheres.
       Only applicable to stock parachutes.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: ParachuteSafeState safe_state()
 
@@ -3986,36 +3779,13 @@ Radiator
 
    A radiator. Obtained by calling :func:`Part::radiator`.
 
-   .. function:: Part part()
+   | Base class: :class:`DeployablePart`
 
-      The part object for this radiator.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      .. rubric:: Inherited Members
 
-   .. function:: bool deployable()
-
-      Whether the radiator is deployable.
-
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-   .. function:: bool deployed()
-   .. function:: void set_deployed(bool value)
-
-      For a deployable radiator, ``true`` if the radiator is extended.
-      If the radiator is not deployable, this is always ``true``.
-
-      :Game Scenes: Flight
-
-   .. function:: DeployableState state()
-
-      The current state of the radiator.
-
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         A fixed radiator is always :enumerator:`DeployableState::deployed`.
+      * From :class:`DeployablePart`: :func:`part <DeployablePart::part>`, :func:`state <DeployablePart::state>`, :func:`deployable <DeployablePart::deployable>`, :func:`deployed <DeployablePart::deployed>`, :func:`set_deployed <DeployablePart::set_deployed>`
 
 
 
@@ -4031,13 +3801,13 @@ Resource Converter
 
       The part object for this converter.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: int32_t count()
 
       The number of converters in the part.
 
-      :Game Scenes: Flight
+   
 
    .. function:: std::string name(int32_t index)
 
@@ -4047,7 +3817,7 @@ Resource Converter
 
        * **index** -- Index of the converter.
 
-      :Game Scenes: Flight
+   
 
    .. function:: bool active(int32_t index)
 
@@ -4108,7 +3878,7 @@ Resource Converter
 
        * **index** -- Index of the converter.
 
-      :Game Scenes: Flight
+   
 
    .. function:: std::vector<std::string> outputs(int32_t index)
 
@@ -4118,13 +3888,13 @@ Resource Converter
 
        * **index** -- Index of the converter.
 
-      :Game Scenes: Flight
+   
 
    .. function:: float optimum_core_temperature()
 
       The core temperature at which the converter will operate with peak efficiency, in Kelvin.
 
-      :Game Scenes: Flight
+   
 
    .. function:: float core_temperature()
 
@@ -4190,15 +3960,14 @@ Resource Harvester
 
       The part object for this harvester.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: DeployableState state()
 
       The deployment state of the harvester. Whether it is drilling is
       reported separately by :func:`ResourceHarvester::active`.
 
-      :Game Scenes: Flight
-
+   
 
       .. note::
 
@@ -4210,7 +3979,7 @@ Resource Harvester
 
       Whether the harvester is deployed.
 
-      :Game Scenes: Flight
+   
 
    .. function:: bool active()
    .. function:: void set_active(bool value)
@@ -4250,7 +4019,7 @@ Resource Harvester
 
       The core temperature at which the drill will operate with peak efficiency, in Kelvin.
 
-      :Game Scenes: Flight
+   
 
 
 
@@ -4266,20 +4035,20 @@ Reaction Wheel
 
       The part object for this reaction wheel.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: bool active()
    .. function:: void set_active(bool value)
 
       Whether the reaction wheel is active.
 
-      :Game Scenes: Flight
+   
 
    .. function:: bool broken()
 
       Whether the reaction wheel is broken.
 
-      :Game Scenes: Flight
+   
 
    .. function:: AxisRange available_torque()
 
@@ -4288,7 +4057,7 @@ Reaction Wheel
       correspond to the coordinate axes of the :func:`Vessel::reference_frame`.
       Returns zero if the reaction wheel is inactive or broken.
 
-      :Game Scenes: Flight
+   
 
    .. function:: AxisRange max_torque()
 
@@ -4296,7 +4065,7 @@ Reaction Wheel
       when it is active, in the positive and negative pitch, roll and yaw axes of the vessel.
       These axes correspond to the coordinate axes of the :func:`Vessel::reference_frame`.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: float authority_limiter()
    .. function:: void set_authority_limiter(float value)
@@ -4304,7 +4073,7 @@ Reaction Wheel
       The authority limiter for the reaction wheel, as a percentage of maximum torque.
       A value between 0 and 1.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
 
 
@@ -4320,13 +4089,13 @@ Resource Drain
 
       The part object for this resource drain.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: std::vector<Resource> available_resources()
 
       List of available resources.
 
-      :Game Scenes: Flight
+   
 
    .. function:: void set_resource(Resource resource, bool enabled)
 
@@ -4337,7 +4106,7 @@ Resource Drain
 
 
 
-      :Game Scenes: Flight
+   
 
    .. function:: bool check_resource(Resource resource)
 
@@ -4347,33 +4116,33 @@ Resource Drain
 
 
 
-      :Game Scenes: Flight
+   
 
    .. function:: DrainMode drain_mode()
    .. function:: void set_drain_mode(DrainMode value)
 
       The drain mode.
 
-      :Game Scenes: Flight
+   
 
    .. function:: float min_rate()
 
       Minimum possible drain rate
 
-      :Game Scenes: Flight
+   
 
    .. function:: float max_rate()
 
       Maximum possible drain rate.
 
-      :Game Scenes: Flight
+   
 
    .. function:: float rate()
    .. function:: void set_rate(float value)
 
       Current drain rate.
 
-      :Game Scenes: Flight
+   
 
    .. function:: void start()
 
@@ -4421,53 +4190,53 @@ Robotic Controller
 
       The part object for this controller.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: bool enabled()
    .. function:: void set_enabled(bool value)
 
       Whether the controller is enabled.
 
-      :Game Scenes: Flight
+   
 
    .. function:: bool playing()
 
       Whether the controller's sequence is currently playing.
 
-      :Game Scenes: Flight
+   
 
    .. function:: float position()
    .. function:: void set_position(float value)
 
       The current position along the sequence, in seconds.
 
-      :Game Scenes: Flight
+   
 
    .. function:: float length()
 
       The length of the sequence, in seconds.
 
-      :Game Scenes: Flight
+   
 
    .. function:: float play_speed()
 
       The speed at which the sequence is played back, as a multiple of normal speed.
 
-      :Game Scenes: Flight
+   
 
    .. function:: void play()
 
       Start playing the controller's sequence.
 
 
-      :Game Scenes: Flight
+   
 
    .. function:: void stop()
 
       Stop playing the controller's sequence.
 
 
-      :Game Scenes: Flight
+   
 
    .. function:: bool has_part(Part part)
 
@@ -4477,14 +4246,14 @@ Robotic Controller
 
 
 
-      :Game Scenes: Flight
+   
 
    .. function:: std::vector<RoboticAxis> axes()
 
       The axes for the controller.
 
 
-      :Game Scenes: Flight
+   
 
    .. function:: bool add_axis(Module module, std::string field_name)
 
@@ -4496,7 +4265,7 @@ Robotic Controller
        * **field_name** -- The name of the axis field, as returned by :func:`RoboticController::axes`.
 
       :returns: Returns ``true`` if the axis is added successfully.
-      :Game Scenes: Flight
+   
 
    .. function:: bool add_key_frame(Module module, std::string field_name, float time, float value)
 
@@ -4510,7 +4279,7 @@ Robotic Controller
        * **value** -- The value of the key frame.
 
       :returns: Returns ``true`` if the key frame is added successfully.
-      :Game Scenes: Flight
+   
 
    .. function:: bool clear_axis(Module module, std::string field_name)
 
@@ -4522,7 +4291,7 @@ Robotic Controller
        * **field_name** -- The name of the axis field, as returned by :func:`RoboticController::axes`.
 
       :returns: Returns ``true`` if the axis is cleared successfully.
-      :Game Scenes: Flight
+   
 
 
 
@@ -4551,18 +4320,21 @@ Robotic Hinge
 
    A robotic hinge. Obtained by calling :func:`Part::robotic_hinge`.
 
-   .. function:: Part part()
+   | Base class: :class:`RoboticPositionServo`
 
-      The part object for this robotic hinge.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      .. rubric:: Inherited Members
+
+      * From :class:`RoboticPositionServo`: :func:`rate <RoboticPositionServo::rate>`, :func:`set_rate <RoboticPositionServo::set_rate>`, :func:`damping <RoboticPositionServo::damping>`, :func:`set_damping <RoboticPositionServo::set_damping>`, :func:`move_home <RoboticPositionServo::move_home>`
+      * From :class:`RoboticServo`: :func:`part <RoboticServo::part>`, :func:`locked <RoboticServo::locked>`, :func:`set_locked <RoboticServo::set_locked>`, :func:`motor_engaged <RoboticServo::motor_engaged>`, :func:`set_motor_engaged <RoboticServo::set_motor_engaged>`, :func:`is_moving <RoboticServo::is_moving>`
 
    .. function:: float target_angle()
    .. function:: void set_target_angle(float value)
 
       Target angle.
 
-      :Game Scenes: Flight
+   
 
    .. function:: float current_angle()
 
@@ -4575,55 +4347,14 @@ Robotic Hinge
 
       The minimum angle the hinge can move to, in degrees.
 
-      :Game Scenes: Flight
+   
 
    .. function:: float max_angle()
    .. function:: void set_max_angle(float value)
 
       The maximum angle the hinge can move to, in degrees.
 
-      :Game Scenes: Flight
-
-   .. function:: float rate()
-   .. function:: void set_rate(float value)
-
-      Target movement rate in :math:`\mathrm{{}^{\circ}/s}`.
-
-      :Game Scenes: Flight
-
-   .. function:: float damping()
-   .. function:: void set_damping(float value)
-
-      Damping percentage.
-
-      :Game Scenes: Flight
-
-   .. function:: bool locked()
-   .. function:: void set_locked(bool value)
-
-      Lock movement.
-
-      :Game Scenes: Flight
-
-   .. function:: bool motor_engaged()
-   .. function:: void set_motor_engaged(bool value)
-
-      Whether the motor is engaged.
-
-      :Game Scenes: Flight
-
-   .. function:: bool is_moving()
-
-      Whether the servo is currently moving.
-
-      :Game Scenes: Flight
-
-   .. function:: void move_home()
-
-      Move hinge to its built position.
-
-
-      :Game Scenes: Flight
+   
 
 
 
@@ -4635,18 +4366,21 @@ Robotic Piston
 
    A robotic piston part. Obtained by calling :func:`Part::robotic_piston`.
 
-   .. function:: Part part()
+   | Base class: :class:`RoboticPositionServo`
 
-      The part object for this robotic piston.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      .. rubric:: Inherited Members
+
+      * From :class:`RoboticPositionServo`: :func:`rate <RoboticPositionServo::rate>`, :func:`set_rate <RoboticPositionServo::set_rate>`, :func:`damping <RoboticPositionServo::damping>`, :func:`set_damping <RoboticPositionServo::set_damping>`, :func:`move_home <RoboticPositionServo::move_home>`
+      * From :class:`RoboticServo`: :func:`part <RoboticServo::part>`, :func:`locked <RoboticServo::locked>`, :func:`set_locked <RoboticServo::set_locked>`, :func:`motor_engaged <RoboticServo::motor_engaged>`, :func:`set_motor_engaged <RoboticServo::set_motor_engaged>`, :func:`is_moving <RoboticServo::is_moving>`
 
    .. function:: float target_extension()
    .. function:: void set_target_extension(float value)
 
       Target extension of the piston.
 
-      :Game Scenes: Flight
+   
 
    .. function:: float current_extension()
 
@@ -4659,52 +4393,53 @@ Robotic Piston
 
       The minimum extension of the piston, in meters.
 
-      :Game Scenes: Flight
+   
 
    .. function:: float max_extension()
    .. function:: void set_max_extension(float value)
 
       The maximum extension of the piston, in meters.
 
-      :Game Scenes: Flight
+   
+
+
+
+Robotic Position Servo
+^^^^^^^^^^^^^^^^^^^^^^
+
+
+.. class:: RoboticPositionServo
+
+   The base class of robotic hinges, pistons and rotation servos, which move to a target
+   position.
+
+   | Base class: :class:`RoboticServo`
+   | Derived classes: :class:`RoboticHinge`, :class:`RoboticPiston`, :class:`RoboticRotation`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`RoboticServo`: :func:`part <RoboticServo::part>`, :func:`locked <RoboticServo::locked>`, :func:`set_locked <RoboticServo::set_locked>`, :func:`motor_engaged <RoboticServo::motor_engaged>`, :func:`set_motor_engaged <RoboticServo::set_motor_engaged>`, :func:`is_moving <RoboticServo::is_moving>`
 
    .. function:: float rate()
    .. function:: void set_rate(float value)
 
-      Target movement rate in :math:`\mathrm{m/s}`.
+      Target movement rate, in :math:`\mathrm{{}^{\circ}/s}` for a hinge or rotation servo and
+      :math:`\mathrm{m/s}` for a piston.
 
-      :Game Scenes: Flight
+   
 
    .. function:: float damping()
    .. function:: void set_damping(float value)
 
-      Damping percentage.
+      The damping, as a percentage.
 
-      :Game Scenes: Flight
-
-   .. function:: bool locked()
-   .. function:: void set_locked(bool value)
-
-      Lock movement.
-
-      :Game Scenes: Flight
-
-   .. function:: bool motor_engaged()
-   .. function:: void set_motor_engaged(bool value)
-
-      Whether the motor is engaged.
-
-      :Game Scenes: Flight
-
-   .. function:: bool is_moving()
-
-      Whether the servo is currently moving.
-
-      :Game Scenes: Flight
+   
 
    .. function:: void move_home()
 
-      Move piston to its built position.
+      Move the servo to its built position.
 
 
       :Game Scenes: Flight
@@ -4719,18 +4454,21 @@ Robotic Rotation
 
    A robotic rotation servo. Obtained by calling :func:`Part::robotic_rotation`.
 
-   .. function:: Part part()
+   | Base class: :class:`RoboticPositionServo`
 
-      The part object for this robotic rotation servo.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      .. rubric:: Inherited Members
+
+      * From :class:`RoboticPositionServo`: :func:`rate <RoboticPositionServo::rate>`, :func:`set_rate <RoboticPositionServo::set_rate>`, :func:`damping <RoboticPositionServo::damping>`, :func:`set_damping <RoboticPositionServo::set_damping>`, :func:`move_home <RoboticPositionServo::move_home>`
+      * From :class:`RoboticServo`: :func:`part <RoboticServo::part>`, :func:`locked <RoboticServo::locked>`, :func:`set_locked <RoboticServo::set_locked>`, :func:`motor_engaged <RoboticServo::motor_engaged>`, :func:`set_motor_engaged <RoboticServo::set_motor_engaged>`, :func:`is_moving <RoboticServo::is_moving>`
 
    .. function:: float target_angle()
    .. function:: void set_target_angle(float value)
 
       Target angle.
 
-      :Game Scenes: Flight
+   
 
    .. function:: float current_angle()
 
@@ -4743,14 +4481,14 @@ Robotic Rotation
 
       The minimum angle the servo can rotate to, in degrees.
 
-      :Game Scenes: Flight
+   
 
    .. function:: float max_angle()
    .. function:: void set_max_angle(float value)
 
       The maximum angle the servo can rotate to, in degrees.
 
-      :Game Scenes: Flight
+   
 
    .. function:: bool allow_full_rotation()
    .. function:: void set_allow_full_rotation(bool value)
@@ -4758,48 +4496,7 @@ Robotic Rotation
       Whether the servo is allowed to rotate freely through a full revolution,
       ignoring the angle limits.
 
-      :Game Scenes: Flight
-
-   .. function:: float rate()
-   .. function:: void set_rate(float value)
-
-      Target movement rate in :math:`\mathrm{{}^{\circ}/s}`.
-
-      :Game Scenes: Flight
-
-   .. function:: float damping()
-   .. function:: void set_damping(float value)
-
-      Damping percentage.
-
-      :Game Scenes: Flight
-
-   .. function:: bool locked()
-   .. function:: void set_locked(bool value)
-
-      Lock Movement
-
-      :Game Scenes: Flight
-
-   .. function:: bool motor_engaged()
-   .. function:: void set_motor_engaged(bool value)
-
-      Whether the motor is engaged.
-
-      :Game Scenes: Flight
-
-   .. function:: bool is_moving()
-
-      Whether the servo is currently moving.
-
-      :Game Scenes: Flight
-
-   .. function:: void move_home()
-
-      Move rotation servo to its built position.
-
-
-      :Game Scenes: Flight
+   
 
 
 
@@ -4811,18 +4508,20 @@ Robotic Rotor
 
    A robotic rotor. Obtained by calling :func:`Part::robotic_rotor`.
 
-   .. function:: Part part()
+   | Base class: :class:`RoboticServo`
 
-      The part object for this robotic rotor.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      .. rubric:: Inherited Members
+
+      * From :class:`RoboticServo`: :func:`part <RoboticServo::part>`, :func:`locked <RoboticServo::locked>`, :func:`set_locked <RoboticServo::set_locked>`, :func:`motor_engaged <RoboticServo::motor_engaged>`, :func:`set_motor_engaged <RoboticServo::set_motor_engaged>`, :func:`is_moving <RoboticServo::is_moving>`
 
    .. function:: float target_rpm()
    .. function:: void set_target_rpm(float value)
 
       Target RPM.
 
-      :Game Scenes: Flight
+   
 
    .. function:: float current_rpm()
 
@@ -4835,46 +4534,64 @@ Robotic Rotor
 
       Whether the rotor direction is inverted.
 
-      :Game Scenes: Flight
+   
 
    .. function:: float torque_limit()
    .. function:: void set_torque_limit(float value)
 
       Torque limit percentage.
 
-      :Game Scenes: Flight
+   
 
    .. function:: float max_torque()
    .. function:: void set_max_torque(float value)
 
       The maximum torque the rotor can generate, in kilonewtons.
 
-      :Game Scenes: Flight
+   
 
    .. function:: float brake_percentage()
    .. function:: void set_brake_percentage(float value)
 
       The percentage of braking force applied to the rotor.
 
-      :Game Scenes: Flight
+   
+
+
+
+Robotic Servo
+^^^^^^^^^^^^^
+
+
+.. class:: RoboticServo
+
+   The base class of robotic hinges, pistons, rotation servos and rotors.
+
+   | Derived classes: :class:`RoboticPositionServo`, :class:`RoboticRotor`
+
+   .. function:: Part part()
+
+      The part object for this servo.
+
+   
 
    .. function:: bool locked()
    .. function:: void set_locked(bool value)
 
-      Lock movement.
+      Whether the servo is locked.
 
-      :Game Scenes: Flight
+   
 
    .. function:: bool motor_engaged()
    .. function:: void set_motor_engaged(bool value)
 
       Whether the motor is engaged.
 
-      :Game Scenes: Flight
+   
 
    .. function:: bool is_moving()
 
-      Whether the rotor is currently moving.
+      Whether the servo is currently moving.
 
       :Game Scenes: Flight
 
@@ -4892,7 +4609,7 @@ RCS
 
       The part object for this RCS.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: bool active()
 
@@ -4909,49 +4626,49 @@ RCS
 
       Whether the RCS thrusters are enabled.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: bool pitch_enabled()
    .. function:: void set_pitch_enabled(bool value)
 
       Whether the RCS thruster will fire when pitch control input is given.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: bool yaw_enabled()
    .. function:: void set_yaw_enabled(bool value)
 
       Whether the RCS thruster will fire when yaw control input is given.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: bool roll_enabled()
    .. function:: void set_roll_enabled(bool value)
 
       Whether the RCS thruster will fire when roll control input is given.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: bool forward_enabled()
    .. function:: void set_forward_enabled(bool value)
 
       Whether the RCS thruster will fire when forward control input is given.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: bool up_enabled()
    .. function:: void set_up_enabled(bool value)
 
       Whether the RCS thruster will fire when up control input is given.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: bool right_enabled()
    .. function:: void set_right_enabled(bool value)
 
       Whether the RCS thruster will fire when right control input is given.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: bool input_override()
    .. function:: void set_input_override(bool value)
@@ -4994,6 +4711,27 @@ RCS
          The block ignores the component for an axis it is disabled for, such as right when
          :func:`RCS::right_enabled` is ``false``.
 
+   .. function:: bool thrusters_override()
+   .. function:: void set_thrusters_override(bool value)
+
+      Whether the thrusters are being set individually, bypassing the vessel's normal flight
+      controls and :func:`RCS::input_override`. When enabled, each thruster in
+      :func:`RCS::thrusters` fires at its :func:`Thruster::thrust_level`, which starts
+      at zero. The override is automatically released if the controlling client disconnects
+      or the vessel changes.
+      Precision mode and the axis toggles, such as :func:`RCS::pitch_enabled`, do not affect
+      an overridden block.
+
+      :Game Scenes: Flight
+
+      :Requires: |mod Harmony|
+
+   .. function:: float min_thrust_level()
+
+      The thrust level at or below which a thruster does not fire, between 0 and 1.
+
+   
+
    .. function:: AxisRange available_torque()
 
       The available torque, in :math:`\mathrm{N \cdot m}`, that can be produced by this RCS,
@@ -5007,8 +4745,10 @@ RCS
       .. note::
 
          Precision mode weakens the block, and the available torque follows it. A block
-         driven by :func:`RCS::input_override` is exempt, so :func:`RCS::override_wrench`
-         can report the larger torque an override reaches.
+         driven by :func:`RCS::input_override` or :func:`RCS::thrusters_override` is exempt, so
+         :func:`RCS::override_wrench` can report the larger torque an override reaches.
+         The axis toggles, such as :func:`RCS::pitch_enabled`, remove the torque in their axes,
+         except from a block driven by :func:`RCS::thrusters_override`.
 
    .. function:: AxisRange available_force()
 
@@ -5023,8 +4763,8 @@ RCS
       .. note::
 
          Precision mode weakens the block, and the available force follows it. A block
-         driven by :func:`RCS::input_override` is exempt, so :func:`RCS::override_wrench`
-         can report the larger force an override reaches.
+         driven by :func:`RCS::input_override` or :func:`RCS::thrusters_override` is exempt, so
+         :func:`RCS::override_wrench` can report the larger force an override reaches.
 
    .. function:: std::tuple<double, double, double> force()
 
@@ -5082,14 +4822,14 @@ RCS
       The maximum amount of thrust that can be produced by the RCS thrusters when active
       in a vacuum, in Newtons.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: float thrust_limit()
    .. function:: void set_thrust_limit(float value)
 
       The thrust limiter of the thruster. A value between 0 and 1.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: std::vector<Thruster> thrusters()
 
@@ -5108,26 +4848,26 @@ RCS
 
       The vacuum specific impulse of the RCS, in seconds.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: float kerbin_sea_level_specific_impulse()
 
       The specific impulse of the RCS at sea level on Kerbin, in seconds.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: std::vector<std::string> propellants()
 
       The names of resources that the RCS consumes.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: std::map<std::string, float> propellant_ratios()
 
       The ratios of resources that the RCS consumes. A dictionary mapping resource names
       to the ratios at which they are consumed by the RCS.
 
-      :Game Scenes: Flight
+   
 
    .. function:: bool has_fuel()
 
@@ -5149,7 +4889,7 @@ Sensor
 
       The part object for this sensor.
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+   
 
    .. function:: bool active()
    .. function:: void set_active(bool value)
@@ -5190,30 +4930,13 @@ Solar Panel
 
       Includes the curved solar panels of Near Future Solar.
 
-   .. function:: Part part()
+   | Base class: :class:`DeployablePart`
 
-      The part object for this solar panel.
+   .. container:: inherited-members
 
-      :Game Scenes: Flight, Editor Vab, Editor Sph
+      .. rubric:: Inherited Members
 
-   .. function:: bool deployable()
-
-      Whether the solar panel is deployable.
-
-      :Game Scenes: Flight, Editor Vab, Editor Sph
-
-   .. function:: bool deployed()
-   .. function:: void set_deployed(bool value)
-
-      Whether the solar panel is extended.
-
-      :Game Scenes: Flight
-
-   .. function:: DeployableState state()
-
-      The current state of the solar panel.
-
-      :Game Scenes: Flight
+      * From :class:`DeployablePart`: :func:`part <DeployablePart::part>`, :func:`state <DeployablePart::state>`, :func:`deployable <DeployablePart::deployable>`, :func:`deployed <DeployablePart::deployed>`, :func:`set_deployed <DeployablePart::set_deployed>`
 
    .. function:: float energy_flow()
 
@@ -5250,13 +4973,26 @@ Thruster
 
       The :func:`Thruster::part` that contains this thruster.
 
-      :Game Scenes: Flight
+   
 
    .. function:: float thrust()
 
       The thrust being produced by the thruster, in Newtons.
 
       :Game Scenes: Flight
+
+   .. function:: float thrust_level()
+   .. function:: void set_thrust_level(float value)
+
+      The thrust level applied when :func:`RCS::thrusters_override` is enabled. A value
+      between 0 and 1, which the block's :func:`RCS::thrust_limit` scales. The thruster
+      fires when it is above :func:`RCS::min_thrust_level`.
+      Throws an exception if the thruster is part of an engine, whose thrust is set by
+      :func:`Engine::throttle`.
+
+      :Game Scenes: Flight
+
+      :Requires: |mod Harmony|
 
    .. function:: std::tuple<double, double, double> thrust_position(ReferenceFrame reference_frame)
 
@@ -5268,7 +5004,7 @@ Thruster
        * **reference_frame** -- The reference frame that the returned position vector is in.
 
       :returns: The position as a vector.
-      :Game Scenes: Flight
+   
 
    .. function:: std::tuple<double, double, double> thrust_direction(ReferenceFrame reference_frame)
 
@@ -5281,7 +5017,7 @@ Thruster
        * **reference_frame** -- The reference frame that the returned direction is in.
 
       :returns: The direction as a unit vector.
-      :Game Scenes: Flight
+   
 
    .. function:: ReferenceFrame thrust_reference_frame()
 
@@ -5296,13 +5032,13 @@ Thruster
       * The y-axis points along the thrust direction.
       * The x-axis and z-axis are perpendicular to the thrust direction.
 
-      :Game Scenes: Flight
+   
 
    .. function:: bool gimballed()
 
       Whether the thruster is gimballed.
 
-      :Game Scenes: Flight
+   
 
    .. function:: std::tuple<double, double, double> gimbal_position(ReferenceFrame reference_frame)
 
@@ -5313,7 +5049,7 @@ Thruster
        * **reference_frame** -- The reference frame that the returned position vector is in.
 
       :returns: The position as a vector.
-      :Game Scenes: Flight
+   
 
    .. function:: std::tuple<double, double, double> gimbal_angle()
 
@@ -5331,8 +5067,7 @@ Thruster
        * **reference_frame** -- The reference frame that the returned position vector is in.
 
       :returns: The position as a vector.
-      :Game Scenes: Flight
-
+   
 
       .. note::
 
@@ -5350,7 +5085,133 @@ Thruster
        * **reference_frame** -- The reference frame that the returned direction is in.
 
       :returns: The direction as a unit vector.
+   
+
+
+
+Undercarriage
+^^^^^^^^^^^^^
+
+
+.. class:: Undercarriage
+
+   The base class of landing legs and wheels.
+
+   | Base class: :class:`DeployablePart`
+   | Derived classes: :class:`Leg`, :class:`Wheel`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`DeployablePart`: :func:`part <DeployablePart::part>`, :func:`state <DeployablePart::state>`, :func:`deployable <DeployablePart::deployable>`, :func:`deployed <DeployablePart::deployed>`, :func:`set_deployed <DeployablePart::set_deployed>`
+
+   .. function:: bool grounded()
+
+      Whether the part is touching the ground.
+
       :Game Scenes: Flight
+
+   .. function:: bool has_suspension()
+
+      Whether the part has suspension.
+
+   
+
+   .. function:: float suspension_spring_strength()
+
+      Suspension spring strength, as set in the editor.
+      Throws an exception if the part has no suspension.
+
+   
+
+   .. function:: float suspension_damper_strength()
+
+      Suspension damper strength, as set in the editor.
+      Throws an exception if the part has no suspension.
+
+   
+
+   .. function:: std::optional<float> suspension_spring()
+
+      The spring constant of the suspension, in :math:`\mathrm{kN/m}`, or ``NULL`` while
+      the part is not grounded.
+      Throws an exception if the part has no suspension.
+
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The game updates it while the part is grounded, from
+         :func:`Undercarriage::suspension_spring_strength`, the vessel's mass, the part's compression and
+         the local gravity.
+
+   .. function:: std::optional<float> suspension_damper()
+
+      The damping constant of the suspension, in :math:`\mathrm{kN \cdot s/m}`, or ``NULL``
+      while the part is not grounded.
+      Throws an exception if the part has no suspension.
+
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The game updates it while the part is grounded, from
+         :func:`Undercarriage::suspension_damper_strength` and :func:`Undercarriage::suspension_spring`.
+
+   .. function:: float suspension_travel()
+
+      The travel of the suspension, in meters.
+
+      :Game Scenes: Flight
+
+   .. function:: float load()
+
+      The force pressing the part into the ground, in :math:`\mathrm{kN}`.
+
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The game raises the load of a grounded landing leg to at least 10 kN, and of a
+         grounded wheel to at least 0.5 kN, or 10 kN with the old friction model.
+         :func:`Undercarriage::impact_tolerance` applies to the rise in this value.
+
+   .. function:: std::tuple<double, double, double> contact_position(ReferenceFrame reference_frame)
+
+      The position of the bottom of the part, in the given reference frame. While the
+      part is grounded, this is where it touches the ground.
+
+      :Parameters:
+
+       * **reference_frame** -- The reference frame that the returned position vector is in.
+
+      :returns: The position as a vector.
+      :Game Scenes: Flight
+
+   .. function:: float impact_tolerance()
+
+      The rise in :func:`Undercarriage::load` over one physics tick that breaks the part, in
+      :math:`\mathrm{kN}`.
+      Throws an exception if the part is not breakable.
+
+   
+
+      .. note::
+
+         The game scales the rise by the local gravity divided by standard gravity before
+         comparing it with this tolerance.
+
+   .. function:: float explode_multiplier()
+
+      The multiple of :func:`Undercarriage::impact_tolerance` that destroys the part, in place of
+      breaking it.
+      Throws an exception if the part is not breakable.
+
+   
 
 
 
@@ -5364,27 +5225,18 @@ Wheel
    Obtained by calling :func:`Part::wheel`.
    Can be used to control the motors, steering and deployment of wheels, among other things.
 
-   .. function:: Part part()
+   | Base class: :class:`Undercarriage`
 
-      The part object for this wheel.
+   .. container:: inherited-members
 
-   
+      .. rubric:: Inherited Members
 
-   .. function:: DeployableState state()
-
-      The current state of the wheel.
-
-   
+      * From :class:`Undercarriage`: :func:`grounded <Undercarriage::grounded>`, :func:`has_suspension <Undercarriage::has_suspension>`, :func:`suspension_spring_strength <Undercarriage::suspension_spring_strength>`, :func:`suspension_damper_strength <Undercarriage::suspension_damper_strength>`, :func:`suspension_spring <Undercarriage::suspension_spring>`, :func:`suspension_damper <Undercarriage::suspension_damper>`, :func:`suspension_travel <Undercarriage::suspension_travel>`, :func:`load <Undercarriage::load>`, :func:`contact_position <Undercarriage::contact_position>`, :func:`impact_tolerance <Undercarriage::impact_tolerance>`, :func:`explode_multiplier <Undercarriage::explode_multiplier>`
+      * From :class:`DeployablePart`: :func:`part <DeployablePart::part>`, :func:`state <DeployablePart::state>`, :func:`deployable <DeployablePart::deployable>`, :func:`deployed <DeployablePart::deployed>`, :func:`set_deployed <DeployablePart::set_deployed>`
 
    .. function:: float radius()
 
       Radius of the wheel, in meters.
-
-   
-
-   .. function:: bool grounded()
-
-      Whether the wheel is touching the ground.
 
    
 
@@ -5416,19 +5268,6 @@ Wheel
 
    
 
-   .. function:: bool deployable()
-
-      Whether the wheel is deployable.
-
-   
-
-   .. function:: bool deployed()
-   .. function:: void set_deployed(bool value)
-
-      Whether the wheel is deployed.
-
-   
-
    .. function:: bool powered()
 
       Whether the wheel is powered by a motor.
@@ -5453,14 +5292,14 @@ Wheel
 
       Whether the direction of the motor is inverted.
 
-   
+      :Game Scenes: Flight
 
    .. function:: float motor_output()
 
       The output of the motor. This is the torque currently being generated, in
       :math:`\mathrm{N \cdot m}`.
 
-   
+      :Game Scenes: Flight
 
    .. function:: bool traction_control_enabled()
    .. function:: void set_traction_control_enabled(bool value)
@@ -5531,89 +5370,11 @@ Wheel
 
    
 
-   .. function:: bool has_suspension()
-
-      Whether the wheel has suspension.
-
-   
-
-   .. function:: float suspension_spring_strength()
-
-      Suspension spring strength, as set in the editor.
-
-   
-
-   .. function:: float suspension_damper_strength()
-
-      Suspension damper strength, as set in the editor.
-
-   
-
-   .. function:: std::optional<float> suspension_spring()
-
-      The spring constant of the suspension, in :math:`\mathrm{kN/m}`, or ``NULL`` while
-      the wheel is not grounded.
-      Throws an exception if the wheel has no suspension.
-
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The game updates it while the wheel is grounded, from
-         :func:`Wheel::suspension_spring_strength`, the vessel's mass, the wheel's compression and
-         the local gravity.
-
-   .. function:: std::optional<float> suspension_damper()
-
-      The damping constant of the suspension, in :math:`\mathrm{kN \cdot s/m}`, or ``NULL``
-      while the wheel is not grounded.
-      Throws an exception if the wheel has no suspension.
-
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The game updates it while the wheel is grounded, from
-         :func:`Wheel::suspension_damper_strength` and :func:`Wheel::suspension_spring`.
-
-   .. function:: float suspension_travel()
-
-      The travel of the suspension, in meters.
-
-      :Game Scenes: Flight
-
-   .. function:: float load()
-
-      The force pressing the wheel into the ground, in :math:`\mathrm{kN}`.
-
-      :Game Scenes: Flight
-
-
-      .. note::
-
-         The game raises the load of a grounded wheel to at least 0.5 kN, or 10 kN for a wheel
-         with the old friction model. :func:`Wheel::impact_tolerance` applies to the rise in
-         this value.
-
-   .. function:: std::tuple<double, double, double> contact_position(ReferenceFrame reference_frame)
-
-      The position of the bottom of the wheel, in the given reference frame. While the
-      wheel is grounded, this is where it touches the ground.
-
-      :Parameters:
-
-       * **reference_frame** -- The reference frame that the returned position vector is in.
-
-      :returns: The position as a vector.
-      :Game Scenes: Flight
-
    .. function:: bool broken()
 
       Whether the wheel is broken.
 
-   
+      :Game Scenes: Flight
 
    .. function:: bool repairable()
 
@@ -5625,7 +5386,7 @@ Wheel
 
       Current stress on the wheel.
 
-   
+      :Game Scenes: Flight
 
    .. function:: float stress_tolerance()
 
@@ -5633,44 +5394,23 @@ Wheel
 
    
 
-   .. function:: float impact_tolerance()
-
-      The rise in :func:`Wheel::load` over one physics tick that breaks the wheel, in
-      :math:`\mathrm{kN}`.
-      Throws an exception if the wheel is not breakable.
-
-   
-
-      .. note::
-
-         The game scales the rise by the local gravity divided by standard gravity before
-         comparing it with this tolerance.
-
-   .. function:: float explode_multiplier()
-
-      The multiple of :func:`Wheel::impact_tolerance` that destroys the wheel, in place of
-      breaking it.
-      Throws an exception if the wheel is not breakable.
-
-   
-
    .. function:: float stress_percentage()
 
       Current stress on the wheel as a percentage of its stress tolerance.
 
-   
+      :Game Scenes: Flight
 
    .. function:: float deflection()
 
       Current deflection of the wheel.
 
-   
+      :Game Scenes: Flight
 
    .. function:: float slip()
 
       Current slip of the wheel.
 
-   
+      :Game Scenes: Flight
 
 
 
@@ -5703,3 +5443,7 @@ Wheel
    .. enumerator:: not_enough_resources
 
       The motor does not have enough resources to run.
+
+
+
+.. include:: /mods.inc

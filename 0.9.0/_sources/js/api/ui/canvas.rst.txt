@@ -1,0 +1,21 @@
+.. default-domain:: js
+.. highlight:: js
+.. module:: UI
+   :no-index:
+
+Canvas
+======
+
+
+.. class:: Canvas
+
+   A canvas for user interface elements. See :func:`UI.getStockCanvas` and :func:`UI.addCanvas`.
+
+   | Base class: :class:`UI.Container`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`UI.Container`: :meth:`addPanel <UI.Container.addPanel>`, :meth:`addText <UI.Container.addText>`, :meth:`addInputField <UI.Container.addInputField>`, :meth:`addButton <UI.Container.addButton>`, :meth:`addToggle <UI.Container.addToggle>`, :meth:`addToggleGroup <UI.Container.addToggleGroup>`, :meth:`addSlider <UI.Container.addSlider>`, :meth:`addDropdown <UI.Container.addDropdown>`, :meth:`addImage <UI.Container.addImage>`, :meth:`addScrollView <UI.Container.addScrollView>`
+      * From :class:`UI.Object`: :meth:`getRectTransform <UI.Object.getRectTransform>`, :meth:`getLayoutElement <UI.Object.getLayoutElement>`, :meth:`getVisible <UI.Object.getVisible>`, :meth:`setVisible <UI.Object.setVisible>`, :meth:`remove <UI.Object.remove>`

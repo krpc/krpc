@@ -1,0 +1,45 @@
+.. default-domain:: java
+.. highlight:: java
+.. package:: krpc.client.services.Drawing
+
+Circle
+======
+
+
+.. type:: public class Circle
+
+   A circle. Created using :meth:`Drawing.addCircle(org.javatuples.Triplet<Double,Double,Double>, org.javatuples.Triplet<Double,Double,Double>, double, SpaceCenter.ReferenceFrame, boolean)`.
+
+   | Base class: :type:`FramedPath`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :type:`FramedPath`: :meth:`getReferenceFrame <FramedPath.getReferenceFrame()>`, :meth:`setReferenceFrame <FramedPath.setReferenceFrame(SpaceCenter.ReferenceFrame)>`
+      * From :type:`Path`: :meth:`getColors <Path.getColors()>`, :meth:`setColors <Path.setColors(java.util.List<StdLib.ColorRGB>)>`, :meth:`getThickness <Path.getThickness()>`, :meth:`setThickness <Path.setThickness(float)>`, :meth:`getStartArrow <Path.getStartArrow()>`, :meth:`setStartArrow <Path.setStartArrow(boolean)>`, :meth:`getEndArrow <Path.getEndArrow()>`, :meth:`setEndArrow <Path.setEndArrow(boolean)>`, :meth:`getArrowSize <Path.getArrowSize()>`, :meth:`setArrowSize <Path.setArrowSize(float)>`, :meth:`getDashed <Path.getDashed()>`, :meth:`setDashed <Path.setDashed(boolean)>`, :meth:`getLabel <Path.getLabel()>`, :meth:`setLabel <Path.setLabel(String)>`
+      * From :type:`Drawable`: :meth:`getVisible <Drawable.getVisible()>`, :meth:`setVisible <Drawable.setVisible(boolean)>`, :meth:`getColor <Drawable.getColor()>`, :meth:`setColor <Drawable.setColor(StdLib.ColorRGB)>`, :meth:`getMaterial <Drawable.getMaterial()>`, :meth:`setMaterial <Drawable.setMaterial(String)>`, :meth:`remove <Drawable.remove()>`
+
+   .. method:: org.javatuples.Triplet<Double,Double,Double> getCenter()
+
+   .. method:: void setCenter(org.javatuples.Triplet<Double,Double,Double> value)
+
+      Position of the center of the circle.
+
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. method:: org.javatuples.Triplet<Double,Double,Double> getNormal()
+
+   .. method:: void setNormal(org.javatuples.Triplet<Double,Double,Double> value)
+
+      Normal of the plane of the circle.
+
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
+
+   .. method:: double getRadius()
+
+   .. method:: void setRadius(double value)
+
+      Radius of the circle, in meters.
+
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph

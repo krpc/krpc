@@ -22,7 +22,7 @@ Service
 
       Whether Kerbal Engineer Redux is available.
 
-      :Game Scenes: All
+   
 
    .. function:: Impact? Impact(SpaceCenter.Vessel vessel)
 
@@ -34,6 +34,8 @@ Service
        * **vessel** -- The active vessel.
 
       :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
 
    .. function:: SuicideBurn? SuicideBurn(SpaceCenter.Vessel vessel)
 
@@ -47,6 +49,8 @@ Service
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. function:: System.Collections.Generic.IList<Stage> Stages(SpaceCenter.Vessel vessel)
 
       The stages of the vessel, lowest stage number first. Throws an exception if the
@@ -58,6 +62,7 @@ Service
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -94,6 +99,8 @@ Service
        * **deltaV** -- The delta-v, in :math:`\mathrm{m/s}`.
 
       :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
 
    .. function:: Rendezvous? Rendezvous(SpaceCenter.Vessel vessel)
 

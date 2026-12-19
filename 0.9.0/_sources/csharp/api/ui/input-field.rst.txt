@@ -1,0 +1,111 @@
+.. default-domain:: cs
+.. highlight:: csharp
+.. namespace:: KRPC.Client.Services.UI
+
+InputField
+==========
+
+
+.. class:: InputField
+
+   An input field.
+   Added to a :type:`Canvas` or a :type:`Panel`.
+
+   | Base class: :type:`InputControl`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :type:`InputControl`: :prop:`Changed <InputControl.Changed>`
+      * From :type:`Control`: :prop:`Interactable <Control.Interactable>`, :prop:`Color <Control.Color>`, :prop:`Tooltip <Control.Tooltip>`
+      * From :type:`Object`: :prop:`RectTransform <Object.RectTransform>`, :prop:`LayoutElement <Object.LayoutElement>`, :prop:`Visible <Object.Visible>`, :meth:`Remove <Object.Remove>`
+
+   .. property:: string Value { get; set; }
+
+      The value of the input field.
+
+   
+
+   .. property:: Text Text { get; }
+
+      The text component of the input field.
+
+   
+
+      .. note::
+
+         Use :prop:`InputField.Value` to get and set the value in the field.
+         This object can be used to alter the style of the input field's text.
+
+   .. property:: Text Placeholder { get; }
+
+      The placeholder text component of the input field.
+
+   
+
+      .. note::
+
+         Set its :prop:`Text.Content` to the hint to show while the field is empty.
+         The hint is hidden as soon as the field has a value.
+
+   .. property:: InputContentType ContentType { get; set; }
+
+      The content the field accepts from the user. Keystrokes that do not fit are
+      ignored as they are typed, so a numeric field only ever shows a number.
+
+   
+
+      .. note::
+
+         The filter applies to typing alone. A value set by a client is shown as it is
+         given.
+
+   .. property:: int CharacterLimit { get; set; }
+
+      The most characters the user can type into the field, or 0 for no limit.
+
+   
+
+   .. property:: bool ReadOnly { get; set; }
+
+      Whether the user is stopped from editing the field. The value can still be
+      selected and copied, and a client can still set it.
+
+   
+
+      .. note::
+
+         A read-only field is drawn as normal. Make the field not interactable instead
+         to gray it out and stop the user selecting it.
+
+
+
+.. enum:: InputContentType
+
+   What an input field lets the user type into it.
+
+
+   .. enumerator:: Standard
+
+      Any text.
+
+
+   .. enumerator:: Integer
+
+      A whole number: digits, with a leading minus sign.
+
+
+   .. enumerator:: Decimal
+
+      A number: digits, with a decimal separator and a leading minus sign.
+
+
+   .. enumerator:: Alphanumeric
+
+      Letters and digits.
+
+
+   .. enumerator:: Password
+
+      Any text, drawn as asterisks so that it cannot be read off the screen.

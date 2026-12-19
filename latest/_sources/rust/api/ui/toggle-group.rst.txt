@@ -1,0 +1,49 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::ui
+
+Toggle Group
+============
+
+
+.. rust:struct:: ToggleGroup
+
+   A set of toggles of which only one can be checked at a time, which is what turns
+   a set of :rust:struct:`~krpc::ui::Toggle` controls into radio buttons.
+   Added to a :rust:struct:`~krpc::ui::Canvas` or a :rust:struct:`~krpc::ui::Panel`.
+
+   .. note::
+
+      A group does not contain its toggles, it only refers to them, so toggles can be
+      grouped independently of how they are laid out. A column of radio buttons in a grid
+      of them is one group, even though each row is laid out separately.
+
+   | Base class: :rust:struct:`~krpc::ui::Object`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::ui::Object`: :rust:fn:`rect_transform <krpc::ui::Object::rect_transform>`, :rust:fn:`layout_element <krpc::ui::Object::layout_element>`, :rust:fn:`visible <krpc::ui::Object::visible>`, :rust:fn:`set_visible <krpc::ui::Object::set_visible>`, :rust:fn:`remove <krpc::ui::Object::remove>`
+
+   .. rust:fn:: selected(&self) -> krpc::Result<Option<Toggle>>
+
+      The toggle in the group that is checked, or ``None`` if none of them are.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: allow_switch_off(&self) -> krpc::Result<bool>
+              set_allow_switch_off(&self, value: bool) -> krpc::Result<()>
+
+      Whether all of the toggles in the group are allowed to be unchecked at once.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         When this is false, the user cannot clear the checked toggle, they can only
+         check a different one. It does not stop a client setting
+         :rust:fn:`~krpc::ui::Toggle::checked`, which is obeyed either way.
+         A group starts out with no toggle checked either way.

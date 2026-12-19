@@ -11,9 +11,12 @@ conn = krpc.connect(name="Launch into orbit")
 vessel = conn.space_center.active_vessel
 
 # Set up streams for telemetry
-ut = conn.add_stream(getattr, conn.space_center, "ut")
-altitude = conn.add_stream(getattr, vessel.flight(), "mean_altitude")
-apoapsis = conn.add_stream(getattr, vessel.orbit, "apoapsis_altitude")
+space_center = conn.space_center
+flight = vessel.flight()
+orbit = vessel.orbit
+ut = conn.add_stream(lambda: space_center.ut)
+altitude = conn.add_stream(lambda: flight.mean_altitude)
+apoapsis = conn.add_stream(lambda: orbit.apoapsis_altitude)
 stage_5_resources = vessel.decouple_stage_at(stage=5).resources(
     cumulative=False
 )
@@ -126,8 +129,8 @@ event = conn.add_event(
 with event.condition:
     event.wait()
 print("Executing burn")
-remaining_burn = conn.add_stream(node.remaining_burn_vector, frame)
-remaining_delta_v = conn.add_stream(getattr, node, "remaining_delta_v")
+remaining_burn = conn.add_stream(lambda: node.remaining_burn_vector(frame))
+remaining_delta_v = conn.add_stream(lambda: node.remaining_delta_v)
 lowest_delta_v = remaining_delta_v()
 while remaining_delta_v() > 0.1:
     # Steer along the remaining burn, which turns as the vessel moves

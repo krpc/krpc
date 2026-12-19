@@ -1,0 +1,122 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: kerbalengineerredux
+   :no-index:
+
+Stage
+=====
+
+
+.. go:type:: Stage struct
+
+   A stage of the vessel, from the simulation of Kerbal Engineer Redux.
+
+
+   .. go:field:: Number int32
+
+      The stage number.
+
+   .. go:field:: DeltaV float64
+
+      The delta-v of the stage, in :math:`\mathrm{m/s}`.
+
+   .. go:field:: TotalDeltaV float64
+
+      The delta-v of the stage and the stages after it, in :math:`\mathrm{m/s}`.
+
+   .. go:field:: SpecificImpulse float64
+
+      The specific impulse of the stage, in seconds.
+
+   .. go:field:: Thrust float64
+
+      The thrust of the stage at the current throttle, in Newtons.
+
+   .. go:field:: AvailableThrust float64
+
+      The thrust of the stage at full throttle, in Newtons.
+
+   .. go:field:: TWR float64
+
+      The thrust-to-weight ratio at the start of the stage, at the current throttle.
+
+   .. go:field:: AvailableTWR float64
+
+      The thrust-to-weight ratio at the start of the stage, at full throttle.
+
+   .. go:field:: MaxTWR float64
+
+      The highest thrust-to-weight ratio during the stage, at full throttle.
+
+   .. go:field:: StartMass float64
+
+      The mass of the vessel at the start of the stage, in kilograms.
+
+   .. go:field:: MassLost float64
+
+      The mass the vessel loses over the stage, in kilograms.
+
+   .. go:field:: ResourceMass float64
+
+      The mass of the resources the stage burns, in kilograms.
+
+   .. go:field:: BurnTime float64
+
+      The burn time of the stage at full throttle, in seconds.
+
+   .. go:field:: TotalBurnTime float64
+
+      The burn time of the stage and the stages after it, in seconds.
+
+   .. go:field:: AvailableThrustTorque float64
+
+      The torque from the thrust at full throttle about the center of mass at the start
+      of the stage, in :math:`\mathrm{N \cdot m}`.
+
+   .. go:field:: ThrustOffsetAngle float64
+
+      The angle between the thrust and the direction to the center of mass, in degrees.
+
+   .. go:field:: RCSSpecificImpulse float64
+
+      The specific impulse of the RCS thrusters, in seconds.
+
+   .. go:field:: RCSThrust float64
+
+      The thrust of the RCS thrusters, in Newtons.
+
+   .. go:field:: RCSStartDeltaV float64
+
+      The RCS delta-v at the start of the stage, in :math:`\mathrm{m/s}`.
+
+   .. go:field:: RCSEndDeltaV float64
+
+      The RCS delta-v at the end of the stage, in :math:`\mathrm{m/s}`.
+
+   .. go:field:: RCSStartTWR float64
+
+      The RCS thrust-to-weight ratio at the start of the stage.
+
+   .. go:field:: RCSEndTWR float64
+
+      The RCS thrust-to-weight ratio at the end of the stage.
+
+   .. go:field:: RCSBurnTime float64
+
+      The burn time of the RCS thrusters, in seconds.
+
+   .. go:field:: StartCost float64
+
+      The cost of the vessel at the start of the stage.
+
+   .. go:field:: CostLost float64
+
+      The cost the vessel loses over the stage.
+
+   .. go:field:: StartPartCount int32
+
+      The number of parts at the start of the stage.
+
+   .. go:field:: DroppedPartCount int32
+
+      The number of parts the stage drops.

@@ -13,8 +13,9 @@ Contracts
 Contracts manager.
 Obtained by calling :http:get:`/space-center/contract-manager`.
 
-A ``ContractManager`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``ContractManager`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/contract-manager/(id)/types
@@ -96,8 +97,9 @@ an object takes it as ``(id)``.
 
 A contract. Can be accessed using :http:get:`/space-center/contract-manager`.
 
-A ``Contract`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Contract`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/contract/(id)/type
@@ -497,8 +499,9 @@ Passed and returned as the name of one of its values:
 
 A contract parameter. See :http:get:`/space-center/contract/(id)/parameters`.
 
-A ``ContractParameter`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``ContractParameter`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /space-center/contract-parameter/(id)/title

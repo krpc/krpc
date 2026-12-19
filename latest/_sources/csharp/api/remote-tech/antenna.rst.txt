@@ -10,17 +10,19 @@ Antenna
 
    A RemoteTech antenna. Obtained by calling :prop:`Comms.Antennas` or :meth:`RemoteTech.Antenna <RemoteTech.RemoteTech.Antenna>`.
 
-   .. property:: SpaceCenter.Part Part { get; }
+   | Base class: :type:`SpaceCenter.Module`
 
-      Get the part containing this antenna.
+   .. container:: inherited-members
 
-      :Game Scenes: All
+      .. rubric:: Inherited Members
+
+      * From :type:`SpaceCenter.Module`: :prop:`Name <SpaceCenter.Module.Name>`, :prop:`Part <SpaceCenter.Module.Part>`, :prop:`Config <SpaceCenter.Module.Config>`, :prop:`FieldList <SpaceCenter.Module.FieldList>`, :prop:`EventList <SpaceCenter.Module.EventList>`, :prop:`ActionList <SpaceCenter.Module.ActionList>`
 
    .. property:: bool HasConnection { get; }
 
       Whether the antenna has a connection.
 
-      :Game Scenes: All
+      :Game Scenes: Flight
 
    .. property:: Target Target { get; set; }
 
@@ -29,25 +31,25 @@ Antenna
       To set the target to a celestial body, ground station or vessel see :prop:`Antenna.TargetBody`,
       :prop:`Antenna.TargetGroundStation` and :prop:`Antenna.TargetVessel`.
 
-      :Game Scenes: All
+   
 
    .. property:: SpaceCenter.CelestialBody TargetBody { get; set; }
 
       The celestial body the antenna is targetting.
 
-      :Game Scenes: All
+   
 
    .. property:: string TargetGroundStation { get; set; }
 
       The ground station the antenna is targetting.
 
-      :Game Scenes: All
+   
 
    .. property:: SpaceCenter.Vessel TargetVessel { get; set; }
 
       The vessel the antenna is targetting.
 
-      :Game Scenes: All
+      :Game Scenes: Flight
 
 
 

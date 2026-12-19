@@ -10,6 +10,14 @@ Box
 
    The edges of a box. Created using :meth:`add_box`.
 
+   | Base class: :class:`Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Drawable`: :attr:`~Drawable.visible`, :attr:`~Drawable.color`, :attr:`~Drawable.material`, :meth:`~Drawable.remove`
+
    .. attribute:: center
 
       Position of the center of the box.
@@ -42,41 +50,10 @@ Box
       :rtype: :class:`SpaceCenter.ReferenceFrame`
       :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
 
-   .. attribute:: visible
-
-      Whether the object is visible.
-
-      :Attribute: Can be read or written
-      :rtype: bool
-      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
-
-   .. attribute:: color
-
-      The color of the edges.
-
-      :Attribute: Can be read or written
-      :rtype: :class:`StdLib.ColorRGB`
-      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
-
    .. attribute:: thickness
 
       The thickness of the edges.
 
       :Attribute: Can be read or written
       :rtype: float
-      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
-
-   .. attribute:: material
-
-      Material used to render the object.
-      Creates the material from a shader with the given name.
-
-      :Attribute: Can be read or written
-      :rtype: str
-      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph
-
-   .. method:: remove()
-
-      Remove the object.
-
       :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph

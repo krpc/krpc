@@ -9,7 +9,7 @@ class Program {
         var spaceCenter = connection.SpaceCenter();
         var flight = spaceCenter.ActiveVessel.Flight();
 
-        // Get the remote procedure call as a message object,
+        // Get the remote procedure call,
         // so it can be passed to the server
         var meanAltitude = Connection.GetCall(() => flight.MeanAltitude);
 

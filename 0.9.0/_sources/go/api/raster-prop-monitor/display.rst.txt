@@ -1,0 +1,82 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: rasterpropmonitor
+   :no-index:
+
+Display
+=======
+
+
+.. go:type:: Display
+
+   A screen page that a script draws, and whose button presses it answers. Obtained by
+   calling :go:meth:`~rasterpropmonitor.Monitor.Display` or :go:meth:`~rasterpropmonitor.Service.Display`.
+
+   .. note::
+
+      A monitor shows a display on a page whose handler is ``KRPCDisplay``. kRPC's
+      optional Module Manager patch adds such a page, named ``krpc``, to every monitor.
+      The content is kept while KSP builds the IVA again, but not saved with the game.
+
+   .. go:method:: Name(ctx context.Context) (*string, error)
+
+      The name of the display, or ``nil`` for a monitor's own display.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``*string``
+      :Game Scenes: Flight
+
+   .. go:method:: Text(ctx context.Context) (string, error)
+                  SetText(ctx context.Context, value string) error
+
+      The text of the display, in Raster Prop Monitor's page format. It can hold
+      markup, such as ``[#ff0000]`` for a color, and a line can format variables, as
+      in ``{0:F0} m $&$ ALTITUDE``. Raster Prop Monitor updates the variables as
+      it draws.
+
+      :Property: Can be read or written
+      :rtype: ``string``
+      :Game Scenes: Flight
+
+   .. go:method:: Image(ctx context.Context) (*[]byte, error)
+                  SetImage(ctx context.Context, value *[]byte) error
+
+      The background image of the display, drawn under the text and scaled to the
+      screen, as a PNG or JPEG image. ``nil`` for none.
+      Throws an exception if the image does not decode.
+
+      :Property: Can be read or written
+      :rtype: ``*[]byte``
+      :Game Scenes: Flight
+
+   .. go:method:: Clear(ctx context.Context) error
+
+      Clear the text and the image.
+
+      :Game Scenes: Flight
+
+   .. go:method:: Shown(ctx context.Context) (bool, error)
+
+      Whether a monitor shows the display now.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: ButtonPressed(ctx context.Context, id int32) (*krpc.Event, error)
+
+      An event that fires when a monitor showing the display has a button pressed.
+      The event lasts until it is removed.
+
+      :param id: The button's index in :go:meth:`~rasterpropmonitor.Monitor.Buttons`.
+      :rtype: :go:type:`~krpc.Event`
+      :Game Scenes: Flight
+
+   .. go:method:: ButtonReleased(ctx context.Context, id int32) (*krpc.Event, error)
+
+      An event that fires when a monitor showing the display has a button released.
+      The event lasts until it is removed.
+
+      :param id: The button's index in :go:meth:`~rasterpropmonitor.Monitor.Buttons`.
+      :rtype: :go:type:`~krpc.Event`
+      :Game Scenes: Flight

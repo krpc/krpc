@@ -1,0 +1,499 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc::mech_jeb
+
+Utilities
+=========
+
+
+.. rust:struct:: Utilities
+
+   The Utilities window, which holds the autostaging and throttle settings, and deploys
+   the solar panels and antennas.
+
+   .. rust:fn:: antennas(&self) -> krpc::Result<DeployableController>
+
+      The deployable antennas.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: solar_panels(&self) -> krpc::Result<DeployableController>
+
+      The solar panels.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: staging(&self) -> krpc::Result<Autostaging>
+
+      The autostaging settings. The same object as :rust:fn:`~krpc::mech_jeb::AscentSettings::staging`.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: thrust(&self) -> krpc::Result<ThrustLimiter>
+
+      The throttle limiters. The same object as :rust:fn:`~krpc::mech_jeb::AscentSettings::thrust`.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+
+
+Autostaging
+-----------
+
+
+.. rust:struct:: Autostaging
+
+   The autostaging settings, which the Utilities and Ascent Settings windows show.
+
+   | Base class: :rust:struct:`~krpc::mech_jeb::ComputerModule`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc::mech_jeb::ComputerModule`: :rust:fn:`enabled <krpc::mech_jeb::ComputerModule::enabled>`, :rust:fn:`set_enabled <krpc::mech_jeb::ComputerModule::set_enabled>`
+
+   .. rust:fn:: autostaging_once(&self) -> krpc::Result<bool>
+
+      Whether the controller disables itself after the next staging.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         See :rust:fn:`~krpc::mech_jeb::Autostaging::autostage_once`.
+
+   .. rust:fn:: autostage_once(&self) -> krpc::Result<()>
+
+      Enable the controller until the next staging. Throws an exception if the controller is
+      enabled.
+
+      :Game Scenes: Flight
+
+   .. rust:fn:: autostage_limit(&self) -> krpc::Result<i32>
+              set_autostage_limit(&self, value: i32) -> krpc::Result<()>
+
+      The last stage the controller activates.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: autostage_post_delay(&self) -> krpc::Result<f64>
+              set_autostage_post_delay(&self, value: f64) -> krpc::Result<()>
+
+      The delay after each staging, in seconds.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: autostage_pre_delay(&self) -> krpc::Result<f64>
+              set_autostage_pre_delay(&self, value: f64) -> krpc::Result<()>
+
+      The delay before each staging, in seconds.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: clamp_auto_stage_thrust_pct(&self) -> krpc::Result<f64>
+              set_clamp_auto_stage_thrust_pct(&self, value: f64) -> krpc::Result<()>
+
+      The fraction of full thrust at which the controller releases the launch clamps.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: fairing_max_aerothermal_flux(&self) -> krpc::Result<f64>
+              set_fairing_max_aerothermal_flux(&self, value: f64) -> krpc::Result<()>
+
+      The largest aerothermal flux at which the controller jettisons a fairing, in
+      :math:`\mathrm{W/m^{2}}`.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: fairing_max_dynamic_pressure(&self) -> krpc::Result<f64>
+              set_fairing_max_dynamic_pressure(&self, value: f64) -> krpc::Result<()>
+
+      The largest dynamic pressure at which the controller jettisons a fairing, in pascals.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: fairing_min_altitude(&self) -> krpc::Result<f64>
+              set_fairing_min_altitude(&self, value: f64) -> krpc::Result<()>
+
+      The lowest altitude at which the controller jettisons a fairing, in meters.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: hot_staging(&self) -> krpc::Result<bool>
+              set_hot_staging(&self, value: bool) -> krpc::Result<()>
+
+      Whether the controller ignites the next stage before the current one burns out.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: hot_staging_lead_time(&self) -> krpc::Result<f64>
+              set_hot_staging_lead_time(&self, value: f64) -> krpc::Result<()>
+
+      The time before burnout at which a hot staging happens, in seconds.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :rust:fn:`~krpc::mech_jeb::Autostaging::hot_staging`.
+
+
+
+ThrustLimiter
+-------------
+
+
+.. rust:struct:: ThrustLimiter
+
+   The throttle limiters, which the Utilities and Ascent Settings windows show.
+
+   .. rust:fn:: differential_throttle(&self) -> krpc::Result<bool>
+              set_differential_throttle(&self, value: bool) -> krpc::Result<()>
+
+      Whether the controller throttles the engines differentially to steer.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: differential_throttle_status(&self) -> krpc::Result<DifferentialThrottleStatus>
+
+      The result of the differential throttle.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: electric_throttle(&self) -> krpc::Result<bool>
+              set_electric_throttle(&self, value: bool) -> krpc::Result<()>
+
+      Whether to limit the throttle of electric engines to the available power.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: electric_throttle_hi(&self) -> krpc::Result<f64>
+              set_electric_throttle_hi(&self, value: f64) -> krpc::Result<()>
+
+      The charge level at which electric engines run at full throttle, between 0 and 1.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :rust:fn:`~krpc::mech_jeb::ThrustLimiter::electric_throttle`.
+
+   .. rust:fn:: electric_throttle_lo(&self) -> krpc::Result<f64>
+              set_electric_throttle_lo(&self, value: f64) -> krpc::Result<()>
+
+      The charge level at which electric engines stop, between 0 and 1.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :rust:fn:`~krpc::mech_jeb::ThrustLimiter::electric_throttle`.
+
+   .. rust:fn:: flameout_safety_pct(&self) -> krpc::Result<f64>
+              set_flameout_safety_pct(&self, value: f64) -> krpc::Result<()>
+
+      The safety margin of the jet engines' air intake, as a percentage.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :rust:fn:`~krpc::mech_jeb::ThrustLimiter::limit_to_prevent_flameout`.
+
+   .. rust:fn:: limit_acceleration(&self) -> krpc::Result<bool>
+              set_limit_acceleration(&self, value: bool) -> krpc::Result<()>
+
+      Whether to limit the acceleration.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: limit_dynamic_pressure(&self) -> krpc::Result<bool>
+              set_limit_dynamic_pressure(&self, value: bool) -> krpc::Result<()>
+
+      Whether to limit the dynamic pressure.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: limit_throttle(&self) -> krpc::Result<bool>
+              set_limit_throttle(&self, value: bool) -> krpc::Result<()>
+
+      Whether to limit the throttle.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: limit_to_prevent_flameout(&self) -> krpc::Result<bool>
+              set_limit_to_prevent_flameout(&self, value: bool) -> krpc::Result<()>
+
+      Whether to limit the throttle to keep jet engines from flaming out.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: limit_to_prevent_overheats(&self) -> krpc::Result<bool>
+              set_limit_to_prevent_overheats(&self, value: bool) -> krpc::Result<()>
+
+      Whether to limit the throttle to keep parts from overheating.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: limiter_min_throttle(&self) -> krpc::Result<bool>
+              set_limiter_min_throttle(&self, value: bool) -> krpc::Result<()>
+
+      Whether to keep the throttle above :rust:fn:`~krpc::mech_jeb::ThrustLimiter::min_throttle`.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: manage_intakes(&self) -> krpc::Result<bool>
+              set_manage_intakes(&self, value: bool) -> krpc::Result<()>
+
+      Whether the controller opens and closes the air intakes.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :rust:fn:`~krpc::mech_jeb::ThrustLimiter::limit_to_prevent_flameout`.
+
+   .. rust:fn:: max_acceleration(&self) -> krpc::Result<f64>
+              set_max_acceleration(&self, value: f64) -> krpc::Result<()>
+
+      The largest acceleration, in :math:`\mathrm{m/s^{2}}`.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :rust:fn:`~krpc::mech_jeb::ThrustLimiter::limit_acceleration`.
+
+   .. rust:fn:: max_dynamic_pressure(&self) -> krpc::Result<f64>
+              set_max_dynamic_pressure(&self, value: f64) -> krpc::Result<()>
+
+      The largest dynamic pressure, in pascals.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :rust:fn:`~krpc::mech_jeb::ThrustLimiter::limit_dynamic_pressure`.
+
+   .. rust:fn:: max_throttle(&self) -> krpc::Result<f64>
+              set_max_throttle(&self, value: f64) -> krpc::Result<()>
+
+      The largest throttle, between 0 and 1.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :rust:fn:`~krpc::mech_jeb::ThrustLimiter::limit_throttle`.
+
+   .. rust:fn:: min_throttle(&self) -> krpc::Result<f64>
+              set_min_throttle(&self, value: f64) -> krpc::Result<()>
+
+      The smallest throttle, between 0 and 1.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Requires :rust:fn:`~krpc::mech_jeb::ThrustLimiter::limiter_min_throttle`.
+
+   .. rust:fn:: limit_to_prevent_unstable_ignition(&self) -> krpc::Result<bool>
+              set_limit_to_prevent_unstable_ignition(&self, value: bool) -> krpc::Result<()>
+
+      Whether to hold the throttle at zero while the engines' fuel is unstable.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         MechJeb shows this setting only with Real Fuels, as stock engines have
+         stable fuel.
+
+   .. rust:fn:: auto_rcs_ullaging(&self) -> krpc::Result<bool>
+              set_auto_rcs_ullaging(&self, value: bool) -> krpc::Result<()>
+
+      Whether to fire the RCS forward to settle the fuel before the engines ignite.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         MechJeb shows this setting only with Real Fuels, as stock engines have
+         stable fuel.
+
+   .. rust:fn:: limiter(&self) -> krpc::Result<LimitMode>
+
+      The limiter that limits the throttle now.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+
+
+.. rust:enum:: LimitMode
+
+   A throttle limiter. See :rust:fn:`~krpc::mech_jeb::ThrustLimiter::limiter`.
+
+
+   .. rust:variant:: None
+
+      No limiter limits the throttle.
+
+
+   .. rust:variant:: TerminalVelocity
+
+      The terminal velocity limit.
+
+
+   .. rust:variant:: Temperature
+
+      :rust:fn:`~krpc::mech_jeb::ThrustLimiter::limit_to_prevent_overheats`.
+
+
+   .. rust:variant:: Flameout
+
+      :rust:fn:`~krpc::mech_jeb::ThrustLimiter::limit_to_prevent_flameout`.
+
+
+   .. rust:variant:: Acceleration
+
+      :rust:fn:`~krpc::mech_jeb::ThrustLimiter::limit_acceleration`.
+
+
+   .. rust:variant:: Throttle
+
+      :rust:fn:`~krpc::mech_jeb::ThrustLimiter::limit_throttle`.
+
+
+   .. rust:variant:: DynamicPressure
+
+      :rust:fn:`~krpc::mech_jeb::ThrustLimiter::limit_dynamic_pressure`.
+
+
+   .. rust:variant:: MinThrottle
+
+      :rust:fn:`~krpc::mech_jeb::ThrustLimiter::limiter_min_throttle`.
+
+
+   .. rust:variant:: Electric
+
+      :rust:fn:`~krpc::mech_jeb::ThrustLimiter::electric_throttle`.
+
+
+   .. rust:variant:: UnstableIgnition
+
+      :rust:fn:`~krpc::mech_jeb::ThrustLimiter::limit_to_prevent_unstable_ignition`.
+
+
+   .. rust:variant:: AutoRcsUllage
+
+      :rust:fn:`~krpc::mech_jeb::ThrustLimiter::auto_rcs_ullaging`.
+
+
+
+.. rust:enum:: DifferentialThrottleStatus
+
+   The result of the differential throttle. See
+   :rust:fn:`~krpc::mech_jeb::ThrustLimiter::differential_throttle_status`.
+
+
+   .. rust:variant:: Success
+
+      The throttles balance the thrust.
+
+
+   .. rust:variant:: AllEnginesOff
+
+      All the engines are off.
+
+
+   .. rust:variant:: MoreEnginesRequired
+
+      The vessel needs more engines.
+
+
+   .. rust:variant:: SolverFailed
+
+      The solver found no solution.
+
+
+
+DeployableController
+--------------------
+
+
+.. rust:struct:: DeployableController
+
+   The controller of one kind of deployable part, such as antennas or solar panels.
+
+   .. rust:fn:: all_retracted(&self) -> krpc::Result<bool>
+
+      Whether all the parts are retracted.
+
+      :Game Scenes: Flight
+
+   .. rust:fn:: auto_deploy(&self) -> krpc::Result<bool>
+              set_auto_deploy(&self, value: bool) -> krpc::Result<()>
+
+      Whether a MechJeb autopilot deploys the parts.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: extend_all(&self) -> krpc::Result<()>
+
+      Extend all the parts.
+
+      :Game Scenes: Flight
+
+   .. rust:fn:: retract_all(&self) -> krpc::Result<()>
+
+      Retract all the parts.
+
+      :Game Scenes: Flight

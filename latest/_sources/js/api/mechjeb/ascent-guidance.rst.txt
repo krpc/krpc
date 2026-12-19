@@ -16,14 +16,13 @@ AscentGuidance
       See the `MechJeb wiki <https://github.com/MuMech/MechJeb2/wiki/Ascent-Guidance>`_
       for how to set up this autopilot.
 
-   .. method:: getEnabled()
-               setEnabled(value)
+   | Base class: :class:`MechJeb.ComputerModule`
 
-      Whether the module is enabled.
+   .. container:: inherited-members
 
-      :Property: Can be read or written
-      :rtype: ``boolean``
-      :Game Scenes: Flight
+      .. rubric:: Inherited Members
+
+      * From :class:`MechJeb.ComputerModule`: :meth:`getEnabled <MechJeb.ComputerModule.getEnabled>`, :meth:`setEnabled <MechJeb.ComputerModule.setEnabled>`
 
    .. method:: getStatus()
 

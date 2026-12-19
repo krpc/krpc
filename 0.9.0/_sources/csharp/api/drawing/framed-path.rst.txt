@@ -1,0 +1,28 @@
+.. default-domain:: cs
+.. highlight:: csharp
+.. namespace:: KRPC.Client.Services.Drawing
+
+FramedPath
+==========
+
+
+.. class:: FramedPath
+
+   The base class of arcs, circles, lines, polygons and polylines, whose points are positions
+   in a reference frame.
+
+   | Base class: :type:`Path`
+   | Derived classes: :type:`Arc`, :type:`Circle`, :type:`Line`, :type:`Polygon`, :type:`Polyline`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :type:`Path`: :prop:`Colors <Path.Colors>`, :prop:`Thickness <Path.Thickness>`, :prop:`StartArrow <Path.StartArrow>`, :prop:`EndArrow <Path.EndArrow>`, :prop:`ArrowSize <Path.ArrowSize>`, :prop:`Dashed <Path.Dashed>`, :prop:`Label <Path.Label>`
+      * From :type:`Drawable`: :prop:`Visible <Drawable.Visible>`, :prop:`Color <Drawable.Color>`, :prop:`Material <Drawable.Material>`, :meth:`Remove <Drawable.Remove>`
+
+   .. property:: SpaceCenter.ReferenceFrame ReferenceFrame { get; set; }
+
+      The reference frame for the positions of the object.
+
+      :Game Scenes: Flight, Tracking Station, Editor Vab, Editor Sph

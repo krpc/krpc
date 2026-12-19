@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>In-Game Tests &#8212; kRPC v0.8.0 documentation</title>
+    <title>In-Game Tests &#8212; kRPC v0.9.0 documentation</title>
   
   
   
@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/lua.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=ba67256c" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7abfd983" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=486e5634"></script>
+    <script src="../_static/documentation_options.js?v=39bb1c6d"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
@@ -48,23 +48,23 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://krpc.github.io/krpc/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.8.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.9.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../_static/external-links.js?v=e8892020"></script>
     <script src="../_static/build-info.js?v=19ceb065"></script>
-    <link rel="canonical" href="https://krpc.github.io/krpc/0.8.0/extending/testing.html" />
+    <link rel="canonical" href="https://krpc.github.io/krpc/0.9.0/extending/testing.html" />
     <link rel="icon" href="../_static/logo-mark.svg"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Communication Protocols" href="../communication-protocols.html" />
+    <link rel="next" title="Transports" href="transports.html" />
     <link rel="prev" title="API Reference Pages" href="docgen.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.8.0" />
+  <meta name="docsearch:version" content="0.9.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -485,6 +485,7 @@
 <li class="toctree-l2"><a class="reference internal" href="clientgen.html">Generating Service Code for Static Clients</a></li>
 <li class="toctree-l2"><a class="reference internal" href="docgen.html">API Reference Pages</a></li>
 <li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">In-Game Tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="transports.html">Transports</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../communication-protocols.html">Communication Protocols</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -504,6 +505,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../client-design/java.html">Java Client Design</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../client-design/lua.html">Lua Client Design</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../client-design/js.html">JavaScript Client Design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../client-design/go.html">Go Client Design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../client-design/rust.html">Rust Client Design</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../client-spec.html">Client Specification</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -608,6 +611,9 @@ mods each test class requires. Both run on Linux and Windows.</p>
 then launches KSP, loads the <code class="docutils literal notranslate"><span class="pre">krpctest</span></code> save, created blank on the first run, and prints the
 game’s kRPC log lines. <code class="docutils literal notranslate"><span class="pre">krpc-game</span> <span class="pre">stop</span></code>, from another terminal, stops the game.
 <code class="docutils literal notranslate"><span class="pre">krpc-game</span> <span class="pre">install</span></code> installs without launching.</p>
+<p>The install also replaces the game’s <code class="docutils literal notranslate"><span class="pre">settings.cfg</span></code> with the settings the tests run with: low
+graphics quality, a 960x720 window and no sound. The first install moves your own settings to
+<code class="docutils literal notranslate"><span class="pre">settings.cfg.bak</span></code>, and <code class="docutils literal notranslate"><span class="pre">--keep-game-settings</span></code> puts them back.</p>
 <p>To test against another kRPC release, install the krpctools of the same version. <code class="docutils literal notranslate"><span class="pre">--krpc</span></code>
 installs a kRPC archive such as a local build. The bundled test add-on is built against the
 release, so it may fail to load with another build.</p>
@@ -682,6 +688,27 @@ time in a slow game. <code class="docutils literal notranslate"><span class="pre
 <p>The plugin orders the tests by the mods they require, so the game restarts at most once per mod
 set. The run restarts, and installs into, only a game it launched.</p>
 </section>
+<section id="several-games-at-once">
+<h2>Several Games at Once<a class="headerlink" href="#several-games-at-once" title="Link to this heading">#</a></h2>
+<p>On Linux, <code class="docutils literal notranslate"><span class="pre">-n</span></code> runs the tests on several games at once. It needs the <code class="docutils literal notranslate"><span class="pre">parallel</span></code> extra:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"krpctools[parallel]"</span>
+pytest<span class="w"> </span>-p<span class="w"> </span>krpctools.game.pytest_plugin<span class="w"> </span>-n<span class="w"> </span><span class="m">4</span>
+</pre></div>
+</div>
+<p>The first game runs from the install. Each other game runs from a copy of the install, made on
+the first run in the install directory with <code class="docutils literal notranslate"><span class="pre">-copies</span></code> appended. The server of each copy listens
+on its own loopback address, such as <code class="docutils literal notranslate"><span class="pre">127.0.0.2</span></code>, and its own local socket.</p>
+<p>Each game takes one test class at a time, and keeps to its mod set while that set has classes
+left. A class that sets <code class="docutils literal notranslate"><span class="pre">independent_tests</span> <span class="pre">=</span> <span class="pre">True</span></code> is split across the games in chunks of ten
+tests, as each of its tests sets up the game state it needs. When the test process of a game
+crashes, the games still running take its remaining tests. When no game is left to take them,
+the run fails and lists the tests left without a game.</p>
+<p>The run starts no more games than fit in the available memory, and a game waits to launch until
+the memory it needs is free. A game needs 4 GB, or the peak an earlier run recorded for its mod
+set.</p>
+<p>The game windows form a grid on the primary monitor, or on the monitor <code class="docutils literal notranslate"><span class="pre">--game-monitor</span></code> names,
+under X11.</p>
+</section>
 <section id="options">
 <h2>Options<a class="headerlink" href="#options" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">krpc-game</span></code> and the pytest plugin take these options:</p>
@@ -711,11 +738,20 @@ defaults to <code class="docutils literal notranslate"><span class="pre">ksp</sp
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--skip-mod-install</span></code></p></td>
 <td><p>Leaves the installed mods as they are.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--no-launch</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--keep-game-settings</span></code></p></td>
+<td><p>Runs the game with your own <code class="docutils literal notranslate"><span class="pre">settings.cfg</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--no-launch</span></code></p></td>
 <td><p>Runs the tests against a game already running. Plugin only.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--address</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--address</span></code></p></td>
 <td><p>The address of the game’s server. Plugin only.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--game-copies</span></code></p></td>
+<td><p>The directory of the install’s copies for <code class="docutils literal notranslate"><span class="pre">-n</span></code>. Plugin only.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--game-monitor</span></code></p></td>
+<td><p>The monitor of the game windows for <code class="docutils literal notranslate"><span class="pre">-n</span></code>, such as <code class="docutils literal notranslate"><span class="pre">DP-2</span></code>. Plugin only.</p></td>
 </tr>
 </tbody>
 </table>
@@ -745,11 +781,11 @@ install needs no network.</p>
       </div>
     </a>
     <a class="right-next"
-       href="../communication-protocols.html"
+       href="transports.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Communication Protocols</p>
+        <p class="prev-next-title">Transports</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -774,6 +810,7 @@ install needs no network.</p>
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-game">The Game</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#test-suites">Test Suites</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#several-games-at-once">Several Games at Once</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#options">Options</a></li>
 </ul>
   </nav></div>
