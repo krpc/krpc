@@ -1,3 +1,225 @@
+## [v0.9.0]
+- Servers and settings
+  - Ask in the server window whether to retry or use the defaults when `settings.cfg` cannot be
+    read, such as while a sync tool holds it open, where the server failed to start (#1398)
+  - Show a failed save of the settings in the server window (#1398)
+  - **Breaking:** Return status 409 from a JSON over HTTP server for a call the game state does
+    not allow, and 404 for an object that no longer exists, where both were 500 (#1429)
+  - Keep a server in `settings.cfg` whose protocol is not available, where it became a TCP/IP
+    server (#1431)
+  - Add an API for a mod to add a transport, as a protocol the server window offers (#1433)
+  - Keep the connection prompt open when a server other than its client's stops (#1452)
+  - **Breaking:** Change the default port of an HTTP server from 50003 to 50002. A saved server
+    keeps its port (#1534)
+  - Start a new install with an HTTP server on port 50002, besides the TCP/IP and WebSockets
+    servers (#1534)
+  - **Breaking:** Replace the `logLevel` setting in `settings.cfg` with `debugLogging`, which the
+    "Debug logging" option sets
+  - Fix a server whose id in `settings.cfg` is not valid stopping the settings from loading
+  - Leave out a server with no protocol in `settings.cfg`, with a warning in the log
+  - Name a server with no name in `settings.cfg` "Server N"
+  - Use the default for a setting in `settings.cfg` that is not valid, with a warning in the log
+  - Start the servers when a game starts, a save loads or a flight reverts, and leave a server
+    stopped by hand stopped across scene changes
+  - Keep a server's start error in the server window across scene changes
+  - Accept an IPv6 address for a TCP/IP, WebSockets or HTTP server
+
+- Server windows
+  - Fix the address showing "Manual" after a server's protocol changes (#1398)
+  - Show a server whose protocol is not available, or that failed to create, to be removed (#1431)
+  - Show the error from starting a server under it, including on auto-start (#1431)
+  - Show the kRPC Problems window when the game is not KSP 1.12.5, the version kRPC is built and
+    tested for
+  - Disable only the service that throws an unexpected exception as the services load, in place
+    of disabling kRPC
+  - Remove the Problems window's "Hide" button when kRPC is disabled
+
+- Writing services
+  - Add `Category` to `KRPCException`, which sets the HTTP status code for the exception (#1429)
+  - **Breaking:** Move `ModAPI`, `ModBinder`, `MemberBinder` and the other mod integration types
+    from the `KRPC.Utils` namespace to `KRPC.Mods` (#1439)
+  - **Breaking:** Report an error for a `KRPCRequiresMod` that no availability check reads, such as
+    one on a method without `KRPCMethod` (#1459)
+  - **Breaking:** Write a procedure that takes several ticks as an `Operation`, an iterator of
+    steps the server runs, in place of throwing `YieldException` (#1468)
+  - Write a property getter that takes several ticks as an `Operation<T>` (#1468)
+  - Add `KRPCPropertySetter`, for a property setter that takes several ticks (#1468)
+  - Run the `finally` blocks of an operation when its client disconnects (#1468)
+  - **Breaking:** Return `KRPC.Service.Event` from a procedure that returns an event, in place
+    of `Event.Message`, which is removed (#1485)
+  - Add `KRPC.Service.Call`, the parameter type of a call a client passes, such as the
+    argument of `KRPC.Expression.Call` (#1485)
+  - Allow a structure to contain itself through a list, as a tree does (#1487)
+  - **Breaking:** Reject a procedure or structure field that takes or returns a type from
+    `KRPC.Service.Messages` (#1489)
+  - Add `GetterGameScene` and `SetterGameScene` to `KRPCProperty`, for an accessor available
+    in other game scenes than its property (#1496)
+  - Allow `KRPCRequiresMod` on a property accessor and on a `KRPCPropertySetter` method (#1496)
+  - **Breaking:** Refuse `KRPCNullable` on a property accessor, and an extension property whose
+    getter and setter differ in nullability (#1496)
+  - Take the reason for a property accessor's deprecation from its own `Obsolete`, in place of
+    the property's (#1496)
+
+- HTTP and WebSockets
+  - Refuse a WebSockets upgrade request whose header is over 16 KiB (#1440)
+  - Parse a WebSockets upgrade request with the HTTP server's rules (#1440)
+  - Give the reason for a refused WebSockets upgrade in the body of the response (#1440)
+  - Refuse a request whose header field name is not a token, such as one holding whitespace (#1440)
+  - Close an HTTP connection only when its `Connection` field holds the `close` token (#1440)
+  - Refuse a repeated set element, flags name or dictionary key in an HTTP call (#1440)
+  - Send `100 Continue` for an `Expect` field that lists `100-continue` among other values (#1440)
+  - Answer a WebSockets close frame with a one-byte payload with status 1002 (#1440)
+  - Refuse a WebSockets text message at its first frame, with status 1003 (#1440)
+  - Read a large WebSockets frame that arrives in many pieces without re-reading it each time (#1440)
+  - **Breaking:** Return an object from the HTTP gateway as `{"id", "class"}`, so a program reads
+    the object's id from `id` (#1459)
+
+- Refuse a connection request over 64 KiB (#1441)
+- Show "Any client" in the server window for a TCP/IP server on address 0.0.0.0 (#1441)
+- Keep accepting clients after a client resets as it connects (#1441)
+- Stop a server whose listener fails, in place of showing it running (#1441)
+- Report a local socket path in a directory the game cannot write as a server start error (#1441)
+- Run the requests a client sends just before it closes its connection (#1441)
+- Refuse to create a serial server with an invalid setting, in place of falling back to a default (#1441)
+- Build the server and services with compiler optimizations, which released builds left off (#1442)
+- Accept a service declared inside a class that is not a service (#1445)
+- Name an enumeration, in place of a class, in the error for an enumeration that names its
+  service from inside a service (#1445)
+- Refuse a parameter or return type from `KRPC.Service.Messages` that the server cannot send (#1445)
+- Refuse a tuple of more than seven items as a parameter or return type (#1445)
+- Leave out a procedure whose `KRPCDefaultValue` cannot be created, in place of failing to load
+  every service (#1445)
+- Resolve a documentation reference to a procedure that shares its name with another method,
+  in place of failing to load every service (#1445)
+- Report CDATA in the documentation of a member as an error in that member, in place of failing
+  to load every service (#1445)
+- Fail only the call that throws an exception type left out of its service, in place of the
+  whole request (#1445)
+- Fail only the call that throws after waiting for a later update, in place of the whole
+  request (#1445)
+- Leave out every copy of a class declared more than once in a service, also when one copy has
+  an invalid `KRPCProcedureId` (#1445)
+- Fix the error message of an event whose nullable boolean function evaluates to null (#1447)
+- Refuse a stream rate that is negative or not a number (#1447)
+- Fix the calls of an update running a second time after sending a response fails (#1448)
+- Stop reloading `settings.cfg` when a window is shown, hidden or moved (#1451)
+- Keep a server's saved settings when its edited settings fail to create a server, and show the
+  error under it (#1451)
+- Keep a `%` in a server setting as written, in place of reading `%2F` back as `/` (#1451)
+- Keep the info window and the client activity lights updating when the system clock goes back
+  (#1451)
+
+- Mod
+  - Fit the height of the kRPC windows to their content (#1456)
+  - Wrap error text in the kRPC windows (#1456)
+  - Show the prompts to accept or disconnect a client as kRPC windows, in front of the others (#1456)
+  - Stop the game's camera moving or zooming while the mouse is over a kRPC window (#1456)
+  - Add a border to the kRPC windows (#1456)
+  - Show the game's pause menu, settings and dialogs in front of the kRPC windows (#1456)
+  - Bring a kRPC window in front of the others when clicked (#1456)
+  - Hide the kRPC windows with the rest of the game's interface (#1456)
+  - Stop the keys typed in a kRPC text field from controlling the vessel (#1456)
+
+- Server window
+  - Open the window at the top left of the screen, below the game's clock (#1456)
+  - Reorder the servers by dragging their header rows (#1456)
+  - Show the start, edit and remove buttons of a server only while it is expanded (#1456)
+  - Rename "Start server" and "Stop server" to "Start all servers" and "Stop all servers", and
+    disable the button while there are no servers (#1456)
+  - Move the "Start all servers" button beside "Add server", below the servers (#1456)
+  - Indent the details and buttons of an expanded server (#1456)
+  - Move the advanced settings to their own window, which the "Settings" button opens (#1456)
+  - Replace the "Show info" and "Show problems" toggles with "Info" and "Problems" buttons, which
+    show or hide their windows (#1456)
+  - Edit a server's name in its edit form (#1456)
+  - Replace the button that disconnects a client with a cross, as on the window's close button (#1456)
+  - Size the fields of the edit form and the settings to their widest drop-down or number field (#1456)
+  - Add a "Cancel" button to the edit form
+  - Type a manual address in its own row
+  - Open a new server's edit form when you add it, and remove the server if you cancel the form
+  - Expand a server's row when you edit it
+  - Clear a server's errors when you edit it
+  - Keep the open edits and the errors across scene changes
+  - Show the error of a setting that is not valid under its field as you type, and disable "Save"
+    until it is fixed
+  - Accept only digits in a number setting
+  - Rename "Pause the server when the game pauses" to "Pause the server with the game"
+  - Show a connection prompt that is still open again after a scene change
+  - Close the prompt to disconnect a client once the client leaves
+  - Show errors in red
+
+- Settings window
+  - Open to the right of the server window and the other open kRPC windows (#1456)
+  - Toggle a setting with a click anywhere on its row (#1456)
+  - Rename the "Auto-start server" setting to "Auto-start servers", and "Preset" to "Performance
+    preset" (#1456)
+  - Edit the settings a performance preset sets only after choosing "Custom" (#1456)
+  - List the performance presets as "Balanced", "Calls first" and "Game first" (#1456)
+
+- Info window
+  - Open to the right of the server window and the other open kRPC windows, at the width of the
+    server window (#1456)
+  - Fix a huge read or write rate after a server is removed
+  - Show "1 MB" in place of "1024 KB"
+
+- Problems window
+  - Open wider, at the height of the problems, with a list that scrolls once it fills half the
+    screen (#1456)
+  - Move the buttons to the right (#1456)
+
+- Class inheritance
+  - Report the base of a `KRPCClass` that derives from another `KRPCClass`, in the new `base`
+    field of the `Class` message (#1459)
+  - Take the game scenes and required mods a class does not set from its base classes and services (#1459)
+  - Report an error for a member that overrides, hides or shares its name with a member of its
+    base class (#1459)
+  - Report an error for a generic `KRPCClass` (#1459)
+  - Report an error for an extension member that shares its name with a member of a base or
+    derived class (#1459)
+  - Report an error for a class whose base is in a service that derives classes from the class's
+    own service (#1459)
+
+- Server side functions
+  - Add `Expression.IsInstance`, which tests whether an object is an object of a class (#1459)
+  - Check an `Expression.Cast` of an object to a derived class when the function runs (#1459)
+  - Let a function wait for a procedure that takes several ticks, such as `WarpTo` (#1470)
+  - Add `Expression.WaitTicks` and `Expression.WaitUntil` (#1470)
+  - **Breaking:** Throw `KRPC.UnsupportedSceneException` for a call outside its game scenes, which a
+    function can now catch by name (#1508)
+
+- Protocol
+  - **Breaking:** Move to protocol version 3, which a client of an earlier version fails to
+    connect with (#1459)
+  - Send each object as an `Object` message, which names the object's own class when it is not
+    the declared class (#1459)
+
+- `KRPC.Utils.Equatable` objects of different runtime types are never equal (#1460)
+
+- Streams and events
+  - Advance a stream of a call that takes several ticks in every update, whatever the stream's
+    rate (#1468)
+
+- Report a procedure that may take more than one game update, as `MultiTick` in
+  `KRPC.Services` and in the service definitions (#1472)
+- Report the mods a procedure requires, as `RequiredMods` in `KRPC.Services` and in the
+  service definitions (#1474)
+- **Breaking:** Add `KRPC.Services`, which returns the service definitions as structures, and make
+  `KRPC.GetServices` internal (#1488)
+- Add `Event` and `ProcedureCall` to `KRPC.TypeCode` (#1488)
+- **Breaking:** Group the members of each service in the `Services` message into procedures,
+  properties and the members of each class, and give a class's base as a `Type` (#1489)
+- **Breaking:** Return the service definitions from `KRPC.GetServices` as the bytes of a
+  `Services` message, and a stream id from `KRPC.AddStream` and `KRPC.AddFunctionStream` as a
+  `uint64` (#1489)
+- **Breaking:** Remove the `STREAM` and `SERVICES` type codes (#1489)
+- **Deprecated:** Rename the `RequiresMod` attribute to `KRPCRequiresMod` (#1494)
+- Add the `KRPCNotStreamable` attribute, which marks a procedure, method or property that a
+  stream cannot call (#1495)
+- Report whether a stream can call a procedure, as `NotStreamable` in `KRPC.Services` and in the
+  service definitions (#1495)
+- Fix rate limiting of a stream whose rate was once set close to zero (#1514)
+- Fix the error for a null value in a server side function, such as a null condition, which said its type does not allow null (#1523)
+
 ## [v0.8.0]
 
 - Servers and settings

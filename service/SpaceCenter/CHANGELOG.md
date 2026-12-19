@@ -1,3 +1,74 @@
+## [v0.9.0]
+- Parts
+  - Fix `Thruster.InitialThrustPosition` and `InitialThrustDirection` throwing on a thruster
+    with no gimbal (#1436)
+  - Make `Experiment.Title` throw a clear error for an experiment with no definition, such as a
+    Breaking Ground scanning arm (#1436)
+  - Fix the velocity of a part's reference frames throwing in the editor (#1436)
+  - Update the right-click menu slider when setting `ControlSurface.AuthorityLimiter` (#1436)
+  - Run the docking port's own handler when setting `DockingPort.RotationLocked` (#1436)
+  - Fix `Fairing.Jettisoned` reading true for a ProceduralFairings fairing with its decoupler
+    option off (#1436)
+  - Throw when setting a `PartField` in flight that the part menu changes only in the editor,
+    such as a B9PartSwitch subtype (#1436)
+  - Make `Fairing.Jettison` throw for a ProceduralFairings fairing with its decoupler option off (#1449)
+
+- Vessels and crew
+  - Add `SpaceCenter.SpaceObjects`, the asteroids and comets in the game, and
+    `Vessel.SpaceObject`, with their kind, size class and comet type (#1455)
+  - Start and stop tracking an asteroid or comet, and read its signal strength and time to
+    signal loss (#1455)
+
+- Auto-pilot
+  - Show the vessel's name at the top of the auto-pilot info window, in place of its title (#1456)
+  - Collapse the sections of the info window other than the target and the attitude error, at
+    first (#1456)
+  - Restyle the info window to match the server windows (#1456)
+  - Show the game's pause menu, settings and dialogs in front of the info window (#1456)
+
+- Add the base classes `Module<T>` and `NamedModule<TNames>` for a mod's part module classes,
+  which `Part.modules` returns (#1460)
+- Add the base classes `RoboticServo` and `RoboticPositionServo` for the robotic hinges, pistons,
+  rotation servos and rotors (#1461)
+- Add the base class `DeployablePart` for antennas, landing legs, radiators, solar panels and
+  wheels (#1461)
+- **Breaking:** Report `Radiator.Deployed`, `SolarPanel.Deployed`, `Control.Radiators` and
+  `Control.SolarPanels` as false until the parts are fully deployed (#1461)
+- Add the base class `Undercarriage` for landing legs and wheels (#1461)
+- Add `Leg.Grounded` and `Leg.HasSuspension` (#1461)
+- **Deprecated:** `Leg.IsGrounded`, superseded by `Leg.Grounded` (#1461)
+- Stop the time warp of `WarpTo` when its client disconnects (#1468)
+- **Breaking:** Fail with a timeout error when a kerbal does not board, leave the vessel or let
+  go of a ladder in time, or the camera does not switch to IVA (#1468)
+- Fix `Control.Throttle` being undone by MechJeb with "Module disabling does not kill
+  throttle" enabled (#1475)
+- **Breaking:** Make `SpaceCenter.LaunchVessel`, `LaunchVesselFromVAB`, `LaunchVesselFromSPH`,
+  `Load`, `Quickload` and `RevertToLaunch` not streamable (#1495)
+- **Breaking:** Make `Editor.LoadVessel` and `Editor.LaunchVessel` not streamable (#1495)
+- Fix `Engine.Mode` and `Engine.AutoModeSwitch` returning the old value straight after they
+  are set (#1497)
+- Fix `Engine.MaxThrustAt` throwing for an air-breathing engine in the editor (#1497)
+- Fix `Part.Config` and `Module.Config` failing when there is no configuration, as they
+  return `null` (#1497)
+- Support the part classes in the editor, for settings such as a servo's target angle (#1499)
+- **Breaking:** Limit `Wheel.Grounded`, `MotorState`, `MotorOutput`, `Broken`, `Stress`,
+  `StressPercentage`, `Deflection` and `Slip` to flight (#1499)
+- **Breaking:** Limit `Part.BoiloffRate` to flight (#1499)
+- Fix `Engine.ThrustReversed` and `ToggleThrustReversal` also reversing the symmetry
+  counterparts of a KerbalActuators propeller (#1501)
+- **Breaking:** Remove `Orbit.OrbitalSpeed`, `Orbit.OrbitalSpeedAt` and `Orbit.OrbitalEnergy`.
+  Use `Orbit.Speed`, `Orbit.SpeedAt` and `Orbit.SpecificEnergy` (#1502)
+- **Breaking:** Remove `Part.AddForce` and `Part.InstantaneousForce`. Use `Debug.AddForce` and
+  `Debug.InstantaneousForce` (#1502)
+- Add `RCS.ThrustersOverride` and `Thruster.ThrustLevel`, which set the thrust of each thruster
+  of an RCS block and need the Harmony mod (#1506)
+- Add `RCS.MinThrustLevel`, the level at or below which a thruster does not fire (#1506)
+- Add `SpaceCenter.HarmonyAvailable` (#1506)
+- Stop a client removing a force that another client added (#1507)
+
+- Crew
+  - Make `CrewMember.EVA` throw at once with the reason when the game fails to spawn the kerbal
+
 ## [v0.8.0]
 
 - Auto-pilot

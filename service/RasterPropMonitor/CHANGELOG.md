@@ -1,3 +1,7 @@
+## [v0.9.0]
+- Release the button of `PressButton` and `PressPageButton` when the client disconnects during
+  the call (#1468)
+
 ## [v0.8.0]
 
 - Add the Raster Prop Monitor service, with the persistent variables that IVA props show and

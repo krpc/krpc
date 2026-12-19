@@ -1,3 +1,12 @@
+## [v0.9.0]
+- **Breaking:** Remove `MJServiceException`. An invalid mode now throws `ArgumentException`,
+  and a module or operation missing from the installed MechJeb throws the same error as any
+  other missing member (#1435)
+- Add the base class `ComputerModule` for the modules a client can enable and disable, and the
+  base classes `Operation` and `TimedOperation` for the maneuver planner's operations (#1461)
+- Add `StageStats`, the delta-v, burn time, thrust and mass of each stage from MechJeb's fuel
+  flow simulation (#1518)
+
 ## [v0.8.0]
 
 - Move the MechJeb service into kRPC from Genhis' KRPC.MechJeb 0.7.1, and update it for

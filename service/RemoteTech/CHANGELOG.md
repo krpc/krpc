@@ -1,3 +1,9 @@
+## [v0.9.0]
+- Derive `Antenna` from `SpaceCenter.Module`, and return an antenna module from
+  `SpaceCenter.Part.modules` as an `Antenna` (#1461)
+- **Breaking:** Limit `Antenna.HasConnection` and `Antenna.TargetVessel` to flight (#1501)
+- **Breaking:** Limit `Comms` to flight, the space center and the tracking station (#1501)
+
 ## [v0.7.0]
 
 - An `Antenna` whose part is destroyed, or that is no longer an antenna, and a `Comms` whose

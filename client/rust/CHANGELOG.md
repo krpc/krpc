@@ -1,4 +1,4 @@
-## [v0.9.0] - unreleased
+## [v0.9.0]
 
 - Add a Rust client, which connects over TCP/IP or a local socket (#1505)
 - Make each call with a member of a service, which blocks until its result arrives and takes an

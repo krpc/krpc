@@ -13,8 +13,3 @@
   - Throw an exception when a client removes a drawing object, window or orbit that another
     client added (#1452)
   - Remove a disconnected client's drawing objects, windows and orbits at the next frame (#1452)
-
-## server
-
-- Servers and settings
-  - Keep the connection prompt open when a server other than its client's stops (#1452)

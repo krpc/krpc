@@ -1,12 +1,3 @@
-## server
-
-- Servers and settings
-  - Keep a server in `settings.cfg` whose protocol is not available, where it became a TCP/IP
-    server (#1431)
-- Server windows
-  - Show a server whose protocol is not available, or that failed to create, to be removed (#1431)
-  - Show the error from starting a server under it, including on auto-start (#1431)
-
 ## experimental/ksa
 
 - Mod

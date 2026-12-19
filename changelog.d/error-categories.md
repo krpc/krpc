@@ -1,11 +1,3 @@
-## server
-
-- Servers and settings
-  - **Breaking:** Return status 409 from a JSON over HTTP server for a call the game state does
-    not allow, and 404 for an object that no longer exists, where both were 500 (#1429)
-- Writing services
-  - Add `Category` to `KRPCException`, which sets the HTTP status code for the exception (#1429)
-
 ## experimental/ksa
 
 - Mod
