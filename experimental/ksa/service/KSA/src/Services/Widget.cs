@@ -8,8 +8,9 @@ using KRPC.Utils;
 namespace KRPC.KSA.Services
 {
     /// <summary>
-    /// The members shared by the windows and the widgets in them.
+    /// The base class of windows and the widgets in them.
     /// </summary>
+    [KRPCClass (Service = "KSA")]
     public abstract class Widget : IGameObjectState
     {
         static int nextId;

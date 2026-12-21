@@ -8,7 +8,7 @@ namespace KRPC.KSA.Services
     /// A check box with a label. Added to a window or a row.
     /// </summary>
     [KRPCClass (Service = "KSA")]
-    public sealed class Toggle : Widget
+    public sealed class Toggle : InputWidget
     {
         string content;
         bool isChecked;
@@ -35,16 +35,6 @@ namespace KRPC.KSA.Services
             get { return isChecked; }
             set { isChecked = value; }
         }
-
-        /// <summary>
-        /// Whether the toggle has been clicked.
-        /// </summary>
-        /// <remarks>
-        /// A click sets this to <c>true</c>, and it stays <c>true</c> until set to
-        /// <c>false</c>. Setting <see cref="Checked"/> leaves it unchanged.
-        /// </remarks>
-        [KRPCProperty]
-        public bool Changed { get; set; }
 
         internal override void DrawWidget ()
         {

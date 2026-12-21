@@ -10,7 +10,7 @@ namespace KRPC.KSA.Services
     /// A dropdown list of options. Added to a window or a row.
     /// </summary>
     [KRPCClass (Service = "KSA")]
-    public sealed class Dropdown : Widget
+    public sealed class Dropdown : InputWidget
     {
         string label;
         IList<string> options;
@@ -68,16 +68,6 @@ namespace KRPC.KSA.Services
                 selectedIndex = value;
             }
         }
-
-        /// <summary>
-        /// Whether an option has been chosen from the list.
-        /// </summary>
-        /// <remarks>
-        /// A choice sets this to <c>true</c>, and it stays <c>true</c> until set to
-        /// <c>false</c>. Setting <see cref="SelectedIndex"/> leaves it unchanged.
-        /// </remarks>
-        [KRPCProperty]
-        public bool Changed { get; set; }
 
         /// <summary>
         /// The screen positions of the centers of the options while the list is open, in

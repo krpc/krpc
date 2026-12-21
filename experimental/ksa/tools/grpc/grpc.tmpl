@@ -47,6 +47,9 @@
 {% endif %}
 {{ gendoc(x.documentation) | indent }}
 
+{% if x.inherited_from %}   Inherited from {{ domain.see(x.inherited_from) }}.
+
+{% endif %}
    :{{ rpc.holder }}.{{ rpc.method }}Request:{% if not rpc.request %} Empty{% endif %}
 
 {% for name, type, p in rpc.request %}

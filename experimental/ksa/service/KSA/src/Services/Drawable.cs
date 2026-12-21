@@ -11,8 +11,9 @@ using KSA;
 namespace KRPC.KSA.Services
 {
     /// <summary>
-    /// The members shared by the drawing objects.
+    /// The base class of arcs, boxes, circles, lines, polylines, spheres and text.
     /// </summary>
+    [KRPCClass (Service = "KSA")]
     public abstract class Drawable : IGameObjectState
     {
         ReferenceFrame referenceFrame;

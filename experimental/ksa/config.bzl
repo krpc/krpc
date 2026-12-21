@@ -3,7 +3,7 @@ built and tested against. The versions of the mod are the ksa train's, in the ro
 """
 
 # The release of the kRPC client libraries the mod works with
-client_version = "0.8.0"
+client_version = "0.9.0"
 
 # The KSA build the mod is compiled and tested against
 ksa_version = "2026.12.7.6067"

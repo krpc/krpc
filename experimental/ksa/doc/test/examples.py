@@ -44,6 +44,9 @@ EXAMPLES = [
     Example("user-guide/server-side-functions/ComputedStream", "save"),
     Example("user-guide/server-side-functions/EngineThrusts", "save"),
     Example("user-guide/server-side-functions/PropellantFraction", "save"),
+    Example(
+        "user-guide/ui/Disable", "save", expect_output=(r"\[False, False, True\]",)
+    ),
     # Shows a window until its Done button is clicked
     Example("user-guide/ui/Throttle", "save", run=Loop(prints=False)),
     # The Rocket on the launch pad

@@ -101,6 +101,16 @@ such as ``Vehicle.GetNameResponse``.
      - ``UIService.Clear``
      - ``UI.ClearRequest``
 
+A class can derive from a base class, as ``Line`` derives from ``Drawable``. Its service has a
+method for each member it inherits, so ``LineService.SetVisible`` and
+``DrawableService.SetVisible`` do the same. To pass an object where its base class is expected,
+make the base class's message with the object's id:
+
+.. code-block:: python
+
+   drawable = ksa.Drawable(id=line.id)
+   drawables.SetVisible(ksa.Drawable.SetVisibleRequest(this=drawable, value=False))
+
 Types
 -----
 

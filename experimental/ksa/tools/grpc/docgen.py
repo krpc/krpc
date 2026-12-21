@@ -25,12 +25,11 @@ from krpc.types import (
 )
 from krpc.utils import snake_case
 from krpctools.definitions import (
-    Definitions,
     calls,
     load_services,
     services_by_name,
 )
-from krpctools.docgen import process_file
+from krpctools.docgen import build_services, load_ordering, process_file
 from krpctools.docgen.domain import Domain
 from krpctools.docgen.nodes import (
     Class,
@@ -44,7 +43,6 @@ from krpctools.docgen.nodes import (
     Service,
     Struct,
     StructField,
-    without_id,
 )
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -326,36 +324,11 @@ def main():
         return
 
     source, order_file, output, *definitions = sys.argv[1:]
-    with builtins.open(order_file, encoding="utf-8") as fp:
-        ordering = {value.strip(): i for i, value in enumerate(fp.readlines())}
-
-    services = list(load_services(definitions).values())
-    services_info = services_by_name(services)
-
-    sort_failed = []
-
-    def sort(member):
-        key = ordering.get(member.fullname)
-        if key is None:
-            sort_failed.append(member.fullname)
-            return 0
-        return key
-
-    definitions = Definitions(services)
-    services = {
-        name: Service(
-            name,
-            sort=sort,
-            types=definitions.types,
-            **without_id(info),
-        )
-        for name, info in services_info.items()
-    }
-    if sort_failed:
-        raise RuntimeError("Don't know how to order:\n" + "\n".join(sort_failed))
+    services_info = load_services(definitions)
+    services = build_services(list(services_info.values()), load_ordering(order_file))
 
     macros = os.path.join(os.path.dirname(os.path.abspath(__file__)), "grpc.tmpl")
-    domain = GrpcDomain(macros, services_info)
+    domain = GrpcDomain(macros, services_by_name(services_info.values()))
     content, _ = process_file(domain, services, source)
     content = re.sub(r"\n{3,}", "\n\n", content)
     os.makedirs(os.path.dirname(os.path.abspath(output)), exist_ok=True)
