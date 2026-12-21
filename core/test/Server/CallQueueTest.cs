@@ -12,11 +12,11 @@ namespace KRPC.Test.Server
     {
         sealed class TestCall : KRPC.Server.Call
         {
-            readonly bool decodes;
+            readonly System.Exception decodeException;
 
-            public TestCall (long arrived, bool decodes = true) : base (arrived)
+            public TestCall (long arrived, System.Exception decodeException = null) : base (arrived)
             {
-                this.decodes = decodes;
+                this.decodeException = decodeException;
             }
 
             public Response Response { get; private set; }
@@ -25,8 +25,8 @@ namespace KRPC.Test.Server
 
             public override Request Decode ()
             {
-                if (!decodes)
-                    throw new ArgumentException ("bad request");
+                if (decodeException != null)
+                    throw decodeException;
                 return new Request ();
             }
 
@@ -99,7 +99,7 @@ namespace KRPC.Test.Server
         public void DecodeFailureCompletesTheCall ()
         {
             var queue = new TestCallQueue ();
-            var bad = new TestCall (1, false);
+            var bad = new TestCall (1, new ArgumentException ("bad request"));
             var good = new TestCall (2);
             queue.Enqueue (bad);
             queue.Enqueue (good);
@@ -109,6 +109,17 @@ namespace KRPC.Test.Server
             StringAssert.Contains ("bad request", bad.Response.Error.Description);
             queue.Write (new Response { Id = request.Id });
             Assert.IsNotNull (good.Response);
+        }
+
+        [Test]
+        public void DecodeOfADestroyedObjectIsNotFound ()
+        {
+            var queue = new TestCallQueue ();
+            var call = new TestCall (1, new global::KRPC.Service.KRPC.ObjectDestroyedException ("destroyed"));
+            queue.Enqueue (call);
+            Assert.IsFalse (queue.DataAvailable);
+            Assert.AreEqual (ErrorCategory.NotFound, call.Response.Error.Category);
+            Assert.AreEqual ("ObjectDestroyedException", call.Response.Error.Exception);
         }
 
         [Test]

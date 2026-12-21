@@ -3,6 +3,7 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using KRPC.Service;
 using KRPC.Service.Messages;
+using ObjectDestroyedException = KRPC.Service.KRPC.ObjectDestroyedException;
 
 namespace KRPC.Server
 {
@@ -82,6 +83,9 @@ namespace KRPC.Server
                     try {
                         nextRequest = call.Decode ();
                         next = call;
+                    } catch (ObjectDestroyedException e) {
+                        // A transport can look up a call's objects as it decodes the call
+                        call.Complete (new Response { Error = Service.Services.Instance.HandleException (e) });
                     } catch (System.Exception e) {
                         call.Complete (new Response {
                             Error = new Error ("Failed to decode the request: " + e.Message, string.Empty, ErrorCategory.InvalidArgument)
