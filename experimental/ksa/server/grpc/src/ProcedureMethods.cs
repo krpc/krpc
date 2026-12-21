@@ -86,6 +86,9 @@ namespace KRPC.Grpc
             var client = server.GetClient (context.GetHttpContext ().Connection.Id, name, context.Peer);
             var call = new PendingCall (client, procedure, request);
             client.GrpcStream.Enqueue (call);
+            // The client may have connected after the server ended the others
+            if (server.Stopping)
+                call.Abort ();
             // Note: the call runs to completion in game even when the client cancels it or its
             // deadline passes, and the response is dropped
             return call.Result;

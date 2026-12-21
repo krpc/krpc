@@ -216,6 +216,24 @@ namespace KRPC.KSA.Testing
         }
 
         /// <summary>
+        /// Stop a server and start it again.
+        /// </summary>
+        /// <param name="name">The name of the server.</param>
+        /// <returns>The time the server took to stop, in seconds.</returns>
+        [KRPCProcedure]
+        public static double RestartServer (string name)
+        {
+            var core = Core.Instance;
+            var server = core.Servers.Single (x => x.Name == name);
+            var timer = System.Diagnostics.Stopwatch.StartNew ();
+            core.Stop (server);
+            var time = timer.Elapsed.TotalSeconds;
+            if (!core.Start (server))
+                throw new InvalidOperationException ("Failed to start the server");
+            return time;
+        }
+
+        /// <summary>
         /// Quit the game at the end of the frame.
         /// </summary>
         [KRPCProcedure]
