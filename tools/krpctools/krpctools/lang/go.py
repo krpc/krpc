@@ -13,7 +13,13 @@ from krpc.types import (
 )
 from krpc.utils import lower_camel_case
 
-from .language import Language, error_name, float32_literal, string_literal
+from .language import (
+    KSA_SERVICES,
+    Language,
+    error_name,
+    float32_literal,
+    string_literal,
+)
 
 # The import path of the client's module, whose root package is the runtime and holds the
 # stubs of the KRPC service
@@ -107,13 +113,14 @@ ROOT_SERVICES = frozenset(
 
 def import_path(service):
     """The import path of the Go package of a service, for a service generated without an
-    --include for it. A service of no game is at the module's root, and another is taken to be
-    a KSP service, under ksp/."""
+    --include for it. A service of no game is at the module's root. A service of kRPC for KSA
+    is under ksa/, and another is taken to be a KSP service, under ksp/."""
     if service == RUNTIME_SERVICE:
         return MODULE
     if service in ROOT_SERVICES:
         return "%s/%s" % (MODULE, package_name(service))
-    return "%s/ksp/%s" % (MODULE, package_name(service))
+    game = "ksa" if service in KSA_SERVICES else "ksp"
+    return "%s/%s/%s" % (MODULE, game, package_name(service))
 
 
 class Unsupported(Exception):
