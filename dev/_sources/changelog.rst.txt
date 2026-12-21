@@ -8,6 +8,16 @@ Changelog
 =========
 
 
+v1.0.0 - unreleased
+-------------------
+
+
+krpctools
+^^^^^^^^^
+
+* Generate Go and Rust code that uses the ``KSA`` service's types with the paths of the stubs that ship with kRPC for KSA (:issue:`1538`)
+
+
 v0.9.0
 ------
 
