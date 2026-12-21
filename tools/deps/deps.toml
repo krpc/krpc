@@ -234,6 +234,7 @@ at = [
   "doc/src/go.rst: needs Go {major_minor} or later",
   "tools/build/go/go.mod: go {version}",
   "go.work: go {version}",
+  { file = "experimental/ksa/service/KSA/stubs-go.mod", text = "go {version}", strict = false },
 ]
 
 # The deprecation check the Go conformance testee reports
@@ -286,6 +287,7 @@ version = "1.88"
 hold = "the oldest supported Rust"
 at = [
   'client/rust/Cargo.toml: rust-version = "{version}"',
+  'experimental/ksa/service/KSA/stubs-Cargo.toml: rust-version = "{version}"',
   "doc/src/rust.rst: requires Rust {version} or later",
 ]
 

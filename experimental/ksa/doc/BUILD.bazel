@@ -12,7 +12,8 @@ load("//tools/build:lua.bzl", "lua_luacheck_test")
 load("//tools/build:pkg.bzl", "stage_files")
 load("//tools/build:python.bzl", "py_pyright_test", "py_ruff_test")
 load("//tools/build:sphinx.bzl", "sphinx_build", "sphinx_linkcheck_test", "sphinx_spelling_test")
-load("//tools/doc_examples:defs.bzl", "cc_binary_multiple", "csharp_binary_multiple", "java_binary_multiple", "lua_binary_multiple")
+load("//tools/build/go:defs.bzl", "go_fmt_test")
+load("//tools/doc_examples:defs.bzl", "cc_binary_multiple", "csharp_binary_multiple", "go_binary_multiple", "java_binary_multiple", "lua_binary_multiple", "rust_binary_multiple")
 load("//tools/krpctools:docgen.bzl", "docgen")
 load(":docs.bzl", "expand_files")
 
@@ -42,11 +43,13 @@ DOC_LANGUAGES = [
     "cnano",
     "cpp",
     "csharp",
+    "go",
     "http",
     "java",
     "js",
     "lua",
     "python",
+    "rust",
 ]
 
 templates = glob(["api/**/*.tmpl"])
@@ -141,11 +144,13 @@ stage_files(
             "c.svg",
             "cpp.svg",
             "csharp.svg",
+            "go.svg",
             "http.svg",
             "java.svg",
             "javascript.svg",
             "lua.svg",
             "python.svg",
+            "rust.svg",
         ]
     ] + [":%s-api" % x for x in DOC_LANGUAGES] + [
         ":grpc-api-" + template.removesuffix(".tmpl").replace("/", "-")
@@ -208,6 +213,15 @@ cc_binary_multiple(
     deps = ["//experimental/ksa/service/KSA:cnano-library"],
 )
 
+go_binary_multiple(
+    name = "compile-scripts-go",
+    srcs = glob(["src/scripts/**/*.go"]),
+    deps = [
+        "//client/go:krpc",
+        "//experimental/ksa/service/KSA:go-library",
+    ],
+)
+
 java_binary_multiple(
     name = "compile-scripts-java",
     srcs = glob(["src/scripts/**/*.java"]),
@@ -219,6 +233,15 @@ java_binary_multiple(
         "//client/java:krpc",
         "//experimental/ksa/service/KSA:java-library",
         "@maven//:com_google_protobuf_protobuf_java",
+    ],
+)
+
+rust_binary_multiple(
+    name = "compile-scripts-rust",
+    srcs = glob(["src/scripts/**/*.rs"]),
+    deps = [
+        "//client/rust:krpc",
+        "//experimental/ksa/service/KSA:rust-library",
     ],
 )
 
@@ -240,14 +263,16 @@ filegroup(
         ":compile-scripts-cnano",
         ":compile-scripts-cpp",
         ":compile-scripts-csharp-exes",
+        ":compile-scripts-go",
         ":compile-scripts-java",
+        ":compile-scripts-rust",
     ],
 )
 
 # The example programs, which //experimental/ksa/doc/test checks are each run in game or listed
 filegroup(
     name = "scripts",
-    srcs = glob(["src/scripts/**/*.%s" % ext for ext in ("c", "cpp", "cs", "java", "js", "lua", "py")]),
+    srcs = glob(["src/scripts/**/*.%s" % ext for ext in ("c", "cpp", "cs", "go", "java", "js", "lua", "py", "rs")]),
     visibility = ["//experimental/ksa/doc/test:__pkg__"],
 )
 
@@ -317,6 +342,7 @@ test_suite(
     tests = [
         ":biome",
         ":clangformat",
+        ":gofmt",
         ":luacheck",
         ":pyright",
         ":pyright-scripts",
@@ -362,6 +388,14 @@ clang_format_test(
         exclude = ["src/scripts/tutorials/launch-with-kfs/*.c"],
     ),
     config = "//doc:src/scripts/.clang-format",
+)
+
+go_fmt_test(
+    name = "gofmt",
+    size = "small",
+    srcs = glob(["src/scripts/**/*.go"]),
+    # The 76 columns of a rendered code block
+    max_width = 76,
 )
 
 lua_luacheck_test(

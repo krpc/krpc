@@ -1,0 +1,10 @@
+[package]
+name = "krpc-ksa"
+version = "@VERSION@"
+edition = "2024"
+rust-version = "1.88"
+description = "The client stubs of kRPC for KSA"
+publish = false
+
+[dependencies]
+krpc-rust = { version = "@CLIENT_VERSION@", default-features = false }

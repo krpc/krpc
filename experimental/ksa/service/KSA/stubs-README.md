@@ -68,3 +68,34 @@ const conn = await connect();
 const vehicle = await conn.ksa.getActiveVehicle();
 console.log(await vehicle.getName());
 ```
+
+## Go
+
+The `go` folder is the module `github.com/krpc/krpc-go/ksa`. In a module that requires
+`github.com/krpc/krpc-go`, point the path at the folder, and run `go mod tidy` once your program
+imports it:
+
+```bash
+go mod edit -replace github.com/krpc/krpc-go/ksa=./stubs/go
+```
+
+```go
+import "github.com/krpc/krpc-go/ksa/ksa"
+
+vehicle, err := ksa.New(conn).ActiveVehicle(ctx)
+```
+
+## Rust
+
+The `rust` folder is the crate `krpc-ksa`, with a module per service. Add it to a Cargo project
+that uses the `krpc-rust` crate:
+
+```bash
+cargo add --path stubs/rust
+```
+
+```rust
+use krpc_ksa::ksa::Ksa;
+
+let vehicle = Ksa::new(&conn).active_vehicle()?;
+```
