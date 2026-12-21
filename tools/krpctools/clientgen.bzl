@@ -63,7 +63,7 @@ def _impl(ctx):
     if language == "js":
         # A JavaScript module imports one beside it by the path of its compiled output
         include = "./%s.js" % include.rpartition("/")[2].removesuffix(".ts")
-    return [ClientgenInfo(service = service, include = include, defs = defs)]
+    return [ClientgenInfo(service = service, include = ctx.attr.include or include, defs = defs)]
 
 clientgen = rule(
     implementation = _impl,
@@ -75,6 +75,8 @@ clientgen = rule(
         "deps": attr.label_list(providers = [ClientgenInfo]),
         "out": attr.output(mandatory = True),
         "language": attr.string(mandatory = True),
+        # The path other services include the code by, where it is not that of the output
+        "include": attr.string(),
         # The module the generated code imports the client from, where not the client's package
         "client_module": attr.string(),
         "_clientgen": attr.label(
@@ -292,7 +294,7 @@ def clientgen_js(name, service, defs, out = None, deps = [], client_module = "..
     )
 
 # buildifier: disable=function-docstring
-def clientgen_go(name, service, defs, out = None, deps = []):
+def clientgen_go(name, service, defs, out = None, deps = [], include = None):
     if out == None:
         # The KRPC service is in the runtime's package, at the module's root
         out = "service_krpc.go" if service == "KRPC" else "%s/%s.go" % (service.lower(), service.lower())
@@ -302,12 +304,13 @@ def clientgen_go(name, service, defs, out = None, deps = []):
         defs = defs,
         deps = deps,
         out = out,
+        include = include,
         language = "go",
         formatter = _FORMATTERS["go"],
     )
 
 # buildifier: disable=function-docstring
-def clientgen_rust(name, service, defs, out = None, deps = []):
+def clientgen_rust(name, service, defs, out = None, deps = [], client_module = "crate"):
     # The stubs of a test service are in the crate of the test services, which calls the
     # client by its crate name
     test = service in _test_service_names()
@@ -320,8 +323,9 @@ def clientgen_rust(name, service, defs, out = None, deps = []):
         deps = deps,
         out = out,
         language = "rust",
-        # The stubs the client ships are modules of its crate, which name it crate
-        client_module = None if test else "crate",
+        # The stubs the client ships are modules of its crate, which name it crate. Stubs
+        # outside the crate pass None, to call the client by its crate name.
+        client_module = None if test else client_module,
     )
 
 def _lower_camel_case(name):

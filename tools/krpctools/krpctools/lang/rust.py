@@ -16,6 +16,7 @@ from krpc.types import (
 from krpc.utils import snake_case, upper_snake_case, words
 
 from .language import (
+    KSA_SERVICES,
     VALUE_TYPE_NAMES,
     Language,
     error_name,
@@ -26,8 +27,7 @@ from .language import (
 # The name of the client's crate, as other crates use it
 CRATE = "krpc"
 
-# The services whose stubs ship in a crate other than the client's: the services of the
-# conformance tests, in the crate of the test services
+# The services of the conformance tests, whose stubs ship in a crate of their own
 TEST_SERVICES = {
     "TestService",
     "TestService2",
@@ -35,6 +35,14 @@ TEST_SERVICES = {
     "DeprecatedService",
 }
 TEST_CRATE = "test_services"
+
+# The services of kRPC for KSA, whose stubs ship in a crate of their own
+KSA_CRATE = "krpc_ksa"
+
+# The crate of each service whose stubs ship in a crate other than the client's
+SERVICE_CRATES = dict.fromkeys(TEST_SERVICES, TEST_CRATE) | dict.fromkeys(
+    KSA_SERVICES, KSA_CRATE
+)
 
 # The longest tuple the runtime has a codec for
 MAX_TUPLE = 6
@@ -71,8 +79,7 @@ def module_name(service):
 
 def crate_path(service):
     """The path of the module of a service, from a crate that uses the client"""
-    crate = TEST_CRATE if service in TEST_SERVICES else CRATE
-    return "%s::%s" % (crate, module_name(service))
+    return "%s::%s" % (SERVICE_CRATES.get(service, CRATE), module_name(service))
 
 
 class Unsupported(Exception):
@@ -230,11 +237,14 @@ class RustLanguage(Language):
             return name
         if self.external:
             return "%s::%s" % (crate_path(service), name)
-        if service in TEST_SERVICES:
-            # The test services are modules of one crate
-            if self.service in TEST_SERVICES:
+        crate = SERVICE_CRATES.get(service)
+        if crate is not None:
+            # The services of one crate are its modules
+            if self.service and SERVICE_CRATES.get(self.service) == crate:
                 return "crate::%s::%s" % (module_name(service), name)
-            raise Unsupported()
+            if crate == TEST_CRATE:
+                raise Unsupported()
+            return "%s::%s" % (crate_path(service), name)
         return "%s::%s::%s" % (self.root, module_name(service), name)
 
     # Types

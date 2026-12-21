@@ -2,13 +2,14 @@ load("@aspect_rules_ts//ts:defs.bzl", "ts_project")
 load("@bazel_skylib//rules:copy_file.bzl", "copy_file")
 load("@bazel_skylib//rules:write_file.bzl", "write_file")
 load("@rules_cc//cc:defs.bzl", "cc_library")
+load("@rules_go//go:def.bzl", "go_library")
 load("@rules_java//java:defs.bzl", "java_library")
 load("@rules_pkg//pkg:mappings.bzl", "pkg_files", "strip_prefix")
 load("//:config.bzl", "author", "versions")
 load("//tools/build:assembly_info.bzl", "csharp_assembly_info")
 load("//tools/build:csharp.bzl", "csharp_library")
 load("//tools/build:python.bzl", "py_pyright_test", "py_ruff_test")
-load("//tools/krpctools:clientgen.bzl", "clientgen_cnano", "clientgen_cpp", "clientgen_csharp", "clientgen_java", "clientgen_js")
+load("//tools/krpctools:clientgen.bzl", "clientgen_cnano", "clientgen_cpp", "clientgen_csharp", "clientgen_go", "clientgen_java", "clientgen_js")
 load("//tools/ServiceDefinitions:build.bzl", "service_definitions")
 
 package(default_visibility = ["//experimental/ksa:__subpackages__"])
@@ -147,6 +148,15 @@ filegroup(
     output_group = "types",
 )
 
+# The Rust stubs are in the crate //experimental/ksa/service/KSA:rust-library
+clientgen_go(
+    name = "KFS-go",
+    out = "go/kfs/kfs.go",
+    defs = ":KFS-definitions",
+    service = "KFS",
+    deps = ["//experimental/ksa/service/KSA:KSA-go"],
+)
+
 # Imports KSA.proto for the KSA classes its procedures take
 genrule(
     name = "KFS-proto",
@@ -163,6 +173,7 @@ pkg_files(
         ":KFS-cpp",
         ":KFS-csharp",
         ":KFS-definitions",
+        ":KFS-go",
         ":KFS-java",
         ":KFS-js",
         ":KFS-js-types",
@@ -223,6 +234,16 @@ java_library(
         "//experimental/ksa/service/KSA:java-library",
         "@maven//:com_google_protobuf_protobuf_java",
         "@maven//:org_javatuples_javatuples",
+    ],
+)
+
+go_library(
+    name = "go-library",
+    srcs = [":KFS-go"],
+    importpath = "github.com/krpc/krpc-go/ksa/kfs",
+    deps = [
+        "//client/go:krpc",
+        "//experimental/ksa/service/KSA:go-library",
     ],
 )
 

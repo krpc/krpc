@@ -2,15 +2,17 @@ load("@aspect_rules_ts//ts:defs.bzl", "ts_project")
 load("@bazel_skylib//rules:expand_template.bzl", "expand_template")
 load("@bazel_skylib//rules:write_file.bzl", "write_file")
 load("@rules_cc//cc:defs.bzl", "cc_library")
+load("@rules_go//go:def.bzl", "go_library")
 load("@rules_java//java:defs.bzl", "java_library")
 load("@rules_pkg//pkg:mappings.bzl", "pkg_files", "strip_prefix")
 load("@rules_pkg//pkg:zip.bzl", "pkg_zip")
-load("//:config.bzl", "author", "versions")
+load("//:config.bzl", "author", "readable_version", "versions")
+load("//client/rust:services.bzl", "rust_stubs_crate")
 load("//experimental/ksa:config.bzl", "client_version")
 load("//tools/build:assembly_info.bzl", "csharp_assembly_info")
 load("//tools/build:csharp.bzl", "csharp_library")
 load("//tools/build:python.bzl", "py_pyright_test", "py_ruff_test")
-load("//tools/krpctools:clientgen.bzl", "clientgen_cnano", "clientgen_cpp", "clientgen_csharp", "clientgen_java", "clientgen_js")
+load("//tools/krpctools:clientgen.bzl", "clientgen_cnano", "clientgen_cpp", "clientgen_csharp", "clientgen_go", "clientgen_java", "clientgen_js", "clientgen_rust")
 load("//tools/ServiceDefinitions:build.bzl", "service_definitions")
 
 package(default_visibility = ["//experimental/ksa:__subpackages__"])
@@ -150,6 +152,52 @@ clientgen_java(
     service = "KSA",
 )
 
+# The Go stubs, a module with a package per service. Its path is under the client's, as the
+# game's services of the client are.
+clientgen_go(
+    name = "KSA-go",
+    out = "go/ksa/ksa.go",
+    include = "github.com/krpc/krpc-go/ksa/ksa",
+    defs = ":KSA-definitions",
+    service = "KSA",
+)
+
+expand_template(
+    name = "go-mod",
+    out = "go/go.mod",
+    substitutions = {"@CLIENT_VERSION@": client_version},
+    template = "stubs-go.mod",
+)
+
+# The Rust stubs, a crate with a module per service. The KFS module is generated here, as the
+# modules of a crate are in one folder.
+clientgen_rust(
+    name = "KSA-rust",
+    out = "rust/src/ksa.rs",
+    client_module = None,
+    defs = ":KSA-definitions",
+    service = "KSA",
+)
+
+clientgen_rust(
+    name = "KFS-rust",
+    out = "rust/src/kfs.rs",
+    client_module = None,
+    defs = "//experimental/ksa/service/KFS:KFS-definitions",
+    service = "KFS",
+    deps = [":KSA-rust"],
+)
+
+expand_template(
+    name = "rust-manifest",
+    out = "rust/Cargo.toml",
+    substitutions = {
+        "@CLIENT_VERSION@": client_version,
+        "@VERSION@": readable_version(versions["ksa"]),
+    },
+    template = "stubs-Cargo.toml",
+)
+
 genrule(
     name = "KSA-proto",
     srcs = [":KSA-definitions"],
@@ -176,15 +224,21 @@ expand_template(
 pkg_files(
     name = "stub-files",
     srcs = [
+        ":KFS-rust",
         ":KSA-cnano",
         ":KSA-cpp",
         ":KSA-csharp",
         ":KSA-definitions",
+        ":KSA-go",
         ":KSA-java",
         ":KSA-js",
         ":KSA-js-types",
         ":KSA-proto",
+        ":KSA-rust",
         ":StdLib-proto",
+        ":go-mod",
+        ":rust-library-lib",
+        ":rust-manifest",
     ],
     strip_prefix = strip_prefix.from_pkg(),
 )
@@ -258,6 +312,29 @@ java_library(
         "@maven//:com_google_protobuf_protobuf_java",
         "@maven//:org_javatuples_javatuples",
     ],
+)
+
+go_library(
+    name = "go-library",
+    srcs = [":KSA-go"],
+    importpath = "github.com/krpc/krpc-go/ksa/ksa",
+    deps = [
+        "//client/go:krpc",
+        "//client/go:stdlib",
+    ],
+)
+
+rust_stubs_crate(
+    name = "rust-library",
+    crate_name = "krpc_ksa",
+    dir = "rust/src",
+    doc = "The client stubs of kRPC for KSA, a module per service",
+    modules = {
+        "KFS": ":KFS-rust",
+        "KSA": ":KSA-rust",
+    },
+    rustc_flags = ["-Dwarnings"],
+    deps = ["//client/rust:krpc"],
 )
 
 test_suite(

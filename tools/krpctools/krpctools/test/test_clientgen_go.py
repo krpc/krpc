@@ -25,13 +25,14 @@ class TestClientGenGo(ClientGenTestCase, unittest.TestCase):
     def test_include_names_a_package(self):
         fields = [
             fx.field(name, fx.struct_type(name, "Thing"))
-            for name in ("Other", "Path", "SpaceCenter")
+            for name in ("Other", "Path", "SpaceCenter", "KSA")
         ]
         defs = [
             fx.service("Main", 1, structs=[fx.struct("Thing", 1, fields)]),
             fx.service("Other", 2, structs=[fx.struct("Thing", 1)]),
             fx.service("Path", 3, structs=[fx.struct("Thing", 1)]),
             fx.service("SpaceCenter", 4, structs=[fx.struct("Thing", 1)]),
+            fx.service("KSA", 5, structs=[fx.struct("Thing", 1)]),
         ]
         includes = {"Other": "example.com/mymod/other", "Path": "path/path.go"}
         actual = self.generate("Main", defs, includes)
@@ -39,6 +40,8 @@ class TestClientGenGo(ClientGenTestCase, unittest.TestCase):
         self.assertIn('\t"github.com/krpc/krpc-go/path"\n', actual)
         # A KSP service with no include takes the package it ships in
         self.assertIn('\t"github.com/krpc/krpc-go/ksp/spacecenter"\n', actual)
+        # The stubs of kRPC for KSA ship as a module of their own, under ksa
+        self.assertIn('\t"github.com/krpc/krpc-go/ksa/ksa"\n', actual)
 
     def test_member_hiding_an_object_method(self):
         # An instance member named as a method of krpc.Object would hide it, and one named as

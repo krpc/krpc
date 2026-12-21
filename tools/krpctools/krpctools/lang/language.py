@@ -21,6 +21,9 @@ from krpc.limits import (
 from krpc.schema.KRPC_pb2 import Type
 from krpc.types import STREAM_REMOVED, ValueType
 
+# The services of kRPC for KSA, whose stubs ship with the mod and not in the clients
+KSA_SERVICES = frozenset(["KSA", "KFS"])
+
 # The finite extremes of the floating point types, by protobuf type code. They are named
 # "lowest" rather than "min" because C++ numeric_limits<T>::min() is the smallest positive
 # normal for a float, so "min" would name two different things across the two families.

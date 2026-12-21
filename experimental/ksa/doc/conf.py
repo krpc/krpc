@@ -20,6 +20,8 @@ extensions = [
     "sphinx_lua_ls",
     "sphinx_csharp",
     "sphinx_java",
+    "sphinx_go",
+    "sphinx_rs",
     "grpcdomain",
     "sphinxcontrib.httpdomain",
 ]
@@ -113,6 +115,7 @@ nitpick_ignore = [
     ("cpp:identifier", "StdLib::ColorRGB"),
     ("cs:type", "IConnection"),
     ("cs:type", "StdLib.ColorRGB"),
+    ("go:type", "stdlib.ColorRGB"),
     ("java:type", "Connection"),
     ("java:type", "StdLib"),
     ("java:type", "StdLib.ColorRGB"),

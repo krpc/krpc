@@ -15,6 +15,8 @@ installing and using it with the ``KSA`` service, and a reference for the proced
    java
    js
    lua
+   go
+   rust
    http
 
 .. toctree::
@@ -29,8 +31,8 @@ Service Stubs
 -------------
 
 Python and Lua build the services when they connect. JavaScript builds them too, and takes
-their types and values from its stubs. The C#, C++, C-nano and Java clients compile against
-their stubs. The stubs are in the ``stubs`` folder of the release archive. The folder also holds
+their types and values from its stubs. The C#, C++, C-nano, Java, Go and Rust clients compile
+against their stubs. The stubs are in the ``stubs`` folder of the release archive. The folder also holds
 ``KRPC.KSA.json`` and ``KRPC.KSA.KFS.json``, the service definitions, from which
 ``krpc-clientgen`` in the ``krpctools`` package generates stubs for another client version.
 
