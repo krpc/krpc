@@ -217,6 +217,26 @@ namespace KRPC.KSA.Services
         }
 
         /// <summary>
+        /// How the engine feeds propellant to its combustion chamber.
+        /// </summary>
+        [KRPCProperty]
+        public EngineCycle Cycle {
+            get {
+                _ = Part.InternalPart;
+                if (engine.Rockets.Length == 0)
+                    return EngineCycle.NotModeled;
+                switch (engine.Rockets[0].Cycle) {
+                case global::KSA.EngineCycle.PressureFed:
+                    return EngineCycle.PressureFed;
+                case global::KSA.EngineCycle.GasGenerator:
+                    return EngineCycle.GasGenerator;
+                default:
+                    return EngineCycle.NotModeled;
+                }
+            }
+        }
+
+        /// <summary>
         /// The mass of the propellant grain of a solid rocket motor, in kilograms.
         /// </summary>
         /// <remarks>
@@ -231,7 +251,7 @@ namespace KRPC.KSA.Services
                 var moles = Part.InternalVehicle.Parts.Moles.States;
                 float mass = 0;
                 foreach (var rocket in engine.Rockets.OfType<SolidRocket> ())
-                    mass += rocket.Motor.ComputeGrainMass (moles);
+                    mass += rocket.Core.ComputeGrainMass (moles);
                 return mass;
             }
         }
@@ -248,8 +268,12 @@ namespace KRPC.KSA.Services
                     return 0;
                 float pressure = 0;
                 foreach (var rocket in engine.Rockets) {
-                    foreach (var core in rocket.Cores)
+                    foreach (var core in rocket.Cores) {
+                        // The gas generator drives the turbopumps, and is not a combustion chamber
+                        if (core is GasGeneratorCore)
+                            continue;
                         pressure = Math.Max (pressure, states.GetState (core).Conditions.Core.Pressure);
+                    }
                 }
                 return pressure;
             }

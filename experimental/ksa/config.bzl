@@ -6,7 +6,7 @@ built and tested against. The versions of the mod are the ksa train's, in the ro
 client_version = "0.8.0"
 
 # The KSA build the mod is compiled and tested against
-ksa_version = "2026.11.16.5901"
+ksa_version = "2026.12.7.6067"
 
 # The StarMap release, and the sha256 of its zip
 starmap_version = "0.5.4"

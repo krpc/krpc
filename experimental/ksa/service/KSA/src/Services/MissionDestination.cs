@@ -15,7 +15,7 @@ namespace KRPC.KSA.Services
         /// </summary>
         None,
         /// <summary>
-        /// A low orbit around the home body.
+        /// A low orbit around the body the mission starts from.
         /// </summary>
         LowOrbit,
         /// <summary>

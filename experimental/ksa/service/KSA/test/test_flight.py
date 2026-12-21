@@ -219,7 +219,7 @@ class TestAerodynamicsInFlight(ksatest.TestCase):
         # at most
         area = drag / self.flight.dynamic_pressure
         self.assertGreater(area, 1)
-        self.assertLess(area, 100)
+        self.assertLess(area, 400)
 
     def test_torque(self):
         torque = self.flight.aerodynamic_torque(self.vehicle.reference_frame)

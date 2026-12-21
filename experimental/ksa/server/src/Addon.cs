@@ -1,9 +1,7 @@
 using System;
-using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
-using System.Reflection.Emit;
 using System.Runtime.InteropServices;
 using System.Runtime.Loader;
 using Brutal.ImGuiApi;
@@ -90,6 +88,7 @@ namespace KRPC.KSA
                 return;
             core = mod.Core;
             core.Prompts.View = new PromptPopup.View ();
+            core.OnClientDisconnected += (s, e) => Utils.ClientControl.Release (e.Client);
 
             CallContext.GameScene = GameScene.None;
             CallContext.IsPaused = Universe.IsPaused;
@@ -112,7 +111,11 @@ namespace KRPC.KSA
                 harmony.Patch (Required (typeof (Universe), nameof (Universe.DeserializeSave)),
                     postfix: Hook (nameof (AfterSaveLoaded))));
 
-            TryPatch ("the tank transfer window checks", new [] { "KSA.Tank.TransferMode" }, PatchTankTransfers);
+            // Without signal, the game shuts a probe's engines and auto-pilot down each update.
+            // Clients control a vehicle regardless of its signal
+            TryPatch ("Vehicle.HoldWithoutSignal", "clients lose control of a vehicle without signal", () =>
+                harmony.Patch (Required (typeof (Vehicle), "HoldWithoutSignal"),
+                    prefix: Hook (nameof (BeforeHoldWithoutSignal))));
 
             // The game resets its gizmos at the start of each frame, and renders them after
             // its pre-render step. Text is drawn over the overlay, which needs no patch
@@ -282,44 +285,6 @@ namespace KRPC.KSA
             return new HarmonyMethod (typeof (Addon).GetMethod (name, BindingFlags.NonPublic | BindingFlags.Static));
         }
 
-        /// <summary>
-        /// The game runs a tank transfer only while the part window is open, and resets the
-        /// transfer mode otherwise. We patch its window checks so that the modes clients set
-        /// pass them.
-        /// </summary>
-        /// <remarks>
-        /// A method patched before a failure keeps its patch, which only widens a check for
-        /// tanks whose mode a client set.
-        /// </remarks>
-        void PatchTankTransfers ()
-        {
-            var transpiler = Hook (nameof (TankWindowCheckTranspiler));
-            foreach (var name in new [] { "UpdateTransfers", "IsTransferBlockedOnPower", "IsTransferBlockedOnDisabledDonor" }) {
-                windowChecksReplaced = 0;
-                harmony.Patch (Required (typeof (global::KSA.Tank), name), transpiler: transpiler);
-                if (windowChecksReplaced == 0)
-                    throw new InvalidOperationException ("Tank." + name + " has no part window check");
-            }
-            Utils.TankTransfers.Patched = true;
-        }
-
-        static int windowChecksReplaced;
-
-        static IEnumerable<CodeInstruction> TankWindowCheckTranspiler (IEnumerable<CodeInstruction> instructions)
-        {
-            var windowOpen = AccessTools.PropertyGetter (typeof (global::KSA.Part), nameof (global::KSA.Part.IsPartWindowOpen));
-            var check = typeof (Utils.TankTransfers).GetMethod (nameof (Utils.TankTransfers.IsPartWindowOpen));
-            var result = new List<CodeInstruction> (instructions);
-            foreach (var instruction in result) {
-                if (instruction.Calls (windowOpen)) {
-                    instruction.opcode = OpCodes.Call;
-                    instruction.operand = check;
-                    windowChecksReplaced++;
-                }
-            }
-            return result;
-        }
-
         // The hooks below run inside game methods, so each catches its exceptions. An
         // exception escaping a hook would fail the game's method
 
@@ -330,6 +295,16 @@ namespace KRPC.KSA
                 instance.core?.GameLoaded ();
             } catch (Exception e) {
                 Logger.WriteLine ("Save load hook failed: " + e, Logger.Severity.Error);
+            }
+        }
+
+        static bool BeforeHoldWithoutSignal (Vehicle __instance)
+        {
+            try {
+                return !Utils.ClientControl.IsSet (__instance);
+            } catch (Exception e) {
+                Logger.WriteLine ("Signal hold hook failed: " + e, Logger.Severity.Error);
+                return true;
             }
         }
 

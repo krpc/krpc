@@ -349,12 +349,37 @@ namespace KRPC.KSA.Services
         }
 
         /// <summary>
-        /// Whether the vehicle can be flown. A vehicle needs a control module, and a crewed
-        /// vehicle with every kitten incapacitated also needs a probe core.
+        /// Whether the player can fly the vehicle. A vehicle needs a control module, and a
+        /// crewed vehicle with every kitten incapacitated also needs a probe core.
         /// </summary>
+        /// <remarks>
+        /// A probe also needs a signal while the game requires one. A client controls a vehicle
+        /// without signal until it disconnects. See <see cref="ControlState"/>.
+        /// </remarks>
         [KRPCProperty]
         public bool Controllable {
             get { return InternalVehicle.IsControllable; }
+        }
+
+        /// <summary>
+        /// How much of the vehicle the player controls.
+        /// </summary>
+        /// <remarks>
+        /// A probe without signal loses control while <see cref="KSA.SignalRequired"/> is true,
+        /// down to <see cref="KSA.SignalLossControl"/>. Clients control a vehicle whatever its
+        /// authority.
+        /// </remarks>
+        [KRPCProperty]
+        public ControlAuthority ControlAuthority {
+            get { return (ControlAuthority)InternalVehicle.Authority; }
+        }
+
+        /// <summary>
+        /// The vehicle's signal to a ground station.
+        /// </summary>
+        [KRPCProperty]
+        public Comms Comms {
+            get { return new Comms (InternalVehicle); }
         }
 
         /// <summary>
@@ -362,7 +387,7 @@ namespace KRPC.KSA.Services
         /// </summary>
         [KRPCProperty (Nullable = true)]
         public Mission Mission {
-            get { return InternalVehicle.Parts.Mission == null ? null : new Mission (this); }
+            get { return InternalVehicle.Parts.VehicleMission == null ? null : new Mission (this); }
         }
 
         /// <summary>
@@ -429,6 +454,9 @@ namespace KRPC.KSA.Services
                     return ControlState.ProbeCoreStormStandby;
                 case VehicleControl.ProbeCoreRebooting:
                     return ControlState.ProbeCoreRebooting;
+                // A control module that works, held by the signal rule
+                case VehicleControl.Controllable:
+                    return ControlState.NoSignal;
                 default:
                     return ControlState.Controllable;
                 }
@@ -504,6 +532,41 @@ namespace KRPC.KSA.Services
         }
 
         /// <summary>
+        /// The destinations the vehicle is at, the most specific first.
+        /// </summary>
+        /// <remarks>
+        /// The game checks a vehicle's destinations every few seconds.
+        /// </remarks>
+        [KRPCProperty]
+        public IList<Destination> Destinations {
+            get {
+                var system = Universe.CurrentSystem;
+                var ids = new List<string> ();
+                system?.Arrivals.GetArrived (InternalVehicle, ids);
+                var destinations = new List<global::KSA.Destination> ();
+                DestinationHistory.HereNow (ids, destinations);
+                return destinations.Select (destination => new Destination (destination.Id)).ToList ();
+            }
+        }
+
+        /// <summary>
+        /// The destinations the vehicle visited first, the latest first.
+        /// </summary>
+        [KRPCProperty]
+        public IList<Destination> Firsts {
+            get { return Destination.FirstsOf (InternalVehicle.Id); }
+        }
+
+        /// <summary>
+        /// The transfer of propellant between the vehicle's tanks, or of charge between its
+        /// batteries.
+        /// </summary>
+        [KRPCProperty]
+        public ResourceTransfer ResourceTransfer {
+            get { return new ResourceTransfer (InternalVehicle); }
+        }
+
+        /// <summary>
         /// The vehicle's fuel links.
         /// </summary>
         [KRPCProperty]
@@ -533,6 +596,14 @@ namespace KRPC.KSA.Services
         [KRPCProperty]
         public IList<Generator> Generators {
             get { return Parts.SelectMany (part => part.Generators).ToList (); }
+        }
+
+        /// <summary>
+        /// The vehicle's antennas.
+        /// </summary>
+        [KRPCProperty]
+        public IList<Antenna> Antennas {
+            get { return Parts.SelectMany (part => part.Antennas).ToList (); }
         }
 
         /// <summary>

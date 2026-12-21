@@ -190,6 +190,33 @@ namespace KRPC.KSA.Services
         }
 
         /// <summary>
+        /// Whether the burn was planned or last changed while the vehicle had a signal. The
+        /// game flies an uploaded burn without signal.
+        /// </summary>
+        /// <remarks>
+        /// A burn a client adds or changes keeps this setting.
+        /// </remarks>
+        [KRPCProperty]
+        public bool Uploaded {
+            get { return InternalBurn.Uploaded; }
+        }
+
+        /// <summary>
+        /// The mission step the burn flies, or <c>null</c> if the mission planner did not
+        /// create it or the plan no longer has the step. See <see cref="Mission.CreateBurns"/>.
+        /// </summary>
+        [KRPCProperty (Nullable = true)]
+        public MissionStep MissionStep {
+            get {
+                var step = InternalBurn.VehicleMissionStep;
+                var plan = vehicle.Parts.VehicleMission;
+                if (!step.HasValue || plan == null || step.Value >= plan.Steps.Count)
+                    return null;
+                return new MissionStep (new Mission (new Vehicle (vehicle)), step.Value);
+            }
+        }
+
+        /// <summary>
         /// The universal time at which to start the burn, in seconds. Not a number for a burn
         /// other than the next one, and until the flight computer has timed it.
         /// </summary>

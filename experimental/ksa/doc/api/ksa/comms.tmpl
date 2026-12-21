@@ -1,0 +1,13 @@
+.. default-domain:: {{ domain.sphinxname }}
+.. highlight:: {{ domain.highlight }}
+{{ domain.currentmodule('KSA') }}
+{% import domain.macros as macros with context %}
+
+Comms
+=====
+
+{{ macros.class(services['KSA'].classes['Comms']) }}
+{{ macros.enumeration(services['KSA'].enumerations['SignalStatus']) }}
+{{ macros.class(services['KSA'].classes['CommsLink']) }}
+{{ macros.class(services['KSA'].classes['Antenna']) }}
+{{ macros.enumeration(services['KSA'].enumerations['SignalLossControl']) }}

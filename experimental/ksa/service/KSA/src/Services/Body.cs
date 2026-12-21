@@ -414,7 +414,7 @@ namespace KRPC.KSA.Services
         /// </summary>
         [KRPCProperty]
         public IList<Body> Satellites {
-            get { return InternalBody.Children.OfType<IParentBody> ().Select (body => new Body (body)).ToList (); }
+            get { return InternalBody.Children.AsSpan ().ToArray ().OfType<IParentBody> ().Select (body => new Body (body)).ToList (); }
         }
 
         /// <summary>
@@ -427,6 +427,19 @@ namespace KRPC.KSA.Services
                     return new List<string> ();
                 return celestial.BodyTemplate.Locations.OfType<LandmarkReference> ()
                     .Where (landmark => landmark.IsLaunchPad).Select (landmark => landmark.Key).ToList ();
+            }
+        }
+
+        /// <summary>
+        /// The names of the ground stations on the body.
+        /// </summary>
+        [KRPCProperty]
+        public IList<string> GroundStations {
+            get {
+                if (InternalBody is not Celestial celestial)
+                    return new List<string> ();
+                return celestial.BodyTemplate.Locations.Where (location => location.GroundStation != null)
+                    .Select (location => location.Key).ToList ();
             }
         }
 
@@ -556,8 +569,8 @@ namespace KRPC.KSA.Services
             var biomes = celestial.BodyTemplate.BiomesReference;
             if (biomes == null)
                 return null;
-            var ids = celestial.SampleBiomeIdMap (directionCcf);
-            var weights = celestial.SampleBiomeControlMap (directionCcf);
+            var ids = celestial.Terrain.SampleBiomeIdMap (directionCcf);
+            var weights = celestial.Terrain.SampleBiomeControlMap (directionCcf);
             var id = ids.R;
             var weight = weights.R;
             if (weights.G > weight) {

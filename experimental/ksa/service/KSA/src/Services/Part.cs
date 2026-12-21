@@ -365,6 +365,14 @@ namespace KRPC.KSA.Services
         }
 
         /// <summary>
+        /// The part's antennas.
+        /// </summary>
+        [KRPCProperty]
+        public IList<Antenna> Antennas {
+            get { return InternalPart.SubtreeModules.Get<global::KSA.Antenna> ().ToArray ().Select (module => new Antenna (this, module)).ToList (); }
+        }
+
+        /// <summary>
         /// The part's power consumers.
         /// </summary>
         [KRPCProperty]

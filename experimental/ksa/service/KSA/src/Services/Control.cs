@@ -192,7 +192,7 @@ namespace KRPC.KSA.Services
         }
 
         /// <summary>
-        /// The number of the most recently activated sequence.
+        /// The number of the most recently activated sequence, or 0 if none has been.
         /// </summary>
         [KRPCProperty]
         public int ActiveSequence {
@@ -251,6 +251,7 @@ namespace KRPC.KSA.Services
             var inputs = (ManualControlInputs)manualControlInputs.GetValue (v);
             setter (ref inputs);
             manualControlInputs.SetValue (v, inputs);
+            ClientControl.Set (v);
         }
     }
 }

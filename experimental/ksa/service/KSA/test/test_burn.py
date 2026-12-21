@@ -24,6 +24,8 @@ class TestBurn(ksatest.TestCase):
         self.assertEqual((50, 0, 0), (burn.prograde, burn.normal, burn.radial))
         self.assertAlmostEqual(50, burn.delta_v)
         self.assertAlmostEqual(50, burn.remaining_delta_v, delta=1e-3)
+        self.assertTrue(burn.uploaded)
+        self.assertIsNone(burn.mission_step)
         # The burn is centered on its time
         self.assertGreater(burn.burn_time, 0)
         self.assertAlmostEqual(

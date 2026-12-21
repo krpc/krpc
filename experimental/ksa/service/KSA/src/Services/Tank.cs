@@ -1,5 +1,4 @@
 using System;
-using KRPC.KSA.Utils;
 using KRPC.Service.Attributes;
 using KRPC.Utils;
 
@@ -51,7 +50,7 @@ namespace KRPC.KSA.Services
         [KRPCProperty]
         public Part Part { get; }
 
-        global::KSA.Tank InternalTank {
+        internal global::KSA.Tank InternalTank {
             get {
                 _ = Part.InternalPart;
                 return tank;
@@ -96,21 +95,37 @@ namespace KRPC.KSA.Services
         /// </summary>
         /// <remarks>
         /// Propellant flows from tanks transferring out to tanks of the same vehicle transferring
-        /// in, and the transfer draws battery power. Setting a transfer throws an exception if
-        /// the running version of KSA does not support it.
+        /// in, and the transfer draws battery power. Setting a direction starts the vehicle's
+        /// transfer, as the part window's buttons do. See <see cref="Vehicle.ResourceTransfer"/>.
         /// </remarks>
         [KRPCProperty]
         public TankTransferMode TransferMode {
-            get { return (TankTransferMode)InternalTank.TransferMode; }
+            get {
+                switch (Transfer.SideOf (InternalTank)) {
+                case global::KSA.TransferSide.From:
+                    return TankTransferMode.Out;
+                case global::KSA.TransferSide.To:
+                    return TankTransferMode.In;
+                default:
+                    return TankTransferMode.None;
+                }
+            }
             set {
                 if (!Enum.IsDefined (value))
                     throw new ArgumentOutOfRangeException (nameof (value));
-                if (value != TankTransferMode.None && !TankTransfers.Patched)
-                    throw new InvalidOperationException ("Tank transfers are not supported by this version of KSA");
-                var mode = (global::KSA.TankTransferMode)value;
-                InternalTank.TransferMode = mode;
-                TankTransfers.Hold (tank, mode);
+                var transfer = Transfer;
+                if (value == TankTransferMode.None) {
+                    transfer.Apply (global::KSA.TransferEdit.Remove, InternalTank, global::KSA.TransferSide.From, null, null);
+                    return;
+                }
+                var side = value == TankTransferMode.Out ? global::KSA.TransferSide.From : global::KSA.TransferSide.To;
+                transfer.Apply (global::KSA.TransferEdit.Add, InternalTank, side, null, null);
+                transfer.Apply (global::KSA.TransferEdit.Start, null, side, null, null);
             }
+        }
+
+        global::KSA.ResourceTransfer Transfer {
+            get { return Part.InternalPart.Tree.Transfer; }
         }
     }
 }

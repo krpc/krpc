@@ -121,7 +121,7 @@ namespace KRPC.KSA.Services
         public int PlannedKittens (MissionLeg leg)
         {
             var internalZone = InternalZone;
-            return CrewPlan.GetKittens (internalZone, (global::KSA.MissionLeg)leg, internalZone.CountKittens ());
+            return CrewPlan.GetKittens (internalZone, (VehicleMissionLeg)leg, internalZone.CountKittens ());
         }
 
         /// <summary>

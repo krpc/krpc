@@ -11,6 +11,9 @@ class TestSequence(ksatest.TestCase):
         super().setUpClass()
         cls.load_save()
         cls.vehicle = cls.ksa.active_vehicle
+        # The vehicle starts with no sequence activated
+        if cls.vehicle.control.active_sequence == 0:
+            cls.vehicle.control.activate_next_sequence()
         cls.sequences = cls.vehicle.sequences
 
     def active_sequence(self):

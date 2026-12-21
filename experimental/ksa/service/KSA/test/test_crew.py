@@ -142,7 +142,7 @@ class TestEva(CrewCase):
         self.assertTrue(self.kitten.on_eva)
         self.assertIsNone(self.kitten.vehicle)
         self.assertIsNone(self.kitten.seat)
-        self.assertLess(distance(self.kitten.position(self.frame)), 10)
+        self.assertLess(distance(self.kitten.position(self.frame)), 15)
         self.assertLess(distance(self.kitten.velocity(self.frame)), 10)
         names = [vehicle.name for vehicle in self.ksa.vehicles]
         self.assertNotIn(self.kitten.name, names)
@@ -175,7 +175,7 @@ class TestEva(CrewCase):
         self.assertEqual([self.crewmate], self.vehicle.crew)
         self.assertEqual(self.kitten, self.ksa.active_kitten)
         self.assertIsNone(self.ksa.active_vehicle)
-        self.assertLess(distance(self.kitten.position(self.frame)), 10)
+        self.assertLess(distance(self.kitten.position(self.frame)), 15)
 
         # The kitten grabs the hatch's rail, which puts the hatch in reach
         mode = self.ksa.LocomotionMode

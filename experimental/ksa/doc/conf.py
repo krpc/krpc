@@ -90,6 +90,7 @@ nitpick_ignore = [
     ("c:identifier", "int64_t"),
     ("c:identifier", "krpc_connection_t"),
     ("c:identifier", "krpc_error_t"),
+    ("c:identifier", "krpc_dictionary_int32_float_t"),
     ("c:identifier", "krpc_dictionary_string_double_t"),
     ("c:identifier", "krpc_dictionary_string_object_t"),
     ("c:identifier", "krpc_dictionary_string_string_t"),
