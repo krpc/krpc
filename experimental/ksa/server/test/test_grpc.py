@@ -276,6 +276,30 @@ class TestGrpc(ksatest.TestCase):
         ksatest.wait_until(lambda: "grpc second" not in client_names(self.conn))
         self.assertIn("grpc test", client_names(self.conn))
 
+    def test_stop_server_during_call(self):
+        channel, stub = open_channel("grpc stopped")
+        try:
+            ut = stub.KSA.GetUT(pb.KSA.GetUTRequest()).value
+            errors = []
+
+            def warp():
+                try:
+                    stub.KSA.WarpTo(pb.KSA.WarpToRequest(ut=ut + 36000))
+                except grpc.RpcError as error:
+                    errors.append(error.code())
+
+            thread = threading.Thread(target=warp)
+            thread.start()
+            ksatest.wait_until(lambda: self.ksa.simulation_speed > 1)
+            time = self.conn.testing_tools.restart_server("gRPC Server")
+            thread.join(timeout=10)
+            self.assertFalse(thread.is_alive())
+            self.assertEqual([grpc.StatusCode.UNAVAILABLE], errors)
+            self.assertLess(time, 1)
+        finally:
+            channel.close()
+            self.ksa.simulation_speed = 1
+
     def test_waiting_call(self):
         channel, stub = open_channel("grpc warp")
         try:

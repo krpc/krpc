@@ -61,6 +61,7 @@ namespace KRPC.Grpc
         WebApplication app;
 
         // Shared with Kestrel threads
+        volatile bool stopping;
         readonly ConcurrentDictionary<string, GrpcClient> connections = new ConcurrentDictionary<string, GrpcClient> ();
         readonly ConcurrentQueue<GrpcClient> connecting = new ConcurrentQueue<GrpcClient> ();
         readonly ConcurrentQueue<GrpcClient> disconnecting = new ConcurrentQueue<GrpcClient> ();
@@ -84,6 +85,7 @@ namespace KRPC.Grpc
         {
             if (app != null)
                 return;
+            stopping = false;
             var methods = new ProcedureMethods (this);
             var builder = WebApplication.CreateSlimBuilder ();
             builder.Logging.ClearProviders ();
@@ -121,6 +123,11 @@ namespace KRPC.Grpc
         {
             if (app == null)
                 return;
+            // Fail the calls first. Kestrel waits for them as it stops, and they complete only on
+            // this thread.
+            stopping = true;
+            foreach (var client in connections.Values)
+                client.End ();
             app.StopAsync ().GetAwaiter ().GetResult ();
             app = null;
             Update ();
@@ -185,6 +192,13 @@ namespace KRPC.Grpc
             closedBytesRead += client.GrpcStream.BytesRead;
             closedBytesWritten += client.GrpcStream.BytesWritten;
             OnClientDisconnected?.Invoke (this, new ClientDisconnectedEventArgs<IMessageStream> (client));
+        }
+
+        /// <summary>
+        /// Whether the server is stopping or has stopped, so a call must fail.
+        /// </summary>
+        internal bool Stopping {
+            get { return stopping; }
         }
 
         /// <summary>
