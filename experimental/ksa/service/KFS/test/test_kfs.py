@@ -1,5 +1,7 @@
 import ksatest
 
+import krpc
+
 # Doubles a value each time the client bumps the sequence number, and acknowledges it
 ECHO = """
 #include <kfs.h>
@@ -145,6 +147,21 @@ class TestProgram(KFSCase):
         with self.conn.add_stream(self.computer.read_global, "ticks") as ticks:
             first = ticks()
             ksatest.wait_until(lambda: ticks() > first)
+
+    def test_globals_in_a_function(self):
+        computer = self.computer
+        seq = computer.read_global("reply.ack") + 1
+
+        def echo() -> float:
+            computer.write_globals({"command.value": 4.0, "command.seq": seq})
+            # A read waits for the computer, which a wait_until condition cannot
+            for _ in range(600):
+                if computer.read_global("reply.ack") == seq:
+                    break
+                krpc.wait_ticks(1)
+            return computer.read_global("reply.value")
+
+        self.assertEqual(8, self.conn.run(echo))
 
     def test_bad_globals(self):
         with self.assertRaisesRegex(ValueError, "no global variable"):
