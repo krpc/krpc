@@ -155,6 +155,34 @@ class TestDrawn(DrawingCase):
         self.assertEqual((0, 0, 10), line.end)
 
 
+class TestBaseClasses(DrawingCase):
+    def test_classes(self):
+        origin, up = (0, 0, 0), (0, 0, 1)
+        drawables = [
+            self.drawing.add_line(origin, up, self.frame),
+            self.drawing.add_polyline([origin, up], self.frame),
+            self.drawing.add_circle(origin, up, 1, self.frame),
+            self.drawing.add_arc(origin, up, (1, 0, 0), 1, 1, self.frame),
+            self.drawing.add_box(origin, (1, 1, 1), (0, 0, 0, 1), self.frame),
+            self.drawing.add_sphere(origin, 1, self.frame),
+            self.drawing.add_text("Hello", origin, self.frame),
+        ]
+        for drawable in drawables:
+            self.assertIsInstance(drawable, self.ksa.Drawable)
+
+    def test_members(self):
+        line = self.drawing.add_line((0, 0, 0), (1, 0, 0), self.frame)
+        drawable = self.ksa.Drawable
+        drawable.visible.__set__(line, False)
+        self.assertFalse(line.visible)
+        drawable.color.__set__(line, MAGENTA)
+        self.assertEqual(MAGENTA, line.color)
+        self.assertEqual(self.frame, drawable.reference_frame.__get__(line))
+        drawable.remove(line)
+        with self.assertRaises(self.conn.krpc.ObjectDestroyedException):
+            _ = line.visible
+
+
 class TestProperties(DrawingCase):
     def assertVectorAlmostEqual(self, expected, actual, delta=1e-6):
         self.assertEqual(len(expected), len(actual))

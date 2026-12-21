@@ -111,18 +111,37 @@ class TestGrpc(ksatest.TestCase):
             self.assertAlmostEqual(x, y, delta=1e4)
         self.assertGreater(sum(x * x for x in actual) ** 0.5, 6.3e6)
 
-    def test_struct(self):
+    def add_line(self):
         body = self.stub.KSA.GetBodies(pb.KSA.GetBodiesRequest()).value["Earth"]
         frame = self.stub.Body.GetReferenceFrame(
             pb.Body.GetReferenceFrameRequest(this=body)
         ).value
-        line = self.stub.Drawing.AddLine(
+        return self.stub.Drawing.AddLine(
             pb.Drawing.AddLineRequest(
                 start=pb.Tuple_double_double_double(item1=0, item2=0, item3=0),
                 end=pb.Tuple_double_double_double(item1=1e7, item2=0, item3=0),
                 reference_frame=frame,
             )
         ).value
+
+    def test_inherited_member(self):
+        line = self.add_line()
+        drawable = pb.Drawable(id=line.id)
+        try:
+            self.stub.Drawable.SetVisible(
+                pb.Drawable.SetVisibleRequest(this=drawable, value=False)
+            )
+            self.assertFalse(
+                self.stub.Line.GetVisible(pb.Line.GetVisibleRequest(this=line)).value
+            )
+        finally:
+            self.stub.Drawable.Remove(pb.Drawable.RemoveRequest(this=drawable))
+        with self.assertRaises(grpc.RpcError) as context:
+            self.stub.Line.GetVisible(pb.Line.GetVisibleRequest(this=line))
+        self.assertEqual(grpc.StatusCode.NOT_FOUND, context.exception.code())
+
+    def test_struct(self):
+        line = self.add_line()
         try:
             self.stub.Line.SetColor(
                 pb.Line.SetColorRequest(

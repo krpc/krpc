@@ -180,7 +180,8 @@ Arguments and results are encoded as JSON values, based on the type in the proce
    * - Class
      - In a result, an object holding the object's identifier and the name of its own class, as
        in ``{"id": 5, "class": "KSA.Vehicle"}``. An argument is that object, or the identifier
-       alone.
+       alone. An object of a derived class is accepted where its base class is expected, and a
+       class has a path for each member it inherits.
    * - Structure
      - An object, with a field for each of the structure's fields.
    * - Tuple, list, set

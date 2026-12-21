@@ -22,6 +22,22 @@ A widget records each click or edit in a property that stays ``true`` until the 
 script polls these, or waits on them with a stream or an event. Setting a widget's value from a
 script leaves ``Changed`` unchanged.
 
+Base Classes
+------------
+
+Each window and widget derives from ``Widget``, which has ``Visible``, ``Enabled`` and
+``Remove``. ``Window`` and ``Row`` also derive from ``Container``, which has the methods that add
+widgets. The toggle, input field, slider and dropdown derive from ``InputWidget``, which has
+``Changed``. This script disables the widgets that take input, and leaves the button enabled:
+
+.. literalinclude:: /scripts/user-guide/ui/Disable.py
+   :language: python
+   :start-after: [docs]
+   :end-before: [/docs]
+   :dedent:
+
+The drawing objects derive from ``Drawable`` in the same way.
+
 Lifetime
 --------
 

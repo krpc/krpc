@@ -6,8 +6,9 @@ using KRPC.Service.Attributes;
 namespace KRPC.KSA.Services
 {
     /// <summary>
-    /// The members shared by the widgets that hold other widgets.
+    /// The base class of windows and rows, which hold other widgets.
     /// </summary>
+    [KRPCClass (Service = "KSA")]
     public abstract class Container : Widget
     {
         readonly List<Widget> children = new List<Widget> ();

@@ -12,7 +12,7 @@ namespace KRPC.KSA.Services
     /// of the controlled vehicle each frame.
     /// </remarks>
     [KRPCClass (Service = "KSA")]
-    public sealed class InputField : Widget
+    public sealed class InputField : InputWidget
     {
         // The most bytes of text the field holds, in UTF-8
         const int Capacity = 1024;
@@ -41,16 +41,6 @@ namespace KRPC.KSA.Services
             get { return value; }
             set { this.value = value ?? throw new ArgumentNullException (nameof (value)); }
         }
-
-        /// <summary>
-        /// Whether the text has been edited.
-        /// </summary>
-        /// <remarks>
-        /// An edit sets this to <c>true</c>, and it stays <c>true</c> until set to
-        /// <c>false</c>. Setting <see cref="Value"/> leaves it unchanged.
-        /// </remarks>
-        [KRPCProperty]
-        public bool Changed { get; set; }
 
         internal override void DrawWidget ()
         {

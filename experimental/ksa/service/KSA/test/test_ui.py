@@ -133,6 +133,47 @@ class TestWindow(UICase):
         ksatest.wait_until(lambda: removed(window) and removed(label))
 
 
+class TestBaseClasses(UICase):
+    def test_containers(self):
+        row = self.window.add_row()
+        for container in (self.window, row):
+            self.assertIsInstance(container, self.ksa.Container)
+            self.assertIsInstance(container, self.ksa.Widget)
+            label = self.ksa.Container.add_label(container, "Label")
+            self.assertIsInstance(label, self.ksa.Widget)
+            self.assertNotIsInstance(label, self.ksa.Container)
+
+    def test_input_widgets(self):
+        widgets = [
+            self.window.add_input_field(),
+            self.window.add_slider(),
+            self.window.add_toggle("Check"),
+            self.window.add_dropdown(["A"]),
+        ]
+        changed = self.ksa.InputWidget.changed
+        for widget in widgets:
+            self.assertIsInstance(widget, self.ksa.InputWidget)
+            self.assertIsInstance(widget, self.ksa.Widget)
+            changed.__set__(widget, True)
+            self.assertTrue(widget.changed)
+            widget.changed = False
+            self.assertFalse(changed.__get__(widget))
+        for widget in (self.window.add_button("Press"), self.window.add_separator()):
+            self.assertIsInstance(widget, self.ksa.Widget)
+            self.assertNotIsInstance(widget, self.ksa.InputWidget)
+
+    def test_members(self):
+        button = self.window.add_button("Press")
+        widget = self.ksa.Widget
+        widget.visible.__set__(button, False)
+        self.assertFalse(button.visible)
+        widget.enabled.__set__(button, False)
+        self.assertFalse(button.enabled)
+        widget.remove(button)
+        with self.assertRaises(self.conn.krpc.ObjectDestroyedException):
+            _ = button.content
+
+
 class TestWidgets(UICase):
     def test_label(self):
         label = self.window.add_label("Hello")

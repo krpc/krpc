@@ -8,7 +8,7 @@ namespace KRPC.KSA.Services
     /// A horizontal slider. Added to a window or a row.
     /// </summary>
     [KRPCClass (Service = "KSA")]
-    public sealed class Slider : Widget
+    public sealed class Slider : InputWidget
     {
         string label;
         float value;
@@ -72,16 +72,6 @@ namespace KRPC.KSA.Services
                 Value = this.value;
             }
         }
-
-        /// <summary>
-        /// Whether the value has been changed by dragging the slider.
-        /// </summary>
-        /// <remarks>
-        /// A change sets this to <c>true</c>, and it stays <c>true</c> until set to
-        /// <c>false</c>. Setting <see cref="Value"/> leaves it unchanged.
-        /// </remarks>
-        [KRPCProperty]
-        public bool Changed { get; set; }
 
         internal override void DrawWidget ()
         {
