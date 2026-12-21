@@ -1,8 +1,7 @@
 ## experimental/ksa
 
 - Mod
-  - **Breaking:** Move to protocol version 3, which a client of an earlier version fails to
-    connect with (#1459)
+  - **Breaking:** Move to protocol version 3, so clients and client stubs need kRPC 0.9 (#1459)
   - Send each object as an `Object` message, which names the object's own class when it is not
     the declared class (#1459)
   - **Breaking:** Return an object from an HTTP server as `{"id", "class"}`, so a program reads
