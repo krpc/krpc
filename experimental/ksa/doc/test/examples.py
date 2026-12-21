@@ -95,7 +95,7 @@ EXAMPLES = [
         "launch",
         expect_output=(r"Staging", r"staged 1"),
         run=TUTORIAL,
-        monitor=flights.fast_ascent(400_000),
+        monitor=flights.fast_ascent(500_000),
         slow=True,
     ),
     # Orbits
