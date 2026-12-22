@@ -30,6 +30,7 @@ Vehicle
       the vehicle is gone.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -48,6 +49,7 @@ Vehicle
       Returns once the vehicle is gone.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -269,10 +271,15 @@ Vehicle
    .. method:: boolean getControllable()
 
 
-      Whether the vehicle can be flown. A vehicle needs a control module, and a crewed
-      vehicle with every kitten incapacitated also needs a probe core.
+      Whether the player can fly the vehicle. A vehicle needs a control module, and a
+      crewed vehicle with every kitten incapacitated also needs a probe core.
 
    
+
+      .. note::
+
+         A probe also needs a signal while the game requires one. A client controls a vehicle
+         without signal until it disconnects. See :meth:`Vehicle.getControlState()`.
 
    .. method:: boolean getHasControlModule()
 
@@ -291,6 +298,26 @@ Vehicle
       .. note::
 
          This is the reason the game gives when the vehicle does not respond to its controls.
+
+   .. method:: ControlAuthority getControlAuthority()
+
+
+      How much of the vehicle the player controls.
+
+   
+
+      .. note::
+
+         A probe without signal loses control while :meth:`KSA.getSignalRequired()` is true,
+         down to :meth:`KSA.getSignalLossControl()`. Clients control a vehicle whatever its
+         authority.
+
+   .. method:: Comms getComms()
+
+
+      The vehicle's signal to a ground station.
+
+   
 
    .. method:: java.util.List<CrewEvent> getCrewEvents()
 
@@ -397,6 +424,13 @@ Vehicle
 
    
 
+   .. method:: java.util.List<Antenna> getAntennas()
+
+
+      The vehicle's antennas.
+
+   
+
    .. method:: java.util.List<PowerConsumer> getPowerConsumers()
 
 
@@ -458,6 +492,32 @@ Vehicle
 
 
       The vehicle's fuel links.
+
+   
+
+   .. method:: ResourceTransfer getResourceTransfer()
+
+
+      The transfer of propellant between the vehicle's tanks, or of charge between its
+      batteries.
+
+   
+
+   .. method:: java.util.List<Destination> getDestinations()
+
+
+      The destinations the vehicle is at, the most specific first.
+
+   
+
+      .. note::
+
+         The game checks a vehicle's destinations every few seconds.
+
+   .. method:: java.util.List<Destination> getFirsts()
+
+
+      The destinations the vehicle visited first, the latest first.
 
    
 
@@ -538,6 +598,7 @@ Vehicle
       :param float radial: Change in velocity radially outward, in meters per second.
       :returns: The burn.
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -735,6 +796,156 @@ Vehicle
    .. field:: public ControlState PROBE_CORE_REBOOTING
 
       The probe core is rebooting after a radiation upset.
+
+
+   .. field:: public ControlState NO_SIGNAL
+
+      The probe has no signal, and no crew that can fly it. Clients still control it.
+
+
+
+.. type:: public enum ControlAuthority
+
+   How much of a vehicle the player controls. See :meth:`Vehicle.getControlAuthority()`.
+
+
+   .. field:: public ControlAuthority NONE
+
+      No control.
+
+
+   .. field:: public ControlAuthority UPLOADED_BURNS_ONLY
+
+      Burns planned while the vehicle had a signal fly, and nothing else can be controlled.
+
+
+   .. field:: public ControlAuthority ATTITUDE_ONLY
+
+      Attitude control only.
+
+
+   .. field:: public ControlAuthority FULL
+
+      Full control.
+
+
+
+.. type:: public class Destination
+
+   A place listed in the game's destination registry, such as a body, a biome or a launch
+   site. Obtained from :meth:`Vehicle.getDestinations()`, :meth:`Vehicle.getFirsts()` or
+   :meth:`Kitten.getFirsts()`.
+
+   .. note::
+
+      The game records each visit to a destination by a vehicle, and the first visit by each
+      kitten.
+
+   .. method:: String getId()
+
+
+      The identifier of the destination, such as ``Earth.Biome.Ocean``.
+
+   
+
+   .. method:: String getName()
+
+
+      The name of the destination.
+
+   
+
+   .. method:: Body getBody()
+
+
+      The body the destination is on or around, or ``null`` if the body is not in the
+      current star system.
+
+   
+
+   .. method:: DestinationShape getShape()
+
+
+      The kind of place the destination is.
+
+   
+
+   .. method:: Destination getParent()
+
+
+      The destination this one is in, such as the body of a biome, or ``null`` for a
+      body.
+
+   
+
+   .. method:: int getVisitCount()
+
+
+      The number of visits to the destination by any vehicle.
+
+   
+
+   .. method:: double getFirstVisitUT()
+
+
+      The universal time of the first visit to the destination, in seconds. Not a number
+      if no vehicle has visited it.
+
+   
+
+   .. method:: double getLastVisitUT()
+
+
+      The universal time of the latest visit to the destination, in seconds. Not a number
+      if no vehicle has visited it.
+
+   
+
+   .. method:: String getFirstVehicle()
+
+
+      The name of the vehicle that made the first visit, or ``null`` if no vehicle has
+      visited the destination. See :meth:`Vehicle.getName()`.
+
+   
+
+   .. method:: java.util.List<String> getFirstCrew()
+
+
+      The names of the kittens aboard the vehicle on the first visit.
+
+   
+
+
+
+.. type:: public enum DestinationShape
+
+   The kind of place a destination is. See :meth:`Destination.getShape()`.
+
+
+   .. field:: public DestinationShape BODY
+
+      A whole body.
+
+
+   .. field:: public DestinationShape CIRCLE
+
+      A circle on the surface of a body, such as a launch site.
+
+
+   .. field:: public DestinationShape OUTLINE
+
+      An area on the surface of a body with a drawn outline.
+
+
+   .. field:: public DestinationShape BIOME
+
+      A biome of a body.
+
+
+   .. field:: public DestinationShape ORBIT
+
+      A range of altitudes around a body.
 
 
 

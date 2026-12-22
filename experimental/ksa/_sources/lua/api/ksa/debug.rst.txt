@@ -19,6 +19,8 @@ Debug
       :param body: The body to orbit.
       :param altitude: The altitude of the orbit above the mean radius, in meters.
 
+      :Multi-Tick: May take more than one game update to complete.
+
       .. note::
 
          Throws an exception if the game cannot compute the vehicle's trajectory on the
@@ -39,6 +41,8 @@ Debug
       :param mean_anomaly_at_epoch: The mean anomaly at the epoch, in radians.
       :param epoch: The universal time of the epoch, in seconds.
 
+      :Multi-Tick: May take more than one game update to complete.
+
       .. note::
 
          Throws an exception if the game cannot compute the vehicle's trajectory on the
@@ -54,6 +58,8 @@ Debug
       :param latitude: The latitude, in degrees.
       :param longitude: The longitude, in degrees.
 
+      :Multi-Tick: May take more than one game update to complete.
+
       .. note::
 
          Throws an exception if the body has no surface.
@@ -66,6 +72,8 @@ Debug
       :param vehicle: The vehicle.
       :param position: The position of the vehicle, in meters.
       :param reference_frame: The reference frame of the position.
+
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -80,6 +88,8 @@ Debug
       :param velocity: The velocity of the vehicle, in meters per second.
       :param reference_frame: The reference frame of the velocity.
 
+      :Multi-Tick: May take more than one game update to complete.
+
       .. note::
 
          This is the inverse of :meth:`KSA.Vehicle.velocity`. The vehicle keeps orbiting
@@ -93,6 +103,8 @@ Debug
       :param rotation: The rotation of the vehicle, as a quaternion of the form ``(x, y, z, w)``.
       :param reference_frame: The reference frame of the rotation.
 
+      :Multi-Tick: May take more than one game update to complete.
+
       .. note::
 
          This is the inverse of :meth:`KSA.Vehicle.rotation`.
@@ -105,6 +117,8 @@ Debug
       :param angular_velocity: The angular velocity, in radians per second. The vector points along the axis of rotation, and its length is the rate.
       :param reference_frame: The reference frame of the angular velocity.
 
+      :Multi-Tick: May take more than one game update to complete.
+
       .. note::
 
          This is the inverse of :meth:`KSA.Vehicle.angular_velocity`.
@@ -116,6 +130,8 @@ Debug
 
       :param vehicle: The vehicle.
 
+      :Multi-Tick: May take more than one game update to complete.
+
       .. note::
 
          The batteries keep their charge.
@@ -126,6 +142,8 @@ Debug
       empty command does.
 
       :param vehicle: The vehicle.
+
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -140,6 +158,8 @@ Debug
       :param name: The name of the copy.
       :returns: The copy.
 
+      :Multi-Tick: May take more than one game update to complete.
+
       .. note::
 
          Throws an exception if the name is in use.
@@ -150,6 +170,8 @@ Debug
       once the vehicle is gone. Its crew are killed.
 
       :param vehicle: The vehicle.
+
+      :Multi-Tick: May take more than one game update to complete.
 
    .. staticmethod:: show_velocity_arrows(visible: boolean)
 

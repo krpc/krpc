@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Life Support &#8212; kRPC v0.3.0 documentation</title>
+    <title>Life Support &#8212; kRPC v0.4.0 documentation</title>
   
   
   
@@ -40,10 +40,11 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=e259d695"></script>
+    <script src="../../../_static/documentation_options.js?v=6c02275b"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'http/api/ksa/life-support';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../../../_static/external-links.js?v=e8892020"></script>
@@ -55,7 +56,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.3.0" />
+  <meta name="docsearch:version" content="0.4.0" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -386,6 +387,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/parts.html">Parts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/resources.html">Resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/comms.html">Comms</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/crew.html">Crew</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/life-support.html">Life Support</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/body.html">Body</a></li>
@@ -417,6 +419,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/parts.html">Parts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/resources.html">Resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/comms.html">Comms</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/crew.html">Crew</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/life-support.html">Life Support</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/body.html">Body</a></li>
@@ -448,6 +451,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/parts.html">Parts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/resources.html">Resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/comms.html">Comms</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/crew.html">Crew</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/life-support.html">Life Support</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/body.html">Body</a></li>
@@ -479,6 +483,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/parts.html">Parts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/resources.html">Resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/comms.html">Comms</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/crew.html">Crew</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/life-support.html">Life Support</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/body.html">Body</a></li>
@@ -510,6 +515,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/parts.html">Parts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/resources.html">Resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/comms.html">Comms</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/crew.html">Crew</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/life-support.html">Life Support</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/body.html">Body</a></li>
@@ -541,6 +547,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/parts.html">Parts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/resources.html">Resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/comms.html">Comms</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/crew.html">Crew</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/life-support.html">Life Support</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/body.html">Body</a></li>
@@ -572,6 +579,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/parts.html">Parts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/resources.html">Resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/comms.html">Comms</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/crew.html">Crew</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/life-support.html">Life Support</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/body.html">Body</a></li>
@@ -595,6 +603,70 @@
 </details></li>
 </ul>
 </details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../go.html">Go</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../go/api/ksa.html">KSA API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/ksa.html">KSA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/vehicle.html">Vehicle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/sequence.html">Sequence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/parts.html">Parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/resources.html">Resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/comms.html">Comms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/crew.html">Crew</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/life-support.html">Life Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/body.html">Body</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/flight.html">Flight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/space-weather.html">Space Weather</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/orbit.html">Orbit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/auto-pilot.html">Auto-Pilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/burn.html">Burn</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/reference-frame.html">Reference Frame</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/drawing.html">Drawing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/ui.html">UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/debug.html">Debug</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../go/api/kfs.html">kFS API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/kfs/kfs.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/kfs/computer.html">Computer</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../rust.html">Rust</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../rust/api/ksa.html">KSA API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/ksa.html">KSA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/vehicle.html">Vehicle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/sequence.html">Sequence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/parts.html">Parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/resources.html">Resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/comms.html">Comms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/crew.html">Crew</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/life-support.html">Life Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/body.html">Body</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/flight.html">Flight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/space-weather.html">Space Weather</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/orbit.html">Orbit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/auto-pilot.html">Auto-Pilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/burn.html">Burn</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/reference-frame.html">Reference Frame</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/drawing.html">Drawing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/ui.html">UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/debug.html">Debug</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../rust/api/kfs.html">kFS API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/kfs/kfs.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/kfs/computer.html">Computer</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="../../../http.html">HTTP</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2 current active has-children"><a class="reference internal" href="../ksa.html">KSA API</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="ksa.html">KSA</a></li>
@@ -603,6 +675,7 @@
 <li class="toctree-l3"><a class="reference internal" href="parts.html">Parts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="resources.html">Resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="comms.html">Comms</a></li>
 <li class="toctree-l3"><a class="reference internal" href="crew.html">Crew</a></li>
 <li class="toctree-l3 current active"><a aria-current="page" class="current reference internal" href="#">Life Support</a></li>
 <li class="toctree-l3"><a class="reference internal" href="body.html">Body</a></li>
@@ -636,6 +709,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/parts.html">Parts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/resources.html">Resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/comms.html">Comms</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/crew.html">Crew</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/life-support.html">Life Support</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/body.html">Body</a></li>
@@ -737,8 +811,9 @@ from <a class="reference internal" href="vehicle.html#get--ksa-vehicle-(id)-life
 <p>The times count down only while <a class="reference internal" href="ksa.html#get--ksa-life-support-enabled" title="GET /ksa/life-support-enabled"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/ksa/life-support-enabled</span></code></a> is true. Air
 lasts forever in breathable air outside the vehicle.</p>
 </div>
-<p>A <code class="docutils literal notranslate"><span class="pre">LifeSupport</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">LifeSupport</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--ksa-life-support-(id)-kittens">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/ksa/life-support/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/kittens</span></span><a class="headerlink" href="#get--ksa-life-support-(id)-kittens" title="Link to this definition">#</a></dt>
@@ -990,8 +1065,9 @@ Obtained from <a class="reference internal" href="vehicle.html#get--ksa-vehicle-
 <p>Parts join a zone through connections the crew can pass, such as an open docking
 port hatch.</p>
 </div>
-<p>A <code class="docutils literal notranslate"><span class="pre">HabitatZone</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">HabitatZone</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--ksa-habitat-zone-(id)-vehicle">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/ksa/habitat-zone/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/vehicle</span></span><a class="headerlink" href="#get--ksa-habitat-zone-(id)-vehicle" title="Link to this definition">#</a></dt>
@@ -1227,19 +1303,27 @@ plan defaults to the kittens seated in the zone.</p>
 </dd></dl>
 
 <p class="rubric" id="http-ksa-mission">Mission</p>
-<p>The mission planned for a vehicle in the editor’s life support window. Obtained from
+<p>The mission planned for a vehicle in the game’s mission planner. Obtained from
 <a class="reference internal" href="vehicle.html#get--ksa-vehicle-(id)-mission" title="GET /ksa/vehicle/(id)/mission"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/ksa/vehicle/(id)/mission</span></code></a>.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>The game times the legs of the mission from the plan, and checks the supplies of each
 habitat zone against them. See <a class="reference internal" href="#get--ksa-habitat-zone-(id)-mission-supplies" title="GET /ksa/habitat-zone/(id)/mission-supplies"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/ksa/habitat-zone/(id)/mission-supplies</span></code></a>.</p>
 </div>
-<p>A <code class="docutils literal notranslate"><span class="pre">Mission</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">Mission</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--ksa-mission-(id)-destination">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/destination</span></span><a class="headerlink" href="#get--ksa-mission-(id)-destination" title="Link to this definition">#</a></dt>
 <dd><p>Where the mission goes.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The destination, <a class="reference internal" href="#get--ksa-mission-(id)-arrival" title="GET /ksa/mission/(id)/arrival"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/ksa/mission/(id)/arrival</span></code></a> and <a class="reference internal" href="#get--ksa-mission-(id)-trip" title="GET /ksa/mission/(id)/trip"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/ksa/mission/(id)/trip</span></code></a> are the inputs of the
+game’s quick plan, which writes the mission’s steps. Setting one of them rewrites the
+steps, and clears <a class="reference internal" href="#get--ksa-mission-(id)-custom" title="GET /ksa/mission/(id)/custom"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/ksa/mission/(id)/custom</span></code></a> and <a class="reference internal" href="#get--ksa-mission-(id)-edited" title="GET /ksa/mission/(id)/edited"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/ksa/mission/(id)/edited</span></code></a>. A plan whose steps
+were edited can differ from them.</p>
+</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -1254,11 +1338,40 @@ an object takes it as <code class="docutils literal notranslate"><span class="pr
 </dl>
 </dd></dl>
 
+<dl class="http put">
+<dt class="sig sig-object http" id="put--ksa-mission-(id)-destination">
+<span class="sig-name descname"><span class="pre">PUT</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/destination</span></span><a class="headerlink" href="#put--ksa-mission-(id)-destination" title="Link to this definition">#</a></dt>
+<dd><p>Where the mission goes.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The destination, <a class="reference internal" href="#get--ksa-mission-(id)-arrival" title="GET /ksa/mission/(id)/arrival"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/ksa/mission/(id)/arrival</span></code></a> and <a class="reference internal" href="#get--ksa-mission-(id)-trip" title="GET /ksa/mission/(id)/trip"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/ksa/mission/(id)/trip</span></code></a> are the inputs of the
+game’s quick plan, which writes the mission’s steps. Setting one of them rewrites the
+steps, and clears <a class="reference internal" href="#get--ksa-mission-(id)-custom" title="GET /ksa/mission/(id)/custom"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/ksa/mission/(id)/custom</span></code></a> and <a class="reference internal" href="#get--ksa-mission-(id)-edited" title="GET /ksa/mission/(id)/edited"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/ksa/mission/(id)/edited</span></code></a>. A plan whose steps
+were edited can differ from them.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-mission"><span class="std std-ref">Mission</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Request JSON Object<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>value</strong> (<em>KSA.MissionDestination</em>) – The new value.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
 <dl class="http get">
 <dt class="sig sig-object http" id="get--ksa-mission-(id)-body">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/body</span></span><a class="headerlink" href="#get--ksa-mission-(id)-body" title="Link to this definition">#</a></dt>
 <dd><p>The body the mission goes to, or <code class="docutils literal notranslate"><span class="pre">null</span></code> if it has no destination. For a low
-orbit, this is the home body.</p>
+orbit, this is the body the mission starts from.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Setting a body sets <a class="reference internal" href="#get--ksa-mission-(id)-destination" title="GET /ksa/mission/(id)/destination"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/ksa/mission/(id)/destination</span></code></a> to the body, and rewrites the steps.</p>
+</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -1268,6 +1381,29 @@ orbit, this is the home body.</p>
 <dt class="field-even">Response JSON Object<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
 <li><p><strong>value</strong> (<em>KSA.Body?</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http put">
+<dt class="sig sig-object http" id="put--ksa-mission-(id)-body">
+<span class="sig-name descname"><span class="pre">PUT</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/body</span></span><a class="headerlink" href="#put--ksa-mission-(id)-body" title="Link to this definition">#</a></dt>
+<dd><p>The body the mission goes to, or <code class="docutils literal notranslate"><span class="pre">null</span></code> if it has no destination. For a low
+orbit, this is the body the mission starts from.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Setting a body sets <a class="reference internal" href="#get--ksa-mission-(id)-destination" title="GET /ksa/mission/(id)/destination"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/ksa/mission/(id)/destination</span></code></a> to the body, and rewrites the steps.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-mission"><span class="std std-ref">Mission</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Request JSON Object<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>value</strong> (<em>KSA.Body?</em>) – The new value.</p></li>
 </ul>
 </dd>
 </dl>
@@ -1291,6 +1427,24 @@ orbit, this is the home body.</p>
 </dl>
 </dd></dl>
 
+<dl class="http put">
+<dt class="sig sig-object http" id="put--ksa-mission-(id)-arrival">
+<span class="sig-name descname"><span class="pre">PUT</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/arrival</span></span><a class="headerlink" href="#put--ksa-mission-(id)-arrival" title="Link to this definition">#</a></dt>
+<dd><p>What the mission does at its destination.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-mission"><span class="std std-ref">Mission</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Request JSON Object<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>value</strong> (<em>KSA.MissionArrival</em>) – The new value.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
 <dl class="http get">
 <dt class="sig sig-object http" id="get--ksa-mission-(id)-trip">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/trip</span></span><a class="headerlink" href="#get--ksa-mission-(id)-trip" title="Link to this definition">#</a></dt>
@@ -1309,14 +1463,32 @@ orbit, this is the home body.</p>
 </dl>
 </dd></dl>
 
+<dl class="http put">
+<dt class="sig sig-object http" id="put--ksa-mission-(id)-trip">
+<span class="sig-name descname"><span class="pre">PUT</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/trip</span></span><a class="headerlink" href="#put--ksa-mission-(id)-trip" title="Link to this definition">#</a></dt>
+<dd><p>Whether the mission comes back.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-mission"><span class="std std-ref">Mission</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Request JSON Object<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>value</strong> (<em>KSA.MissionTrip</em>) – The new value.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
 <dl class="http get">
 <dt class="sig sig-object http" id="get--ksa-mission-(id)-stay">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/stay</span></span><a class="headerlink" href="#get--ksa-mission-(id)-stay" title="Link to this definition">#</a></dt>
-<dd><p>The time planned at the destination, in seconds.</p>
+<dd><p>The time planned at each destination, in seconds.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>The game rounds a stay before a return up to the next transfer window home. See
-<a class="reference internal" href="#get--ksa-mission-(id)-stay-time" title="GET /ksa/mission/(id)/stay-time"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/ksa/mission/(id)/stay-time</span></code></a>.</p>
+<a class="reference internal" href="#get--ksa-mission-(id)-stay-time" title="GET /ksa/mission/(id)/stay-time"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/ksa/mission/(id)/stay-time</span></code></a>. A stay step can set its own length.</p>
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -1332,11 +1504,38 @@ orbit, this is the home body.</p>
 </dl>
 </dd></dl>
 
+<dl class="http put">
+<dt class="sig sig-object http" id="put--ksa-mission-(id)-stay">
+<span class="sig-name descname"><span class="pre">PUT</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/stay</span></span><a class="headerlink" href="#put--ksa-mission-(id)-stay" title="Link to this definition">#</a></dt>
+<dd><p>The time planned at each destination, in seconds.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The game rounds a stay before a return up to the next transfer window home. See
+<a class="reference internal" href="#get--ksa-mission-(id)-stay-time" title="GET /ksa/mission/(id)/stay-time"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/ksa/mission/(id)/stay-time</span></code></a>. A stay step can set its own length.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-mission"><span class="std std-ref">Mission</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Request JSON Object<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>value</strong> (<em>float</em>) – The new value.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
 <dl class="http get">
 <dt class="sig sig-object http" id="get--ksa-mission-(id)-custom">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/custom</span></span><a class="headerlink" href="#get--ksa-mission-(id)-custom" title="Link to this definition">#</a></dt>
 <dd><p>Whether the mission has a length set by the player, in place of legs timed from
 its destination. See <a class="reference internal" href="#get--ksa-mission-(id)-custom-length" title="GET /ksa/mission/(id)/custom-length"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/ksa/mission/(id)/custom-length</span></code></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Setting it rewrites the steps. A mission made custom keeps its planned length.</p>
+</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -1346,6 +1545,29 @@ its destination. See <a class="reference internal" href="#get--ksa-mission-(id)-
 <dt class="field-even">Response JSON Object<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
 <li><p><strong>value</strong> (<em>bool</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http put">
+<dt class="sig sig-object http" id="put--ksa-mission-(id)-custom">
+<span class="sig-name descname"><span class="pre">PUT</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/custom</span></span><a class="headerlink" href="#put--ksa-mission-(id)-custom" title="Link to this definition">#</a></dt>
+<dd><p>Whether the mission has a length set by the player, in place of legs timed from
+its destination. See <a class="reference internal" href="#get--ksa-mission-(id)-custom-length" title="GET /ksa/mission/(id)/custom-length"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/ksa/mission/(id)/custom-length</span></code></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Setting it rewrites the steps. A mission made custom keeps its planned length.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-mission"><span class="std std-ref">Mission</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Request JSON Object<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>value</strong> (<em>bool</em>) – The new value.</p></li>
 </ul>
 </dd>
 </dl>
@@ -1364,6 +1586,24 @@ its destination. See <a class="reference internal" href="#get--ksa-mission-(id)-
 <dt class="field-even">Response JSON Object<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
 <li><p><strong>value</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http put">
+<dt class="sig sig-object http" id="put--ksa-mission-(id)-custom-length">
+<span class="sig-name descname"><span class="pre">PUT</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/custom-length</span></span><a class="headerlink" href="#put--ksa-mission-(id)-custom-length" title="Link to this definition">#</a></dt>
+<dd><p>The length of a mission with <a class="reference internal" href="#get--ksa-mission-(id)-custom" title="GET /ksa/mission/(id)/custom"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/ksa/mission/(id)/custom</span></code></a> set, in seconds.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-mission"><span class="std std-ref">Mission</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Request JSON Object<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>value</strong> (<em>float</em>) – The new value.</p></li>
 </ul>
 </dd>
 </dl>
@@ -1486,8 +1726,13 @@ seconds. Zero when there is no wait.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--ksa-mission-(id)-time-left">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/time-left</span></span><a class="headerlink" href="#get--ksa-mission-(id)-time-left" title="Link to this definition">#</a></dt>
-<dd><p>The time left in the mission as planned, counted from the vehicle’s launch, in
-seconds.</p>
+<dd><p>The time left in the mission, in seconds.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Each leg is timed as planned, counted from the start of the plan, until the vehicle
+arrives, leaves or returns home. The real times are used from then on. A plan starts
+at the vehicle’s launch, or where the player last planned it from in flight.</p>
+</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -1509,7 +1754,9 @@ seconds.</p>
 number until it has.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The game records the arrival for a mission to another body.</p>
+<p>The game records the arrival for a mission to another body: on entering its sphere
+of influence for a flyby, on capture into orbit for an orbit, and on touchdown for a
+landing.</p>
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -1544,13 +1791,525 @@ until it has.</p>
 </dl>
 </dd></dl>
 
+<dl class="http get">
+<dt class="sig sig-object http" id="get--ksa-mission-(id)-return-ut">
+<span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/return-ut</span></span><a class="headerlink" href="#get--ksa-mission-(id)-return-ut" title="Link to this definition">#</a></dt>
+<dd><p>The universal time the vehicle landed or splashed down at the end of its trip home,
+in seconds. Not a number until it has.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The game records the return for a return trip to another body. The trip home ends at
+the body the mission returns to, by default the body it launched from.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-mission"><span class="std std-ref">Mission</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Response JSON Object<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>value</strong> (<em>double</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http get">
+<dt class="sig sig-object http" id="get--ksa-mission-(id)-steps">
+<span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/steps</span></span><a class="headerlink" href="#get--ksa-mission-(id)-steps" title="Link to this definition">#</a></dt>
+<dd><p>The steps of the mission.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-mission"><span class="std std-ref">Mission</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Response JSON Object<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>value</strong> (<em>list&lt;KSA.MissionStep&gt;</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http get">
+<dt class="sig sig-object http" id="get--ksa-mission-(id)-current-step">
+<span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/current-step</span></span><a class="headerlink" href="#get--ksa-mission-(id)-current-step" title="Link to this definition">#</a></dt>
+<dd><p>The first step the vehicle has not done, or <code class="docutils literal notranslate"><span class="pre">null</span></code> if it has done them all.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-mission"><span class="std std-ref">Mission</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Response JSON Object<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>value</strong> (<em>KSA.MissionStep?</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http get">
+<dt class="sig sig-object http" id="get--ksa-mission-(id)-edited">
+<span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/edited</span></span><a class="headerlink" href="#get--ksa-mission-(id)-edited" title="Link to this definition">#</a></dt>
+<dd><p>Whether the steps were edited since the quick plan wrote them.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-mission"><span class="std std-ref">Mission</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Response JSON Object<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>value</strong> (<em>bool</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http post">
+<dt class="sig sig-object http" id="post--ksa-mission-(id)-add-destination">
+<span class="sig-name descname"><span class="pre">POST</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/add-destination</span></span><a class="headerlink" href="#post--ksa-mission-(id)-add-destination" title="Link to this definition">#</a></dt>
+<dd><p>Add a visit to a body: a transfer to it and the steps of the arrival.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-mission"><span class="std std-ref">Mission</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Request JSON Object<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>body</strong> (<em>KSA.Body</em>) – The body.</p></li>
+<li><p><strong>arrival</strong> (<em>KSA.MissionArrival</em>) – What the visit does at the body.</p></li>
+<li><p><strong>after</strong> (<em>KSA.MissionStep?</em>) – The step to add the visit after, or <code class="docutils literal notranslate"><span class="pre">null</span></code> for before the trip home. Optional, defaults to <code class="docutils literal notranslate"><span class="pre">null</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Response JSON Object<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>value</strong> (<em>KSA.MissionStep</em>) – The last step of the visit.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http post">
+<dt class="sig sig-object http" id="post--ksa-mission-(id)-add-step">
+<span class="sig-name descname"><span class="pre">POST</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/add-step</span></span><a class="headerlink" href="#post--ksa-mission-(id)-add-step" title="Link to this definition">#</a></dt>
+<dd><p>Add a step at the body the plan is at.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Throws an exception if the plan cannot take the kind of step at that place, such as
+a landing during a flyby. Use <a class="reference internal" href="#post--ksa-mission-(id)-add-destination" title="POST /ksa/mission/(id)/add-destination"><code class="xref http http-post docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/ksa/mission/(id)/add-destination</span></code></a> for a transfer to a body.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-mission"><span class="std std-ref">Mission</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Request JSON Object<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>kind</strong> (<em>KSA.MissionStepKind</em>) – The kind of step.</p></li>
+<li><p><strong>after</strong> (<em>KSA.MissionStep?</em>) – The step to add it after, or <code class="docutils literal notranslate"><span class="pre">null</span></code> for the end of the plan. Optional, defaults to <code class="docutils literal notranslate"><span class="pre">null</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Response JSON Object<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>value</strong> (<em>KSA.MissionStep</em>) – The new step.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http get">
+<dt class="sig sig-object http" id="get--ksa-mission-(id)-return-to">
+<span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/return-to</span></span><a class="headerlink" href="#get--ksa-mission-(id)-return-to" title="Link to this definition">#</a></dt>
+<dd><p>The body the mission returns to, by default the body it launched from.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Setting it rewrites the trip home. Throws an exception if the body is not in the
+current star system.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-mission"><span class="std std-ref">Mission</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Response JSON Object<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>value</strong> (<em>KSA.Body</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http put">
+<dt class="sig sig-object http" id="put--ksa-mission-(id)-return-to">
+<span class="sig-name descname"><span class="pre">PUT</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/return-to</span></span><a class="headerlink" href="#put--ksa-mission-(id)-return-to" title="Link to this definition">#</a></dt>
+<dd><p>The body the mission returns to, by default the body it launched from.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Setting it rewrites the trip home. Throws an exception if the body is not in the
+current star system.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-mission"><span class="std std-ref">Mission</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Request JSON Object<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>value</strong> (<em>KSA.Body</em>) – The new value.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http get">
+<dt class="sig sig-object http" id="get--ksa-mission-(id)-start-ut">
+<span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/start-ut</span></span><a class="headerlink" href="#get--ksa-mission-(id)-start-ut" title="Link to this definition">#</a></dt>
+<dd><p>The universal time the plan starts, in seconds. This is the vehicle’s launch, or the
+time of <a class="reference internal" href="#post--ksa-mission-(id)-plan-from-here" title="POST /ksa/mission/(id)/plan-from-here"><code class="xref http http-post docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/ksa/mission/(id)/plan-from-here</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-mission"><span class="std std-ref">Mission</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Response JSON Object<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>value</strong> (<em>double</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http get">
+<dt class="sig sig-object http" id="get--ksa-mission-(id)-planned-from-here">
+<span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/planned-from-here</span></span><a class="headerlink" href="#get--ksa-mission-(id)-planned-from-here" title="Link to this definition">#</a></dt>
+<dd><p>Whether the plan starts from where the vehicle was at <a class="reference internal" href="#get--ksa-mission-(id)-start-ut" title="GET /ksa/mission/(id)/start-ut"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/ksa/mission/(id)/start-ut</span></code></a>, rather
+than from its launch.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-mission"><span class="std std-ref">Mission</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Response JSON Object<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>value</strong> (<em>bool</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http post">
+<dt class="sig sig-object http" id="post--ksa-mission-(id)-plan-from-here">
+<span class="sig-name descname"><span class="pre">POST</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/plan-from-here</span></span><a class="headerlink" href="#post--ksa-mission-(id)-plan-from-here" title="Link to this definition">#</a></dt>
+<dd><p>Start the plan from where the vehicle is now, and rewrite its steps from the quick
+plan.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Clears <a class="reference internal" href="#get--ksa-mission-(id)-arrival-ut" title="GET /ksa/mission/(id)/arrival-ut"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/ksa/mission/(id)/arrival-ut</span></code></a>, <a class="reference internal" href="#get--ksa-mission-(id)-departure-ut" title="GET /ksa/mission/(id)/departure-ut"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/ksa/mission/(id)/departure-ut</span></code></a> and <a class="reference internal" href="#get--ksa-mission-(id)-return-ut" title="GET /ksa/mission/(id)/return-ut"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/ksa/mission/(id)/return-ut</span></code></a>.
+Throws an exception if the vehicle is leaving its body, or is in a suborbital flight.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-mission"><span class="std std-ref">Mission</span></a> object.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http post">
+<dt class="sig sig-object http" id="post--ksa-mission-(id)-plan-from-launch">
+<span class="sig-name descname"><span class="pre">POST</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/plan-from-launch</span></span><a class="headerlink" href="#post--ksa-mission-(id)-plan-from-launch" title="Link to this definition">#</a></dt>
+<dd><p>Start the plan from the vehicle’s launch, and rewrite its steps from the quick plan.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-mission"><span class="std std-ref">Mission</span></a> object.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http get">
+<dt class="sig sig-object http" id="get--ksa-mission-(id)-correct-automatically">
+<span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/correct-automatically</span></span><a class="headerlink" href="#get--ksa-mission-(id)-correct-automatically" title="Link to this definition">#</a></dt>
+<dd><p>Whether the game corrects the planned burns of the mission as the vehicle flies.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-mission"><span class="std std-ref">Mission</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Response JSON Object<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>value</strong> (<em>bool</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http put">
+<dt class="sig sig-object http" id="put--ksa-mission-(id)-correct-automatically">
+<span class="sig-name descname"><span class="pre">PUT</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/correct-automatically</span></span><a class="headerlink" href="#put--ksa-mission-(id)-correct-automatically" title="Link to this definition">#</a></dt>
+<dd><p>Whether the game corrects the planned burns of the mission as the vehicle flies.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-mission"><span class="std std-ref">Mission</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Request JSON Object<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>value</strong> (<em>bool</em>) – The new value.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http get">
+<dt class="sig sig-object http" id="get--ksa-mission-(id)-delta-v">
+<span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/delta-v</span></span><a class="headerlink" href="#get--ksa-mission-(id)-delta-v" title="Link to this definition">#</a></dt>
+<dd><p>The delta-V the mission needs, with the margin, in <span class="math notranslate nohighlight">\(\mathrm{m/s}\)</span>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Each step is worked out as the game’s mission planner does, with the thrust and
+exhaust speed of the stages in air for launches and landings. Steps done, and steps
+with planned burns, count as the planner counts them in flight.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-mission"><span class="std std-ref">Mission</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Response JSON Object<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>value</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http get">
+<dt class="sig sig-object http" id="get--ksa-mission-(id)-delta-v-carried">
+<span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/delta-v-carried</span></span><a class="headerlink" href="#get--ksa-mission-(id)-delta-v-carried" title="Link to this definition">#</a></dt>
+<dd><p>The delta-V the vehicle’s stages carry for the mission, in <span class="math notranslate nohighlight">\(\mathrm{m/s}\)</span>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-mission"><span class="std std-ref">Mission</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Response JSON Object<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>value</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http get">
+<dt class="sig sig-object http" id="get--ksa-mission-(id)-delta-v-short">
+<span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/delta-v-short</span></span><a class="headerlink" href="#get--ksa-mission-(id)-delta-v-short" title="Link to this definition">#</a></dt>
+<dd><p>The delta-V the mission needs beyond what the stages carry, in <span class="math notranslate nohighlight">\(\mathrm{m/s}\)</span>.
+Zero when the stages carry enough.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-mission"><span class="std std-ref">Mission</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Response JSON Object<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>value</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http get">
+<dt class="sig sig-object http" id="get--ksa-mission-(id)-delta-v-margin">
+<span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/delta-v-margin</span></span><a class="headerlink" href="#get--ksa-mission-(id)-delta-v-margin" title="Link to this definition">#</a></dt>
+<dd><p>The margin added to the delta-V of each step, as a fraction, e.g. 0.1 for ten
+percent. The game’s settings set it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-mission"><span class="std std-ref">Mission</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Response JSON Object<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>value</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http get">
+<dt class="sig sig-object http" id="get--ksa-mission-(id)-stage-delta-v">
+<span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/stage-delta-v</span></span><a class="headerlink" href="#get--ksa-mission-(id)-stage-delta-v" title="Link to this definition">#</a></dt>
+<dd><p>The delta-V each stage delivers on the mission, in <span class="math notranslate nohighlight">\(\mathrm{m/s}\)</span>, keyed by the
+stage’s sequence number.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A stage that fires in air delivers less than in vacuum. See
+<a class="reference internal" href="#get--ksa-mission-(id)-stage-vacuum-delta-v" title="GET /ksa/mission/(id)/stage-vacuum-delta-v"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/ksa/mission/(id)/stage-vacuum-delta-v</span></code></a> and <a class="reference internal" href="parts.html#get--ksa-part-(id)-sequence" title="GET /ksa/part/(id)/sequence"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/ksa/part/(id)/sequence</span></code></a>.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-mission"><span class="std std-ref">Mission</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Response JSON Object<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>value</strong> (<em>dictionary&lt;int32, float&gt;</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http get">
+<dt class="sig sig-object http" id="get--ksa-mission-(id)-stage-vacuum-delta-v">
+<span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/stage-vacuum-delta-v</span></span><a class="headerlink" href="#get--ksa-mission-(id)-stage-vacuum-delta-v" title="Link to this definition">#</a></dt>
+<dd><p>The delta-V of each stage in vacuum, in <span class="math notranslate nohighlight">\(\mathrm{m/s}\)</span>, keyed by the stage’s
+sequence number.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-mission"><span class="std std-ref">Mission</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Response JSON Object<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>value</strong> (<em>dictionary&lt;int32, float&gt;</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http post">
+<dt class="sig sig-object http" id="post--ksa-mission-(id)-plan-burns">
+<span class="sig-name descname"><span class="pre">POST</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/plan-burns</span></span><a class="headerlink" href="#post--ksa-mission-(id)-plan-burns" title="Link to this definition">#</a></dt>
+<dd><p>Plan the burns of the steps ahead, as the game’s mission planner does. Completes
+once the planner has finished, and returns how far it got.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The planner stops at the next landing or aerobrake. The burns it plans are held as a
+preview, until <a class="reference internal" href="#post--ksa-mission-(id)-create-burns" title="POST /ksa/mission/(id)/create-burns"><code class="xref http http-post docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/ksa/mission/(id)/create-burns</span></code></a> adds them to the vehicle. The game holds one
+preview for every vehicle, so planning discards the preview of another vehicle, and
+the mission planner window shares it. Throws an exception if the vehicle is on the
+ground, has not done its launch step, or has no steps ahead.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-mission"><span class="std std-ref">Mission</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Response JSON Object<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>value</strong> (<em>KSA.MissionBurnPlanStatus</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>May take more than one game update to complete.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http get">
+<dt class="sig sig-object http" id="get--ksa-mission-(id)-planned-burn-count">
+<span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/planned-burn-count</span></span><a class="headerlink" href="#get--ksa-mission-(id)-planned-burn-count" title="Link to this definition">#</a></dt>
+<dd><p>The number of burns in the preview of <a class="reference internal" href="#post--ksa-mission-(id)-plan-burns" title="POST /ksa/mission/(id)/plan-burns"><code class="xref http http-post docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/ksa/mission/(id)/plan-burns</span></code></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Zero while the burns are being planned, and when the vehicle has no preview.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-mission"><span class="std std-ref">Mission</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Response JSON Object<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>value</strong> (<em>int32</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http post">
+<dt class="sig sig-object http" id="post--ksa-mission-(id)-create-burns">
+<span class="sig-name descname"><span class="pre">POST</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/create-burns</span></span><a class="headerlink" href="#post--ksa-mission-(id)-create-burns" title="Link to this definition">#</a></dt>
+<dd><p>Add the burns of the preview of <a class="reference internal" href="#post--ksa-mission-(id)-plan-burns" title="POST /ksa/mission/(id)/plan-burns"><code class="xref http http-post docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/ksa/mission/(id)/plan-burns</span></code></a> to the vehicle, in place of
+the burns created for the mission before. Completes once the vehicle has them.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Throws an exception if the vehicle has no preview with burns, or if the vehicle’s
+path has changed or a burn time has passed since the burns were planned. See
+<a class="reference internal" href="burn.html#get--ksa-burn-(id)-mission-step" title="GET /ksa/burn/(id)/mission-step"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/ksa/burn/(id)/mission-step</span></code></a>.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-mission"><span class="std std-ref">Mission</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-even"><p>May take more than one game update to complete.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http post">
+<dt class="sig sig-object http" id="post--ksa-mission-(id)-discard-burns">
+<span class="sig-name descname"><span class="pre">POST</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/discard-burns</span></span><a class="headerlink" href="#post--ksa-mission-(id)-discard-burns" title="Link to this definition">#</a></dt>
+<dd><p>Discard the preview of <a class="reference internal" href="#post--ksa-mission-(id)-plan-burns" title="POST /ksa/mission/(id)/plan-burns"><code class="xref http http-post docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/ksa/mission/(id)/plan-burns</span></code></a>, and stop the planner if it is running.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-mission"><span class="std std-ref">Mission</span></a> object.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http post">
+<dt class="sig sig-object http" id="post--ksa-mission-(id)-remove-burns">
+<span class="sig-name descname"><span class="pre">POST</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/remove-burns</span></span><a class="headerlink" href="#post--ksa-mission-(id)-remove-burns" title="Link to this definition">#</a></dt>
+<dd><p>Remove the vehicle’s burns created for the mission, and stop the game correcting
+them. Completes once the vehicle no longer has them.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-mission"><span class="std std-ref">Mission</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-even"><p>May take more than one game update to complete.</p>
+</dd>
+</dl>
+</dd></dl>
+
 <p class="rubric" id="http-ksa-missiondestination">MissionDestination</p>
 <p>Where a mission goes. See <a class="reference internal" href="#get--ksa-mission-(id)-destination" title="GET /ksa/mission/(id)/destination"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/ksa/mission/(id)/destination</span></code></a>.</p>
 <p>Passed and returned as the name of one of its values:</p>
 <dl class="simple">
 <dt><code class="docutils literal notranslate"><span class="pre">&quot;none&quot;</span></code></dt><dd><p>No destination.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">&quot;low_orbit&quot;</span></code></dt><dd><p>A low orbit around the home body.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">&quot;low_orbit&quot;</span></code></dt><dd><p>A low orbit around the body the mission starts from.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">&quot;body&quot;</span></code></dt><dd><p>Another body, given by <a class="reference internal" href="#get--ksa-mission-(id)-body" title="GET /ksa/mission/(id)/body"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/ksa/mission/(id)/body</span></code></a>.</p>
 </dd>
@@ -1575,6 +2334,548 @@ until it has.</p>
 <dt><code class="docutils literal notranslate"><span class="pre">&quot;one_way&quot;</span></code></dt><dd><p>Goes and stays.</p>
 </dd>
 </dl>
+<p class="rubric" id="http-ksa-missionstep">MissionStep</p>
+<p>A step of a mission, such as a transfer, a capture or a stay. Obtained from
+<a class="reference internal" href="#get--ksa-mission-(id)-steps" title="GET /ksa/mission/(id)/steps"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/ksa/mission/(id)/steps</span></code></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A step is identified by its place in the plan. Adding or removing a step before it
+moves it to another step.</p>
+</div>
+<p>A <code class="docutils literal notranslate"><span class="pre">MissionStep</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<dl class="http get">
+<dt class="sig sig-object http" id="get--ksa-mission-step-(id)-index">
+<span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission-step/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/index</span></span><a class="headerlink" href="#get--ksa-mission-step-(id)-index" title="Link to this definition">#</a></dt>
+<dd><p>The place of the step in the plan, counting from zero.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-missionstep"><span class="std std-ref">MissionStep</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Response JSON Object<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>value</strong> (<em>int32</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http get">
+<dt class="sig sig-object http" id="get--ksa-mission-step-(id)-kind">
+<span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission-step/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/kind</span></span><a class="headerlink" href="#get--ksa-mission-step-(id)-kind" title="Link to this definition">#</a></dt>
+<dd><p>The kind of step.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-missionstep"><span class="std std-ref">MissionStep</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Response JSON Object<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>value</strong> (<em>KSA.MissionStepKind</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http get">
+<dt class="sig sig-object http" id="get--ksa-mission-step-(id)-body">
+<span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission-step/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/body</span></span><a class="headerlink" href="#get--ksa-mission-step-(id)-body" title="Link to this definition">#</a></dt>
+<dd><p>The body of the step, or <code class="docutils literal notranslate"><span class="pre">null</span></code> if the body is not in the current star system.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-missionstep"><span class="std std-ref">MissionStep</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Response JSON Object<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>value</strong> (<em>KSA.Body?</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http get">
+<dt class="sig sig-object http" id="get--ksa-mission-step-(id)-stay-length">
+<span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission-step/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/stay-length</span></span><a class="headerlink" href="#get--ksa-mission-step-(id)-stay-length" title="Link to this definition">#</a></dt>
+<dd><p>The length of a stay step, in seconds. Throws an exception if the step is not a stay.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A stay is <a class="reference internal" href="#get--ksa-mission-(id)-stay" title="GET /ksa/mission/(id)/stay"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/ksa/mission/(id)/stay</span></code></a> long until a length is set. See
+<a class="reference internal" href="#post--ksa-mission-step-(id)-reset-stay-length" title="POST /ksa/mission-step/(id)/reset-stay-length"><code class="xref http http-post docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/ksa/mission-step/(id)/reset-stay-length</span></code></a>.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-missionstep"><span class="std std-ref">MissionStep</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Response JSON Object<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>value</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http put">
+<dt class="sig sig-object http" id="put--ksa-mission-step-(id)-stay-length">
+<span class="sig-name descname"><span class="pre">PUT</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission-step/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/stay-length</span></span><a class="headerlink" href="#put--ksa-mission-step-(id)-stay-length" title="Link to this definition">#</a></dt>
+<dd><p>The length of a stay step, in seconds. Throws an exception if the step is not a stay.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A stay is <a class="reference internal" href="#get--ksa-mission-(id)-stay" title="GET /ksa/mission/(id)/stay"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/ksa/mission/(id)/stay</span></code></a> long until a length is set. See
+<a class="reference internal" href="#post--ksa-mission-step-(id)-reset-stay-length" title="POST /ksa/mission-step/(id)/reset-stay-length"><code class="xref http http-post docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/ksa/mission-step/(id)/reset-stay-length</span></code></a>.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-missionstep"><span class="std std-ref">MissionStep</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Request JSON Object<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>value</strong> (<em>float</em>) – The new value.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http post">
+<dt class="sig sig-object http" id="post--ksa-mission-step-(id)-reset-stay-length">
+<span class="sig-name descname"><span class="pre">POST</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission-step/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/reset-stay-length</span></span><a class="headerlink" href="#post--ksa-mission-step-(id)-reset-stay-length" title="Link to this definition">#</a></dt>
+<dd><p>Set the length of a stay step back to <a class="reference internal" href="#get--ksa-mission-(id)-stay" title="GET /ksa/mission/(id)/stay"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/ksa/mission/(id)/stay</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-missionstep"><span class="std std-ref">MissionStep</span></a> object.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http get">
+<dt class="sig sig-object http" id="get--ksa-mission-step-(id)-arrival-altitude">
+<span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission-step/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/arrival-altitude</span></span><a class="headerlink" href="#get--ksa-mission-step-(id)-arrival-altitude" title="Link to this definition">#</a></dt>
+<dd><p>The altitude the step arrives at, in meters above the body’s mean radius. For an
+aerobrake, the altitude the vehicle dips to.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Until set, the game picks a low orbit, or for an aerobrake a depth into the
+atmosphere. See <a class="reference internal" href="#post--ksa-mission-step-(id)-reset-arrival-altitude" title="POST /ksa/mission-step/(id)/reset-arrival-altitude"><code class="xref http http-post docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/ksa/mission-step/(id)/reset-arrival-altitude</span></code></a>.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-missionstep"><span class="std std-ref">MissionStep</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Response JSON Object<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>value</strong> (<em>double</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http put">
+<dt class="sig sig-object http" id="put--ksa-mission-step-(id)-arrival-altitude">
+<span class="sig-name descname"><span class="pre">PUT</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission-step/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/arrival-altitude</span></span><a class="headerlink" href="#put--ksa-mission-step-(id)-arrival-altitude" title="Link to this definition">#</a></dt>
+<dd><p>The altitude the step arrives at, in meters above the body’s mean radius. For an
+aerobrake, the altitude the vehicle dips to.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Until set, the game picks a low orbit, or for an aerobrake a depth into the
+atmosphere. See <a class="reference internal" href="#post--ksa-mission-step-(id)-reset-arrival-altitude" title="POST /ksa/mission-step/(id)/reset-arrival-altitude"><code class="xref http http-post docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/ksa/mission-step/(id)/reset-arrival-altitude</span></code></a>.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-missionstep"><span class="std std-ref">MissionStep</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Request JSON Object<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>value</strong> (<em>double</em>) – The new value.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http post">
+<dt class="sig sig-object http" id="post--ksa-mission-step-(id)-reset-arrival-altitude">
+<span class="sig-name descname"><span class="pre">POST</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission-step/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/reset-arrival-altitude</span></span><a class="headerlink" href="#post--ksa-mission-step-(id)-reset-arrival-altitude" title="Link to this definition">#</a></dt>
+<dd><p>Set the arrival altitude of the step back to the game’s choice.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-missionstep"><span class="std std-ref">MissionStep</span></a> object.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http get">
+<dt class="sig sig-object http" id="get--ksa-mission-step-(id)-aerobrake">
+<span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission-step/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/aerobrake</span></span><a class="headerlink" href="#get--ksa-mission-step-(id)-aerobrake" title="Link to this definition">#</a></dt>
+<dd><p>Whether the step slows the vehicle in the body’s atmosphere.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Setting it throws an exception if the body has no atmosphere, or the step is a
+flyby.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-missionstep"><span class="std std-ref">MissionStep</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Response JSON Object<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>value</strong> (<em>bool</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http put">
+<dt class="sig sig-object http" id="put--ksa-mission-step-(id)-aerobrake">
+<span class="sig-name descname"><span class="pre">PUT</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission-step/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/aerobrake</span></span><a class="headerlink" href="#put--ksa-mission-step-(id)-aerobrake" title="Link to this definition">#</a></dt>
+<dd><p>Whether the step slows the vehicle in the body’s atmosphere.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Setting it throws an exception if the body has no atmosphere, or the step is a
+flyby.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-missionstep"><span class="std std-ref">MissionStep</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Request JSON Object<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>value</strong> (<em>bool</em>) – The new value.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http get">
+<dt class="sig sig-object http" id="get--ksa-mission-step-(id)-time">
+<span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission-step/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/time</span></span><a class="headerlink" href="#get--ksa-mission-step-(id)-time" title="Link to this definition">#</a></dt>
+<dd><p>The planned time of the step, in seconds.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-missionstep"><span class="std std-ref">MissionStep</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Response JSON Object<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>value</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http get">
+<dt class="sig sig-object http" id="get--ksa-mission-step-(id)-wait">
+<span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission-step/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/wait</span></span><a class="headerlink" href="#get--ksa-mission-step-(id)-wait" title="Link to this definition">#</a></dt>
+<dd><p>The time the step waits for a transfer window home, in seconds.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-missionstep"><span class="std std-ref">MissionStep</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Response JSON Object<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>value</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http get">
+<dt class="sig sig-object http" id="get--ksa-mission-step-(id)-leg">
+<span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission-step/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/leg</span></span><a class="headerlink" href="#get--ksa-mission-step-(id)-leg" title="Link to this definition">#</a></dt>
+<dd><p>The leg of the mission the step is in.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-missionstep"><span class="std std-ref">MissionStep</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Response JSON Object<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>value</strong> (<em>KSA.MissionLeg</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http get">
+<dt class="sig sig-object http" id="get--ksa-mission-step-(id)-done">
+<span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission-step/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/done</span></span><a class="headerlink" href="#get--ksa-mission-step-(id)-done" title="Link to this definition">#</a></dt>
+<dd><p>Whether the vehicle has done the step.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-missionstep"><span class="std std-ref">MissionStep</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Response JSON Object<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>value</strong> (<em>bool</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http get">
+<dt class="sig sig-object http" id="get--ksa-mission-step-(id)-done-ut">
+<span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission-step/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/done-ut</span></span><a class="headerlink" href="#get--ksa-mission-step-(id)-done-ut" title="Link to this definition">#</a></dt>
+<dd><p>The universal time the vehicle did the step, in seconds. Not a number until it has.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-missionstep"><span class="std std-ref">MissionStep</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Response JSON Object<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>value</strong> (<em>double</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http get">
+<dt class="sig sig-object http" id="get--ksa-mission-step-(id)-delta-v">
+<span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission-step/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/delta-v</span></span><a class="headerlink" href="#get--ksa-mission-step-(id)-delta-v" title="Link to this definition">#</a></dt>
+<dd><p>The delta-V the step needs, in <span class="math notranslate nohighlight">\(\mathrm{m/s}\)</span>. Not a number if a body of the
+plan, up to this step, is not in the current star system.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Setting it fixes the step’s delta-V in place of the game’s figure. See
+<a class="reference internal" href="#post--ksa-mission-step-(id)-reset-delta-v" title="POST /ksa/mission-step/(id)/reset-delta-v"><code class="xref http http-post docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/ksa/mission-step/(id)/reset-delta-v</span></code></a>. Throws an exception if the value is negative.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-missionstep"><span class="std std-ref">MissionStep</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Response JSON Object<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>value</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http put">
+<dt class="sig sig-object http" id="put--ksa-mission-step-(id)-delta-v">
+<span class="sig-name descname"><span class="pre">PUT</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission-step/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/delta-v</span></span><a class="headerlink" href="#put--ksa-mission-step-(id)-delta-v" title="Link to this definition">#</a></dt>
+<dd><p>The delta-V the step needs, in <span class="math notranslate nohighlight">\(\mathrm{m/s}\)</span>. Not a number if a body of the
+plan, up to this step, is not in the current star system.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Setting it fixes the step’s delta-V in place of the game’s figure. See
+<a class="reference internal" href="#post--ksa-mission-step-(id)-reset-delta-v" title="POST /ksa/mission-step/(id)/reset-delta-v"><code class="xref http http-post docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/ksa/mission-step/(id)/reset-delta-v</span></code></a>. Throws an exception if the value is negative.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-missionstep"><span class="std std-ref">MissionStep</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Request JSON Object<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>value</strong> (<em>float</em>) – The new value.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http post">
+<dt class="sig sig-object http" id="post--ksa-mission-step-(id)-reset-delta-v">
+<span class="sig-name descname"><span class="pre">POST</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission-step/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/reset-delta-v</span></span><a class="headerlink" href="#post--ksa-mission-step-(id)-reset-delta-v" title="Link to this definition">#</a></dt>
+<dd><p>Set the delta-V of the step back to the game’s figure.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-missionstep"><span class="std std-ref">MissionStep</span></a> object.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http get">
+<dt class="sig sig-object http" id="get--ksa-mission-step-(id)-delta-v-status">
+<span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission-step/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/delta-v-status</span></span><a class="headerlink" href="#get--ksa-mission-step-(id)-delta-v-status" title="Link to this definition">#</a></dt>
+<dd><p>How the delta-V of the step was found.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-missionstep"><span class="std std-ref">MissionStep</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Response JSON Object<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>value</strong> (<em>KSA.MissionDeltaVStatus</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http get">
+<dt class="sig sig-object http" id="get--ksa-mission-step-(id)-delta-v-with-margin">
+<span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission-step/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/delta-v-with-margin</span></span><a class="headerlink" href="#get--ksa-mission-step-(id)-delta-v-with-margin" title="Link to this definition">#</a></dt>
+<dd><p>The delta-V of the step with the margin, in <span class="math notranslate nohighlight">\(\mathrm{m/s}\)</span>. See
+<a class="reference internal" href="#get--ksa-mission-(id)-delta-v-margin" title="GET /ksa/mission/(id)/delta-v-margin"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/ksa/mission/(id)/delta-v-margin</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-missionstep"><span class="std std-ref">MissionStep</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Response JSON Object<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>value</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http get">
+<dt class="sig sig-object http" id="get--ksa-mission-step-(id)-delta-v-short">
+<span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission-step/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/delta-v-short</span></span><a class="headerlink" href="#get--ksa-mission-step-(id)-delta-v-short" title="Link to this definition">#</a></dt>
+<dd><p>The delta-V of the step beyond what the stages have left, in <span class="math notranslate nohighlight">\(\mathrm{m/s}\)</span>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-missionstep"><span class="std std-ref">MissionStep</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Response JSON Object<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>value</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http get">
+<dt class="sig sig-object http" id="get--ksa-mission-step-(id)-twr">
+<span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission-step/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/twr</span></span><a class="headerlink" href="#get--ksa-mission-step-(id)-twr" title="Link to this definition">#</a></dt>
+<dd><p>The thrust to weight ratio of the stage that flies a launch or a powered landing.
+Zero if the vehicle has no engines for it, and not a number for other steps.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-missionstep"><span class="std std-ref">MissionStep</span></a> object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Response JSON Object<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>value</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="http post">
+<dt class="sig sig-object http" id="post--ksa-mission-step-(id)-remove">
+<span class="sig-name descname"><span class="pre">POST</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission-step/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/remove</span></span><a class="headerlink" href="#post--ksa-mission-step-(id)-remove" title="Link to this definition">#</a></dt>
+<dd><p>Remove the step from the plan. Removing a transfer removes the steps of its visit.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – The identifier of the <a class="reference internal" href="#http-ksa-missionstep"><span class="std std-ref">MissionStep</span></a> object.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<p class="rubric" id="http-ksa-missionstepkind">MissionStepKind</p>
+<p>The kind of a step of a mission. See <a class="reference internal" href="#get--ksa-mission-step-(id)-kind" title="GET /ksa/mission-step/(id)/kind"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/ksa/mission-step/(id)/kind</span></code></a>.</p>
+<p>Passed and returned as the name of one of its values:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">&quot;launch&quot;</span></code></dt><dd><p>Launch into low orbit.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">&quot;transfer&quot;</span></code></dt><dd><p>Transfer to another body.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">&quot;capture&quot;</span></code></dt><dd><p>Capture into orbit on arrival.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">&quot;land&quot;</span></code></dt><dd><p>Land on the body.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">&quot;stay&quot;</span></code></dt><dd><p>Stay at the body.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">&quot;flyby&quot;</span></code></dt><dd><p>Fly past the body.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">&quot;custom&quot;</span></code></dt><dd><p>A mission with a length set by the player. See <a class="reference internal" href="#get--ksa-mission-(id)-custom" title="GET /ksa/mission/(id)/custom"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/ksa/mission/(id)/custom</span></code></a>.</p>
+</dd>
+</dl>
+<p class="rubric" id="http-ksa-missiondeltavstatus">MissionDeltaVStatus</p>
+<p>How the delta-V of a mission step was found. See <a class="reference internal" href="#get--ksa-mission-step-(id)-delta-v-status" title="GET /ksa/mission-step/(id)/delta-v-status"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/ksa/mission-step/(id)/delta-v-status</span></code></a>.</p>
+<p>Passed and returned as the name of one of its values:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">&quot;worked&quot;</span></code></dt><dd><p>Worked out from the orbits of the step.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">&quot;typed&quot;</span></code></dt><dd><p>Set for the step. See <a class="reference internal" href="#get--ksa-mission-step-(id)-delta-v" title="GET /ksa/mission-step/(id)/delta-v"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/ksa/mission-step/(id)/delta-v</span></code></a>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">&quot;no_burn&quot;</span></code></dt><dd><p>The step needs no burn.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">&quot;aerobraked&quot;</span></code></dt><dd><p>The step slows in the atmosphere.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">&quot;no_engines&quot;</span></code></dt><dd><p>The vehicle has no engines to fly the step.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">&quot;interstellar&quot;</span></code></dt><dd><p>The step goes to another star system.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">&quot;unknown_body&quot;</span></code></dt><dd><p>The body of the step is not in the current star system.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">&quot;done&quot;</span></code></dt><dd><p>The vehicle has done the step.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">&quot;from_burns&quot;</span></code></dt><dd><p>The sum of the burns planned for the step.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">&quot;under_way&quot;</span></code></dt><dd><p>The vehicle is flying the step.</p>
+</dd>
+</dl>
+<p class="rubric" id="http-ksa-missionburnplanstatus">MissionBurnPlanStatus</p>
+<p>The outcome of planning the burns of a mission. See <a class="reference internal" href="#post--ksa-mission-(id)-plan-burns" title="POST /ksa/mission/(id)/plan-burns"><code class="xref http http-post docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/ksa/mission/(id)/plan-burns</span></code></a>.</p>
+<p>Passed and returned as the name of one of its values:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">&quot;complete&quot;</span></code></dt><dd><p>Burns are planned for every step.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">&quot;stopped_at_land&quot;</span></code></dt><dd><p>Planning stopped at a landing, which the planner leaves to the pilot.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">&quot;landing_misses_destination&quot;</span></code></dt><dd><p>The path lands short of the destination.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">&quot;stopped_at_aerobrake&quot;</span></code></dt><dd><p>Planning stopped at an aerobrake, which changes the orbit in a way the planner cannot predict.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">&quot;step_not_plannable&quot;</span></code></dt><dd><p>A step cannot be planned.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">&quot;no_usable_transfer&quot;</span></code></dt><dd><p>No transfer to the next body was found.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">&quot;correction_failed&quot;</span></code></dt><dd><p>A correction burn could not be planned.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">&quot;misses_target&quot;</span></code></dt><dd><p>The path misses the target body.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">&quot;no_path_onward&quot;</span></code></dt><dd><p>No path leads on from a step.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">&quot;canceled&quot;</span></code></dt><dd><p>The planning was canceled.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">&quot;failed&quot;</span></code></dt><dd><p>The planner failed.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">&quot;under_way_misses&quot;</span></code></dt><dd><p>The step under way misses its target.</p>
+</dd>
+</dl>
 <p class="rubric" id="http-ksa-missionleg">MissionLeg</p>
 <p>A leg of a mission. See <a class="reference internal" href="#post--ksa-habitat-zone-(id)-planned-kittens" title="POST /ksa/habitat-zone/(id)/planned-kittens"><code class="xref http http-post docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/ksa/habitat-zone/(id)/planned-kittens</span></code></a>.</p>
 <p>Passed and returned as the name of one of its values:</p>
@@ -1591,11 +2892,12 @@ until it has.</p>
 the life support window shows it. Obtained from <a class="reference internal" href="#get--ksa-habitat-zone-(id)-mission-supplies" title="GET /ksa/habitat-zone/(id)/mission-supplies"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/ksa/habitat-zone/(id)/mission-supplies</span></code></a>.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The check takes the legs left in the mission as planned, counted from the vehicle’s
-launch, and the kittens planned for each leg. The times are from now.</p>
+<p>The check takes the legs left in the mission, as <a class="reference internal" href="#get--ksa-mission-(id)-time-left" title="GET /ksa/mission/(id)/time-left"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/ksa/mission/(id)/time-left</span></code></a> counts
+them, and the kittens planned for each leg. The times are from now.</p>
 </div>
-<p>A <code class="docutils literal notranslate"><span class="pre">MissionSupplies</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">MissionSupplies</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--ksa-mission-supplies-(id)-verdict">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/ksa/mission-supplies/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/verdict</span></span><a class="headerlink" href="#get--ksa-mission-supplies-(id)-verdict" title="Link to this definition">#</a></dt>
@@ -1711,8 +3013,9 @@ Infinite if it lasts the mission.</p>
 <p class="rubric" id="http-ksa-habitat">Habitat</p>
 <p>A habitable or storage space in a part, which holds meals and carbon dioxide scrubber
 canisters. Obtained from <a class="reference internal" href="parts.html#get--ksa-part-(id)-habitats" title="GET /ksa/part/(id)/habitats"><code class="xref http http-get docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/ksa/part/(id)/habitats</span></code></a>.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">Habitat</span></code> object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">Habitat</span></code> object is returned as <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">...}</span></code>, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as <code class="docutils literal notranslate"><span class="pre">(id)</span></code>.</p>
 <dl class="http get">
 <dt class="sig sig-object http" id="get--ksa-habitat-(id)-part">
 <span class="sig-name descname"><span class="pre">GET</span> </span><span class="sig-name descname"><span class="pre">/ksa/habitat/</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">id</span></em><span class="sig-paren">)</span><span class="sig-name descname"><span class="pre">/part</span></span><a class="headerlink" href="#get--ksa-habitat-(id)-part" title="Link to this definition">#</a></dt>
@@ -1880,6 +3183,9 @@ move them.</p>
 <li><p><strong>meals</strong> (<em>int32</em>) – The number of meals to move. Optional, defaults to <code class="docutils literal notranslate"><span class="pre">0</span></code>.</p></li>
 <li><p><strong>canisters</strong> (<em>int32</em>) – The number of canisters to move. Optional, defaults to <code class="docutils literal notranslate"><span class="pre">0</span></code>.</p></li>
 </ul>
+</dd>
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>May take more than one game update to complete.</p>
 </dd>
 </dl>
 </dd></dl>

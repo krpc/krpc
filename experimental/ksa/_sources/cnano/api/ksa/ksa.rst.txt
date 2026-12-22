@@ -118,6 +118,70 @@ Provides functionality to interact with Kitten Space Agency.
 
 
 
+.. function:: krpc_error_t krpc_KSA_SignalRequired(krpc_connection_t connection, bool * returnValue)
+.. function:: krpc_error_t krpc_KSA_set_SignalRequired(krpc_connection_t connection, bool value)
+
+   Whether a probe needs a signal to a ground station for full control, the game's
+   Require Signal rule.
+
+   
+
+   .. note::
+
+      Clients control a vehicle whatever its signal. See :func:`krpc_KSA_Vehicle_Comms`.
+
+
+
+
+.. function:: krpc_error_t krpc_KSA_CommsRangeScale(krpc_connection_t connection, float * returnValue)
+.. function:: krpc_error_t krpc_KSA_set_CommsRangeScale(krpc_connection_t connection, float value)
+
+   The factor the comms rules scale the range of every antenna by.
+
+   
+
+   .. note::
+
+      Throws an exception if the factor is not a positive number.
+
+
+
+
+.. function:: krpc_error_t krpc_KSA_GroundStationRangeScale(krpc_connection_t connection, float * returnValue)
+.. function:: krpc_error_t krpc_KSA_set_GroundStationRangeScale(krpc_connection_t connection, float value)
+
+   The factor the comms rules scale the range of links to ground stations by.
+
+   
+
+   .. note::
+
+      Throws an exception if the factor is not a positive number.
+
+
+
+
+.. function:: krpc_error_t krpc_KSA_CommsLineOfSight(krpc_connection_t connection, bool * returnValue)
+.. function:: krpc_error_t krpc_KSA_set_CommsLineOfSight(krpc_connection_t connection, bool value)
+
+   Whether bodies block signals, a comms rule.
+
+   
+
+
+
+
+.. function:: krpc_error_t krpc_KSA_CommsRelayPower(krpc_connection_t connection, bool * returnValue)
+.. function:: krpc_error_t krpc_KSA_set_CommsRelayPower(krpc_connection_t connection, bool value)
+
+   Whether an antenna draws power while it relays the signal of other vehicles, a comms
+   rule.
+
+   
+
+
+
+
 .. function:: krpc_error_t krpc_KSA_WarpTo(krpc_connection_t connection, double ut)
 
    Warp to the given universal time, and return once the warp has finished.
@@ -128,6 +192,7 @@ Provides functionality to interact with Kitten Space Agency.
     * **ut** -- The universal time to warp to, in seconds.
 
    
+   :Multi-Tick: May take more than one game update to complete.
 
    .. note::
 
@@ -146,7 +211,7 @@ Provides functionality to interact with Kitten Space Agency.
 
 
 
-.. function:: krpc_error_t krpc_KSA_LaunchVehicle(krpc_connection_t connection, krpc_KSA_Vehicle_t * returnValue, const char * name, const char * site)
+.. function:: krpc_error_t krpc_KSA_LaunchVehicle(krpc_connection_t connection, krpc_KSA_Vehicle_t * returnValue, krpc_string_t name, krpc_string_t site)
 
    Launch a vehicle from a launch site, and make it the active vehicle. Returns once
    the vehicle is on the launch site.
@@ -158,6 +223,8 @@ Provides functionality to interact with Kitten Space Agency.
 
    :returns: The vehicle. Its name is the vehicle's name, with a number appended if another vehicle has that name.
    
+   :Multi-Tick: May take more than one game update to complete.
+   :Streamable: No
 
    .. note::
 
@@ -167,7 +234,7 @@ Provides functionality to interact with Kitten Space Agency.
 
 
 
-.. function:: krpc_error_t krpc_KSA_SaveExists(krpc_connection_t connection, bool * returnValue, const char * name)
+.. function:: krpc_error_t krpc_KSA_SaveExists(krpc_connection_t connection, bool * returnValue, krpc_string_t name)
 
    Whether a save with the given name exists.
 
@@ -180,7 +247,7 @@ Provides functionality to interact with Kitten Space Agency.
 
 
 
-.. function:: krpc_error_t krpc_KSA_Save(krpc_connection_t connection, const char * name)
+.. function:: krpc_error_t krpc_KSA_Save(krpc_connection_t connection, krpc_string_t name)
 
    Save the game, replacing any save with the same name.
 
@@ -193,7 +260,7 @@ Provides functionality to interact with Kitten Space Agency.
 
 
 
-.. function:: krpc_error_t krpc_KSA_Load(krpc_connection_t connection, const char * name)
+.. function:: krpc_error_t krpc_KSA_Load(krpc_connection_t connection, krpc_string_t name)
 
    Load a save, and return once it has loaded. The game is paused after loading.
 
@@ -202,15 +269,18 @@ Provides functionality to interact with Kitten Space Agency.
     * **name** -- Name of the save.
 
    
+   :Multi-Tick: May take more than one game update to complete.
+   :Streamable: No
 
    .. note::
 
-      Throws an exception if the save does not exist.
+      Throws an exception if the save does not exist, or was made in a star system that
+      the running one does not contain.
 
 
 
 
-.. function:: krpc_error_t krpc_KSA_TakeScreenshot(krpc_connection_t connection, char * * returnValue, int32_t scale, bool ui)
+.. function:: krpc_error_t krpc_KSA_TakeScreenshot(krpc_connection_t connection, krpc_string_t * returnValue, int32_t scale, bool ui)
 
    Save a screenshot, as the screenshot key does, and return once the file is written.
 
@@ -221,6 +291,7 @@ Provides functionality to interact with Kitten Space Agency.
 
    :returns: The path of the PNG file, in the game's screenshots folder.
    
+   :Multi-Tick: May take more than one game update to complete.
 
    .. note::
 
@@ -229,7 +300,7 @@ Provides functionality to interact with Kitten Space Agency.
 
 
 
-.. function:: krpc_error_t krpc_KSA_ShowMessage(krpc_connection_t connection, const char * text, float duration, bool warning)
+.. function:: krpc_error_t krpc_KSA_ShowMessage(krpc_connection_t connection, krpc_string_t text, float duration, bool warning)
 
    Show a message in the middle of the screen.
 
@@ -346,3 +417,12 @@ Provides functionality to interact with Kitten Space Agency.
     * **to** -- The reference frame to convert the velocity to.
 
    :returns: The velocity in the frame *to*.
+   
+
+
+
+
+.. function:: krpc_error_t krpc_KSA_SignalLossControl(krpc_connection_t connection, krpc_KSA_SignalLossControl_t * returnValue)
+.. function:: krpc_error_t krpc_KSA_set_SignalLossControl(krpc_connection_t connection, krpc_KSA_SignalLossControl_t value)
+
+   What the player can still do with a probe that loses its signal, a comms rule.

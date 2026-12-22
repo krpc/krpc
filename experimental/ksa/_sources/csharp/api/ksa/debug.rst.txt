@@ -21,8 +21,8 @@ Debug
        * **body** -- The body to orbit.
        * **altitude** -- The altitude of the orbit above the mean radius, in meters.
 
-      :Game Scenes: All
-
+   
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -46,8 +46,8 @@ Debug
        * **meanAnomalyAtEpoch** -- The mean anomaly at the epoch, in radians.
        * **epoch** -- The universal time of the epoch, in seconds.
 
-      :Game Scenes: All
-
+   
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -66,8 +66,8 @@ Debug
        * **latitude** -- The latitude, in degrees.
        * **longitude** -- The longitude, in degrees.
 
-      :Game Scenes: All
-
+   
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -84,8 +84,8 @@ Debug
        * **position** -- The position of the vehicle, in meters.
        * **referenceFrame** -- The reference frame of the position.
 
-      :Game Scenes: All
-
+   
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -102,8 +102,8 @@ Debug
        * **velocity** -- The velocity of the vehicle, in meters per second.
        * **referenceFrame** -- The reference frame of the velocity.
 
-      :Game Scenes: All
-
+   
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -120,8 +120,8 @@ Debug
        * **rotation** -- The rotation of the vehicle, as a quaternion of the form ``(x, y, z, w)``.
        * **referenceFrame** -- The reference frame of the rotation.
 
-      :Game Scenes: All
-
+   
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -137,8 +137,8 @@ Debug
        * **angularVelocity** -- The angular velocity, in radians per second. The vector points along the axis of rotation, and its length is the rate.
        * **referenceFrame** -- The reference frame of the angular velocity.
 
-      :Game Scenes: All
-
+   
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -153,8 +153,8 @@ Debug
 
        * **vehicle** -- The vehicle.
 
-      :Game Scenes: All
-
+   
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -169,8 +169,8 @@ Debug
 
        * **vehicle** -- The vehicle.
 
-      :Game Scenes: All
-
+   
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -187,8 +187,8 @@ Debug
        * **name** -- The name of the copy.
 
       :returns: The copy.
-      :Game Scenes: All
-
+   
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -203,7 +203,8 @@ Debug
 
        * **vehicle** -- The vehicle.
 
-      :Game Scenes: All
+   
+      :Multi-Tick: May take more than one game update to complete.
 
    .. function:: static void ShowVelocityArrows(IConnection connection, bool visible)
 
@@ -213,7 +214,7 @@ Debug
 
        * **visible** -- Whether to show the arrows.
 
-      :Game Scenes: All
+   
 
    .. function:: static System.Collections.Generic.IList<string> RunCommand(IConnection connection, string command)
 
@@ -224,8 +225,7 @@ Debug
        * **command** -- The command and its arguments.
 
       :returns: The console output of the command, one line per message.
-      :Game Scenes: All
-
+   
 
       .. note::
 

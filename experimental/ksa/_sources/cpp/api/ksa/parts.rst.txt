@@ -140,6 +140,12 @@ Parts
 
    
 
+   .. function:: std::vector<Antenna> antennas()
+
+      The part's antennas.
+
+   
+
    .. function:: std::vector<PowerConsumer> power_consumers()
 
       The part's power consumers.
@@ -317,6 +323,7 @@ Parts
       once the change has applied.
 
    
+      :Multi-Tick: Setting it may take more than one game update to complete.
 
    .. function:: bool has_propellant()
 
@@ -418,6 +425,34 @@ Parts
          Some of the grain is left unburned when the motor burns out. Throws an exception
          if the engine is not a solid rocket motor.
 
+   .. function:: EngineCycle cycle()
+
+      How the engine feeds propellant to its combustion chamber.
+
+   
+
+
+
+.. namespace:: krpc::services::KSA
+.. enum-struct:: EngineCycle
+
+   How an engine feeds propellant to its combustion chamber. See :func:`Engine::cycle`.
+
+
+   .. enumerator:: not_modeled
+
+      The game does not model the feed, as for a solid rocket motor.
+
+
+   .. enumerator:: pressure_fed
+
+      Tank pressure drives the propellant.
+
+
+   .. enumerator:: gas_generator
+
+      Pumps driven by a turbine, which a gas generator drives.
+
 
 
 .. class:: Gimbal
@@ -500,6 +535,7 @@ Parts
       Whether the thrusters are active. Setting it returns once the change has applied.
 
    
+      :Multi-Tick: Setting it may take more than one game update to complete.
 
 
 
@@ -533,6 +569,7 @@ Parts
 
       :returns: The vehicles that separated from this one.
    
+      :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -577,6 +614,7 @@ Parts
 
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. function:: void cut()
 
@@ -585,6 +623,7 @@ Parts
 
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -683,6 +722,7 @@ Parts
 
       :returns: The new vehicles.
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -718,6 +758,7 @@ Parts
 
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -729,6 +770,7 @@ Parts
 
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 

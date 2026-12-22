@@ -210,6 +210,15 @@ Parts
 
       :Part.GetGeneratorsResponse: ``value`` (``repeated`` :grpc:service:`Generator <krpc.ksa.GeneratorService>`)
 
+   .. grpc:rpc:: GetAntennas (Part.GetAntennasRequest) returns (Part.GetAntennasResponse)
+
+      The part's antennas.
+
+      :Part.GetAntennasRequest:
+         * ``this`` (:grpc:service:`Part <krpc.ksa.PartService>`)
+
+      :Part.GetAntennasResponse: ``value`` (``repeated`` :grpc:service:`Antenna <krpc.ksa.AntennaService>`)
+
    .. grpc:rpc:: GetPowerConsumers (Part.GetPowerConsumersRequest) returns (Part.GetPowerConsumersResponse)
 
       The part's power consumers.
@@ -571,6 +580,31 @@ Parts
 
          Some of the grain is left unburned when the motor burns out. Throws an exception
          if the engine is not a solid rocket motor.
+
+   .. grpc:rpc:: GetCycle (Engine.GetCycleRequest) returns (Engine.GetCycleResponse)
+
+      How the engine feeds propellant to its combustion chamber.
+
+      :Engine.GetCycleRequest:
+         * ``this`` (:grpc:service:`Engine <krpc.ksa.EngineService>`)
+
+      :Engine.GetCycleResponse: ``value`` (:grpc:enum:`EngineCycle <krpc.ksa.EngineCycle>`)
+
+.. grpc:enum:: EngineCycle
+
+   How an engine feeds propellant to its combustion chamber. See :grpc:rpc:`EngineService.GetCycle <krpc.ksa.EngineService.GetCycle>`.
+
+   .. grpc:value:: ENGINE_CYCLE_NOT_MODELED
+
+      The game does not model the feed, as for a solid rocket motor.
+
+   .. grpc:value:: ENGINE_CYCLE_PRESSURE_FED
+
+      Tank pressure drives the propellant.
+
+   .. grpc:value:: ENGINE_CYCLE_GAS_GENERATOR
+
+      Pumps driven by a turbine, which a gas generator drives.
 
 .. grpc:service:: GimbalService
 

@@ -141,6 +141,80 @@ Provides functionality to interact with Kitten Space Agency.
 
 
 
+.. function:: getSignalRequired()
+              setSignalRequired(value)
+
+   Whether a probe needs a signal to a ground station for full control, the game's
+   Require Signal rule.
+
+   :Property: Can be read or written
+   :rtype: ``boolean``
+   
+
+   .. note::
+
+      Clients control a vehicle whatever its signal. See :meth:`KSA.Vehicle.getComms`.
+
+
+
+
+.. function:: getCommsRangeScale()
+              setCommsRangeScale(value)
+
+   The factor the comms rules scale the range of every antenna by.
+
+   :Property: Can be read or written
+   :rtype: ``number``
+   
+
+   .. note::
+
+      Throws an exception if the factor is not a positive number.
+
+
+
+
+.. function:: getGroundStationRangeScale()
+              setGroundStationRangeScale(value)
+
+   The factor the comms rules scale the range of links to ground stations by.
+
+   :Property: Can be read or written
+   :rtype: ``number``
+   
+
+   .. note::
+
+      Throws an exception if the factor is not a positive number.
+
+
+
+
+.. function:: getCommsLineOfSight()
+              setCommsLineOfSight(value)
+
+   Whether bodies block signals, a comms rule.
+
+   :Property: Can be read or written
+   :rtype: ``boolean``
+   
+
+
+
+
+.. function:: getCommsRelayPower()
+              setCommsRelayPower(value)
+
+   Whether an antenna draws power while it relays the signal of other vehicles, a comms
+   rule.
+
+   :Property: Can be read or written
+   :rtype: ``boolean``
+   
+
+
+
+
 .. function:: warpTo(ut)
 
    Warp to the given universal time, and return once the warp has finished.
@@ -149,6 +223,7 @@ Provides functionality to interact with Kitten Space Agency.
    :param ut: The universal time to warp to, in seconds.
    :type ut: ``number``
    
+   :Multi-Tick: May take more than one game update to complete.
 
    .. note::
 
@@ -181,6 +256,8 @@ Provides functionality to interact with Kitten Space Agency.
    :returns: The vehicle. Its name is the vehicle's name, with a number appended if another vehicle has that name.
    :rtype: :class:`KSA.Vehicle`
    
+   :Multi-Tick: May take more than one game update to complete.
+   :Streamable: No
 
    .. note::
 
@@ -220,10 +297,13 @@ Provides functionality to interact with Kitten Space Agency.
    :param name: Name of the save.
    :type name: ``string``
    
+   :Multi-Tick: May take more than one game update to complete.
+   :Streamable: No
 
    .. note::
 
-      Throws an exception if the save does not exist.
+      Throws an exception if the save does not exist, or was made in a star system that
+      the running one does not contain.
 
 
 
@@ -239,6 +319,7 @@ Provides functionality to interact with Kitten Space Agency.
    :returns: The path of the PNG file, in the game's screenshots folder.
    :rtype: ``string``
    
+   :Multi-Tick: May take more than one game update to complete.
 
    .. note::
 
@@ -371,3 +452,15 @@ Provides functionality to interact with Kitten Space Agency.
    :type to: :class:`KSA.ReferenceFrame`
    :returns: The velocity in the frame *to*.
    :rtype: ``[number, number, number]``
+   
+
+
+
+
+.. function:: getSignalLossControl()
+              setSignalLossControl(value)
+
+   What the player can still do with a probe that loses its signal, a comms rule.
+
+   :Property: Can be read or written
+   :rtype: :class:`KSA.SignalLossControl`

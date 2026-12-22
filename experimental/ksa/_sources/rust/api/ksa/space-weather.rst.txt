@@ -1,0 +1,56 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc_ksa::ksa
+
+Space Weather
+=============
+
+
+.. rust:struct:: CoronalMassEjection
+
+   A coronal mass ejection: a cloud of plasma thrown out by a star. One that reaches a body
+   with a magnetosphere can cause a geomagnetic storm. See
+   :rust:fn:`~krpc_ksa::ksa::Body::recent_coronal_mass_ejections` and
+   :rust:fn:`~krpc_ksa::ksa::Flight::incoming_coronal_mass_ejections`.
+
+   .. rust:fn:: star(&self) -> krpc::Result<Body>
+
+      The star that threw out the ejection.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: ut(&self) -> krpc::Result<f64>
+
+      The universal time at which the ejection left the star, in seconds.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: speed(&self) -> krpc::Result<f32>
+
+      The speed of the ejection as it leaves the star, in :math:`\mathrm{m/s}`.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: arrival_time(&self, vehicle: &Vehicle) -> krpc::Result<f64>
+
+      The universal time at which the shock of the ejection is forecast to reach the
+      vehicle, in seconds. Not a number if the ejection misses the vehicle, or has
+      already reached it.
+
+      :param vehicle: The vehicle.
+   
+
+      .. note::
+
+         The forecast the game's space weather window shows. It is uncertain by up to
+         :rust:fn:`~krpc_ksa::ksa::CoronalMassEjection::arrival_uncertainty`, which shrinks as the ejection nears.
+
+   .. rust:fn:: arrival_uncertainty(&self, vehicle: &Vehicle) -> krpc::Result<f32>
+
+      The uncertainty of :rust:fn:`~krpc_ksa::ksa::CoronalMassEjection::arrival_time`, in seconds. Not a number if the
+      ejection misses the vehicle, or has already reached it.
+
+      :param vehicle: The vehicle.

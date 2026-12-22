@@ -1,0 +1,263 @@
+.. default-domain:: grpc
+.. highlight:: protobuf
+.. grpc:package:: krpc.ksa
+
+Comms
+=====
+
+.. grpc:service:: CommsService
+
+   A vehicle's signal to a ground station, through the game's comms network. Obtained from
+   :grpc:rpc:`VehicleService.GetComms <krpc.ksa.VehicleService.GetComms>`.
+
+   .. note::
+
+      The game finds the signal of each vehicle once per simulation step, while
+      :grpc:rpc:`KSAService.GetSignalRequired <krpc.ksa.KSAService.GetSignalRequired>` is true. A client controls a vehicle whatever its signal, until it disconnects.
+
+   .. grpc:rpc:: GetCanCommunicate (Comms.GetCanCommunicateRequest) returns (Comms.GetCanCommunicateResponse)
+
+      Whether the vehicle has a signal to a ground station. True while
+      :grpc:rpc:`KSAService.GetSignalRequired <krpc.ksa.KSAService.GetSignalRequired>` is false.
+
+      :Comms.GetCanCommunicateRequest:
+         * ``this`` (:grpc:service:`Comms <krpc.ksa.CommsService>`)
+
+      :Comms.GetCanCommunicateResponse: ``value`` (``bool``)
+
+   .. grpc:rpc:: GetSignalStatus (Comms.GetSignalStatusRequest) returns (Comms.GetSignalStatusResponse)
+
+      Whether the vehicle has a signal, or why not.
+
+      :Comms.GetSignalStatusRequest:
+         * ``this`` (:grpc:service:`Comms <krpc.ksa.CommsService>`)
+
+      :Comms.GetSignalStatusResponse: ``value`` (:grpc:enum:`SignalStatus <krpc.ksa.SignalStatus>`)
+
+   .. grpc:rpc:: GetGroundStation (Comms.GetGroundStationRequest) returns (Comms.GetGroundStationResponse)
+
+      The name of the ground station the signal reaches, or ``null`` if it has none.
+
+      :Comms.GetGroundStationRequest:
+         * ``this`` (:grpc:service:`Comms <krpc.ksa.CommsService>`)
+
+      :Comms.GetGroundStationResponse: ``value`` (``optional string``)
+
+   .. grpc:rpc:: GetRelay (Comms.GetRelayRequest) returns (Comms.GetRelayResponse)
+
+      The vehicle the signal passes through first, or ``null`` if it goes straight to a
+      ground station.
+
+      :Comms.GetRelayRequest:
+         * ``this`` (:grpc:service:`Comms <krpc.ksa.CommsService>`)
+
+      :Comms.GetRelayResponse: ``value`` (:grpc:service:`Vehicle <krpc.ksa.VehicleService>`)
+
+      .. note::
+
+         For a vehicle without signal, this is the relay its signal came closest to reaching.
+
+   .. grpc:rpc:: GetOccluder (Comms.GetOccluderRequest) returns (Comms.GetOccluderResponse)
+
+      The body that blocks the signal, or ``null`` if none does.
+
+      :Comms.GetOccluderRequest:
+         * ``this`` (:grpc:service:`Comms <krpc.ksa.CommsService>`)
+
+      :Comms.GetOccluderResponse: ``value`` (:grpc:service:`Body <krpc.ksa.BodyService>`)
+
+   .. grpc:rpc:: GetHops (Comms.GetHopsRequest) returns (Comms.GetHopsResponse)
+
+      The number of links from the vehicle to the ground station. Zero without a signal.
+
+      :Comms.GetHopsRequest:
+         * ``this`` (:grpc:service:`Comms <krpc.ksa.CommsService>`)
+
+      :Comms.GetHopsResponse: ``value`` (``sint32``)
+
+   .. grpc:rpc:: GetRangeToGround (Comms.GetRangeToGroundRequest) returns (Comms.GetRangeToGroundResponse)
+
+      The distance at which the vehicle's best antenna reaches a ground station, in meters.
+      Zero if the vehicle has no antenna.
+
+      :Comms.GetRangeToGroundRequest:
+         * ``this`` (:grpc:service:`Comms <krpc.ksa.CommsService>`)
+
+      :Comms.GetRangeToGroundResponse: ``value`` (``double``)
+
+      .. note::
+
+         The range follows the comms rules, such as :grpc:rpc:`KSAService.GetCommsRangeScale <krpc.ksa.KSAService.GetCommsRangeScale>`.
+
+   .. grpc:rpc:: GetRelayingFor (Comms.GetRelayingForRequest) returns (Comms.GetRelayingForResponse)
+
+      The number of vehicles whose signal passes through this vehicle.
+
+      :Comms.GetRelayingForRequest:
+         * ``this`` (:grpc:service:`Comms <krpc.ksa.CommsService>`)
+
+      :Comms.GetRelayingForResponse: ``value`` (``sint32``)
+
+   .. grpc:rpc:: GetPath (Comms.GetPathRequest) returns (Comms.GetPathResponse)
+
+      The links from the vehicle to its ground station, in order. Empty without a signal.
+
+      :Comms.GetPathRequest:
+         * ``this`` (:grpc:service:`Comms <krpc.ksa.CommsService>`)
+
+      :Comms.GetPathResponse: ``value`` (``repeated`` :grpc:service:`CommsLink <krpc.ksa.CommsLinkService>`)
+
+.. grpc:enum:: SignalStatus
+
+   Whether a vehicle has a signal to a ground station, or why not. See :grpc:rpc:`CommsService.GetSignalStatus <krpc.ksa.CommsService.GetSignalStatus>`.
+
+   .. grpc:value:: SIGNAL_STATUS_NOT_TRACKED
+
+      The game does not track signals, as :grpc:rpc:`KSAService.GetSignalRequired <krpc.ksa.KSAService.GetSignalRequired>` is false.
+
+   .. grpc:value:: SIGNAL_STATUS_NO_ANTENNA
+
+      The vehicle has no antenna.
+
+   .. grpc:value:: SIGNAL_STATUS_LOST
+
+      The vehicle has no signal, for a reason the game has not worked out.
+
+   .. grpc:value:: SIGNAL_STATUS_OUT_OF_RANGE
+
+      Every ground station and relay is out of range.
+
+   .. grpc:value:: SIGNAL_STATUS_OCCLUDED
+
+      A body blocks the signal. See :grpc:rpc:`CommsService.GetOccluder <krpc.ksa.CommsService.GetOccluder>`.
+
+   .. grpc:value:: SIGNAL_STATUS_RELAY_UNPOWERED
+
+      The relay the signal would pass through has no power.
+
+   .. grpc:value:: SIGNAL_STATUS_CONNECTED
+
+      The vehicle has a signal.
+
+.. grpc:service:: CommsLinkService
+
+   A link in the path of a vehicle's signal to its ground station. Obtained from
+   :grpc:rpc:`CommsService.GetPath <krpc.ksa.CommsService.GetPath>`.
+
+   .. note::
+
+      The link is the one in the path when it was read. Read the path again for the current
+      links.
+
+   .. grpc:rpc:: GetDistance (CommsLink.GetDistanceRequest) returns (CommsLink.GetDistanceResponse)
+
+      The length of the link, in meters.
+
+      :CommsLink.GetDistanceRequest:
+         * ``this`` (:grpc:service:`CommsLink <krpc.ksa.CommsLinkService>`)
+
+      :CommsLink.GetDistanceResponse: ``value`` (``double``)
+
+   .. grpc:rpc:: GetRange (CommsLink.GetRangeRequest) returns (CommsLink.GetRangeResponse)
+
+      The longest the link can be, in meters.
+
+      :CommsLink.GetRangeRequest:
+         * ``this`` (:grpc:service:`CommsLink <krpc.ksa.CommsLinkService>`)
+
+      :CommsLink.GetRangeResponse: ``value`` (``double``)
+
+   .. grpc:rpc:: GetVehicle (CommsLink.GetVehicleRequest) returns (CommsLink.GetVehicleResponse)
+
+      The vehicle at the far end of the link, or ``null`` if it ends at a ground station.
+
+      :CommsLink.GetVehicleRequest:
+         * ``this`` (:grpc:service:`CommsLink <krpc.ksa.CommsLinkService>`)
+
+      :CommsLink.GetVehicleResponse: ``value`` (:grpc:service:`Vehicle <krpc.ksa.VehicleService>`)
+
+   .. grpc:rpc:: GetGroundStation (CommsLink.GetGroundStationRequest) returns (CommsLink.GetGroundStationResponse)
+
+      The name of the ground station at the far end of the link, or ``null`` if it ends
+      at a vehicle.
+
+      :CommsLink.GetGroundStationRequest:
+         * ``this`` (:grpc:service:`CommsLink <krpc.ksa.CommsLinkService>`)
+
+      :CommsLink.GetGroundStationResponse: ``value`` (``optional string``)
+
+.. grpc:service:: AntennaService
+
+   An antenna, which links its vehicle to ground stations and other vehicles. Obtained from
+   :grpc:rpc:`PartService.GetAntennas <krpc.ksa.PartService.GetAntennas>`.
+
+   .. note::
+
+      The range of a link is the square root of the range powers at its two ends. A vehicle
+      uses its antenna with the most range power.
+
+   .. grpc:rpc:: GetPart (Antenna.GetPartRequest) returns (Antenna.GetPartResponse)
+
+      The part the antenna is in.
+
+      :Antenna.GetPartRequest:
+         * ``this`` (:grpc:service:`Antenna <krpc.ksa.AntennaService>`)
+
+      :Antenna.GetPartResponse: ``value`` (:grpc:service:`Part <krpc.ksa.PartService>`)
+
+   .. grpc:rpc:: GetRangePower (Antenna.GetRangePowerRequest) returns (Antenna.GetRangePowerResponse)
+
+      The range power of the antenna, in meters.
+
+      :Antenna.GetRangePowerRequest:
+         * ``this`` (:grpc:service:`Antenna <krpc.ksa.AntennaService>`)
+
+      :Antenna.GetRangePowerResponse: ``value`` (``double``)
+
+   .. grpc:rpc:: GetRangeToGround (Antenna.GetRangeToGroundRequest) returns (Antenna.GetRangeToGroundResponse)
+
+      The distance at which the antenna reaches a ground station, in meters.
+
+      :Antenna.GetRangeToGroundRequest:
+         * ``this`` (:grpc:service:`Antenna <krpc.ksa.AntennaService>`)
+
+      :Antenna.GetRangeToGroundResponse: ``value`` (``double``)
+
+      .. note::
+
+         The range follows the comms rules, such as :grpc:rpc:`KSAService.GetCommsRangeScale <krpc.ksa.KSAService.GetCommsRangeScale>`, as the
+         editor's part info shows it.
+
+   .. grpc:rpc:: GetRelayPower (Antenna.GetRelayPowerRequest) returns (Antenna.GetRelayPowerResponse)
+
+      The power the antenna draws while it relays the signal of other vehicles, in watts.
+
+      :Antenna.GetRelayPowerRequest:
+         * ``this`` (:grpc:service:`Antenna <krpc.ksa.AntennaService>`)
+
+      :Antenna.GetRelayPowerResponse: ``value`` (``float``)
+
+   .. grpc:rpc:: GetRelaying (Antenna.GetRelayingRequest) returns (Antenna.GetRelayingResponse)
+
+      Whether the antenna relays the signal of other vehicles.
+
+      :Antenna.GetRelayingRequest:
+         * ``this`` (:grpc:service:`Antenna <krpc.ksa.AntennaService>`)
+
+      :Antenna.GetRelayingResponse: ``value`` (``bool``)
+
+.. grpc:enum:: SignalLossControl
+
+   What the player can still do with a probe that loses its signal. See :grpc:rpc:`KSAService.GetSignalLossControl <krpc.ksa.KSAService.GetSignalLossControl>`.
+
+   .. grpc:value:: SIGNAL_LOSS_CONTROL_NO_CONTROL
+
+      Burns uploaded while the probe had a signal fly, and nothing else can be controlled.
+
+   .. grpc:value:: SIGNAL_LOSS_CONTROL_ATTITUDE_ONLY
+
+      Attitude control only.
+
+   .. grpc:value:: SIGNAL_LOSS_CONTROL_FULL
+
+      Full control.

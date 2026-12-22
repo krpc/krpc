@@ -2,7 +2,7 @@ JavaScript
 ==========
 
 This page covers using the kRPC JavaScript client with the ``KSA`` service. The
-`kRPC JavaScript client guide <https://krpc.github.io/krpc/0.8.0/js.html>`_ covers the client in full.
+`kRPC JavaScript client guide <https://krpc.github.io/krpc/0.9.0/js.html>`_ covers the client in full.
 
 .. note::
 
@@ -17,7 +17,7 @@ Install the client from npm:
 
 .. code-block:: bash
 
-   npm install @krpc-org/krpc@0.8.0
+   npm install @krpc-org/krpc@0.9.0
 
 Then copy ``js/KSA.js`` and ``js/KSA.d.ts`` from the ``stubs`` folder of the release archive
 beside your script. The client builds the ``KSA`` service when it connects, and the stubs give
@@ -39,7 +39,7 @@ Import ``KSA.js`` before you connect, and the service is ``conn.ksa``:
    const vehicle = await conn.ksa.getActiveVehicle();
    console.log(await vehicle.getName());
 
-The `kRPC JavaScript client guide <https://krpc.github.io/krpc/0.8.0/js.html>`_ covers connecting, streams, events
+The `kRPC JavaScript client guide <https://krpc.github.io/krpc/0.9.0/js.html>`_ covers connecting, streams, events
 and the client's other features.
 
 API Reference

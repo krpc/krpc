@@ -101,7 +101,7 @@ Control
 
    .. attribute:: active_sequence: number
 
-      The number of the most recently activated sequence.
+      The number of the most recently activated sequence, or 0 if none has been.
 
       :Attribute: Read-only, cannot be set
 
@@ -110,6 +110,8 @@ Control
       Activates the next sequence, as the staging key does.
 
       :returns: The vehicles that separated from this one.
+
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 

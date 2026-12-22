@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>HTTP &#8212; kRPC v0.3.0 documentation</title>
+    <title>HTTP &#8212; kRPC v0.4.0 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=e259d695"></script>
+    <script src="_static/documentation_options.js?v=6c02275b"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
@@ -51,11 +51,11 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="KSA API" href="http/api/ksa.html" />
-    <link rel="prev" title="Computer" href="lua/api/kfs/computer.html" />
+    <link rel="prev" title="Computer" href="rust/api/kfs/computer.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.3.0" />
+  <meta name="docsearch:version" content="0.4.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -386,6 +386,7 @@
 <li class="toctree-l3"><a class="reference internal" href="python/api/ksa/parts.html">Parts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="python/api/ksa/resources.html">Resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="python/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="python/api/ksa/comms.html">Comms</a></li>
 <li class="toctree-l3"><a class="reference internal" href="python/api/ksa/crew.html">Crew</a></li>
 <li class="toctree-l3"><a class="reference internal" href="python/api/ksa/life-support.html">Life Support</a></li>
 <li class="toctree-l3"><a class="reference internal" href="python/api/ksa/body.html">Body</a></li>
@@ -417,6 +418,7 @@
 <li class="toctree-l3"><a class="reference internal" href="csharp/api/ksa/parts.html">Parts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="csharp/api/ksa/resources.html">Resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="csharp/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="csharp/api/ksa/comms.html">Comms</a></li>
 <li class="toctree-l3"><a class="reference internal" href="csharp/api/ksa/crew.html">Crew</a></li>
 <li class="toctree-l3"><a class="reference internal" href="csharp/api/ksa/life-support.html">Life Support</a></li>
 <li class="toctree-l3"><a class="reference internal" href="csharp/api/ksa/body.html">Body</a></li>
@@ -448,6 +450,7 @@
 <li class="toctree-l3"><a class="reference internal" href="cpp/api/ksa/parts.html">Parts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="cpp/api/ksa/resources.html">Resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="cpp/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cpp/api/ksa/comms.html">Comms</a></li>
 <li class="toctree-l3"><a class="reference internal" href="cpp/api/ksa/crew.html">Crew</a></li>
 <li class="toctree-l3"><a class="reference internal" href="cpp/api/ksa/life-support.html">Life Support</a></li>
 <li class="toctree-l3"><a class="reference internal" href="cpp/api/ksa/body.html">Body</a></li>
@@ -479,6 +482,7 @@
 <li class="toctree-l3"><a class="reference internal" href="cnano/api/ksa/parts.html">Parts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="cnano/api/ksa/resources.html">Resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="cnano/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cnano/api/ksa/comms.html">Comms</a></li>
 <li class="toctree-l3"><a class="reference internal" href="cnano/api/ksa/crew.html">Crew</a></li>
 <li class="toctree-l3"><a class="reference internal" href="cnano/api/ksa/life-support.html">Life Support</a></li>
 <li class="toctree-l3"><a class="reference internal" href="cnano/api/ksa/body.html">Body</a></li>
@@ -510,6 +514,7 @@
 <li class="toctree-l3"><a class="reference internal" href="java/api/ksa/parts.html">Parts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="java/api/ksa/resources.html">Resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="java/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="java/api/ksa/comms.html">Comms</a></li>
 <li class="toctree-l3"><a class="reference internal" href="java/api/ksa/crew.html">Crew</a></li>
 <li class="toctree-l3"><a class="reference internal" href="java/api/ksa/life-support.html">Life Support</a></li>
 <li class="toctree-l3"><a class="reference internal" href="java/api/ksa/body.html">Body</a></li>
@@ -541,6 +546,7 @@
 <li class="toctree-l3"><a class="reference internal" href="js/api/ksa/parts.html">Parts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="js/api/ksa/resources.html">Resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="js/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="js/api/ksa/comms.html">Comms</a></li>
 <li class="toctree-l3"><a class="reference internal" href="js/api/ksa/crew.html">Crew</a></li>
 <li class="toctree-l3"><a class="reference internal" href="js/api/ksa/life-support.html">Life Support</a></li>
 <li class="toctree-l3"><a class="reference internal" href="js/api/ksa/body.html">Body</a></li>
@@ -572,6 +578,7 @@
 <li class="toctree-l3"><a class="reference internal" href="lua/api/ksa/parts.html">Parts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="lua/api/ksa/resources.html">Resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="lua/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lua/api/ksa/comms.html">Comms</a></li>
 <li class="toctree-l3"><a class="reference internal" href="lua/api/ksa/crew.html">Crew</a></li>
 <li class="toctree-l3"><a class="reference internal" href="lua/api/ksa/life-support.html">Life Support</a></li>
 <li class="toctree-l3"><a class="reference internal" href="lua/api/ksa/body.html">Body</a></li>
@@ -595,6 +602,70 @@
 </details></li>
 </ul>
 </details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="go.html">Go</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="go/api/ksa.html">KSA API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="go/api/ksa/ksa.html">KSA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/ksa/vehicle.html">Vehicle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/ksa/sequence.html">Sequence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/ksa/parts.html">Parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/ksa/resources.html">Resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/ksa/comms.html">Comms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/ksa/crew.html">Crew</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/ksa/life-support.html">Life Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/ksa/body.html">Body</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/ksa/flight.html">Flight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/ksa/space-weather.html">Space Weather</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/ksa/orbit.html">Orbit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/ksa/control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/ksa/auto-pilot.html">Auto-Pilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/ksa/burn.html">Burn</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/ksa/reference-frame.html">Reference Frame</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/ksa/camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/ksa/drawing.html">Drawing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/ksa/ui.html">UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/ksa/debug.html">Debug</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="go/api/kfs.html">kFS API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="go/api/kfs/kfs.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="go/api/kfs/computer.html">Computer</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="rust.html">Rust</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="rust/api/ksa.html">KSA API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/ksa/ksa.html">KSA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/ksa/vehicle.html">Vehicle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/ksa/sequence.html">Sequence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/ksa/parts.html">Parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/ksa/resources.html">Resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/ksa/comms.html">Comms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/ksa/crew.html">Crew</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/ksa/life-support.html">Life Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/ksa/body.html">Body</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/ksa/flight.html">Flight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/ksa/space-weather.html">Space Weather</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/ksa/orbit.html">Orbit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/ksa/control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/ksa/auto-pilot.html">Auto-Pilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/ksa/burn.html">Burn</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/ksa/reference-frame.html">Reference Frame</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/ksa/camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/ksa/drawing.html">Drawing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/ksa/ui.html">UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/ksa/debug.html">Debug</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="rust/api/kfs.html">kFS API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/kfs/kfs.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust/api/kfs/computer.html">Computer</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
 <li class="toctree-l1 current active has-children"><a aria-current="page" class="current reference internal" href="#">HTTP</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2 has-children"><a class="reference internal" href="http/api/ksa.html">KSA API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="http/api/ksa/ksa.html">KSA</a></li>
@@ -603,6 +674,7 @@
 <li class="toctree-l3"><a class="reference internal" href="http/api/ksa/parts.html">Parts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="http/api/ksa/resources.html">Resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="http/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="http/api/ksa/comms.html">Comms</a></li>
 <li class="toctree-l3"><a class="reference internal" href="http/api/ksa/crew.html">Crew</a></li>
 <li class="toctree-l3"><a class="reference internal" href="http/api/ksa/life-support.html">Life Support</a></li>
 <li class="toctree-l3"><a class="reference internal" href="http/api/ksa/body.html">Body</a></li>
@@ -636,6 +708,7 @@
 <li class="toctree-l3"><a class="reference internal" href="grpc/api/ksa/parts.html">Parts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="grpc/api/ksa/resources.html">Resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="grpc/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="grpc/api/ksa/comms.html">Comms</a></li>
 <li class="toctree-l3"><a class="reference internal" href="grpc/api/ksa/crew.html">Crew</a></li>
 <li class="toctree-l3"><a class="reference internal" href="grpc/api/ksa/life-support.html">Life Support</a></li>
 <li class="toctree-l3"><a class="reference internal" href="grpc/api/ksa/body.html">Body</a></li>
@@ -724,16 +797,16 @@
 <h1>HTTP<a class="headerlink" href="#http" title="Link to this heading">#</a></h1>
 <p>This page covers calling the server over HTTP, with JSON arguments and results. You can call it
 from curl, a web page or any language that sends HTTP requests:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>http://127.0.0.1:50003/ksa/active-vehicle
-<span class="c1"># {"value": 1}</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>http://127.0.0.1:50002/ksa/active-vehicle
+<span class="c1"># {"value": {"id": 1, "class": "KSA.Vehicle"}}</span>
 
-curl<span class="w"> </span>http://127.0.0.1:50003/ksa/vehicle/1/name
+curl<span class="w"> </span>http://127.0.0.1:50002/ksa/vehicle/1/name
 <span class="c1"># {"value": "Rocket"}</span>
 
-curl<span class="w"> </span>http://127.0.0.1:50003/ksa/vehicle/1/control
-<span class="c1"># {"value": 2}</span>
+curl<span class="w"> </span>http://127.0.0.1:50002/ksa/vehicle/1/control
+<span class="c1"># {"value": {"id": 2, "class": "KSA.Control"}}</span>
 
-curl<span class="w"> </span>-X<span class="w"> </span>PUT<span class="w"> </span>http://127.0.0.1:50003/ksa/control/2/throttle<span class="w"> </span><span class="se">\</span>
+curl<span class="w"> </span>-X<span class="w"> </span>PUT<span class="w"> </span>http://127.0.0.1:50002/ksa/control/2/throttle<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span>-d<span class="w"> </span><span class="s1">'{"value": 0.5}'</span>
 <span class="c1"># {}</span>
 </pre></div>
@@ -746,13 +819,19 @@ support streams and events, and have a more concise syntax.</p>
 </div>
 <section id="configuring-the-server">
 <h2>Configuring the Server<a class="headerlink" href="#configuring-the-server" title="Link to this heading">#</a></h2>
-<p>The HTTP server is not enabled by default. To add it in the server window:</p>
+<p>The game has an HTTP server on port 50002 by default. Settings saved by kRPC for KSA before 0.4.0
+have no HTTP server. To add it in the server window:</p>
 <ol class="arabic simple">
 <li><p>Open the server window from <strong>Mods &gt; kRPC</strong> in the game’s menu bar at the top.</p></li>
-<li><p>Click <strong>Add server</strong>, then <strong>Edit</strong> on the new server.</p></li>
-<li><p>Set <strong>Protocol</strong> to <strong>JSON over HTTP</strong>, and the <strong>Port</strong>, by default 50003. Click <strong>Save</strong>.</p></li>
+<li><p>Click <strong>Add server</strong>, which opens the new server for editing.</p></li>
+<li><p>Set <strong>Protocol</strong> to <strong>JSON over HTTP</strong>, and the <strong>Port</strong>, by default 50002. Click <strong>Save</strong>.</p></li>
 <li><p>Click <strong>Start</strong> on the new server.</p></li>
 </ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Servers saved by kRPC for KSA before 0.4.0 keep their ports, by default 50002 for gRPC and 50003
+for HTTP. Give the two servers different ports to run both.</p>
+</div>
 <p>HTTP requests ignore the <strong>Auto-accept new clients</strong> setting, and always run.</p>
 <p>The server runs the calls one at a time, in the order the requests arrive. An HTTP/1.1
 connection stays open for further requests unless a request sends <code class="docutils literal notranslate"><span class="pre">Connection:</span> <span class="pre">close</span></code>.</p>
@@ -810,7 +889,7 @@ never changes the game.</p>
 <p>A <code class="docutils literal notranslate"><span class="pre">GET</span></code> request reads a property, and has no body. A <code class="docutils literal notranslate"><span class="pre">PUT</span></code> request sets the property to the
 <code class="docutils literal notranslate"><span class="pre">value</span></code> in its body. A <code class="docutils literal notranslate"><span class="pre">POST</span></code> request passes the procedure’s arguments as a JSON object, keyed
 by the parameter names:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://127.0.0.1:50003/ksa/launch-vehicle<span class="w"> </span><span class="se">\</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://127.0.0.1:50002/ksa/launch-vehicle<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"name": "Rocket", "site": "CCSFS LC-39A"}'</span>
 </pre></div>
@@ -845,27 +924,30 @@ procedure.</p></td>
 See <a class="reference internal" href="#allowed-origins">Allowed Origins</a>.</p></td>
 </tr>
 <tr class="row-even"><td><p>404</p></td>
-<td><p>The path does not map to a procedure.</p></td>
+<td><p>The path does not map to a procedure, or an object in it no longer exists.</p></td>
 </tr>
 <tr class="row-odd"><td><p>405</p></td>
 <td><p>The path does not accept the HTTP method, such as a <code class="docutils literal notranslate"><span class="pre">POST</span></code> to a property.</p></td>
 </tr>
-<tr class="row-even"><td><p>413</p></td>
+<tr class="row-even"><td><p>409</p></td>
+<td><p>A call the game’s current state does not allow.</p></td>
+</tr>
+<tr class="row-odd"><td><p>413</p></td>
 <td><p>A body larger than 16 MiB.</p></td>
 </tr>
-<tr class="row-odd"><td><p>415</p></td>
+<tr class="row-even"><td><p>415</p></td>
 <td><p>A body without the JSON content type.</p></td>
 </tr>
-<tr class="row-even"><td><p>431</p></td>
+<tr class="row-odd"><td><p>431</p></td>
 <td><p>A header larger than 16 KiB.</p></td>
 </tr>
-<tr class="row-odd"><td><p>500</p></td>
+<tr class="row-even"><td><p>500</p></td>
 <td><p>Any other exception from the procedure, or a failure to handle the request.</p></td>
 </tr>
-<tr class="row-even"><td><p>501</p></td>
+<tr class="row-odd"><td><p>501</p></td>
 <td><p>A request with <code class="docutils literal notranslate"><span class="pre">Transfer-Encoding</span></code>. Send <code class="docutils literal notranslate"><span class="pre">Content-Length</span></code> instead.</p></td>
 </tr>
-<tr class="row-odd"><td><p>505</p></td>
+<tr class="row-even"><td><p>505</p></td>
 <td><p>An HTTP version other than 1.0 or 1.1.</p></td>
 </tr>
 </tbody>
@@ -901,7 +983,10 @@ See <a class="reference internal" href="#allowed-origins">Allowed Origins</a>.</
 <td><p>The value’s name, e.g. <code class="docutils literal notranslate"><span class="pre">&quot;attitude&quot;</span></code>. A flags enumeration is a list of names.</p></td>
 </tr>
 <tr class="row-even"><td><p>Class</p></td>
-<td><p>The object’s identifier, a number.</p></td>
+<td><p>In a result, an object holding the object’s identifier and the name of its own class, as
+in <code class="docutils literal notranslate"><span class="pre">{&quot;id&quot;:</span> <span class="pre">5,</span> <span class="pre">&quot;class&quot;:</span> <span class="pre">&quot;KSA.Vehicle&quot;}</span></code>. An argument is that object, or the identifier
+alone. An object of a derived class is accepted where its base class is expected, and a
+class has a path for each member it inherits.</p></td>
 </tr>
 <tr class="row-odd"><td><p>Structure</p></td>
 <td><p>An object, with a field for each of the structure’s fields.</p></td>
@@ -923,7 +1008,7 @@ See <a class="reference internal" href="#allowed-origins">Allowed Origins</a>.</
 <span id="ksa-http-openapi"></span><h2>OpenAPI<a class="headerlink" href="#openapi" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/openapi.json</span></code> returns an <a class="reference external" href="https://www.openapis.org">OpenAPI</a> 3.0 document describing every
 path, with the types of its parameters and results:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-o<span class="w"> </span>krpc.json<span class="w"> </span>http://127.0.0.1:50003/openapi.json
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-o<span class="w"> </span>krpc.json<span class="w"> </span>http://127.0.0.1:50002/openapi.json
 </pre></div>
 </div>
 <p>The document covers the services of the server it comes from. Its server URL is the address it
@@ -955,7 +1040,7 @@ tools send no <code class="docutils literal notranslate"><span class="pre">Origi
 name of the machine running the game.</p>
 <p>For example, this runs Swagger UI on <code class="docutils literal notranslate"><span class="pre">localhost:8080</span></code>, to browse the paths and try out calls:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>run<span class="w"> </span>-p<span class="w"> </span><span class="m">8080</span>:8080<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-e<span class="w"> </span><span class="nv">URL</span><span class="o">=</span>http://127.0.0.1:50003/openapi.json<span class="w"> </span>swaggerapi/swagger-ui
+<span class="w">  </span>-e<span class="w"> </span><span class="nv">URL</span><span class="o">=</span>http://127.0.0.1:50002/openapi.json<span class="w"> </span>swaggerapi/swagger-ui
 </pre></div>
 </div>
 <p>Its page calls the server once <strong>Origins</strong> holds <code class="docutils literal notranslate"><span class="pre">http://localhost:8080</span></code>.</p>
@@ -992,7 +1077,7 @@ permission to reach a local address. Chrome asks for it the first time.</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="lua/api/kfs/computer.html"
+       href="rust/api/kfs/computer.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">

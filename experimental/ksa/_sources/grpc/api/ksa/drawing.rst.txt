@@ -125,6 +125,76 @@ Drawing
 
       :Drawing.ClearResponse: Empty
 
+.. grpc:service:: DrawableService
+
+   The base class of arcs, boxes, circles, lines, polylines, spheres and text.
+
+   .. grpc:rpc:: GetReferenceFrame (Drawable.GetReferenceFrameRequest) returns (Drawable.GetReferenceFrameResponse)
+
+      The reference frame for the positions and directions of the object.
+
+      :Drawable.GetReferenceFrameRequest:
+         * ``this`` (:grpc:service:`Drawable <krpc.ksa.DrawableService>`)
+
+      :Drawable.GetReferenceFrameResponse: ``value`` (:grpc:service:`ReferenceFrame <krpc.ksa.ReferenceFrameService>`)
+
+   .. grpc:rpc:: SetReferenceFrame (Drawable.SetReferenceFrameRequest) returns (Drawable.SetReferenceFrameResponse)
+
+      The reference frame for the positions and directions of the object.
+
+      :Drawable.SetReferenceFrameRequest:
+         * ``this`` (:grpc:service:`Drawable <krpc.ksa.DrawableService>`)
+         * ``value`` (:grpc:service:`ReferenceFrame <krpc.ksa.ReferenceFrameService>`)
+
+      :Drawable.SetReferenceFrameResponse: Empty
+
+   .. grpc:rpc:: GetVisible (Drawable.GetVisibleRequest) returns (Drawable.GetVisibleResponse)
+
+      Whether the object is visible.
+
+      :Drawable.GetVisibleRequest:
+         * ``this`` (:grpc:service:`Drawable <krpc.ksa.DrawableService>`)
+
+      :Drawable.GetVisibleResponse: ``value`` (``bool``)
+
+   .. grpc:rpc:: SetVisible (Drawable.SetVisibleRequest) returns (Drawable.SetVisibleResponse)
+
+      Whether the object is visible.
+
+      :Drawable.SetVisibleRequest:
+         * ``this`` (:grpc:service:`Drawable <krpc.ksa.DrawableService>`)
+         * ``value`` (``bool``)
+
+      :Drawable.SetVisibleResponse: Empty
+
+   .. grpc:rpc:: GetColor (Drawable.GetColorRequest) returns (Drawable.GetColorResponse)
+
+      The color of the object, as an RGB triple with components from 0 to 1.
+
+      :Drawable.GetColorRequest:
+         * ``this`` (:grpc:service:`Drawable <krpc.ksa.DrawableService>`)
+
+      :Drawable.GetColorResponse: ``value`` (:grpc:message:`krpc.stdlib.ColorRGB <krpc.stdlib.ColorRGB>`)
+
+   .. grpc:rpc:: SetColor (Drawable.SetColorRequest) returns (Drawable.SetColorResponse)
+
+      The color of the object, as an RGB triple with components from 0 to 1.
+
+      :Drawable.SetColorRequest:
+         * ``this`` (:grpc:service:`Drawable <krpc.ksa.DrawableService>`)
+         * ``value`` (:grpc:message:`krpc.stdlib.ColorRGB <krpc.stdlib.ColorRGB>`)
+
+      :Drawable.SetColorResponse: Empty
+
+   .. grpc:rpc:: Remove (Drawable.RemoveRequest) returns (Drawable.RemoveResponse)
+
+      Remove the object.
+
+      :Drawable.RemoveRequest:
+         * ``this`` (:grpc:service:`Drawable <krpc.ksa.DrawableService>`)
+
+      :Drawable.RemoveResponse: Empty
+
 .. grpc:service:: LineService
 
    A line. Created using :grpc:rpc:`DrawingService.AddLine <krpc.ksa.DrawingService.AddLine>` or :grpc:rpc:`DrawingService.AddDirection <krpc.ksa.DrawingService.AddDirection>`.
@@ -171,6 +241,8 @@ Drawing
 
       The reference frame for the positions and directions of the object.
 
+      Inherited from :grpc:service:`Drawable <krpc.ksa.DrawableService>`.
+
       :Line.GetReferenceFrameRequest:
          * ``this`` (:grpc:service:`Line <krpc.ksa.LineService>`)
 
@@ -179,6 +251,8 @@ Drawing
    .. grpc:rpc:: SetReferenceFrame (Line.SetReferenceFrameRequest) returns (Line.SetReferenceFrameResponse)
 
       The reference frame for the positions and directions of the object.
+
+      Inherited from :grpc:service:`Drawable <krpc.ksa.DrawableService>`.
 
       :Line.SetReferenceFrameRequest:
          * ``this`` (:grpc:service:`Line <krpc.ksa.LineService>`)
@@ -190,6 +264,8 @@ Drawing
 
       Whether the object is visible.
 
+      Inherited from :grpc:service:`Drawable <krpc.ksa.DrawableService>`.
+
       :Line.GetVisibleRequest:
          * ``this`` (:grpc:service:`Line <krpc.ksa.LineService>`)
 
@@ -198,6 +274,8 @@ Drawing
    .. grpc:rpc:: SetVisible (Line.SetVisibleRequest) returns (Line.SetVisibleResponse)
 
       Whether the object is visible.
+
+      Inherited from :grpc:service:`Drawable <krpc.ksa.DrawableService>`.
 
       :Line.SetVisibleRequest:
          * ``this`` (:grpc:service:`Line <krpc.ksa.LineService>`)
@@ -209,6 +287,8 @@ Drawing
 
       The color of the object, as an RGB triple with components from 0 to 1.
 
+      Inherited from :grpc:service:`Drawable <krpc.ksa.DrawableService>`.
+
       :Line.GetColorRequest:
          * ``this`` (:grpc:service:`Line <krpc.ksa.LineService>`)
 
@@ -217,6 +297,8 @@ Drawing
    .. grpc:rpc:: SetColor (Line.SetColorRequest) returns (Line.SetColorResponse)
 
       The color of the object, as an RGB triple with components from 0 to 1.
+
+      Inherited from :grpc:service:`Drawable <krpc.ksa.DrawableService>`.
 
       :Line.SetColorRequest:
          * ``this`` (:grpc:service:`Line <krpc.ksa.LineService>`)
@@ -227,6 +309,8 @@ Drawing
    .. grpc:rpc:: Remove (Line.RemoveRequest) returns (Line.RemoveResponse)
 
       Remove the object.
+
+      Inherited from :grpc:service:`Drawable <krpc.ksa.DrawableService>`.
 
       :Line.RemoveRequest:
          * ``this`` (:grpc:service:`Line <krpc.ksa.LineService>`)
@@ -279,6 +363,8 @@ Drawing
 
       The reference frame for the positions and directions of the object.
 
+      Inherited from :grpc:service:`Drawable <krpc.ksa.DrawableService>`.
+
       :Polyline.GetReferenceFrameRequest:
          * ``this`` (:grpc:service:`Polyline <krpc.ksa.PolylineService>`)
 
@@ -287,6 +373,8 @@ Drawing
    .. grpc:rpc:: SetReferenceFrame (Polyline.SetReferenceFrameRequest) returns (Polyline.SetReferenceFrameResponse)
 
       The reference frame for the positions and directions of the object.
+
+      Inherited from :grpc:service:`Drawable <krpc.ksa.DrawableService>`.
 
       :Polyline.SetReferenceFrameRequest:
          * ``this`` (:grpc:service:`Polyline <krpc.ksa.PolylineService>`)
@@ -298,6 +386,8 @@ Drawing
 
       Whether the object is visible.
 
+      Inherited from :grpc:service:`Drawable <krpc.ksa.DrawableService>`.
+
       :Polyline.GetVisibleRequest:
          * ``this`` (:grpc:service:`Polyline <krpc.ksa.PolylineService>`)
 
@@ -306,6 +396,8 @@ Drawing
    .. grpc:rpc:: SetVisible (Polyline.SetVisibleRequest) returns (Polyline.SetVisibleResponse)
 
       Whether the object is visible.
+
+      Inherited from :grpc:service:`Drawable <krpc.ksa.DrawableService>`.
 
       :Polyline.SetVisibleRequest:
          * ``this`` (:grpc:service:`Polyline <krpc.ksa.PolylineService>`)
@@ -317,6 +409,8 @@ Drawing
 
       The color of the object, as an RGB triple with components from 0 to 1.
 
+      Inherited from :grpc:service:`Drawable <krpc.ksa.DrawableService>`.
+
       :Polyline.GetColorRequest:
          * ``this`` (:grpc:service:`Polyline <krpc.ksa.PolylineService>`)
 
@@ -325,6 +419,8 @@ Drawing
    .. grpc:rpc:: SetColor (Polyline.SetColorRequest) returns (Polyline.SetColorResponse)
 
       The color of the object, as an RGB triple with components from 0 to 1.
+
+      Inherited from :grpc:service:`Drawable <krpc.ksa.DrawableService>`.
 
       :Polyline.SetColorRequest:
          * ``this`` (:grpc:service:`Polyline <krpc.ksa.PolylineService>`)
@@ -335,6 +431,8 @@ Drawing
    .. grpc:rpc:: Remove (Polyline.RemoveRequest) returns (Polyline.RemoveResponse)
 
       Remove the object.
+
+      Inherited from :grpc:service:`Drawable <krpc.ksa.DrawableService>`.
 
       :Polyline.RemoveRequest:
          * ``this`` (:grpc:service:`Polyline <krpc.ksa.PolylineService>`)
@@ -406,6 +504,8 @@ Drawing
 
       The reference frame for the positions and directions of the object.
 
+      Inherited from :grpc:service:`Drawable <krpc.ksa.DrawableService>`.
+
       :Circle.GetReferenceFrameRequest:
          * ``this`` (:grpc:service:`Circle <krpc.ksa.CircleService>`)
 
@@ -414,6 +514,8 @@ Drawing
    .. grpc:rpc:: SetReferenceFrame (Circle.SetReferenceFrameRequest) returns (Circle.SetReferenceFrameResponse)
 
       The reference frame for the positions and directions of the object.
+
+      Inherited from :grpc:service:`Drawable <krpc.ksa.DrawableService>`.
 
       :Circle.SetReferenceFrameRequest:
          * ``this`` (:grpc:service:`Circle <krpc.ksa.CircleService>`)
@@ -425,6 +527,8 @@ Drawing
 
       Whether the object is visible.
 
+      Inherited from :grpc:service:`Drawable <krpc.ksa.DrawableService>`.
+
       :Circle.GetVisibleRequest:
          * ``this`` (:grpc:service:`Circle <krpc.ksa.CircleService>`)
 
@@ -433,6 +537,8 @@ Drawing
    .. grpc:rpc:: SetVisible (Circle.SetVisibleRequest) returns (Circle.SetVisibleResponse)
 
       Whether the object is visible.
+
+      Inherited from :grpc:service:`Drawable <krpc.ksa.DrawableService>`.
 
       :Circle.SetVisibleRequest:
          * ``this`` (:grpc:service:`Circle <krpc.ksa.CircleService>`)
@@ -444,6 +550,8 @@ Drawing
 
       The color of the object, as an RGB triple with components from 0 to 1.
 
+      Inherited from :grpc:service:`Drawable <krpc.ksa.DrawableService>`.
+
       :Circle.GetColorRequest:
          * ``this`` (:grpc:service:`Circle <krpc.ksa.CircleService>`)
 
@@ -452,6 +560,8 @@ Drawing
    .. grpc:rpc:: SetColor (Circle.SetColorRequest) returns (Circle.SetColorResponse)
 
       The color of the object, as an RGB triple with components from 0 to 1.
+
+      Inherited from :grpc:service:`Drawable <krpc.ksa.DrawableService>`.
 
       :Circle.SetColorRequest:
          * ``this`` (:grpc:service:`Circle <krpc.ksa.CircleService>`)
@@ -462,6 +572,8 @@ Drawing
    .. grpc:rpc:: Remove (Circle.RemoveRequest) returns (Circle.RemoveResponse)
 
       Remove the object.
+
+      Inherited from :grpc:service:`Drawable <krpc.ksa.DrawableService>`.
 
       :Circle.RemoveRequest:
          * ``this`` (:grpc:service:`Circle <krpc.ksa.CircleService>`)
@@ -579,6 +691,8 @@ Drawing
 
       The reference frame for the positions and directions of the object.
 
+      Inherited from :grpc:service:`Drawable <krpc.ksa.DrawableService>`.
+
       :Arc.GetReferenceFrameRequest:
          * ``this`` (:grpc:service:`Arc <krpc.ksa.ArcService>`)
 
@@ -587,6 +701,8 @@ Drawing
    .. grpc:rpc:: SetReferenceFrame (Arc.SetReferenceFrameRequest) returns (Arc.SetReferenceFrameResponse)
 
       The reference frame for the positions and directions of the object.
+
+      Inherited from :grpc:service:`Drawable <krpc.ksa.DrawableService>`.
 
       :Arc.SetReferenceFrameRequest:
          * ``this`` (:grpc:service:`Arc <krpc.ksa.ArcService>`)
@@ -598,6 +714,8 @@ Drawing
 
       Whether the object is visible.
 
+      Inherited from :grpc:service:`Drawable <krpc.ksa.DrawableService>`.
+
       :Arc.GetVisibleRequest:
          * ``this`` (:grpc:service:`Arc <krpc.ksa.ArcService>`)
 
@@ -606,6 +724,8 @@ Drawing
    .. grpc:rpc:: SetVisible (Arc.SetVisibleRequest) returns (Arc.SetVisibleResponse)
 
       Whether the object is visible.
+
+      Inherited from :grpc:service:`Drawable <krpc.ksa.DrawableService>`.
 
       :Arc.SetVisibleRequest:
          * ``this`` (:grpc:service:`Arc <krpc.ksa.ArcService>`)
@@ -617,6 +737,8 @@ Drawing
 
       The color of the object, as an RGB triple with components from 0 to 1.
 
+      Inherited from :grpc:service:`Drawable <krpc.ksa.DrawableService>`.
+
       :Arc.GetColorRequest:
          * ``this`` (:grpc:service:`Arc <krpc.ksa.ArcService>`)
 
@@ -625,6 +747,8 @@ Drawing
    .. grpc:rpc:: SetColor (Arc.SetColorRequest) returns (Arc.SetColorResponse)
 
       The color of the object, as an RGB triple with components from 0 to 1.
+
+      Inherited from :grpc:service:`Drawable <krpc.ksa.DrawableService>`.
 
       :Arc.SetColorRequest:
          * ``this`` (:grpc:service:`Arc <krpc.ksa.ArcService>`)
@@ -635,6 +759,8 @@ Drawing
    .. grpc:rpc:: Remove (Arc.RemoveRequest) returns (Arc.RemoveResponse)
 
       Remove the object.
+
+      Inherited from :grpc:service:`Drawable <krpc.ksa.DrawableService>`.
 
       :Arc.RemoveRequest:
          * ``this`` (:grpc:service:`Arc <krpc.ksa.ArcService>`)
@@ -706,6 +832,8 @@ Drawing
 
       The reference frame for the positions and directions of the object.
 
+      Inherited from :grpc:service:`Drawable <krpc.ksa.DrawableService>`.
+
       :Box.GetReferenceFrameRequest:
          * ``this`` (:grpc:service:`Box <krpc.ksa.BoxService>`)
 
@@ -714,6 +842,8 @@ Drawing
    .. grpc:rpc:: SetReferenceFrame (Box.SetReferenceFrameRequest) returns (Box.SetReferenceFrameResponse)
 
       The reference frame for the positions and directions of the object.
+
+      Inherited from :grpc:service:`Drawable <krpc.ksa.DrawableService>`.
 
       :Box.SetReferenceFrameRequest:
          * ``this`` (:grpc:service:`Box <krpc.ksa.BoxService>`)
@@ -725,6 +855,8 @@ Drawing
 
       Whether the object is visible.
 
+      Inherited from :grpc:service:`Drawable <krpc.ksa.DrawableService>`.
+
       :Box.GetVisibleRequest:
          * ``this`` (:grpc:service:`Box <krpc.ksa.BoxService>`)
 
@@ -733,6 +865,8 @@ Drawing
    .. grpc:rpc:: SetVisible (Box.SetVisibleRequest) returns (Box.SetVisibleResponse)
 
       Whether the object is visible.
+
+      Inherited from :grpc:service:`Drawable <krpc.ksa.DrawableService>`.
 
       :Box.SetVisibleRequest:
          * ``this`` (:grpc:service:`Box <krpc.ksa.BoxService>`)
@@ -744,6 +878,8 @@ Drawing
 
       The color of the object, as an RGB triple with components from 0 to 1.
 
+      Inherited from :grpc:service:`Drawable <krpc.ksa.DrawableService>`.
+
       :Box.GetColorRequest:
          * ``this`` (:grpc:service:`Box <krpc.ksa.BoxService>`)
 
@@ -752,6 +888,8 @@ Drawing
    .. grpc:rpc:: SetColor (Box.SetColorRequest) returns (Box.SetColorResponse)
 
       The color of the object, as an RGB triple with components from 0 to 1.
+
+      Inherited from :grpc:service:`Drawable <krpc.ksa.DrawableService>`.
 
       :Box.SetColorRequest:
          * ``this`` (:grpc:service:`Box <krpc.ksa.BoxService>`)
@@ -762,6 +900,8 @@ Drawing
    .. grpc:rpc:: Remove (Box.RemoveRequest) returns (Box.RemoveResponse)
 
       Remove the object.
+
+      Inherited from :grpc:service:`Drawable <krpc.ksa.DrawableService>`.
 
       :Box.RemoveRequest:
          * ``this`` (:grpc:service:`Box <krpc.ksa.BoxService>`)
@@ -814,6 +954,8 @@ Drawing
 
       The reference frame for the positions and directions of the object.
 
+      Inherited from :grpc:service:`Drawable <krpc.ksa.DrawableService>`.
+
       :Sphere.GetReferenceFrameRequest:
          * ``this`` (:grpc:service:`Sphere <krpc.ksa.SphereService>`)
 
@@ -822,6 +964,8 @@ Drawing
    .. grpc:rpc:: SetReferenceFrame (Sphere.SetReferenceFrameRequest) returns (Sphere.SetReferenceFrameResponse)
 
       The reference frame for the positions and directions of the object.
+
+      Inherited from :grpc:service:`Drawable <krpc.ksa.DrawableService>`.
 
       :Sphere.SetReferenceFrameRequest:
          * ``this`` (:grpc:service:`Sphere <krpc.ksa.SphereService>`)
@@ -833,6 +977,8 @@ Drawing
 
       Whether the object is visible.
 
+      Inherited from :grpc:service:`Drawable <krpc.ksa.DrawableService>`.
+
       :Sphere.GetVisibleRequest:
          * ``this`` (:grpc:service:`Sphere <krpc.ksa.SphereService>`)
 
@@ -841,6 +987,8 @@ Drawing
    .. grpc:rpc:: SetVisible (Sphere.SetVisibleRequest) returns (Sphere.SetVisibleResponse)
 
       Whether the object is visible.
+
+      Inherited from :grpc:service:`Drawable <krpc.ksa.DrawableService>`.
 
       :Sphere.SetVisibleRequest:
          * ``this`` (:grpc:service:`Sphere <krpc.ksa.SphereService>`)
@@ -852,6 +1000,8 @@ Drawing
 
       The color of the object, as an RGB triple with components from 0 to 1.
 
+      Inherited from :grpc:service:`Drawable <krpc.ksa.DrawableService>`.
+
       :Sphere.GetColorRequest:
          * ``this`` (:grpc:service:`Sphere <krpc.ksa.SphereService>`)
 
@@ -860,6 +1010,8 @@ Drawing
    .. grpc:rpc:: SetColor (Sphere.SetColorRequest) returns (Sphere.SetColorResponse)
 
       The color of the object, as an RGB triple with components from 0 to 1.
+
+      Inherited from :grpc:service:`Drawable <krpc.ksa.DrawableService>`.
 
       :Sphere.SetColorRequest:
          * ``this`` (:grpc:service:`Sphere <krpc.ksa.SphereService>`)
@@ -870,6 +1022,8 @@ Drawing
    .. grpc:rpc:: Remove (Sphere.RemoveRequest) returns (Sphere.RemoveResponse)
 
       Remove the object.
+
+      Inherited from :grpc:service:`Drawable <krpc.ksa.DrawableService>`.
 
       :Sphere.RemoveRequest:
          * ``this`` (:grpc:service:`Sphere <krpc.ksa.SphereService>`)
@@ -945,6 +1099,8 @@ Drawing
 
       The reference frame for the positions and directions of the object.
 
+      Inherited from :grpc:service:`Drawable <krpc.ksa.DrawableService>`.
+
       :Text.GetReferenceFrameRequest:
          * ``this`` (:grpc:service:`Text <krpc.ksa.TextService>`)
 
@@ -953,6 +1109,8 @@ Drawing
    .. grpc:rpc:: SetReferenceFrame (Text.SetReferenceFrameRequest) returns (Text.SetReferenceFrameResponse)
 
       The reference frame for the positions and directions of the object.
+
+      Inherited from :grpc:service:`Drawable <krpc.ksa.DrawableService>`.
 
       :Text.SetReferenceFrameRequest:
          * ``this`` (:grpc:service:`Text <krpc.ksa.TextService>`)
@@ -964,6 +1122,8 @@ Drawing
 
       Whether the object is visible.
 
+      Inherited from :grpc:service:`Drawable <krpc.ksa.DrawableService>`.
+
       :Text.GetVisibleRequest:
          * ``this`` (:grpc:service:`Text <krpc.ksa.TextService>`)
 
@@ -972,6 +1132,8 @@ Drawing
    .. grpc:rpc:: SetVisible (Text.SetVisibleRequest) returns (Text.SetVisibleResponse)
 
       Whether the object is visible.
+
+      Inherited from :grpc:service:`Drawable <krpc.ksa.DrawableService>`.
 
       :Text.SetVisibleRequest:
          * ``this`` (:grpc:service:`Text <krpc.ksa.TextService>`)
@@ -983,6 +1145,8 @@ Drawing
 
       The color of the object, as an RGB triple with components from 0 to 1.
 
+      Inherited from :grpc:service:`Drawable <krpc.ksa.DrawableService>`.
+
       :Text.GetColorRequest:
          * ``this`` (:grpc:service:`Text <krpc.ksa.TextService>`)
 
@@ -991,6 +1155,8 @@ Drawing
    .. grpc:rpc:: SetColor (Text.SetColorRequest) returns (Text.SetColorResponse)
 
       The color of the object, as an RGB triple with components from 0 to 1.
+
+      Inherited from :grpc:service:`Drawable <krpc.ksa.DrawableService>`.
 
       :Text.SetColorRequest:
          * ``this`` (:grpc:service:`Text <krpc.ksa.TextService>`)
@@ -1001,6 +1167,8 @@ Drawing
    .. grpc:rpc:: Remove (Text.RemoveRequest) returns (Text.RemoveResponse)
 
       Remove the object.
+
+      Inherited from :grpc:service:`Drawable <krpc.ksa.DrawableService>`.
 
       :Text.RemoveRequest:
          * ``this`` (:grpc:service:`Text <krpc.ksa.TextService>`)

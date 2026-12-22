@@ -108,8 +108,8 @@ Resources
       .. note::
 
          Propellant flows from tanks transferring out to tanks of the same vehicle transferring
-         in, and the transfer draws battery power. Setting a transfer throws an exception if
-         the running version of KSA does not support it.
+         in, and the transfer draws battery power. Setting a direction starts the vehicle's
+         transfer, as the part window's buttons do. See :grpc:rpc:`VehicleService.GetResourceTransfer <krpc.ksa.VehicleService.GetResourceTransfer>`.
 
    .. grpc:rpc:: SetTransferMode (Tank.SetTransferModeRequest) returns (Tank.SetTransferModeResponse)
 
@@ -124,8 +124,8 @@ Resources
       .. note::
 
          Propellant flows from tanks transferring out to tanks of the same vehicle transferring
-         in, and the transfer draws battery power. Setting a transfer throws an exception if
-         the running version of KSA does not support it.
+         in, and the transfer draws battery power. Setting a direction starts the vehicle's
+         transfer, as the part window's buttons do. See :grpc:rpc:`VehicleService.GetResourceTransfer <krpc.ksa.VehicleService.GetResourceTransfer>`.
 
 .. grpc:enum:: TankTransferMode
 
@@ -142,6 +142,376 @@ Resources
    .. grpc:value:: TANK_TRANSFER_MODE_OUT
 
       Out of the tank, to tanks transferring in.
+
+.. grpc:service:: ResourceTransferService
+
+   The transfer of propellant between a vehicle's tanks, or of charge between its batteries,
+   as the game's Resources window sets it up. Obtained from
+   :grpc:rpc:`VehicleService.GetResourceTransfer <krpc.ksa.VehicleService.GetResourceTransfer>`.
+
+   .. note::
+
+      A vehicle has one transfer. It runs from the tanks or batteries on its from side to those
+      on its to side, until the from side is empty or the to side full. Pumping propellant
+      draws power. The game does not save the transfer.
+
+   .. grpc:rpc:: GetKind (ResourceTransfer.GetKindRequest) returns (ResourceTransfer.GetKindResponse)
+
+      Whether the transfer moves propellant or charge.
+
+      :ResourceTransfer.GetKindRequest:
+         * ``this`` (:grpc:service:`ResourceTransfer <krpc.ksa.ResourceTransferService>`)
+
+      :ResourceTransfer.GetKindResponse: ``value`` (:grpc:enum:`TransferKind <krpc.ksa.TransferKind>`)
+
+      .. note::
+
+         Changing it stops the transfer. Adding a tank or a battery sets it.
+
+   .. grpc:rpc:: SetKind (ResourceTransfer.SetKindRequest) returns (ResourceTransfer.SetKindResponse)
+
+      Whether the transfer moves propellant or charge.
+
+      :ResourceTransfer.SetKindRequest:
+         * ``this`` (:grpc:service:`ResourceTransfer <krpc.ksa.ResourceTransferService>`)
+         * ``value`` (:grpc:enum:`TransferKind <krpc.ksa.TransferKind>`)
+
+      :ResourceTransfer.SetKindResponse: Empty
+
+      .. note::
+
+         Changing it stops the transfer. Adding a tank or a battery sets it.
+
+   .. grpc:rpc:: GetFromTanks (ResourceTransfer.GetFromTanksRequest) returns (ResourceTransfer.GetFromTanksResponse)
+
+      The tanks the transfer draws from.
+
+      :ResourceTransfer.GetFromTanksRequest:
+         * ``this`` (:grpc:service:`ResourceTransfer <krpc.ksa.ResourceTransferService>`)
+
+      :ResourceTransfer.GetFromTanksResponse: ``value`` (``repeated`` :grpc:service:`Tank <krpc.ksa.TankService>`)
+
+   .. grpc:rpc:: GetToTanks (ResourceTransfer.GetToTanksRequest) returns (ResourceTransfer.GetToTanksResponse)
+
+      The tanks the transfer fills.
+
+      :ResourceTransfer.GetToTanksRequest:
+         * ``this`` (:grpc:service:`ResourceTransfer <krpc.ksa.ResourceTransferService>`)
+
+      :ResourceTransfer.GetToTanksResponse: ``value`` (``repeated`` :grpc:service:`Tank <krpc.ksa.TankService>`)
+
+   .. grpc:rpc:: GetFromBatteries (ResourceTransfer.GetFromBatteriesRequest) returns (ResourceTransfer.GetFromBatteriesResponse)
+
+      The batteries the transfer draws from.
+
+      :ResourceTransfer.GetFromBatteriesRequest:
+         * ``this`` (:grpc:service:`ResourceTransfer <krpc.ksa.ResourceTransferService>`)
+
+      :ResourceTransfer.GetFromBatteriesResponse: ``value`` (``repeated`` :grpc:service:`Battery <krpc.ksa.BatteryService>`)
+
+   .. grpc:rpc:: GetToBatteries (ResourceTransfer.GetToBatteriesRequest) returns (ResourceTransfer.GetToBatteriesResponse)
+
+      The batteries the transfer charges.
+
+      :ResourceTransfer.GetToBatteriesRequest:
+         * ``this`` (:grpc:service:`ResourceTransfer <krpc.ksa.ResourceTransferService>`)
+
+      :ResourceTransfer.GetToBatteriesResponse: ``value`` (``repeated`` :grpc:service:`Battery <krpc.ksa.BatteryService>`)
+
+   .. grpc:rpc:: AddTank (ResourceTransfer.AddTankRequest) returns (ResourceTransfer.AddTankResponse)
+
+      Put a tank on a side of the transfer, and set :grpc:rpc:`ResourceTransferService.GetKind <krpc.ksa.ResourceTransferService.GetKind>` to tanks.
+
+      :ResourceTransfer.AddTankRequest:
+         * ``this`` (:grpc:service:`ResourceTransfer <krpc.ksa.ResourceTransferService>`)
+         * ``tank`` (:grpc:service:`Tank <krpc.ksa.TankService>`): A tank of the vehicle.
+         * ``side`` (:grpc:enum:`TransferSide <krpc.ksa.TransferSide>`): The side.
+
+      :ResourceTransfer.AddTankResponse: Empty
+
+      .. note::
+
+         Throws an exception if the tank is not in the vehicle.
+
+   .. grpc:rpc:: RemoveTank (ResourceTransfer.RemoveTankRequest) returns (ResourceTransfer.RemoveTankResponse)
+
+      Take a tank off the transfer.
+
+      :ResourceTransfer.RemoveTankRequest:
+         * ``this`` (:grpc:service:`ResourceTransfer <krpc.ksa.ResourceTransferService>`)
+         * ``tank`` (:grpc:service:`Tank <krpc.ksa.TankService>`): The tank.
+
+      :ResourceTransfer.RemoveTankResponse: Empty
+
+   .. grpc:rpc:: AddBattery (ResourceTransfer.AddBatteryRequest) returns (ResourceTransfer.AddBatteryResponse)
+
+      Put a battery on a side of the transfer, and set :grpc:rpc:`ResourceTransferService.GetKind <krpc.ksa.ResourceTransferService.GetKind>` to batteries.
+
+      :ResourceTransfer.AddBatteryRequest:
+         * ``this`` (:grpc:service:`ResourceTransfer <krpc.ksa.ResourceTransferService>`)
+         * ``battery`` (:grpc:service:`Battery <krpc.ksa.BatteryService>`): A battery of the vehicle.
+         * ``side`` (:grpc:enum:`TransferSide <krpc.ksa.TransferSide>`): The side.
+
+      :ResourceTransfer.AddBatteryResponse: Empty
+
+      .. note::
+
+         Throws an exception if the battery is not in the vehicle.
+
+   .. grpc:rpc:: RemoveBattery (ResourceTransfer.RemoveBatteryRequest) returns (ResourceTransfer.RemoveBatteryResponse)
+
+      Take a battery off the transfer.
+
+      :ResourceTransfer.RemoveBatteryRequest:
+         * ``this`` (:grpc:service:`ResourceTransfer <krpc.ksa.ResourceTransferService>`)
+         * ``battery`` (:grpc:service:`Battery <krpc.ksa.BatteryService>`): The battery.
+
+      :ResourceTransfer.RemoveBatteryResponse: Empty
+
+   .. grpc:rpc:: Clear (ResourceTransfer.ClearRequest) returns (ResourceTransfer.ClearResponse)
+
+      Take every tank and battery off the transfer, and stop it.
+
+      :ResourceTransfer.ClearRequest:
+         * ``this`` (:grpc:service:`ResourceTransfer <krpc.ksa.ResourceTransferService>`)
+
+      :ResourceTransfer.ClearResponse: Empty
+
+   .. grpc:rpc:: GetResources (ResourceTransfer.GetResourcesRequest) returns (ResourceTransfer.GetResourcesResponse)
+
+      The names of the substances the vehicle's tanks hold, which
+      :grpc:rpc:`ResourceTransferService.GetResource <krpc.ksa.ResourceTransferService.GetResource>` can be set to.
+
+      :ResourceTransfer.GetResourcesRequest:
+         * ``this`` (:grpc:service:`ResourceTransfer <krpc.ksa.ResourceTransferService>`)
+
+      :ResourceTransfer.GetResourcesResponse: ``value`` (``repeated string``)
+
+   .. grpc:rpc:: GetMixtures (ResourceTransfer.GetMixturesRequest) returns (ResourceTransfer.GetMixturesResponse)
+
+      The names of the mixtures the vehicle's tanks are set up for, which
+      :grpc:rpc:`ResourceTransferService.GetMixture <krpc.ksa.ResourceTransferService.GetMixture>` can be set to.
+
+      :ResourceTransfer.GetMixturesRequest:
+         * ``this`` (:grpc:service:`ResourceTransfer <krpc.ksa.ResourceTransferService>`)
+
+      :ResourceTransfer.GetMixturesResponse: ``value`` (``repeated string``)
+
+   .. grpc:rpc:: GetResource (ResourceTransfer.GetResourceRequest) returns (ResourceTransfer.GetResourceResponse)
+
+      The name of the one substance the transfer moves, or ``null`` if it moves every
+      substance or a mixture.
+
+      :ResourceTransfer.GetResourceRequest:
+         * ``this`` (:grpc:service:`ResourceTransfer <krpc.ksa.ResourceTransferService>`)
+
+      :ResourceTransfer.GetResourceResponse: ``value`` (``optional string``)
+
+      .. note::
+
+         Setting it clears :grpc:rpc:`ResourceTransferService.GetMixture <krpc.ksa.ResourceTransferService.GetMixture>`. Throws an exception if no tank of the vehicle
+         holds the substance. See :grpc:rpc:`ResourceTransferService.GetResources <krpc.ksa.ResourceTransferService.GetResources>`.
+
+   .. grpc:rpc:: SetResource (ResourceTransfer.SetResourceRequest) returns (ResourceTransfer.SetResourceResponse)
+
+      The name of the one substance the transfer moves, or ``null`` if it moves every
+      substance or a mixture.
+
+      :ResourceTransfer.SetResourceRequest:
+         * ``this`` (:grpc:service:`ResourceTransfer <krpc.ksa.ResourceTransferService>`)
+         * ``value`` (``optional string``)
+
+      :ResourceTransfer.SetResourceResponse: Empty
+
+      .. note::
+
+         Setting it clears :grpc:rpc:`ResourceTransferService.GetMixture <krpc.ksa.ResourceTransferService.GetMixture>`. Throws an exception if no tank of the vehicle
+         holds the substance. See :grpc:rpc:`ResourceTransferService.GetResources <krpc.ksa.ResourceTransferService.GetResources>`.
+
+   .. grpc:rpc:: GetMixture (ResourceTransfer.GetMixtureRequest) returns (ResourceTransfer.GetMixtureResponse)
+
+      The name of the mixture the transfer moves, at its mix ratio, or ``null`` if it
+      moves no mixture.
+
+      :ResourceTransfer.GetMixtureRequest:
+         * ``this`` (:grpc:service:`ResourceTransfer <krpc.ksa.ResourceTransferService>`)
+
+      :ResourceTransfer.GetMixtureResponse: ``value`` (``optional string``)
+
+      .. note::
+
+         Setting it clears :grpc:rpc:`ResourceTransferService.GetResource <krpc.ksa.ResourceTransferService.GetResource>`. Throws an exception if no tank of the vehicle
+         is set up for the mixture. See :grpc:rpc:`ResourceTransferService.GetMixtures <krpc.ksa.ResourceTransferService.GetMixtures>`.
+
+   .. grpc:rpc:: SetMixture (ResourceTransfer.SetMixtureRequest) returns (ResourceTransfer.SetMixtureResponse)
+
+      The name of the mixture the transfer moves, at its mix ratio, or ``null`` if it
+      moves no mixture.
+
+      :ResourceTransfer.SetMixtureRequest:
+         * ``this`` (:grpc:service:`ResourceTransfer <krpc.ksa.ResourceTransferService>`)
+         * ``value`` (``optional string``)
+
+      :ResourceTransfer.SetMixtureResponse: Empty
+
+      .. note::
+
+         Setting it clears :grpc:rpc:`ResourceTransferService.GetResource <krpc.ksa.ResourceTransferService.GetResource>`. Throws an exception if no tank of the vehicle
+         is set up for the mixture. See :grpc:rpc:`ResourceTransferService.GetMixtures <krpc.ksa.ResourceTransferService.GetMixtures>`.
+
+   .. grpc:rpc:: GetAmountLimit (ResourceTransfer.GetAmountLimitRequest) returns (ResourceTransfer.GetAmountLimitResponse)
+
+      The amount after which the transfer stops, in kilograms of propellant or joules of
+      charge. Infinite for no limit.
+
+      :ResourceTransfer.GetAmountLimitRequest:
+         * ``this`` (:grpc:service:`ResourceTransfer <krpc.ksa.ResourceTransferService>`)
+
+      :ResourceTransfer.GetAmountLimitResponse: ``value`` (``float``)
+
+      .. note::
+
+         Throws an exception if the amount is not a positive number.
+
+   .. grpc:rpc:: SetAmountLimit (ResourceTransfer.SetAmountLimitRequest) returns (ResourceTransfer.SetAmountLimitResponse)
+
+      The amount after which the transfer stops, in kilograms of propellant or joules of
+      charge. Infinite for no limit.
+
+      :ResourceTransfer.SetAmountLimitRequest:
+         * ``this`` (:grpc:service:`ResourceTransfer <krpc.ksa.ResourceTransferService>`)
+         * ``value`` (``float``)
+
+      :ResourceTransfer.SetAmountLimitResponse: Empty
+
+      .. note::
+
+         Throws an exception if the amount is not a positive number.
+
+   .. grpc:rpc:: GetMoved (ResourceTransfer.GetMovedRequest) returns (ResourceTransfer.GetMovedResponse)
+
+      The amount the transfer has moved since it started, in kilograms of propellant or
+      joules of charge.
+
+      :ResourceTransfer.GetMovedRequest:
+         * ``this`` (:grpc:service:`ResourceTransfer <krpc.ksa.ResourceTransferService>`)
+
+      :ResourceTransfer.GetMovedResponse: ``value`` (``float``)
+
+   .. grpc:rpc:: GetRunning (ResourceTransfer.GetRunningRequest) returns (ResourceTransfer.GetRunningResponse)
+
+      Whether the transfer is running.
+
+      :ResourceTransfer.GetRunningRequest:
+         * ``this`` (:grpc:service:`ResourceTransfer <krpc.ksa.ResourceTransferService>`)
+
+      :ResourceTransfer.GetRunningResponse: ``value`` (``bool``)
+
+      .. note::
+
+         A running transfer waits while it has no power or the propellant use of its tanks
+         is off. See :grpc:rpc:`ResourceTransferService.GetBlock <krpc.ksa.ResourceTransferService.GetBlock>`.
+
+   .. grpc:rpc:: GetBlock (ResourceTransfer.GetBlockRequest) returns (ResourceTransfer.GetBlockResponse)
+
+      Why the transfer waits or last stopped, or :grpc:value:`TRANSFER_BLOCK_NONE <krpc.ksa.TransferBlock.TRANSFER_BLOCK_NONE>` if it is
+      moving or has never run.
+
+      :ResourceTransfer.GetBlockRequest:
+         * ``this`` (:grpc:service:`ResourceTransfer <krpc.ksa.ResourceTransferService>`)
+
+      :ResourceTransfer.GetBlockResponse: ``value`` (:grpc:enum:`TransferBlock <krpc.ksa.TransferBlock>`)
+
+   .. grpc:rpc:: Start (ResourceTransfer.StartRequest) returns (ResourceTransfer.StartResponse)
+
+      Start the transfer.
+
+      :ResourceTransfer.StartRequest:
+         * ``this`` (:grpc:service:`ResourceTransfer <krpc.ksa.ResourceTransferService>`)
+
+      :ResourceTransfer.StartResponse: Empty
+
+      .. note::
+
+         Throws an exception if the transfer cannot start, with the reason the Resources
+         window gives.
+
+   .. grpc:rpc:: Stop (ResourceTransfer.StopRequest) returns (ResourceTransfer.StopResponse)
+
+      Stop the transfer.
+
+      :ResourceTransfer.StopRequest:
+         * ``this`` (:grpc:service:`ResourceTransfer <krpc.ksa.ResourceTransferService>`)
+
+      :ResourceTransfer.StopResponse: Empty
+
+.. grpc:enum:: TransferKind
+
+   What a resource transfer moves. See :grpc:rpc:`ResourceTransferService.GetKind <krpc.ksa.ResourceTransferService.GetKind>`.
+
+   .. grpc:value:: TRANSFER_KIND_TANKS
+
+      Propellant between tanks.
+
+   .. grpc:value:: TRANSFER_KIND_BATTERIES
+
+      Charge between batteries.
+
+.. grpc:enum:: TransferSide
+
+   The side of a resource transfer a tank or battery is on.
+
+   .. grpc:value:: TRANSFER_SIDE_FROM
+
+      The transfer draws from it.
+
+   .. grpc:value:: TRANSFER_SIDE_TO
+
+      The transfer fills it.
+
+.. grpc:enum:: TransferBlock
+
+   Why a resource transfer is not moving. See :grpc:rpc:`ResourceTransferService.GetBlock <krpc.ksa.ResourceTransferService.GetBlock>`.
+
+   .. grpc:value:: TRANSFER_BLOCK_NONE
+
+      Nothing blocks the transfer.
+
+   .. grpc:value:: TRANSFER_BLOCK_NO_FROM
+
+      No tank or battery is on the from side.
+
+   .. grpc:value:: TRANSFER_BLOCK_NO_TO
+
+      No tank or battery is on the to side.
+
+   .. grpc:value:: TRANSFER_BLOCK_NOTHING_MATCHES
+
+      The from side holds nothing the to side can take.
+
+   .. grpc:value:: TRANSFER_BLOCK_FROM_EMPTY
+
+      The from side is empty.
+
+   .. grpc:value:: TRANSFER_BLOCK_TO_FULL
+
+      The to side is full.
+
+   .. grpc:value:: TRANSFER_BLOCK_NO_POWER
+
+      The pumps have no power.
+
+   .. grpc:value:: TRANSFER_BLOCK_FROM_USE_DISABLED
+
+      Propellant use is off for the tanks on the from side.
+
+   .. grpc:value:: TRANSFER_BLOCK_AMOUNT_REACHED
+
+      The transfer moved its amount limit.
+
+   .. grpc:value:: TRANSFER_BLOCK_NOT_WIRED
+
+      The batteries are not on the same electrical circuit.
 
 .. grpc:service:: FuelLinkService
 

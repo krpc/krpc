@@ -266,7 +266,7 @@ Control
 
    .. grpc:rpc:: GetActiveSequence (Control.GetActiveSequenceRequest) returns (Control.GetActiveSequenceResponse)
 
-      The number of the most recently activated sequence.
+      The number of the most recently activated sequence, or 0 if none has been.
 
       :Control.GetActiveSequenceRequest:
          * ``this`` (:grpc:service:`Control <krpc.ksa.ControlService>`)

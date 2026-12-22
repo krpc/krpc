@@ -1,0 +1,228 @@
+.. default-domain:: cs
+.. highlight:: csharp
+.. namespace:: KRPC.Client.Services.KSA
+
+Comms
+=====
+
+
+.. class:: Comms
+
+   A vehicle's signal to a ground station, through the game's comms network. Obtained from
+   :prop:`Vehicle.Comms`.
+
+   .. note::
+
+      The game finds the signal of each vehicle once per simulation step, while
+      :prop:`KSA.SignalRequired <KSA.KSA.SignalRequired>` is true. A client controls a vehicle whatever its signal, until it disconnects.
+
+   .. property:: bool CanCommunicate { get; }
+
+      Whether the vehicle has a signal to a ground station. True while
+      :prop:`KSA.SignalRequired <KSA.KSA.SignalRequired>` is false.
+
+   
+
+   .. property:: SignalStatus SignalStatus { get; }
+
+      Whether the vehicle has a signal, or why not.
+
+   
+
+   .. property:: string GroundStation { get; }
+
+      The name of the ground station the signal reaches, or ``null`` if it has none.
+
+   
+
+   .. property:: Vehicle Relay { get; }
+
+      The vehicle the signal passes through first, or ``null`` if it goes straight to a
+      ground station.
+
+   
+
+      .. note::
+
+         For a vehicle without signal, this is the relay its signal came closest to reaching.
+
+   .. property:: Body Occluder { get; }
+
+      The body that blocks the signal, or ``null`` if none does.
+
+   
+
+   .. property:: int Hops { get; }
+
+      The number of links from the vehicle to the ground station. Zero without a signal.
+
+   
+
+   .. property:: double RangeToGround { get; }
+
+      The distance at which the vehicle's best antenna reaches a ground station, in meters.
+      Zero if the vehicle has no antenna.
+
+   
+
+      .. note::
+
+         The range follows the comms rules, such as :prop:`KSA.CommsRangeScale <KSA.KSA.CommsRangeScale>`.
+
+   .. property:: int RelayingFor { get; }
+
+      The number of vehicles whose signal passes through this vehicle.
+
+   
+
+   .. property:: System.Collections.Generic.IList<CommsLink> Path { get; }
+
+      The links from the vehicle to its ground station, in order. Empty without a signal.
+
+   
+
+
+
+.. enum:: SignalStatus
+
+   Whether a vehicle has a signal to a ground station, or why not. See :prop:`Comms.SignalStatus`.
+
+
+   .. enumerator:: NotTracked
+
+      The game does not track signals, as :prop:`KSA.SignalRequired <KSA.KSA.SignalRequired>` is false.
+
+
+   .. enumerator:: NoAntenna
+
+      The vehicle has no antenna.
+
+
+   .. enumerator:: Lost
+
+      The vehicle has no signal, for a reason the game has not worked out.
+
+
+   .. enumerator:: OutOfRange
+
+      Every ground station and relay is out of range.
+
+
+   .. enumerator:: Occluded
+
+      A body blocks the signal. See :prop:`Comms.Occluder`.
+
+
+   .. enumerator:: RelayUnpowered
+
+      The relay the signal would pass through has no power.
+
+
+   .. enumerator:: Connected
+
+      The vehicle has a signal.
+
+
+
+.. class:: CommsLink
+
+   A link in the path of a vehicle's signal to its ground station. Obtained from
+   :prop:`Comms.Path`.
+
+   .. note::
+
+      The link is the one in the path when it was read. Read the path again for the current
+      links.
+
+   .. property:: double Distance { get; }
+
+      The length of the link, in meters.
+
+   
+
+   .. property:: double Range { get; }
+
+      The longest the link can be, in meters.
+
+   
+
+   .. property:: Vehicle Vehicle { get; }
+
+      The vehicle at the far end of the link, or ``null`` if it ends at a ground station.
+
+   
+
+   .. property:: string GroundStation { get; }
+
+      The name of the ground station at the far end of the link, or ``null`` if it ends
+      at a vehicle.
+
+   
+
+
+
+.. class:: Antenna
+
+   An antenna, which links its vehicle to ground stations and other vehicles. Obtained from
+   :prop:`Part.Antennas`.
+
+   .. note::
+
+      The range of a link is the square root of the range powers at its two ends. A vehicle
+      uses its antenna with the most range power.
+
+   .. property:: Part Part { get; }
+
+      The part the antenna is in.
+
+   
+
+   .. property:: double RangePower { get; }
+
+      The range power of the antenna, in meters.
+
+   
+
+   .. property:: double RangeToGround { get; }
+
+      The distance at which the antenna reaches a ground station, in meters.
+
+   
+
+      .. note::
+
+         The range follows the comms rules, such as :prop:`KSA.CommsRangeScale <KSA.KSA.CommsRangeScale>`, as the
+         editor's part info shows it.
+
+   .. property:: float RelayPower { get; }
+
+      The power the antenna draws while it relays the signal of other vehicles, in watts.
+
+   
+
+   .. property:: bool Relaying { get; }
+
+      Whether the antenna relays the signal of other vehicles.
+
+   
+
+
+
+.. enum:: SignalLossControl
+
+   What the player can still do with a probe that loses its signal. See :prop:`KSA.SignalLossControl <KSA.KSA.SignalLossControl>`.
+
+
+   .. enumerator:: NoControl
+
+      Burns uploaded while the probe had a signal fly, and nothing else can be controlled.
+
+
+   .. enumerator:: AttitudeOnly
+
+      Attitude control only.
+
+
+   .. enumerator:: Full
+
+      Full control.

@@ -15,7 +15,7 @@ Crew
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_KSA_Kitten_Name(krpc_connection_t connection, char * * returnValue, krpc_KSA_Kitten_t instance)
+   .. function:: krpc_error_t krpc_KSA_Kitten_Name(krpc_connection_t connection, krpc_string_t * returnValue, krpc_KSA_Kitten_t instance)
 
       The kitten's name, which is unique in the roster.
 
@@ -206,6 +206,7 @@ Crew
 
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -225,6 +226,7 @@ Crew
 
       :returns: The vehicle the kitten boarded.
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -317,6 +319,7 @@ Crew
        * **canisters** -- The number of canisters to take.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -337,12 +340,30 @@ Crew
        * **canisters** -- The number of canisters to stow.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
          Throws an exception if the kitten is not on EVA or is unwell, life support is
          disabled, or the habitat stores no supplies or is out of reach. See
          :func:`krpc_KSA_Kitten_CanCarry`.
+
+   .. function:: krpc_error_t krpc_KSA_Kitten_Firsts(krpc_connection_t connection, krpc_list_object_t * returnValue, krpc_KSA_Kitten_t instance)
+
+      The destinations the kitten has visited.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_Kitten_FirstVisitUT(krpc_connection_t connection, double * returnValue, krpc_KSA_Kitten_t instance, krpc_KSA_Destination_t destination)
+
+      The universal time the kitten first visited a destination, in seconds. Not a number
+      if it has not visited it.
+
+      :Parameters:
+
+       * **destination** -- The destination.
+
+   
 
 
 

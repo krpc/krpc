@@ -88,6 +88,28 @@ Burn
          The flight computer tracks the progress of the next burn only. For later burns this
          is :attr:`Burn.delta_v`.
 
+   .. attribute:: uploaded
+
+      Whether the burn was planned or last changed while the vehicle had a signal. The
+      game flies an uploaded burn without signal.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: bool
+   
+
+      .. note::
+
+         A burn a client adds or changes keeps this setting.
+
+   .. attribute:: mission_step
+
+      The mission step the burn flies, or ``None`` if the mission planner did not
+      create it or the plan no longer has the step. See :meth:`Mission.create_burns`.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: :class:`MissionStep` or None
+   
+
    .. attribute:: ignition_time
 
       The universal time at which to start the burn, in seconds. Not a number for a burn

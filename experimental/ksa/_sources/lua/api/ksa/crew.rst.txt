@@ -189,6 +189,8 @@ Crew
       EVA. The kitten becomes the controlled kitten, see :attr:`KSA.active_kitten`.
 
 
+      :Multi-Tick: May take more than one game update to complete.
+
       .. note::
 
          Throws an exception if the kitten is not in a seat, or the vehicle has no EVA hatch.
@@ -205,6 +207,8 @@ Crew
       seat. The vehicle becomes the controlled vehicle.
 
       :returns: The vehicle the kitten boarded.
+
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -282,6 +286,8 @@ Crew
       :param meals: The number of meals to take. Defaults to ``0``.
       :param canisters: The number of canisters to take. Defaults to ``0``.
 
+      :Multi-Tick: May take more than one game update to complete.
+
       .. note::
 
          Throws an exception if the kitten is not on EVA or is unwell, life support is
@@ -298,11 +304,26 @@ Crew
       :param meals: The number of meals to stow. Defaults to ``0``.
       :param canisters: The number of canisters to stow. Defaults to ``0``.
 
+      :Multi-Tick: May take more than one game update to complete.
+
       .. note::
 
          Throws an exception if the kitten is not on EVA or is unwell, life support is
          disabled, or the habitat stores no supplies or is out of reach. See
          :meth:`KSA.Kitten.can_carry`.
+
+   .. attribute:: firsts: List
+
+      The destinations the kitten has visited.
+
+      :Attribute: Read-only, cannot be set
+
+   .. method:: first_visit_ut(destination: KSA.Destination): number
+
+      The universal time the kitten first visited a destination, in seconds. Not a number
+      if it has not visited it.
+
+      :param destination: The destination.
 
 
 

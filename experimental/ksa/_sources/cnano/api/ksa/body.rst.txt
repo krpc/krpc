@@ -14,7 +14,7 @@ Body
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_KSA_Body_Name(krpc_connection_t connection, char * * returnValue, krpc_KSA_Body_t instance)
+   .. function:: krpc_error_t krpc_KSA_Body_Name(krpc_connection_t connection, krpc_string_t * returnValue, krpc_KSA_Body_t instance)
 
       The name of the body.
 
@@ -285,13 +285,19 @@ Body
 
    
 
+   .. function:: krpc_error_t krpc_KSA_Body_GroundStations(krpc_connection_t connection, krpc_list_string_t * returnValue, krpc_KSA_Body_t instance)
+
+      The names of the ground stations on the body.
+
+   
+
    .. function:: krpc_error_t krpc_KSA_Body_Biomes(krpc_connection_t connection, krpc_list_string_t * returnValue, krpc_KSA_Body_t instance)
 
       The names of the body's biomes. Empty for a body with no biomes.
 
    
 
-   .. function:: krpc_error_t krpc_KSA_Body_BiomeAt(krpc_connection_t connection, char * * returnValue, bool * returnValueIsNull, krpc_KSA_Body_t instance, double latitude, double longitude)
+   .. function:: krpc_error_t krpc_KSA_Body_BiomeAt(krpc_connection_t connection, krpc_string_t * returnValue, bool * returnValueIsNull, krpc_KSA_Body_t instance, double latitude, double longitude)
 
       The biome at a point on the body, or ``nullptr`` if the body has no biomes.
 

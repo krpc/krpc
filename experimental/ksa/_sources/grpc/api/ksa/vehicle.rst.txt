@@ -341,13 +341,18 @@ Vehicle
 
    .. grpc:rpc:: GetControllable (Vehicle.GetControllableRequest) returns (Vehicle.GetControllableResponse)
 
-      Whether the vehicle can be flown. A vehicle needs a control module, and a crewed
-      vehicle with every kitten incapacitated also needs a probe core.
+      Whether the player can fly the vehicle. A vehicle needs a control module, and a
+      crewed vehicle with every kitten incapacitated also needs a probe core.
 
       :Vehicle.GetControllableRequest:
          * ``this`` (:grpc:service:`Vehicle <krpc.ksa.VehicleService>`)
 
       :Vehicle.GetControllableResponse: ``value`` (``bool``)
+
+      .. note::
+
+         A probe also needs a signal while the game requires one. A client controls a vehicle
+         without signal until it disconnects. See :grpc:rpc:`VehicleService.GetControlState <krpc.ksa.VehicleService.GetControlState>`.
 
    .. grpc:rpc:: GetHasControlModule (Vehicle.GetHasControlModuleRequest) returns (Vehicle.GetHasControlModuleResponse)
 
@@ -370,6 +375,30 @@ Vehicle
       .. note::
 
          This is the reason the game gives when the vehicle does not respond to its controls.
+
+   .. grpc:rpc:: GetControlAuthority (Vehicle.GetControlAuthorityRequest) returns (Vehicle.GetControlAuthorityResponse)
+
+      How much of the vehicle the player controls.
+
+      :Vehicle.GetControlAuthorityRequest:
+         * ``this`` (:grpc:service:`Vehicle <krpc.ksa.VehicleService>`)
+
+      :Vehicle.GetControlAuthorityResponse: ``value`` (:grpc:enum:`ControlAuthority <krpc.ksa.ControlAuthority>`)
+
+      .. note::
+
+         A probe without signal loses control while :grpc:rpc:`KSAService.GetSignalRequired <krpc.ksa.KSAService.GetSignalRequired>` is true,
+         down to :grpc:rpc:`KSAService.GetSignalLossControl <krpc.ksa.KSAService.GetSignalLossControl>`. Clients control a vehicle whatever its
+         authority.
+
+   .. grpc:rpc:: GetComms (Vehicle.GetCommsRequest) returns (Vehicle.GetCommsResponse)
+
+      The vehicle's signal to a ground station.
+
+      :Vehicle.GetCommsRequest:
+         * ``this`` (:grpc:service:`Vehicle <krpc.ksa.VehicleService>`)
+
+      :Vehicle.GetCommsResponse: ``value`` (:grpc:service:`Comms <krpc.ksa.CommsService>`)
 
    .. grpc:rpc:: GetCrewEvents (Vehicle.GetCrewEventsRequest) returns (Vehicle.GetCrewEventsResponse)
 
@@ -504,6 +533,15 @@ Vehicle
 
       :Vehicle.GetGeneratorsResponse: ``value`` (``repeated`` :grpc:service:`Generator <krpc.ksa.GeneratorService>`)
 
+   .. grpc:rpc:: GetAntennas (Vehicle.GetAntennasRequest) returns (Vehicle.GetAntennasResponse)
+
+      The vehicle's antennas.
+
+      :Vehicle.GetAntennasRequest:
+         * ``this`` (:grpc:service:`Vehicle <krpc.ksa.VehicleService>`)
+
+      :Vehicle.GetAntennasResponse: ``value`` (``repeated`` :grpc:service:`Antenna <krpc.ksa.AntennaService>`)
+
    .. grpc:rpc:: GetPowerConsumers (Vehicle.GetPowerConsumersRequest) returns (Vehicle.GetPowerConsumersResponse)
 
       The vehicle's power consumers.
@@ -585,6 +623,38 @@ Vehicle
          * ``this`` (:grpc:service:`Vehicle <krpc.ksa.VehicleService>`)
 
       :Vehicle.GetFuelLinksResponse: ``value`` (``repeated`` :grpc:service:`FuelLink <krpc.ksa.FuelLinkService>`)
+
+   .. grpc:rpc:: GetResourceTransfer (Vehicle.GetResourceTransferRequest) returns (Vehicle.GetResourceTransferResponse)
+
+      The transfer of propellant between the vehicle's tanks, or of charge between its
+      batteries.
+
+      :Vehicle.GetResourceTransferRequest:
+         * ``this`` (:grpc:service:`Vehicle <krpc.ksa.VehicleService>`)
+
+      :Vehicle.GetResourceTransferResponse: ``value`` (:grpc:service:`ResourceTransfer <krpc.ksa.ResourceTransferService>`)
+
+   .. grpc:rpc:: GetDestinations (Vehicle.GetDestinationsRequest) returns (Vehicle.GetDestinationsResponse)
+
+      The destinations the vehicle is at, the most specific first.
+
+      :Vehicle.GetDestinationsRequest:
+         * ``this`` (:grpc:service:`Vehicle <krpc.ksa.VehicleService>`)
+
+      :Vehicle.GetDestinationsResponse: ``value`` (``repeated`` :grpc:service:`Destination <krpc.ksa.DestinationService>`)
+
+      .. note::
+
+         The game checks a vehicle's destinations every few seconds.
+
+   .. grpc:rpc:: GetFirsts (Vehicle.GetFirstsRequest) returns (Vehicle.GetFirstsResponse)
+
+      The destinations the vehicle visited first, the latest first.
+
+      :Vehicle.GetFirstsRequest:
+         * ``this`` (:grpc:service:`Vehicle <krpc.ksa.VehicleService>`)
+
+      :Vehicle.GetFirstsResponse: ``value`` (``repeated`` :grpc:service:`Destination <krpc.ksa.DestinationService>`)
 
    .. grpc:rpc:: GetDockingPorts (Vehicle.GetDockingPortsRequest) returns (Vehicle.GetDockingPortsResponse)
 
@@ -921,6 +991,160 @@ Vehicle
    .. grpc:value:: CONTROL_STATE_PROBE_CORE_REBOOTING
 
       The probe core is rebooting after a radiation upset.
+
+   .. grpc:value:: CONTROL_STATE_NO_SIGNAL
+
+      The probe has no signal, and no crew that can fly it. Clients still control it.
+
+.. grpc:enum:: ControlAuthority
+
+   How much of a vehicle the player controls. See :grpc:rpc:`VehicleService.GetControlAuthority <krpc.ksa.VehicleService.GetControlAuthority>`.
+
+   .. grpc:value:: CONTROL_AUTHORITY_NONE
+
+      No control.
+
+   .. grpc:value:: CONTROL_AUTHORITY_UPLOADED_BURNS_ONLY
+
+      Burns planned while the vehicle had a signal fly, and nothing else can be controlled.
+
+   .. grpc:value:: CONTROL_AUTHORITY_ATTITUDE_ONLY
+
+      Attitude control only.
+
+   .. grpc:value:: CONTROL_AUTHORITY_FULL
+
+      Full control.
+
+.. grpc:service:: DestinationService
+
+   A place listed in the game's destination registry, such as a body, a biome or a launch
+   site. Obtained from :grpc:rpc:`VehicleService.GetDestinations <krpc.ksa.VehicleService.GetDestinations>`, :grpc:rpc:`VehicleService.GetFirsts <krpc.ksa.VehicleService.GetFirsts>` or
+   :grpc:rpc:`KittenService.GetFirsts <krpc.ksa.KittenService.GetFirsts>`.
+
+   .. note::
+
+      The game records each visit to a destination by a vehicle, and the first visit by each
+      kitten.
+
+   .. grpc:rpc:: GetId (Destination.GetIdRequest) returns (Destination.GetIdResponse)
+
+      The identifier of the destination, such as ``Earth.Biome.Ocean``.
+
+      :Destination.GetIdRequest:
+         * ``this`` (:grpc:service:`Destination <krpc.ksa.DestinationService>`)
+
+      :Destination.GetIdResponse: ``value`` (``string``)
+
+   .. grpc:rpc:: GetName (Destination.GetNameRequest) returns (Destination.GetNameResponse)
+
+      The name of the destination.
+
+      :Destination.GetNameRequest:
+         * ``this`` (:grpc:service:`Destination <krpc.ksa.DestinationService>`)
+
+      :Destination.GetNameResponse: ``value`` (``string``)
+
+   .. grpc:rpc:: GetBody (Destination.GetBodyRequest) returns (Destination.GetBodyResponse)
+
+      The body the destination is on or around, or ``null`` if the body is not in the
+      current star system.
+
+      :Destination.GetBodyRequest:
+         * ``this`` (:grpc:service:`Destination <krpc.ksa.DestinationService>`)
+
+      :Destination.GetBodyResponse: ``value`` (:grpc:service:`Body <krpc.ksa.BodyService>`)
+
+   .. grpc:rpc:: GetShape (Destination.GetShapeRequest) returns (Destination.GetShapeResponse)
+
+      The kind of place the destination is.
+
+      :Destination.GetShapeRequest:
+         * ``this`` (:grpc:service:`Destination <krpc.ksa.DestinationService>`)
+
+      :Destination.GetShapeResponse: ``value`` (:grpc:enum:`DestinationShape <krpc.ksa.DestinationShape>`)
+
+   .. grpc:rpc:: GetParent (Destination.GetParentRequest) returns (Destination.GetParentResponse)
+
+      The destination this one is in, such as the body of a biome, or ``null`` for a
+      body.
+
+      :Destination.GetParentRequest:
+         * ``this`` (:grpc:service:`Destination <krpc.ksa.DestinationService>`)
+
+      :Destination.GetParentResponse: ``value`` (:grpc:service:`Destination <krpc.ksa.DestinationService>`)
+
+   .. grpc:rpc:: GetVisitCount (Destination.GetVisitCountRequest) returns (Destination.GetVisitCountResponse)
+
+      The number of visits to the destination by any vehicle.
+
+      :Destination.GetVisitCountRequest:
+         * ``this`` (:grpc:service:`Destination <krpc.ksa.DestinationService>`)
+
+      :Destination.GetVisitCountResponse: ``value`` (``sint32``)
+
+   .. grpc:rpc:: GetFirstVisitUT (Destination.GetFirstVisitUTRequest) returns (Destination.GetFirstVisitUTResponse)
+
+      The universal time of the first visit to the destination, in seconds. Not a number
+      if no vehicle has visited it.
+
+      :Destination.GetFirstVisitUTRequest:
+         * ``this`` (:grpc:service:`Destination <krpc.ksa.DestinationService>`)
+
+      :Destination.GetFirstVisitUTResponse: ``value`` (``double``)
+
+   .. grpc:rpc:: GetLastVisitUT (Destination.GetLastVisitUTRequest) returns (Destination.GetLastVisitUTResponse)
+
+      The universal time of the latest visit to the destination, in seconds. Not a number
+      if no vehicle has visited it.
+
+      :Destination.GetLastVisitUTRequest:
+         * ``this`` (:grpc:service:`Destination <krpc.ksa.DestinationService>`)
+
+      :Destination.GetLastVisitUTResponse: ``value`` (``double``)
+
+   .. grpc:rpc:: GetFirstVehicle (Destination.GetFirstVehicleRequest) returns (Destination.GetFirstVehicleResponse)
+
+      The name of the vehicle that made the first visit, or ``null`` if no vehicle has
+      visited the destination. See :grpc:rpc:`VehicleService.GetName <krpc.ksa.VehicleService.GetName>`.
+
+      :Destination.GetFirstVehicleRequest:
+         * ``this`` (:grpc:service:`Destination <krpc.ksa.DestinationService>`)
+
+      :Destination.GetFirstVehicleResponse: ``value`` (``optional string``)
+
+   .. grpc:rpc:: GetFirstCrew (Destination.GetFirstCrewRequest) returns (Destination.GetFirstCrewResponse)
+
+      The names of the kittens aboard the vehicle on the first visit.
+
+      :Destination.GetFirstCrewRequest:
+         * ``this`` (:grpc:service:`Destination <krpc.ksa.DestinationService>`)
+
+      :Destination.GetFirstCrewResponse: ``value`` (``repeated string``)
+
+.. grpc:enum:: DestinationShape
+
+   The kind of place a destination is. See :grpc:rpc:`DestinationService.GetShape <krpc.ksa.DestinationService.GetShape>`.
+
+   .. grpc:value:: DESTINATION_SHAPE_BODY
+
+      A whole body.
+
+   .. grpc:value:: DESTINATION_SHAPE_CIRCLE
+
+      A circle on the surface of a body, such as a launch site.
+
+   .. grpc:value:: DESTINATION_SHAPE_OUTLINE
+
+      An area on the surface of a body with a drawn outline.
+
+   .. grpc:value:: DESTINATION_SHAPE_BIOME
+
+      A biome of a body.
+
+   .. grpc:value:: DESTINATION_SHAPE_ORBIT
+
+      A range of altitudes around a body.
 
 .. grpc:service:: VehicleDesignService
 

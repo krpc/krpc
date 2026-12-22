@@ -38,6 +38,171 @@ UI
 
 
 
+.. class:: Widget
+
+   The base class of windows and the widgets in them.
+
+   | Derived classes: :class:`Button`, :class:`Container`, :class:`InputWidget`, :class:`Label`, :class:`Separator`
+
+   .. function:: bool visible()
+   .. function:: void set_visible(bool value)
+
+      Whether the widget is visible.
+
+   
+
+   .. function:: bool enabled()
+   .. function:: void set_enabled(bool value)
+
+      Whether the widget responds to input. A disabled widget is drawn dimmed.
+
+   
+
+   .. function:: void remove()
+
+      Remove the widget.
+
+
+   
+
+
+
+.. class:: Container
+
+   The base class of windows and rows, which hold other widgets.
+
+   | Base class: :class:`Widget`
+   | Derived classes: :class:`Row`, :class:`Window`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Widget`: :func:`visible <Widget::visible>`, :func:`set_visible <Widget::set_visible>`, :func:`enabled <Widget::enabled>`, :func:`set_enabled <Widget::set_enabled>`, :func:`remove <Widget::remove>`
+
+   .. function:: Label add_label(std::string content, bool visible = true)
+
+      Add a label.
+
+      :Parameters:
+
+       * **content** -- The text of the label.
+       * **visible** -- Whether the label is visible.
+
+   
+
+   .. function:: Button add_button(std::string content, bool visible = true)
+
+      Add a button.
+
+      :Parameters:
+
+       * **content** -- The text on the button.
+       * **visible** -- Whether the button is visible.
+
+   
+
+   .. function:: InputField add_input_field(std::string label = "", bool visible = true)
+
+      Add a text input field, empty.
+
+      :Parameters:
+
+       * **label** -- The text shown next to the field.
+       * **visible** -- Whether the field is visible.
+
+   
+
+   .. function:: Slider add_slider(std::string label = "", float minimum = 0.0f, float maximum = 1.0f, bool visible = true)
+
+      Add a slider, at its minimum value.
+
+      :Parameters:
+
+       * **label** -- The text shown next to the slider.
+       * **minimum** -- The minimum value.
+       * **maximum** -- The maximum value.
+       * **visible** -- Whether the slider is visible.
+
+   
+
+      .. note::
+
+         Throws an exception if the minimum is not less than the maximum.
+
+   .. function:: Toggle add_toggle(std::string content, bool visible = true)
+
+      Add a toggle, unchecked.
+
+      :Parameters:
+
+       * **content** -- The text shown next to the toggle.
+       * **visible** -- Whether the toggle is visible.
+
+   
+
+   .. function:: Dropdown add_dropdown(std::vector<std::string> options, std::string label = "", bool visible = true)
+
+      Add a dropdown, with no option selected.
+
+      :Parameters:
+
+       * **options** -- The options to choose from.
+       * **label** -- The text shown next to the dropdown.
+       * **visible** -- Whether the dropdown is visible.
+
+   
+
+   .. function:: Separator add_separator(bool visible = true)
+
+      Add a horizontal line.
+
+      :Parameters:
+
+       * **visible** -- Whether the line is visible.
+
+   
+
+   .. function:: Row add_row(bool visible = true)
+
+      Add a row, which lays out its widgets from left to right.
+
+      :Parameters:
+
+       * **visible** -- Whether the row is visible.
+
+   
+
+
+
+.. class:: InputWidget
+
+   The base class of dropdowns, input fields, sliders and toggles, which hold a value the
+   player can change.
+
+   | Base class: :class:`Widget`
+   | Derived classes: :class:`Dropdown`, :class:`InputField`, :class:`Slider`, :class:`Toggle`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Widget`: :func:`visible <Widget::visible>`, :func:`set_visible <Widget::set_visible>`, :func:`enabled <Widget::enabled>`, :func:`set_enabled <Widget::set_enabled>`, :func:`remove <Widget::remove>`
+
+   .. function:: bool changed()
+   .. function:: void set_changed(bool value)
+
+      Whether the player has changed the widget's value.
+
+   
+
+      .. note::
+
+         A change sets this to ``true``, and it stays ``true`` until set to
+         ``false``. Setting the value from a client leaves it unchanged.
+
+
+
 .. class:: Window
 
    A window, holding widgets one per line. Created using :func:`UI::add_window`.
@@ -46,6 +211,15 @@ UI
 
       The window fits its widgets until its size is set. Closing the window makes it
       invisible. The window is hidden with the game's UI.
+
+   | Base class: :class:`Container`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Container`: :func:`add_label <Container::add_label>`, :func:`add_button <Container::add_button>`, :func:`add_input_field <Container::add_input_field>`, :func:`add_slider <Container::add_slider>`, :func:`add_toggle <Container::add_toggle>`, :func:`add_dropdown <Container::add_dropdown>`, :func:`add_separator <Container::add_separator>`, :func:`add_row <Container::add_row>`
+      * From :class:`Widget`: :func:`visible <Widget::visible>`, :func:`set_visible <Widget::set_visible>`, :func:`enabled <Widget::enabled>`, :func:`set_enabled <Widget::set_enabled>`, :func:`remove <Widget::remove>`
 
    .. function:: std::string title()
    .. function:: void set_title(std::string value)
@@ -73,245 +247,34 @@ UI
 
          Throws an exception if the width or height is not positive.
 
-   .. function:: bool visible()
-   .. function:: void set_visible(bool value)
-
-      Whether the widget is visible.
-
-   
-
-   .. function:: bool enabled()
-   .. function:: void set_enabled(bool value)
-
-      Whether the widget responds to input. A disabled widget is drawn dimmed.
-
-   
-
-   .. function:: Label add_label(std::string content, bool visible = true)
-
-      Add a label.
-
-      :Parameters:
-
-       * **content** -- The text of the label.
-       * **visible** -- Whether the label is visible.
-
-   
-
-   .. function:: Button add_button(std::string content, bool visible = true)
-
-      Add a button.
-
-      :Parameters:
-
-       * **content** -- The text on the button.
-       * **visible** -- Whether the button is visible.
-
-   
-
-   .. function:: InputField add_input_field(std::string label = "", bool visible = true)
-
-      Add a text input field, empty.
-
-      :Parameters:
-
-       * **label** -- The text shown next to the field.
-       * **visible** -- Whether the field is visible.
-
-   
-
-   .. function:: Slider add_slider(std::string label = "", float minimum = 0.0f, float maximum = 1.0f, bool visible = true)
-
-      Add a slider, at its minimum value.
-
-      :Parameters:
-
-       * **label** -- The text shown next to the slider.
-       * **minimum** -- The minimum value.
-       * **maximum** -- The maximum value.
-       * **visible** -- Whether the slider is visible.
-
-   
-
-      .. note::
-
-         Throws an exception if the minimum is not less than the maximum.
-
-   .. function:: Toggle add_toggle(std::string content, bool visible = true)
-
-      Add a toggle, unchecked.
-
-      :Parameters:
-
-       * **content** -- The text shown next to the toggle.
-       * **visible** -- Whether the toggle is visible.
-
-   
-
-   .. function:: Dropdown add_dropdown(std::vector<std::string> options, std::string label = "", bool visible = true)
-
-      Add a dropdown, with no option selected.
-
-      :Parameters:
-
-       * **options** -- The options to choose from.
-       * **label** -- The text shown next to the dropdown.
-       * **visible** -- Whether the dropdown is visible.
-
-   
-
-   .. function:: Separator add_separator(bool visible = true)
-
-      Add a horizontal line.
-
-      :Parameters:
-
-       * **visible** -- Whether the line is visible.
-
-   
-
-   .. function:: Row add_row(bool visible = true)
-
-      Add a row, which lays out its widgets from left to right.
-
-      :Parameters:
-
-       * **visible** -- Whether the row is visible.
-
-   
-
-   .. function:: void remove()
-
-      Remove the widget.
-
-
-   
-
 
 
 .. class:: Row
 
    A row of widgets, laid out from left to right. Added to a window or a row.
 
-   .. function:: bool visible()
-   .. function:: void set_visible(bool value)
+   | Base class: :class:`Container`
 
-      Whether the widget is visible.
+   .. container:: inherited-members
 
-   
+      .. rubric:: Inherited Members
 
-   .. function:: bool enabled()
-   .. function:: void set_enabled(bool value)
-
-      Whether the widget responds to input. A disabled widget is drawn dimmed.
-
-   
-
-   .. function:: Label add_label(std::string content, bool visible = true)
-
-      Add a label.
-
-      :Parameters:
-
-       * **content** -- The text of the label.
-       * **visible** -- Whether the label is visible.
-
-   
-
-   .. function:: Button add_button(std::string content, bool visible = true)
-
-      Add a button.
-
-      :Parameters:
-
-       * **content** -- The text on the button.
-       * **visible** -- Whether the button is visible.
-
-   
-
-   .. function:: InputField add_input_field(std::string label = "", bool visible = true)
-
-      Add a text input field, empty.
-
-      :Parameters:
-
-       * **label** -- The text shown next to the field.
-       * **visible** -- Whether the field is visible.
-
-   
-
-   .. function:: Slider add_slider(std::string label = "", float minimum = 0.0f, float maximum = 1.0f, bool visible = true)
-
-      Add a slider, at its minimum value.
-
-      :Parameters:
-
-       * **label** -- The text shown next to the slider.
-       * **minimum** -- The minimum value.
-       * **maximum** -- The maximum value.
-       * **visible** -- Whether the slider is visible.
-
-   
-
-      .. note::
-
-         Throws an exception if the minimum is not less than the maximum.
-
-   .. function:: Toggle add_toggle(std::string content, bool visible = true)
-
-      Add a toggle, unchecked.
-
-      :Parameters:
-
-       * **content** -- The text shown next to the toggle.
-       * **visible** -- Whether the toggle is visible.
-
-   
-
-   .. function:: Dropdown add_dropdown(std::vector<std::string> options, std::string label = "", bool visible = true)
-
-      Add a dropdown, with no option selected.
-
-      :Parameters:
-
-       * **options** -- The options to choose from.
-       * **label** -- The text shown next to the dropdown.
-       * **visible** -- Whether the dropdown is visible.
-
-   
-
-   .. function:: Separator add_separator(bool visible = true)
-
-      Add a horizontal line.
-
-      :Parameters:
-
-       * **visible** -- Whether the line is visible.
-
-   
-
-   .. function:: Row add_row(bool visible = true)
-
-      Add a row, which lays out its widgets from left to right.
-
-      :Parameters:
-
-       * **visible** -- Whether the row is visible.
-
-   
-
-   .. function:: void remove()
-
-      Remove the widget.
-
-
-   
+      * From :class:`Container`: :func:`add_label <Container::add_label>`, :func:`add_button <Container::add_button>`, :func:`add_input_field <Container::add_input_field>`, :func:`add_slider <Container::add_slider>`, :func:`add_toggle <Container::add_toggle>`, :func:`add_dropdown <Container::add_dropdown>`, :func:`add_separator <Container::add_separator>`, :func:`add_row <Container::add_row>`
+      * From :class:`Widget`: :func:`visible <Widget::visible>`, :func:`set_visible <Widget::set_visible>`, :func:`enabled <Widget::enabled>`, :func:`set_enabled <Widget::set_enabled>`, :func:`remove <Widget::remove>`
 
 
 
 .. class:: Label
 
    A line of text. Added to a window or a row.
+
+   | Base class: :class:`Widget`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Widget`: :func:`visible <Widget::visible>`, :func:`set_visible <Widget::set_visible>`, :func:`enabled <Widget::enabled>`, :func:`set_enabled <Widget::set_enabled>`, :func:`remove <Widget::remove>`
 
    .. function:: std::string content()
    .. function:: void set_content(std::string value)
@@ -320,32 +283,19 @@ UI
 
    
 
-   .. function:: bool visible()
-   .. function:: void set_visible(bool value)
-
-      Whether the widget is visible.
-
-   
-
-   .. function:: bool enabled()
-   .. function:: void set_enabled(bool value)
-
-      Whether the widget responds to input. A disabled widget is drawn dimmed.
-
-   
-
-   .. function:: void remove()
-
-      Remove the widget.
-
-
-   
-
 
 
 .. class:: Button
 
    A button. Added to a window or a row.
+
+   | Base class: :class:`Widget`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Widget`: :func:`visible <Widget::visible>`, :func:`set_visible <Widget::set_visible>`, :func:`enabled <Widget::enabled>`, :func:`set_enabled <Widget::set_enabled>`, :func:`remove <Widget::remove>`
 
    .. function:: std::string content()
    .. function:: void set_content(std::string value)
@@ -366,27 +316,6 @@ UI
          A click sets this to ``true``, and it stays ``true`` until set to
          ``false``.
 
-   .. function:: bool visible()
-   .. function:: void set_visible(bool value)
-
-      Whether the widget is visible.
-
-   
-
-   .. function:: bool enabled()
-   .. function:: void set_enabled(bool value)
-
-      Whether the widget responds to input. A disabled widget is drawn dimmed.
-
-   
-
-   .. function:: void remove()
-
-      Remove the widget.
-
-
-   
-
 
 
 .. class:: InputField
@@ -397,6 +326,15 @@ UI
 
       While the field is being edited, the game clears the rotation and translation inputs
       of the controlled vehicle each frame.
+
+   | Base class: :class:`InputWidget`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`InputWidget`: :func:`changed <InputWidget::changed>`, :func:`set_changed <InputWidget::set_changed>`
+      * From :class:`Widget`: :func:`visible <Widget::visible>`, :func:`set_visible <Widget::set_visible>`, :func:`enabled <Widget::enabled>`, :func:`set_enabled <Widget::set_enabled>`, :func:`remove <Widget::remove>`
 
    .. function:: std::string label()
    .. function:: void set_label(std::string value)
@@ -412,44 +350,20 @@ UI
 
    
 
-   .. function:: bool changed()
-   .. function:: void set_changed(bool value)
-
-      Whether the text has been edited.
-
-   
-
-      .. note::
-
-         An edit sets this to ``true``, and it stays ``true`` until set to
-         ``false``. Setting :func:`InputField::value` leaves it unchanged.
-
-   .. function:: bool visible()
-   .. function:: void set_visible(bool value)
-
-      Whether the widget is visible.
-
-   
-
-   .. function:: bool enabled()
-   .. function:: void set_enabled(bool value)
-
-      Whether the widget responds to input. A disabled widget is drawn dimmed.
-
-   
-
-   .. function:: void remove()
-
-      Remove the widget.
-
-
-   
-
 
 
 .. class:: Slider
 
    A horizontal slider. Added to a window or a row.
+
+   | Base class: :class:`InputWidget`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`InputWidget`: :func:`changed <InputWidget::changed>`, :func:`set_changed <InputWidget::set_changed>`
+      * From :class:`Widget`: :func:`visible <Widget::visible>`, :func:`set_visible <Widget::set_visible>`, :func:`enabled <Widget::enabled>`, :func:`set_enabled <Widget::set_enabled>`, :func:`remove <Widget::remove>`
 
    .. function:: std::string label()
    .. function:: void set_label(std::string value)
@@ -487,44 +401,20 @@ UI
 
          Throws an exception if set to a value not greater than the minimum.
 
-   .. function:: bool changed()
-   .. function:: void set_changed(bool value)
-
-      Whether the value has been changed by dragging the slider.
-
-   
-
-      .. note::
-
-         A change sets this to ``true``, and it stays ``true`` until set to
-         ``false``. Setting :func:`Slider::value` leaves it unchanged.
-
-   .. function:: bool visible()
-   .. function:: void set_visible(bool value)
-
-      Whether the widget is visible.
-
-   
-
-   .. function:: bool enabled()
-   .. function:: void set_enabled(bool value)
-
-      Whether the widget responds to input. A disabled widget is drawn dimmed.
-
-   
-
-   .. function:: void remove()
-
-      Remove the widget.
-
-
-   
-
 
 
 .. class:: Toggle
 
    A check box with a label. Added to a window or a row.
+
+   | Base class: :class:`InputWidget`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`InputWidget`: :func:`changed <InputWidget::changed>`, :func:`set_changed <InputWidget::set_changed>`
+      * From :class:`Widget`: :func:`visible <Widget::visible>`, :func:`set_visible <Widget::set_visible>`, :func:`enabled <Widget::enabled>`, :func:`set_enabled <Widget::set_enabled>`, :func:`remove <Widget::remove>`
 
    .. function:: std::string content()
    .. function:: void set_content(std::string value)
@@ -540,44 +430,20 @@ UI
 
    
 
-   .. function:: bool changed()
-   .. function:: void set_changed(bool value)
-
-      Whether the toggle has been clicked.
-
-   
-
-      .. note::
-
-         A click sets this to ``true``, and it stays ``true`` until set to
-         ``false``. Setting :func:`Toggle::checked` leaves it unchanged.
-
-   .. function:: bool visible()
-   .. function:: void set_visible(bool value)
-
-      Whether the widget is visible.
-
-   
-
-   .. function:: bool enabled()
-   .. function:: void set_enabled(bool value)
-
-      Whether the widget responds to input. A disabled widget is drawn dimmed.
-
-   
-
-   .. function:: void remove()
-
-      Remove the widget.
-
-
-   
-
 
 
 .. class:: Dropdown
 
    A dropdown list of options. Added to a window or a row.
+
+   | Base class: :class:`InputWidget`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`InputWidget`: :func:`changed <InputWidget::changed>`, :func:`set_changed <InputWidget::set_changed>`
+      * From :class:`Widget`: :func:`visible <Widget::visible>`, :func:`set_visible <Widget::set_visible>`, :func:`enabled <Widget::enabled>`, :func:`set_enabled <Widget::set_enabled>`, :func:`remove <Widget::remove>`
 
    .. function:: std::string label()
    .. function:: void set_label(std::string value)
@@ -609,59 +475,16 @@ UI
 
          Throws an exception if the index is out of range.
 
-   .. function:: bool changed()
-   .. function:: void set_changed(bool value)
-
-      Whether an option has been chosen from the list.
-
-   
-
-      .. note::
-
-         A choice sets this to ``true``, and it stays ``true`` until set to
-         ``false``. Setting :func:`Dropdown::selected_index` leaves it unchanged.
-
-   .. function:: bool visible()
-   .. function:: void set_visible(bool value)
-
-      Whether the widget is visible.
-
-   
-
-   .. function:: bool enabled()
-   .. function:: void set_enabled(bool value)
-
-      Whether the widget responds to input. A disabled widget is drawn dimmed.
-
-   
-
-   .. function:: void remove()
-
-      Remove the widget.
-
-
-   
-
 
 
 .. class:: Separator
 
    A horizontal line between widgets. Added to a window or a row.
 
-   .. function:: bool visible()
-   .. function:: void set_visible(bool value)
+   | Base class: :class:`Widget`
 
-      Whether the widget is visible.
+   .. container:: inherited-members
 
-   
+      .. rubric:: Inherited Members
 
-   .. function:: bool enabled()
-   .. function:: void set_enabled(bool value)
-
-      Whether the widget responds to input. A disabled widget is drawn dimmed.
-
-   
-
-   .. function:: void remove()
-
-      Remove the widget.
+      * From :class:`Widget`: :func:`visible <Widget::visible>`, :func:`set_visible <Widget::set_visible>`, :func:`enabled <Widget::enabled>`, :func:`set_enabled <Widget::set_enabled>`, :func:`remove <Widget::remove>`

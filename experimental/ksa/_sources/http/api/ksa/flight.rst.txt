@@ -13,8 +13,9 @@ Flight
 Flight telemetry for a vehicle, relative to the surface of the body it orbits.
 Obtained from :http:get:`/ksa/vehicle/(id)/flight`.
 
-A ``Flight`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Flight`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /ksa/flight/(id)/mean-altitude

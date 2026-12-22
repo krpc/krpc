@@ -39,8 +39,8 @@ writes the request:
 The program waits on the pad until the script asks it to lift off. It then points the rocket
 straight up and lights the first stage, with the game's flight computer services. Once the
 engine has thrust, the ascent starts. The program steers along the same gravity turn as
-:doc:`launch-into-orbit`, and cuts the engines once the apoapsis reaches 400 km. The first stage
-runs dry on the way, at an apoapsis of about 360 km:
+:doc:`launch-into-orbit`, and cuts the engines once the apoapsis reaches 500 km. The first stage
+runs dry on the way:
 
 .. literalinclude:: /scripts/tutorials/launch-with-kfs/ascent.c
    :language: c
@@ -108,4 +108,4 @@ stops the program, which hands the rocket back to the pilot, and prints the prog
    :start-at: # Hand the rocket back to the pilot
    :end-at: print("  " + line)
 
-The rocket is on its way to a 400 km apoapsis. :doc:`circularize` makes the orbit circular.
+The rocket is on its way to a 500 km apoapsis. :doc:`circularize` makes the orbit circular.

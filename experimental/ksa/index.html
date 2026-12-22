@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Remote Procedure Calls for Kitten Space Agency &#8212; kRPC v0.3.0 documentation</title>
+    <title>Remote Procedure Calls for Kitten Space Agency &#8212; kRPC v0.4.0 documentation</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=e259d695"></script>
+    <script src="_static/documentation_options.js?v=6c02275b"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
@@ -56,7 +56,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.3.0" />
+  <meta name="docsearch:version" content="0.4.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -399,22 +399,22 @@
 <h1>Remote Procedure Calls for Kitten Space Agency<a class="headerlink" href="#remote-procedure-calls-for-kitten-space-agency" title="Link to this heading">#</a></h1>
 <p>kRPC for KSA lets you control Kitten Space Agency from scripts running outside the game. A
 server inside the game exposes the game’s API, and the <a class="reference external" href="https://krpc.github.io/krpc/">kRPC</a>
-0.8.0 client libraries call it from Python, C#, C++, C, Java, JavaScript and Lua.
-Other languages can call it over HTTP, given an HTTP library.</p>
+0.9.0 client libraries call it from Python, C#, C++, C, Java, JavaScript, Lua,
+Go and Rust. Other languages can call it over HTTP, given an HTTP library.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>kRPC for KSA is experimental, and its API may change between releases.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>kRPC for KSA uses the kRPC client libraries for KSP. The C#, C++, C-nano, Java and
-JavaScript clients also need the <code class="docutils literal notranslate"><span class="pre">KSA</span></code> <a class="reference internal" href="clients.html"><span class="doc">service stubs</span></a> from the release archive, which you add
-by hand until a later release makes this easier.</p>
+<p>kRPC for KSA uses the kRPC client libraries for KSP. The C#, C++, C-nano, Java,
+JavaScript, Go and Rust clients also need the <code class="docutils literal notranslate"><span class="pre">KSA</span></code> <a class="reference internal" href="clients.html"><span class="doc">service stubs</span></a> from the
+release archive, which you add by hand until a later release makes this easier.</p>
 </div>
 <p>This script launches a rocket from Cape Canaveral straight up, then cuts the engines once it
 reaches an altitude of 10 km:</p>
 <div class="sphinx-tabs docutils container">
-<div aria-label="Tabbed content" role="tablist"><button aria-controls="panel-0-0-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-0-0-0" name="0-0" role="tab" tabindex="0">Python</button><button aria-controls="panel-0-0-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-0-0-1" name="0-1" role="tab" tabindex="-1">C#</button><button aria-controls="panel-0-0-2" aria-selected="false" class="sphinx-tabs-tab" id="tab-0-0-2" name="0-2" role="tab" tabindex="-1">C++</button><button aria-controls="panel-0-0-3" aria-selected="false" class="sphinx-tabs-tab" id="tab-0-0-3" name="0-3" role="tab" tabindex="-1">C</button><button aria-controls="panel-0-0-4" aria-selected="false" class="sphinx-tabs-tab" id="tab-0-0-4" name="0-4" role="tab" tabindex="-1">Java</button><button aria-controls="panel-0-0-5" aria-selected="false" class="sphinx-tabs-tab" id="tab-0-0-5" name="0-5" role="tab" tabindex="-1">JavaScript</button><button aria-controls="panel-0-0-6" aria-selected="false" class="sphinx-tabs-tab" id="tab-0-0-6" name="0-6" role="tab" tabindex="-1">Lua</button><button aria-controls="panel-0-0-7" aria-selected="false" class="sphinx-tabs-tab" id="tab-0-0-7" name="0-7" role="tab" tabindex="-1">HTTP (Python)</button><button aria-controls="panel-0-0-8" aria-selected="false" class="sphinx-tabs-tab" id="tab-0-0-8" name="0-8" role="tab" tabindex="-1">gRPC (Python)</button></div><div aria-labelledby="tab-0-0-0" class="sphinx-tabs-panel" id="panel-0-0-0" name="0-0" role="tabpanel" tabindex="0"><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">krpc</span>
+<div aria-label="Tabbed content" role="tablist"><button aria-controls="panel-0-0-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-0-0-0" name="0-0" role="tab" tabindex="0">Python</button><button aria-controls="panel-0-0-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-0-0-1" name="0-1" role="tab" tabindex="-1">C#</button><button aria-controls="panel-0-0-2" aria-selected="false" class="sphinx-tabs-tab" id="tab-0-0-2" name="0-2" role="tab" tabindex="-1">C++</button><button aria-controls="panel-0-0-3" aria-selected="false" class="sphinx-tabs-tab" id="tab-0-0-3" name="0-3" role="tab" tabindex="-1">C</button><button aria-controls="panel-0-0-4" aria-selected="false" class="sphinx-tabs-tab" id="tab-0-0-4" name="0-4" role="tab" tabindex="-1">Java</button><button aria-controls="panel-0-0-5" aria-selected="false" class="sphinx-tabs-tab" id="tab-0-0-5" name="0-5" role="tab" tabindex="-1">JavaScript</button><button aria-controls="panel-0-0-6" aria-selected="false" class="sphinx-tabs-tab" id="tab-0-0-6" name="0-6" role="tab" tabindex="-1">Lua</button><button aria-controls="panel-0-0-7" aria-selected="false" class="sphinx-tabs-tab" id="tab-0-0-7" name="0-7" role="tab" tabindex="-1">Go</button><button aria-controls="panel-0-0-8" aria-selected="false" class="sphinx-tabs-tab" id="tab-0-0-8" name="0-8" role="tab" tabindex="-1">Rust</button><button aria-controls="panel-0-0-9" aria-selected="false" class="sphinx-tabs-tab" id="tab-0-0-9" name="0-9" role="tab" tabindex="-1">HTTP (Python)</button><button aria-controls="panel-0-0-10" aria-selected="false" class="sphinx-tabs-tab" id="tab-0-0-10" name="0-10" role="tab" tabindex="-1">gRPC (Python)</button></div><div aria-labelledby="tab-0-0-0" class="sphinx-tabs-panel" id="panel-0-0-0" name="0-0" role="tabpanel" tabindex="0"><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">krpc</span>
 
 <span class="n">conn</span> <span class="o">=</span> <span class="n">krpc</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Launch"</span><span class="p">)</span>
 <span class="n">ksa</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">ksa</span>
@@ -504,7 +504,6 @@ reaches an altitude of 10 km:</p>
 </div><div aria-labelledby="tab-0-0-3" class="sphinx-tabs-panel" hidden="true" id="panel-0-0-3" name="0-3" role="tabpanel" tabindex="0"><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;krpc_cnano.h&gt;</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;krpc_cnano/services/ksa.h&gt;</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdlib.h&gt;</span>
 
 <span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="n">krpc_connection_t</span><span class="w"> </span><span class="n">conn</span><span class="p">;</span>
@@ -512,14 +511,15 @@ reaches an altitude of 10 km:</p>
 <span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">krpc_connect</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="s">"Launch"</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">KRPC_OK</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 
 <span class="w">  </span><span class="n">krpc_KSA_Vehicle_t</span><span class="w"> </span><span class="n">vehicle</span><span class="p">;</span>
-<span class="w">  </span><span class="n">krpc_KSA_LaunchVehicle</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">vehicle</span><span class="p">,</span><span class="w"> </span><span class="s">"Rocket"</span><span class="p">,</span><span class="w"> </span><span class="s">"CCSFS LC-39A"</span><span class="p">);</span>
+<span class="w">  </span><span class="n">krpc_KSA_LaunchVehicle</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">vehicle</span><span class="p">,</span><span class="w"> </span><span class="n">KRPC_STR</span><span class="p">(</span><span class="s">"Rocket"</span><span class="p">),</span>
+<span class="w">                         </span><span class="n">KRPC_STR</span><span class="p">(</span><span class="s">"CCSFS LC-39A"</span><span class="p">));</span>
 <span class="w">  </span><span class="n">krpc_KSA_AutoPilot_t</span><span class="w"> </span><span class="n">auto_pilot</span><span class="p">;</span>
 <span class="w">  </span><span class="n">krpc_KSA_Vehicle_AutoPilot</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">auto_pilot</span><span class="p">,</span><span class="w"> </span><span class="n">vehicle</span><span class="p">);</span>
 <span class="w">  </span><span class="n">krpc_KSA_Control_t</span><span class="w"> </span><span class="n">control</span><span class="p">;</span>
 <span class="w">  </span><span class="n">krpc_KSA_Vehicle_Control</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">control</span><span class="p">,</span><span class="w"> </span><span class="n">vehicle</span><span class="p">);</span>
 <span class="w">  </span><span class="n">krpc_KSA_Flight_t</span><span class="w"> </span><span class="n">flight</span><span class="p">;</span>
 <span class="w">  </span><span class="n">krpc_KSA_Vehicle_Flight</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">flight</span><span class="p">,</span><span class="w"> </span><span class="n">vehicle</span><span class="p">);</span>
-<span class="w">  </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
+<span class="w">  </span><span class="n">krpc_string_t</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KRPC_STRING_NULL</span><span class="p">;</span>
 <span class="w">  </span><span class="n">krpc_KSA_Vehicle_Name</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">vehicle</span><span class="p">);</span>
 
 <span class="w">  </span><span class="n">krpc_KSA_AutoPilot_TargetPitchAndHeading</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="n">auto_pilot</span><span class="p">,</span><span class="w"> </span><span class="mi">90</span><span class="p">,</span><span class="w"> </span><span class="mi">90</span><span class="p">);</span>
@@ -527,7 +527,7 @@ reaches an altitude of 10 km:</p>
 <span class="w">  </span><span class="n">krpc_KSA_Control_set_Throttle</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="n">control</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
 <span class="w">  </span><span class="n">krpc_KSA_Control_ActivateNextSequence</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">,</span><span class="w"> </span><span class="n">control</span><span class="p">);</span>
 <span class="w">  </span><span class="n">krpc_KSA_Control_set_EngineOn</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="n">control</span><span class="p">,</span><span class="w"> </span><span class="nb">true</span><span class="p">);</span>
-<span class="w">  </span><span class="n">printf</span><span class="p">(</span><span class="s">"%s has launched</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">);</span>
+<span class="w">  </span><span class="n">printf</span><span class="p">(</span><span class="s">"%s has launched</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">.</span><span class="n">data</span><span class="p">);</span>
 
 <span class="w">  </span><span class="kt">double</span><span class="w"> </span><span class="n">mean_altitude</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <span class="w">  </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">mean_altitude</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">10000</span><span class="p">)</span>
@@ -535,16 +535,16 @@ reaches an altitude of 10 km:</p>
 
 <span class="w">  </span><span class="n">krpc_KSA_Control_set_EngineOn</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="n">control</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">);</span>
 <span class="w">  </span><span class="n">krpc_KSA_AutoPilot_Disengage</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="n">auto_pilot</span><span class="p">);</span>
-<span class="w">  </span><span class="n">printf</span><span class="p">(</span><span class="s">"%s reached 10 km</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">);</span>
-<span class="w">  </span><span class="n">free</span><span class="p">(</span><span class="n">name</span><span class="p">);</span>
+<span class="w">  </span><span class="n">printf</span><span class="p">(</span><span class="s">"%s reached 10 km</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">.</span><span class="n">data</span><span class="p">);</span>
+<span class="w">  </span><span class="n">krpc_free_string</span><span class="p">(</span><span class="o">&amp;</span><span class="n">name</span><span class="p">);</span>
 <span class="p">}</span>
 </pre></div>
 </div>
-</div><div aria-labelledby="tab-0-0-4" class="sphinx-tabs-panel" hidden="true" id="panel-0-0-4" name="0-4" role="tabpanel" tabindex="0"><div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">krpc.client.Connection</span><span class="p">;</span>
+</div><div aria-labelledby="tab-0-0-4" class="sphinx-tabs-panel" hidden="true" id="panel-0-0-4" name="0-4" role="tabpanel" tabindex="0"><div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">krpc.client.Call</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">krpc.client.Connection</span><span class="p">;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">krpc.client.Event</span><span class="p">;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">krpc.client.services.KRPC.Expression</span><span class="p">;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">krpc.client.services.KSA</span><span class="p">;</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">krpc.schema.KRPC.ProcedureCall</span><span class="p">;</span>
 
 <span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Launch</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -560,7 +560,7 @@ reaches an altitude of 10 km:</p>
 <span class="w">      </span><span class="n">vehicle</span><span class="p">.</span><span class="na">getControl</span><span class="p">().</span><span class="na">setEngineOn</span><span class="p">(</span><span class="kc">true</span><span class="p">);</span>
 <span class="w">      </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">vehicle</span><span class="p">.</span><span class="na">getName</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" has launched"</span><span class="p">);</span>
 
-<span class="w">      </span><span class="n">ProcedureCall</span><span class="w"> </span><span class="n">meanAltitude</span><span class="w"> </span><span class="o">=</span>
+<span class="w">      </span><span class="n">Call</span><span class="w"> </span><span class="n">meanAltitude</span><span class="w"> </span><span class="o">=</span>
 <span class="w">          </span><span class="n">connection</span><span class="p">.</span><span class="na">getCall</span><span class="p">(</span><span class="n">flight</span><span class="p">,</span><span class="w"> </span><span class="s">"getMeanAltitude"</span><span class="p">);</span>
 <span class="w">      </span><span class="n">Expression</span><span class="p">.</span><span class="na">Bound</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Expression</span><span class="p">.</span><span class="na">bind</span><span class="p">(</span><span class="n">connection</span><span class="p">);</span>
 <span class="w">      </span><span class="n">Expression</span><span class="w"> </span><span class="n">expr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="na">greaterThan</span><span class="p">(</span>
@@ -629,11 +629,98 @@ reaches an altitude of 10 km:</p>
 <span class="nb">print</span><span class="p">(</span><span class="nv">vehicle</span><span class="p">.</span><span class="py">name</span><span class="w"> </span><span class="o">..</span><span class="w"> </span><span class="s1">' reached 10 km'</span><span class="p">)</span>
 </pre></div>
 </div>
-</div><div aria-labelledby="tab-0-0-7" class="sphinx-tabs-panel" hidden="true" id="panel-0-0-7" name="0-7" role="tabpanel" tabindex="0"><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+</div><div aria-labelledby="tab-0-0-7" class="sphinx-tabs-panel" hidden="true" id="panel-0-0-7" name="0-7" role="tabpanel" tabindex="0"><div class="highlight-go notranslate"><div class="highlight"><pre><span></span><span class="kn">package</span><span class="w"> </span><span class="nx">main</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="p">(</span>
+<span class="w">	</span><span class="s">"context"</span>
+<span class="w">	</span><span class="s">"fmt"</span>
+<span class="w">	</span><span class="s">"log"</span>
+
+<span class="w">	</span><span class="s">"github.com/krpc/krpc-go"</span>
+<span class="w">	</span><span class="s">"github.com/krpc/krpc-go/ksa/ksa"</span>
+<span class="p">)</span>
+
+<span class="kd">func</span><span class="w"> </span><span class="nx">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">	</span><span class="nx">ctx</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">context</span><span class="p">.</span><span class="nx">Background</span><span class="p">()</span>
+<span class="w">	</span><span class="nx">conn</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">must</span><span class="p">(</span><span class="nx">krpc</span><span class="p">.</span><span class="nx">Connect</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">krpc</span><span class="p">.</span><span class="nx">Options</span><span class="p">{</span><span class="nx">Name</span><span class="p">:</span><span class="w"> </span><span class="s">"Launch"</span><span class="p">}))</span>
+<span class="w">	</span><span class="k">defer</span><span class="w"> </span><span class="nx">conn</span><span class="p">.</span><span class="nx">Close</span><span class="p">()</span>
+<span class="w">	</span><span class="nx">service</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">ksa</span><span class="p">.</span><span class="nx">New</span><span class="p">(</span><span class="nx">conn</span><span class="p">)</span>
+<span class="w">	</span><span class="nx">vehicle</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">must</span><span class="p">(</span><span class="nx">service</span><span class="p">.</span><span class="nx">LaunchVehicle</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="s">"Rocket"</span><span class="p">,</span><span class="w"> </span><span class="s">"CCSFS LC-39A"</span><span class="p">))</span>
+<span class="w">	</span><span class="nx">flight</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">must</span><span class="p">(</span><span class="nx">vehicle</span><span class="p">.</span><span class="nx">Flight</span><span class="p">(</span><span class="nx">ctx</span><span class="p">))</span>
+<span class="w">	</span><span class="nx">autoPilot</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">must</span><span class="p">(</span><span class="nx">vehicle</span><span class="p">.</span><span class="nx">AutoPilot</span><span class="p">(</span><span class="nx">ctx</span><span class="p">))</span>
+<span class="w">	</span><span class="nx">control</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">must</span><span class="p">(</span><span class="nx">vehicle</span><span class="p">.</span><span class="nx">Control</span><span class="p">(</span><span class="nx">ctx</span><span class="p">))</span>
+<span class="w">	</span><span class="nx">name</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">must</span><span class="p">(</span><span class="nx">vehicle</span><span class="p">.</span><span class="nx">Name</span><span class="p">(</span><span class="nx">ctx</span><span class="p">))</span>
+
+<span class="w">	</span><span class="nx">check</span><span class="p">(</span><span class="nx">autoPilot</span><span class="p">.</span><span class="nx">TargetPitchAndHeading</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="mi">90</span><span class="p">,</span><span class="w"> </span><span class="mi">90</span><span class="p">))</span>
+<span class="w">	</span><span class="nx">check</span><span class="p">(</span><span class="nx">autoPilot</span><span class="p">.</span><span class="nx">Engage</span><span class="p">(</span><span class="nx">ctx</span><span class="p">))</span>
+<span class="w">	</span><span class="nx">check</span><span class="p">(</span><span class="nx">control</span><span class="p">.</span><span class="nx">SetThrottle</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span>
+<span class="w">	</span><span class="nx">must</span><span class="p">(</span><span class="nx">control</span><span class="p">.</span><span class="nx">ActivateNextSequence</span><span class="p">(</span><span class="nx">ctx</span><span class="p">))</span>
+<span class="w">	</span><span class="nx">check</span><span class="p">(</span><span class="nx">control</span><span class="p">.</span><span class="nx">SetEngineOn</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">))</span>
+<span class="w">	</span><span class="nx">fmt</span><span class="p">.</span><span class="nx">Println</span><span class="p">(</span><span class="nx">name</span><span class="p">,</span><span class="w"> </span><span class="s">"has launched"</span><span class="p">)</span>
+
+<span class="w">	</span><span class="nx">e</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">krpc</span><span class="p">.</span><span class="nx">BindExpression</span><span class="p">(</span><span class="nx">conn</span><span class="p">)</span>
+<span class="w">	</span><span class="nx">altitude</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">must</span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">Call</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">flight</span><span class="p">.</span><span class="nx">MeanAltitudeCall</span><span class="p">()))</span>
+<span class="w">	</span><span class="nx">above</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">must</span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">GreaterThan</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span>
+<span class="w">		</span><span class="nx">altitude</span><span class="p">,</span><span class="w"> </span><span class="nx">must</span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">ConstantDouble</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="mi">10000</span><span class="p">))))</span>
+<span class="w">	</span><span class="nx">event</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">must</span><span class="p">(</span><span class="nx">krpc</span><span class="p">.</span><span class="nx">AddEvent</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">above</span><span class="p">))</span>
+<span class="w">	</span><span class="nx">check</span><span class="p">(</span><span class="nx">event</span><span class="p">.</span><span class="nx">Wait</span><span class="p">(</span><span class="nx">ctx</span><span class="p">))</span>
+
+<span class="w">	</span><span class="nx">check</span><span class="p">(</span><span class="nx">control</span><span class="p">.</span><span class="nx">SetEngineOn</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">))</span>
+<span class="w">	</span><span class="nx">check</span><span class="p">(</span><span class="nx">autoPilot</span><span class="p">.</span><span class="nx">Disengage</span><span class="p">(</span><span class="nx">ctx</span><span class="p">))</span>
+<span class="w">	</span><span class="nx">fmt</span><span class="p">.</span><span class="nx">Println</span><span class="p">(</span><span class="nx">name</span><span class="p">,</span><span class="w"> </span><span class="s">"reached 10 km"</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="c1">// The value of a call, exiting on an error</span>
+<span class="kd">func</span><span class="w"> </span><span class="nx">must</span><span class="p">[</span><span class="nx">T</span><span class="w"> </span><span class="kt">any</span><span class="p">](</span><span class="nx">value</span><span class="w"> </span><span class="nx">T</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="kt">error</span><span class="p">)</span><span class="w"> </span><span class="nx">T</span><span class="w"> </span><span class="p">{</span>
+<span class="w">	</span><span class="nx">check</span><span class="p">(</span><span class="nx">err</span><span class="p">)</span>
+<span class="w">	</span><span class="k">return</span><span class="w"> </span><span class="nx">value</span>
+<span class="p">}</span>
+
+<span class="c1">// Exits on an error</span>
+<span class="kd">func</span><span class="w"> </span><span class="nx">check</span><span class="p">(</span><span class="nx">err</span><span class="w"> </span><span class="kt">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">	</span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="nx">log</span><span class="p">.</span><span class="nx">Fatal</span><span class="p">(</span><span class="nx">err</span><span class="p">)</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-0-0-8" class="sphinx-tabs-panel" hidden="true" id="panel-0-0-8" name="0-8" role="tabpanel" tabindex="0"><div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="k">use</span><span class="w"> </span><span class="n">krpc</span><span class="p">::</span><span class="n">krpc</span><span class="p">::</span><span class="n">Expression</span><span class="p">;</span>
+<span class="k">use</span><span class="w"> </span><span class="n">krpc_ksa</span><span class="p">::</span><span class="n">ksa</span><span class="p">::</span><span class="n">Ksa</span><span class="p">;</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">krpc</span><span class="p">::</span><span class="nb">Result</span><span class="o">&lt;</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">options</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">krpc</span><span class="p">::</span><span class="n">Options</span><span class="p">::</span><span class="n">new</span><span class="p">().</span><span class="n">name</span><span class="p">(</span><span class="s">"Launch"</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">conn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">krpc</span><span class="p">::</span><span class="n">Connection</span><span class="p">::</span><span class="n">connect</span><span class="p">(</span><span class="n">options</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">ksa</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Ksa</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="o">&amp;</span><span class="n">conn</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">vehicle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ksa</span><span class="p">.</span><span class="n">launch_vehicle</span><span class="p">(</span><span class="s">"Rocket"</span><span class="p">,</span><span class="w"> </span><span class="s">"CCSFS LC-39A"</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">flight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">vehicle</span><span class="p">.</span><span class="n">flight</span><span class="p">()</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">auto_pilot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">vehicle</span><span class="p">.</span><span class="n">auto_pilot</span><span class="p">()</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">control</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">vehicle</span><span class="p">.</span><span class="n">control</span><span class="p">()</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">vehicle</span><span class="p">.</span><span class="n">name</span><span class="p">()</span><span class="o">?</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">auto_pilot</span><span class="p">.</span><span class="n">target_pitch_and_heading</span><span class="p">(</span><span class="mf">90.0</span><span class="p">,</span><span class="w"> </span><span class="mf">90.0</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="n">auto_pilot</span><span class="p">.</span><span class="n">engage</span><span class="p">()</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="n">control</span><span class="p">.</span><span class="n">set_throttle</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="n">control</span><span class="p">.</span><span class="n">activate_next_sequence</span><span class="p">()</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="n">control</span><span class="p">.</span><span class="n">set_engine_on</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{name} has launched"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Expression</span><span class="p">::</span><span class="n">bind</span><span class="p">(</span><span class="o">&amp;</span><span class="n">conn</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">altitude</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">call</span><span class="p">(</span><span class="o">&amp;</span><span class="n">flight</span><span class="p">.</span><span class="n">mean_altitude_call</span><span class="p">())</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">target</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">constant_double</span><span class="p">(</span><span class="mf">10000.0</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="n">e</span><span class="p">.</span><span class="n">greater_than</span><span class="p">(</span><span class="o">&amp;</span><span class="n">altitude</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">target</span><span class="p">)</span><span class="o">?</span><span class="p">.</span><span class="n">event</span><span class="p">()</span><span class="o">?</span><span class="p">.</span><span class="n">wait</span><span class="p">()</span><span class="o">?</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">control</span><span class="p">.</span><span class="n">set_engine_on</span><span class="p">(</span><span class="kc">false</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="n">auto_pilot</span><span class="p">.</span><span class="n">disengage</span><span class="p">()</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{name} reached 10 km"</span><span class="p">);</span>
+<span class="w">    </span><span class="nb">Ok</span><span class="p">(())</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-0-0-9" class="sphinx-tabs-panel" hidden="true" id="panel-0-0-9" name="0-9" role="tabpanel" tabindex="0"><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">urllib.request</span>
 
-<span class="n">SERVER</span> <span class="o">=</span> <span class="s2">"http://127.0.0.1:50003"</span>
+<span class="n">SERVER</span> <span class="o">=</span> <span class="s2">"http://127.0.0.1:50002"</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">call</span><span class="p">(</span><span class="n">method</span><span class="p">,</span> <span class="n">route</span><span class="p">,</span> <span class="n">body</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
@@ -649,7 +736,7 @@ reaches an altitude of 10 km:</p>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">path</span><span class="p">(</span><span class="n">class_name</span><span class="p">,</span> <span class="n">obj</span><span class="p">):</span>
-    <span class="k">return</span> <span class="sa">f</span><span class="s2">"/ksa/</span><span class="si">{</span><span class="n">class_name</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">obj</span><span class="si">}</span><span class="s2">"</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"/ksa/</span><span class="si">{</span><span class="n">class_name</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">obj</span><span class="p">[</span><span class="s1">'id'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
 
 
 <span class="n">vehicle</span> <span class="o">=</span> <span class="n">path</span><span class="p">(</span>
@@ -684,7 +771,7 @@ reaches an altitude of 10 km:</p>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> reached 10 km"</span><span class="p">)</span>
 </pre></div>
 </div>
-</div><div aria-labelledby="tab-0-0-8" class="sphinx-tabs-panel" hidden="true" id="panel-0-0-8" name="0-8" role="tabpanel" tabindex="0"><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+</div><div aria-labelledby="tab-0-0-10" class="sphinx-tabs-panel" hidden="true" id="panel-0-0-10" name="0-10" role="tabpanel" tabindex="0"><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">grpc</span>
 
@@ -692,7 +779,7 @@ reaches an altitude of 10 km:</p>
 <span class="kn">import</span><span class="w"> </span><span class="nn">KSA_pb2</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ksa</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">KSA_pb2_grpc</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">rpc</span>
 
-<span class="n">channel</span> <span class="o">=</span> <span class="n">grpc</span><span class="o">.</span><span class="n">insecure_channel</span><span class="p">(</span><span class="s2">"127.0.0.1:50002"</span><span class="p">)</span>
+<span class="n">channel</span> <span class="o">=</span> <span class="n">grpc</span><span class="o">.</span><span class="n">insecure_channel</span><span class="p">(</span><span class="s2">"127.0.0.1:50003"</span><span class="p">)</span>
 <span class="n">service</span> <span class="o">=</span> <span class="n">rpc</span><span class="o">.</span><span class="n">KSAServiceStub</span><span class="p">(</span><span class="n">channel</span><span class="p">)</span>
 <span class="n">vehicles</span> <span class="o">=</span> <span class="n">rpc</span><span class="o">.</span><span class="n">VehicleServiceStub</span><span class="p">(</span><span class="n">channel</span><span class="p">)</span>
 <span class="n">auto_pilots</span> <span class="o">=</span> <span class="n">rpc</span><span class="o">.</span><span class="n">AutoPilotServiceStub</span><span class="p">(</span><span class="n">channel</span><span class="p">)</span>
@@ -878,6 +965,24 @@ Lua</div>
 JavaScript</div>
 </div>
 <a class="sd-stretched-link sd-hide-link-text reference internal" href="js.html"><span class="doc">JavaScript</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover sd-text-center client-card docutils">
+<img alt="" class="sd-card-img-top" src="_images/go.svg" />
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Go</div>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="go.html"><span class="doc">Go</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover sd-text-center client-card docutils">
+<img alt="" class="sd-card-img-top" src="_images/rust.svg" />
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Rust</div>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="rust.html"><span class="doc">Rust</span></a></div>
 </div>
 <div class="sd-col sd-d-flex-row docutils">
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover sd-text-center client-card docutils">

@@ -103,7 +103,7 @@ Control
 
    .. property:: int ActiveSequence { get; }
 
-      The number of the most recently activated sequence.
+      The number of the most recently activated sequence, or 0 if none has been.
 
       :Game Scenes: Flight
 
@@ -115,6 +115,7 @@ Control
       :returns: The vehicles that separated from this one.
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 

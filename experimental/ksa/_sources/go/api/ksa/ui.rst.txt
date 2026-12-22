@@ -1,0 +1,519 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: ksa
+   :no-index:
+
+UI
+==
+
+
+.. go:type:: UI
+
+   Adds windows of buttons, text fields and other widgets to the game's UI.
+
+   .. note::
+
+      The windows are removed when the client that added them disconnects. For messages on
+      the screen, see :go:meth:`~ksa.Service.ShowMessage`.
+
+
+
+
+.. go:func:: UIAddWindow(ctx context.Context, conn *krpc.Connection, title string, opts ...UIAddWindowOption) (Window, error)
+
+   Add a window, with no widgets.
+
+   :param title: The text in the title bar.
+   :param visible: Whether the window is visible. Pass it with ``WithVisible``. Defaults to ``true``.
+   :rtype: :go:type:`~ksa.Window`
+   
+
+
+
+
+
+.. go:func:: UIClear(ctx context.Context, conn *krpc.Connection, opts ...UIClearOption) error
+
+   Remove the windows.
+
+   :param clientOnly: Whether to remove only the windows added by the calling client. Pass it with ``WithClientOnly``. Defaults to ``false``.
+   
+
+
+
+
+
+
+.. go:type:: Widget
+
+   The base class of windows and the widgets in them.
+
+   | Derived classes: :go:type:`~ksa.Button`, :go:type:`~ksa.Container`, :go:type:`~ksa.InputWidget`, :go:type:`~ksa.Label`, :go:type:`~ksa.Separator`
+
+   .. go:method:: Visible(ctx context.Context) (bool, error)
+                  SetVisible(ctx context.Context, value bool) error
+
+      Whether the widget is visible.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+   
+
+   .. go:method:: Enabled(ctx context.Context) (bool, error)
+                  SetEnabled(ctx context.Context, value bool) error
+
+      Whether the widget responds to input. A disabled widget is drawn dimmed.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+   
+
+   .. go:method:: Remove(ctx context.Context) error
+
+      Remove the widget.
+
+   
+
+
+
+.. go:type:: Container
+
+   The base class of windows and rows, which hold other widgets.
+
+   | Base class: :go:type:`~ksa.Widget`
+   | Derived classes: :go:type:`~ksa.Row`, :go:type:`~ksa.Window`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~ksa.Widget`: :go:meth:`Visible <ksa.Widget.Visible>`, :go:meth:`SetVisible <ksa.Widget.SetVisible>`, :go:meth:`Enabled <ksa.Widget.Enabled>`, :go:meth:`SetEnabled <ksa.Widget.SetEnabled>`, :go:meth:`Remove <ksa.Widget.Remove>`
+
+   .. go:method:: AddLabel(ctx context.Context, content string, opts ...ContainerAddLabelOption) (Label, error)
+
+      Add a label.
+
+      :param content: The text of the label.
+      :param visible: Whether the label is visible. Pass it with ``WithVisible``. Defaults to ``true``.
+      :rtype: :go:type:`~ksa.Label`
+   
+
+   .. go:method:: AddButton(ctx context.Context, content string, opts ...ContainerAddButtonOption) (Button, error)
+
+      Add a button.
+
+      :param content: The text on the button.
+      :param visible: Whether the button is visible. Pass it with ``WithVisible``. Defaults to ``true``.
+      :rtype: :go:type:`~ksa.Button`
+   
+
+   .. go:method:: AddInputField(ctx context.Context, opts ...ContainerAddInputFieldOption) (InputField, error)
+
+      Add a text input field, empty.
+
+      :param label: The text shown next to the field. Pass it with ``WithLabel``. Defaults to ``""``.
+      :param visible: Whether the field is visible. Pass it with ``WithVisible``. Defaults to ``true``.
+      :rtype: :go:type:`~ksa.InputField`
+   
+
+   .. go:method:: AddSlider(ctx context.Context, opts ...ContainerAddSliderOption) (Slider, error)
+
+      Add a slider, at its minimum value.
+
+      :param label: The text shown next to the slider. Pass it with ``WithLabel``. Defaults to ``""``.
+      :param minimum: The minimum value. Pass it with ``WithMinimum``. Defaults to ``0.0``.
+      :param maximum: The maximum value. Pass it with ``WithMaximum``. Defaults to ``1.0``.
+      :param visible: Whether the slider is visible. Pass it with ``WithVisible``. Defaults to ``true``.
+      :rtype: :go:type:`~ksa.Slider`
+   
+
+      .. note::
+
+         Throws an exception if the minimum is not less than the maximum.
+
+   .. go:method:: AddToggle(ctx context.Context, content string, opts ...ContainerAddToggleOption) (Toggle, error)
+
+      Add a toggle, unchecked.
+
+      :param content: The text shown next to the toggle.
+      :param visible: Whether the toggle is visible. Pass it with ``WithVisible``. Defaults to ``true``.
+      :rtype: :go:type:`~ksa.Toggle`
+   
+
+   .. go:method:: AddDropdown(ctx context.Context, options []string, opts ...ContainerAddDropdownOption) (Dropdown, error)
+
+      Add a dropdown, with no option selected.
+
+      :param options: The options to choose from.
+      :param label: The text shown next to the dropdown. Pass it with ``WithLabel``. Defaults to ``""``.
+      :param visible: Whether the dropdown is visible. Pass it with ``WithVisible``. Defaults to ``true``.
+      :rtype: :go:type:`~ksa.Dropdown`
+   
+
+   .. go:method:: AddSeparator(ctx context.Context, opts ...ContainerAddSeparatorOption) (Separator, error)
+
+      Add a horizontal line.
+
+      :param visible: Whether the line is visible. Pass it with ``WithVisible``. Defaults to ``true``.
+      :rtype: :go:type:`~ksa.Separator`
+   
+
+   .. go:method:: AddRow(ctx context.Context, opts ...ContainerAddRowOption) (Row, error)
+
+      Add a row, which lays out its widgets from left to right.
+
+      :param visible: Whether the row is visible. Pass it with ``WithVisible``. Defaults to ``true``.
+      :rtype: :go:type:`~ksa.Row`
+   
+
+
+
+.. go:type:: InputWidget
+
+   The base class of dropdowns, input fields, sliders and toggles, which hold a value the
+   player can change.
+
+   | Base class: :go:type:`~ksa.Widget`
+   | Derived classes: :go:type:`~ksa.Dropdown`, :go:type:`~ksa.InputField`, :go:type:`~ksa.Slider`, :go:type:`~ksa.Toggle`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~ksa.Widget`: :go:meth:`Visible <ksa.Widget.Visible>`, :go:meth:`SetVisible <ksa.Widget.SetVisible>`, :go:meth:`Enabled <ksa.Widget.Enabled>`, :go:meth:`SetEnabled <ksa.Widget.SetEnabled>`, :go:meth:`Remove <ksa.Widget.Remove>`
+
+   .. go:method:: Changed(ctx context.Context) (bool, error)
+                  SetChanged(ctx context.Context, value bool) error
+
+      Whether the player has changed the widget's value.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+   
+
+      .. note::
+
+         A change sets this to ``true``, and it stays ``true`` until set to
+         ``false``. Setting the value from a client leaves it unchanged.
+
+
+
+.. go:type:: Window
+
+   A window, holding widgets one per line. Created using :go:func:`~ksa.UIAddWindow`.
+
+   .. note::
+
+      The window fits its widgets until its size is set. Closing the window makes it
+      invisible. The window is hidden with the game's UI.
+
+   | Base class: :go:type:`~ksa.Container`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~ksa.Container`: :go:meth:`AddLabel <ksa.Container.AddLabel>`, :go:meth:`AddButton <ksa.Container.AddButton>`, :go:meth:`AddInputField <ksa.Container.AddInputField>`, :go:meth:`AddSlider <ksa.Container.AddSlider>`, :go:meth:`AddToggle <ksa.Container.AddToggle>`, :go:meth:`AddDropdown <ksa.Container.AddDropdown>`, :go:meth:`AddSeparator <ksa.Container.AddSeparator>`, :go:meth:`AddRow <ksa.Container.AddRow>`
+      * From :go:type:`~ksa.Widget`: :go:meth:`Visible <ksa.Widget.Visible>`, :go:meth:`SetVisible <ksa.Widget.SetVisible>`, :go:meth:`Enabled <ksa.Widget.Enabled>`, :go:meth:`SetEnabled <ksa.Widget.SetEnabled>`, :go:meth:`Remove <ksa.Widget.Remove>`
+
+   .. go:method:: Title(ctx context.Context) (string, error)
+                  SetTitle(ctx context.Context, value string) error
+
+      The text in the title bar.
+
+      :Property: Can be read or written
+      :rtype: ``string``
+   
+
+   .. go:method:: Position(ctx context.Context) ([2]float32, error)
+                  SetPosition(ctx context.Context, value [2]float32) error
+
+      The position of the top left corner of the window, from the top left corner of the
+      game window, in pixels.
+
+      :Property: Can be read or written
+      :rtype: ``[2]float32``
+   
+
+   .. go:method:: Size(ctx context.Context) ([2]float32, error)
+                  SetSize(ctx context.Context, value [2]float32) error
+
+      The width and height of the window, in pixels.
+
+      :Property: Can be read or written
+      :rtype: ``[2]float32``
+   
+
+      .. note::
+
+         Throws an exception if the width or height is not positive.
+
+
+
+.. go:type:: Row
+
+   A row of widgets, laid out from left to right. Added to a window or a row.
+
+   | Base class: :go:type:`~ksa.Container`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~ksa.Container`: :go:meth:`AddLabel <ksa.Container.AddLabel>`, :go:meth:`AddButton <ksa.Container.AddButton>`, :go:meth:`AddInputField <ksa.Container.AddInputField>`, :go:meth:`AddSlider <ksa.Container.AddSlider>`, :go:meth:`AddToggle <ksa.Container.AddToggle>`, :go:meth:`AddDropdown <ksa.Container.AddDropdown>`, :go:meth:`AddSeparator <ksa.Container.AddSeparator>`, :go:meth:`AddRow <ksa.Container.AddRow>`
+      * From :go:type:`~ksa.Widget`: :go:meth:`Visible <ksa.Widget.Visible>`, :go:meth:`SetVisible <ksa.Widget.SetVisible>`, :go:meth:`Enabled <ksa.Widget.Enabled>`, :go:meth:`SetEnabled <ksa.Widget.SetEnabled>`, :go:meth:`Remove <ksa.Widget.Remove>`
+
+
+
+.. go:type:: Label
+
+   A line of text. Added to a window or a row.
+
+   | Base class: :go:type:`~ksa.Widget`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~ksa.Widget`: :go:meth:`Visible <ksa.Widget.Visible>`, :go:meth:`SetVisible <ksa.Widget.SetVisible>`, :go:meth:`Enabled <ksa.Widget.Enabled>`, :go:meth:`SetEnabled <ksa.Widget.SetEnabled>`, :go:meth:`Remove <ksa.Widget.Remove>`
+
+   .. go:method:: Content(ctx context.Context) (string, error)
+                  SetContent(ctx context.Context, value string) error
+
+      The text of the label.
+
+      :Property: Can be read or written
+      :rtype: ``string``
+   
+
+
+
+.. go:type:: Button
+
+   A button. Added to a window or a row.
+
+   | Base class: :go:type:`~ksa.Widget`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~ksa.Widget`: :go:meth:`Visible <ksa.Widget.Visible>`, :go:meth:`SetVisible <ksa.Widget.SetVisible>`, :go:meth:`Enabled <ksa.Widget.Enabled>`, :go:meth:`SetEnabled <ksa.Widget.SetEnabled>`, :go:meth:`Remove <ksa.Widget.Remove>`
+
+   .. go:method:: Content(ctx context.Context) (string, error)
+                  SetContent(ctx context.Context, value string) error
+
+      The text on the button.
+
+      :Property: Can be read or written
+      :rtype: ``string``
+   
+
+   .. go:method:: Clicked(ctx context.Context) (bool, error)
+                  SetClicked(ctx context.Context, value bool) error
+
+      Whether the button has been clicked.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+   
+
+      .. note::
+
+         A click sets this to ``true``, and it stays ``true`` until set to
+         ``false``.
+
+
+
+.. go:type:: InputField
+
+   A single line text input field. Added to a window or a row.
+
+   .. note::
+
+      While the field is being edited, the game clears the rotation and translation inputs
+      of the controlled vehicle each frame.
+
+   | Base class: :go:type:`~ksa.InputWidget`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~ksa.InputWidget`: :go:meth:`Changed <ksa.InputWidget.Changed>`, :go:meth:`SetChanged <ksa.InputWidget.SetChanged>`
+      * From :go:type:`~ksa.Widget`: :go:meth:`Visible <ksa.Widget.Visible>`, :go:meth:`SetVisible <ksa.Widget.SetVisible>`, :go:meth:`Enabled <ksa.Widget.Enabled>`, :go:meth:`SetEnabled <ksa.Widget.SetEnabled>`, :go:meth:`Remove <ksa.Widget.Remove>`
+
+   .. go:method:: Label(ctx context.Context) (string, error)
+                  SetLabel(ctx context.Context, value string) error
+
+      The text shown next to the field.
+
+      :Property: Can be read or written
+      :rtype: ``string``
+   
+
+   .. go:method:: Value(ctx context.Context) (string, error)
+                  SetValue(ctx context.Context, value string) error
+
+      The text in the field.
+
+      :Property: Can be read or written
+      :rtype: ``string``
+   
+
+
+
+.. go:type:: Slider
+
+   A horizontal slider. Added to a window or a row.
+
+   | Base class: :go:type:`~ksa.InputWidget`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~ksa.InputWidget`: :go:meth:`Changed <ksa.InputWidget.Changed>`, :go:meth:`SetChanged <ksa.InputWidget.SetChanged>`
+      * From :go:type:`~ksa.Widget`: :go:meth:`Visible <ksa.Widget.Visible>`, :go:meth:`SetVisible <ksa.Widget.SetVisible>`, :go:meth:`Enabled <ksa.Widget.Enabled>`, :go:meth:`SetEnabled <ksa.Widget.SetEnabled>`, :go:meth:`Remove <ksa.Widget.Remove>`
+
+   .. go:method:: Label(ctx context.Context) (string, error)
+                  SetLabel(ctx context.Context, value string) error
+
+      The text shown next to the slider.
+
+      :Property: Can be read or written
+      :rtype: ``string``
+   
+
+   .. go:method:: Value(ctx context.Context) (float32, error)
+                  SetValue(ctx context.Context, value float32) error
+
+      The value of the slider, clamped to its range.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+   
+
+   .. go:method:: Minimum(ctx context.Context) (float32, error)
+                  SetMinimum(ctx context.Context, value float32) error
+
+      The minimum value.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+   
+
+      .. note::
+
+         Throws an exception if set to a value not less than the maximum.
+
+   .. go:method:: Maximum(ctx context.Context) (float32, error)
+                  SetMaximum(ctx context.Context, value float32) error
+
+      The maximum value.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+   
+
+      .. note::
+
+         Throws an exception if set to a value not greater than the minimum.
+
+
+
+.. go:type:: Toggle
+
+   A check box with a label. Added to a window or a row.
+
+   | Base class: :go:type:`~ksa.InputWidget`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~ksa.InputWidget`: :go:meth:`Changed <ksa.InputWidget.Changed>`, :go:meth:`SetChanged <ksa.InputWidget.SetChanged>`
+      * From :go:type:`~ksa.Widget`: :go:meth:`Visible <ksa.Widget.Visible>`, :go:meth:`SetVisible <ksa.Widget.SetVisible>`, :go:meth:`Enabled <ksa.Widget.Enabled>`, :go:meth:`SetEnabled <ksa.Widget.SetEnabled>`, :go:meth:`Remove <ksa.Widget.Remove>`
+
+   .. go:method:: Content(ctx context.Context) (string, error)
+                  SetContent(ctx context.Context, value string) error
+
+      The text shown next to the toggle.
+
+      :Property: Can be read or written
+      :rtype: ``string``
+   
+
+   .. go:method:: Checked(ctx context.Context) (bool, error)
+                  SetChecked(ctx context.Context, value bool) error
+
+      Whether the toggle is checked.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+   
+
+
+
+.. go:type:: Dropdown
+
+   A dropdown list of options. Added to a window or a row.
+
+   | Base class: :go:type:`~ksa.InputWidget`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~ksa.InputWidget`: :go:meth:`Changed <ksa.InputWidget.Changed>`, :go:meth:`SetChanged <ksa.InputWidget.SetChanged>`
+      * From :go:type:`~ksa.Widget`: :go:meth:`Visible <ksa.Widget.Visible>`, :go:meth:`SetVisible <ksa.Widget.SetVisible>`, :go:meth:`Enabled <ksa.Widget.Enabled>`, :go:meth:`SetEnabled <ksa.Widget.SetEnabled>`, :go:meth:`Remove <ksa.Widget.Remove>`
+
+   .. go:method:: Label(ctx context.Context) (string, error)
+                  SetLabel(ctx context.Context, value string) error
+
+      The text shown next to the dropdown.
+
+      :Property: Can be read or written
+      :rtype: ``string``
+   
+
+   .. go:method:: Options(ctx context.Context) ([]string, error)
+                  SetOptions(ctx context.Context, value []string) error
+
+      The options to choose from.
+
+      :Property: Can be read or written
+      :rtype: ``[]string``
+   
+
+      .. note::
+
+         Setting the options clears the selection if the selected index is no longer in
+         the list.
+
+   .. go:method:: SelectedIndex(ctx context.Context) (int32, error)
+                  SetSelectedIndex(ctx context.Context, value int32) error
+
+      The index of the selected option, or -1 for none.
+
+      :Property: Can be read or written
+      :rtype: ``int32``
+   
+
+      .. note::
+
+         Throws an exception if the index is out of range.
+
+
+
+.. go:type:: Separator
+
+   A horizontal line between widgets. Added to a window or a row.
+
+   | Base class: :go:type:`~ksa.Widget`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~ksa.Widget`: :go:meth:`Visible <ksa.Widget.Visible>`, :go:meth:`SetVisible <ksa.Widget.SetVisible>`, :go:meth:`Enabled <ksa.Widget.Enabled>`, :go:meth:`SetEnabled <ksa.Widget.SetEnabled>`, :go:meth:`Remove <ksa.Widget.Remove>`

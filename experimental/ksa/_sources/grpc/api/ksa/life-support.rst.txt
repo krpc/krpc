@@ -295,7 +295,7 @@ Life Support
 
 .. grpc:service:: MissionService
 
-   The mission planned for a vehicle in the editor's life support window. Obtained from
+   The mission planned for a vehicle in the game's mission planner. Obtained from
    :grpc:rpc:`VehicleService.GetMission <krpc.ksa.VehicleService.GetMission>`.
 
    .. note::
@@ -312,15 +312,58 @@ Life Support
 
       :Mission.GetDestinationResponse: ``value`` (:grpc:enum:`MissionDestination <krpc.ksa.MissionDestination>`)
 
+      .. note::
+
+         The destination, :grpc:rpc:`MissionService.GetArrival <krpc.ksa.MissionService.GetArrival>` and :grpc:rpc:`MissionService.GetTrip <krpc.ksa.MissionService.GetTrip>` are the inputs of the
+         game's quick plan, which writes the mission's steps. Setting one of them rewrites the
+         steps, and clears :grpc:rpc:`MissionService.GetCustom <krpc.ksa.MissionService.GetCustom>` and :grpc:rpc:`MissionService.GetEdited <krpc.ksa.MissionService.GetEdited>`. A plan whose steps
+         were edited can differ from them.
+
+   .. grpc:rpc:: SetDestination (Mission.SetDestinationRequest) returns (Mission.SetDestinationResponse)
+
+      Where the mission goes.
+
+      :Mission.SetDestinationRequest:
+         * ``this`` (:grpc:service:`Mission <krpc.ksa.MissionService>`)
+         * ``value`` (:grpc:enum:`MissionDestination <krpc.ksa.MissionDestination>`)
+
+      :Mission.SetDestinationResponse: Empty
+
+      .. note::
+
+         The destination, :grpc:rpc:`MissionService.GetArrival <krpc.ksa.MissionService.GetArrival>` and :grpc:rpc:`MissionService.GetTrip <krpc.ksa.MissionService.GetTrip>` are the inputs of the
+         game's quick plan, which writes the mission's steps. Setting one of them rewrites the
+         steps, and clears :grpc:rpc:`MissionService.GetCustom <krpc.ksa.MissionService.GetCustom>` and :grpc:rpc:`MissionService.GetEdited <krpc.ksa.MissionService.GetEdited>`. A plan whose steps
+         were edited can differ from them.
+
    .. grpc:rpc:: GetBody (Mission.GetBodyRequest) returns (Mission.GetBodyResponse)
 
       The body the mission goes to, or ``null`` if it has no destination. For a low
-      orbit, this is the home body.
+      orbit, this is the body the mission starts from.
 
       :Mission.GetBodyRequest:
          * ``this`` (:grpc:service:`Mission <krpc.ksa.MissionService>`)
 
       :Mission.GetBodyResponse: ``value`` (:grpc:service:`Body <krpc.ksa.BodyService>`)
+
+      .. note::
+
+         Setting a body sets :grpc:rpc:`MissionService.GetDestination <krpc.ksa.MissionService.GetDestination>` to the body, and rewrites the steps.
+
+   .. grpc:rpc:: SetBody (Mission.SetBodyRequest) returns (Mission.SetBodyResponse)
+
+      The body the mission goes to, or ``null`` if it has no destination. For a low
+      orbit, this is the body the mission starts from.
+
+      :Mission.SetBodyRequest:
+         * ``this`` (:grpc:service:`Mission <krpc.ksa.MissionService>`)
+         * ``value`` (:grpc:service:`Body <krpc.ksa.BodyService>`)
+
+      :Mission.SetBodyResponse: Empty
+
+      .. note::
+
+         Setting a body sets :grpc:rpc:`MissionService.GetDestination <krpc.ksa.MissionService.GetDestination>` to the body, and rewrites the steps.
 
    .. grpc:rpc:: GetArrival (Mission.GetArrivalRequest) returns (Mission.GetArrivalResponse)
 
@@ -331,6 +374,16 @@ Life Support
 
       :Mission.GetArrivalResponse: ``value`` (:grpc:enum:`MissionArrival <krpc.ksa.MissionArrival>`)
 
+   .. grpc:rpc:: SetArrival (Mission.SetArrivalRequest) returns (Mission.SetArrivalResponse)
+
+      What the mission does at its destination.
+
+      :Mission.SetArrivalRequest:
+         * ``this`` (:grpc:service:`Mission <krpc.ksa.MissionService>`)
+         * ``value`` (:grpc:enum:`MissionArrival <krpc.ksa.MissionArrival>`)
+
+      :Mission.SetArrivalResponse: Empty
+
    .. grpc:rpc:: GetTrip (Mission.GetTripRequest) returns (Mission.GetTripResponse)
 
       Whether the mission comes back.
@@ -340,9 +393,19 @@ Life Support
 
       :Mission.GetTripResponse: ``value`` (:grpc:enum:`MissionTrip <krpc.ksa.MissionTrip>`)
 
+   .. grpc:rpc:: SetTrip (Mission.SetTripRequest) returns (Mission.SetTripResponse)
+
+      Whether the mission comes back.
+
+      :Mission.SetTripRequest:
+         * ``this`` (:grpc:service:`Mission <krpc.ksa.MissionService>`)
+         * ``value`` (:grpc:enum:`MissionTrip <krpc.ksa.MissionTrip>`)
+
+      :Mission.SetTripResponse: Empty
+
    .. grpc:rpc:: GetStay (Mission.GetStayRequest) returns (Mission.GetStayResponse)
 
-      The time planned at the destination, in seconds.
+      The time planned at each destination, in seconds.
 
       :Mission.GetStayRequest:
          * ``this`` (:grpc:service:`Mission <krpc.ksa.MissionService>`)
@@ -352,7 +415,22 @@ Life Support
       .. note::
 
          The game rounds a stay before a return up to the next transfer window home. See
-         :grpc:rpc:`MissionService.GetStayTime <krpc.ksa.MissionService.GetStayTime>`.
+         :grpc:rpc:`MissionService.GetStayTime <krpc.ksa.MissionService.GetStayTime>`. A stay step can set its own length.
+
+   .. grpc:rpc:: SetStay (Mission.SetStayRequest) returns (Mission.SetStayResponse)
+
+      The time planned at each destination, in seconds.
+
+      :Mission.SetStayRequest:
+         * ``this`` (:grpc:service:`Mission <krpc.ksa.MissionService>`)
+         * ``value`` (``float``)
+
+      :Mission.SetStayResponse: Empty
+
+      .. note::
+
+         The game rounds a stay before a return up to the next transfer window home. See
+         :grpc:rpc:`MissionService.GetStayTime <krpc.ksa.MissionService.GetStayTime>`. A stay step can set its own length.
 
    .. grpc:rpc:: GetCustom (Mission.GetCustomRequest) returns (Mission.GetCustomResponse)
 
@@ -364,6 +442,25 @@ Life Support
 
       :Mission.GetCustomResponse: ``value`` (``bool``)
 
+      .. note::
+
+         Setting it rewrites the steps. A mission made custom keeps its planned length.
+
+   .. grpc:rpc:: SetCustom (Mission.SetCustomRequest) returns (Mission.SetCustomResponse)
+
+      Whether the mission has a length set by the player, in place of legs timed from
+      its destination. See :grpc:rpc:`MissionService.GetCustomLength <krpc.ksa.MissionService.GetCustomLength>`.
+
+      :Mission.SetCustomRequest:
+         * ``this`` (:grpc:service:`Mission <krpc.ksa.MissionService>`)
+         * ``value`` (``bool``)
+
+      :Mission.SetCustomResponse: Empty
+
+      .. note::
+
+         Setting it rewrites the steps. A mission made custom keeps its planned length.
+
    .. grpc:rpc:: GetCustomLength (Mission.GetCustomLengthRequest) returns (Mission.GetCustomLengthResponse)
 
       The length of a mission with :grpc:rpc:`MissionService.GetCustom <krpc.ksa.MissionService.GetCustom>` set, in seconds.
@@ -372,6 +469,16 @@ Life Support
          * ``this`` (:grpc:service:`Mission <krpc.ksa.MissionService>`)
 
       :Mission.GetCustomLengthResponse: ``value`` (``float``)
+
+   .. grpc:rpc:: SetCustomLength (Mission.SetCustomLengthRequest) returns (Mission.SetCustomLengthResponse)
+
+      The length of a mission with :grpc:rpc:`MissionService.GetCustom <krpc.ksa.MissionService.GetCustom>` set, in seconds.
+
+      :Mission.SetCustomLengthRequest:
+         * ``this`` (:grpc:service:`Mission <krpc.ksa.MissionService>`)
+         * ``value`` (``float``)
+
+      :Mission.SetCustomLengthResponse: Empty
 
    .. grpc:rpc:: GetFeasible (Mission.GetFeasibleRequest) returns (Mission.GetFeasibleResponse)
 
@@ -435,13 +542,18 @@ Life Support
 
    .. grpc:rpc:: GetTimeLeft (Mission.GetTimeLeftRequest) returns (Mission.GetTimeLeftResponse)
 
-      The time left in the mission as planned, counted from the vehicle's launch, in
-      seconds.
+      The time left in the mission, in seconds.
 
       :Mission.GetTimeLeftRequest:
          * ``this`` (:grpc:service:`Mission <krpc.ksa.MissionService>`)
 
       :Mission.GetTimeLeftResponse: ``value`` (``float``)
+
+      .. note::
+
+         Each leg is timed as planned, counted from the start of the plan, until the vehicle
+         arrives, leaves or returns home. The real times are used from then on. A plan starts
+         at the vehicle's launch, or where the player last planned it from in flight.
 
    .. grpc:rpc:: GetArrivalUT (Mission.GetArrivalUTRequest) returns (Mission.GetArrivalUTResponse)
 
@@ -455,7 +567,9 @@ Life Support
 
       .. note::
 
-         The game records the arrival for a mission to another body.
+         The game records the arrival for a mission to another body: on entering its sphere
+         of influence for a flyby, on capture into orbit for an orbit, and on touchdown for a
+         landing.
 
    .. grpc:rpc:: GetDepartureUT (Mission.GetDepartureUTRequest) returns (Mission.GetDepartureUTResponse)
 
@@ -467,6 +581,303 @@ Life Support
 
       :Mission.GetDepartureUTResponse: ``value`` (``double``)
 
+   .. grpc:rpc:: GetReturnUT (Mission.GetReturnUTRequest) returns (Mission.GetReturnUTResponse)
+
+      The universal time the vehicle landed or splashed down at the end of its trip home,
+      in seconds. Not a number until it has.
+
+      :Mission.GetReturnUTRequest:
+         * ``this`` (:grpc:service:`Mission <krpc.ksa.MissionService>`)
+
+      :Mission.GetReturnUTResponse: ``value`` (``double``)
+
+      .. note::
+
+         The game records the return for a return trip to another body. The trip home ends at
+         the body the mission returns to, by default the body it launched from.
+
+   .. grpc:rpc:: GetSteps (Mission.GetStepsRequest) returns (Mission.GetStepsResponse)
+
+      The steps of the mission.
+
+      :Mission.GetStepsRequest:
+         * ``this`` (:grpc:service:`Mission <krpc.ksa.MissionService>`)
+
+      :Mission.GetStepsResponse: ``value`` (``repeated`` :grpc:service:`MissionStep <krpc.ksa.MissionStepService>`)
+
+   .. grpc:rpc:: GetCurrentStep (Mission.GetCurrentStepRequest) returns (Mission.GetCurrentStepResponse)
+
+      The first step the vehicle has not done, or ``null`` if it has done them all.
+
+      :Mission.GetCurrentStepRequest:
+         * ``this`` (:grpc:service:`Mission <krpc.ksa.MissionService>`)
+
+      :Mission.GetCurrentStepResponse: ``value`` (:grpc:service:`MissionStep <krpc.ksa.MissionStepService>`)
+
+   .. grpc:rpc:: GetEdited (Mission.GetEditedRequest) returns (Mission.GetEditedResponse)
+
+      Whether the steps were edited since the quick plan wrote them.
+
+      :Mission.GetEditedRequest:
+         * ``this`` (:grpc:service:`Mission <krpc.ksa.MissionService>`)
+
+      :Mission.GetEditedResponse: ``value`` (``bool``)
+
+   .. grpc:rpc:: AddDestination (Mission.AddDestinationRequest) returns (Mission.AddDestinationResponse)
+
+      Add a visit to a body: a transfer to it and the steps of the arrival.
+
+      :Mission.AddDestinationRequest:
+         * ``this`` (:grpc:service:`Mission <krpc.ksa.MissionService>`)
+         * ``body`` (:grpc:service:`Body <krpc.ksa.BodyService>`): The body.
+         * ``arrival`` (:grpc:enum:`MissionArrival <krpc.ksa.MissionArrival>`): What the visit does at the body.
+         * ``after`` (:grpc:service:`MissionStep <krpc.ksa.MissionStepService>`): The step to add the visit after, or ``null`` for before the trip home.
+
+      :Mission.AddDestinationResponse: ``value`` (:grpc:service:`MissionStep <krpc.ksa.MissionStepService>`): The last step of the visit.
+
+   .. grpc:rpc:: AddStep (Mission.AddStepRequest) returns (Mission.AddStepResponse)
+
+      Add a step at the body the plan is at.
+
+      :Mission.AddStepRequest:
+         * ``this`` (:grpc:service:`Mission <krpc.ksa.MissionService>`)
+         * ``kind`` (:grpc:enum:`MissionStepKind <krpc.ksa.MissionStepKind>`): The kind of step.
+         * ``after`` (:grpc:service:`MissionStep <krpc.ksa.MissionStepService>`): The step to add it after, or ``null`` for the end of the plan.
+
+      :Mission.AddStepResponse: ``value`` (:grpc:service:`MissionStep <krpc.ksa.MissionStepService>`): The new step.
+
+      .. note::
+
+         Throws an exception if the plan cannot take the kind of step at that place, such as
+         a landing during a flyby. Use :grpc:rpc:`MissionService.AddDestination <krpc.ksa.MissionService.AddDestination>` for a transfer to a body.
+
+   .. grpc:rpc:: GetReturnTo (Mission.GetReturnToRequest) returns (Mission.GetReturnToResponse)
+
+      The body the mission returns to, by default the body it launched from.
+
+      :Mission.GetReturnToRequest:
+         * ``this`` (:grpc:service:`Mission <krpc.ksa.MissionService>`)
+
+      :Mission.GetReturnToResponse: ``value`` (:grpc:service:`Body <krpc.ksa.BodyService>`)
+
+      .. note::
+
+         Setting it rewrites the trip home. Throws an exception if the body is not in the
+         current star system.
+
+   .. grpc:rpc:: SetReturnTo (Mission.SetReturnToRequest) returns (Mission.SetReturnToResponse)
+
+      The body the mission returns to, by default the body it launched from.
+
+      :Mission.SetReturnToRequest:
+         * ``this`` (:grpc:service:`Mission <krpc.ksa.MissionService>`)
+         * ``value`` (:grpc:service:`Body <krpc.ksa.BodyService>`)
+
+      :Mission.SetReturnToResponse: Empty
+
+      .. note::
+
+         Setting it rewrites the trip home. Throws an exception if the body is not in the
+         current star system.
+
+   .. grpc:rpc:: GetStartUT (Mission.GetStartUTRequest) returns (Mission.GetStartUTResponse)
+
+      The universal time the plan starts, in seconds. This is the vehicle's launch, or the
+      time of :grpc:rpc:`MissionService.PlanFromHere <krpc.ksa.MissionService.PlanFromHere>`.
+
+      :Mission.GetStartUTRequest:
+         * ``this`` (:grpc:service:`Mission <krpc.ksa.MissionService>`)
+
+      :Mission.GetStartUTResponse: ``value`` (``double``)
+
+   .. grpc:rpc:: GetPlannedFromHere (Mission.GetPlannedFromHereRequest) returns (Mission.GetPlannedFromHereResponse)
+
+      Whether the plan starts from where the vehicle was at :grpc:rpc:`MissionService.GetStartUT <krpc.ksa.MissionService.GetStartUT>`, rather
+      than from its launch.
+
+      :Mission.GetPlannedFromHereRequest:
+         * ``this`` (:grpc:service:`Mission <krpc.ksa.MissionService>`)
+
+      :Mission.GetPlannedFromHereResponse: ``value`` (``bool``)
+
+   .. grpc:rpc:: PlanFromHere (Mission.PlanFromHereRequest) returns (Mission.PlanFromHereResponse)
+
+      Start the plan from where the vehicle is now, and rewrite its steps from the quick
+      plan.
+
+      :Mission.PlanFromHereRequest:
+         * ``this`` (:grpc:service:`Mission <krpc.ksa.MissionService>`)
+
+      :Mission.PlanFromHereResponse: Empty
+
+      .. note::
+
+         Clears :grpc:rpc:`MissionService.GetArrivalUT <krpc.ksa.MissionService.GetArrivalUT>`, :grpc:rpc:`MissionService.GetDepartureUT <krpc.ksa.MissionService.GetDepartureUT>` and :grpc:rpc:`MissionService.GetReturnUT <krpc.ksa.MissionService.GetReturnUT>`.
+         Throws an exception if the vehicle is leaving its body, or is in a suborbital flight.
+
+   .. grpc:rpc:: PlanFromLaunch (Mission.PlanFromLaunchRequest) returns (Mission.PlanFromLaunchResponse)
+
+      Start the plan from the vehicle's launch, and rewrite its steps from the quick plan.
+
+      :Mission.PlanFromLaunchRequest:
+         * ``this`` (:grpc:service:`Mission <krpc.ksa.MissionService>`)
+
+      :Mission.PlanFromLaunchResponse: Empty
+
+   .. grpc:rpc:: GetCorrectAutomatically (Mission.GetCorrectAutomaticallyRequest) returns (Mission.GetCorrectAutomaticallyResponse)
+
+      Whether the game corrects the planned burns of the mission as the vehicle flies.
+
+      :Mission.GetCorrectAutomaticallyRequest:
+         * ``this`` (:grpc:service:`Mission <krpc.ksa.MissionService>`)
+
+      :Mission.GetCorrectAutomaticallyResponse: ``value`` (``bool``)
+
+   .. grpc:rpc:: SetCorrectAutomatically (Mission.SetCorrectAutomaticallyRequest) returns (Mission.SetCorrectAutomaticallyResponse)
+
+      Whether the game corrects the planned burns of the mission as the vehicle flies.
+
+      :Mission.SetCorrectAutomaticallyRequest:
+         * ``this`` (:grpc:service:`Mission <krpc.ksa.MissionService>`)
+         * ``value`` (``bool``)
+
+      :Mission.SetCorrectAutomaticallyResponse: Empty
+
+   .. grpc:rpc:: GetDeltaV (Mission.GetDeltaVRequest) returns (Mission.GetDeltaVResponse)
+
+      The delta-V the mission needs, with the margin, in :math:`\mathrm{m/s}`.
+
+      :Mission.GetDeltaVRequest:
+         * ``this`` (:grpc:service:`Mission <krpc.ksa.MissionService>`)
+
+      :Mission.GetDeltaVResponse: ``value`` (``float``)
+
+      .. note::
+
+         Each step is worked out as the game's mission planner does, with the thrust and
+         exhaust speed of the stages in air for launches and landings. Steps done, and steps
+         with planned burns, count as the planner counts them in flight.
+
+   .. grpc:rpc:: GetDeltaVCarried (Mission.GetDeltaVCarriedRequest) returns (Mission.GetDeltaVCarriedResponse)
+
+      The delta-V the vehicle's stages carry for the mission, in :math:`\mathrm{m/s}`.
+
+      :Mission.GetDeltaVCarriedRequest:
+         * ``this`` (:grpc:service:`Mission <krpc.ksa.MissionService>`)
+
+      :Mission.GetDeltaVCarriedResponse: ``value`` (``float``)
+
+   .. grpc:rpc:: GetDeltaVShort (Mission.GetDeltaVShortRequest) returns (Mission.GetDeltaVShortResponse)
+
+      The delta-V the mission needs beyond what the stages carry, in :math:`\mathrm{m/s}`.
+      Zero when the stages carry enough.
+
+      :Mission.GetDeltaVShortRequest:
+         * ``this`` (:grpc:service:`Mission <krpc.ksa.MissionService>`)
+
+      :Mission.GetDeltaVShortResponse: ``value`` (``float``)
+
+   .. grpc:rpc:: GetDeltaVMargin (Mission.GetDeltaVMarginRequest) returns (Mission.GetDeltaVMarginResponse)
+
+      The margin added to the delta-V of each step, as a fraction, e.g. 0.1 for ten
+      percent. The game's settings set it.
+
+      :Mission.GetDeltaVMarginRequest:
+         * ``this`` (:grpc:service:`Mission <krpc.ksa.MissionService>`)
+
+      :Mission.GetDeltaVMarginResponse: ``value`` (``float``)
+
+   .. grpc:rpc:: GetStageDeltaV (Mission.GetStageDeltaVRequest) returns (Mission.GetStageDeltaVResponse)
+
+      The delta-V each stage delivers on the mission, in :math:`\mathrm{m/s}`, keyed by the
+      stage's sequence number.
+
+      :Mission.GetStageDeltaVRequest:
+         * ``this`` (:grpc:service:`Mission <krpc.ksa.MissionService>`)
+
+      :Mission.GetStageDeltaVResponse: ``value`` (``map<sint32, float>``)
+
+      .. note::
+
+         A stage that fires in air delivers less than in vacuum. See
+         :grpc:rpc:`MissionService.GetStageVacuumDeltaV <krpc.ksa.MissionService.GetStageVacuumDeltaV>` and :grpc:rpc:`PartService.GetSequence <krpc.ksa.PartService.GetSequence>`.
+
+   .. grpc:rpc:: GetStageVacuumDeltaV (Mission.GetStageVacuumDeltaVRequest) returns (Mission.GetStageVacuumDeltaVResponse)
+
+      The delta-V of each stage in vacuum, in :math:`\mathrm{m/s}`, keyed by the stage's
+      sequence number.
+
+      :Mission.GetStageVacuumDeltaVRequest:
+         * ``this`` (:grpc:service:`Mission <krpc.ksa.MissionService>`)
+
+      :Mission.GetStageVacuumDeltaVResponse: ``value`` (``map<sint32, float>``)
+
+   .. grpc:rpc:: PlanBurns (Mission.PlanBurnsRequest) returns (Mission.PlanBurnsResponse)
+
+      Plan the burns of the steps ahead, as the game's mission planner does. Completes
+      once the planner has finished, and returns how far it got.
+
+      :Mission.PlanBurnsRequest:
+         * ``this`` (:grpc:service:`Mission <krpc.ksa.MissionService>`)
+
+      :Mission.PlanBurnsResponse: ``value`` (:grpc:enum:`MissionBurnPlanStatus <krpc.ksa.MissionBurnPlanStatus>`)
+
+      .. note::
+
+         The planner stops at the next landing or aerobrake. The burns it plans are held as a
+         preview, until :grpc:rpc:`MissionService.CreateBurns <krpc.ksa.MissionService.CreateBurns>` adds them to the vehicle. The game holds one
+         preview for every vehicle, so planning discards the preview of another vehicle, and
+         the mission planner window shares it. Throws an exception if the vehicle is on the
+         ground, has not done its launch step, or has no steps ahead.
+
+   .. grpc:rpc:: GetPlannedBurnCount (Mission.GetPlannedBurnCountRequest) returns (Mission.GetPlannedBurnCountResponse)
+
+      The number of burns in the preview of :grpc:rpc:`MissionService.PlanBurns <krpc.ksa.MissionService.PlanBurns>`.
+
+      :Mission.GetPlannedBurnCountRequest:
+         * ``this`` (:grpc:service:`Mission <krpc.ksa.MissionService>`)
+
+      :Mission.GetPlannedBurnCountResponse: ``value`` (``sint32``)
+
+      .. note::
+
+         Zero while the burns are being planned, and when the vehicle has no preview.
+
+   .. grpc:rpc:: CreateBurns (Mission.CreateBurnsRequest) returns (Mission.CreateBurnsResponse)
+
+      Add the burns of the preview of :grpc:rpc:`MissionService.PlanBurns <krpc.ksa.MissionService.PlanBurns>` to the vehicle, in place of
+      the burns created for the mission before. Completes once the vehicle has them.
+
+      :Mission.CreateBurnsRequest:
+         * ``this`` (:grpc:service:`Mission <krpc.ksa.MissionService>`)
+
+      :Mission.CreateBurnsResponse: Empty
+
+      .. note::
+
+         Throws an exception if the vehicle has no preview with burns, or if the vehicle's
+         path has changed or a burn time has passed since the burns were planned. See
+         :grpc:rpc:`BurnService.GetMissionStep <krpc.ksa.BurnService.GetMissionStep>`.
+
+   .. grpc:rpc:: DiscardBurns (Mission.DiscardBurnsRequest) returns (Mission.DiscardBurnsResponse)
+
+      Discard the preview of :grpc:rpc:`MissionService.PlanBurns <krpc.ksa.MissionService.PlanBurns>`, and stop the planner if it is running.
+
+      :Mission.DiscardBurnsRequest:
+         * ``this`` (:grpc:service:`Mission <krpc.ksa.MissionService>`)
+
+      :Mission.DiscardBurnsResponse: Empty
+
+   .. grpc:rpc:: RemoveBurns (Mission.RemoveBurnsRequest) returns (Mission.RemoveBurnsResponse)
+
+      Remove the vehicle's burns created for the mission, and stop the game correcting
+      them. Completes once the vehicle no longer has them.
+
+      :Mission.RemoveBurnsRequest:
+         * ``this`` (:grpc:service:`Mission <krpc.ksa.MissionService>`)
+
+      :Mission.RemoveBurnsResponse: Empty
+
 .. grpc:enum:: MissionDestination
 
    Where a mission goes. See :grpc:rpc:`MissionService.GetDestination <krpc.ksa.MissionService.GetDestination>`.
@@ -477,7 +888,7 @@ Life Support
 
    .. grpc:value:: MISSION_DESTINATION_LOW_ORBIT
 
-      A low orbit around the home body.
+      A low orbit around the body the mission starts from.
 
    .. grpc:value:: MISSION_DESTINATION_BODY
 
@@ -511,6 +922,410 @@ Life Support
 
       Goes and stays.
 
+.. grpc:service:: MissionStepService
+
+   A step of a mission, such as a transfer, a capture or a stay. Obtained from
+   :grpc:rpc:`MissionService.GetSteps <krpc.ksa.MissionService.GetSteps>`.
+
+   .. note::
+
+      A step is identified by its place in the plan. Adding or removing a step before it
+      moves it to another step.
+
+   .. grpc:rpc:: GetIndex (MissionStep.GetIndexRequest) returns (MissionStep.GetIndexResponse)
+
+      The place of the step in the plan, counting from zero.
+
+      :MissionStep.GetIndexRequest:
+         * ``this`` (:grpc:service:`MissionStep <krpc.ksa.MissionStepService>`)
+
+      :MissionStep.GetIndexResponse: ``value`` (``sint32``)
+
+   .. grpc:rpc:: GetKind (MissionStep.GetKindRequest) returns (MissionStep.GetKindResponse)
+
+      The kind of step.
+
+      :MissionStep.GetKindRequest:
+         * ``this`` (:grpc:service:`MissionStep <krpc.ksa.MissionStepService>`)
+
+      :MissionStep.GetKindResponse: ``value`` (:grpc:enum:`MissionStepKind <krpc.ksa.MissionStepKind>`)
+
+   .. grpc:rpc:: GetBody (MissionStep.GetBodyRequest) returns (MissionStep.GetBodyResponse)
+
+      The body of the step, or ``null`` if the body is not in the current star system.
+
+      :MissionStep.GetBodyRequest:
+         * ``this`` (:grpc:service:`MissionStep <krpc.ksa.MissionStepService>`)
+
+      :MissionStep.GetBodyResponse: ``value`` (:grpc:service:`Body <krpc.ksa.BodyService>`)
+
+   .. grpc:rpc:: GetStayLength (MissionStep.GetStayLengthRequest) returns (MissionStep.GetStayLengthResponse)
+
+      The length of a stay step, in seconds. Throws an exception if the step is not a stay.
+
+      :MissionStep.GetStayLengthRequest:
+         * ``this`` (:grpc:service:`MissionStep <krpc.ksa.MissionStepService>`)
+
+      :MissionStep.GetStayLengthResponse: ``value`` (``float``)
+
+      .. note::
+
+         A stay is :grpc:rpc:`MissionService.GetStay <krpc.ksa.MissionService.GetStay>` long until a length is set. See
+         :grpc:rpc:`MissionStepService.ResetStayLength <krpc.ksa.MissionStepService.ResetStayLength>`.
+
+   .. grpc:rpc:: SetStayLength (MissionStep.SetStayLengthRequest) returns (MissionStep.SetStayLengthResponse)
+
+      The length of a stay step, in seconds. Throws an exception if the step is not a stay.
+
+      :MissionStep.SetStayLengthRequest:
+         * ``this`` (:grpc:service:`MissionStep <krpc.ksa.MissionStepService>`)
+         * ``value`` (``float``)
+
+      :MissionStep.SetStayLengthResponse: Empty
+
+      .. note::
+
+         A stay is :grpc:rpc:`MissionService.GetStay <krpc.ksa.MissionService.GetStay>` long until a length is set. See
+         :grpc:rpc:`MissionStepService.ResetStayLength <krpc.ksa.MissionStepService.ResetStayLength>`.
+
+   .. grpc:rpc:: ResetStayLength (MissionStep.ResetStayLengthRequest) returns (MissionStep.ResetStayLengthResponse)
+
+      Set the length of a stay step back to :grpc:rpc:`MissionService.GetStay <krpc.ksa.MissionService.GetStay>`.
+
+      :MissionStep.ResetStayLengthRequest:
+         * ``this`` (:grpc:service:`MissionStep <krpc.ksa.MissionStepService>`)
+
+      :MissionStep.ResetStayLengthResponse: Empty
+
+   .. grpc:rpc:: GetArrivalAltitude (MissionStep.GetArrivalAltitudeRequest) returns (MissionStep.GetArrivalAltitudeResponse)
+
+      The altitude the step arrives at, in meters above the body's mean radius. For an
+      aerobrake, the altitude the vehicle dips to.
+
+      :MissionStep.GetArrivalAltitudeRequest:
+         * ``this`` (:grpc:service:`MissionStep <krpc.ksa.MissionStepService>`)
+
+      :MissionStep.GetArrivalAltitudeResponse: ``value`` (``double``)
+
+      .. note::
+
+         Until set, the game picks a low orbit, or for an aerobrake a depth into the
+         atmosphere. See :grpc:rpc:`MissionStepService.ResetArrivalAltitude <krpc.ksa.MissionStepService.ResetArrivalAltitude>`.
+
+   .. grpc:rpc:: SetArrivalAltitude (MissionStep.SetArrivalAltitudeRequest) returns (MissionStep.SetArrivalAltitudeResponse)
+
+      The altitude the step arrives at, in meters above the body's mean radius. For an
+      aerobrake, the altitude the vehicle dips to.
+
+      :MissionStep.SetArrivalAltitudeRequest:
+         * ``this`` (:grpc:service:`MissionStep <krpc.ksa.MissionStepService>`)
+         * ``value`` (``double``)
+
+      :MissionStep.SetArrivalAltitudeResponse: Empty
+
+      .. note::
+
+         Until set, the game picks a low orbit, or for an aerobrake a depth into the
+         atmosphere. See :grpc:rpc:`MissionStepService.ResetArrivalAltitude <krpc.ksa.MissionStepService.ResetArrivalAltitude>`.
+
+   .. grpc:rpc:: ResetArrivalAltitude (MissionStep.ResetArrivalAltitudeRequest) returns (MissionStep.ResetArrivalAltitudeResponse)
+
+      Set the arrival altitude of the step back to the game's choice.
+
+      :MissionStep.ResetArrivalAltitudeRequest:
+         * ``this`` (:grpc:service:`MissionStep <krpc.ksa.MissionStepService>`)
+
+      :MissionStep.ResetArrivalAltitudeResponse: Empty
+
+   .. grpc:rpc:: GetAerobrake (MissionStep.GetAerobrakeRequest) returns (MissionStep.GetAerobrakeResponse)
+
+      Whether the step slows the vehicle in the body's atmosphere.
+
+      :MissionStep.GetAerobrakeRequest:
+         * ``this`` (:grpc:service:`MissionStep <krpc.ksa.MissionStepService>`)
+
+      :MissionStep.GetAerobrakeResponse: ``value`` (``bool``)
+
+      .. note::
+
+         Setting it throws an exception if the body has no atmosphere, or the step is a
+         flyby.
+
+   .. grpc:rpc:: SetAerobrake (MissionStep.SetAerobrakeRequest) returns (MissionStep.SetAerobrakeResponse)
+
+      Whether the step slows the vehicle in the body's atmosphere.
+
+      :MissionStep.SetAerobrakeRequest:
+         * ``this`` (:grpc:service:`MissionStep <krpc.ksa.MissionStepService>`)
+         * ``value`` (``bool``)
+
+      :MissionStep.SetAerobrakeResponse: Empty
+
+      .. note::
+
+         Setting it throws an exception if the body has no atmosphere, or the step is a
+         flyby.
+
+   .. grpc:rpc:: GetTime (MissionStep.GetTimeRequest) returns (MissionStep.GetTimeResponse)
+
+      The planned time of the step, in seconds.
+
+      :MissionStep.GetTimeRequest:
+         * ``this`` (:grpc:service:`MissionStep <krpc.ksa.MissionStepService>`)
+
+      :MissionStep.GetTimeResponse: ``value`` (``float``)
+
+   .. grpc:rpc:: GetWait (MissionStep.GetWaitRequest) returns (MissionStep.GetWaitResponse)
+
+      The time the step waits for a transfer window home, in seconds.
+
+      :MissionStep.GetWaitRequest:
+         * ``this`` (:grpc:service:`MissionStep <krpc.ksa.MissionStepService>`)
+
+      :MissionStep.GetWaitResponse: ``value`` (``float``)
+
+   .. grpc:rpc:: GetLeg (MissionStep.GetLegRequest) returns (MissionStep.GetLegResponse)
+
+      The leg of the mission the step is in.
+
+      :MissionStep.GetLegRequest:
+         * ``this`` (:grpc:service:`MissionStep <krpc.ksa.MissionStepService>`)
+
+      :MissionStep.GetLegResponse: ``value`` (:grpc:enum:`MissionLeg <krpc.ksa.MissionLeg>`)
+
+   .. grpc:rpc:: GetDone (MissionStep.GetDoneRequest) returns (MissionStep.GetDoneResponse)
+
+      Whether the vehicle has done the step.
+
+      :MissionStep.GetDoneRequest:
+         * ``this`` (:grpc:service:`MissionStep <krpc.ksa.MissionStepService>`)
+
+      :MissionStep.GetDoneResponse: ``value`` (``bool``)
+
+   .. grpc:rpc:: GetDoneUT (MissionStep.GetDoneUTRequest) returns (MissionStep.GetDoneUTResponse)
+
+      The universal time the vehicle did the step, in seconds. Not a number until it has.
+
+      :MissionStep.GetDoneUTRequest:
+         * ``this`` (:grpc:service:`MissionStep <krpc.ksa.MissionStepService>`)
+
+      :MissionStep.GetDoneUTResponse: ``value`` (``double``)
+
+   .. grpc:rpc:: GetDeltaV (MissionStep.GetDeltaVRequest) returns (MissionStep.GetDeltaVResponse)
+
+      The delta-V the step needs, in :math:`\mathrm{m/s}`. Not a number if a body of the
+      plan, up to this step, is not in the current star system.
+
+      :MissionStep.GetDeltaVRequest:
+         * ``this`` (:grpc:service:`MissionStep <krpc.ksa.MissionStepService>`)
+
+      :MissionStep.GetDeltaVResponse: ``value`` (``float``)
+
+      .. note::
+
+         Setting it fixes the step's delta-V in place of the game's figure. See
+         :grpc:rpc:`MissionStepService.ResetDeltaV <krpc.ksa.MissionStepService.ResetDeltaV>`. Throws an exception if the value is negative.
+
+   .. grpc:rpc:: SetDeltaV (MissionStep.SetDeltaVRequest) returns (MissionStep.SetDeltaVResponse)
+
+      The delta-V the step needs, in :math:`\mathrm{m/s}`. Not a number if a body of the
+      plan, up to this step, is not in the current star system.
+
+      :MissionStep.SetDeltaVRequest:
+         * ``this`` (:grpc:service:`MissionStep <krpc.ksa.MissionStepService>`)
+         * ``value`` (``float``)
+
+      :MissionStep.SetDeltaVResponse: Empty
+
+      .. note::
+
+         Setting it fixes the step's delta-V in place of the game's figure. See
+         :grpc:rpc:`MissionStepService.ResetDeltaV <krpc.ksa.MissionStepService.ResetDeltaV>`. Throws an exception if the value is negative.
+
+   .. grpc:rpc:: ResetDeltaV (MissionStep.ResetDeltaVRequest) returns (MissionStep.ResetDeltaVResponse)
+
+      Set the delta-V of the step back to the game's figure.
+
+      :MissionStep.ResetDeltaVRequest:
+         * ``this`` (:grpc:service:`MissionStep <krpc.ksa.MissionStepService>`)
+
+      :MissionStep.ResetDeltaVResponse: Empty
+
+   .. grpc:rpc:: GetDeltaVStatus (MissionStep.GetDeltaVStatusRequest) returns (MissionStep.GetDeltaVStatusResponse)
+
+      How the delta-V of the step was found.
+
+      :MissionStep.GetDeltaVStatusRequest:
+         * ``this`` (:grpc:service:`MissionStep <krpc.ksa.MissionStepService>`)
+
+      :MissionStep.GetDeltaVStatusResponse: ``value`` (:grpc:enum:`MissionDeltaVStatus <krpc.ksa.MissionDeltaVStatus>`)
+
+   .. grpc:rpc:: GetDeltaVWithMargin (MissionStep.GetDeltaVWithMarginRequest) returns (MissionStep.GetDeltaVWithMarginResponse)
+
+      The delta-V of the step with the margin, in :math:`\mathrm{m/s}`. See
+      :grpc:rpc:`MissionService.GetDeltaVMargin <krpc.ksa.MissionService.GetDeltaVMargin>`.
+
+      :MissionStep.GetDeltaVWithMarginRequest:
+         * ``this`` (:grpc:service:`MissionStep <krpc.ksa.MissionStepService>`)
+
+      :MissionStep.GetDeltaVWithMarginResponse: ``value`` (``float``)
+
+   .. grpc:rpc:: GetDeltaVShort (MissionStep.GetDeltaVShortRequest) returns (MissionStep.GetDeltaVShortResponse)
+
+      The delta-V of the step beyond what the stages have left, in :math:`\mathrm{m/s}`.
+
+      :MissionStep.GetDeltaVShortRequest:
+         * ``this`` (:grpc:service:`MissionStep <krpc.ksa.MissionStepService>`)
+
+      :MissionStep.GetDeltaVShortResponse: ``value`` (``float``)
+
+   .. grpc:rpc:: GetTWR (MissionStep.GetTWRRequest) returns (MissionStep.GetTWRResponse)
+
+      The thrust to weight ratio of the stage that flies a launch or a powered landing.
+      Zero if the vehicle has no engines for it, and not a number for other steps.
+
+      :MissionStep.GetTWRRequest:
+         * ``this`` (:grpc:service:`MissionStep <krpc.ksa.MissionStepService>`)
+
+      :MissionStep.GetTWRResponse: ``value`` (``float``)
+
+   .. grpc:rpc:: Remove (MissionStep.RemoveRequest) returns (MissionStep.RemoveResponse)
+
+      Remove the step from the plan. Removing a transfer removes the steps of its visit.
+
+      :MissionStep.RemoveRequest:
+         * ``this`` (:grpc:service:`MissionStep <krpc.ksa.MissionStepService>`)
+
+      :MissionStep.RemoveResponse: Empty
+
+.. grpc:enum:: MissionStepKind
+
+   The kind of a step of a mission. See :grpc:rpc:`MissionStepService.GetKind <krpc.ksa.MissionStepService.GetKind>`.
+
+   .. grpc:value:: MISSION_STEP_KIND_LAUNCH
+
+      Launch into low orbit.
+
+   .. grpc:value:: MISSION_STEP_KIND_TRANSFER
+
+      Transfer to another body.
+
+   .. grpc:value:: MISSION_STEP_KIND_CAPTURE
+
+      Capture into orbit on arrival.
+
+   .. grpc:value:: MISSION_STEP_KIND_LAND
+
+      Land on the body.
+
+   .. grpc:value:: MISSION_STEP_KIND_STAY
+
+      Stay at the body.
+
+   .. grpc:value:: MISSION_STEP_KIND_FLYBY
+
+      Fly past the body.
+
+   .. grpc:value:: MISSION_STEP_KIND_CUSTOM
+
+      A mission with a length set by the player. See :grpc:rpc:`MissionService.GetCustom <krpc.ksa.MissionService.GetCustom>`.
+
+.. grpc:enum:: MissionDeltaVStatus
+
+   How the delta-V of a mission step was found. See :grpc:rpc:`MissionStepService.GetDeltaVStatus <krpc.ksa.MissionStepService.GetDeltaVStatus>`.
+
+   .. grpc:value:: MISSION_DELTA_V_STATUS_WORKED
+
+      Worked out from the orbits of the step.
+
+   .. grpc:value:: MISSION_DELTA_V_STATUS_TYPED
+
+      Set for the step. See :grpc:rpc:`MissionStepService.GetDeltaV <krpc.ksa.MissionStepService.GetDeltaV>`.
+
+   .. grpc:value:: MISSION_DELTA_V_STATUS_NO_BURN
+
+      The step needs no burn.
+
+   .. grpc:value:: MISSION_DELTA_V_STATUS_AEROBRAKED
+
+      The step slows in the atmosphere.
+
+   .. grpc:value:: MISSION_DELTA_V_STATUS_NO_ENGINES
+
+      The vehicle has no engines to fly the step.
+
+   .. grpc:value:: MISSION_DELTA_V_STATUS_INTERSTELLAR
+
+      The step goes to another star system.
+
+   .. grpc:value:: MISSION_DELTA_V_STATUS_UNKNOWN_BODY
+
+      The body of the step is not in the current star system.
+
+   .. grpc:value:: MISSION_DELTA_V_STATUS_DONE
+
+      The vehicle has done the step.
+
+   .. grpc:value:: MISSION_DELTA_V_STATUS_FROM_BURNS
+
+      The sum of the burns planned for the step.
+
+   .. grpc:value:: MISSION_DELTA_V_STATUS_UNDER_WAY
+
+      The vehicle is flying the step.
+
+.. grpc:enum:: MissionBurnPlanStatus
+
+   The outcome of planning the burns of a mission. See :grpc:rpc:`MissionService.PlanBurns <krpc.ksa.MissionService.PlanBurns>`.
+
+   .. grpc:value:: MISSION_BURN_PLAN_STATUS_COMPLETE
+
+      Burns are planned for every step.
+
+   .. grpc:value:: MISSION_BURN_PLAN_STATUS_STOPPED_AT_LAND
+
+      Planning stopped at a landing, which the planner leaves to the pilot.
+
+   .. grpc:value:: MISSION_BURN_PLAN_STATUS_LANDING_MISSES_DESTINATION
+
+      The path lands short of the destination.
+
+   .. grpc:value:: MISSION_BURN_PLAN_STATUS_STOPPED_AT_AEROBRAKE
+
+      Planning stopped at an aerobrake, which changes the orbit in a way the planner cannot predict.
+
+   .. grpc:value:: MISSION_BURN_PLAN_STATUS_STEP_NOT_PLANNABLE
+
+      A step cannot be planned.
+
+   .. grpc:value:: MISSION_BURN_PLAN_STATUS_NO_USABLE_TRANSFER
+
+      No transfer to the next body was found.
+
+   .. grpc:value:: MISSION_BURN_PLAN_STATUS_CORRECTION_FAILED
+
+      A correction burn could not be planned.
+
+   .. grpc:value:: MISSION_BURN_PLAN_STATUS_MISSES_TARGET
+
+      The path misses the target body.
+
+   .. grpc:value:: MISSION_BURN_PLAN_STATUS_NO_PATH_ONWARD
+
+      No path leads on from a step.
+
+   .. grpc:value:: MISSION_BURN_PLAN_STATUS_CANCELED
+
+      The planning was canceled.
+
+   .. grpc:value:: MISSION_BURN_PLAN_STATUS_FAILED
+
+      The planner failed.
+
+   .. grpc:value:: MISSION_BURN_PLAN_STATUS_UNDER_WAY_MISSES
+
+      The step under way misses its target.
+
 .. grpc:enum:: MissionLeg
 
    A leg of a mission. See :grpc:rpc:`HabitatZoneService.PlannedKittens <krpc.ksa.HabitatZoneService.PlannedKittens>`.
@@ -534,8 +1349,8 @@ Life Support
 
    .. note::
 
-      The check takes the legs left in the mission as planned, counted from the vehicle's
-      launch, and the kittens planned for each leg. The times are from now.
+      The check takes the legs left in the mission, as :grpc:rpc:`MissionService.GetTimeLeft <krpc.ksa.MissionService.GetTimeLeft>` counts
+      them, and the kittens planned for each leg. The times are from now.
 
    .. grpc:rpc:: GetVerdict (MissionSupplies.GetVerdictRequest) returns (MissionSupplies.GetVerdictResponse)
 

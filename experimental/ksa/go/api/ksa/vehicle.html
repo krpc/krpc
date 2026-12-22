@@ -1,0 +1,2645 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Vehicle &#8212; kRPC v0.4.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/lua.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=5ab7b574" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../_static/documentation_options.js?v=6c02275b"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'go/api/ksa/vehicle';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../../_static/external-links.js?v=e8892020"></script>
+    <link rel="icon" href="../../../_static/logo-mark.svg"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Sequence" href="sequence.html" />
+    <link rel="prev" title="KSA" href="ksa.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.4.0" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo-on-light.svg" class="logo__image only-light" alt="kRPC"/>
+    <img src="../../../_static/logo-on-dark.svg" class="logo__image only-dark pst-js-only" alt="kRPC"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started.html">
+    Getting Started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../user-guide.html">
+    User Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../../clients.html">
+    Clients
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../developer-guide.html">
+    Developer Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/krpc/krpc/tree/main/experimental/ksa" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started.html">
+    Getting Started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../user-guide.html">
+    User Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../../clients.html">
+    Clients
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../developer-guide.html">
+    Developer Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/krpc/krpc/tree/main/experimental/ksa" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../python.html">Python</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../python/api/ksa.html">KSA API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/ksa.html">KSA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/vehicle.html">Vehicle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/sequence.html">Sequence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/parts.html">Parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/resources.html">Resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/comms.html">Comms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/crew.html">Crew</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/life-support.html">Life Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/body.html">Body</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/flight.html">Flight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/space-weather.html">Space Weather</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/orbit.html">Orbit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/auto-pilot.html">Auto-Pilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/burn.html">Burn</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/reference-frame.html">Reference Frame</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/drawing.html">Drawing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/ui.html">UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/debug.html">Debug</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../python/api/kfs.html">kFS API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/kfs/kfs.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/kfs/computer.html">Computer</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../csharp.html">C#</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../csharp/api/ksa.html">KSA API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/ksa.html">KSA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/vehicle.html">Vehicle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/sequence.html">Sequence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/parts.html">Parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/resources.html">Resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/comms.html">Comms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/crew.html">Crew</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/life-support.html">Life Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/body.html">Body</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/flight.html">Flight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/space-weather.html">Space Weather</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/orbit.html">Orbit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/auto-pilot.html">Auto-Pilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/burn.html">Burn</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/reference-frame.html">Reference Frame</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/drawing.html">Drawing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/ui.html">UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/debug.html">Debug</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../csharp/api/kfs.html">kFS API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/kfs/kfs.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/kfs/computer.html">Computer</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../cpp.html">C++</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../cpp/api/ksa.html">KSA API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/ksa.html">KSA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/vehicle.html">Vehicle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/sequence.html">Sequence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/parts.html">Parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/resources.html">Resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/comms.html">Comms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/crew.html">Crew</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/life-support.html">Life Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/body.html">Body</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/flight.html">Flight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/space-weather.html">Space Weather</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/orbit.html">Orbit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/auto-pilot.html">Auto-Pilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/burn.html">Burn</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/reference-frame.html">Reference Frame</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/drawing.html">Drawing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/ui.html">UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/debug.html">Debug</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../cpp/api/kfs.html">kFS API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/kfs/kfs.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/kfs/computer.html">Computer</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../cnano.html">C-nano</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../cnano/api/ksa.html">KSA API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/ksa.html">KSA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/vehicle.html">Vehicle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/sequence.html">Sequence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/parts.html">Parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/resources.html">Resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/comms.html">Comms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/crew.html">Crew</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/life-support.html">Life Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/body.html">Body</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/flight.html">Flight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/space-weather.html">Space Weather</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/orbit.html">Orbit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/auto-pilot.html">Auto-Pilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/burn.html">Burn</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/reference-frame.html">Reference Frame</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/drawing.html">Drawing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/ui.html">UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/debug.html">Debug</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../cnano/api/kfs.html">kFS API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/kfs/kfs.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/kfs/computer.html">Computer</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../java.html">Java</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../java/api/ksa.html">KSA API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/ksa.html">KSA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/vehicle.html">Vehicle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/sequence.html">Sequence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/parts.html">Parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/resources.html">Resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/comms.html">Comms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/crew.html">Crew</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/life-support.html">Life Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/body.html">Body</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/flight.html">Flight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/space-weather.html">Space Weather</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/orbit.html">Orbit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/auto-pilot.html">Auto-Pilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/burn.html">Burn</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/reference-frame.html">Reference Frame</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/drawing.html">Drawing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/ui.html">UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/debug.html">Debug</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../java/api/kfs.html">kFS API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/kfs/kfs.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/kfs/computer.html">Computer</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../js.html">JavaScript</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../js/api/ksa.html">KSA API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/ksa.html">KSA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/vehicle.html">Vehicle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/sequence.html">Sequence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/parts.html">Parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/resources.html">Resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/comms.html">Comms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/crew.html">Crew</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/life-support.html">Life Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/body.html">Body</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/flight.html">Flight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/space-weather.html">Space Weather</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/orbit.html">Orbit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/auto-pilot.html">Auto-Pilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/burn.html">Burn</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/reference-frame.html">Reference Frame</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/drawing.html">Drawing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/ui.html">UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/debug.html">Debug</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../js/api/kfs.html">kFS API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/kfs/kfs.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/kfs/computer.html">Computer</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../lua.html">Lua</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../lua/api/ksa.html">KSA API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/ksa.html">KSA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/vehicle.html">Vehicle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/sequence.html">Sequence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/parts.html">Parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/resources.html">Resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/comms.html">Comms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/crew.html">Crew</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/life-support.html">Life Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/body.html">Body</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/flight.html">Flight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/space-weather.html">Space Weather</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/orbit.html">Orbit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/auto-pilot.html">Auto-Pilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/burn.html">Burn</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/reference-frame.html">Reference Frame</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/drawing.html">Drawing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/ui.html">UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/debug.html">Debug</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../lua/api/kfs.html">kFS API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/kfs/kfs.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/kfs/computer.html">Computer</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../../../go.html">Go</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="../ksa.html">KSA API</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="ksa.html">KSA</a></li>
+<li class="toctree-l3 current active"><a aria-current="page" class="current reference internal" href="#">Vehicle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sequence.html">Sequence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parts.html">Parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="resources.html">Resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="comms.html">Comms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="crew.html">Crew</a></li>
+<li class="toctree-l3"><a class="reference internal" href="life-support.html">Life Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="body.html">Body</a></li>
+<li class="toctree-l3"><a class="reference internal" href="flight.html">Flight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="space-weather.html">Space Weather</a></li>
+<li class="toctree-l3"><a class="reference internal" href="orbit.html">Orbit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto-pilot.html">Auto-Pilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="burn.html">Burn</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference-frame.html">Reference Frame</a></li>
+<li class="toctree-l3"><a class="reference internal" href="camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="drawing.html">Drawing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ui.html">UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="debug.html">Debug</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../kfs.html">kFS API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../kfs/kfs.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../kfs/computer.html">Computer</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../rust.html">Rust</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../rust/api/ksa.html">KSA API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/ksa.html">KSA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/vehicle.html">Vehicle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/sequence.html">Sequence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/parts.html">Parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/resources.html">Resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/comms.html">Comms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/crew.html">Crew</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/life-support.html">Life Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/body.html">Body</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/flight.html">Flight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/space-weather.html">Space Weather</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/orbit.html">Orbit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/auto-pilot.html">Auto-Pilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/burn.html">Burn</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/reference-frame.html">Reference Frame</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/drawing.html">Drawing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/ui.html">UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/debug.html">Debug</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../rust/api/kfs.html">kFS API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/kfs/kfs.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/kfs/computer.html">Computer</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../http.html">HTTP</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../http/api/ksa.html">KSA API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/ksa.html">KSA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/vehicle.html">Vehicle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/sequence.html">Sequence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/parts.html">Parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/resources.html">Resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/comms.html">Comms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/crew.html">Crew</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/life-support.html">Life Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/body.html">Body</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/flight.html">Flight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/space-weather.html">Space Weather</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/orbit.html">Orbit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/auto-pilot.html">Auto-Pilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/burn.html">Burn</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/reference-frame.html">Reference Frame</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/drawing.html">Drawing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/ui.html">UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/debug.html">Debug</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../http/api/kfs.html">kFS API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/kfs/kfs.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/kfs/computer.html">Computer</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../grpc.html">gRPC</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../grpc/api/ksa.html">KSA API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/ksa.html">KSA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/vehicle.html">Vehicle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/sequence.html">Sequence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/parts.html">Parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/resources.html">Resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/comms.html">Comms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/crew.html">Crew</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/life-support.html">Life Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/body.html">Body</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/flight.html">Flight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/space-weather.html">Space Weather</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/orbit.html">Orbit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/auto-pilot.html">Auto-Pilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/burn.html">Burn</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/reference-frame.html">Reference Frame</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/drawing.html">Drawing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/ui.html">UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/debug.html">Debug</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../grpc/api/messages.html">Messages</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../grpc/api/kfs.html">kFS API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/kfs/kfs.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/kfs/computer.html">Computer</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../clients.html" class="nav-link">Clients</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../../../go.html" class="nav-link">Go</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../ksa.html" class="nav-link">KSA API</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Vehicle</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="vehicle">
+<h1>Vehicle<a class="headerlink" href="#vehicle" title="Link to this heading">#</a></h1>
+<dl class="go type">
+<dt class="sig sig-object go" id="go-ksa.Vehicle">
+<span class="property"><span class="pre">type</span> </span><span class="sig-name descname"><span class="pre">Vehicle</span></span><a class="headerlink" href="#go-ksa.Vehicle" title="Link to this definition">#</a></dt>
+<dd><p>A vehicle in the current system. Obtained from <a class="reference internal" href="ksa.html#go-ksa.Service.ActiveVehicle" title="ksa.Service.ActiveVehicle"><code class="xref go go-meth docutils literal notranslate"><span class="pre">ActiveVehicle</span></code></a>
+or <a class="reference internal" href="ksa.html#go-ksa.Service.Vehicles" title="ksa.Service.Vehicles"><code class="xref go go-meth docutils literal notranslate"><span class="pre">Vehicles</span></code></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Docking and undocking replace the vehicles involved, so an object for one of them
+throws an exception afterwards.</p>
+</div>
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.Name">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">Name</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(string,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.Name" title="Link to this definition">#</a></dt>
+<dt class="sig sig-object go" id="go-ksa.Vehicle.SetName">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">SetName</span></span><span class="pre">(ctx</span> <span class="pre">context.Context,</span> <span class="pre">value</span> <span class="pre">string)</span> <span class="pre">error</span><a class="headerlink" href="#go-ksa.Vehicle.SetName" title="Link to this definition">#</a></dt>
+<dd><p>The name of the vehicle, which is unique in the system.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Can be read or written</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.Destroy">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">Destroy</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">error</span><a class="headerlink" href="#go-ksa.Vehicle.Destroy" title="Link to this definition">#</a></dt>
+<dd><p>Destroy the vehicle, killing its crew, as abandoning the vehicle does. Returns once
+the vehicle is gone.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>May take more than one game update to complete.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If the vehicle is the active vehicle, the game hands control to a nearby vehicle.</p>
+</div>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.CanRecover">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">CanRecover</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(bool,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.CanRecover" title="Link to this definition">#</a></dt>
+<dd><p>Whether the vehicle can be recovered: at rest on the surface of the home planet.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.Recover">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">Recover</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">error</span><a class="headerlink" href="#go-ksa.Vehicle.Recover" title="Link to this definition">#</a></dt>
+<dd><p>Recover the vehicle, ending its crew’s missions, as the game’s recover button does.
+Returns once the vehicle is gone.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>May take more than one game update to complete.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Throws an exception if the vehicle cannot be recovered, see <a class="reference internal" href="#go-ksa.Vehicle.CanRecover" title="ksa.Vehicle.CanRecover"><code class="xref go go-meth docutils literal notranslate"><span class="pre">CanRecover</span></code></a>.</p>
+</div>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.Situation">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">Situation</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(Situation,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.Situation" title="Link to this definition">#</a></dt>
+<dd><p>The situation of the vehicle.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#go-ksa.Situation" title="ksa.Situation"><code class="xref go go-type docutils literal notranslate"><span class="pre">Situation</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.OnRails">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">OnRails</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(bool,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.OnRails" title="Link to this definition">#</a></dt>
+<dd><p>Whether the game moves the vehicle without simulating the forces on it: along its
+orbit, or held on the surface. True in the freefall, landed, floating and bottomed
+situations.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.IsDebris">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">IsDebris</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(bool,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.IsDebris" title="Link to this definition">#</a></dt>
+<dd><p>Whether the vehicle is debris, such as a spent stage.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.HasLaunched">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">HasLaunched</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(bool,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.HasLaunched" title="Link to this definition">#</a></dt>
+<dd><p>Whether the vehicle has launched.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.LaunchTime">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">LaunchTime</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(float64,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.LaunchTime" title="Link to this definition">#</a></dt>
+<dd><p>The universal time the vehicle was created, in seconds.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">float64</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.Mass">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">Mass</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(float32,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.Mass" title="Link to this definition">#</a></dt>
+<dd><p>The total mass of the vehicle, including propellant, in kilograms.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">float32</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.DryMass">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">DryMass</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(float32,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.DryMass" title="Link to this definition">#</a></dt>
+<dd><p>The mass of the vehicle’s parts, without propellant or supplies, in kilograms.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">float32</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.PropellantMass">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">PropellantMass</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(float32,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.PropellantMass" title="Link to this definition">#</a></dt>
+<dd><p>The mass of the propellant in the vehicle, in kilograms.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">float32</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.Thrust">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">Thrust</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(float32,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.Thrust" title="Link to this definition">#</a></dt>
+<dd><p>The thrust of the engines at their current throttle and the current atmospheric
+pressure, in Newtons.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">float32</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.AvailableThrust">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">AvailableThrust</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(float32,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.AvailableThrust" title="Link to this definition">#</a></dt>
+<dd><p>The thrust of the active engines that have propellant, at full throttle and the
+current atmospheric pressure, in Newtons.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">float32</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.SpecificImpulse">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">SpecificImpulse</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(float32,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.SpecificImpulse" title="Link to this definition">#</a></dt>
+<dd><p>The combined specific impulse of the active engines that have propellant, at the
+current atmospheric pressure, in seconds. Zero when no engine is active.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">float32</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.MomentOfInertia">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">MomentOfInertia</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">([3]float64,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.MomentOfInertia" title="Link to this definition">#</a></dt>
+<dd><p>The vehicle’s moments of inertia about the axes of <a class="reference internal" href="#go-ksa.Vehicle.ReferenceFrame" title="ksa.Vehicle.ReferenceFrame"><code class="xref go go-meth docutils literal notranslate"><span class="pre">ReferenceFrame</span></code></a>
+through its center of mass, in <span class="math notranslate nohighlight">\(\mathrm{kg \cdot m^{2}}\)</span>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">[3]float64</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.InertiaTensor">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">InertiaTensor</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">([][3]float64,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.InertiaTensor" title="Link to this definition">#</a></dt>
+<dd><p>The vehicle’s inertia tensor about its center of mass, along the axes of
+<a class="reference internal" href="#go-ksa.Vehicle.ReferenceFrame" title="ksa.Vehicle.ReferenceFrame"><code class="xref go go-meth docutils literal notranslate"><span class="pre">ReferenceFrame</span></code></a>, in <span class="math notranslate nohighlight">\(\mathrm{kg \cdot m^{2}}\)</span>, as its three rows.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">[][3]float64</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.AvailableRCSTorque">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">AvailableRCSTorque</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">([3]float64,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.AvailableRCSTorque" title="Link to this definition">#</a></dt>
+<dd><p>The torque the vehicle’s RCS thrusters can give about each axis of its control
+frame, in <span class="math notranslate nohighlight">\(\mathrm{N \cdot m}\)</span>. Each is the smaller of the torques in the two
+directions about the axis.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">[3]float64</span></code></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The control frame has the axes of <a class="reference internal" href="#go-ksa.Vehicle.ReferenceFrame" title="ksa.Vehicle.ReferenceFrame"><code class="xref go go-meth docutils literal notranslate"><span class="pre">ReferenceFrame</span></code></a>, unless the flight
+computer steers along the thrust. The thrusters give this torque while
+<a class="reference internal" href="control.html#go-ksa.Control.RCS" title="ksa.Control.RCS"><code class="xref go go-meth docutils literal notranslate"><span class="pre">RCS</span></code></a> is on.</p>
+</div>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.Acceleration">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">Acceleration</span></span><span class="pre">(ctx</span> <span class="pre">context.Context,</span> <span class="pre">referenceFrame</span> <span class="pre">ReferenceFrame)</span> <span class="pre">([3]float64,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.Acceleration" title="Link to this definition">#</a></dt>
+<dd><p>The vehicle’s acceleration from the forces on it other than gravity, in
+<span class="math notranslate nohighlight">\(\mathrm{m/s^{2}}\)</span>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>referenceFrame</strong> – The reference frame of the acceleration.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">[3]float64</span></code></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The game measures it over the last physics step. Its length divided by standard
+gravity is <a class="reference internal" href="flight.html#go-ksa.Flight.GForce" title="ksa.Flight.GForce"><code class="xref go go-meth docutils literal notranslate"><span class="pre">GForce</span></code></a>.</p>
+</div>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.AngularAcceleration">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">AngularAcceleration</span></span><span class="pre">(ctx</span> <span class="pre">context.Context,</span> <span class="pre">referenceFrame</span> <span class="pre">ReferenceFrame)</span> <span class="pre">([3]float64,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.AngularAcceleration" title="Link to this definition">#</a></dt>
+<dd><p>The vehicle’s angular acceleration, in <span class="math notranslate nohighlight">\(\mathrm{rad/s^{2}}\)</span>. The vector points
+along the axis of rotation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>referenceFrame</strong> – The reference frame of the angular acceleration.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">[3]float64</span></code></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The game measures it over the last physics step.</p>
+</div>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.PeakGLoad">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">PeakGLoad</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(float32,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.PeakGLoad" title="Link to this definition">#</a></dt>
+<dd><p>The highest smoothed g-load on the vehicle during the last physics step, as a
+multiple of standard gravity. Zero while the vehicle is <a class="reference internal" href="#go-ksa.Vehicle.OnRails" title="ksa.Vehicle.OnRails"><code class="xref go go-meth docutils literal notranslate"><span class="pre">OnRails</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">float32</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.MaxGLoad">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">MaxGLoad</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(float32,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.MaxGLoad" title="Link to this definition">#</a></dt>
+<dd><p>The g-load the vehicle can take before it breaks up, as a multiple of standard
+gravity. Zero while the vehicle is <a class="reference internal" href="#go-ksa.Vehicle.OnRails" title="ksa.Vehicle.OnRails"><code class="xref go go-meth docutils literal notranslate"><span class="pre">OnRails</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">float32</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.PeakDynamicPressure">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">PeakDynamicPressure</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(float32,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.PeakDynamicPressure" title="Link to this definition">#</a></dt>
+<dd><p>The highest dynamic pressure on the vehicle during the last physics step, in
+pascals. In the sea, this is the dynamic pressure of the water. Zero while the
+vehicle is <a class="reference internal" href="#go-ksa.Vehicle.OnRails" title="ksa.Vehicle.OnRails"><code class="xref go go-meth docutils literal notranslate"><span class="pre">OnRails</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">float32</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.MaxDynamicPressure">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">MaxDynamicPressure</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(float32,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.MaxDynamicPressure" title="Link to this definition">#</a></dt>
+<dd><p>The dynamic pressure the vehicle can take before it breaks up, in pascals. Zero
+while the vehicle is <a class="reference internal" href="#go-ksa.Vehicle.OnRails" title="ksa.Vehicle.OnRails"><code class="xref go go-meth docutils literal notranslate"><span class="pre">OnRails</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">float32</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.Parts">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">Parts</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">([]Part,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.Parts" title="Link to this definition">#</a></dt>
+<dd><p>The vehicle’s parts.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">[]Part</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.RootPart">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">RootPart</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(Part,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.RootPart" title="Link to this definition">#</a></dt>
+<dd><p>The vehicle’s root part, which the other parts are attached to.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="parts.html#go-ksa.Part" title="ksa.Part"><code class="xref go go-type docutils literal notranslate"><span class="pre">Part</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.PartsWithName">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">PartsWithName</span></span><span class="pre">(ctx</span> <span class="pre">context.Context,</span> <span class="pre">name</span> <span class="pre">string)</span> <span class="pre">([]Part,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.PartsWithName" title="Link to this definition">#</a></dt>
+<dd><p>The vehicle’s parts with the given template id. See <a class="reference internal" href="parts.html#go-ksa.Part.Name" title="ksa.Part.Name"><code class="xref go go-meth docutils literal notranslate"><span class="pre">Name</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>name</strong> – The template id.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">[]Part</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.Seats">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">Seats</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">([]Seat,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.Seats" title="Link to this definition">#</a></dt>
+<dd><p>The vehicle’s crew seats.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">[]Seat</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.Crew">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">Crew</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">([]Kitten,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.Crew" title="Link to this definition">#</a></dt>
+<dd><p>The kittens in the vehicle’s seats.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">[]Kitten</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.CrewCapacity">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">CrewCapacity</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(int32,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.CrewCapacity" title="Link to this definition">#</a></dt>
+<dd><p>The number of crew seats in the vehicle.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">int32</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.Controllable">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">Controllable</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(bool,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.Controllable" title="Link to this definition">#</a></dt>
+<dd><p>Whether the player can fly the vehicle. A vehicle needs a control module, and a
+crewed vehicle with every kitten incapacitated also needs a probe core.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A probe also needs a signal while the game requires one. A client controls a vehicle
+without signal until it disconnects. See <a class="reference internal" href="#go-ksa.Vehicle.ControlState" title="ksa.Vehicle.ControlState"><code class="xref go go-meth docutils literal notranslate"><span class="pre">ControlState</span></code></a>.</p>
+</div>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.HasControlModule">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">HasControlModule</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(bool,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.HasControlModule" title="Link to this definition">#</a></dt>
+<dd><p>Whether the vehicle has a control module, such as a capsule or a probe core.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.ControlState">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">ControlState</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(ControlState,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.ControlState" title="Link to this definition">#</a></dt>
+<dd><p>Whether the vehicle can be flown, or why not.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#go-ksa.ControlState" title="ksa.ControlState"><code class="xref go go-type docutils literal notranslate"><span class="pre">ControlState</span></code></a></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This is the reason the game gives when the vehicle does not respond to its controls.</p>
+</div>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.ControlAuthority">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">ControlAuthority</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(ControlAuthority,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.ControlAuthority" title="Link to this definition">#</a></dt>
+<dd><p>How much of the vehicle the player controls.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#go-ksa.ControlAuthority" title="ksa.ControlAuthority"><code class="xref go go-type docutils literal notranslate"><span class="pre">ControlAuthority</span></code></a></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A probe without signal loses control while <a class="reference internal" href="ksa.html#go-ksa.Service.SignalRequired" title="ksa.Service.SignalRequired"><code class="xref go go-meth docutils literal notranslate"><span class="pre">SignalRequired</span></code></a> is true,
+down to <a class="reference internal" href="ksa.html#go-ksa.Service.SignalLossControl" title="ksa.Service.SignalLossControl"><code class="xref go go-meth docutils literal notranslate"><span class="pre">SignalLossControl</span></code></a>. Clients control a vehicle whatever its
+authority.</p>
+</div>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.Comms">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">Comms</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(Comms,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.Comms" title="Link to this definition">#</a></dt>
+<dd><p>The vehicle’s signal to a ground station.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="comms.html#go-ksa.Comms" title="ksa.Comms"><code class="xref go go-type docutils literal notranslate"><span class="pre">Comms</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.CrewEvents">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">CrewEvents</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">([]CrewEvent,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.CrewEvents" title="Link to this definition">#</a></dt>
+<dd><p>The most urgent coming event of each kitten in the vehicle, most urgent first.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">[]CrewEvent</span></code></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The order is the game’s crew clock’s: events within a day come first, the worst
+first. Empty while <a class="reference internal" href="ksa.html#go-ksa.Service.LifeSupportEnabled" title="ksa.Service.LifeSupportEnabled"><code class="xref go go-meth docutils literal notranslate"><span class="pre">LifeSupportEnabled</span></code></a> and
+<a class="reference internal" href="ksa.html#go-ksa.Service.RadiationEnabled" title="ksa.Service.RadiationEnabled"><code class="xref go go-meth docutils literal notranslate"><span class="pre">RadiationEnabled</span></code></a> are both false.</p>
+</div>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.NextCrewEvent">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">NextCrewEvent</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(CrewEvent,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.NextCrewEvent" title="Link to this definition">#</a></dt>
+<dd><p>The most urgent of <a class="reference internal" href="#go-ksa.Vehicle.CrewEvents" title="ksa.Vehicle.CrewEvents"><code class="xref go go-meth docutils literal notranslate"><span class="pre">CrewEvents</span></code></a>, or <code class="docutils literal notranslate"><span class="pre">nil</span></code> if there is none.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="crew.html#go-ksa.CrewEvent" title="ksa.CrewEvent"><code class="xref go go-type docutils literal notranslate"><span class="pre">CrewEvent</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.LifeSupport">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">LifeSupport</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(LifeSupport,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.LifeSupport" title="Link to this definition">#</a></dt>
+<dd><p>How long the supplies of the vehicle’s worst habitat zone last its crew, or
+<code class="docutils literal notranslate"><span class="pre">nil</span></code> if the vehicle has no habitats.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="life-support.html#go-ksa.LifeSupport" title="ksa.LifeSupport"><code class="xref go go-type docutils literal notranslate"><span class="pre">LifeSupport</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.Mission">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">Mission</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(Mission,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.Mission" title="Link to this definition">#</a></dt>
+<dd><p>The mission planned for the vehicle, or <code class="docutils literal notranslate"><span class="pre">nil</span></code> if it has none.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="life-support.html#go-ksa.Mission" title="ksa.Mission"><code class="xref go go-type docutils literal notranslate"><span class="pre">Mission</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.HabitatZones">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">HabitatZones</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">([]HabitatZone,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.HabitatZones" title="Link to this definition">#</a></dt>
+<dd><p>The vehicle’s habitat zones.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">[]HabitatZone</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.Habitats">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">Habitats</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">([]Habitat,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.Habitats" title="Link to this definition">#</a></dt>
+<dd><p>The vehicle’s habitats.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">[]Habitat</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.Engines">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">Engines</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">([]Engine,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.Engines" title="Link to this definition">#</a></dt>
+<dd><p>The vehicle’s engines.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">[]Engine</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.RCS">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">RCS</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">([]RCS,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.RCS" title="Link to this definition">#</a></dt>
+<dd><p>The vehicle’s RCS thrusters.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">[]RCS</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.Decouplers">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">Decouplers</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">([]Decoupler,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.Decouplers" title="Link to this definition">#</a></dt>
+<dd><p>The vehicle’s decouplers.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">[]Decoupler</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.Parachutes">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">Parachutes</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">([]Parachute,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.Parachutes" title="Link to this definition">#</a></dt>
+<dd><p>The vehicle’s parachutes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">[]Parachute</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.Tanks">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">Tanks</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">([]Tank,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.Tanks" title="Link to this definition">#</a></dt>
+<dd><p>The vehicle’s propellant tanks.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">[]Tank</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.Batteries">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">Batteries</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">([]Battery,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.Batteries" title="Link to this definition">#</a></dt>
+<dd><p>The vehicle’s batteries.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">[]Battery</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.SolarPanels">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">SolarPanels</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">([]SolarPanel,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.SolarPanels" title="Link to this definition">#</a></dt>
+<dd><p>The vehicle’s solar panels.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">[]SolarPanel</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.Generators">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">Generators</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">([]Generator,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.Generators" title="Link to this definition">#</a></dt>
+<dd><p>The vehicle’s generators.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">[]Generator</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.Antennas">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">Antennas</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">([]Antenna,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.Antennas" title="Link to this definition">#</a></dt>
+<dd><p>The vehicle’s antennas.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">[]Antenna</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.PowerConsumers">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">PowerConsumers</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">([]PowerConsumer,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.PowerConsumers" title="Link to this definition">#</a></dt>
+<dd><p>The vehicle’s power consumers.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">[]PowerConsumer</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.Avionics">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">Avionics</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">([]Avionics,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.Avionics" title="Link to this definition">#</a></dt>
+<dd><p>The avionics of the vehicle’s probe cores.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">[]Avionics</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.StoredEnergy">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">StoredEnergy</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(float32,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.StoredEnergy" title="Link to this definition">#</a></dt>
+<dd><p>The energy stored in the vehicle’s batteries, in joules.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">float32</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.EnergyCapacity">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">EnergyCapacity</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(float32,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.EnergyCapacity" title="Link to this definition">#</a></dt>
+<dd><p>The energy the vehicle’s batteries can store, in joules.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">float32</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.NetPower">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">NetPower</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(float32,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.NetPower" title="Link to this definition">#</a></dt>
+<dd><p>The power produced by the vehicle’s solar panels and generators, less the power its
+parts use, in watts.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">float32</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.Lights">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">Lights</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">([]Light,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.Lights" title="Link to this definition">#</a></dt>
+<dd><p>The vehicle’s lights.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">[]Light</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.Deployables">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">Deployables</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">([]Deployable,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.Deployables" title="Link to this definition">#</a></dt>
+<dd><p>The vehicle’s deployable sections.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">[]Deployable</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.MagneticScoops">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">MagneticScoops</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">([]MagneticScoop,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.MagneticScoops" title="Link to this definition">#</a></dt>
+<dd><p>The vehicle’s magnetic scoops.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">[]MagneticScoop</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.FuelLinks">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">FuelLinks</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">([]FuelLink,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.FuelLinks" title="Link to this definition">#</a></dt>
+<dd><p>The vehicle’s fuel links.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">[]FuelLink</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.ResourceTransfer">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">ResourceTransfer</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(ResourceTransfer,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.ResourceTransfer" title="Link to this definition">#</a></dt>
+<dd><p>The transfer of propellant between the vehicle’s tanks, or of charge between its
+batteries.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="resources.html#go-ksa.ResourceTransfer" title="ksa.ResourceTransfer"><code class="xref go go-type docutils literal notranslate"><span class="pre">ResourceTransfer</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.Destinations">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">Destinations</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">([]Destination,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.Destinations" title="Link to this definition">#</a></dt>
+<dd><p>The destinations the vehicle is at, the most specific first.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">[]Destination</span></code></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The game checks a vehicle’s destinations every few seconds.</p>
+</div>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.Firsts">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">Firsts</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">([]Destination,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.Firsts" title="Link to this definition">#</a></dt>
+<dd><p>The destinations the vehicle visited first, the latest first.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">[]Destination</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.DockingPorts">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">DockingPorts</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">([]DockingPort,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.DockingPorts" title="Link to this definition">#</a></dt>
+<dd><p>The vehicle’s docking ports.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">[]DockingPort</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.Resources">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">Resources</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">([]Resource,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.Resources" title="Link to this definition">#</a></dt>
+<dd><p>The resources the vehicle holds, one for each substance, totaled over its parts.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">[]Resource</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.DeltaV">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">DeltaV</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(float32,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.DeltaV" title="Link to this definition">#</a></dt>
+<dd><p>The change in velocity of all the vehicle’s sequences, in meters per second.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">float32</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.Sequences">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">Sequences</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">([]Sequence,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.Sequences" title="Link to this definition">#</a></dt>
+<dd><p>The vehicle’s sequences, in activation order.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">[]Sequence</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.TargetVehicle">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">TargetVehicle</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(Vehicle,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.TargetVehicle" title="Link to this definition">#</a></dt>
+<dt class="sig sig-object go" id="go-ksa.Vehicle.SetTargetVehicle">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">SetTargetVehicle</span></span><span class="pre">(ctx</span> <span class="pre">context.Context,</span> <span class="pre">value</span> <span class="pre">Vehicle)</span> <span class="pre">error</span><a class="headerlink" href="#go-ksa.Vehicle.SetTargetVehicle" title="Link to this definition">#</a></dt>
+<dd><p>The vehicle targeted by this vehicle, or <code class="docutils literal notranslate"><span class="pre">nil</span></code>. Setting it replaces the
+target, and <code class="docutils literal notranslate"><span class="pre">nil</span></code> clears it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Can be read or written</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#go-ksa.Vehicle" title="ksa.Vehicle"><code class="xref go go-type docutils literal notranslate"><span class="pre">Vehicle</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.TargetBody">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">TargetBody</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(Body,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.TargetBody" title="Link to this definition">#</a></dt>
+<dt class="sig sig-object go" id="go-ksa.Vehicle.SetTargetBody">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">SetTargetBody</span></span><span class="pre">(ctx</span> <span class="pre">context.Context,</span> <span class="pre">value</span> <span class="pre">Body)</span> <span class="pre">error</span><a class="headerlink" href="#go-ksa.Vehicle.SetTargetBody" title="Link to this definition">#</a></dt>
+<dd><p>The body targeted by this vehicle, or <code class="docutils literal notranslate"><span class="pre">nil</span></code>. Setting it replaces the target,
+and <code class="docutils literal notranslate"><span class="pre">nil</span></code> clears it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Can be read or written</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="body.html#go-ksa.Body" title="ksa.Body"><code class="xref go go-type docutils literal notranslate"><span class="pre">Body</span></code></a></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Setting a body that orbits nothing, such as the star, throws an exception.</p>
+</div>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.TargetPart">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">TargetPart</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(Part,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.TargetPart" title="Link to this definition">#</a></dt>
+<dt class="sig sig-object go" id="go-ksa.Vehicle.SetTargetPart">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">SetTargetPart</span></span><span class="pre">(ctx</span> <span class="pre">context.Context,</span> <span class="pre">value</span> <span class="pre">Part)</span> <span class="pre">error</span><a class="headerlink" href="#go-ksa.Vehicle.SetTargetPart" title="Link to this definition">#</a></dt>
+<dd><p>The part targeted by this vehicle, on the vehicle in <a class="reference internal" href="#go-ksa.Vehicle.TargetVehicle" title="ksa.Vehicle.TargetVehicle"><code class="xref go go-meth docutils literal notranslate"><span class="pre">TargetVehicle</span></code></a>,
+or <code class="docutils literal notranslate"><span class="pre">nil</span></code>. Setting it targets the part and its vehicle, and <code class="docutils literal notranslate"><span class="pre">nil</span></code> clears
+the target.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Can be read or written</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="parts.html#go-ksa.Part" title="ksa.Part"><code class="xref go go-type docutils literal notranslate"><span class="pre">Part</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.Burns">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">Burns</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">([]Burn,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.Burns" title="Link to this definition">#</a></dt>
+<dd><p>The vehicle’s planned burns, in time order.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">[]Burn</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.AddBurn">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">AddBurn</span></span><span class="pre">(ctx</span> <span class="pre">context.Context,</span> <span class="pre">ut</span> <span class="pre">float64,</span> <span class="pre">opts</span> <span class="pre">...VehicleAddBurnOption)</span> <span class="pre">(Burn,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.AddBurn" title="Link to this definition">#</a></dt>
+<dd><p>Plan a burn, and add it to the vehicle’s burn plan.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ut</strong> – Universal time of the burn, in seconds.</p></li>
+<li><p><strong>prograde</strong> – Change in velocity in the prograde direction, in meters per second. Pass it with <code class="docutils literal notranslate"><span class="pre">WithPrograde</span></code>. Defaults to <code class="docutils literal notranslate"><span class="pre">0.0</span></code>.</p></li>
+<li><p><strong>normal</strong> – Change in velocity along the orbit normal, in meters per second. Pass it with <code class="docutils literal notranslate"><span class="pre">WithNormal</span></code>. Defaults to <code class="docutils literal notranslate"><span class="pre">0.0</span></code>.</p></li>
+<li><p><strong>radial</strong> – Change in velocity radially outward, in meters per second. Pass it with <code class="docutils literal notranslate"><span class="pre">WithRadial</span></code>. Defaults to <code class="docutils literal notranslate"><span class="pre">0.0</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The burn.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="burn.html#go-ksa.Burn" title="ksa.Burn"><code class="xref go go-type docutils literal notranslate"><span class="pre">Burn</span></code></a></p>
+</dd>
+<dt class="field-even">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-even"><p>May take more than one game update to complete.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Returns once the flight computer has timed the burn, if it is the next one. Throws
+an exception if the time is in the past, or beyond the vehicle’s predicted
+trajectory.</p>
+</div>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.Orbit">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">Orbit</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(Orbit,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.Orbit" title="Link to this definition">#</a></dt>
+<dd><p>The current orbit of the vehicle.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="orbit.html#go-ksa.Orbit" title="ksa.Orbit"><code class="xref go go-type docutils literal notranslate"><span class="pre">Orbit</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.Flight">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">Flight</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(Flight,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.Flight" title="Link to this definition">#</a></dt>
+<dd><p>Flight telemetry for the vehicle, relative to the surface of the body it orbits.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="flight.html#go-ksa.Flight" title="ksa.Flight"><code class="xref go go-type docutils literal notranslate"><span class="pre">Flight</span></code></a></p>
+</dd>
+<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Flight</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.Control">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">Control</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(Control,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.Control" title="Link to this definition">#</a></dt>
+<dd><p>The controls of the vehicle.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="control.html#go-ksa.Control" title="ksa.Control"><code class="xref go go-type docutils literal notranslate"><span class="pre">Control</span></code></a></p>
+</dd>
+<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Flight</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.AutoPilot">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">AutoPilot</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(AutoPilot,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.AutoPilot" title="Link to this definition">#</a></dt>
+<dd><p>The auto-pilot of the vehicle.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="auto-pilot.html#go-ksa.AutoPilot" title="ksa.AutoPilot"><code class="xref go go-type docutils literal notranslate"><span class="pre">AutoPilot</span></code></a></p>
+</dd>
+<dt class="field-odd">Game Scenes<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Flight</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.ReferenceFrame">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">ReferenceFrame</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(ReferenceFrame,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.ReferenceFrame" title="Link to this definition">#</a></dt>
+<dd><p>The reference frame fixed to the vehicle, with its origin at the vehicle’s position.
+The x axis points forward, the y axis to the right and the z axis down, relative to
+the vehicle’s control point.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="reference-frame.html#go-ksa.ReferenceFrame" title="ksa.ReferenceFrame"><code class="xref go go-type docutils literal notranslate"><span class="pre">ReferenceFrame</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.SurfaceReferenceFrame">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">SurfaceReferenceFrame</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(ReferenceFrame,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.SurfaceReferenceFrame" title="Link to this definition">#</a></dt>
+<dd><p>The reference frame with its origin at the vehicle’s position, and axes aligned with
+the surface below it. The x axis points east, the y axis north and the z axis up.
+The frame rotates with the body.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="reference-frame.html#go-ksa.ReferenceFrame" title="ksa.ReferenceFrame"><code class="xref go go-type docutils literal notranslate"><span class="pre">ReferenceFrame</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.OrbitalReferenceFrame">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">OrbitalReferenceFrame</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(ReferenceFrame,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.OrbitalReferenceFrame" title="Link to this definition">#</a></dt>
+<dd><p>The reference frame with its origin at the vehicle’s position, and axes aligned with
+its orbit. The x axis points prograde, the y axis along the orbit normal and the z
+axis radially outward, perpendicular to the x axis.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="reference-frame.html#go-ksa.ReferenceFrame" title="ksa.ReferenceFrame"><code class="xref go go-type docutils literal notranslate"><span class="pre">ReferenceFrame</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.Position">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">Position</span></span><span class="pre">(ctx</span> <span class="pre">context.Context,</span> <span class="pre">referenceFrame</span> <span class="pre">ReferenceFrame)</span> <span class="pre">([3]float64,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.Position" title="Link to this definition">#</a></dt>
+<dd><p>The position of the vehicle, in meters.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>referenceFrame</strong> – The reference frame of the position.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">[3]float64</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.Velocity">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">Velocity</span></span><span class="pre">(ctx</span> <span class="pre">context.Context,</span> <span class="pre">referenceFrame</span> <span class="pre">ReferenceFrame)</span> <span class="pre">([3]float64,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.Velocity" title="Link to this definition">#</a></dt>
+<dd><p>The velocity of the vehicle, in meters per second.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>referenceFrame</strong> – The reference frame of the velocity.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">[3]float64</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.Direction">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">Direction</span></span><span class="pre">(ctx</span> <span class="pre">context.Context,</span> <span class="pre">referenceFrame</span> <span class="pre">ReferenceFrame)</span> <span class="pre">([3]float64,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.Direction" title="Link to this definition">#</a></dt>
+<dd><p>The unit vector in which the vehicle points, the x axis of
+<a class="reference internal" href="#go-ksa.Vehicle.ReferenceFrame" title="ksa.Vehicle.ReferenceFrame"><code class="xref go go-meth docutils literal notranslate"><span class="pre">ReferenceFrame</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>referenceFrame</strong> – The reference frame of the direction.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">[3]float64</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.Rotation">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">Rotation</span></span><span class="pre">(ctx</span> <span class="pre">context.Context,</span> <span class="pre">referenceFrame</span> <span class="pre">ReferenceFrame)</span> <span class="pre">([4]float64,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.Rotation" title="Link to this definition">#</a></dt>
+<dd><p>The rotation of <a class="reference internal" href="#go-ksa.Vehicle.ReferenceFrame" title="ksa.Vehicle.ReferenceFrame"><code class="xref go go-meth docutils literal notranslate"><span class="pre">ReferenceFrame</span></code></a> relative to the given frame.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>referenceFrame</strong> – The reference frame of the rotation.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">[4]float64</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Vehicle.AngularVelocity">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Vehicle.</span></span><span class="sig-name descname"><span class="pre">AngularVelocity</span></span><span class="pre">(ctx</span> <span class="pre">context.Context,</span> <span class="pre">referenceFrame</span> <span class="pre">ReferenceFrame)</span> <span class="pre">([3]float64,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Vehicle.AngularVelocity" title="Link to this definition">#</a></dt>
+<dd><p>The angular velocity of the vehicle, in radians per second. The vector points along
+the axis of rotation, and its length is the rate of rotation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>referenceFrame</strong> – The reference frame of the angular velocity.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">[3]float64</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="go type">
+<dt class="sig sig-object go" id="go-ksa.Situation">
+<span class="property"><span class="pre">type</span> </span><span class="sig-name descname"><span class="pre">Situation</span></span><span class="w"> </span><span class="pre">int32</span><a class="headerlink" href="#go-ksa.Situation" title="Link to this definition">#</a></dt>
+<dd><p>The situation of a vehicle: its contact with the surface, and whether the game is
+simulating it with physics or propagating it along its orbit.
+See <a class="reference internal" href="#go-ksa.Vehicle.Situation" title="ksa.Vehicle.Situation"><code class="xref go go-meth docutils literal notranslate"><span class="pre">Situation</span></code></a>.</p>
+</dd></dl>
+
+<dl class="go const">
+<dt class="sig sig-object go" id="go-ksa.SituationManeuvering">
+<span class="property"><span class="pre">const</span> </span><span class="sig-name descname"><span class="pre">SituationManeuvering</span></span><a class="headerlink" href="#go-ksa.SituationManeuvering" title="Link to this definition">#</a></dt>
+<dd><p>No surface contact, simulated with physics.</p>
+</dd></dl>
+
+<dl class="go const">
+<dt class="sig sig-object go" id="go-ksa.SituationFreefall">
+<span class="property"><span class="pre">const</span> </span><span class="sig-name descname"><span class="pre">SituationFreefall</span></span><a class="headerlink" href="#go-ksa.SituationFreefall" title="Link to this definition">#</a></dt>
+<dd><p>No surface contact, on rails.</p>
+</dd></dl>
+
+<dl class="go const">
+<dt class="sig sig-object go" id="go-ksa.SituationRolling">
+<span class="property"><span class="pre">const</span> </span><span class="sig-name descname"><span class="pre">SituationRolling</span></span><a class="headerlink" href="#go-ksa.SituationRolling" title="Link to this definition">#</a></dt>
+<dd><p>On terrain, simulated with physics.</p>
+</dd></dl>
+
+<dl class="go const">
+<dt class="sig sig-object go" id="go-ksa.SituationLanded">
+<span class="property"><span class="pre">const</span> </span><span class="sig-name descname"><span class="pre">SituationLanded</span></span><a class="headerlink" href="#go-ksa.SituationLanded" title="Link to this definition">#</a></dt>
+<dd><p>At rest on terrain.</p>
+</dd></dl>
+
+<dl class="go const">
+<dt class="sig sig-object go" id="go-ksa.SituationSailing">
+<span class="property"><span class="pre">const</span> </span><span class="sig-name descname"><span class="pre">SituationSailing</span></span><a class="headerlink" href="#go-ksa.SituationSailing" title="Link to this definition">#</a></dt>
+<dd><p>In the ocean, simulated with physics.</p>
+</dd></dl>
+
+<dl class="go const">
+<dt class="sig sig-object go" id="go-ksa.SituationFloating">
+<span class="property"><span class="pre">const</span> </span><span class="sig-name descname"><span class="pre">SituationFloating</span></span><a class="headerlink" href="#go-ksa.SituationFloating" title="Link to this definition">#</a></dt>
+<dd><p>At rest in the ocean.</p>
+</dd></dl>
+
+<dl class="go const">
+<dt class="sig sig-object go" id="go-ksa.SituationDragging">
+<span class="property"><span class="pre">const</span> </span><span class="sig-name descname"><span class="pre">SituationDragging</span></span><a class="headerlink" href="#go-ksa.SituationDragging" title="Link to this definition">#</a></dt>
+<dd><p>On terrain and in the ocean, simulated with physics.</p>
+</dd></dl>
+
+<dl class="go const">
+<dt class="sig sig-object go" id="go-ksa.SituationBottomed">
+<span class="property"><span class="pre">const</span> </span><span class="sig-name descname"><span class="pre">SituationBottomed</span></span><a class="headerlink" href="#go-ksa.SituationBottomed" title="Link to this definition">#</a></dt>
+<dd><p>At rest on terrain and in the ocean.</p>
+</dd></dl>
+
+<dl class="go type">
+<dt class="sig sig-object go" id="go-ksa.ControlState">
+<span class="property"><span class="pre">type</span> </span><span class="sig-name descname"><span class="pre">ControlState</span></span><span class="w"> </span><span class="pre">int32</span><a class="headerlink" href="#go-ksa.ControlState" title="Link to this definition">#</a></dt>
+<dd><p>Whether a vehicle can be flown, or why not. See <a class="reference internal" href="#go-ksa.Vehicle.ControlState" title="ksa.Vehicle.ControlState"><code class="xref go go-meth docutils literal notranslate"><span class="pre">ControlState</span></code></a>.</p>
+</dd></dl>
+
+<dl class="go const">
+<dt class="sig sig-object go" id="go-ksa.ControlStateControllable">
+<span class="property"><span class="pre">const</span> </span><span class="sig-name descname"><span class="pre">ControlStateControllable</span></span><a class="headerlink" href="#go-ksa.ControlStateControllable" title="Link to this definition">#</a></dt>
+<dd><p>The vehicle can be flown.</p>
+</dd></dl>
+
+<dl class="go const">
+<dt class="sig sig-object go" id="go-ksa.ControlStateNoControlModule">
+<span class="property"><span class="pre">const</span> </span><span class="sig-name descname"><span class="pre">ControlStateNoControlModule</span></span><a class="headerlink" href="#go-ksa.ControlStateNoControlModule" title="Link to this definition">#</a></dt>
+<dd><p>The vehicle has no control module, such as a capsule or a probe core.</p>
+</dd></dl>
+
+<dl class="go const">
+<dt class="sig sig-object go" id="go-ksa.ControlStateNoCrew">
+<span class="property"><span class="pre">const</span> </span><span class="sig-name descname"><span class="pre">ControlStateNoCrew</span></span><a class="headerlink" href="#go-ksa.ControlStateNoCrew" title="Link to this definition">#</a></dt>
+<dd><p>The capsules have no crew, and no probe core is on.</p>
+</dd></dl>
+
+<dl class="go const">
+<dt class="sig sig-object go" id="go-ksa.ControlStateCrewIncapacitated">
+<span class="property"><span class="pre">const</span> </span><span class="sig-name descname"><span class="pre">ControlStateCrewIncapacitated</span></span><a class="headerlink" href="#go-ksa.ControlStateCrewIncapacitated" title="Link to this definition">#</a></dt>
+<dd><p>Every kitten in the capsules is incapacitated, and no probe core is on.</p>
+</dd></dl>
+
+<dl class="go const">
+<dt class="sig sig-object go" id="go-ksa.ControlStateProbeCoreUnpowered">
+<span class="property"><span class="pre">const</span> </span><span class="sig-name descname"><span class="pre">ControlStateProbeCoreUnpowered</span></span><a class="headerlink" href="#go-ksa.ControlStateProbeCoreUnpowered" title="Link to this definition">#</a></dt>
+<dd><p>The probe core has no power.</p>
+</dd></dl>
+
+<dl class="go const">
+<dt class="sig sig-object go" id="go-ksa.ControlStateProbeCoreOff">
+<span class="property"><span class="pre">const</span> </span><span class="sig-name descname"><span class="pre">ControlStateProbeCoreOff</span></span><a class="headerlink" href="#go-ksa.ControlStateProbeCoreOff" title="Link to this definition">#</a></dt>
+<dd><p>The probe core is switched off.</p>
+</dd></dl>
+
+<dl class="go const">
+<dt class="sig sig-object go" id="go-ksa.ControlStateProbeCoreFailed">
+<span class="property"><span class="pre">const</span> </span><span class="sig-name descname"><span class="pre">ControlStateProbeCoreFailed</span></span><a class="headerlink" href="#go-ksa.ControlStateProbeCoreFailed" title="Link to this definition">#</a></dt>
+<dd><p>The probe core has failed from its radiation dose.</p>
+</dd></dl>
+
+<dl class="go const">
+<dt class="sig sig-object go" id="go-ksa.ControlStateProbeCoreStormStandby">
+<span class="property"><span class="pre">const</span> </span><span class="sig-name descname"><span class="pre">ControlStateProbeCoreStormStandby</span></span><a class="headerlink" href="#go-ksa.ControlStateProbeCoreStormStandby" title="Link to this definition">#</a></dt>
+<dd><p>The probe core is on standby for a radiation storm.</p>
+</dd></dl>
+
+<dl class="go const">
+<dt class="sig sig-object go" id="go-ksa.ControlStateProbeCoreRebooting">
+<span class="property"><span class="pre">const</span> </span><span class="sig-name descname"><span class="pre">ControlStateProbeCoreRebooting</span></span><a class="headerlink" href="#go-ksa.ControlStateProbeCoreRebooting" title="Link to this definition">#</a></dt>
+<dd><p>The probe core is rebooting after a radiation upset.</p>
+</dd></dl>
+
+<dl class="go const">
+<dt class="sig sig-object go" id="go-ksa.ControlStateNoSignal">
+<span class="property"><span class="pre">const</span> </span><span class="sig-name descname"><span class="pre">ControlStateNoSignal</span></span><a class="headerlink" href="#go-ksa.ControlStateNoSignal" title="Link to this definition">#</a></dt>
+<dd><p>The probe has no signal, and no crew that can fly it. Clients still control it.</p>
+</dd></dl>
+
+<dl class="go type">
+<dt class="sig sig-object go" id="go-ksa.ControlAuthority">
+<span class="property"><span class="pre">type</span> </span><span class="sig-name descname"><span class="pre">ControlAuthority</span></span><span class="w"> </span><span class="pre">int32</span><a class="headerlink" href="#go-ksa.ControlAuthority" title="Link to this definition">#</a></dt>
+<dd><p>How much of a vehicle the player controls. See <a class="reference internal" href="#go-ksa.Vehicle.ControlAuthority" title="ksa.Vehicle.ControlAuthority"><code class="xref go go-meth docutils literal notranslate"><span class="pre">ControlAuthority</span></code></a>.</p>
+</dd></dl>
+
+<dl class="go const">
+<dt class="sig sig-object go" id="go-ksa.ControlAuthorityNone">
+<span class="property"><span class="pre">const</span> </span><span class="sig-name descname"><span class="pre">ControlAuthorityNone</span></span><a class="headerlink" href="#go-ksa.ControlAuthorityNone" title="Link to this definition">#</a></dt>
+<dd><p>No control.</p>
+</dd></dl>
+
+<dl class="go const">
+<dt class="sig sig-object go" id="go-ksa.ControlAuthorityUploadedBurnsOnly">
+<span class="property"><span class="pre">const</span> </span><span class="sig-name descname"><span class="pre">ControlAuthorityUploadedBurnsOnly</span></span><a class="headerlink" href="#go-ksa.ControlAuthorityUploadedBurnsOnly" title="Link to this definition">#</a></dt>
+<dd><p>Burns planned while the vehicle had a signal fly, and nothing else can be controlled.</p>
+</dd></dl>
+
+<dl class="go const">
+<dt class="sig sig-object go" id="go-ksa.ControlAuthorityAttitudeOnly">
+<span class="property"><span class="pre">const</span> </span><span class="sig-name descname"><span class="pre">ControlAuthorityAttitudeOnly</span></span><a class="headerlink" href="#go-ksa.ControlAuthorityAttitudeOnly" title="Link to this definition">#</a></dt>
+<dd><p>Attitude control only.</p>
+</dd></dl>
+
+<dl class="go const">
+<dt class="sig sig-object go" id="go-ksa.ControlAuthorityFull">
+<span class="property"><span class="pre">const</span> </span><span class="sig-name descname"><span class="pre">ControlAuthorityFull</span></span><a class="headerlink" href="#go-ksa.ControlAuthorityFull" title="Link to this definition">#</a></dt>
+<dd><p>Full control.</p>
+</dd></dl>
+
+<dl class="go type">
+<dt class="sig sig-object go" id="go-ksa.Destination">
+<span class="property"><span class="pre">type</span> </span><span class="sig-name descname"><span class="pre">Destination</span></span><a class="headerlink" href="#go-ksa.Destination" title="Link to this definition">#</a></dt>
+<dd><p>A place listed in the game’s destination registry, such as a body, a biome or a launch
+site. Obtained from <a class="reference internal" href="#go-ksa.Vehicle.Destinations" title="ksa.Vehicle.Destinations"><code class="xref go go-meth docutils literal notranslate"><span class="pre">Destinations</span></code></a>, <a class="reference internal" href="#go-ksa.Vehicle.Firsts" title="ksa.Vehicle.Firsts"><code class="xref go go-meth docutils literal notranslate"><span class="pre">Firsts</span></code></a> or
+<a class="reference internal" href="crew.html#go-ksa.Kitten.Firsts" title="ksa.Kitten.Firsts"><code class="xref go go-meth docutils literal notranslate"><span class="pre">Firsts</span></code></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The game records each visit to a destination by a vehicle, and the first visit by each
+kitten.</p>
+</div>
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Destination.Id">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Destination.</span></span><span class="sig-name descname"><span class="pre">Id</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(string,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Destination.Id" title="Link to this definition">#</a></dt>
+<dd><p>The identifier of the destination, such as <code class="docutils literal notranslate"><span class="pre">Earth.Biome.Ocean</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Destination.Name">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Destination.</span></span><span class="sig-name descname"><span class="pre">Name</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(string,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Destination.Name" title="Link to this definition">#</a></dt>
+<dd><p>The name of the destination.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Destination.Body">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Destination.</span></span><span class="sig-name descname"><span class="pre">Body</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(Body,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Destination.Body" title="Link to this definition">#</a></dt>
+<dd><p>The body the destination is on or around, or <code class="docutils literal notranslate"><span class="pre">nil</span></code> if the body is not in the
+current star system.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="body.html#go-ksa.Body" title="ksa.Body"><code class="xref go go-type docutils literal notranslate"><span class="pre">Body</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Destination.Shape">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Destination.</span></span><span class="sig-name descname"><span class="pre">Shape</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(DestinationShape,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Destination.Shape" title="Link to this definition">#</a></dt>
+<dd><p>The kind of place the destination is.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#go-ksa.DestinationShape" title="ksa.DestinationShape"><code class="xref go go-type docutils literal notranslate"><span class="pre">DestinationShape</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Destination.Parent">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Destination.</span></span><span class="sig-name descname"><span class="pre">Parent</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(Destination,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Destination.Parent" title="Link to this definition">#</a></dt>
+<dd><p>The destination this one is in, such as the body of a biome, or <code class="docutils literal notranslate"><span class="pre">nil</span></code> for a
+body.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#go-ksa.Destination" title="ksa.Destination"><code class="xref go go-type docutils literal notranslate"><span class="pre">Destination</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Destination.VisitCount">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Destination.</span></span><span class="sig-name descname"><span class="pre">VisitCount</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(int32,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Destination.VisitCount" title="Link to this definition">#</a></dt>
+<dd><p>The number of visits to the destination by any vehicle.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">int32</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Destination.FirstVisitUT">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Destination.</span></span><span class="sig-name descname"><span class="pre">FirstVisitUT</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(float64,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Destination.FirstVisitUT" title="Link to this definition">#</a></dt>
+<dd><p>The universal time of the first visit to the destination, in seconds. Not a number
+if no vehicle has visited it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">float64</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Destination.LastVisitUT">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Destination.</span></span><span class="sig-name descname"><span class="pre">LastVisitUT</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(float64,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Destination.LastVisitUT" title="Link to this definition">#</a></dt>
+<dd><p>The universal time of the latest visit to the destination, in seconds. Not a number
+if no vehicle has visited it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">float64</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Destination.FirstVehicle">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Destination.</span></span><span class="sig-name descname"><span class="pre">FirstVehicle</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(*string,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Destination.FirstVehicle" title="Link to this definition">#</a></dt>
+<dd><p>The name of the vehicle that made the first visit, or <code class="docutils literal notranslate"><span class="pre">nil</span></code> if no vehicle has
+visited the destination. See <a class="reference internal" href="#go-ksa.Vehicle.Name" title="ksa.Vehicle.Name"><code class="xref go go-meth docutils literal notranslate"><span class="pre">Name</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">*string</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.Destination.FirstCrew">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">Destination.</span></span><span class="sig-name descname"><span class="pre">FirstCrew</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">([]string,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.Destination.FirstCrew" title="Link to this definition">#</a></dt>
+<dd><p>The names of the kittens aboard the vehicle on the first visit.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">[]string</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="go type">
+<dt class="sig sig-object go" id="go-ksa.DestinationShape">
+<span class="property"><span class="pre">type</span> </span><span class="sig-name descname"><span class="pre">DestinationShape</span></span><span class="w"> </span><span class="pre">int32</span><a class="headerlink" href="#go-ksa.DestinationShape" title="Link to this definition">#</a></dt>
+<dd><p>The kind of place a destination is. See <a class="reference internal" href="#go-ksa.Destination.Shape" title="ksa.Destination.Shape"><code class="xref go go-meth docutils literal notranslate"><span class="pre">Shape</span></code></a>.</p>
+</dd></dl>
+
+<dl class="go const">
+<dt class="sig sig-object go" id="go-ksa.DestinationShapeBody">
+<span class="property"><span class="pre">const</span> </span><span class="sig-name descname"><span class="pre">DestinationShapeBody</span></span><a class="headerlink" href="#go-ksa.DestinationShapeBody" title="Link to this definition">#</a></dt>
+<dd><p>A whole body.</p>
+</dd></dl>
+
+<dl class="go const">
+<dt class="sig sig-object go" id="go-ksa.DestinationShapeCircle">
+<span class="property"><span class="pre">const</span> </span><span class="sig-name descname"><span class="pre">DestinationShapeCircle</span></span><a class="headerlink" href="#go-ksa.DestinationShapeCircle" title="Link to this definition">#</a></dt>
+<dd><p>A circle on the surface of a body, such as a launch site.</p>
+</dd></dl>
+
+<dl class="go const">
+<dt class="sig sig-object go" id="go-ksa.DestinationShapeOutline">
+<span class="property"><span class="pre">const</span> </span><span class="sig-name descname"><span class="pre">DestinationShapeOutline</span></span><a class="headerlink" href="#go-ksa.DestinationShapeOutline" title="Link to this definition">#</a></dt>
+<dd><p>An area on the surface of a body with a drawn outline.</p>
+</dd></dl>
+
+<dl class="go const">
+<dt class="sig sig-object go" id="go-ksa.DestinationShapeBiome">
+<span class="property"><span class="pre">const</span> </span><span class="sig-name descname"><span class="pre">DestinationShapeBiome</span></span><a class="headerlink" href="#go-ksa.DestinationShapeBiome" title="Link to this definition">#</a></dt>
+<dd><p>A biome of a body.</p>
+</dd></dl>
+
+<dl class="go const">
+<dt class="sig sig-object go" id="go-ksa.DestinationShapeOrbit">
+<span class="property"><span class="pre">const</span> </span><span class="sig-name descname"><span class="pre">DestinationShapeOrbit</span></span><a class="headerlink" href="#go-ksa.DestinationShapeOrbit" title="Link to this definition">#</a></dt>
+<dd><p>A range of altitudes around a body.</p>
+</dd></dl>
+
+<dl class="go type">
+<dt class="sig sig-object go" id="go-ksa.VehicleDesign">
+<span class="property"><span class="pre">type</span> </span><span class="sig-name descname"><span class="pre">VehicleDesign</span></span><a class="headerlink" href="#go-ksa.VehicleDesign" title="Link to this definition">#</a></dt>
+<dd><p>A vehicle design that can be launched: one of the game’s default vehicles, or a vehicle
+saved by the player in the editor. Obtained from <a class="reference internal" href="ksa.html#go-ksa.Service.VehicleDesigns" title="ksa.Service.VehicleDesigns"><code class="xref go go-meth docutils literal notranslate"><span class="pre">VehicleDesigns</span></code></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The mass and delta-v are those the editor shows for the design.</p>
+</div>
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.VehicleDesign.Name">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">VehicleDesign.</span></span><span class="sig-name descname"><span class="pre">Name</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(string,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.VehicleDesign.Name" title="Link to this definition">#</a></dt>
+<dd><p>The name of the design, as passed to <a class="reference internal" href="ksa.html#go-ksa.Service.LaunchVehicle" title="ksa.Service.LaunchVehicle"><code class="xref go go-meth docutils literal notranslate"><span class="pre">LaunchVehicle</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.VehicleDesign.IsDefault">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">VehicleDesign.</span></span><span class="sig-name descname"><span class="pre">IsDefault</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(bool,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.VehicleDesign.IsDefault" title="Link to this definition">#</a></dt>
+<dd><p>Whether the design is one of the game’s default vehicles.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.VehicleDesign.PartCount">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">VehicleDesign.</span></span><span class="sig-name descname"><span class="pre">PartCount</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(int32,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.VehicleDesign.PartCount" title="Link to this definition">#</a></dt>
+<dd><p>The number of parts in the design.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">int32</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.VehicleDesign.Mass">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">VehicleDesign.</span></span><span class="sig-name descname"><span class="pre">Mass</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(float32,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.VehicleDesign.Mass" title="Link to this definition">#</a></dt>
+<dd><p>The total mass of the design, including propellant, in kilograms.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">float32</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.VehicleDesign.DryMass">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">VehicleDesign.</span></span><span class="sig-name descname"><span class="pre">DryMass</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(float32,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.VehicleDesign.DryMass" title="Link to this definition">#</a></dt>
+<dd><p>The mass of the design without propellant, in kilograms.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">float32</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="go method">
+<dt class="sig sig-object go" id="go-ksa.VehicleDesign.DeltaV">
+<span class="property"><span class="pre">func</span> </span><span class="sig-prename descclassname"><span class="pre">VehicleDesign.</span></span><span class="sig-name descname"><span class="pre">DeltaV</span></span><span class="pre">(ctx</span> <span class="pre">context.Context)</span> <span class="pre">(float32,</span> <span class="pre">error)</span><a class="headerlink" href="#go-ksa.VehicleDesign.DeltaV" title="Link to this definition">#</a></dt>
+<dd><p>The change in velocity of all the design’s sequences, in meters per second.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">float32</span></code></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Each sequence is computed in the environment chosen for it in the editor, in vacuum
+or at sea level.</p>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="ksa.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">KSA</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="sequence.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Sequence</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../../../_sources/go/api/ksa/vehicle.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2015-2026 kRPC Org.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

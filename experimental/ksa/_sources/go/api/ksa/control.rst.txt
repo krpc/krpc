@@ -1,0 +1,161 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: ksa
+   :no-index:
+
+Control
+=======
+
+
+.. go:type:: Control
+
+   The controls of a vehicle: engines, manual inputs, stabilization and sequences.
+   Obtained from :go:meth:`~ksa.Vehicle.Control`.
+
+   .. note::
+
+      The rotation and translation inputs act as held keys. Each is on or off, with no
+      partial strength. A held rotation input overrides the auto-pilot on its axis. The game
+      releases the inputs when its window gains or loses focus, or the active vehicle changes.
+
+   .. go:method:: Throttle(ctx context.Context) (float32, error)
+                  SetThrottle(ctx context.Context, value float32) error
+
+      The manual throttle. A value between 0 and 1.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The game raises a value below the vehicle's minimum throttle to the minimum.
+         The engines fire only while :go:meth:`~ksa.Control.EngineOn` is set.
+
+   .. go:method:: EngineOn(ctx context.Context) (bool, error)
+                  SetEngineOn(ctx context.Context, value bool) error
+
+      Whether the engines are ignited.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: Pitch(ctx context.Context) (int32, error)
+                  SetPitch(ctx context.Context, value int32) error
+
+      The pitch input: 1 for pitch up, -1 for pitch down, 0 for neither.
+
+      :Property: Can be read or written
+      :rtype: ``int32``
+      :Game Scenes: Flight
+
+   .. go:method:: Yaw(ctx context.Context) (int32, error)
+                  SetYaw(ctx context.Context, value int32) error
+
+      The yaw input: 1 for yaw right, -1 for yaw left, 0 for neither.
+
+      :Property: Can be read or written
+      :rtype: ``int32``
+      :Game Scenes: Flight
+
+   .. go:method:: Roll(ctx context.Context) (int32, error)
+                  SetRoll(ctx context.Context, value int32) error
+
+      The roll input: 1 for roll right, -1 for roll left, 0 for neither.
+
+      :Property: Can be read or written
+      :rtype: ``int32``
+      :Game Scenes: Flight
+
+   .. go:method:: Forward(ctx context.Context) (int32, error)
+                  SetForward(ctx context.Context, value int32) error
+
+      The forward translation input: 1 for forward, -1 for backward, 0 for neither.
+
+      :Property: Can be read or written
+      :rtype: ``int32``
+      :Game Scenes: Flight
+
+   .. go:method:: Right(ctx context.Context) (int32, error)
+                  SetRight(ctx context.Context, value int32) error
+
+      The right translation input: 1 for right, -1 for left, 0 for neither.
+
+      :Property: Can be read or written
+      :rtype: ``int32``
+      :Game Scenes: Flight
+
+   .. go:method:: Up(ctx context.Context) (int32, error)
+                  SetUp(ctx context.Context, value int32) error
+
+      The up translation input: 1 for up, -1 for down, 0 for neither.
+
+      :Property: Can be read or written
+      :rtype: ``int32``
+      :Game Scenes: Flight
+
+   .. go:method:: Pulse(ctx context.Context) (bool, error)
+                  SetPulse(ctx context.Context, value bool) error
+
+      Whether the rotation and translation inputs fire the thrusters in short pulses.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: Stabilization(ctx context.Context) (bool, error)
+                  SetStabilization(ctx context.Context, value bool) error
+
+      Whether the flight computer is controlling the vehicle's attitude.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Setting it to ``true`` holds the current attitude.
+
+   .. go:method:: RCS(ctx context.Context) (bool, error)
+                  SetRCS(ctx context.Context, value bool) error
+
+      Whether the flight computer may use the reaction control thrusters for attitude
+      control.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: Lights(ctx context.Context) (bool, error)
+                  SetLights(ctx context.Context, value bool) error
+
+      Whether the vehicle's lights are switched on, as the lights key does.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: ActiveSequence(ctx context.Context) (int32, error)
+
+      The number of the most recently activated sequence, or 0 if none has been.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``int32``
+      :Game Scenes: Flight
+
+   .. go:method:: ActivateNextSequence(ctx context.Context) ([]Vehicle, error)
+
+      Activates the next sequence, as the staging key does.
+
+      :returns: The vehicles that separated from this one.
+      :rtype: ``[]Vehicle``
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         Throws an exception if the vehicle is not the :go:meth:`~ksa.Service.ActiveVehicle`.

@@ -93,6 +93,28 @@ Burn
          The flight computer tracks the progress of the next burn only. For later burns this
          is :meth:`KSA.Burn.getDeltaV`.
 
+   .. method:: getUploaded()
+
+      Whether the burn was planned or last changed while the vehicle had a signal. The
+      game flies an uploaded burn without signal.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``boolean``
+   
+
+      .. note::
+
+         A burn a client adds or changes keeps this setting.
+
+   .. method:: getMissionStep()
+
+      The mission step the burn flies, or ``null`` if the mission planner did not
+      create it or the plan no longer has the step. See :meth:`KSA.Mission.createBurns`.
+
+      :Property: Read-only, cannot be set
+      :rtype: :class:`KSA.MissionStep` or ``null``
+   
+
    .. method:: getIgnitionTime()
 
       The universal time at which to start the burn, in seconds. Not a number for a burn

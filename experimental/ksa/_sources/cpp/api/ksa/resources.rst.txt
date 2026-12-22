@@ -76,8 +76,8 @@ Resources
       .. note::
 
          Propellant flows from tanks transferring out to tanks of the same vehicle transferring
-         in, and the transfer draws battery power. Setting a transfer throws an exception if
-         the running version of KSA does not support it.
+         in, and the transfer draws battery power. Setting a direction starts the vehicle's
+         transfer, as the part window's buttons do. See :func:`Vehicle::resource_transfer`.
 
 
 
@@ -100,6 +100,299 @@ Resources
    .. enumerator:: out
 
       Out of the tank, to tanks transferring in.
+
+
+
+.. class:: ResourceTransfer
+
+   The transfer of propellant between a vehicle's tanks, or of charge between its batteries,
+   as the game's Resources window sets it up. Obtained from
+   :func:`Vehicle::resource_transfer`.
+
+   .. note::
+
+      A vehicle has one transfer. It runs from the tanks or batteries on its from side to those
+      on its to side, until the from side is empty or the to side full. Pumping propellant
+      draws power. The game does not save the transfer.
+
+   .. function:: TransferKind kind()
+   .. function:: void set_kind(TransferKind value)
+
+      Whether the transfer moves propellant or charge.
+
+   
+
+      .. note::
+
+         Changing it stops the transfer. Adding a tank or a battery sets it.
+
+   .. function:: std::vector<Tank> from_tanks()
+
+      The tanks the transfer draws from.
+
+   
+
+   .. function:: std::vector<Tank> to_tanks()
+
+      The tanks the transfer fills.
+
+   
+
+   .. function:: std::vector<Battery> from_batteries()
+
+      The batteries the transfer draws from.
+
+   
+
+   .. function:: std::vector<Battery> to_batteries()
+
+      The batteries the transfer charges.
+
+   
+
+   .. function:: void add_tank(Tank tank, TransferSide side)
+
+      Put a tank on a side of the transfer, and set :func:`ResourceTransfer::kind` to tanks.
+
+      :Parameters:
+
+       * **tank** -- A tank of the vehicle.
+       * **side** -- The side.
+
+   
+
+      .. note::
+
+         Throws an exception if the tank is not in the vehicle.
+
+   .. function:: void remove_tank(Tank tank)
+
+      Take a tank off the transfer.
+
+      :Parameters:
+
+       * **tank** -- The tank.
+
+   
+
+   .. function:: void add_battery(Battery battery, TransferSide side)
+
+      Put a battery on a side of the transfer, and set :func:`ResourceTransfer::kind` to batteries.
+
+      :Parameters:
+
+       * **battery** -- A battery of the vehicle.
+       * **side** -- The side.
+
+   
+
+      .. note::
+
+         Throws an exception if the battery is not in the vehicle.
+
+   .. function:: void remove_battery(Battery battery)
+
+      Take a battery off the transfer.
+
+      :Parameters:
+
+       * **battery** -- The battery.
+
+   
+
+   .. function:: void clear()
+
+      Take every tank and battery off the transfer, and stop it.
+
+
+   
+
+   .. function:: std::vector<std::string> resources()
+
+      The names of the substances the vehicle's tanks hold, which
+      :func:`ResourceTransfer::resource` can be set to.
+
+   
+
+   .. function:: std::vector<std::string> mixtures()
+
+      The names of the mixtures the vehicle's tanks are set up for, which
+      :func:`ResourceTransfer::mixture` can be set to.
+
+   
+
+   .. function:: std::optional<std::string> resource()
+   .. function:: void set_resource(std::optional<std::string> value)
+
+      The name of the one substance the transfer moves, or ``NULL`` if it moves every
+      substance or a mixture.
+
+   
+
+      .. note::
+
+         Setting it clears :func:`ResourceTransfer::mixture`. Throws an exception if no tank of the vehicle
+         holds the substance. See :func:`ResourceTransfer::resources`.
+
+   .. function:: std::optional<std::string> mixture()
+   .. function:: void set_mixture(std::optional<std::string> value)
+
+      The name of the mixture the transfer moves, at its mix ratio, or ``NULL`` if it
+      moves no mixture.
+
+   
+
+      .. note::
+
+         Setting it clears :func:`ResourceTransfer::resource`. Throws an exception if no tank of the vehicle
+         is set up for the mixture. See :func:`ResourceTransfer::mixtures`.
+
+   .. function:: float amount_limit()
+   .. function:: void set_amount_limit(float value)
+
+      The amount after which the transfer stops, in kilograms of propellant or joules of
+      charge. Infinite for no limit.
+
+   
+
+      .. note::
+
+         Throws an exception if the amount is not a positive number.
+
+   .. function:: float moved()
+
+      The amount the transfer has moved since it started, in kilograms of propellant or
+      joules of charge.
+
+   
+
+   .. function:: bool running()
+
+      Whether the transfer is running.
+
+   
+
+      .. note::
+
+         A running transfer waits while it has no power or the propellant use of its tanks
+         is off. See :func:`ResourceTransfer::block`.
+
+   .. function:: TransferBlock block()
+
+      Why the transfer waits or last stopped, or :enumerator:`TransferBlock::none` if it is
+      moving or has never run.
+
+   
+
+   .. function:: void start()
+
+      Start the transfer.
+
+
+   
+
+      .. note::
+
+         Throws an exception if the transfer cannot start, with the reason the Resources
+         window gives.
+
+   .. function:: void stop()
+
+      Stop the transfer.
+
+
+   
+
+
+
+.. namespace:: krpc::services::KSA
+.. enum-struct:: TransferKind
+
+   What a resource transfer moves. See :func:`ResourceTransfer::kind`.
+
+
+   .. enumerator:: tanks
+
+      Propellant between tanks.
+
+
+   .. enumerator:: batteries
+
+      Charge between batteries.
+
+
+
+.. namespace:: krpc::services::KSA
+.. enum-struct:: TransferSide
+
+   The side of a resource transfer a tank or battery is on.
+
+
+   .. enumerator:: from
+
+      The transfer draws from it.
+
+
+   .. enumerator:: to
+
+      The transfer fills it.
+
+
+
+.. namespace:: krpc::services::KSA
+.. enum-struct:: TransferBlock
+
+   Why a resource transfer is not moving. See :func:`ResourceTransfer::block`.
+
+
+   .. enumerator:: none
+
+      Nothing blocks the transfer.
+
+
+   .. enumerator:: no_from
+
+      No tank or battery is on the from side.
+
+
+   .. enumerator:: no_to
+
+      No tank or battery is on the to side.
+
+
+   .. enumerator:: nothing_matches
+
+      The from side holds nothing the to side can take.
+
+
+   .. enumerator:: from_empty
+
+      The from side is empty.
+
+
+   .. enumerator:: to_full
+
+      The to side is full.
+
+
+   .. enumerator:: no_power
+
+      The pumps have no power.
+
+
+   .. enumerator:: from_use_disabled
+
+      Propellant use is off for the tanks on the from side.
+
+
+   .. enumerator:: amount_reached
+
+      The transfer moved its amount limit.
+
+
+   .. enumerator:: not_wired
+
+      The batteries are not on the same electrical circuit.
 
 
 

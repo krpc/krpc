@@ -248,7 +248,7 @@ Life Support
 
 .. class:: Mission
 
-   The mission planned for a vehicle in the editor's life support window. Obtained from
+   The mission planned for a vehicle in the game's mission planner. Obtained from
    :func:`Vehicle::mission`.
 
    .. note::
@@ -257,49 +257,71 @@ Life Support
       habitat zone against them. See :func:`HabitatZone::mission_supplies`.
 
    .. function:: MissionDestination destination()
+   .. function:: void set_destination(MissionDestination value)
 
       Where the mission goes.
 
    
 
+      .. note::
+
+         The destination, :func:`Mission::arrival` and :func:`Mission::trip` are the inputs of the
+         game's quick plan, which writes the mission's steps. Setting one of them rewrites the
+         steps, and clears :func:`Mission::custom` and :func:`Mission::edited`. A plan whose steps
+         were edited can differ from them.
+
    .. function:: std::optional<Body> body()
+   .. function:: void set_body(std::optional<Body> value)
 
       The body the mission goes to, or ``NULL`` if it has no destination. For a low
-      orbit, this is the home body.
+      orbit, this is the body the mission starts from.
 
    
 
+      .. note::
+
+         Setting a body sets :func:`Mission::destination` to the body, and rewrites the steps.
+
    .. function:: MissionArrival arrival()
+   .. function:: void set_arrival(MissionArrival value)
 
       What the mission does at its destination.
 
    
 
    .. function:: MissionTrip trip()
+   .. function:: void set_trip(MissionTrip value)
 
       Whether the mission comes back.
 
    
 
    .. function:: float stay()
+   .. function:: void set_stay(float value)
 
-      The time planned at the destination, in seconds.
+      The time planned at each destination, in seconds.
 
    
 
       .. note::
 
          The game rounds a stay before a return up to the next transfer window home. See
-         :func:`Mission::stay_time`.
+         :func:`Mission::stay_time`. A stay step can set its own length.
 
    .. function:: bool custom()
+   .. function:: void set_custom(bool value)
 
       Whether the mission has a length set by the player, in place of legs timed from
       its destination. See :func:`Mission::custom_length`.
 
    
 
+      .. note::
+
+         Setting it rewrites the steps. A mission made custom keeps its planned length.
+
    .. function:: float custom_length()
+   .. function:: void set_custom_length(float value)
 
       The length of a mission with :func:`Mission::custom` set, in seconds.
 
@@ -349,10 +371,15 @@ Life Support
 
    .. function:: float time_left()
 
-      The time left in the mission as planned, counted from the vehicle's launch, in
-      seconds.
+      The time left in the mission, in seconds.
 
    
+
+      .. note::
+
+         Each leg is timed as planned, counted from the start of the plan, until the vehicle
+         arrives, leaves or returns home. The real times are used from then on. A plan starts
+         at the vehicle's launch, or where the player last planned it from in flight.
 
    .. function:: double arrival_ut()
 
@@ -363,7 +390,9 @@ Life Support
 
       .. note::
 
-         The game records the arrival for a mission to another body.
+         The game records the arrival for a mission to another body: on entering its sphere
+         of influence for a flyby, on capture into orbit for an orbit, and on touchdown for a
+         landing.
 
    .. function:: double departure_ut()
 
@@ -371,6 +400,228 @@ Life Support
       until it has.
 
    
+
+   .. function:: double return_ut()
+
+      The universal time the vehicle landed or splashed down at the end of its trip home,
+      in seconds. Not a number until it has.
+
+   
+
+      .. note::
+
+         The game records the return for a return trip to another body. The trip home ends at
+         the body the mission returns to, by default the body it launched from.
+
+   .. function:: std::vector<MissionStep> steps()
+
+      The steps of the mission.
+
+   
+
+   .. function:: std::optional<MissionStep> current_step()
+
+      The first step the vehicle has not done, or ``NULL`` if it has done them all.
+
+   
+
+   .. function:: bool edited()
+
+      Whether the steps were edited since the quick plan wrote them.
+
+   
+
+   .. function:: MissionStep add_destination(Body body, MissionArrival arrival, std::optional<MissionStep> after = std::optional<MissionStep>())
+
+      Add a visit to a body: a transfer to it and the steps of the arrival.
+
+      :Parameters:
+
+       * **body** -- The body.
+       * **arrival** -- What the visit does at the body.
+       * **after** -- The step to add the visit after, or ``NULL`` for before the trip home.
+
+      :returns: The last step of the visit.
+   
+
+   .. function:: MissionStep add_step(MissionStepKind kind, std::optional<MissionStep> after = std::optional<MissionStep>())
+
+      Add a step at the body the plan is at.
+
+      :Parameters:
+
+       * **kind** -- The kind of step.
+       * **after** -- The step to add it after, or ``NULL`` for the end of the plan.
+
+      :returns: The new step.
+   
+
+      .. note::
+
+         Throws an exception if the plan cannot take the kind of step at that place, such as
+         a landing during a flyby. Use :func:`Mission::add_destination` for a transfer to a body.
+
+   .. function:: Body return_to()
+   .. function:: void set_return_to(Body value)
+
+      The body the mission returns to, by default the body it launched from.
+
+   
+
+      .. note::
+
+         Setting it rewrites the trip home. Throws an exception if the body is not in the
+         current star system.
+
+   .. function:: double start_ut()
+
+      The universal time the plan starts, in seconds. This is the vehicle's launch, or the
+      time of :func:`Mission::plan_from_here`.
+
+   
+
+   .. function:: bool planned_from_here()
+
+      Whether the plan starts from where the vehicle was at :func:`Mission::start_ut`, rather
+      than from its launch.
+
+   
+
+   .. function:: void plan_from_here()
+
+      Start the plan from where the vehicle is now, and rewrite its steps from the quick
+      plan.
+
+
+   
+
+      .. note::
+
+         Clears :func:`Mission::arrival_ut`, :func:`Mission::departure_ut` and :func:`Mission::return_ut`.
+         Throws an exception if the vehicle is leaving its body, or is in a suborbital flight.
+
+   .. function:: void plan_from_launch()
+
+      Start the plan from the vehicle's launch, and rewrite its steps from the quick plan.
+
+
+   
+
+   .. function:: bool correct_automatically()
+   .. function:: void set_correct_automatically(bool value)
+
+      Whether the game corrects the planned burns of the mission as the vehicle flies.
+
+   
+
+   .. function:: float delta_v()
+
+      The delta-V the mission needs, with the margin, in :math:`\mathrm{m/s}`.
+
+   
+
+      .. note::
+
+         Each step is worked out as the game's mission planner does, with the thrust and
+         exhaust speed of the stages in air for launches and landings. Steps done, and steps
+         with planned burns, count as the planner counts them in flight.
+
+   .. function:: float delta_v_carried()
+
+      The delta-V the vehicle's stages carry for the mission, in :math:`\mathrm{m/s}`.
+
+   
+
+   .. function:: float delta_v_short()
+
+      The delta-V the mission needs beyond what the stages carry, in :math:`\mathrm{m/s}`.
+      Zero when the stages carry enough.
+
+   
+
+   .. function:: float delta_v_margin()
+
+      The margin added to the delta-V of each step, as a fraction, e.g. 0.1 for ten
+      percent. The game's settings set it.
+
+   
+
+   .. function:: std::map<int32_t, float> stage_delta_v()
+
+      The delta-V each stage delivers on the mission, in :math:`\mathrm{m/s}`, keyed by the
+      stage's sequence number.
+
+   
+
+      .. note::
+
+         A stage that fires in air delivers less than in vacuum. See
+         :func:`Mission::stage_vacuum_delta_v` and :func:`Part::sequence`.
+
+   .. function:: std::map<int32_t, float> stage_vacuum_delta_v()
+
+      The delta-V of each stage in vacuum, in :math:`\mathrm{m/s}`, keyed by the stage's
+      sequence number.
+
+   
+
+   .. function:: MissionBurnPlanStatus plan_burns()
+
+      Plan the burns of the steps ahead, as the game's mission planner does. Completes
+      once the planner has finished, and returns how far it got.
+
+
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         The planner stops at the next landing or aerobrake. The burns it plans are held as a
+         preview, until :func:`Mission::create_burns` adds them to the vehicle. The game holds one
+         preview for every vehicle, so planning discards the preview of another vehicle, and
+         the mission planner window shares it. Throws an exception if the vehicle is on the
+         ground, has not done its launch step, or has no steps ahead.
+
+   .. function:: int32_t planned_burn_count()
+
+      The number of burns in the preview of :func:`Mission::plan_burns`.
+
+   
+
+      .. note::
+
+         Zero while the burns are being planned, and when the vehicle has no preview.
+
+   .. function:: void create_burns()
+
+      Add the burns of the preview of :func:`Mission::plan_burns` to the vehicle, in place of
+      the burns created for the mission before. Completes once the vehicle has them.
+
+
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         Throws an exception if the vehicle has no preview with burns, or if the vehicle's
+         path has changed or a burn time has passed since the burns were planned. See
+         :func:`Burn::mission_step`.
+
+   .. function:: void discard_burns()
+
+      Discard the preview of :func:`Mission::plan_burns`, and stop the planner if it is running.
+
+
+   
+
+   .. function:: void remove_burns()
+
+      Remove the vehicle's burns created for the mission, and stop the game correcting
+      them. Completes once the vehicle no longer has them.
+
+
+   
+      :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -387,7 +638,7 @@ Life Support
 
    .. enumerator:: low_orbit
 
-      A low orbit around the home body.
+      A low orbit around the body the mission starts from.
 
 
    .. enumerator:: body
@@ -435,6 +686,336 @@ Life Support
 
 
 
+.. class:: MissionStep
+
+   A step of a mission, such as a transfer, a capture or a stay. Obtained from
+   :func:`Mission::steps`.
+
+   .. note::
+
+      A step is identified by its place in the plan. Adding or removing a step before it
+      moves it to another step.
+
+   .. function:: int32_t index()
+
+      The place of the step in the plan, counting from zero.
+
+   
+
+   .. function:: MissionStepKind kind()
+
+      The kind of step.
+
+   
+
+   .. function:: std::optional<Body> body()
+
+      The body of the step, or ``NULL`` if the body is not in the current star system.
+
+   
+
+   .. function:: float stay_length()
+   .. function:: void set_stay_length(float value)
+
+      The length of a stay step, in seconds. Throws an exception if the step is not a stay.
+
+   
+
+      .. note::
+
+         A stay is :func:`Mission::stay` long until a length is set. See
+         :func:`MissionStep::reset_stay_length`.
+
+   .. function:: void reset_stay_length()
+
+      Set the length of a stay step back to :func:`Mission::stay`.
+
+
+   
+
+   .. function:: double arrival_altitude()
+   .. function:: void set_arrival_altitude(double value)
+
+      The altitude the step arrives at, in meters above the body's mean radius. For an
+      aerobrake, the altitude the vehicle dips to.
+
+   
+
+      .. note::
+
+         Until set, the game picks a low orbit, or for an aerobrake a depth into the
+         atmosphere. See :func:`MissionStep::reset_arrival_altitude`.
+
+   .. function:: void reset_arrival_altitude()
+
+      Set the arrival altitude of the step back to the game's choice.
+
+
+   
+
+   .. function:: bool aerobrake()
+   .. function:: void set_aerobrake(bool value)
+
+      Whether the step slows the vehicle in the body's atmosphere.
+
+   
+
+      .. note::
+
+         Setting it throws an exception if the body has no atmosphere, or the step is a
+         flyby.
+
+   .. function:: float time()
+
+      The planned time of the step, in seconds.
+
+   
+
+   .. function:: float wait()
+
+      The time the step waits for a transfer window home, in seconds.
+
+   
+
+   .. function:: MissionLeg leg()
+
+      The leg of the mission the step is in.
+
+   
+
+   .. function:: bool done()
+
+      Whether the vehicle has done the step.
+
+   
+
+   .. function:: double done_ut()
+
+      The universal time the vehicle did the step, in seconds. Not a number until it has.
+
+   
+
+   .. function:: float delta_v()
+   .. function:: void set_delta_v(float value)
+
+      The delta-V the step needs, in :math:`\mathrm{m/s}`. Not a number if a body of the
+      plan, up to this step, is not in the current star system.
+
+   
+
+      .. note::
+
+         Setting it fixes the step's delta-V in place of the game's figure. See
+         :func:`MissionStep::reset_delta_v`. Throws an exception if the value is negative.
+
+   .. function:: void reset_delta_v()
+
+      Set the delta-V of the step back to the game's figure.
+
+
+   
+
+   .. function:: MissionDeltaVStatus delta_v_status()
+
+      How the delta-V of the step was found.
+
+   
+
+   .. function:: float delta_v_with_margin()
+
+      The delta-V of the step with the margin, in :math:`\mathrm{m/s}`. See
+      :func:`Mission::delta_v_margin`.
+
+   
+
+   .. function:: float delta_v_short()
+
+      The delta-V of the step beyond what the stages have left, in :math:`\mathrm{m/s}`.
+
+   
+
+   .. function:: float twr()
+
+      The thrust to weight ratio of the stage that flies a launch or a powered landing.
+      Zero if the vehicle has no engines for it, and not a number for other steps.
+
+   
+
+   .. function:: void remove()
+
+      Remove the step from the plan. Removing a transfer removes the steps of its visit.
+
+
+   
+
+
+
+.. namespace:: krpc::services::KSA
+.. enum-struct:: MissionStepKind
+
+   The kind of a step of a mission. See :func:`MissionStep::kind`.
+
+
+   .. enumerator:: launch
+
+      Launch into low orbit.
+
+
+   .. enumerator:: transfer
+
+      Transfer to another body.
+
+
+   .. enumerator:: capture
+
+      Capture into orbit on arrival.
+
+
+   .. enumerator:: land
+
+      Land on the body.
+
+
+   .. enumerator:: stay
+
+      Stay at the body.
+
+
+   .. enumerator:: flyby
+
+      Fly past the body.
+
+
+   .. enumerator:: custom
+
+      A mission with a length set by the player. See :func:`Mission::custom`.
+
+
+
+.. namespace:: krpc::services::KSA
+.. enum-struct:: MissionDeltaVStatus
+
+   How the delta-V of a mission step was found. See :func:`MissionStep::delta_v_status`.
+
+
+   .. enumerator:: worked
+
+      Worked out from the orbits of the step.
+
+
+   .. enumerator:: typed
+
+      Set for the step. See :func:`MissionStep::delta_v`.
+
+
+   .. enumerator:: no_burn
+
+      The step needs no burn.
+
+
+   .. enumerator:: aerobraked
+
+      The step slows in the atmosphere.
+
+
+   .. enumerator:: no_engines
+
+      The vehicle has no engines to fly the step.
+
+
+   .. enumerator:: interstellar
+
+      The step goes to another star system.
+
+
+   .. enumerator:: unknown_body
+
+      The body of the step is not in the current star system.
+
+
+   .. enumerator:: done
+
+      The vehicle has done the step.
+
+
+   .. enumerator:: from_burns
+
+      The sum of the burns planned for the step.
+
+
+   .. enumerator:: under_way
+
+      The vehicle is flying the step.
+
+
+
+.. namespace:: krpc::services::KSA
+.. enum-struct:: MissionBurnPlanStatus
+
+   The outcome of planning the burns of a mission. See :func:`Mission::plan_burns`.
+
+
+   .. enumerator:: complete
+
+      Burns are planned for every step.
+
+
+   .. enumerator:: stopped_at_land
+
+      Planning stopped at a landing, which the planner leaves to the pilot.
+
+
+   .. enumerator:: landing_misses_destination
+
+      The path lands short of the destination.
+
+
+   .. enumerator:: stopped_at_aerobrake
+
+      Planning stopped at an aerobrake, which changes the orbit in a way the planner cannot predict.
+
+
+   .. enumerator:: step_not_plannable
+
+      A step cannot be planned.
+
+
+   .. enumerator:: no_usable_transfer
+
+      No transfer to the next body was found.
+
+
+   .. enumerator:: correction_failed
+
+      A correction burn could not be planned.
+
+
+   .. enumerator:: misses_target
+
+      The path misses the target body.
+
+
+   .. enumerator:: no_path_onward
+
+      No path leads on from a step.
+
+
+   .. enumerator:: canceled
+
+      The planning was canceled.
+
+
+   .. enumerator:: failed
+
+      The planner failed.
+
+
+   .. enumerator:: under_way_misses
+
+      The step under way misses its target.
+
+
+
 .. namespace:: krpc::services::KSA
 .. enum-struct:: MissionLeg
 
@@ -464,8 +1045,8 @@ Life Support
 
    .. note::
 
-      The check takes the legs left in the mission as planned, counted from the vehicle's
-      launch, and the kittens planned for each leg. The times are from now.
+      The check takes the legs left in the mission, as :func:`Mission::time_left` counts
+      them, and the kittens planned for each leg. The times are from now.
 
    .. function:: MissionSupplyVerdict verdict()
 
@@ -596,6 +1177,7 @@ Life Support
        * **canisters** -- The number of canisters to move.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 

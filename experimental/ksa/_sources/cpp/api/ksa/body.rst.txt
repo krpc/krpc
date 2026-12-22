@@ -281,6 +281,12 @@ Body
 
    
 
+   .. function:: std::vector<std::string> ground_stations()
+
+      The names of the ground stations on the body.
+
+   
+
    .. function:: std::vector<std::string> biomes()
 
       The names of the body's biomes. Empty for a body with no biomes.

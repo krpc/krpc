@@ -21,8 +21,9 @@ thrusters and engine gimbals. Obtained from :http:get:`/ksa/vehicle/(id)/auto-pi
    program controls the vehicle.
 
 
-A ``AutoPilot`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``AutoPilot`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:post:: /ksa/auto-pilot/(id)/engage
@@ -259,6 +260,7 @@ an object takes it as ``(id)``.
 
    :param id: The identifier of the :ref:`AutoPilot <http-KSA.AutoPilot>` object.
 
+   :Multi-Tick: May take more than one game update to complete.
 
 
 

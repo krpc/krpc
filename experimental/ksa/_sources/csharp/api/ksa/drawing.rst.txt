@@ -26,9 +26,9 @@ Drawing
        * **referenceFrame** -- The reference frame of the positions.
        * **visible** -- Whether the line is visible.
 
-      :Game Scenes: All
+   
 
-   .. function:: static Line AddDirection(IConnection connection, System.Tuple<double,double,double> direction, ReferenceFrame referenceFrame, float length = 1e+01f, bool visible = true)
+   .. function:: static Line AddDirection(IConnection connection, System.Tuple<double,double,double> direction, ReferenceFrame referenceFrame, float length = 10.0f, bool visible = true)
 
       Draw a line from the origin of a reference frame in a direction.
 
@@ -39,7 +39,7 @@ Drawing
        * **length** -- The length of the line, in meters.
        * **visible** -- Whether the line is visible.
 
-      :Game Scenes: All
+   
 
    .. function:: static Polyline AddPolyline(IConnection connection, System.Collections.Generic.IList<System.Tuple<double,double,double>> vertices, ReferenceFrame referenceFrame, bool closed = false, bool visible = true)
 
@@ -52,7 +52,7 @@ Drawing
        * **closed** -- Whether the line joins the last position back to the first.
        * **visible** -- Whether the line is visible.
 
-      :Game Scenes: All
+   
 
    .. function:: static Circle AddCircle(IConnection connection, System.Tuple<double,double,double> center, System.Tuple<double,double,double> normal, float radius, ReferenceFrame referenceFrame, bool visible = true)
 
@@ -66,7 +66,7 @@ Drawing
        * **referenceFrame** -- The reference frame of the position and direction.
        * **visible** -- Whether the circle is visible.
 
-      :Game Scenes: All
+   
 
    .. function:: static Arc AddArc(IConnection connection, System.Tuple<double,double,double> center, System.Tuple<double,double,double> normal, System.Tuple<double,double,double> startDirection, float angle, float radius, ReferenceFrame referenceFrame, bool visible = true)
 
@@ -82,7 +82,7 @@ Drawing
        * **referenceFrame** -- The reference frame of the position and directions.
        * **visible** -- Whether the arc is visible.
 
-      :Game Scenes: All
+   
 
    .. function:: static Box AddBox(IConnection connection, System.Tuple<double,double,double> center, System.Tuple<double,double,double> size, System.Tuple<double,double,double,double> rotation, ReferenceFrame referenceFrame, bool visible = true)
 
@@ -96,7 +96,7 @@ Drawing
        * **referenceFrame** -- The reference frame of the position and rotation.
        * **visible** -- Whether the box is visible.
 
-      :Game Scenes: All
+   
 
    .. function:: static Sphere AddSphere(IConnection connection, System.Tuple<double,double,double> center, float radius, ReferenceFrame referenceFrame, bool visible = true)
 
@@ -109,7 +109,7 @@ Drawing
        * **referenceFrame** -- The reference frame of the position.
        * **visible** -- Whether the sphere is visible.
 
-      :Game Scenes: All
+   
 
    .. function:: static Text AddText(IConnection connection, string text, System.Tuple<double,double,double> position, ReferenceFrame referenceFrame, float size = 16.0f, bool visible = true)
 
@@ -123,7 +123,7 @@ Drawing
        * **size** -- The height of the font, in pixels.
        * **visible** -- Whether the text is visible.
 
-      :Game Scenes: All
+   
 
    .. function:: static void Clear(IConnection connection, bool clientOnly = false)
 
@@ -133,7 +133,40 @@ Drawing
 
        * **clientOnly** -- Whether to remove only the objects added by the calling client.
 
-      :Game Scenes: All
+   
+
+
+
+.. class:: Drawable
+
+   The base class of arcs, boxes, circles, lines, polylines, spheres and text.
+
+   | Derived classes: :type:`Arc`, :type:`Box`, :type:`Circle`, :type:`Line`, :type:`Polyline`, :type:`Sphere`, :type:`Text`
+
+   .. property:: ReferenceFrame ReferenceFrame { get; set; }
+
+      The reference frame for the positions and directions of the object.
+
+   
+
+   .. property:: bool Visible { get; set; }
+
+      Whether the object is visible.
+
+   
+
+   .. property:: StdLib.ColorRGB Color { get; set; }
+
+      The color of the object, as an RGB triple with components from 0 to 1.
+
+   
+
+   .. function:: void Remove()
+
+      Remove the object.
+
+
+   
 
 
 
@@ -141,42 +174,25 @@ Drawing
 
    A line. Created using :meth:`Drawing.AddLine` or :meth:`Drawing.AddDirection`.
 
+   | Base class: :type:`Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :type:`Drawable`: :prop:`ReferenceFrame <Drawable.ReferenceFrame>`, :prop:`Visible <Drawable.Visible>`, :prop:`Color <Drawable.Color>`, :meth:`Remove <Drawable.Remove>`
+
    .. property:: System.Tuple<double,double,double> Start { get; set; }
 
       The start position of the line, in meters.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Tuple<double,double,double> End { get; set; }
 
       The end position of the line, in meters.
 
-      :Game Scenes: All
-
-   .. property:: ReferenceFrame ReferenceFrame { get; set; }
-
-      The reference frame for the positions and directions of the object.
-
-      :Game Scenes: All
-
-   .. property:: bool Visible { get; set; }
-
-      Whether the object is visible.
-
-      :Game Scenes: All
-
-   .. property:: StdLib.ColorRGB Color { get; set; }
-
-      The color of the object, as an RGB triple with components from 0 to 1.
-
-      :Game Scenes: All
-
-   .. function:: void Remove()
-
-      Remove the object.
-
-
-      :Game Scenes: All
+   
 
 
 
@@ -184,42 +200,25 @@ Drawing
 
    A line through a list of points. Created using :meth:`Drawing.AddPolyline`.
 
+   | Base class: :type:`Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :type:`Drawable`: :prop:`ReferenceFrame <Drawable.ReferenceFrame>`, :prop:`Visible <Drawable.Visible>`, :prop:`Color <Drawable.Color>`, :meth:`Remove <Drawable.Remove>`
+
    .. property:: System.Collections.Generic.IList<System.Tuple<double,double,double>> Vertices { get; set; }
 
       The points the line passes through, in meters.
 
-      :Game Scenes: All
+   
 
    .. property:: bool Closed { get; set; }
 
       Whether the line joins the last point back to the first.
 
-      :Game Scenes: All
-
-   .. property:: ReferenceFrame ReferenceFrame { get; set; }
-
-      The reference frame for the positions and directions of the object.
-
-      :Game Scenes: All
-
-   .. property:: bool Visible { get; set; }
-
-      Whether the object is visible.
-
-      :Game Scenes: All
-
-   .. property:: StdLib.ColorRGB Color { get; set; }
-
-      The color of the object, as an RGB triple with components from 0 to 1.
-
-      :Game Scenes: All
-
-   .. function:: void Remove()
-
-      Remove the object.
-
-
-      :Game Scenes: All
+   
 
 
 
@@ -227,48 +226,31 @@ Drawing
 
    A circle. Created using :meth:`Drawing.AddCircle`.
 
+   | Base class: :type:`Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :type:`Drawable`: :prop:`ReferenceFrame <Drawable.ReferenceFrame>`, :prop:`Visible <Drawable.Visible>`, :prop:`Color <Drawable.Color>`, :meth:`Remove <Drawable.Remove>`
+
    .. property:: System.Tuple<double,double,double> Center { get; set; }
 
       The position of the center of the circle, in meters.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Tuple<double,double,double> Normal { get; set; }
 
       The direction normal to the plane of the circle, as a unit vector.
 
-      :Game Scenes: All
+   
 
    .. property:: float Radius { get; set; }
 
       The radius of the circle, in meters.
 
-      :Game Scenes: All
-
-   .. property:: ReferenceFrame ReferenceFrame { get; set; }
-
-      The reference frame for the positions and directions of the object.
-
-      :Game Scenes: All
-
-   .. property:: bool Visible { get; set; }
-
-      Whether the object is visible.
-
-      :Game Scenes: All
-
-   .. property:: StdLib.ColorRGB Color { get; set; }
-
-      The color of the object, as an RGB triple with components from 0 to 1.
-
-      :Game Scenes: All
-
-   .. function:: void Remove()
-
-      Remove the object.
-
-
-      :Game Scenes: All
+   
 
 
 
@@ -276,24 +258,31 @@ Drawing
 
    An arc of a circle. Created using :meth:`Drawing.AddArc`.
 
+   | Base class: :type:`Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :type:`Drawable`: :prop:`ReferenceFrame <Drawable.ReferenceFrame>`, :prop:`Visible <Drawable.Visible>`, :prop:`Color <Drawable.Color>`, :meth:`Remove <Drawable.Remove>`
+
    .. property:: System.Tuple<double,double,double> Center { get; set; }
 
       The position of the center of the arc's circle, in meters.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Tuple<double,double,double> Normal { get; set; }
 
       The direction normal to the plane of the arc, as a unit vector.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Tuple<double,double,double> StartDirection { get; set; }
 
       The direction from the center to the start of the arc, as a unit vector.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -303,38 +292,13 @@ Drawing
 
       The angle the arc turns through, counterclockwise about :prop:`Arc.Normal`, in radians.
 
-      :Game Scenes: All
+   
 
    .. property:: float Radius { get; set; }
 
       The radius of the arc, in meters.
 
-      :Game Scenes: All
-
-   .. property:: ReferenceFrame ReferenceFrame { get; set; }
-
-      The reference frame for the positions and directions of the object.
-
-      :Game Scenes: All
-
-   .. property:: bool Visible { get; set; }
-
-      Whether the object is visible.
-
-      :Game Scenes: All
-
-   .. property:: StdLib.ColorRGB Color { get; set; }
-
-      The color of the object, as an RGB triple with components from 0 to 1.
-
-      :Game Scenes: All
-
-   .. function:: void Remove()
-
-      Remove the object.
-
-
-      :Game Scenes: All
+   
 
 
 
@@ -342,48 +306,31 @@ Drawing
 
    The edges of a box. Created using :meth:`Drawing.AddBox`.
 
+   | Base class: :type:`Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :type:`Drawable`: :prop:`ReferenceFrame <Drawable.ReferenceFrame>`, :prop:`Visible <Drawable.Visible>`, :prop:`Color <Drawable.Color>`, :meth:`Remove <Drawable.Remove>`
+
    .. property:: System.Tuple<double,double,double> Center { get; set; }
 
       The position of the center of the box, in meters.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Tuple<double,double,double> Size { get; set; }
 
       The lengths of the box's edges along its x, y and z axes, in meters.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Tuple<double,double,double,double> Rotation { get; set; }
 
       The rotation of the box's axes, as a quaternion of the form ``(x, y, z, w)``.
 
-      :Game Scenes: All
-
-   .. property:: ReferenceFrame ReferenceFrame { get; set; }
-
-      The reference frame for the positions and directions of the object.
-
-      :Game Scenes: All
-
-   .. property:: bool Visible { get; set; }
-
-      Whether the object is visible.
-
-      :Game Scenes: All
-
-   .. property:: StdLib.ColorRGB Color { get; set; }
-
-      The color of the object, as an RGB triple with components from 0 to 1.
-
-      :Game Scenes: All
-
-   .. function:: void Remove()
-
-      Remove the object.
-
-
-      :Game Scenes: All
+   
 
 
 
@@ -391,42 +338,25 @@ Drawing
 
    A solid sphere. Created using :meth:`Drawing.AddSphere`.
 
+   | Base class: :type:`Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :type:`Drawable`: :prop:`ReferenceFrame <Drawable.ReferenceFrame>`, :prop:`Visible <Drawable.Visible>`, :prop:`Color <Drawable.Color>`, :meth:`Remove <Drawable.Remove>`
+
    .. property:: System.Tuple<double,double,double> Center { get; set; }
 
       The position of the center of the sphere, in meters.
 
-      :Game Scenes: All
+   
 
    .. property:: float Radius { get; set; }
 
       The radius of the sphere, in meters.
 
-      :Game Scenes: All
-
-   .. property:: ReferenceFrame ReferenceFrame { get; set; }
-
-      The reference frame for the positions and directions of the object.
-
-      :Game Scenes: All
-
-   .. property:: bool Visible { get; set; }
-
-      Whether the object is visible.
-
-      :Game Scenes: All
-
-   .. property:: StdLib.ColorRGB Color { get; set; }
-
-      The color of the object, as an RGB triple with components from 0 to 1.
-
-      :Game Scenes: All
-
-   .. function:: void Remove()
-
-      Remove the object.
-
-
-      :Game Scenes: All
+   
 
 
 
@@ -438,45 +368,26 @@ Drawing
 
       The text is hidden with the game's UI.
 
+   | Base class: :type:`Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :type:`Drawable`: :prop:`ReferenceFrame <Drawable.ReferenceFrame>`, :prop:`Visible <Drawable.Visible>`, :prop:`Color <Drawable.Color>`, :meth:`Remove <Drawable.Remove>`
+
    .. property:: string Content { get; set; }
 
       The text.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Tuple<double,double,double> Position { get; set; }
 
       The position of the center of the text, in meters.
 
-      :Game Scenes: All
+   
 
    .. property:: float Size { get; set; }
 
       The height of the font, in pixels.
-
-      :Game Scenes: All
-
-   .. property:: ReferenceFrame ReferenceFrame { get; set; }
-
-      The reference frame for the positions and directions of the object.
-
-      :Game Scenes: All
-
-   .. property:: bool Visible { get; set; }
-
-      Whether the object is visible.
-
-      :Game Scenes: All
-
-   .. property:: StdLib.ColorRGB Color { get; set; }
-
-      The color of the object, as an RGB triple with components from 0 to 1.
-
-      :Game Scenes: All
-
-   .. function:: void Remove()
-
-      Remove the object.
-
-
-      :Game Scenes: All

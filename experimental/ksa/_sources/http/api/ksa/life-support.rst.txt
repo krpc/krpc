@@ -20,8 +20,9 @@ from :http:get:`/ksa/vehicle/(id)/life-support`, :http:get:`/ksa/habitat-zone/(i
    lasts forever in breathable air outside the vehicle.
 
 
-A ``LifeSupport`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``LifeSupport`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /ksa/life-support/(id)/kittens
@@ -235,8 +236,9 @@ Obtained from :http:get:`/ksa/vehicle/(id)/habitat-zones` or :http:get:`/ksa/hab
    port hatch.
 
 
-A ``HabitatZone`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``HabitatZone`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /ksa/habitat-zone/(id)/vehicle
@@ -400,7 +402,7 @@ an object takes it as ``(id)``.
 
 .. rubric:: Mission
 
-The mission planned for a vehicle in the editor's life support window. Obtained from
+The mission planned for a vehicle in the game's mission planner. Obtained from
 :http:get:`/ksa/vehicle/(id)/mission`.
 
 .. note::
@@ -409,18 +411,42 @@ The mission planned for a vehicle in the editor's life support window. Obtained 
    habitat zone against them. See :http:get:`/ksa/habitat-zone/(id)/mission-supplies`.
 
 
-A ``Mission`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Mission`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /ksa/mission/(id)/destination
 
    Where the mission goes.
 
+   .. note::
+
+      The destination, :http:get:`/ksa/mission/(id)/arrival` and :http:get:`/ksa/mission/(id)/trip` are the inputs of the
+      game's quick plan, which writes the mission's steps. Setting one of them rewrites the
+      steps, and clears :http:get:`/ksa/mission/(id)/custom` and :http:get:`/ksa/mission/(id)/edited`. A plan whose steps
+      were edited can differ from them.
+
 
    :param id: The identifier of the :ref:`Mission <http-KSA.Mission>` object.
 
    :resjson KSA.MissionDestination value:
+
+.. http:put:: /ksa/mission/(id)/destination
+
+   Where the mission goes.
+
+   .. note::
+
+      The destination, :http:get:`/ksa/mission/(id)/arrival` and :http:get:`/ksa/mission/(id)/trip` are the inputs of the
+      game's quick plan, which writes the mission's steps. Setting one of them rewrites the
+      steps, and clears :http:get:`/ksa/mission/(id)/custom` and :http:get:`/ksa/mission/(id)/edited`. A plan whose steps
+      were edited can differ from them.
+
+
+   :param id: The identifier of the :ref:`Mission <http-KSA.Mission>` object.
+
+   :reqjson KSA.MissionDestination value: The new value.
 
 
 
@@ -428,12 +454,30 @@ an object takes it as ``(id)``.
 .. http:get:: /ksa/mission/(id)/body
 
    The body the mission goes to, or ``null`` if it has no destination. For a low
-   orbit, this is the home body.
+   orbit, this is the body the mission starts from.
+
+   .. note::
+
+      Setting a body sets :http:get:`/ksa/mission/(id)/destination` to the body, and rewrites the steps.
 
 
    :param id: The identifier of the :ref:`Mission <http-KSA.Mission>` object.
 
    :resjson KSA.Body? value:
+
+.. http:put:: /ksa/mission/(id)/body
+
+   The body the mission goes to, or ``null`` if it has no destination. For a low
+   orbit, this is the body the mission starts from.
+
+   .. note::
+
+      Setting a body sets :http:get:`/ksa/mission/(id)/destination` to the body, and rewrites the steps.
+
+
+   :param id: The identifier of the :ref:`Mission <http-KSA.Mission>` object.
+
+   :reqjson KSA.Body? value: The new value.
 
 
 
@@ -447,6 +491,15 @@ an object takes it as ``(id)``.
 
    :resjson KSA.MissionArrival value:
 
+.. http:put:: /ksa/mission/(id)/arrival
+
+   What the mission does at its destination.
+
+
+   :param id: The identifier of the :ref:`Mission <http-KSA.Mission>` object.
+
+   :reqjson KSA.MissionArrival value: The new value.
+
 
 
 
@@ -459,22 +512,45 @@ an object takes it as ``(id)``.
 
    :resjson KSA.MissionTrip value:
 
+.. http:put:: /ksa/mission/(id)/trip
+
+   Whether the mission comes back.
+
+
+   :param id: The identifier of the :ref:`Mission <http-KSA.Mission>` object.
+
+   :reqjson KSA.MissionTrip value: The new value.
+
 
 
 
 .. http:get:: /ksa/mission/(id)/stay
 
-   The time planned at the destination, in seconds.
+   The time planned at each destination, in seconds.
 
    .. note::
 
       The game rounds a stay before a return up to the next transfer window home. See
-      :http:get:`/ksa/mission/(id)/stay-time`.
+      :http:get:`/ksa/mission/(id)/stay-time`. A stay step can set its own length.
 
 
    :param id: The identifier of the :ref:`Mission <http-KSA.Mission>` object.
 
    :resjson float value:
+
+.. http:put:: /ksa/mission/(id)/stay
+
+   The time planned at each destination, in seconds.
+
+   .. note::
+
+      The game rounds a stay before a return up to the next transfer window home. See
+      :http:get:`/ksa/mission/(id)/stay-time`. A stay step can set its own length.
+
+
+   :param id: The identifier of the :ref:`Mission <http-KSA.Mission>` object.
+
+   :reqjson float value: The new value.
 
 
 
@@ -484,10 +560,28 @@ an object takes it as ``(id)``.
    Whether the mission has a length set by the player, in place of legs timed from
    its destination. See :http:get:`/ksa/mission/(id)/custom-length`.
 
+   .. note::
+
+      Setting it rewrites the steps. A mission made custom keeps its planned length.
+
 
    :param id: The identifier of the :ref:`Mission <http-KSA.Mission>` object.
 
    :resjson bool value:
+
+.. http:put:: /ksa/mission/(id)/custom
+
+   Whether the mission has a length set by the player, in place of legs timed from
+   its destination. See :http:get:`/ksa/mission/(id)/custom-length`.
+
+   .. note::
+
+      Setting it rewrites the steps. A mission made custom keeps its planned length.
+
+
+   :param id: The identifier of the :ref:`Mission <http-KSA.Mission>` object.
+
+   :reqjson bool value: The new value.
 
 
 
@@ -500,6 +594,15 @@ an object takes it as ``(id)``.
    :param id: The identifier of the :ref:`Mission <http-KSA.Mission>` object.
 
    :resjson float value:
+
+.. http:put:: /ksa/mission/(id)/custom-length
+
+   The length of a mission with :http:get:`/ksa/mission/(id)/custom` set, in seconds.
+
+
+   :param id: The identifier of the :ref:`Mission <http-KSA.Mission>` object.
+
+   :reqjson float value: The new value.
 
 
 
@@ -584,8 +687,13 @@ an object takes it as ``(id)``.
 
 .. http:get:: /ksa/mission/(id)/time-left
 
-   The time left in the mission as planned, counted from the vehicle's launch, in
-   seconds.
+   The time left in the mission, in seconds.
+
+   .. note::
+
+      Each leg is timed as planned, counted from the start of the plan, until the vehicle
+      arrives, leaves or returns home. The real times are used from then on. A plan starts
+      at the vehicle's launch, or where the player last planned it from in flight.
 
 
    :param id: The identifier of the :ref:`Mission <http-KSA.Mission>` object.
@@ -602,7 +710,9 @@ an object takes it as ``(id)``.
 
    .. note::
 
-      The game records the arrival for a mission to another body.
+      The game records the arrival for a mission to another body: on entering its sphere
+      of influence for a flyby, on capture into orbit for an orbit, and on touchdown for a
+      landing.
 
 
    :param id: The identifier of the :ref:`Mission <http-KSA.Mission>` object.
@@ -625,6 +735,376 @@ an object takes it as ``(id)``.
 
 
 
+.. http:get:: /ksa/mission/(id)/return-ut
+
+   The universal time the vehicle landed or splashed down at the end of its trip home,
+   in seconds. Not a number until it has.
+
+   .. note::
+
+      The game records the return for a return trip to another body. The trip home ends at
+      the body the mission returns to, by default the body it launched from.
+
+
+   :param id: The identifier of the :ref:`Mission <http-KSA.Mission>` object.
+
+   :resjson double value:
+
+
+
+
+.. http:get:: /ksa/mission/(id)/steps
+
+   The steps of the mission.
+
+
+   :param id: The identifier of the :ref:`Mission <http-KSA.Mission>` object.
+
+   :resjson list<KSA.MissionStep> value:
+
+
+
+
+.. http:get:: /ksa/mission/(id)/current-step
+
+   The first step the vehicle has not done, or ``null`` if it has done them all.
+
+
+   :param id: The identifier of the :ref:`Mission <http-KSA.Mission>` object.
+
+   :resjson KSA.MissionStep? value:
+
+
+
+
+.. http:get:: /ksa/mission/(id)/edited
+
+   Whether the steps were edited since the quick plan wrote them.
+
+
+   :param id: The identifier of the :ref:`Mission <http-KSA.Mission>` object.
+
+   :resjson bool value:
+
+
+
+
+.. http:post:: /ksa/mission/(id)/add-destination
+
+   Add a visit to a body: a transfer to it and the steps of the arrival.
+
+
+   :param id: The identifier of the :ref:`Mission <http-KSA.Mission>` object.
+
+   :reqjson KSA.Body body: The body.
+   :reqjson KSA.MissionArrival arrival: What the visit does at the body.
+   :reqjson KSA.MissionStep? after: The step to add the visit after, or ``null`` for before the trip home. Optional, defaults to ``null``.
+   :resjson KSA.MissionStep value: The last step of the visit.
+
+
+
+
+
+.. http:post:: /ksa/mission/(id)/add-step
+
+   Add a step at the body the plan is at.
+
+   .. note::
+
+      Throws an exception if the plan cannot take the kind of step at that place, such as
+      a landing during a flyby. Use :http:post:`/ksa/mission/(id)/add-destination` for a transfer to a body.
+
+
+   :param id: The identifier of the :ref:`Mission <http-KSA.Mission>` object.
+
+   :reqjson KSA.MissionStepKind kind: The kind of step.
+   :reqjson KSA.MissionStep? after: The step to add it after, or ``null`` for the end of the plan. Optional, defaults to ``null``.
+   :resjson KSA.MissionStep value: The new step.
+
+
+
+
+
+.. http:get:: /ksa/mission/(id)/return-to
+
+   The body the mission returns to, by default the body it launched from.
+
+   .. note::
+
+      Setting it rewrites the trip home. Throws an exception if the body is not in the
+      current star system.
+
+
+   :param id: The identifier of the :ref:`Mission <http-KSA.Mission>` object.
+
+   :resjson KSA.Body value:
+
+.. http:put:: /ksa/mission/(id)/return-to
+
+   The body the mission returns to, by default the body it launched from.
+
+   .. note::
+
+      Setting it rewrites the trip home. Throws an exception if the body is not in the
+      current star system.
+
+
+   :param id: The identifier of the :ref:`Mission <http-KSA.Mission>` object.
+
+   :reqjson KSA.Body value: The new value.
+
+
+
+
+.. http:get:: /ksa/mission/(id)/start-ut
+
+   The universal time the plan starts, in seconds. This is the vehicle's launch, or the
+   time of :http:post:`/ksa/mission/(id)/plan-from-here`.
+
+
+   :param id: The identifier of the :ref:`Mission <http-KSA.Mission>` object.
+
+   :resjson double value:
+
+
+
+
+.. http:get:: /ksa/mission/(id)/planned-from-here
+
+   Whether the plan starts from where the vehicle was at :http:get:`/ksa/mission/(id)/start-ut`, rather
+   than from its launch.
+
+
+   :param id: The identifier of the :ref:`Mission <http-KSA.Mission>` object.
+
+   :resjson bool value:
+
+
+
+
+.. http:post:: /ksa/mission/(id)/plan-from-here
+
+   Start the plan from where the vehicle is now, and rewrite its steps from the quick
+   plan.
+
+   .. note::
+
+      Clears :http:get:`/ksa/mission/(id)/arrival-ut`, :http:get:`/ksa/mission/(id)/departure-ut` and :http:get:`/ksa/mission/(id)/return-ut`.
+      Throws an exception if the vehicle is leaving its body, or is in a suborbital flight.
+
+
+   :param id: The identifier of the :ref:`Mission <http-KSA.Mission>` object.
+
+
+
+
+
+
+.. http:post:: /ksa/mission/(id)/plan-from-launch
+
+   Start the plan from the vehicle's launch, and rewrite its steps from the quick plan.
+
+
+   :param id: The identifier of the :ref:`Mission <http-KSA.Mission>` object.
+
+
+
+
+
+
+.. http:get:: /ksa/mission/(id)/correct-automatically
+
+   Whether the game corrects the planned burns of the mission as the vehicle flies.
+
+
+   :param id: The identifier of the :ref:`Mission <http-KSA.Mission>` object.
+
+   :resjson bool value:
+
+.. http:put:: /ksa/mission/(id)/correct-automatically
+
+   Whether the game corrects the planned burns of the mission as the vehicle flies.
+
+
+   :param id: The identifier of the :ref:`Mission <http-KSA.Mission>` object.
+
+   :reqjson bool value: The new value.
+
+
+
+
+.. http:get:: /ksa/mission/(id)/delta-v
+
+   The delta-V the mission needs, with the margin, in :math:`\mathrm{m/s}`.
+
+   .. note::
+
+      Each step is worked out as the game's mission planner does, with the thrust and
+      exhaust speed of the stages in air for launches and landings. Steps done, and steps
+      with planned burns, count as the planner counts them in flight.
+
+
+   :param id: The identifier of the :ref:`Mission <http-KSA.Mission>` object.
+
+   :resjson float value:
+
+
+
+
+.. http:get:: /ksa/mission/(id)/delta-v-carried
+
+   The delta-V the vehicle's stages carry for the mission, in :math:`\mathrm{m/s}`.
+
+
+   :param id: The identifier of the :ref:`Mission <http-KSA.Mission>` object.
+
+   :resjson float value:
+
+
+
+
+.. http:get:: /ksa/mission/(id)/delta-v-short
+
+   The delta-V the mission needs beyond what the stages carry, in :math:`\mathrm{m/s}`.
+   Zero when the stages carry enough.
+
+
+   :param id: The identifier of the :ref:`Mission <http-KSA.Mission>` object.
+
+   :resjson float value:
+
+
+
+
+.. http:get:: /ksa/mission/(id)/delta-v-margin
+
+   The margin added to the delta-V of each step, as a fraction, e.g. 0.1 for ten
+   percent. The game's settings set it.
+
+
+   :param id: The identifier of the :ref:`Mission <http-KSA.Mission>` object.
+
+   :resjson float value:
+
+
+
+
+.. http:get:: /ksa/mission/(id)/stage-delta-v
+
+   The delta-V each stage delivers on the mission, in :math:`\mathrm{m/s}`, keyed by the
+   stage's sequence number.
+
+   .. note::
+
+      A stage that fires in air delivers less than in vacuum. See
+      :http:get:`/ksa/mission/(id)/stage-vacuum-delta-v` and :http:get:`/ksa/part/(id)/sequence`.
+
+
+   :param id: The identifier of the :ref:`Mission <http-KSA.Mission>` object.
+
+   :resjson dictionary<int32, float> value:
+
+
+
+
+.. http:get:: /ksa/mission/(id)/stage-vacuum-delta-v
+
+   The delta-V of each stage in vacuum, in :math:`\mathrm{m/s}`, keyed by the stage's
+   sequence number.
+
+
+   :param id: The identifier of the :ref:`Mission <http-KSA.Mission>` object.
+
+   :resjson dictionary<int32, float> value:
+
+
+
+
+.. http:post:: /ksa/mission/(id)/plan-burns
+
+   Plan the burns of the steps ahead, as the game's mission planner does. Completes
+   once the planner has finished, and returns how far it got.
+
+   .. note::
+
+      The planner stops at the next landing or aerobrake. The burns it plans are held as a
+      preview, until :http:post:`/ksa/mission/(id)/create-burns` adds them to the vehicle. The game holds one
+      preview for every vehicle, so planning discards the preview of another vehicle, and
+      the mission planner window shares it. Throws an exception if the vehicle is on the
+      ground, has not done its launch step, or has no steps ahead.
+
+
+   :param id: The identifier of the :ref:`Mission <http-KSA.Mission>` object.
+
+   :resjson KSA.MissionBurnPlanStatus value:
+   :Multi-Tick: May take more than one game update to complete.
+
+
+
+
+
+.. http:get:: /ksa/mission/(id)/planned-burn-count
+
+   The number of burns in the preview of :http:post:`/ksa/mission/(id)/plan-burns`.
+
+   .. note::
+
+      Zero while the burns are being planned, and when the vehicle has no preview.
+
+
+   :param id: The identifier of the :ref:`Mission <http-KSA.Mission>` object.
+
+   :resjson int32 value:
+
+
+
+
+.. http:post:: /ksa/mission/(id)/create-burns
+
+   Add the burns of the preview of :http:post:`/ksa/mission/(id)/plan-burns` to the vehicle, in place of
+   the burns created for the mission before. Completes once the vehicle has them.
+
+   .. note::
+
+      Throws an exception if the vehicle has no preview with burns, or if the vehicle's
+      path has changed or a burn time has passed since the burns were planned. See
+      :http:get:`/ksa/burn/(id)/mission-step`.
+
+
+   :param id: The identifier of the :ref:`Mission <http-KSA.Mission>` object.
+
+   :Multi-Tick: May take more than one game update to complete.
+
+
+
+
+
+.. http:post:: /ksa/mission/(id)/discard-burns
+
+   Discard the preview of :http:post:`/ksa/mission/(id)/plan-burns`, and stop the planner if it is running.
+
+
+   :param id: The identifier of the :ref:`Mission <http-KSA.Mission>` object.
+
+
+
+
+
+
+.. http:post:: /ksa/mission/(id)/remove-burns
+
+   Remove the vehicle's burns created for the mission, and stop the game correcting
+   them. Completes once the vehicle no longer has them.
+
+
+   :param id: The identifier of the :ref:`Mission <http-KSA.Mission>` object.
+
+   :Multi-Tick: May take more than one game update to complete.
+
+
+
+
+
 
 .. _http-KSA.MissionDestination:
 
@@ -640,7 +1120,7 @@ Passed and returned as the name of one of its values:
 
 
 ``"low_orbit"``
-   A low orbit around the home body.
+   A low orbit around the body the mission starts from.
 
 
 ``"body"``
@@ -688,6 +1168,493 @@ Passed and returned as the name of one of its values:
 
 
 
+.. _http-KSA.MissionStep:
+
+.. rubric:: MissionStep
+
+A step of a mission, such as a transfer, a capture or a stay. Obtained from
+:http:get:`/ksa/mission/(id)/steps`.
+
+.. note::
+
+   A step is identified by its place in the plan. Adding or removing a step before it
+   moves it to another step.
+
+
+A ``MissionStep`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
+
+
+.. http:get:: /ksa/mission-step/(id)/index
+
+   The place of the step in the plan, counting from zero.
+
+
+   :param id: The identifier of the :ref:`MissionStep <http-KSA.MissionStep>` object.
+
+   :resjson int32 value:
+
+
+
+
+.. http:get:: /ksa/mission-step/(id)/kind
+
+   The kind of step.
+
+
+   :param id: The identifier of the :ref:`MissionStep <http-KSA.MissionStep>` object.
+
+   :resjson KSA.MissionStepKind value:
+
+
+
+
+.. http:get:: /ksa/mission-step/(id)/body
+
+   The body of the step, or ``null`` if the body is not in the current star system.
+
+
+   :param id: The identifier of the :ref:`MissionStep <http-KSA.MissionStep>` object.
+
+   :resjson KSA.Body? value:
+
+
+
+
+.. http:get:: /ksa/mission-step/(id)/stay-length
+
+   The length of a stay step, in seconds. Throws an exception if the step is not a stay.
+
+   .. note::
+
+      A stay is :http:get:`/ksa/mission/(id)/stay` long until a length is set. See
+      :http:post:`/ksa/mission-step/(id)/reset-stay-length`.
+
+
+   :param id: The identifier of the :ref:`MissionStep <http-KSA.MissionStep>` object.
+
+   :resjson float value:
+
+.. http:put:: /ksa/mission-step/(id)/stay-length
+
+   The length of a stay step, in seconds. Throws an exception if the step is not a stay.
+
+   .. note::
+
+      A stay is :http:get:`/ksa/mission/(id)/stay` long until a length is set. See
+      :http:post:`/ksa/mission-step/(id)/reset-stay-length`.
+
+
+   :param id: The identifier of the :ref:`MissionStep <http-KSA.MissionStep>` object.
+
+   :reqjson float value: The new value.
+
+
+
+
+.. http:post:: /ksa/mission-step/(id)/reset-stay-length
+
+   Set the length of a stay step back to :http:get:`/ksa/mission/(id)/stay`.
+
+
+   :param id: The identifier of the :ref:`MissionStep <http-KSA.MissionStep>` object.
+
+
+
+
+
+
+.. http:get:: /ksa/mission-step/(id)/arrival-altitude
+
+   The altitude the step arrives at, in meters above the body's mean radius. For an
+   aerobrake, the altitude the vehicle dips to.
+
+   .. note::
+
+      Until set, the game picks a low orbit, or for an aerobrake a depth into the
+      atmosphere. See :http:post:`/ksa/mission-step/(id)/reset-arrival-altitude`.
+
+
+   :param id: The identifier of the :ref:`MissionStep <http-KSA.MissionStep>` object.
+
+   :resjson double value:
+
+.. http:put:: /ksa/mission-step/(id)/arrival-altitude
+
+   The altitude the step arrives at, in meters above the body's mean radius. For an
+   aerobrake, the altitude the vehicle dips to.
+
+   .. note::
+
+      Until set, the game picks a low orbit, or for an aerobrake a depth into the
+      atmosphere. See :http:post:`/ksa/mission-step/(id)/reset-arrival-altitude`.
+
+
+   :param id: The identifier of the :ref:`MissionStep <http-KSA.MissionStep>` object.
+
+   :reqjson double value: The new value.
+
+
+
+
+.. http:post:: /ksa/mission-step/(id)/reset-arrival-altitude
+
+   Set the arrival altitude of the step back to the game's choice.
+
+
+   :param id: The identifier of the :ref:`MissionStep <http-KSA.MissionStep>` object.
+
+
+
+
+
+
+.. http:get:: /ksa/mission-step/(id)/aerobrake
+
+   Whether the step slows the vehicle in the body's atmosphere.
+
+   .. note::
+
+      Setting it throws an exception if the body has no atmosphere, or the step is a
+      flyby.
+
+
+   :param id: The identifier of the :ref:`MissionStep <http-KSA.MissionStep>` object.
+
+   :resjson bool value:
+
+.. http:put:: /ksa/mission-step/(id)/aerobrake
+
+   Whether the step slows the vehicle in the body's atmosphere.
+
+   .. note::
+
+      Setting it throws an exception if the body has no atmosphere, or the step is a
+      flyby.
+
+
+   :param id: The identifier of the :ref:`MissionStep <http-KSA.MissionStep>` object.
+
+   :reqjson bool value: The new value.
+
+
+
+
+.. http:get:: /ksa/mission-step/(id)/time
+
+   The planned time of the step, in seconds.
+
+
+   :param id: The identifier of the :ref:`MissionStep <http-KSA.MissionStep>` object.
+
+   :resjson float value:
+
+
+
+
+.. http:get:: /ksa/mission-step/(id)/wait
+
+   The time the step waits for a transfer window home, in seconds.
+
+
+   :param id: The identifier of the :ref:`MissionStep <http-KSA.MissionStep>` object.
+
+   :resjson float value:
+
+
+
+
+.. http:get:: /ksa/mission-step/(id)/leg
+
+   The leg of the mission the step is in.
+
+
+   :param id: The identifier of the :ref:`MissionStep <http-KSA.MissionStep>` object.
+
+   :resjson KSA.MissionLeg value:
+
+
+
+
+.. http:get:: /ksa/mission-step/(id)/done
+
+   Whether the vehicle has done the step.
+
+
+   :param id: The identifier of the :ref:`MissionStep <http-KSA.MissionStep>` object.
+
+   :resjson bool value:
+
+
+
+
+.. http:get:: /ksa/mission-step/(id)/done-ut
+
+   The universal time the vehicle did the step, in seconds. Not a number until it has.
+
+
+   :param id: The identifier of the :ref:`MissionStep <http-KSA.MissionStep>` object.
+
+   :resjson double value:
+
+
+
+
+.. http:get:: /ksa/mission-step/(id)/delta-v
+
+   The delta-V the step needs, in :math:`\mathrm{m/s}`. Not a number if a body of the
+   plan, up to this step, is not in the current star system.
+
+   .. note::
+
+      Setting it fixes the step's delta-V in place of the game's figure. See
+      :http:post:`/ksa/mission-step/(id)/reset-delta-v`. Throws an exception if the value is negative.
+
+
+   :param id: The identifier of the :ref:`MissionStep <http-KSA.MissionStep>` object.
+
+   :resjson float value:
+
+.. http:put:: /ksa/mission-step/(id)/delta-v
+
+   The delta-V the step needs, in :math:`\mathrm{m/s}`. Not a number if a body of the
+   plan, up to this step, is not in the current star system.
+
+   .. note::
+
+      Setting it fixes the step's delta-V in place of the game's figure. See
+      :http:post:`/ksa/mission-step/(id)/reset-delta-v`. Throws an exception if the value is negative.
+
+
+   :param id: The identifier of the :ref:`MissionStep <http-KSA.MissionStep>` object.
+
+   :reqjson float value: The new value.
+
+
+
+
+.. http:post:: /ksa/mission-step/(id)/reset-delta-v
+
+   Set the delta-V of the step back to the game's figure.
+
+
+   :param id: The identifier of the :ref:`MissionStep <http-KSA.MissionStep>` object.
+
+
+
+
+
+
+.. http:get:: /ksa/mission-step/(id)/delta-v-status
+
+   How the delta-V of the step was found.
+
+
+   :param id: The identifier of the :ref:`MissionStep <http-KSA.MissionStep>` object.
+
+   :resjson KSA.MissionDeltaVStatus value:
+
+
+
+
+.. http:get:: /ksa/mission-step/(id)/delta-v-with-margin
+
+   The delta-V of the step with the margin, in :math:`\mathrm{m/s}`. See
+   :http:get:`/ksa/mission/(id)/delta-v-margin`.
+
+
+   :param id: The identifier of the :ref:`MissionStep <http-KSA.MissionStep>` object.
+
+   :resjson float value:
+
+
+
+
+.. http:get:: /ksa/mission-step/(id)/delta-v-short
+
+   The delta-V of the step beyond what the stages have left, in :math:`\mathrm{m/s}`.
+
+
+   :param id: The identifier of the :ref:`MissionStep <http-KSA.MissionStep>` object.
+
+   :resjson float value:
+
+
+
+
+.. http:get:: /ksa/mission-step/(id)/twr
+
+   The thrust to weight ratio of the stage that flies a launch or a powered landing.
+   Zero if the vehicle has no engines for it, and not a number for other steps.
+
+
+   :param id: The identifier of the :ref:`MissionStep <http-KSA.MissionStep>` object.
+
+   :resjson float value:
+
+
+
+
+.. http:post:: /ksa/mission-step/(id)/remove
+
+   Remove the step from the plan. Removing a transfer removes the steps of its visit.
+
+
+   :param id: The identifier of the :ref:`MissionStep <http-KSA.MissionStep>` object.
+
+
+
+
+
+
+
+.. _http-KSA.MissionStepKind:
+
+.. rubric:: MissionStepKind
+
+The kind of a step of a mission. See :http:get:`/ksa/mission-step/(id)/kind`.
+
+Passed and returned as the name of one of its values:
+
+
+``"launch"``
+   Launch into low orbit.
+
+
+``"transfer"``
+   Transfer to another body.
+
+
+``"capture"``
+   Capture into orbit on arrival.
+
+
+``"land"``
+   Land on the body.
+
+
+``"stay"``
+   Stay at the body.
+
+
+``"flyby"``
+   Fly past the body.
+
+
+``"custom"``
+   A mission with a length set by the player. See :http:get:`/ksa/mission/(id)/custom`.
+
+
+
+.. _http-KSA.MissionDeltaVStatus:
+
+.. rubric:: MissionDeltaVStatus
+
+How the delta-V of a mission step was found. See :http:get:`/ksa/mission-step/(id)/delta-v-status`.
+
+Passed and returned as the name of one of its values:
+
+
+``"worked"``
+   Worked out from the orbits of the step.
+
+
+``"typed"``
+   Set for the step. See :http:get:`/ksa/mission-step/(id)/delta-v`.
+
+
+``"no_burn"``
+   The step needs no burn.
+
+
+``"aerobraked"``
+   The step slows in the atmosphere.
+
+
+``"no_engines"``
+   The vehicle has no engines to fly the step.
+
+
+``"interstellar"``
+   The step goes to another star system.
+
+
+``"unknown_body"``
+   The body of the step is not in the current star system.
+
+
+``"done"``
+   The vehicle has done the step.
+
+
+``"from_burns"``
+   The sum of the burns planned for the step.
+
+
+``"under_way"``
+   The vehicle is flying the step.
+
+
+
+.. _http-KSA.MissionBurnPlanStatus:
+
+.. rubric:: MissionBurnPlanStatus
+
+The outcome of planning the burns of a mission. See :http:post:`/ksa/mission/(id)/plan-burns`.
+
+Passed and returned as the name of one of its values:
+
+
+``"complete"``
+   Burns are planned for every step.
+
+
+``"stopped_at_land"``
+   Planning stopped at a landing, which the planner leaves to the pilot.
+
+
+``"landing_misses_destination"``
+   The path lands short of the destination.
+
+
+``"stopped_at_aerobrake"``
+   Planning stopped at an aerobrake, which changes the orbit in a way the planner cannot predict.
+
+
+``"step_not_plannable"``
+   A step cannot be planned.
+
+
+``"no_usable_transfer"``
+   No transfer to the next body was found.
+
+
+``"correction_failed"``
+   A correction burn could not be planned.
+
+
+``"misses_target"``
+   The path misses the target body.
+
+
+``"no_path_onward"``
+   No path leads on from a step.
+
+
+``"canceled"``
+   The planning was canceled.
+
+
+``"failed"``
+   The planner failed.
+
+
+``"under_way_misses"``
+   The step under way misses its target.
+
+
+
 .. _http-KSA.MissionLeg:
 
 .. rubric:: MissionLeg
@@ -719,12 +1686,13 @@ the life support window shows it. Obtained from :http:get:`/ksa/habitat-zone/(id
 
 .. note::
 
-   The check takes the legs left in the mission as planned, counted from the vehicle's
-   launch, and the kittens planned for each leg. The times are from now.
+   The check takes the legs left in the mission, as :http:get:`/ksa/mission/(id)/time-left` counts
+   them, and the kittens planned for each leg. The times are from now.
 
 
-A ``MissionSupplies`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``MissionSupplies`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /ksa/mission-supplies/(id)/verdict
@@ -825,8 +1793,9 @@ Passed and returned as the name of one of its values:
 A habitable or storage space in a part, which holds meals and carbon dioxide scrubber
 canisters. Obtained from :http:get:`/ksa/part/(id)/habitats`.
 
-A ``Habitat`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Habitat`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /ksa/habitat/(id)/part
@@ -942,3 +1911,4 @@ an object takes it as ``(id)``.
    :reqjson KSA.Habitat to: The habitat to move the supplies to.
    :reqjson int32 meals: The number of meals to move. Optional, defaults to ``0``.
    :reqjson int32 canisters: The number of canisters to move. Optional, defaults to ``0``.
+   :Multi-Tick: May take more than one game update to complete.

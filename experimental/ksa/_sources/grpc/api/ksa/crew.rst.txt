@@ -426,6 +426,26 @@ Crew
          disabled, or the habitat stores no supplies or is out of reach. See
          :grpc:rpc:`KittenService.CanCarry <krpc.ksa.KittenService.CanCarry>`.
 
+   .. grpc:rpc:: GetFirsts (Kitten.GetFirstsRequest) returns (Kitten.GetFirstsResponse)
+
+      The destinations the kitten has visited.
+
+      :Kitten.GetFirstsRequest:
+         * ``this`` (:grpc:service:`Kitten <krpc.ksa.KittenService>`)
+
+      :Kitten.GetFirstsResponse: ``value`` (``repeated`` :grpc:service:`Destination <krpc.ksa.DestinationService>`)
+
+   .. grpc:rpc:: FirstVisitUT (Kitten.FirstVisitUTRequest) returns (Kitten.FirstVisitUTResponse)
+
+      The universal time the kitten first visited a destination, in seconds. Not a number
+      if it has not visited it.
+
+      :Kitten.FirstVisitUTRequest:
+         * ``this`` (:grpc:service:`Kitten <krpc.ksa.KittenService>`)
+         * ``destination`` (:grpc:service:`Destination <krpc.ksa.DestinationService>`): The destination.
+
+      :Kitten.FirstVisitUTResponse: ``value`` (``double``)
+
 .. grpc:enum:: LocomotionMode
 
    How a kitten on EVA is moving. See :grpc:rpc:`KittenService.GetLocomotionMode <krpc.ksa.KittenService.GetLocomotionMode>`.

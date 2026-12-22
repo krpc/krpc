@@ -15,75 +15,75 @@ Crew
 
       The kitten's name, which is unique in the roster.
 
-      :Game Scenes: All
+   
 
    .. property:: int RosterIndex { get; }
 
       The kitten's position in the agency's roster, from 0. See :prop:`KSA.Kittens <KSA.KSA.Kittens>`.
 
-      :Game Scenes: All
+   
 
    .. property:: Vehicle Vehicle { get; }
 
       The vehicle the kitten is in, or ``null`` if it is not in a seat.
 
-      :Game Scenes: All
+   
 
    .. property:: Seat Seat { get; }
 
       The seat the kitten is in, or ``null`` if it is not in a seat.
 
-      :Game Scenes: All
+   
 
    .. property:: bool KilledInAction { get; }
 
       Whether the kitten has been killed in action.
 
-      :Game Scenes: All
+   
 
    .. property:: DeathCause? CauseOfDeath { get; }
 
       What killed the kitten, or ``null`` if it is alive.
 
-      :Game Scenes: All
+   
 
    .. property:: int MissionCount { get; }
 
       The number of missions the kitten has flown, including the current one.
 
-      :Game Scenes: All
+   
 
    .. property:: float MissionTime { get; }
 
       The time the kitten has spent on missions, including the current one, in seconds.
 
-      :Game Scenes: All
+   
 
    .. property:: float DistanceTraveled { get; }
 
       The distance the kitten has traveled on missions, in meters.
 
-      :Game Scenes: All
+   
 
    .. property:: float FastestSpeed { get; }
 
       The kitten's highest speed on a mission, in meters per second.
 
-      :Game Scenes: All
+   
 
    .. property:: float AcuteDose { get; }
 
       The kitten's acute radiation dose, in sieverts. It heals over time, and causes
       radiation sickness from 1 sievert and death from 4 sieverts.
 
-      :Game Scenes: All
+   
 
    .. property:: float LifetimeDose { get; }
 
       The kitten's lifetime radiation dose, in sieverts. The kitten retires after a
       mission that takes it past 0.6 sieverts.
 
-      :Game Scenes: All
+   
 
    .. property:: float DoseRate { get; }
 
@@ -91,21 +91,20 @@ Crew
       shielding reduces it in a seat, and on EVA the kitten is unshielded. Zero when the
       kitten is not on a mission.
 
-      :Game Scenes: All
+   
 
    .. property:: bool RadiationSickness { get; }
 
       Whether the kitten has radiation sickness, which keeps it from flying.
 
-      :Game Scenes: All
+   
 
    .. property:: float TimeToRadiationSickness { get; }
 
       The time until the kitten gets radiation sickness at its current dose rate, in
       seconds. Infinite if it never does, or the kitten already has it.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -117,8 +116,7 @@ Crew
       The time until the kitten takes a lethal radiation dose at its current dose rate, in
       seconds. Infinite if it never does.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -131,26 +129,26 @@ Crew
       The time until the kitten has recovered from radiation sickness and can fly, resting
       at home, in seconds. Zero if the kitten does not have radiation sickness.
 
-      :Game Scenes: All
+   
 
    .. property:: float RecoveryTime { get; }
 
       The time until the kitten's acute radiation dose has healed below 1 millisievert,
       resting at home, in seconds.
 
-      :Game Scenes: All
+   
 
    .. property:: bool Retired { get; }
 
       Whether the kitten has retired, having reached its lifetime radiation dose limit.
 
-      :Game Scenes: All
+   
 
    .. property:: KittenCondition WorstCondition { get; }
 
       The kitten's worst condition across its supplies.
 
-      :Game Scenes: All
+   
 
    .. function:: KittenCondition Condition(LifeSupportSupply supply)
 
@@ -160,7 +158,7 @@ Crew
 
        * **supply** -- The supply.
 
-      :Game Scenes: All
+   
 
    .. function:: float TimeWithout(LifeSupportSupply supply)
 
@@ -171,7 +169,7 @@ Crew
 
        * **supply** -- The supply.
 
-      :Game Scenes: All
+   
 
    .. function:: float TimeToNextCondition(LifeSupportSupply supply)
 
@@ -182,20 +180,20 @@ Crew
 
        * **supply** -- The supply.
 
-      :Game Scenes: All
+   
 
    .. property:: bool Incapacitated { get; }
 
       Whether the kitten is incapacitated by going without a supply. An incapacitated
       kitten cannot fly the vehicle or move supplies.
 
-      :Game Scenes: All
+   
 
    .. property:: bool OnEva { get; }
 
       Whether the kitten is on EVA.
 
-      :Game Scenes: All
+   
 
    .. function:: void GoOnEva()
 
@@ -203,8 +201,8 @@ Crew
       EVA. The kitten becomes the controlled kitten, see :prop:`KSA.ActiveKitten <KSA.KSA.ActiveKitten>`.
 
 
-      :Game Scenes: All
-
+   
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -214,7 +212,7 @@ Crew
 
       Whether the kitten can go on EVA. See :meth:`Kitten.GoOnEva`.
 
-      :Game Scenes: All
+   
 
    .. function:: Vehicle Board()
 
@@ -223,8 +221,8 @@ Crew
 
 
       :returns: The vehicle the kitten boarded.
-      :Game Scenes: All
-
+   
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -236,13 +234,13 @@ Crew
       Whether the kitten is on EVA and an EVA hatch with a free seat is in range. See
       :meth:`Kitten.Board`.
 
-      :Game Scenes: All
+   
 
    .. property:: LocomotionMode LocomotionMode { get; }
 
       How the kitten on EVA is moving. Throws an exception if the kitten is not on EVA.
 
-      :Game Scenes: All
+   
 
    .. function:: System.Tuple<double,double,double> Position(ReferenceFrame referenceFrame)
 
@@ -253,7 +251,7 @@ Crew
 
        * **referenceFrame** -- The reference frame of the position.
 
-      :Game Scenes: All
+   
 
    .. function:: System.Tuple<double,double,double> Velocity(ReferenceFrame referenceFrame)
 
@@ -265,15 +263,14 @@ Crew
 
        * **referenceFrame** -- The reference frame of the velocity.
 
-      :Game Scenes: All
+   
 
    .. property:: LifeSupport LifeSupport { get; }
 
       How long the supplies in the kitten's suit last, or ``null`` if the kitten is
       not on EVA.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -285,14 +282,14 @@ Crew
       The number of meals the kitten on EVA carries. Throws an exception if the kitten is
       not on EVA.
 
-      :Game Scenes: All
+   
 
    .. property:: int CarriedCanisters { get; }
 
       The number of carbon dioxide scrubber canisters the kitten on EVA carries. Throws an
       exception if the kitten is not on EVA.
 
-      :Game Scenes: All
+   
 
    .. function:: bool CanCarry(Habitat habitat)
 
@@ -303,7 +300,7 @@ Crew
 
        * **habitat** -- The habitat.
 
-      :Game Scenes: All
+   
 
    .. function:: void Take(Habitat habitat, int meals = 0, int canisters = 0)
 
@@ -317,8 +314,8 @@ Crew
        * **meals** -- The number of meals to take.
        * **canisters** -- The number of canisters to take.
 
-      :Game Scenes: All
-
+   
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -338,14 +335,31 @@ Crew
        * **meals** -- The number of meals to stow.
        * **canisters** -- The number of canisters to stow.
 
-      :Game Scenes: All
-
+   
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
          Throws an exception if the kitten is not on EVA or is unwell, life support is
          disabled, or the habitat stores no supplies or is out of reach. See
          :meth:`Kitten.CanCarry`.
+
+   .. property:: System.Collections.Generic.IList<Destination> Firsts { get; }
+
+      The destinations the kitten has visited.
+
+   
+
+   .. function:: double FirstVisitUT(Destination destination)
+
+      The universal time the kitten first visited a destination, in seconds. Not a number
+      if it has not visited it.
+
+      :parameters:
+
+       * **destination** -- The destination.
+
+   
 
 
 
@@ -513,31 +527,31 @@ Crew
 
       The kitten.
 
-      :Game Scenes: All
+   
 
    .. property:: CrewStage Stage { get; }
 
       What happens to the kitten.
 
-      :Game Scenes: All
+   
 
    .. property:: CrewHazard Hazard { get; }
 
       The cause of the event.
 
-      :Game Scenes: All
+   
 
    .. property:: double UT { get; }
 
       The universal time of the event, in seconds.
 
-      :Game Scenes: All
+   
 
    .. property:: float TimeTo { get; }
 
       The time until the event, in seconds. Zero once its time has passed.
 
-      :Game Scenes: All
+   
 
 
 
@@ -607,15 +621,14 @@ Crew
 
       The part the seat is in.
 
-      :Game Scenes: All
+   
 
    .. property:: Kitten Kitten { get; set; }
 
       Returns the kitten in the seat, or ``null`` if the seat is empty, and sets the
       kitten in the seat. Setting ``null`` empties the seat.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 

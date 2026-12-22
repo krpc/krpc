@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>User Interfaces &#8212; kRPC v0.3.0 documentation</title>
+    <title>User Interfaces &#8212; kRPC v0.4.0 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=e259d695"></script>
+    <script src="../_static/documentation_options.js?v=6c02275b"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
@@ -55,7 +55,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.3.0" />
+  <meta name="docsearch:version" content="0.4.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -478,10 +478,30 @@ window until the Done button is clicked:</p>
 script polls these, or waits on them with a stream or an event. Setting a widget’s value from a
 script leaves <code class="docutils literal notranslate"><span class="pre">Changed</span></code> unchanged.</p>
 </section>
+<section id="base-classes">
+<h2>Base Classes<a class="headerlink" href="#base-classes" title="Link to this heading">#</a></h2>
+<p>Each window and widget derives from <code class="docutils literal notranslate"><span class="pre">Widget</span></code>, which has <code class="docutils literal notranslate"><span class="pre">Visible</span></code>, <code class="docutils literal notranslate"><span class="pre">Enabled</span></code> and
+<code class="docutils literal notranslate"><span class="pre">Remove</span></code>. <code class="docutils literal notranslate"><span class="pre">Window</span></code> and <code class="docutils literal notranslate"><span class="pre">Row</span></code> also derive from <code class="docutils literal notranslate"><span class="pre">Container</span></code>, which has the methods that add
+widgets. The toggle, input field, slider and dropdown derive from <code class="docutils literal notranslate"><span class="pre">InputWidget</span></code>, which has
+<code class="docutils literal notranslate"><span class="pre">Changed</span></code>. This script disables the widgets that take input, and leaves the button enabled:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">window</span> <span class="o">=</span> <span class="n">ksa</span><span class="o">.</span><span class="n">UI</span><span class="o">.</span><span class="n">add_window</span><span class="p">(</span><span class="s2">"Controls"</span><span class="p">)</span>
+<span class="n">widgets</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="n">window</span><span class="o">.</span><span class="n">add_slider</span><span class="p">(</span><span class="s2">"Throttle"</span><span class="p">),</span>
+    <span class="n">window</span><span class="o">.</span><span class="n">add_toggle</span><span class="p">(</span><span class="s2">"Engine"</span><span class="p">),</span>
+    <span class="n">window</span><span class="o">.</span><span class="n">add_button</span><span class="p">(</span><span class="s2">"Done"</span><span class="p">),</span>
+<span class="p">]</span>
+<span class="k">for</span> <span class="n">widget</span> <span class="ow">in</span> <span class="n">widgets</span><span class="p">:</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">widget</span><span class="p">,</span> <span class="n">ksa</span><span class="o">.</span><span class="n">InputWidget</span><span class="p">):</span>
+        <span class="n">widget</span><span class="o">.</span><span class="n">enabled</span> <span class="o">=</span> <span class="kc">False</span>
+</pre></div>
+</div>
+<p>The drawing objects derive from <code class="docutils literal notranslate"><span class="pre">Drawable</span></code> in the same way.</p>
+</section>
 <section id="lifetime">
 <h2>Lifetime<a class="headerlink" href="#lifetime" title="Link to this heading">#</a></h2>
 <p>The windows are removed when the client that added them disconnects, along with their widgets.
 <code class="docutils literal notranslate"><span class="pre">Remove</span></code> removes one widget, or a window and its widgets, and <code class="docutils literal notranslate"><span class="pre">UI.Clear</span></code> removes every window.
+A client can remove only the windows it added.
 A call through a removed widget raises <code class="docutils literal notranslate"><span class="pre">ObjectDestroyedException</span></code>.</p>
 <p>The windows are hidden with the game’s UI. Closing a window makes it invisible, and setting
 <code class="docutils literal notranslate"><span class="pre">Visible</span></code> shows it again.</p>
@@ -536,6 +556,7 @@ A call through a removed widget raises <code class="docutils literal notranslate
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#events">Events</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#base-classes">Base Classes</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lifetime">Lifetime</a></li>
 </ul>
   </nav></div>

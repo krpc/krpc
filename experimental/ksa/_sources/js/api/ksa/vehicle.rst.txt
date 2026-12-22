@@ -32,6 +32,7 @@ Vehicle
       the vehicle is gone.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -51,6 +52,7 @@ Vehicle
       Returns once the vehicle is gone.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -300,12 +302,17 @@ Vehicle
 
    .. method:: getControllable()
 
-      Whether the vehicle can be flown. A vehicle needs a control module, and a crewed
-      vehicle with every kitten incapacitated also needs a probe core.
+      Whether the player can fly the vehicle. A vehicle needs a control module, and a
+      crewed vehicle with every kitten incapacitated also needs a probe core.
 
       :Property: Read-only, cannot be set
       :rtype: ``boolean``
    
+
+      .. note::
+
+         A probe also needs a signal while the game requires one. A client controls a vehicle
+         without signal until it disconnects. See :meth:`KSA.Vehicle.getControlState`.
 
    .. method:: getHasControlModule()
 
@@ -326,6 +333,28 @@ Vehicle
       .. note::
 
          This is the reason the game gives when the vehicle does not respond to its controls.
+
+   .. method:: getControlAuthority()
+
+      How much of the vehicle the player controls.
+
+      :Property: Read-only, cannot be set
+      :rtype: :class:`KSA.ControlAuthority`
+   
+
+      .. note::
+
+         A probe without signal loses control while :func:`KSA.getSignalRequired` is true,
+         down to :func:`KSA.getSignalLossControl`. Clients control a vehicle whatever its
+         authority.
+
+   .. method:: getComms()
+
+      The vehicle's signal to a ground station.
+
+      :Property: Read-only, cannot be set
+      :rtype: :class:`KSA.Comms`
+   
 
    .. method:: getCrewEvents()
 
@@ -446,6 +475,14 @@ Vehicle
       :rtype: ``Array`` of :class:`KSA.Generator`
    
 
+   .. method:: getAntennas()
+
+      The vehicle's antennas.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``Array`` of :class:`KSA.Antenna`
+   
+
    .. method:: getPowerConsumers()
 
       The vehicle's power consumers.
@@ -517,6 +554,35 @@ Vehicle
 
       :Property: Read-only, cannot be set
       :rtype: ``Array`` of :class:`KSA.FuelLink`
+   
+
+   .. method:: getResourceTransfer()
+
+      The transfer of propellant between the vehicle's tanks, or of charge between its
+      batteries.
+
+      :Property: Read-only, cannot be set
+      :rtype: :class:`KSA.ResourceTransfer`
+   
+
+   .. method:: getDestinations()
+
+      The destinations the vehicle is at, the most specific first.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``Array`` of :class:`KSA.Destination`
+   
+
+      .. note::
+
+         The game checks a vehicle's destinations every few seconds.
+
+   .. method:: getFirsts()
+
+      The destinations the vehicle visited first, the latest first.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``Array`` of :class:`KSA.Destination`
    
 
    .. method:: getDockingPorts()
@@ -609,6 +675,7 @@ Vehicle
       :returns: The burn.
       :rtype: :class:`KSA.Burn`
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -823,6 +890,166 @@ Vehicle
    .. attribute:: probeCoreRebooting
 
       The probe core is rebooting after a radiation upset.
+
+
+   .. attribute:: noSignal
+
+      The probe has no signal, and no crew that can fly it. Clients still control it.
+
+
+
+.. class:: ControlAuthority
+
+   How much of a vehicle the player controls. See :meth:`KSA.Vehicle.getControlAuthority`.
+
+
+   .. attribute:: none
+
+      No control.
+
+
+   .. attribute:: uploadedBurnsOnly
+
+      Burns planned while the vehicle had a signal fly, and nothing else can be controlled.
+
+
+   .. attribute:: attitudeOnly
+
+      Attitude control only.
+
+
+   .. attribute:: full
+
+      Full control.
+
+
+
+.. class:: Destination
+
+   A place listed in the game's destination registry, such as a body, a biome or a launch
+   site. Obtained from :meth:`KSA.Vehicle.getDestinations`, :meth:`KSA.Vehicle.getFirsts` or
+   :meth:`KSA.Kitten.getFirsts`.
+
+   .. note::
+
+      The game records each visit to a destination by a vehicle, and the first visit by each
+      kitten.
+
+   .. method:: getId()
+
+      The identifier of the destination, such as ``Earth.Biome.Ocean``.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``string``
+   
+
+   .. method:: getName()
+
+      The name of the destination.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``string``
+   
+
+   .. method:: getBody()
+
+      The body the destination is on or around, or ``null`` if the body is not in the
+      current star system.
+
+      :Property: Read-only, cannot be set
+      :rtype: :class:`KSA.Body` or ``null``
+   
+
+   .. method:: getShape()
+
+      The kind of place the destination is.
+
+      :Property: Read-only, cannot be set
+      :rtype: :class:`KSA.DestinationShape`
+   
+
+   .. method:: getParent()
+
+      The destination this one is in, such as the body of a biome, or ``null`` for a
+      body.
+
+      :Property: Read-only, cannot be set
+      :rtype: :class:`KSA.Destination` or ``null``
+   
+
+   .. method:: getVisitCount()
+
+      The number of visits to the destination by any vehicle.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+   
+
+   .. method:: getFirstVisitUT()
+
+      The universal time of the first visit to the destination, in seconds. Not a number
+      if no vehicle has visited it.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+   
+
+   .. method:: getLastVisitUT()
+
+      The universal time of the latest visit to the destination, in seconds. Not a number
+      if no vehicle has visited it.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+   
+
+   .. method:: getFirstVehicle()
+
+      The name of the vehicle that made the first visit, or ``null`` if no vehicle has
+      visited the destination. See :meth:`KSA.Vehicle.getName`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``string`` or ``null``
+   
+
+   .. method:: getFirstCrew()
+
+      The names of the kittens aboard the vehicle on the first visit.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``Array`` of ``string``
+   
+
+
+
+.. class:: DestinationShape
+
+   The kind of place a destination is. See :meth:`KSA.Destination.getShape`.
+
+
+   .. attribute:: body
+
+      A whole body.
+
+
+   .. attribute:: circle
+
+      A circle on the surface of a body, such as a launch site.
+
+
+   .. attribute:: outline
+
+      An area on the surface of a body with a drawn outline.
+
+
+   .. attribute:: biome
+
+      A biome of a body.
+
+
+   .. attribute:: orbit
+
+      A range of altitudes around a body.
 
 
 

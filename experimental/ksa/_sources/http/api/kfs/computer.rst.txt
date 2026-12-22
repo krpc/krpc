@@ -21,8 +21,9 @@ A vehicle's flight computer, which runs a kFS program. Obtained from
    in the physics bubble, so until then they wait. The game does not save a program.
 
 
-A ``Computer`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Computer`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:post:: /kfs/computer/(id)/build
@@ -52,6 +53,7 @@ an object takes it as ``(id)``.
    :param id: The identifier of the :ref:`Computer <http-KFS.Computer>` object.
 
    :reqjson dictionary<string, string> files: The source files, by name, as for :http:post:`/kfs/computer/(id)/build`.
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -64,6 +66,7 @@ an object takes it as ``(id)``.
 
    :param id: The identifier of the :ref:`Computer <http-KFS.Computer>` object.
 
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -77,6 +80,7 @@ an object takes it as ``(id)``.
 
    :param id: The identifier of the :ref:`Computer <http-KFS.Computer>` object.
 
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -89,6 +93,7 @@ an object takes it as ``(id)``.
 
    :param id: The identifier of the :ref:`Computer <http-KFS.Computer>` object.
 
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -101,6 +106,7 @@ an object takes it as ``(id)``.
 
    :param id: The identifier of the :ref:`Computer <http-KFS.Computer>` object.
 
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -239,6 +245,7 @@ an object takes it as ``(id)``.
 
    :param id: The identifier of the :ref:`Computer <http-KFS.Computer>` object.
 
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -266,6 +273,7 @@ an object takes it as ``(id)``.
 
    :reqjson string path: The path of the variable, as in :http:get:`/kfs/computer/(id)/globals`.
    :resjson double value:
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -285,6 +293,7 @@ an object takes it as ``(id)``.
    :param id: The identifier of the :ref:`Computer <http-KFS.Computer>` object.
 
    :reqjson dictionary<string, double> values: The values, by the paths in :http:get:`/kfs/computer/(id)/globals`.
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -380,31 +389,31 @@ An error or warning from building a program. See :http:post:`/kfs/computer/(id)/
 Passed and returned as an object with these fields:
 
 
-``error`` (bool)
+``error`` (``bool``)
    Whether it is an error. An error stops the program from being built.
 
 
-``code`` (string)
+``code`` (``string``)
    The diagnostic's code, such as ``KC-E016``.
 
 
-``file`` (string)
+``file`` (``string``)
    The source file.
 
 
-``line`` (int32)
+``line`` (``int32``)
    The line in the source file, from 1. Zero for the whole file.
 
 
-``column`` (int32)
+``column`` (``int32``)
    The column in the line, from 1.
 
 
-``message`` (string)
+``message`` (``string``)
    The message.
 
 
-``hint`` (string?)
+``hint`` (``string?``)
    A hint at the fix, or ``null`` if there is none.
 
 
@@ -418,19 +427,19 @@ The error that halted a program, and where it happened. See :http:get:`/kfs/comp
 Passed and returned as an object with these fields:
 
 
-``code`` (KFS.TrapCode)
+``code`` (``KFS.TrapCode``)
    The error.
 
 
-``function`` (string)
+``function`` (``string``)
    The function that was running.
 
 
-``file`` (string?)
+``file`` (``string?``)
    The source file, or ``null`` if it is not known.
 
 
-``line`` (int32)
+``line`` (``int32``)
    The line in the source file, or zero if it is not known.
 
 

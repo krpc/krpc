@@ -127,7 +127,7 @@ Control
 
    .. attribute:: active_sequence
 
-      The number of the most recently activated sequence.
+      The number of the most recently activated sequence, or 0 if none has been.
 
       :Attribute: Read-only, cannot be set
       :rtype: int
@@ -141,6 +141,7 @@ Control
       :rtype: list(:class:`Vehicle`)
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 

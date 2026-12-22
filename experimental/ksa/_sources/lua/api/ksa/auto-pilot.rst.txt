@@ -120,6 +120,9 @@ Auto-Pilot
       angle deadband, which defaults to 1°.
       Throws an exception if the auto-pilot is not engaged.
 
+
+      :Multi-Tick: May take more than one game update to complete.
+
    .. attribute:: auto_burn: boolean
 
       Whether the flight computer executes the next burn in

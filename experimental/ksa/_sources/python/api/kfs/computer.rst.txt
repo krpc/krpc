@@ -35,6 +35,7 @@ Computer
       :param dict files: The source files, by name, as for :meth:`Computer.build`.
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -46,6 +47,8 @@ Computer
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. method:: reset()
 
       Restart the loaded program, as the reset button does. Throws an exception if no
@@ -53,17 +56,23 @@ Computer
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. method:: stop()
 
       Stop the program, and give the vehicle back to the pilot. The program stays loaded.
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. method:: kill()
 
       Halt the program with the kill switch, and give the vehicle back to the pilot.
 
       :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
 
    .. attribute:: state
 
@@ -158,6 +167,8 @@ Computer
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. attribute:: globals
 
       The paths of the loaded program's global variables, one for each number in them,
@@ -175,6 +186,8 @@ Computer
       :rtype: float
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. method:: write_globals(values)
 
       Write the program's global variables. The program sees all of them from the same
@@ -183,6 +196,7 @@ Computer
       :param dict values: The values, by the paths in :attr:`Computer.globals`.
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 

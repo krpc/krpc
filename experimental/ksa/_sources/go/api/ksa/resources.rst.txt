@@ -1,0 +1,483 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: ksa
+   :no-index:
+
+Resources
+=========
+
+
+.. go:type:: Resource
+
+   A substance held in tanks, such as a propellant, in a part or across a whole vehicle.
+   Obtained from :go:meth:`~ksa.Part.Resources` or :go:meth:`~ksa.Vehicle.Resources`.
+
+   .. go:method:: Name(ctx context.Context) (string, error)
+
+      The name of the substance.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``string``
+   
+
+   .. go:method:: Amount(ctx context.Context) (float32, error)
+
+      The mass of the substance held, in kilograms.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: Max(ctx context.Context) (float32, error)
+
+      The mass of the substance the tanks can hold, in kilograms.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+
+
+.. go:type:: Tank
+
+   A propellant tank. Obtained from :go:meth:`~ksa.Part.Tanks` or :go:meth:`~ksa.Vehicle.Tanks`.
+
+   .. go:method:: Part(ctx context.Context) (Part, error)
+
+      The part the tank is in.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.Part`
+   
+
+   .. go:method:: Volume(ctx context.Context) (float32, error)
+
+      The volume of the tank, in cubic meters.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: RatedPressure(ctx context.Context) (float32, error)
+
+      The pressure the tank stores gas at, in pascals. Zero if the tank cannot store gas.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: FilledFraction(ctx context.Context) (float32, error)
+
+      The fraction of the tank's volume that is filled, between 0 and 1.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: PropellantUseEnabled(ctx context.Context) (bool, error)
+                  SetPropellantUseEnabled(ctx context.Context, value bool) error
+
+      Whether engines can draw propellant from the tank.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+   
+
+   .. go:method:: TransferMode(ctx context.Context) (TankTransferMode, error)
+                  SetTransferMode(ctx context.Context, value TankTransferMode) error
+
+      The direction the tank transfers propellant in.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~ksa.TankTransferMode`
+   
+
+      .. note::
+
+         Propellant flows from tanks transferring out to tanks of the same vehicle transferring
+         in, and the transfer draws battery power. Setting a direction starts the vehicle's
+         transfer, as the part window's buttons do. See :go:meth:`~ksa.Vehicle.ResourceTransfer`.
+
+
+
+.. go:type:: TankTransferMode int32
+
+   The direction a tank transfers propellant in. See :go:meth:`~ksa.Tank.TransferMode`.
+
+
+.. go:const:: TankTransferModeNone
+
+   No transfer.
+
+
+.. go:const:: TankTransferModeIn
+
+   Into the tank, from tanks transferring out.
+
+
+.. go:const:: TankTransferModeOut
+
+   Out of the tank, to tanks transferring in.
+
+
+
+.. go:type:: ResourceTransfer
+
+   The transfer of propellant between a vehicle's tanks, or of charge between its batteries,
+   as the game's Resources window sets it up. Obtained from
+   :go:meth:`~ksa.Vehicle.ResourceTransfer`.
+
+   .. note::
+
+      A vehicle has one transfer. It runs from the tanks or batteries on its from side to those
+      on its to side, until the from side is empty or the to side full. Pumping propellant
+      draws power. The game does not save the transfer.
+
+   .. go:method:: Kind(ctx context.Context) (TransferKind, error)
+                  SetKind(ctx context.Context, value TransferKind) error
+
+      Whether the transfer moves propellant or charge.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~ksa.TransferKind`
+   
+
+      .. note::
+
+         Changing it stops the transfer. Adding a tank or a battery sets it.
+
+   .. go:method:: FromTanks(ctx context.Context) ([]Tank, error)
+
+      The tanks the transfer draws from.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Tank``
+   
+
+   .. go:method:: ToTanks(ctx context.Context) ([]Tank, error)
+
+      The tanks the transfer fills.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Tank``
+   
+
+   .. go:method:: FromBatteries(ctx context.Context) ([]Battery, error)
+
+      The batteries the transfer draws from.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Battery``
+   
+
+   .. go:method:: ToBatteries(ctx context.Context) ([]Battery, error)
+
+      The batteries the transfer charges.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Battery``
+   
+
+   .. go:method:: AddTank(ctx context.Context, tank Tank, side TransferSide) error
+
+      Put a tank on a side of the transfer, and set :go:meth:`~ksa.ResourceTransfer.Kind` to tanks.
+
+      :param tank: A tank of the vehicle.
+      :param side: The side.
+   
+
+      .. note::
+
+         Throws an exception if the tank is not in the vehicle.
+
+   .. go:method:: RemoveTank(ctx context.Context, tank Tank) error
+
+      Take a tank off the transfer.
+
+      :param tank: The tank.
+   
+
+   .. go:method:: AddBattery(ctx context.Context, battery Battery, side TransferSide) error
+
+      Put a battery on a side of the transfer, and set :go:meth:`~ksa.ResourceTransfer.Kind` to batteries.
+
+      :param battery: A battery of the vehicle.
+      :param side: The side.
+   
+
+      .. note::
+
+         Throws an exception if the battery is not in the vehicle.
+
+   .. go:method:: RemoveBattery(ctx context.Context, battery Battery) error
+
+      Take a battery off the transfer.
+
+      :param battery: The battery.
+   
+
+   .. go:method:: Clear(ctx context.Context) error
+
+      Take every tank and battery off the transfer, and stop it.
+
+   
+
+   .. go:method:: Resources(ctx context.Context) ([]string, error)
+
+      The names of the substances the vehicle's tanks hold, which
+      :go:meth:`~ksa.ResourceTransfer.Resource` can be set to.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]string``
+   
+
+   .. go:method:: Mixtures(ctx context.Context) ([]string, error)
+
+      The names of the mixtures the vehicle's tanks are set up for, which
+      :go:meth:`~ksa.ResourceTransfer.Mixture` can be set to.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]string``
+   
+
+   .. go:method:: Resource(ctx context.Context) (*string, error)
+                  SetResource(ctx context.Context, value *string) error
+
+      The name of the one substance the transfer moves, or ``nil`` if it moves every
+      substance or a mixture.
+
+      :Property: Can be read or written
+      :rtype: ``*string``
+   
+
+      .. note::
+
+         Setting it clears :go:meth:`~ksa.ResourceTransfer.Mixture`. Throws an exception if no tank of the vehicle
+         holds the substance. See :go:meth:`~ksa.ResourceTransfer.Resources`.
+
+   .. go:method:: Mixture(ctx context.Context) (*string, error)
+                  SetMixture(ctx context.Context, value *string) error
+
+      The name of the mixture the transfer moves, at its mix ratio, or ``nil`` if it
+      moves no mixture.
+
+      :Property: Can be read or written
+      :rtype: ``*string``
+   
+
+      .. note::
+
+         Setting it clears :go:meth:`~ksa.ResourceTransfer.Resource`. Throws an exception if no tank of the vehicle
+         is set up for the mixture. See :go:meth:`~ksa.ResourceTransfer.Mixtures`.
+
+   .. go:method:: AmountLimit(ctx context.Context) (float32, error)
+                  SetAmountLimit(ctx context.Context, value float32) error
+
+      The amount after which the transfer stops, in kilograms of propellant or joules of
+      charge. Infinite for no limit.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+   
+
+      .. note::
+
+         Throws an exception if the amount is not a positive number.
+
+   .. go:method:: Moved(ctx context.Context) (float32, error)
+
+      The amount the transfer has moved since it started, in kilograms of propellant or
+      joules of charge.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: Running(ctx context.Context) (bool, error)
+
+      Whether the transfer is running.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+      .. note::
+
+         A running transfer waits while it has no power or the propellant use of its tanks
+         is off. See :go:meth:`~ksa.ResourceTransfer.Block`.
+
+   .. go:method:: Block(ctx context.Context) (TransferBlock, error)
+
+      Why the transfer waits or last stopped, or :go:const:`~ksa.TransferBlockNone` if it is
+      moving or has never run.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.TransferBlock`
+   
+
+   .. go:method:: Start(ctx context.Context) error
+
+      Start the transfer.
+
+   
+
+      .. note::
+
+         Throws an exception if the transfer cannot start, with the reason the Resources
+         window gives.
+
+   .. go:method:: Stop(ctx context.Context) error
+
+      Stop the transfer.
+
+   
+
+
+
+.. go:type:: TransferKind int32
+
+   What a resource transfer moves. See :go:meth:`~ksa.ResourceTransfer.Kind`.
+
+
+.. go:const:: TransferKindTanks
+
+   Propellant between tanks.
+
+
+.. go:const:: TransferKindBatteries
+
+   Charge between batteries.
+
+
+
+.. go:type:: TransferSide int32
+
+   The side of a resource transfer a tank or battery is on.
+
+
+.. go:const:: TransferSideFrom
+
+   The transfer draws from it.
+
+
+.. go:const:: TransferSideTo
+
+   The transfer fills it.
+
+
+
+.. go:type:: TransferBlock int32
+
+   Why a resource transfer is not moving. See :go:meth:`~ksa.ResourceTransfer.Block`.
+
+
+.. go:const:: TransferBlockNone
+
+   Nothing blocks the transfer.
+
+
+.. go:const:: TransferBlockNoFrom
+
+   No tank or battery is on the from side.
+
+
+.. go:const:: TransferBlockNoTo
+
+   No tank or battery is on the to side.
+
+
+.. go:const:: TransferBlockNothingMatches
+
+   The from side holds nothing the to side can take.
+
+
+.. go:const:: TransferBlockFromEmpty
+
+   The from side is empty.
+
+
+.. go:const:: TransferBlockToFull
+
+   The to side is full.
+
+
+.. go:const:: TransferBlockNoPower
+
+   The pumps have no power.
+
+
+.. go:const:: TransferBlockFromUseDisabled
+
+   Propellant use is off for the tanks on the from side.
+
+
+.. go:const:: TransferBlockAmountReached
+
+   The transfer moved its amount limit.
+
+
+.. go:const:: TransferBlockNotWired
+
+   The batteries are not on the same electrical circuit.
+
+
+
+.. go:type:: FuelLink
+
+   A fuel line between two parts of a vehicle, which lets propellant flow between them.
+   Obtained from :go:meth:`~ksa.Vehicle.FuelLinks`.
+
+   .. go:method:: PartA(ctx context.Context) (Part, error)
+
+      One of the parts the link joins.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.Part`
+   
+
+   .. go:method:: PartB(ctx context.Context) (Part, error)
+
+      The other part the link joins.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.Part`
+   
+
+   .. go:method:: Flow(ctx context.Context) (FuelLinkFlow, error)
+                  SetFlow(ctx context.Context, value FuelLinkFlow) error
+
+      The direction propellant flows through the link.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~ksa.FuelLinkFlow`
+   
+
+   .. go:method:: Enabled(ctx context.Context) (bool, error)
+                  SetEnabled(ctx context.Context, value bool) error
+
+      Whether propellant can flow through the link.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+   
+
+
+
+.. go:type:: FuelLinkFlow int32
+
+   The direction propellant flows through a fuel link. See :go:meth:`~ksa.FuelLink.Flow`.
+
+
+.. go:const:: FuelLinkFlowAToB
+
+   From :go:meth:`~ksa.FuelLink.PartA` to :go:meth:`~ksa.FuelLink.PartB`.
+
+
+.. go:const:: FuelLinkFlowBToA
+
+   From :go:meth:`~ksa.FuelLink.PartB` to :go:meth:`~ksa.FuelLink.PartA`.
+
+
+.. go:const:: FuelLinkFlowBoth
+
+   Either way.

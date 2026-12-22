@@ -1,0 +1,246 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc_ksa::ksa
+
+Comms
+=====
+
+
+.. rust:struct:: Comms
+
+   A vehicle's signal to a ground station, through the game's comms network. Obtained from
+   :rust:fn:`~krpc_ksa::ksa::Vehicle::comms`.
+
+   .. note::
+
+      The game finds the signal of each vehicle once per simulation step, while
+      :rust:fn:`~krpc_ksa::ksa::Ksa::signal_required` is true. A client controls a vehicle whatever its signal, until it disconnects.
+
+   .. rust:fn:: can_communicate(&self) -> krpc::Result<bool>
+
+      Whether the vehicle has a signal to a ground station. True while
+      :rust:fn:`~krpc_ksa::ksa::Ksa::signal_required` is false.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: signal_status(&self) -> krpc::Result<SignalStatus>
+
+      Whether the vehicle has a signal, or why not.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: ground_station(&self) -> krpc::Result<Option<String>>
+
+      The name of the ground station the signal reaches, or ``None`` if it has none.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: relay(&self) -> krpc::Result<Option<Vehicle>>
+
+      The vehicle the signal passes through first, or ``None`` if it goes straight to a
+      ground station.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         For a vehicle without signal, this is the relay its signal came closest to reaching.
+
+   .. rust:fn:: occluder(&self) -> krpc::Result<Option<Body>>
+
+      The body that blocks the signal, or ``None`` if none does.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: hops(&self) -> krpc::Result<i32>
+
+      The number of links from the vehicle to the ground station. Zero without a signal.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: range_to_ground(&self) -> krpc::Result<f64>
+
+      The distance at which the vehicle's best antenna reaches a ground station, in meters.
+      Zero if the vehicle has no antenna.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         The range follows the comms rules, such as :rust:fn:`~krpc_ksa::ksa::Ksa::comms_range_scale`.
+
+   .. rust:fn:: relaying_for(&self) -> krpc::Result<i32>
+
+      The number of vehicles whose signal passes through this vehicle.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: path(&self) -> krpc::Result<Vec<CommsLink>>
+
+      The links from the vehicle to its ground station, in order. Empty without a signal.
+
+      :Property: Read-only, cannot be set
+   
+
+
+
+.. rust:enum:: SignalStatus
+
+   Whether a vehicle has a signal to a ground station, or why not. See :rust:fn:`~krpc_ksa::ksa::Comms::signal_status`.
+
+
+   .. rust:variant:: NotTracked
+
+      The game does not track signals, as :rust:fn:`~krpc_ksa::ksa::Ksa::signal_required` is false.
+
+
+   .. rust:variant:: NoAntenna
+
+      The vehicle has no antenna.
+
+
+   .. rust:variant:: Lost
+
+      The vehicle has no signal, for a reason the game has not worked out.
+
+
+   .. rust:variant:: OutOfRange
+
+      Every ground station and relay is out of range.
+
+
+   .. rust:variant:: Occluded
+
+      A body blocks the signal. See :rust:fn:`~krpc_ksa::ksa::Comms::occluder`.
+
+
+   .. rust:variant:: RelayUnpowered
+
+      The relay the signal would pass through has no power.
+
+
+   .. rust:variant:: Connected
+
+      The vehicle has a signal.
+
+
+
+.. rust:struct:: CommsLink
+
+   A link in the path of a vehicle's signal to its ground station. Obtained from
+   :rust:fn:`~krpc_ksa::ksa::Comms::path`.
+
+   .. note::
+
+      The link is the one in the path when it was read. Read the path again for the current
+      links.
+
+   .. rust:fn:: distance(&self) -> krpc::Result<f64>
+
+      The length of the link, in meters.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: range(&self) -> krpc::Result<f64>
+
+      The longest the link can be, in meters.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: vehicle(&self) -> krpc::Result<Option<Vehicle>>
+
+      The vehicle at the far end of the link, or ``None`` if it ends at a ground station.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: ground_station(&self) -> krpc::Result<Option<String>>
+
+      The name of the ground station at the far end of the link, or ``None`` if it ends
+      at a vehicle.
+
+      :Property: Read-only, cannot be set
+   
+
+
+
+.. rust:struct:: Antenna
+
+   An antenna, which links its vehicle to ground stations and other vehicles. Obtained from
+   :rust:fn:`~krpc_ksa::ksa::Part::antennas`.
+
+   .. note::
+
+      The range of a link is the square root of the range powers at its two ends. A vehicle
+      uses its antenna with the most range power.
+
+   .. rust:fn:: part(&self) -> krpc::Result<Part>
+
+      The part the antenna is in.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: range_power(&self) -> krpc::Result<f64>
+
+      The range power of the antenna, in meters.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: range_to_ground(&self) -> krpc::Result<f64>
+
+      The distance at which the antenna reaches a ground station, in meters.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         The range follows the comms rules, such as :rust:fn:`~krpc_ksa::ksa::Ksa::comms_range_scale`, as the
+         editor's part info shows it.
+
+   .. rust:fn:: relay_power(&self) -> krpc::Result<f32>
+
+      The power the antenna draws while it relays the signal of other vehicles, in watts.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: relaying(&self) -> krpc::Result<bool>
+
+      Whether the antenna relays the signal of other vehicles.
+
+      :Property: Read-only, cannot be set
+   
+
+
+
+.. rust:enum:: SignalLossControl
+
+   What the player can still do with a probe that loses its signal. See :rust:fn:`~krpc_ksa::ksa::Ksa::signal_loss_control`.
+
+
+   .. rust:variant:: NoControl
+
+      Burns uploaded while the probe had a signal fly, and nothing else can be controlled.
+
+
+   .. rust:variant:: AttitudeOnly
+
+      Attitude control only.
+
+
+   .. rust:variant:: Full
+
+      Full control.

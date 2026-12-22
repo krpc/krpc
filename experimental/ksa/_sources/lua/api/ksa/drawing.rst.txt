@@ -30,7 +30,7 @@ Drawing
 
       :param direction: The direction of the line.
       :param reference_frame: The reference frame of the direction.
-      :param length: The length of the line, in meters. Defaults to ``1e+01``.
+      :param length: The length of the line, in meters. Defaults to ``10.0``.
       :param visible: Whether the line is visible. Defaults to ``true``.
 
    .. staticmethod:: add_polyline(vertices: List, reference_frame: KSA.ReferenceFrame, closed?: boolean, visible?: boolean): KSA.Polyline
@@ -101,9 +101,47 @@ Drawing
 
 
 
+.. class:: Drawable
+
+   The base class of arcs, boxes, circles, lines, polylines, spheres and text.
+
+   | Derived classes: :class:`KSA.Arc`, :class:`KSA.Box`, :class:`KSA.Circle`, :class:`KSA.Line`, :class:`KSA.Polyline`, :class:`KSA.Sphere`, :class:`KSA.Text`
+
+   .. attribute:: reference_frame: KSA.ReferenceFrame
+
+      The reference frame for the positions and directions of the object.
+
+      :Attribute: Can be read or written
+
+   .. attribute:: visible: boolean
+
+      Whether the object is visible.
+
+      :Attribute: Can be read or written
+
+   .. attribute:: color: StdLib.ColorRGB
+
+      The color of the object, as an RGB triple with components from 0 to 1.
+
+      :Attribute: Can be read or written
+
+   .. method:: remove()
+
+      Remove the object.
+
+
+
 .. class:: Line
 
    A line. Created using :meth:`KSA.Drawing.add_line` or :meth:`KSA.Drawing.add_direction`.
+
+   | Base class: :class:`KSA.Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`KSA.Drawable`: :attr:`reference_frame <KSA.Drawable.reference_frame>`, :attr:`visible <KSA.Drawable.visible>`, :attr:`color <KSA.Drawable.color>`, :meth:`remove <KSA.Drawable.remove>`
 
    .. attribute:: start: Tuple
 
@@ -117,33 +155,19 @@ Drawing
 
       :Attribute: Can be read or written
 
-   .. attribute:: reference_frame: KSA.ReferenceFrame
-
-      The reference frame for the positions and directions of the object.
-
-      :Attribute: Can be read or written
-
-   .. attribute:: visible: boolean
-
-      Whether the object is visible.
-
-      :Attribute: Can be read or written
-
-   .. attribute:: color: StdLib.ColorRGB
-
-      The color of the object, as an RGB triple with components from 0 to 1.
-
-      :Attribute: Can be read or written
-
-   .. method:: remove()
-
-      Remove the object.
-
 
 
 .. class:: Polyline
 
    A line through a list of points. Created using :meth:`KSA.Drawing.add_polyline`.
+
+   | Base class: :class:`KSA.Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`KSA.Drawable`: :attr:`reference_frame <KSA.Drawable.reference_frame>`, :attr:`visible <KSA.Drawable.visible>`, :attr:`color <KSA.Drawable.color>`, :meth:`remove <KSA.Drawable.remove>`
 
    .. attribute:: vertices: List
 
@@ -157,33 +181,19 @@ Drawing
 
       :Attribute: Can be read or written
 
-   .. attribute:: reference_frame: KSA.ReferenceFrame
-
-      The reference frame for the positions and directions of the object.
-
-      :Attribute: Can be read or written
-
-   .. attribute:: visible: boolean
-
-      Whether the object is visible.
-
-      :Attribute: Can be read or written
-
-   .. attribute:: color: StdLib.ColorRGB
-
-      The color of the object, as an RGB triple with components from 0 to 1.
-
-      :Attribute: Can be read or written
-
-   .. method:: remove()
-
-      Remove the object.
-
 
 
 .. class:: Circle
 
    A circle. Created using :meth:`KSA.Drawing.add_circle`.
+
+   | Base class: :class:`KSA.Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`KSA.Drawable`: :attr:`reference_frame <KSA.Drawable.reference_frame>`, :attr:`visible <KSA.Drawable.visible>`, :attr:`color <KSA.Drawable.color>`, :meth:`remove <KSA.Drawable.remove>`
 
    .. attribute:: center: Tuple
 
@@ -203,33 +213,19 @@ Drawing
 
       :Attribute: Can be read or written
 
-   .. attribute:: reference_frame: KSA.ReferenceFrame
-
-      The reference frame for the positions and directions of the object.
-
-      :Attribute: Can be read or written
-
-   .. attribute:: visible: boolean
-
-      Whether the object is visible.
-
-      :Attribute: Can be read or written
-
-   .. attribute:: color: StdLib.ColorRGB
-
-      The color of the object, as an RGB triple with components from 0 to 1.
-
-      :Attribute: Can be read or written
-
-   .. method:: remove()
-
-      Remove the object.
-
 
 
 .. class:: Arc
 
    An arc of a circle. Created using :meth:`KSA.Drawing.add_arc`.
+
+   | Base class: :class:`KSA.Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`KSA.Drawable`: :attr:`reference_frame <KSA.Drawable.reference_frame>`, :attr:`visible <KSA.Drawable.visible>`, :attr:`color <KSA.Drawable.color>`, :meth:`remove <KSA.Drawable.remove>`
 
    .. attribute:: center: Tuple
 
@@ -265,33 +261,19 @@ Drawing
 
       :Attribute: Can be read or written
 
-   .. attribute:: reference_frame: KSA.ReferenceFrame
-
-      The reference frame for the positions and directions of the object.
-
-      :Attribute: Can be read or written
-
-   .. attribute:: visible: boolean
-
-      Whether the object is visible.
-
-      :Attribute: Can be read or written
-
-   .. attribute:: color: StdLib.ColorRGB
-
-      The color of the object, as an RGB triple with components from 0 to 1.
-
-      :Attribute: Can be read or written
-
-   .. method:: remove()
-
-      Remove the object.
-
 
 
 .. class:: Box
 
    The edges of a box. Created using :meth:`KSA.Drawing.add_box`.
+
+   | Base class: :class:`KSA.Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`KSA.Drawable`: :attr:`reference_frame <KSA.Drawable.reference_frame>`, :attr:`visible <KSA.Drawable.visible>`, :attr:`color <KSA.Drawable.color>`, :meth:`remove <KSA.Drawable.remove>`
 
    .. attribute:: center: Tuple
 
@@ -311,33 +293,19 @@ Drawing
 
       :Attribute: Can be read or written
 
-   .. attribute:: reference_frame: KSA.ReferenceFrame
-
-      The reference frame for the positions and directions of the object.
-
-      :Attribute: Can be read or written
-
-   .. attribute:: visible: boolean
-
-      Whether the object is visible.
-
-      :Attribute: Can be read or written
-
-   .. attribute:: color: StdLib.ColorRGB
-
-      The color of the object, as an RGB triple with components from 0 to 1.
-
-      :Attribute: Can be read or written
-
-   .. method:: remove()
-
-      Remove the object.
-
 
 
 .. class:: Sphere
 
    A solid sphere. Created using :meth:`KSA.Drawing.add_sphere`.
+
+   | Base class: :class:`KSA.Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`KSA.Drawable`: :attr:`reference_frame <KSA.Drawable.reference_frame>`, :attr:`visible <KSA.Drawable.visible>`, :attr:`color <KSA.Drawable.color>`, :meth:`remove <KSA.Drawable.remove>`
 
    .. attribute:: center: Tuple
 
@@ -351,28 +319,6 @@ Drawing
 
       :Attribute: Can be read or written
 
-   .. attribute:: reference_frame: KSA.ReferenceFrame
-
-      The reference frame for the positions and directions of the object.
-
-      :Attribute: Can be read or written
-
-   .. attribute:: visible: boolean
-
-      Whether the object is visible.
-
-      :Attribute: Can be read or written
-
-   .. attribute:: color: StdLib.ColorRGB
-
-      The color of the object, as an RGB triple with components from 0 to 1.
-
-      :Attribute: Can be read or written
-
-   .. method:: remove()
-
-      Remove the object.
-
 
 
 .. class:: Text
@@ -382,6 +328,14 @@ Drawing
    .. note::
 
       The text is hidden with the game's UI.
+
+   | Base class: :class:`KSA.Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`KSA.Drawable`: :attr:`reference_frame <KSA.Drawable.reference_frame>`, :attr:`visible <KSA.Drawable.visible>`, :attr:`color <KSA.Drawable.color>`, :meth:`remove <KSA.Drawable.remove>`
 
    .. attribute:: content: string
 
@@ -400,25 +354,3 @@ Drawing
       The height of the font, in pixels.
 
       :Attribute: Can be read or written
-
-   .. attribute:: reference_frame: KSA.ReferenceFrame
-
-      The reference frame for the positions and directions of the object.
-
-      :Attribute: Can be read or written
-
-   .. attribute:: visible: boolean
-
-      Whether the object is visible.
-
-      :Attribute: Can be read or written
-
-   .. attribute:: color: StdLib.ColorRGB
-
-      The color of the object, as an RGB triple with components from 0 to 1.
-
-      :Attribute: Can be read or written
-
-   .. method:: remove()
-
-      Remove the object.

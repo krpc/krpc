@@ -13,8 +13,9 @@ Debug
 Changes the state of the simulation directly, as the game's debug windows and console
 commands do: teleporting a vehicle, setting its attitude, refilling its tanks.
 
-A ``Debug`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Debug`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:post:: /ksa/debug/set-circular-orbit
@@ -30,6 +31,7 @@ an object takes it as ``(id)``.
    :reqjson KSA.Vehicle vehicle: The vehicle.
    :reqjson KSA.Body body: The body to orbit.
    :reqjson double altitude: The altitude of the orbit above the mean radius, in meters.
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -55,6 +57,7 @@ an object takes it as ``(id)``.
    :reqjson double argument_of_periapsis: The argument of periapsis, in radians.
    :reqjson double mean_anomaly_at_epoch: The mean anomaly at the epoch, in radians.
    :reqjson double epoch: The universal time of the epoch, in seconds.
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -74,6 +77,7 @@ an object takes it as ``(id)``.
    :reqjson KSA.Body body: The body to land on.
    :reqjson double latitude: The latitude, in degrees.
    :reqjson double longitude: The longitude, in degrees.
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -93,6 +97,7 @@ an object takes it as ``(id)``.
    :reqjson KSA.Vehicle vehicle: The vehicle.
    :reqjson tuple<double, double, double> position: The position of the vehicle, in meters.
    :reqjson KSA.ReferenceFrame reference_frame: The reference frame of the position.
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -111,6 +116,7 @@ an object takes it as ``(id)``.
    :reqjson KSA.Vehicle vehicle: The vehicle.
    :reqjson tuple<double, double, double> velocity: The velocity of the vehicle, in meters per second.
    :reqjson KSA.ReferenceFrame reference_frame: The reference frame of the velocity.
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -128,6 +134,7 @@ an object takes it as ``(id)``.
    :reqjson KSA.Vehicle vehicle: The vehicle.
    :reqjson tuple<double, double, double, double> rotation: The rotation of the vehicle, as a quaternion of the form ``(x, y, z, w)``.
    :reqjson KSA.ReferenceFrame reference_frame: The reference frame of the rotation.
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -145,6 +152,7 @@ an object takes it as ``(id)``.
    :reqjson KSA.Vehicle vehicle: The vehicle.
    :reqjson tuple<double, double, double> angular_velocity: The angular velocity, in radians per second. The vector points along the axis of rotation, and its length is the rate.
    :reqjson KSA.ReferenceFrame reference_frame: The reference frame of the angular velocity.
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -161,6 +169,7 @@ an object takes it as ``(id)``.
 
 
    :reqjson KSA.Vehicle vehicle: The vehicle.
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -177,6 +186,7 @@ an object takes it as ``(id)``.
 
 
    :reqjson KSA.Vehicle vehicle: The vehicle.
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -195,6 +205,7 @@ an object takes it as ``(id)``.
    :reqjson KSA.Vehicle vehicle: The vehicle to copy.
    :reqjson string name: The name of the copy.
    :resjson KSA.Vehicle value: The copy.
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -207,6 +218,7 @@ an object takes it as ``(id)``.
 
 
    :reqjson KSA.Vehicle vehicle: The vehicle.
+   :Multi-Tick: May take more than one game update to complete.
 
 
 

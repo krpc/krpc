@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Life Support &#8212; kRPC v0.3.0 documentation</title>
+    <title>Life Support &#8212; kRPC v0.4.0 documentation</title>
   
   
   
@@ -40,10 +40,11 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=e259d695"></script>
+    <script src="../../../_static/documentation_options.js?v=6c02275b"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'cpp/api/ksa/life-support';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../../../_static/external-links.js?v=e8892020"></script>
@@ -55,7 +56,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.3.0" />
+  <meta name="docsearch:version" content="0.4.0" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -386,6 +387,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/parts.html">Parts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/resources.html">Resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/comms.html">Comms</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/crew.html">Crew</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/life-support.html">Life Support</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/body.html">Body</a></li>
@@ -417,6 +419,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/parts.html">Parts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/resources.html">Resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/comms.html">Comms</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/crew.html">Crew</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/life-support.html">Life Support</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/body.html">Body</a></li>
@@ -448,6 +451,7 @@
 <li class="toctree-l3"><a class="reference internal" href="parts.html">Parts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="resources.html">Resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="comms.html">Comms</a></li>
 <li class="toctree-l3"><a class="reference internal" href="crew.html">Crew</a></li>
 <li class="toctree-l3 current active"><a aria-current="page" class="current reference internal" href="#">Life Support</a></li>
 <li class="toctree-l3"><a class="reference internal" href="body.html">Body</a></li>
@@ -479,6 +483,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/parts.html">Parts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/resources.html">Resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/comms.html">Comms</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/crew.html">Crew</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/life-support.html">Life Support</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/body.html">Body</a></li>
@@ -510,6 +515,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/parts.html">Parts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/resources.html">Resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/comms.html">Comms</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/crew.html">Crew</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/life-support.html">Life Support</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/body.html">Body</a></li>
@@ -541,6 +547,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/parts.html">Parts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/resources.html">Resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/comms.html">Comms</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/crew.html">Crew</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/life-support.html">Life Support</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/body.html">Body</a></li>
@@ -572,6 +579,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/parts.html">Parts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/resources.html">Resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/comms.html">Comms</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/crew.html">Crew</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/life-support.html">Life Support</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/body.html">Body</a></li>
@@ -595,6 +603,70 @@
 </details></li>
 </ul>
 </details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../go.html">Go</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../go/api/ksa.html">KSA API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/ksa.html">KSA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/vehicle.html">Vehicle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/sequence.html">Sequence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/parts.html">Parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/resources.html">Resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/comms.html">Comms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/crew.html">Crew</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/life-support.html">Life Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/body.html">Body</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/flight.html">Flight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/space-weather.html">Space Weather</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/orbit.html">Orbit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/auto-pilot.html">Auto-Pilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/burn.html">Burn</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/reference-frame.html">Reference Frame</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/drawing.html">Drawing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/ui.html">UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/debug.html">Debug</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../go/api/kfs.html">kFS API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/kfs/kfs.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/kfs/computer.html">Computer</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../rust.html">Rust</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../rust/api/ksa.html">KSA API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/ksa.html">KSA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/vehicle.html">Vehicle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/sequence.html">Sequence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/parts.html">Parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/resources.html">Resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/comms.html">Comms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/crew.html">Crew</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/life-support.html">Life Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/body.html">Body</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/flight.html">Flight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/space-weather.html">Space Weather</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/orbit.html">Orbit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/auto-pilot.html">Auto-Pilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/burn.html">Burn</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/reference-frame.html">Reference Frame</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/drawing.html">Drawing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/ui.html">UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/debug.html">Debug</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../rust/api/kfs.html">kFS API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/kfs/kfs.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/kfs/computer.html">Computer</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../../http.html">HTTP</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../http/api/ksa.html">KSA API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/ksa.html">KSA</a></li>
@@ -603,6 +675,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/parts.html">Parts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/resources.html">Resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/comms.html">Comms</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/crew.html">Crew</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/life-support.html">Life Support</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/body.html">Body</a></li>
@@ -636,6 +709,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/parts.html">Parts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/resources.html">Resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/comms.html">Comms</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/crew.html">Crew</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/life-support.html">Life Support</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/body.html">Body</a></li>
@@ -983,7 +1057,7 @@ plan defaults to the kittens seated in the zone.</p>
 <dl class="cpp class">
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA7MissionE">
 <span id="_CPPv3N4krpc8services3KSA7MissionE"></span><span id="_CPPv2N4krpc8services3KSA7MissionE"></span><span id="krpc::services::KSA::Mission"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">Mission</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA7MissionE" title="Link to this definition">#</a><br /></dt>
-<dd><p>The mission planned for a vehicle in the editor’s life support window. Obtained from
+<dd><p>The mission planned for a vehicle in the game’s mission planner. Obtained from
 <a class="reference internal" href="vehicle.html#_CPPv4N4krpc8services3KSA7Vehicle7missionEv" title="krpc::services::KSA::Vehicle::mission"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">Vehicle::mission()</span></code></a>.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -993,49 +1067,99 @@ habitat zone against them. See <a class="reference internal" href="#_CPPv4N4krpc
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA7Mission11destinationEv">
 <span id="_CPPv3N4krpc8services3KSA7Mission11destinationEv"></span><span id="_CPPv2N4krpc8services3KSA7Mission11destinationEv"></span><span id="krpc::services::KSA::Mission::destination"></span><a class="reference internal" href="#_CPPv4N4krpc8services3KSA18MissionDestinationE" title="krpc::services::KSA::MissionDestination"><span class="n"><span class="pre">MissionDestination</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">destination</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA7Mission11destinationEv" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA7Mission15set_destinationE18MissionDestination">
+<span id="_CPPv3N4krpc8services3KSA7Mission15set_destinationE18MissionDestination"></span><span id="_CPPv2N4krpc8services3KSA7Mission15set_destinationE18MissionDestination"></span><span id="krpc::services::KSA::Mission::set_destination__MissionDestination"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_destination</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N4krpc8services3KSA18MissionDestinationE" title="krpc::services::KSA::MissionDestination"><span class="n"><span class="pre">MissionDestination</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA7Mission15set_destinationE18MissionDestination" title="Link to this definition">#</a><br /></dt>
 <dd><p>Where the mission goes.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The destination, <a class="reference internal" href="#_CPPv4N4krpc8services3KSA7Mission7arrivalEv" title="krpc::services::KSA::Mission::arrival"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">Mission::arrival()</span></code></a> and <a class="reference internal" href="#_CPPv4N4krpc8services3KSA7Mission4tripEv" title="krpc::services::KSA::Mission::trip"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">Mission::trip()</span></code></a> are the inputs of the
+game’s quick plan, which writes the mission’s steps. Setting one of them rewrites the
+steps, and clears <a class="reference internal" href="#_CPPv4N4krpc8services3KSA7Mission6customEv" title="krpc::services::KSA::Mission::custom"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">Mission::custom()</span></code></a> and <a class="reference internal" href="#_CPPv4N4krpc8services3KSA7Mission6editedEv" title="krpc::services::KSA::Mission::edited"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">Mission::edited()</span></code></a>. A plan whose steps
+were edited can differ from them.</p>
+</div>
 </dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA7Mission4bodyEv">
 <span id="_CPPv3N4krpc8services3KSA7Mission4bodyEv"></span><span id="_CPPv2N4krpc8services3KSA7Mission4bodyEv"></span><span id="krpc::services::KSA::Mission::body"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">optional</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="body.html#_CPPv4N4krpc8services3KSA4BodyE" title="krpc::services::KSA::Body"><span class="n"><span class="pre">Body</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">body</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA7Mission4bodyEv" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA7Mission8set_bodyENSt8optionalI4BodyEE">
+<span id="_CPPv3N4krpc8services3KSA7Mission8set_bodyENSt8optionalI4BodyEE"></span><span id="_CPPv2N4krpc8services3KSA7Mission8set_bodyENSt8optionalI4BodyEE"></span><span id="krpc::services::KSA::Mission::set_body__std::optional:Body:"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_body</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">optional</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="body.html#_CPPv4N4krpc8services3KSA4BodyE" title="krpc::services::KSA::Body"><span class="n"><span class="pre">Body</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA7Mission8set_bodyENSt8optionalI4BodyEE" title="Link to this definition">#</a><br /></dt>
 <dd><p>The body the mission goes to, or <code class="docutils literal notranslate"><span class="pre">NULL</span></code> if it has no destination. For a low
-orbit, this is the home body.</p>
+orbit, this is the body the mission starts from.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Setting a body sets <a class="reference internal" href="#_CPPv4N4krpc8services3KSA7Mission11destinationEv" title="krpc::services::KSA::Mission::destination"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">Mission::destination()</span></code></a> to the body, and rewrites the steps.</p>
+</div>
 </dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA7Mission7arrivalEv">
 <span id="_CPPv3N4krpc8services3KSA7Mission7arrivalEv"></span><span id="_CPPv2N4krpc8services3KSA7Mission7arrivalEv"></span><span id="krpc::services::KSA::Mission::arrival"></span><a class="reference internal" href="#_CPPv4N4krpc8services3KSA14MissionArrivalE" title="krpc::services::KSA::MissionArrival"><span class="n"><span class="pre">MissionArrival</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">arrival</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA7Mission7arrivalEv" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA7Mission11set_arrivalE14MissionArrival">
+<span id="_CPPv3N4krpc8services3KSA7Mission11set_arrivalE14MissionArrival"></span><span id="_CPPv2N4krpc8services3KSA7Mission11set_arrivalE14MissionArrival"></span><span id="krpc::services::KSA::Mission::set_arrival__MissionArrival"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_arrival</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N4krpc8services3KSA14MissionArrivalE" title="krpc::services::KSA::MissionArrival"><span class="n"><span class="pre">MissionArrival</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA7Mission11set_arrivalE14MissionArrival" title="Link to this definition">#</a><br /></dt>
 <dd><p>What the mission does at its destination.</p>
 </dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA7Mission4tripEv">
 <span id="_CPPv3N4krpc8services3KSA7Mission4tripEv"></span><span id="_CPPv2N4krpc8services3KSA7Mission4tripEv"></span><span id="krpc::services::KSA::Mission::trip"></span><a class="reference internal" href="#_CPPv4N4krpc8services3KSA11MissionTripE" title="krpc::services::KSA::MissionTrip"><span class="n"><span class="pre">MissionTrip</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">trip</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA7Mission4tripEv" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA7Mission8set_tripE11MissionTrip">
+<span id="_CPPv3N4krpc8services3KSA7Mission8set_tripE11MissionTrip"></span><span id="_CPPv2N4krpc8services3KSA7Mission8set_tripE11MissionTrip"></span><span id="krpc::services::KSA::Mission::set_trip__MissionTrip"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_trip</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N4krpc8services3KSA11MissionTripE" title="krpc::services::KSA::MissionTrip"><span class="n"><span class="pre">MissionTrip</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA7Mission8set_tripE11MissionTrip" title="Link to this definition">#</a><br /></dt>
 <dd><p>Whether the mission comes back.</p>
 </dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA7Mission4stayEv">
 <span id="_CPPv3N4krpc8services3KSA7Mission4stayEv"></span><span id="_CPPv2N4krpc8services3KSA7Mission4stayEv"></span><span id="krpc::services::KSA::Mission::stay"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">stay</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA7Mission4stayEv" title="Link to this definition">#</a><br /></dt>
-<dd><p>The time planned at the destination, in seconds.</p>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA7Mission8set_stayEf">
+<span id="_CPPv3N4krpc8services3KSA7Mission8set_stayEf"></span><span id="_CPPv2N4krpc8services3KSA7Mission8set_stayEf"></span><span id="krpc::services::KSA::Mission::set_stay__float"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_stay</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA7Mission8set_stayEf" title="Link to this definition">#</a><br /></dt>
+<dd><p>The time planned at each destination, in seconds.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>The game rounds a stay before a return up to the next transfer window home. See
-<a class="reference internal" href="#_CPPv4N4krpc8services3KSA7Mission9stay_timeEv" title="krpc::services::KSA::Mission::stay_time"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">Mission::stay_time()</span></code></a>.</p>
+<a class="reference internal" href="#_CPPv4N4krpc8services3KSA7Mission9stay_timeEv" title="krpc::services::KSA::Mission::stay_time"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">Mission::stay_time()</span></code></a>. A stay step can set its own length.</p>
 </div>
 </dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA7Mission6customEv">
 <span id="_CPPv3N4krpc8services3KSA7Mission6customEv"></span><span id="_CPPv2N4krpc8services3KSA7Mission6customEv"></span><span id="krpc::services::KSA::Mission::custom"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">custom</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA7Mission6customEv" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA7Mission10set_customEb">
+<span id="_CPPv3N4krpc8services3KSA7Mission10set_customEb"></span><span id="_CPPv2N4krpc8services3KSA7Mission10set_customEb"></span><span id="krpc::services::KSA::Mission::set_custom__b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_custom</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA7Mission10set_customEb" title="Link to this definition">#</a><br /></dt>
 <dd><p>Whether the mission has a length set by the player, in place of legs timed from
 its destination. See <a class="reference internal" href="#_CPPv4N4krpc8services3KSA7Mission13custom_lengthEv" title="krpc::services::KSA::Mission::custom_length"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">Mission::custom_length()</span></code></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Setting it rewrites the steps. A mission made custom keeps its planned length.</p>
+</div>
 </dd></dl>
 
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA7Mission13custom_lengthEv">
 <span id="_CPPv3N4krpc8services3KSA7Mission13custom_lengthEv"></span><span id="_CPPv2N4krpc8services3KSA7Mission13custom_lengthEv"></span><span id="krpc::services::KSA::Mission::custom_length"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">custom_length</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA7Mission13custom_lengthEv" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA7Mission17set_custom_lengthEf">
+<span id="_CPPv3N4krpc8services3KSA7Mission17set_custom_lengthEf"></span><span id="_CPPv2N4krpc8services3KSA7Mission17set_custom_lengthEf"></span><span id="krpc::services::KSA::Mission::set_custom_length__float"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_custom_length</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA7Mission17set_custom_lengthEf" title="Link to this definition">#</a><br /></dt>
 <dd><p>The length of a mission with <a class="reference internal" href="#_CPPv4N4krpc8services3KSA7Mission6customEv" title="krpc::services::KSA::Mission::custom"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">Mission::custom()</span></code></a> set, in seconds.</p>
 </dd></dl>
 
@@ -1084,8 +1208,13 @@ seconds. Zero when there is no wait.</p>
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA7Mission9time_leftEv">
 <span id="_CPPv3N4krpc8services3KSA7Mission9time_leftEv"></span><span id="_CPPv2N4krpc8services3KSA7Mission9time_leftEv"></span><span id="krpc::services::KSA::Mission::time_left"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">time_left</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA7Mission9time_leftEv" title="Link to this definition">#</a><br /></dt>
-<dd><p>The time left in the mission as planned, counted from the vehicle’s launch, in
-seconds.</p>
+<dd><p>The time left in the mission, in seconds.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Each leg is timed as planned, counted from the start of the plan, until the vehicle
+arrives, leaves or returns home. The real times are used from then on. A plan starts
+at the vehicle’s launch, or where the player last planned it from in flight.</p>
+</div>
 </dd></dl>
 
 <dl class="cpp function">
@@ -1095,7 +1224,9 @@ seconds.</p>
 number until it has.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The game records the arrival for a mission to another body.</p>
+<p>The game records the arrival for a mission to another body: on entering its sphere
+of influence for a flyby, on capture into orbit for an orbit, and on touchdown for a
+landing.</p>
 </div>
 </dd></dl>
 
@@ -1104,6 +1235,252 @@ number until it has.</p>
 <span id="_CPPv3N4krpc8services3KSA7Mission12departure_utEv"></span><span id="_CPPv2N4krpc8services3KSA7Mission12departure_utEv"></span><span id="krpc::services::KSA::Mission::departure_ut"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">departure_ut</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA7Mission12departure_utEv" title="Link to this definition">#</a><br /></dt>
 <dd><p>The universal time the vehicle left the destination body, in seconds. Not a number
 until it has.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA7Mission9return_utEv">
+<span id="_CPPv3N4krpc8services3KSA7Mission9return_utEv"></span><span id="_CPPv2N4krpc8services3KSA7Mission9return_utEv"></span><span id="krpc::services::KSA::Mission::return_ut"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">return_ut</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA7Mission9return_utEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>The universal time the vehicle landed or splashed down at the end of its trip home,
+in seconds. Not a number until it has.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The game records the return for a return trip to another body. The trip home ends at
+the body the mission returns to, by default the body it launched from.</p>
+</div>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA7Mission5stepsEv">
+<span id="_CPPv3N4krpc8services3KSA7Mission5stepsEv"></span><span id="_CPPv2N4krpc8services3KSA7Mission5stepsEv"></span><span id="krpc::services::KSA::Mission::steps"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N4krpc8services3KSA11MissionStepE" title="krpc::services::KSA::MissionStep"><span class="n"><span class="pre">MissionStep</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">steps</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA7Mission5stepsEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>The steps of the mission.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA7Mission12current_stepEv">
+<span id="_CPPv3N4krpc8services3KSA7Mission12current_stepEv"></span><span id="_CPPv2N4krpc8services3KSA7Mission12current_stepEv"></span><span id="krpc::services::KSA::Mission::current_step"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">optional</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N4krpc8services3KSA11MissionStepE" title="krpc::services::KSA::MissionStep"><span class="n"><span class="pre">MissionStep</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">current_step</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA7Mission12current_stepEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>The first step the vehicle has not done, or <code class="docutils literal notranslate"><span class="pre">NULL</span></code> if it has done them all.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA7Mission6editedEv">
+<span id="_CPPv3N4krpc8services3KSA7Mission6editedEv"></span><span id="_CPPv2N4krpc8services3KSA7Mission6editedEv"></span><span id="krpc::services::KSA::Mission::edited"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">edited</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA7Mission6editedEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Whether the steps were edited since the quick plan wrote them.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA7Mission15add_destinationE4Body14MissionArrivalNSt8optionalI11MissionStepEE">
+<span id="_CPPv3N4krpc8services3KSA7Mission15add_destinationE4Body14MissionArrivalNSt8optionalI11MissionStepEE"></span><span id="_CPPv2N4krpc8services3KSA7Mission15add_destinationE4Body14MissionArrivalNSt8optionalI11MissionStepEE"></span><span id="krpc::services::KSA::Mission::add_destination__Body.MissionArrival.std::optional:MissionStep:"></span><a class="reference internal" href="#_CPPv4N4krpc8services3KSA11MissionStepE" title="krpc::services::KSA::MissionStep"><span class="n"><span class="pre">MissionStep</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_destination</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="body.html#_CPPv4N4krpc8services3KSA4BodyE" title="krpc::services::KSA::Body"><span class="n"><span class="pre">Body</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">body</span></span>, <a class="reference internal" href="#_CPPv4N4krpc8services3KSA14MissionArrivalE" title="krpc::services::KSA::MissionArrival"><span class="n"><span class="pre">MissionArrival</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">arrival</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">optional</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N4krpc8services3KSA11MissionStepE" title="krpc::services::KSA::MissionStep"><span class="n"><span class="pre">MissionStep</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">after</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">optional</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N4krpc8services3KSA11MissionStepE" title="krpc::services::KSA::MissionStep"><span class="n"><span class="pre">MissionStep</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">(</span></span><span class="p"><span class="pre">)</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA7Mission15add_destinationE4Body14MissionArrivalNSt8optionalI11MissionStepEE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Add a visit to a body: a transfer to it and the steps of the arrival.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>body</strong> – The body.</p></li>
+<li><p><strong>arrival</strong> – What the visit does at the body.</p></li>
+<li><p><strong>after</strong> – The step to add the visit after, or <code class="docutils literal notranslate"><span class="pre">NULL</span></code> for before the trip home.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The last step of the visit.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA7Mission8add_stepE15MissionStepKindNSt8optionalI11MissionStepEE">
+<span id="_CPPv3N4krpc8services3KSA7Mission8add_stepE15MissionStepKindNSt8optionalI11MissionStepEE"></span><span id="_CPPv2N4krpc8services3KSA7Mission8add_stepE15MissionStepKindNSt8optionalI11MissionStepEE"></span><span id="krpc::services::KSA::Mission::add_step__MissionStepKind.std::optional:MissionStep:"></span><a class="reference internal" href="#_CPPv4N4krpc8services3KSA11MissionStepE" title="krpc::services::KSA::MissionStep"><span class="n"><span class="pre">MissionStep</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_step</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv4N4krpc8services3KSA15MissionStepKindE" title="krpc::services::KSA::MissionStepKind"><span class="n"><span class="pre">MissionStepKind</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">kind</span></span>, <span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">optional</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N4krpc8services3KSA11MissionStepE" title="krpc::services::KSA::MissionStep"><span class="n"><span class="pre">MissionStep</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">after</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">optional</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="#_CPPv4N4krpc8services3KSA11MissionStepE" title="krpc::services::KSA::MissionStep"><span class="n"><span class="pre">MissionStep</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">(</span></span><span class="p"><span class="pre">)</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA7Mission8add_stepE15MissionStepKindNSt8optionalI11MissionStepEE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Add a step at the body the plan is at.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>kind</strong> – The kind of step.</p></li>
+<li><p><strong>after</strong> – The step to add it after, or <code class="docutils literal notranslate"><span class="pre">NULL</span></code> for the end of the plan.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The new step.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Throws an exception if the plan cannot take the kind of step at that place, such as
+a landing during a flyby. Use <a class="reference internal" href="#_CPPv4N4krpc8services3KSA7Mission15add_destinationE4Body14MissionArrivalNSt8optionalI11MissionStepEE" title="krpc::services::KSA::Mission::add_destination"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">Mission::add_destination()</span></code></a> for a transfer to a body.</p>
+</div>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA7Mission9return_toEv">
+<span id="_CPPv3N4krpc8services3KSA7Mission9return_toEv"></span><span id="_CPPv2N4krpc8services3KSA7Mission9return_toEv"></span><span id="krpc::services::KSA::Mission::return_to"></span><a class="reference internal" href="body.html#_CPPv4N4krpc8services3KSA4BodyE" title="krpc::services::KSA::Body"><span class="n"><span class="pre">Body</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">return_to</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA7Mission9return_toEv" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA7Mission13set_return_toE4Body">
+<span id="_CPPv3N4krpc8services3KSA7Mission13set_return_toE4Body"></span><span id="_CPPv2N4krpc8services3KSA7Mission13set_return_toE4Body"></span><span id="krpc::services::KSA::Mission::set_return_to__Body"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_return_to</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="body.html#_CPPv4N4krpc8services3KSA4BodyE" title="krpc::services::KSA::Body"><span class="n"><span class="pre">Body</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA7Mission13set_return_toE4Body" title="Link to this definition">#</a><br /></dt>
+<dd><p>The body the mission returns to, by default the body it launched from.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Setting it rewrites the trip home. Throws an exception if the body is not in the
+current star system.</p>
+</div>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA7Mission8start_utEv">
+<span id="_CPPv3N4krpc8services3KSA7Mission8start_utEv"></span><span id="_CPPv2N4krpc8services3KSA7Mission8start_utEv"></span><span id="krpc::services::KSA::Mission::start_ut"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">start_ut</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA7Mission8start_utEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>The universal time the plan starts, in seconds. This is the vehicle’s launch, or the
+time of <a class="reference internal" href="#_CPPv4N4krpc8services3KSA7Mission14plan_from_hereEv" title="krpc::services::KSA::Mission::plan_from_here"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">Mission::plan_from_here()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA7Mission17planned_from_hereEv">
+<span id="_CPPv3N4krpc8services3KSA7Mission17planned_from_hereEv"></span><span id="_CPPv2N4krpc8services3KSA7Mission17planned_from_hereEv"></span><span id="krpc::services::KSA::Mission::planned_from_here"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">planned_from_here</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA7Mission17planned_from_hereEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Whether the plan starts from where the vehicle was at <a class="reference internal" href="#_CPPv4N4krpc8services3KSA7Mission8start_utEv" title="krpc::services::KSA::Mission::start_ut"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">Mission::start_ut()</span></code></a>, rather
+than from its launch.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA7Mission14plan_from_hereEv">
+<span id="_CPPv3N4krpc8services3KSA7Mission14plan_from_hereEv"></span><span id="_CPPv2N4krpc8services3KSA7Mission14plan_from_hereEv"></span><span id="krpc::services::KSA::Mission::plan_from_here"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">plan_from_here</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA7Mission14plan_from_hereEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Start the plan from where the vehicle is now, and rewrite its steps from the quick
+plan.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Clears <a class="reference internal" href="#_CPPv4N4krpc8services3KSA7Mission10arrival_utEv" title="krpc::services::KSA::Mission::arrival_ut"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">Mission::arrival_ut()</span></code></a>, <a class="reference internal" href="#_CPPv4N4krpc8services3KSA7Mission12departure_utEv" title="krpc::services::KSA::Mission::departure_ut"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">Mission::departure_ut()</span></code></a> and <a class="reference internal" href="#_CPPv4N4krpc8services3KSA7Mission9return_utEv" title="krpc::services::KSA::Mission::return_ut"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">Mission::return_ut()</span></code></a>.
+Throws an exception if the vehicle is leaving its body, or is in a suborbital flight.</p>
+</div>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA7Mission16plan_from_launchEv">
+<span id="_CPPv3N4krpc8services3KSA7Mission16plan_from_launchEv"></span><span id="_CPPv2N4krpc8services3KSA7Mission16plan_from_launchEv"></span><span id="krpc::services::KSA::Mission::plan_from_launch"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">plan_from_launch</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA7Mission16plan_from_launchEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Start the plan from the vehicle’s launch, and rewrite its steps from the quick plan.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA7Mission21correct_automaticallyEv">
+<span id="_CPPv3N4krpc8services3KSA7Mission21correct_automaticallyEv"></span><span id="_CPPv2N4krpc8services3KSA7Mission21correct_automaticallyEv"></span><span id="krpc::services::KSA::Mission::correct_automatically"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">correct_automatically</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA7Mission21correct_automaticallyEv" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA7Mission25set_correct_automaticallyEb">
+<span id="_CPPv3N4krpc8services3KSA7Mission25set_correct_automaticallyEb"></span><span id="_CPPv2N4krpc8services3KSA7Mission25set_correct_automaticallyEb"></span><span id="krpc::services::KSA::Mission::set_correct_automatically__b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_correct_automatically</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA7Mission25set_correct_automaticallyEb" title="Link to this definition">#</a><br /></dt>
+<dd><p>Whether the game corrects the planned burns of the mission as the vehicle flies.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA7Mission7delta_vEv">
+<span id="_CPPv3N4krpc8services3KSA7Mission7delta_vEv"></span><span id="_CPPv2N4krpc8services3KSA7Mission7delta_vEv"></span><span id="krpc::services::KSA::Mission::delta_v"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">delta_v</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA7Mission7delta_vEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>The delta-V the mission needs, with the margin, in <span class="math notranslate nohighlight">\(\mathrm{m/s}\)</span>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Each step is worked out as the game’s mission planner does, with the thrust and
+exhaust speed of the stages in air for launches and landings. Steps done, and steps
+with planned burns, count as the planner counts them in flight.</p>
+</div>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA7Mission15delta_v_carriedEv">
+<span id="_CPPv3N4krpc8services3KSA7Mission15delta_v_carriedEv"></span><span id="_CPPv2N4krpc8services3KSA7Mission15delta_v_carriedEv"></span><span id="krpc::services::KSA::Mission::delta_v_carried"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">delta_v_carried</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA7Mission15delta_v_carriedEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>The delta-V the vehicle’s stages carry for the mission, in <span class="math notranslate nohighlight">\(\mathrm{m/s}\)</span>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA7Mission13delta_v_shortEv">
+<span id="_CPPv3N4krpc8services3KSA7Mission13delta_v_shortEv"></span><span id="_CPPv2N4krpc8services3KSA7Mission13delta_v_shortEv"></span><span id="krpc::services::KSA::Mission::delta_v_short"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">delta_v_short</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA7Mission13delta_v_shortEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>The delta-V the mission needs beyond what the stages carry, in <span class="math notranslate nohighlight">\(\mathrm{m/s}\)</span>.
+Zero when the stages carry enough.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA7Mission14delta_v_marginEv">
+<span id="_CPPv3N4krpc8services3KSA7Mission14delta_v_marginEv"></span><span id="_CPPv2N4krpc8services3KSA7Mission14delta_v_marginEv"></span><span id="krpc::services::KSA::Mission::delta_v_margin"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">delta_v_margin</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA7Mission14delta_v_marginEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>The margin added to the delta-V of each step, as a fraction, e.g. 0.1 for ten
+percent. The game’s settings set it.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA7Mission13stage_delta_vEv">
+<span id="_CPPv3N4krpc8services3KSA7Mission13stage_delta_vEv"></span><span id="_CPPv2N4krpc8services3KSA7Mission13stage_delta_vEv"></span><span id="krpc::services::KSA::Mission::stage_delta_v"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">map</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">int32_t</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="kt"><span class="pre">float</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">stage_delta_v</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA7Mission13stage_delta_vEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>The delta-V each stage delivers on the mission, in <span class="math notranslate nohighlight">\(\mathrm{m/s}\)</span>, keyed by the
+stage’s sequence number.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A stage that fires in air delivers less than in vacuum. See
+<a class="reference internal" href="#_CPPv4N4krpc8services3KSA7Mission20stage_vacuum_delta_vEv" title="krpc::services::KSA::Mission::stage_vacuum_delta_v"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">Mission::stage_vacuum_delta_v()</span></code></a> and <a class="reference internal" href="parts.html#_CPPv4N4krpc8services3KSA4Part8sequenceEv" title="krpc::services::KSA::Part::sequence"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">Part::sequence()</span></code></a>.</p>
+</div>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA7Mission20stage_vacuum_delta_vEv">
+<span id="_CPPv3N4krpc8services3KSA7Mission20stage_vacuum_delta_vEv"></span><span id="_CPPv2N4krpc8services3KSA7Mission20stage_vacuum_delta_vEv"></span><span id="krpc::services::KSA::Mission::stage_vacuum_delta_v"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">map</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">int32_t</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="kt"><span class="pre">float</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">stage_vacuum_delta_v</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA7Mission20stage_vacuum_delta_vEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>The delta-V of each stage in vacuum, in <span class="math notranslate nohighlight">\(\mathrm{m/s}\)</span>, keyed by the stage’s
+sequence number.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA7Mission10plan_burnsEv">
+<span id="_CPPv3N4krpc8services3KSA7Mission10plan_burnsEv"></span><span id="_CPPv2N4krpc8services3KSA7Mission10plan_burnsEv"></span><span id="krpc::services::KSA::Mission::plan_burns"></span><a class="reference internal" href="#_CPPv4N4krpc8services3KSA21MissionBurnPlanStatusE" title="krpc::services::KSA::MissionBurnPlanStatus"><span class="n"><span class="pre">MissionBurnPlanStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">plan_burns</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA7Mission10plan_burnsEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Plan the burns of the steps ahead, as the game’s mission planner does. Completes
+once the planner has finished, and returns how far it got.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>May take more than one game update to complete.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The planner stops at the next landing or aerobrake. The burns it plans are held as a
+preview, until <a class="reference internal" href="#_CPPv4N4krpc8services3KSA7Mission12create_burnsEv" title="krpc::services::KSA::Mission::create_burns"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">Mission::create_burns()</span></code></a> adds them to the vehicle. The game holds one
+preview for every vehicle, so planning discards the preview of another vehicle, and
+the mission planner window shares it. Throws an exception if the vehicle is on the
+ground, has not done its launch step, or has no steps ahead.</p>
+</div>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA7Mission18planned_burn_countEv">
+<span id="_CPPv3N4krpc8services3KSA7Mission18planned_burn_countEv"></span><span id="_CPPv2N4krpc8services3KSA7Mission18planned_burn_countEv"></span><span id="krpc::services::KSA::Mission::planned_burn_count"></span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">planned_burn_count</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA7Mission18planned_burn_countEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>The number of burns in the preview of <a class="reference internal" href="#_CPPv4N4krpc8services3KSA7Mission10plan_burnsEv" title="krpc::services::KSA::Mission::plan_burns"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">Mission::plan_burns()</span></code></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Zero while the burns are being planned, and when the vehicle has no preview.</p>
+</div>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA7Mission12create_burnsEv">
+<span id="_CPPv3N4krpc8services3KSA7Mission12create_burnsEv"></span><span id="_CPPv2N4krpc8services3KSA7Mission12create_burnsEv"></span><span id="krpc::services::KSA::Mission::create_burns"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">create_burns</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA7Mission12create_burnsEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Add the burns of the preview of <a class="reference internal" href="#_CPPv4N4krpc8services3KSA7Mission10plan_burnsEv" title="krpc::services::KSA::Mission::plan_burns"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">Mission::plan_burns()</span></code></a> to the vehicle, in place of
+the burns created for the mission before. Completes once the vehicle has them.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>May take more than one game update to complete.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Throws an exception if the vehicle has no preview with burns, or if the vehicle’s
+path has changed or a burn time has passed since the burns were planned. See
+<a class="reference internal" href="burn.html#_CPPv4N4krpc8services3KSA4Burn12mission_stepEv" title="krpc::services::KSA::Burn::mission_step"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">Burn::mission_step()</span></code></a>.</p>
+</div>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA7Mission13discard_burnsEv">
+<span id="_CPPv3N4krpc8services3KSA7Mission13discard_burnsEv"></span><span id="_CPPv2N4krpc8services3KSA7Mission13discard_burnsEv"></span><span id="krpc::services::KSA::Mission::discard_burns"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">discard_burns</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA7Mission13discard_burnsEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Discard the preview of <a class="reference internal" href="#_CPPv4N4krpc8services3KSA7Mission10plan_burnsEv" title="krpc::services::KSA::Mission::plan_burns"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">Mission::plan_burns()</span></code></a>, and stop the planner if it is running.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA7Mission12remove_burnsEv">
+<span id="_CPPv3N4krpc8services3KSA7Mission12remove_burnsEv"></span><span id="_CPPv2N4krpc8services3KSA7Mission12remove_burnsEv"></span><span id="krpc::services::KSA::Mission::remove_burns"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">remove_burns</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA7Mission12remove_burnsEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Remove the vehicle’s burns created for the mission, and stop the game correcting
+them. Completes once the vehicle no longer has them.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>May take more than one game update to complete.</p>
+</dd>
+</dl>
 </dd></dl>
 
 </dd></dl>
@@ -1121,7 +1498,7 @@ until it has.</p>
 <dl class="cpp enumerator">
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA18MissionDestination9low_orbitE">
 <span id="_CPPv3N4krpc8services3KSA18MissionDestination9low_orbitE"></span><span id="_CPPv2N4krpc8services3KSA18MissionDestination9low_orbitE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">low_orbit</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA18MissionDestination9low_orbitE" title="Link to this definition">#</a><br /></dt>
-<dd><p>A low orbit around the home body.</p>
+<dd><p>A low orbit around the body the mission starts from.</p>
 </dd></dl>
 
 <dl class="cpp enumerator">
@@ -1174,6 +1551,374 @@ until it has.</p>
 
 </dd></dl>
 
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA11MissionStepE">
+<span id="_CPPv3N4krpc8services3KSA11MissionStepE"></span><span id="_CPPv2N4krpc8services3KSA11MissionStepE"></span><span id="krpc::services::KSA::MissionStep"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MissionStep</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA11MissionStepE" title="Link to this definition">#</a><br /></dt>
+<dd><p>A step of a mission, such as a transfer, a capture or a stay. Obtained from
+<a class="reference internal" href="#_CPPv4N4krpc8services3KSA7Mission5stepsEv" title="krpc::services::KSA::Mission::steps"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">Mission::steps()</span></code></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A step is identified by its place in the plan. Adding or removing a step before it
+moves it to another step.</p>
+</div>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA11MissionStep5indexEv">
+<span id="_CPPv3N4krpc8services3KSA11MissionStep5indexEv"></span><span id="_CPPv2N4krpc8services3KSA11MissionStep5indexEv"></span><span id="krpc::services::KSA::MissionStep::index"></span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">index</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA11MissionStep5indexEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>The place of the step in the plan, counting from zero.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA11MissionStep4kindEv">
+<span id="_CPPv3N4krpc8services3KSA11MissionStep4kindEv"></span><span id="_CPPv2N4krpc8services3KSA11MissionStep4kindEv"></span><span id="krpc::services::KSA::MissionStep::kind"></span><a class="reference internal" href="#_CPPv4N4krpc8services3KSA15MissionStepKindE" title="krpc::services::KSA::MissionStepKind"><span class="n"><span class="pre">MissionStepKind</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">kind</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA11MissionStep4kindEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>The kind of step.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA11MissionStep4bodyEv">
+<span id="_CPPv3N4krpc8services3KSA11MissionStep4bodyEv"></span><span id="_CPPv2N4krpc8services3KSA11MissionStep4bodyEv"></span><span id="krpc::services::KSA::MissionStep::body"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">optional</span></span><span class="p"><span class="pre">&lt;</span></span><a class="reference internal" href="body.html#_CPPv4N4krpc8services3KSA4BodyE" title="krpc::services::KSA::Body"><span class="n"><span class="pre">Body</span></span></a><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">body</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA11MissionStep4bodyEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>The body of the step, or <code class="docutils literal notranslate"><span class="pre">NULL</span></code> if the body is not in the current star system.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA11MissionStep11stay_lengthEv">
+<span id="_CPPv3N4krpc8services3KSA11MissionStep11stay_lengthEv"></span><span id="_CPPv2N4krpc8services3KSA11MissionStep11stay_lengthEv"></span><span id="krpc::services::KSA::MissionStep::stay_length"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">stay_length</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA11MissionStep11stay_lengthEv" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA11MissionStep15set_stay_lengthEf">
+<span id="_CPPv3N4krpc8services3KSA11MissionStep15set_stay_lengthEf"></span><span id="_CPPv2N4krpc8services3KSA11MissionStep15set_stay_lengthEf"></span><span id="krpc::services::KSA::MissionStep::set_stay_length__float"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_stay_length</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA11MissionStep15set_stay_lengthEf" title="Link to this definition">#</a><br /></dt>
+<dd><p>The length of a stay step, in seconds. Throws an exception if the step is not a stay.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A stay is <a class="reference internal" href="#_CPPv4N4krpc8services3KSA7Mission4stayEv" title="krpc::services::KSA::Mission::stay"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">Mission::stay()</span></code></a> long until a length is set. See
+<a class="reference internal" href="#_CPPv4N4krpc8services3KSA11MissionStep17reset_stay_lengthEv" title="krpc::services::KSA::MissionStep::reset_stay_length"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">MissionStep::reset_stay_length()</span></code></a>.</p>
+</div>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA11MissionStep17reset_stay_lengthEv">
+<span id="_CPPv3N4krpc8services3KSA11MissionStep17reset_stay_lengthEv"></span><span id="_CPPv2N4krpc8services3KSA11MissionStep17reset_stay_lengthEv"></span><span id="krpc::services::KSA::MissionStep::reset_stay_length"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">reset_stay_length</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA11MissionStep17reset_stay_lengthEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Set the length of a stay step back to <a class="reference internal" href="#_CPPv4N4krpc8services3KSA7Mission4stayEv" title="krpc::services::KSA::Mission::stay"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">Mission::stay()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA11MissionStep16arrival_altitudeEv">
+<span id="_CPPv3N4krpc8services3KSA11MissionStep16arrival_altitudeEv"></span><span id="_CPPv2N4krpc8services3KSA11MissionStep16arrival_altitudeEv"></span><span id="krpc::services::KSA::MissionStep::arrival_altitude"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">arrival_altitude</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA11MissionStep16arrival_altitudeEv" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA11MissionStep20set_arrival_altitudeEd">
+<span id="_CPPv3N4krpc8services3KSA11MissionStep20set_arrival_altitudeEd"></span><span id="_CPPv2N4krpc8services3KSA11MissionStep20set_arrival_altitudeEd"></span><span id="krpc::services::KSA::MissionStep::set_arrival_altitude__double"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_arrival_altitude</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA11MissionStep20set_arrival_altitudeEd" title="Link to this definition">#</a><br /></dt>
+<dd><p>The altitude the step arrives at, in meters above the body’s mean radius. For an
+aerobrake, the altitude the vehicle dips to.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Until set, the game picks a low orbit, or for an aerobrake a depth into the
+atmosphere. See <a class="reference internal" href="#_CPPv4N4krpc8services3KSA11MissionStep22reset_arrival_altitudeEv" title="krpc::services::KSA::MissionStep::reset_arrival_altitude"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">MissionStep::reset_arrival_altitude()</span></code></a>.</p>
+</div>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA11MissionStep22reset_arrival_altitudeEv">
+<span id="_CPPv3N4krpc8services3KSA11MissionStep22reset_arrival_altitudeEv"></span><span id="_CPPv2N4krpc8services3KSA11MissionStep22reset_arrival_altitudeEv"></span><span id="krpc::services::KSA::MissionStep::reset_arrival_altitude"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">reset_arrival_altitude</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA11MissionStep22reset_arrival_altitudeEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Set the arrival altitude of the step back to the game’s choice.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA11MissionStep9aerobrakeEv">
+<span id="_CPPv3N4krpc8services3KSA11MissionStep9aerobrakeEv"></span><span id="_CPPv2N4krpc8services3KSA11MissionStep9aerobrakeEv"></span><span id="krpc::services::KSA::MissionStep::aerobrake"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">aerobrake</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA11MissionStep9aerobrakeEv" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA11MissionStep13set_aerobrakeEb">
+<span id="_CPPv3N4krpc8services3KSA11MissionStep13set_aerobrakeEb"></span><span id="_CPPv2N4krpc8services3KSA11MissionStep13set_aerobrakeEb"></span><span id="krpc::services::KSA::MissionStep::set_aerobrake__b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_aerobrake</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA11MissionStep13set_aerobrakeEb" title="Link to this definition">#</a><br /></dt>
+<dd><p>Whether the step slows the vehicle in the body’s atmosphere.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Setting it throws an exception if the body has no atmosphere, or the step is a
+flyby.</p>
+</div>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA11MissionStep4timeEv">
+<span id="_CPPv3N4krpc8services3KSA11MissionStep4timeEv"></span><span id="_CPPv2N4krpc8services3KSA11MissionStep4timeEv"></span><span id="krpc::services::KSA::MissionStep::time"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">time</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA11MissionStep4timeEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>The planned time of the step, in seconds.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA11MissionStep4waitEv">
+<span id="_CPPv3N4krpc8services3KSA11MissionStep4waitEv"></span><span id="_CPPv2N4krpc8services3KSA11MissionStep4waitEv"></span><span id="krpc::services::KSA::MissionStep::wait"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">wait</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA11MissionStep4waitEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>The time the step waits for a transfer window home, in seconds.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA11MissionStep3legEv">
+<span id="_CPPv3N4krpc8services3KSA11MissionStep3legEv"></span><span id="_CPPv2N4krpc8services3KSA11MissionStep3legEv"></span><span id="krpc::services::KSA::MissionStep::leg"></span><a class="reference internal" href="#_CPPv4N4krpc8services3KSA10MissionLegE" title="krpc::services::KSA::MissionLeg"><span class="n"><span class="pre">MissionLeg</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">leg</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA11MissionStep3legEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>The leg of the mission the step is in.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA11MissionStep4doneEv">
+<span id="_CPPv3N4krpc8services3KSA11MissionStep4doneEv"></span><span id="_CPPv2N4krpc8services3KSA11MissionStep4doneEv"></span><span id="krpc::services::KSA::MissionStep::done"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">done</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA11MissionStep4doneEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Whether the vehicle has done the step.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA11MissionStep7done_utEv">
+<span id="_CPPv3N4krpc8services3KSA11MissionStep7done_utEv"></span><span id="_CPPv2N4krpc8services3KSA11MissionStep7done_utEv"></span><span id="krpc::services::KSA::MissionStep::done_ut"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">done_ut</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA11MissionStep7done_utEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>The universal time the vehicle did the step, in seconds. Not a number until it has.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA11MissionStep7delta_vEv">
+<span id="_CPPv3N4krpc8services3KSA11MissionStep7delta_vEv"></span><span id="_CPPv2N4krpc8services3KSA11MissionStep7delta_vEv"></span><span id="krpc::services::KSA::MissionStep::delta_v"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">delta_v</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA11MissionStep7delta_vEv" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA11MissionStep11set_delta_vEf">
+<span id="_CPPv3N4krpc8services3KSA11MissionStep11set_delta_vEf"></span><span id="_CPPv2N4krpc8services3KSA11MissionStep11set_delta_vEf"></span><span id="krpc::services::KSA::MissionStep::set_delta_v__float"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_delta_v</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA11MissionStep11set_delta_vEf" title="Link to this definition">#</a><br /></dt>
+<dd><p>The delta-V the step needs, in <span class="math notranslate nohighlight">\(\mathrm{m/s}\)</span>. Not a number if a body of the
+plan, up to this step, is not in the current star system.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Setting it fixes the step’s delta-V in place of the game’s figure. See
+<a class="reference internal" href="#_CPPv4N4krpc8services3KSA11MissionStep13reset_delta_vEv" title="krpc::services::KSA::MissionStep::reset_delta_v"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">MissionStep::reset_delta_v()</span></code></a>. Throws an exception if the value is negative.</p>
+</div>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA11MissionStep13reset_delta_vEv">
+<span id="_CPPv3N4krpc8services3KSA11MissionStep13reset_delta_vEv"></span><span id="_CPPv2N4krpc8services3KSA11MissionStep13reset_delta_vEv"></span><span id="krpc::services::KSA::MissionStep::reset_delta_v"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">reset_delta_v</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA11MissionStep13reset_delta_vEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Set the delta-V of the step back to the game’s figure.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA11MissionStep14delta_v_statusEv">
+<span id="_CPPv3N4krpc8services3KSA11MissionStep14delta_v_statusEv"></span><span id="_CPPv2N4krpc8services3KSA11MissionStep14delta_v_statusEv"></span><span id="krpc::services::KSA::MissionStep::delta_v_status"></span><a class="reference internal" href="#_CPPv4N4krpc8services3KSA19MissionDeltaVStatusE" title="krpc::services::KSA::MissionDeltaVStatus"><span class="n"><span class="pre">MissionDeltaVStatus</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">delta_v_status</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA11MissionStep14delta_v_statusEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>How the delta-V of the step was found.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA11MissionStep19delta_v_with_marginEv">
+<span id="_CPPv3N4krpc8services3KSA11MissionStep19delta_v_with_marginEv"></span><span id="_CPPv2N4krpc8services3KSA11MissionStep19delta_v_with_marginEv"></span><span id="krpc::services::KSA::MissionStep::delta_v_with_margin"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">delta_v_with_margin</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA11MissionStep19delta_v_with_marginEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>The delta-V of the step with the margin, in <span class="math notranslate nohighlight">\(\mathrm{m/s}\)</span>. See
+<a class="reference internal" href="#_CPPv4N4krpc8services3KSA7Mission14delta_v_marginEv" title="krpc::services::KSA::Mission::delta_v_margin"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">Mission::delta_v_margin()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA11MissionStep13delta_v_shortEv">
+<span id="_CPPv3N4krpc8services3KSA11MissionStep13delta_v_shortEv"></span><span id="_CPPv2N4krpc8services3KSA11MissionStep13delta_v_shortEv"></span><span id="krpc::services::KSA::MissionStep::delta_v_short"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">delta_v_short</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA11MissionStep13delta_v_shortEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>The delta-V of the step beyond what the stages have left, in <span class="math notranslate nohighlight">\(\mathrm{m/s}\)</span>.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA11MissionStep3twrEv">
+<span id="_CPPv3N4krpc8services3KSA11MissionStep3twrEv"></span><span id="_CPPv2N4krpc8services3KSA11MissionStep3twrEv"></span><span id="krpc::services::KSA::MissionStep::twr"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">twr</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA11MissionStep3twrEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>The thrust to weight ratio of the stage that flies a launch or a powered landing.
+Zero if the vehicle has no engines for it, and not a number for other steps.</p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA11MissionStep6removeEv">
+<span id="_CPPv3N4krpc8services3KSA11MissionStep6removeEv"></span><span id="_CPPv2N4krpc8services3KSA11MissionStep6removeEv"></span><span id="krpc::services::KSA::MissionStep::remove"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">remove</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA11MissionStep6removeEv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Remove the step from the plan. Removing a transfer removes the steps of its visit.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cpp enum-struct">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA15MissionStepKindE">
+<span id="_CPPv3N4krpc8services3KSA15MissionStepKindE"></span><span id="_CPPv2N4krpc8services3KSA15MissionStepKindE"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MissionStepKind</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA15MissionStepKindE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The kind of a step of a mission. See <a class="reference internal" href="#_CPPv4N4krpc8services3KSA11MissionStep4kindEv" title="krpc::services::KSA::MissionStep::kind"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">MissionStep::kind()</span></code></a>.</p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA15MissionStepKind6launchE">
+<span id="_CPPv3N4krpc8services3KSA15MissionStepKind6launchE"></span><span id="_CPPv2N4krpc8services3KSA15MissionStepKind6launchE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">launch</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA15MissionStepKind6launchE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Launch into low orbit.</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA15MissionStepKind8transferE">
+<span id="_CPPv3N4krpc8services3KSA15MissionStepKind8transferE"></span><span id="_CPPv2N4krpc8services3KSA15MissionStepKind8transferE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">transfer</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA15MissionStepKind8transferE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Transfer to another body.</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA15MissionStepKind7captureE">
+<span id="_CPPv3N4krpc8services3KSA15MissionStepKind7captureE"></span><span id="_CPPv2N4krpc8services3KSA15MissionStepKind7captureE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">capture</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA15MissionStepKind7captureE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Capture into orbit on arrival.</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA15MissionStepKind4landE">
+<span id="_CPPv3N4krpc8services3KSA15MissionStepKind4landE"></span><span id="_CPPv2N4krpc8services3KSA15MissionStepKind4landE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">land</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA15MissionStepKind4landE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Land on the body.</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA15MissionStepKind4stayE">
+<span id="_CPPv3N4krpc8services3KSA15MissionStepKind4stayE"></span><span id="_CPPv2N4krpc8services3KSA15MissionStepKind4stayE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">stay</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA15MissionStepKind4stayE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Stay at the body.</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA15MissionStepKind5flybyE">
+<span id="_CPPv3N4krpc8services3KSA15MissionStepKind5flybyE"></span><span id="_CPPv2N4krpc8services3KSA15MissionStepKind5flybyE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">flyby</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA15MissionStepKind5flybyE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Fly past the body.</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA15MissionStepKind6customE">
+<span id="_CPPv3N4krpc8services3KSA15MissionStepKind6customE"></span><span id="_CPPv2N4krpc8services3KSA15MissionStepKind6customE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">custom</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA15MissionStepKind6customE" title="Link to this definition">#</a><br /></dt>
+<dd><p>A mission with a length set by the player. See <a class="reference internal" href="#_CPPv4N4krpc8services3KSA7Mission6customEv" title="krpc::services::KSA::Mission::custom"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">Mission::custom()</span></code></a>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cpp enum-struct">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA19MissionDeltaVStatusE">
+<span id="_CPPv3N4krpc8services3KSA19MissionDeltaVStatusE"></span><span id="_CPPv2N4krpc8services3KSA19MissionDeltaVStatusE"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MissionDeltaVStatus</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA19MissionDeltaVStatusE" title="Link to this definition">#</a><br /></dt>
+<dd><p>How the delta-V of a mission step was found. See <a class="reference internal" href="#_CPPv4N4krpc8services3KSA11MissionStep14delta_v_statusEv" title="krpc::services::KSA::MissionStep::delta_v_status"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">MissionStep::delta_v_status()</span></code></a>.</p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA19MissionDeltaVStatus6workedE">
+<span id="_CPPv3N4krpc8services3KSA19MissionDeltaVStatus6workedE"></span><span id="_CPPv2N4krpc8services3KSA19MissionDeltaVStatus6workedE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">worked</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA19MissionDeltaVStatus6workedE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Worked out from the orbits of the step.</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA19MissionDeltaVStatus5typedE">
+<span id="_CPPv3N4krpc8services3KSA19MissionDeltaVStatus5typedE"></span><span id="_CPPv2N4krpc8services3KSA19MissionDeltaVStatus5typedE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">typed</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA19MissionDeltaVStatus5typedE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Set for the step. See <a class="reference internal" href="#_CPPv4N4krpc8services3KSA11MissionStep7delta_vEv" title="krpc::services::KSA::MissionStep::delta_v"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">MissionStep::delta_v()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA19MissionDeltaVStatus7no_burnE">
+<span id="_CPPv3N4krpc8services3KSA19MissionDeltaVStatus7no_burnE"></span><span id="_CPPv2N4krpc8services3KSA19MissionDeltaVStatus7no_burnE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">no_burn</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA19MissionDeltaVStatus7no_burnE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The step needs no burn.</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA19MissionDeltaVStatus10aerobrakedE">
+<span id="_CPPv3N4krpc8services3KSA19MissionDeltaVStatus10aerobrakedE"></span><span id="_CPPv2N4krpc8services3KSA19MissionDeltaVStatus10aerobrakedE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">aerobraked</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA19MissionDeltaVStatus10aerobrakedE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The step slows in the atmosphere.</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA19MissionDeltaVStatus10no_enginesE">
+<span id="_CPPv3N4krpc8services3KSA19MissionDeltaVStatus10no_enginesE"></span><span id="_CPPv2N4krpc8services3KSA19MissionDeltaVStatus10no_enginesE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">no_engines</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA19MissionDeltaVStatus10no_enginesE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The vehicle has no engines to fly the step.</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA19MissionDeltaVStatus12interstellarE">
+<span id="_CPPv3N4krpc8services3KSA19MissionDeltaVStatus12interstellarE"></span><span id="_CPPv2N4krpc8services3KSA19MissionDeltaVStatus12interstellarE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">interstellar</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA19MissionDeltaVStatus12interstellarE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The step goes to another star system.</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA19MissionDeltaVStatus12unknown_bodyE">
+<span id="_CPPv3N4krpc8services3KSA19MissionDeltaVStatus12unknown_bodyE"></span><span id="_CPPv2N4krpc8services3KSA19MissionDeltaVStatus12unknown_bodyE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">unknown_body</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA19MissionDeltaVStatus12unknown_bodyE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The body of the step is not in the current star system.</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA19MissionDeltaVStatus4doneE">
+<span id="_CPPv3N4krpc8services3KSA19MissionDeltaVStatus4doneE"></span><span id="_CPPv2N4krpc8services3KSA19MissionDeltaVStatus4doneE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">done</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA19MissionDeltaVStatus4doneE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The vehicle has done the step.</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA19MissionDeltaVStatus10from_burnsE">
+<span id="_CPPv3N4krpc8services3KSA19MissionDeltaVStatus10from_burnsE"></span><span id="_CPPv2N4krpc8services3KSA19MissionDeltaVStatus10from_burnsE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">from_burns</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA19MissionDeltaVStatus10from_burnsE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The sum of the burns planned for the step.</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA19MissionDeltaVStatus9under_wayE">
+<span id="_CPPv3N4krpc8services3KSA19MissionDeltaVStatus9under_wayE"></span><span id="_CPPv2N4krpc8services3KSA19MissionDeltaVStatus9under_wayE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">under_way</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA19MissionDeltaVStatus9under_wayE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The vehicle is flying the step.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="cpp enum-struct">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA21MissionBurnPlanStatusE">
+<span id="_CPPv3N4krpc8services3KSA21MissionBurnPlanStatusE"></span><span id="_CPPv2N4krpc8services3KSA21MissionBurnPlanStatusE"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MissionBurnPlanStatus</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA21MissionBurnPlanStatusE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The outcome of planning the burns of a mission. See <a class="reference internal" href="#_CPPv4N4krpc8services3KSA7Mission10plan_burnsEv" title="krpc::services::KSA::Mission::plan_burns"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">Mission::plan_burns()</span></code></a>.</p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA21MissionBurnPlanStatus8completeE">
+<span id="_CPPv3N4krpc8services3KSA21MissionBurnPlanStatus8completeE"></span><span id="_CPPv2N4krpc8services3KSA21MissionBurnPlanStatus8completeE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">complete</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA21MissionBurnPlanStatus8completeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Burns are planned for every step.</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA21MissionBurnPlanStatus15stopped_at_landE">
+<span id="_CPPv3N4krpc8services3KSA21MissionBurnPlanStatus15stopped_at_landE"></span><span id="_CPPv2N4krpc8services3KSA21MissionBurnPlanStatus15stopped_at_landE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">stopped_at_land</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA21MissionBurnPlanStatus15stopped_at_landE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Planning stopped at a landing, which the planner leaves to the pilot.</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA21MissionBurnPlanStatus26landing_misses_destinationE">
+<span id="_CPPv3N4krpc8services3KSA21MissionBurnPlanStatus26landing_misses_destinationE"></span><span id="_CPPv2N4krpc8services3KSA21MissionBurnPlanStatus26landing_misses_destinationE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">landing_misses_destination</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA21MissionBurnPlanStatus26landing_misses_destinationE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The path lands short of the destination.</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA21MissionBurnPlanStatus20stopped_at_aerobrakeE">
+<span id="_CPPv3N4krpc8services3KSA21MissionBurnPlanStatus20stopped_at_aerobrakeE"></span><span id="_CPPv2N4krpc8services3KSA21MissionBurnPlanStatus20stopped_at_aerobrakeE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">stopped_at_aerobrake</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA21MissionBurnPlanStatus20stopped_at_aerobrakeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Planning stopped at an aerobrake, which changes the orbit in a way the planner cannot predict.</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA21MissionBurnPlanStatus18step_not_plannableE">
+<span id="_CPPv3N4krpc8services3KSA21MissionBurnPlanStatus18step_not_plannableE"></span><span id="_CPPv2N4krpc8services3KSA21MissionBurnPlanStatus18step_not_plannableE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">step_not_plannable</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA21MissionBurnPlanStatus18step_not_plannableE" title="Link to this definition">#</a><br /></dt>
+<dd><p>A step cannot be planned.</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA21MissionBurnPlanStatus18no_usable_transferE">
+<span id="_CPPv3N4krpc8services3KSA21MissionBurnPlanStatus18no_usable_transferE"></span><span id="_CPPv2N4krpc8services3KSA21MissionBurnPlanStatus18no_usable_transferE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">no_usable_transfer</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA21MissionBurnPlanStatus18no_usable_transferE" title="Link to this definition">#</a><br /></dt>
+<dd><p>No transfer to the next body was found.</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA21MissionBurnPlanStatus17correction_failedE">
+<span id="_CPPv3N4krpc8services3KSA21MissionBurnPlanStatus17correction_failedE"></span><span id="_CPPv2N4krpc8services3KSA21MissionBurnPlanStatus17correction_failedE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">correction_failed</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA21MissionBurnPlanStatus17correction_failedE" title="Link to this definition">#</a><br /></dt>
+<dd><p>A correction burn could not be planned.</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA21MissionBurnPlanStatus13misses_targetE">
+<span id="_CPPv3N4krpc8services3KSA21MissionBurnPlanStatus13misses_targetE"></span><span id="_CPPv2N4krpc8services3KSA21MissionBurnPlanStatus13misses_targetE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">misses_target</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA21MissionBurnPlanStatus13misses_targetE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The path misses the target body.</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA21MissionBurnPlanStatus14no_path_onwardE">
+<span id="_CPPv3N4krpc8services3KSA21MissionBurnPlanStatus14no_path_onwardE"></span><span id="_CPPv2N4krpc8services3KSA21MissionBurnPlanStatus14no_path_onwardE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">no_path_onward</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA21MissionBurnPlanStatus14no_path_onwardE" title="Link to this definition">#</a><br /></dt>
+<dd><p>No path leads on from a step.</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA21MissionBurnPlanStatus8canceledE">
+<span id="_CPPv3N4krpc8services3KSA21MissionBurnPlanStatus8canceledE"></span><span id="_CPPv2N4krpc8services3KSA21MissionBurnPlanStatus8canceledE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">canceled</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA21MissionBurnPlanStatus8canceledE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The planning was canceled.</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA21MissionBurnPlanStatus6failedE">
+<span id="_CPPv3N4krpc8services3KSA21MissionBurnPlanStatus6failedE"></span><span id="_CPPv2N4krpc8services3KSA21MissionBurnPlanStatus6failedE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">failed</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA21MissionBurnPlanStatus6failedE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The planner failed.</p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA21MissionBurnPlanStatus16under_way_missesE">
+<span id="_CPPv3N4krpc8services3KSA21MissionBurnPlanStatus16under_way_missesE"></span><span id="_CPPv2N4krpc8services3KSA21MissionBurnPlanStatus16under_way_missesE"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">under_way_misses</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA21MissionBurnPlanStatus16under_way_missesE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The step under way misses its target.</p>
+</dd></dl>
+
+</dd></dl>
+
 <dl class="cpp enum-struct">
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA10MissionLegE">
 <span id="_CPPv3N4krpc8services3KSA10MissionLegE"></span><span id="_CPPv2N4krpc8services3KSA10MissionLegE"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">MissionLeg</span></span></span><a class="headerlink" href="#_CPPv4N4krpc8services3KSA10MissionLegE" title="Link to this definition">#</a><br /></dt>
@@ -1205,8 +1950,8 @@ until it has.</p>
 the life support window shows it. Obtained from <a class="reference internal" href="#_CPPv4N4krpc8services3KSA11HabitatZone16mission_suppliesEv" title="krpc::services::KSA::HabitatZone::mission_supplies"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">HabitatZone::mission_supplies()</span></code></a>.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The check takes the legs left in the mission as planned, counted from the vehicle’s
-launch, and the kittens planned for each leg. The times are from now.</p>
+<p>The check takes the legs left in the mission, as <a class="reference internal" href="#_CPPv4N4krpc8services3KSA7Mission9time_leftEv" title="krpc::services::KSA::Mission::time_left"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">Mission::time_left()</span></code></a> counts
+them, and the kittens planned for each leg. The times are from now.</p>
 </div>
 <dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv4N4krpc8services3KSA15MissionSupplies7verdictEv">
@@ -1342,6 +2087,9 @@ this habitat holds fewer, or the other has less room.</p>
 <li><p><strong>meals</strong> – The number of meals to move.</p></li>
 <li><p><strong>canisters</strong> – The number of canisters to move.</p></li>
 </ul>
+</dd>
+<dt class="field-even">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-even"><p>May take more than one game update to complete.</p>
 </dd>
 </dl>
 <div class="admonition note">

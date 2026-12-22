@@ -1,0 +1,1229 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc_ksa::ksa
+
+Life Support
+============
+
+
+.. rust:struct:: LifeSupport
+
+   How long the supplies of a vehicle, a habitat zone or a kitten's suit last. Obtained
+   from :rust:fn:`~krpc_ksa::ksa::Vehicle::life_support`, :rust:fn:`~krpc_ksa::ksa::HabitatZone::life_support` or
+   :rust:fn:`~krpc_ksa::ksa::Kitten::life_support`.
+
+   .. note::
+
+      The times count down only while :rust:fn:`~krpc_ksa::ksa::Ksa::life_support_enabled` is true. Air
+      lasts forever in breathable air outside the vehicle.
+
+   .. rust:fn:: kittens(&self) -> krpc::Result<i32>
+
+      The number of kittens the supplies are shared between.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: air_mass(&self) -> krpc::Result<f32>
+
+      The mass of oxygen in the crew's tanks, in kilograms.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: water_mass(&self) -> krpc::Result<f32>
+
+      The mass of water in the crew's tanks, in kilograms.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: meals(&self) -> krpc::Result<i32>
+
+      The number of meals.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: air_time(&self) -> krpc::Result<f32>
+
+      The time the air lasts, in seconds. Infinite with no crew, or in breathable air.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: scrubber_time(&self) -> krpc::Result<f32>
+
+      The time the carbon dioxide scrubbers last, in seconds. Infinite with no crew.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: water_time(&self) -> krpc::Result<f32>
+
+      The time the water lasts, in seconds. Infinite with no crew.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: food_time(&self) -> krpc::Result<f32>
+
+      The time the food lasts, in seconds. Infinite with no crew.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: time(&self) -> krpc::Result<f32>
+
+      The time until the first supply runs out, in seconds. A suit counts its air and
+      scrubber only. Infinite with no crew.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: limiting_supply(&self) -> krpc::Result<LifeSupportSupply>
+
+      The supply that runs out first. Air when every time is infinite, as with no crew.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: level(&self) -> krpc::Result<LifeSupportLevel>
+
+      How long the supplies last, as the game's life support gauge shows it.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: time_to_next_level(&self) -> krpc::Result<f32>
+
+      The time until :rust:fn:`~krpc_ksa::ksa::LifeSupport::level` next changes, in seconds. Infinite with no crew.
+
+      :Property: Read-only, cannot be set
+   
+
+
+
+.. rust:enum:: LifeSupportLevel
+
+   How long the crew's supplies last. See :rust:fn:`~krpc_ksa::ksa::LifeSupport::level`.
+
+
+   .. rust:variant:: Ok
+
+      More than a day of supplies, or no crew.
+
+
+   .. rust:variant:: Low
+
+      A day of supplies or less.
+
+
+   .. rust:variant:: Critical
+
+      An hour of supplies or less.
+
+
+   .. rust:variant:: Out
+
+      A supply has run out.
+
+
+
+.. rust:enum:: LifeSupportSupply
+
+   A supply the crew needs. See :rust:fn:`~krpc_ksa::ksa::LifeSupport::limiting_supply`.
+
+
+   .. rust:variant:: Air
+
+      Oxygen to breathe.
+
+
+   .. rust:variant:: Scrubber
+
+      Lithium hydroxide canisters, which scrub carbon dioxide from the air.
+
+
+   .. rust:variant:: Water
+
+      Drinking water.
+
+
+   .. rust:variant:: Food
+
+      Meals.
+
+
+
+.. rust:struct:: HabitatZone
+
+   The connected habitable parts of a vehicle, which share their crew's supplies.
+   Obtained from :rust:fn:`~krpc_ksa::ksa::Vehicle::habitat_zones` or :rust:fn:`~krpc_ksa::ksa::Habitat::zone`.
+
+   .. note::
+
+      Parts join a zone through connections the crew can pass, such as an open docking
+      port hatch.
+
+   .. rust:fn:: vehicle(&self) -> krpc::Result<Vehicle>
+
+      The vehicle the zone is in.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: parts(&self) -> krpc::Result<Vec<Part>>
+
+      The parts in the zone.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: habitats(&self) -> krpc::Result<Vec<Habitat>>
+
+      The habitats in the zone.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: seats(&self) -> krpc::Result<Vec<Seat>>
+
+      The crew seats in the zone.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: crew(&self) -> krpc::Result<Vec<Kitten>>
+
+      The kittens in the zone's seats.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: linked_zones(&self) -> krpc::Result<Vec<HabitatZone>>
+
+      The zones that join this one when closed docking port hatches between them open.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: hatches_to(&self, zone: &HabitatZone) -> krpc::Result<Vec<DockingPort>>
+
+      The closed docking port hatches that join this zone to a linked zone when they
+      open.
+
+      :param zone: A zone in :rust:fn:`~krpc_ksa::ksa::HabitatZone::linked_zones`.
+   
+
+      .. note::
+
+         Throws an exception if the zone is not linked to this one.
+
+   .. rust:fn:: habitable_volume(&self) -> krpc::Result<f32>
+
+      The volume the crew can live in, in cubic meters.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: storage_volume(&self) -> krpc::Result<f32>
+
+      The volume for stored supplies, in cubic meters.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: life_support(&self) -> krpc::Result<LifeSupport>
+
+      How long the zone's supplies last its crew.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: mission_supplies(&self) -> krpc::Result<Option<MissionSupplies>>
+
+      Whether the zone's supplies last its crew through the vehicle's mission. ``None``
+      without a feasible mission with time left, or while
+      :rust:fn:`~krpc_ksa::ksa::Ksa::life_support_enabled` is false.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: planned_kittens(&self, leg: MissionLeg) -> krpc::Result<i32>
+
+      The number of kittens planned in the zone for a leg of the vehicle's mission. The
+      plan defaults to the kittens seated in the zone.
+
+      :param leg: The leg.
+   
+
+
+
+.. rust:struct:: Mission
+
+   The mission planned for a vehicle in the game's mission planner. Obtained from
+   :rust:fn:`~krpc_ksa::ksa::Vehicle::mission`.
+
+   .. note::
+
+      The game times the legs of the mission from the plan, and checks the supplies of each
+      habitat zone against them. See :rust:fn:`~krpc_ksa::ksa::HabitatZone::mission_supplies`.
+
+   .. rust:fn:: destination(&self) -> krpc::Result<MissionDestination>
+              set_destination(&self, value: MissionDestination) -> krpc::Result<()>
+
+      Where the mission goes.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         The destination, :rust:fn:`~krpc_ksa::ksa::Mission::arrival` and :rust:fn:`~krpc_ksa::ksa::Mission::trip` are the inputs of the
+         game's quick plan, which writes the mission's steps. Setting one of them rewrites the
+         steps, and clears :rust:fn:`~krpc_ksa::ksa::Mission::custom` and :rust:fn:`~krpc_ksa::ksa::Mission::edited`. A plan whose steps
+         were edited can differ from them.
+
+   .. rust:fn:: body(&self) -> krpc::Result<Option<Body>>
+              set_body(&self, value: Option<&Body>) -> krpc::Result<()>
+
+      The body the mission goes to, or ``None`` if it has no destination. For a low
+      orbit, this is the body the mission starts from.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         Setting a body sets :rust:fn:`~krpc_ksa::ksa::Mission::destination` to the body, and rewrites the steps.
+
+   .. rust:fn:: arrival(&self) -> krpc::Result<MissionArrival>
+              set_arrival(&self, value: MissionArrival) -> krpc::Result<()>
+
+      What the mission does at its destination.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: trip(&self) -> krpc::Result<MissionTrip>
+              set_trip(&self, value: MissionTrip) -> krpc::Result<()>
+
+      Whether the mission comes back.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: stay(&self) -> krpc::Result<f32>
+              set_stay(&self, value: f32) -> krpc::Result<()>
+
+      The time planned at each destination, in seconds.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         The game rounds a stay before a return up to the next transfer window home. See
+         :rust:fn:`~krpc_ksa::ksa::Mission::stay_time`. A stay step can set its own length.
+
+   .. rust:fn:: custom(&self) -> krpc::Result<bool>
+              set_custom(&self, value: bool) -> krpc::Result<()>
+
+      Whether the mission has a length set by the player, in place of legs timed from
+      its destination. See :rust:fn:`~krpc_ksa::ksa::Mission::custom_length`.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         Setting it rewrites the steps. A mission made custom keeps its planned length.
+
+   .. rust:fn:: custom_length(&self) -> krpc::Result<f32>
+              set_custom_length(&self, value: f32) -> krpc::Result<()>
+
+      The length of a mission with :rust:fn:`~krpc_ksa::ksa::Mission::custom` set, in seconds.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: feasible(&self) -> krpc::Result<bool>
+
+      Whether the game can time the legs of the mission. A mission with no destination,
+      or a flyby with no way back, cannot be timed.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         The leg times are zero when this is false.
+
+   .. rust:fn:: out_time(&self) -> krpc::Result<f32>
+
+      The planned time of the way out, in seconds.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: stay_time(&self) -> krpc::Result<f32>
+
+      The planned time at the destination, in seconds.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: back_time(&self) -> krpc::Result<f32>
+
+      The planned time of the way back, in seconds. Zero for a one way trip.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: return_wait(&self) -> krpc::Result<f32>
+
+      The time from arriving at the destination until the next transfer window home, in
+      seconds. Zero when there is no wait.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: total_time(&self) -> krpc::Result<f32>
+
+      The planned length of the mission, in seconds.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: time_left(&self) -> krpc::Result<f32>
+
+      The time left in the mission, in seconds.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         Each leg is timed as planned, counted from the start of the plan, until the vehicle
+         arrives, leaves or returns home. The real times are used from then on. A plan starts
+         at the vehicle's launch, or where the player last planned it from in flight.
+
+   .. rust:fn:: arrival_ut(&self) -> krpc::Result<f64>
+
+      The universal time the vehicle arrived at the destination body, in seconds. Not a
+      number until it has.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         The game records the arrival for a mission to another body: on entering its sphere
+         of influence for a flyby, on capture into orbit for an orbit, and on touchdown for a
+         landing.
+
+   .. rust:fn:: departure_ut(&self) -> krpc::Result<f64>
+
+      The universal time the vehicle left the destination body, in seconds. Not a number
+      until it has.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: return_ut(&self) -> krpc::Result<f64>
+
+      The universal time the vehicle landed or splashed down at the end of its trip home,
+      in seconds. Not a number until it has.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         The game records the return for a return trip to another body. The trip home ends at
+         the body the mission returns to, by default the body it launched from.
+
+   .. rust:fn:: steps(&self) -> krpc::Result<Vec<MissionStep>>
+
+      The steps of the mission.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: current_step(&self) -> krpc::Result<Option<MissionStep>>
+
+      The first step the vehicle has not done, or ``None`` if it has done them all.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: edited(&self) -> krpc::Result<bool>
+
+      Whether the steps were edited since the quick plan wrote them.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: add_destination(&self, body: &Body, arrival: MissionArrival, after: Option<Option<&MissionStep>>) -> krpc::Result<MissionStep>
+
+      Add a visit to a body: a transfer to it and the steps of the arrival.
+
+      :param body: The body.
+      :param arrival: What the visit does at the body.
+      :param after: The step to add the visit after, or ``None`` for before the trip home. Defaults to null, which ``None`` passes.
+      :returns: The last step of the visit.
+   
+
+   .. rust:fn:: add_step(&self, kind: MissionStepKind, after: Option<Option<&MissionStep>>) -> krpc::Result<MissionStep>
+
+      Add a step at the body the plan is at.
+
+      :param kind: The kind of step.
+      :param after: The step to add it after, or ``None`` for the end of the plan. Defaults to null, which ``None`` passes.
+      :returns: The new step.
+   
+
+      .. note::
+
+         Throws an exception if the plan cannot take the kind of step at that place, such as
+         a landing during a flyby. Use :rust:fn:`~krpc_ksa::ksa::Mission::add_destination` for a transfer to a body.
+
+   .. rust:fn:: return_to(&self) -> krpc::Result<Body>
+              set_return_to(&self, value: &Body) -> krpc::Result<()>
+
+      The body the mission returns to, by default the body it launched from.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         Setting it rewrites the trip home. Throws an exception if the body is not in the
+         current star system.
+
+   .. rust:fn:: start_ut(&self) -> krpc::Result<f64>
+
+      The universal time the plan starts, in seconds. This is the vehicle's launch, or the
+      time of :rust:fn:`~krpc_ksa::ksa::Mission::plan_from_here`.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: planned_from_here(&self) -> krpc::Result<bool>
+
+      Whether the plan starts from where the vehicle was at :rust:fn:`~krpc_ksa::ksa::Mission::start_ut`, rather
+      than from its launch.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: plan_from_here(&self) -> krpc::Result<()>
+
+      Start the plan from where the vehicle is now, and rewrite its steps from the quick
+      plan.
+
+   
+
+      .. note::
+
+         Clears :rust:fn:`~krpc_ksa::ksa::Mission::arrival_ut`, :rust:fn:`~krpc_ksa::ksa::Mission::departure_ut` and :rust:fn:`~krpc_ksa::ksa::Mission::return_ut`.
+         Throws an exception if the vehicle is leaving its body, or is in a suborbital flight.
+
+   .. rust:fn:: plan_from_launch(&self) -> krpc::Result<()>
+
+      Start the plan from the vehicle's launch, and rewrite its steps from the quick plan.
+
+   
+
+   .. rust:fn:: correct_automatically(&self) -> krpc::Result<bool>
+              set_correct_automatically(&self, value: bool) -> krpc::Result<()>
+
+      Whether the game corrects the planned burns of the mission as the vehicle flies.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: delta_v(&self) -> krpc::Result<f32>
+
+      The delta-V the mission needs, with the margin, in :math:`\mathrm{m/s}`.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         Each step is worked out as the game's mission planner does, with the thrust and
+         exhaust speed of the stages in air for launches and landings. Steps done, and steps
+         with planned burns, count as the planner counts them in flight.
+
+   .. rust:fn:: delta_v_carried(&self) -> krpc::Result<f32>
+
+      The delta-V the vehicle's stages carry for the mission, in :math:`\mathrm{m/s}`.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: delta_v_short(&self) -> krpc::Result<f32>
+
+      The delta-V the mission needs beyond what the stages carry, in :math:`\mathrm{m/s}`.
+      Zero when the stages carry enough.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: delta_v_margin(&self) -> krpc::Result<f32>
+
+      The margin added to the delta-V of each step, as a fraction, e.g. 0.1 for ten
+      percent. The game's settings set it.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: stage_delta_v(&self) -> krpc::Result<HashMap<i32, f32>>
+
+      The delta-V each stage delivers on the mission, in :math:`\mathrm{m/s}`, keyed by the
+      stage's sequence number.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         A stage that fires in air delivers less than in vacuum. See
+         :rust:fn:`~krpc_ksa::ksa::Mission::stage_vacuum_delta_v` and :rust:fn:`~krpc_ksa::ksa::Part::sequence`.
+
+   .. rust:fn:: stage_vacuum_delta_v(&self) -> krpc::Result<HashMap<i32, f32>>
+
+      The delta-V of each stage in vacuum, in :math:`\mathrm{m/s}`, keyed by the stage's
+      sequence number.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: plan_burns(&self) -> krpc::Result<MissionBurnPlanStatus>
+
+      Plan the burns of the steps ahead, as the game's mission planner does. Completes
+      once the planner has finished, and returns how far it got.
+
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         The planner stops at the next landing or aerobrake. The burns it plans are held as a
+         preview, until :rust:fn:`~krpc_ksa::ksa::Mission::create_burns` adds them to the vehicle. The game holds one
+         preview for every vehicle, so planning discards the preview of another vehicle, and
+         the mission planner window shares it. Throws an exception if the vehicle is on the
+         ground, has not done its launch step, or has no steps ahead.
+
+   .. rust:fn:: planned_burn_count(&self) -> krpc::Result<i32>
+
+      The number of burns in the preview of :rust:fn:`~krpc_ksa::ksa::Mission::plan_burns`.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         Zero while the burns are being planned, and when the vehicle has no preview.
+
+   .. rust:fn:: create_burns(&self) -> krpc::Result<()>
+
+      Add the burns of the preview of :rust:fn:`~krpc_ksa::ksa::Mission::plan_burns` to the vehicle, in place of
+      the burns created for the mission before. Completes once the vehicle has them.
+
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         Throws an exception if the vehicle has no preview with burns, or if the vehicle's
+         path has changed or a burn time has passed since the burns were planned. See
+         :rust:fn:`~krpc_ksa::ksa::Burn::mission_step`.
+
+   .. rust:fn:: discard_burns(&self) -> krpc::Result<()>
+
+      Discard the preview of :rust:fn:`~krpc_ksa::ksa::Mission::plan_burns`, and stop the planner if it is running.
+
+   
+
+   .. rust:fn:: remove_burns(&self) -> krpc::Result<()>
+
+      Remove the vehicle's burns created for the mission, and stop the game correcting
+      them. Completes once the vehicle no longer has them.
+
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+
+
+.. rust:enum:: MissionDestination
+
+   Where a mission goes. See :rust:fn:`~krpc_ksa::ksa::Mission::destination`.
+
+
+   .. rust:variant:: None
+
+      No destination.
+
+
+   .. rust:variant:: LowOrbit
+
+      A low orbit around the body the mission starts from.
+
+
+   .. rust:variant:: Body
+
+      Another body, given by :rust:fn:`~krpc_ksa::ksa::Mission::body`.
+
+
+
+.. rust:enum:: MissionArrival
+
+   What a mission does at its destination. See :rust:fn:`~krpc_ksa::ksa::Mission::arrival`.
+
+
+   .. rust:variant:: Flyby
+
+      Flies past it.
+
+
+   .. rust:variant:: Orbit
+
+      Orbits it.
+
+
+   .. rust:variant:: Land
+
+      Lands on it.
+
+
+
+.. rust:enum:: MissionTrip
+
+   Whether a mission comes back. See :rust:fn:`~krpc_ksa::ksa::Mission::trip`.
+
+
+   .. rust:variant:: Return
+
+      Goes and comes back.
+
+
+   .. rust:variant:: OneWay
+
+      Goes and stays.
+
+
+
+.. rust:struct:: MissionStep
+
+   A step of a mission, such as a transfer, a capture or a stay. Obtained from
+   :rust:fn:`~krpc_ksa::ksa::Mission::steps`.
+
+   .. note::
+
+      A step is identified by its place in the plan. Adding or removing a step before it
+      moves it to another step.
+
+   .. rust:fn:: index(&self) -> krpc::Result<i32>
+
+      The place of the step in the plan, counting from zero.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: kind(&self) -> krpc::Result<MissionStepKind>
+
+      The kind of step.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: body(&self) -> krpc::Result<Option<Body>>
+
+      The body of the step, or ``None`` if the body is not in the current star system.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: stay_length(&self) -> krpc::Result<f32>
+              set_stay_length(&self, value: f32) -> krpc::Result<()>
+
+      The length of a stay step, in seconds. Throws an exception if the step is not a stay.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         A stay is :rust:fn:`~krpc_ksa::ksa::Mission::stay` long until a length is set. See
+         :rust:fn:`~krpc_ksa::ksa::MissionStep::reset_stay_length`.
+
+   .. rust:fn:: reset_stay_length(&self) -> krpc::Result<()>
+
+      Set the length of a stay step back to :rust:fn:`~krpc_ksa::ksa::Mission::stay`.
+
+   
+
+   .. rust:fn:: arrival_altitude(&self) -> krpc::Result<f64>
+              set_arrival_altitude(&self, value: f64) -> krpc::Result<()>
+
+      The altitude the step arrives at, in meters above the body's mean radius. For an
+      aerobrake, the altitude the vehicle dips to.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         Until set, the game picks a low orbit, or for an aerobrake a depth into the
+         atmosphere. See :rust:fn:`~krpc_ksa::ksa::MissionStep::reset_arrival_altitude`.
+
+   .. rust:fn:: reset_arrival_altitude(&self) -> krpc::Result<()>
+
+      Set the arrival altitude of the step back to the game's choice.
+
+   
+
+   .. rust:fn:: aerobrake(&self) -> krpc::Result<bool>
+              set_aerobrake(&self, value: bool) -> krpc::Result<()>
+
+      Whether the step slows the vehicle in the body's atmosphere.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         Setting it throws an exception if the body has no atmosphere, or the step is a
+         flyby.
+
+   .. rust:fn:: time(&self) -> krpc::Result<f32>
+
+      The planned time of the step, in seconds.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: wait(&self) -> krpc::Result<f32>
+
+      The time the step waits for a transfer window home, in seconds.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: leg(&self) -> krpc::Result<MissionLeg>
+
+      The leg of the mission the step is in.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: done(&self) -> krpc::Result<bool>
+
+      Whether the vehicle has done the step.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: done_ut(&self) -> krpc::Result<f64>
+
+      The universal time the vehicle did the step, in seconds. Not a number until it has.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: delta_v(&self) -> krpc::Result<f32>
+              set_delta_v(&self, value: f32) -> krpc::Result<()>
+
+      The delta-V the step needs, in :math:`\mathrm{m/s}`. Not a number if a body of the
+      plan, up to this step, is not in the current star system.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         Setting it fixes the step's delta-V in place of the game's figure. See
+         :rust:fn:`~krpc_ksa::ksa::MissionStep::reset_delta_v`. Throws an exception if the value is negative.
+
+   .. rust:fn:: reset_delta_v(&self) -> krpc::Result<()>
+
+      Set the delta-V of the step back to the game's figure.
+
+   
+
+   .. rust:fn:: delta_v_status(&self) -> krpc::Result<MissionDeltaVStatus>
+
+      How the delta-V of the step was found.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: delta_v_with_margin(&self) -> krpc::Result<f32>
+
+      The delta-V of the step with the margin, in :math:`\mathrm{m/s}`. See
+      :rust:fn:`~krpc_ksa::ksa::Mission::delta_v_margin`.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: delta_v_short(&self) -> krpc::Result<f32>
+
+      The delta-V of the step beyond what the stages have left, in :math:`\mathrm{m/s}`.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: twr(&self) -> krpc::Result<f32>
+
+      The thrust to weight ratio of the stage that flies a launch or a powered landing.
+      Zero if the vehicle has no engines for it, and not a number for other steps.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: remove(&self) -> krpc::Result<()>
+
+      Remove the step from the plan. Removing a transfer removes the steps of its visit.
+
+   
+
+
+
+.. rust:enum:: MissionStepKind
+
+   The kind of a step of a mission. See :rust:fn:`~krpc_ksa::ksa::MissionStep::kind`.
+
+
+   .. rust:variant:: Launch
+
+      Launch into low orbit.
+
+
+   .. rust:variant:: Transfer
+
+      Transfer to another body.
+
+
+   .. rust:variant:: Capture
+
+      Capture into orbit on arrival.
+
+
+   .. rust:variant:: Land
+
+      Land on the body.
+
+
+   .. rust:variant:: Stay
+
+      Stay at the body.
+
+
+   .. rust:variant:: Flyby
+
+      Fly past the body.
+
+
+   .. rust:variant:: Custom
+
+      A mission with a length set by the player. See :rust:fn:`~krpc_ksa::ksa::Mission::custom`.
+
+
+
+.. rust:enum:: MissionDeltaVStatus
+
+   How the delta-V of a mission step was found. See :rust:fn:`~krpc_ksa::ksa::MissionStep::delta_v_status`.
+
+
+   .. rust:variant:: Worked
+
+      Worked out from the orbits of the step.
+
+
+   .. rust:variant:: Typed
+
+      Set for the step. See :rust:fn:`~krpc_ksa::ksa::MissionStep::delta_v`.
+
+
+   .. rust:variant:: NoBurn
+
+      The step needs no burn.
+
+
+   .. rust:variant:: Aerobraked
+
+      The step slows in the atmosphere.
+
+
+   .. rust:variant:: NoEngines
+
+      The vehicle has no engines to fly the step.
+
+
+   .. rust:variant:: Interstellar
+
+      The step goes to another star system.
+
+
+   .. rust:variant:: UnknownBody
+
+      The body of the step is not in the current star system.
+
+
+   .. rust:variant:: Done
+
+      The vehicle has done the step.
+
+
+   .. rust:variant:: FromBurns
+
+      The sum of the burns planned for the step.
+
+
+   .. rust:variant:: UnderWay
+
+      The vehicle is flying the step.
+
+
+
+.. rust:enum:: MissionBurnPlanStatus
+
+   The outcome of planning the burns of a mission. See :rust:fn:`~krpc_ksa::ksa::Mission::plan_burns`.
+
+
+   .. rust:variant:: Complete
+
+      Burns are planned for every step.
+
+
+   .. rust:variant:: StoppedAtLand
+
+      Planning stopped at a landing, which the planner leaves to the pilot.
+
+
+   .. rust:variant:: LandingMissesDestination
+
+      The path lands short of the destination.
+
+
+   .. rust:variant:: StoppedAtAerobrake
+
+      Planning stopped at an aerobrake, which changes the orbit in a way the planner cannot predict.
+
+
+   .. rust:variant:: StepNotPlannable
+
+      A step cannot be planned.
+
+
+   .. rust:variant:: NoUsableTransfer
+
+      No transfer to the next body was found.
+
+
+   .. rust:variant:: CorrectionFailed
+
+      A correction burn could not be planned.
+
+
+   .. rust:variant:: MissesTarget
+
+      The path misses the target body.
+
+
+   .. rust:variant:: NoPathOnward
+
+      No path leads on from a step.
+
+
+   .. rust:variant:: Canceled
+
+      The planning was canceled.
+
+
+   .. rust:variant:: Failed
+
+      The planner failed.
+
+
+   .. rust:variant:: UnderWayMisses
+
+      The step under way misses its target.
+
+
+
+.. rust:enum:: MissionLeg
+
+   A leg of a mission. See :rust:fn:`~krpc_ksa::ksa::HabitatZone::planned_kittens`.
+
+
+   .. rust:variant:: Out
+
+      The way out.
+
+
+   .. rust:variant:: Stay
+
+      The stay at the destination.
+
+
+   .. rust:variant:: Back
+
+      The way back.
+
+
+
+.. rust:struct:: MissionSupplies
+
+   Whether the supplies of a habitat zone last its crew through the vehicle's mission, as
+   the life support window shows it. Obtained from :rust:fn:`~krpc_ksa::ksa::HabitatZone::mission_supplies`.
+
+   .. note::
+
+      The check takes the legs left in the mission, as :rust:fn:`~krpc_ksa::ksa::Mission::time_left` counts
+      them, and the kittens planned for each leg. The times are from now.
+
+   .. rust:fn:: verdict(&self) -> krpc::Result<MissionSupplyVerdict>
+
+      Whether the supplies last the mission.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: short_by(&self) -> krpc::Result<f32>
+
+      The time by which the first supply to run out falls short of the end of the
+      mission, in seconds. Zero when the supplies last.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: first_supply(&self) -> krpc::Result<LifeSupportSupply>
+
+      The supply that runs out first.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: time_left(&self, supply: LifeSupportSupply) -> krpc::Result<f32>
+
+      The time until a supply runs out with the crew planned for each leg, in seconds.
+      Infinite if it lasts the mission.
+
+      :param supply: The supply.
+   
+
+      .. note::
+
+         Air lasts while the vehicle is in breathable air.
+
+   .. rust:fn:: end(&self) -> krpc::Result<f32>
+
+      The time until the zone has no crew left in the mission, in seconds.
+
+      :Property: Read-only, cannot be set
+   
+
+
+
+.. rust:enum:: MissionSupplyVerdict
+
+   Whether a habitat zone has the supplies for a mission. See :rust:fn:`~krpc_ksa::ksa::MissionSupplies::verdict`.
+
+
+   .. rust:variant:: Unused
+
+      The zone has no crew during the mission.
+
+
+   .. rust:variant:: Enough
+
+      The supplies last the mission.
+
+
+   .. rust:variant:: Short
+
+      A supply runs out before the end of the mission.
+
+
+
+.. rust:struct:: Habitat
+
+   A habitable or storage space in a part, which holds meals and carbon dioxide scrubber
+   canisters. Obtained from :rust:fn:`~krpc_ksa::ksa::Part::habitats`.
+
+   .. rust:fn:: part(&self) -> krpc::Result<Part>
+
+      The part the habitat is in.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: zone(&self) -> krpc::Result<HabitatZone>
+
+      The habitat zone the habitat is in.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: habitable_volume(&self) -> krpc::Result<f32>
+
+      The volume the crew can live in, in cubic meters.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: storage_volume(&self) -> krpc::Result<f32>
+
+      The volume for stored supplies, in cubic meters.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: meals(&self) -> krpc::Result<i32>
+
+      The number of meals in the habitat.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: canisters(&self) -> krpc::Result<i32>
+
+      The number of carbon dioxide scrubber canisters in the habitat.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: meal_capacity(&self) -> krpc::Result<i32>
+
+      The number of meals the habitat holds when full.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: canister_capacity(&self) -> krpc::Result<i32>
+
+      The number of carbon dioxide scrubber canisters the habitat holds when full.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: transfer(&self, to: &Habitat, meals: Option<i32>, canisters: Option<i32>) -> krpc::Result<()>
+
+      Moves meals and canisters to another habitat in the same zone. Moves fewer when
+      this habitat holds fewer, or the other has less room.
+
+      :param to: The habitat to move the supplies to.
+      :param meals: The number of meals to move. Defaults to ``0``, which ``None`` passes.
+      :param canisters: The number of canisters to move. Defaults to ``0``, which ``None`` passes.
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         A kitten in the zone moves the supplies. Throws an exception if life support is
+         disabled, the habitats are in different zones, or the zone has no crew able to
+         move them.

@@ -1,0 +1,412 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc_ksa::ksa
+
+Drawing
+=======
+
+
+.. rust:struct:: Drawing
+
+   Draws lines, shapes and text in the scene, each placed in a reference frame.
+
+   .. note::
+
+      The objects are drawn every frame until removed, and are removed when the client that
+      added them disconnects. Lines are drawn at the game's fixed gizmo width.
+
+   .. rust:fn:: add_line(connection: &krpc::Connection, start: [f64; 3], end: [f64; 3], reference_frame: &ReferenceFrame, visible: Option<bool>) -> krpc::Result<Line>
+
+      Draw a line between two positions.
+
+      :param start: The position of the start of the line, in meters.
+      :param end: The position of the end of the line, in meters.
+      :param reference_frame: The reference frame of the positions.
+      :param visible: Whether the line is visible. Defaults to ``true``, which ``None`` passes.
+   
+
+   .. rust:fn:: add_direction(connection: &krpc::Connection, direction: [f64; 3], reference_frame: &ReferenceFrame, length: Option<f32>, visible: Option<bool>) -> krpc::Result<Line>
+
+      Draw a line from the origin of a reference frame in a direction.
+
+      :param direction: The direction of the line.
+      :param reference_frame: The reference frame of the direction.
+      :param length: The length of the line, in meters. Defaults to ``10.0``, which ``None`` passes.
+      :param visible: Whether the line is visible. Defaults to ``true``, which ``None`` passes.
+   
+
+   .. rust:fn:: add_polyline(connection: &krpc::Connection, vertices: &[[f64; 3]], reference_frame: &ReferenceFrame, closed: Option<bool>, visible: Option<bool>) -> krpc::Result<Polyline>
+
+      Draw a line through a list of positions.
+
+      :param vertices: The positions the line passes through, in meters.
+      :param reference_frame: The reference frame of the positions.
+      :param closed: Whether the line joins the last position back to the first. Defaults to ``false``, which ``None`` passes.
+      :param visible: Whether the line is visible. Defaults to ``true``, which ``None`` passes.
+   
+
+   .. rust:fn:: add_circle(connection: &krpc::Connection, center: [f64; 3], normal: [f64; 3], radius: f32, reference_frame: &ReferenceFrame, visible: Option<bool>) -> krpc::Result<Circle>
+
+      Draw a circle.
+
+      :param center: The position of the center of the circle, in meters.
+      :param normal: The direction normal to the plane of the circle.
+      :param radius: The radius of the circle, in meters.
+      :param reference_frame: The reference frame of the position and direction.
+      :param visible: Whether the circle is visible. Defaults to ``true``, which ``None`` passes.
+   
+
+   .. rust:fn:: add_arc(connection: &krpc::Connection, center: [f64; 3], normal: [f64; 3], start_direction: [f64; 3], angle: f32, radius: f32, reference_frame: &ReferenceFrame, visible: Option<bool>) -> krpc::Result<Arc>
+
+      Draw an arc of a circle.
+
+      :param center: The position of the center of the arc's circle, in meters.
+      :param normal: The direction normal to the plane of the arc.
+      :param start_direction: The direction from the center to the start of the arc.
+      :param angle: The angle the arc turns through, counterclockwise about the normal, in radians.
+      :param radius: The radius of the arc, in meters.
+      :param reference_frame: The reference frame of the position and directions.
+      :param visible: Whether the arc is visible. Defaults to ``true``, which ``None`` passes.
+   
+
+   .. rust:fn:: add_box(connection: &krpc::Connection, center: [f64; 3], size: [f64; 3], rotation: [f64; 4], reference_frame: &ReferenceFrame, visible: Option<bool>) -> krpc::Result<Box>
+
+      Draw the edges of a box.
+
+      :param center: The position of the center of the box, in meters.
+      :param size: The lengths of the box's edges along its x, y and z axes, in meters.
+      :param rotation: The rotation of the box's axes, as a quaternion of the form ``(x, y, z, w)``.
+      :param reference_frame: The reference frame of the position and rotation.
+      :param visible: Whether the box is visible. Defaults to ``true``, which ``None`` passes.
+   
+
+   .. rust:fn:: add_sphere(connection: &krpc::Connection, center: [f64; 3], radius: f32, reference_frame: &ReferenceFrame, visible: Option<bool>) -> krpc::Result<Sphere>
+
+      Draw a solid sphere.
+
+      :param center: The position of the center of the sphere, in meters.
+      :param radius: The radius of the sphere, in meters.
+      :param reference_frame: The reference frame of the position.
+      :param visible: Whether the sphere is visible. Defaults to ``true``, which ``None`` passes.
+   
+
+   .. rust:fn:: add_text(connection: &krpc::Connection, text: &str, position: [f64; 3], reference_frame: &ReferenceFrame, size: Option<f32>, visible: Option<bool>) -> krpc::Result<Text>
+
+      Draw text over the scene, centered on a position.
+
+      :param text: The text.
+      :param position: The position of the center of the text, in meters.
+      :param reference_frame: The reference frame of the position.
+      :param size: The height of the font, in pixels. Defaults to ``16.0``, which ``None`` passes.
+      :param visible: Whether the text is visible. Defaults to ``true``, which ``None`` passes.
+   
+
+   .. rust:fn:: clear(connection: &krpc::Connection, client_only: Option<bool>) -> krpc::Result<()>
+
+      Remove the drawing objects.
+
+      :param client_only: Whether to remove only the objects added by the calling client. Defaults to ``false``, which ``None`` passes.
+   
+
+
+
+.. rust:struct:: Drawable
+
+   The base class of arcs, boxes, circles, lines, polylines, spheres and text.
+
+   | Derived classes: :rust:struct:`~krpc_ksa::ksa::Arc`, :rust:struct:`~krpc_ksa::ksa::Box`, :rust:struct:`~krpc_ksa::ksa::Circle`, :rust:struct:`~krpc_ksa::ksa::Line`, :rust:struct:`~krpc_ksa::ksa::Polyline`, :rust:struct:`~krpc_ksa::ksa::Sphere`, :rust:struct:`~krpc_ksa::ksa::Text`
+
+   .. rust:fn:: reference_frame(&self) -> krpc::Result<ReferenceFrame>
+              set_reference_frame(&self, value: &ReferenceFrame) -> krpc::Result<()>
+
+      The reference frame for the positions and directions of the object.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: visible(&self) -> krpc::Result<bool>
+              set_visible(&self, value: bool) -> krpc::Result<()>
+
+      Whether the object is visible.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: color(&self) -> krpc::Result<krpc::std_lib::ColorRgb>
+              set_color(&self, value: &krpc::std_lib::ColorRgb) -> krpc::Result<()>
+
+      The color of the object, as an RGB triple with components from 0 to 1.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: remove(&self) -> krpc::Result<()>
+
+      Remove the object.
+
+   
+
+
+
+.. rust:struct:: Line
+
+   A line. Created using :rust:fn:`~krpc_ksa::ksa::Drawing::add_line` or :rust:fn:`~krpc_ksa::ksa::Drawing::add_direction`.
+
+   | Base class: :rust:struct:`~krpc_ksa::ksa::Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc_ksa::ksa::Drawable`: :rust:fn:`reference_frame <krpc_ksa::ksa::Drawable::reference_frame>`, :rust:fn:`set_reference_frame <krpc_ksa::ksa::Drawable::set_reference_frame>`, :rust:fn:`visible <krpc_ksa::ksa::Drawable::visible>`, :rust:fn:`set_visible <krpc_ksa::ksa::Drawable::set_visible>`, :rust:fn:`color <krpc_ksa::ksa::Drawable::color>`, :rust:fn:`set_color <krpc_ksa::ksa::Drawable::set_color>`, :rust:fn:`remove <krpc_ksa::ksa::Drawable::remove>`
+
+   .. rust:fn:: start(&self) -> krpc::Result<[f64; 3]>
+              set_start(&self, value: [f64; 3]) -> krpc::Result<()>
+
+      The start position of the line, in meters.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: end(&self) -> krpc::Result<[f64; 3]>
+              set_end(&self, value: [f64; 3]) -> krpc::Result<()>
+
+      The end position of the line, in meters.
+
+      :Property: Can be read or written
+   
+
+
+
+.. rust:struct:: Polyline
+
+   A line through a list of points. Created using :rust:fn:`~krpc_ksa::ksa::Drawing::add_polyline`.
+
+   | Base class: :rust:struct:`~krpc_ksa::ksa::Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc_ksa::ksa::Drawable`: :rust:fn:`reference_frame <krpc_ksa::ksa::Drawable::reference_frame>`, :rust:fn:`set_reference_frame <krpc_ksa::ksa::Drawable::set_reference_frame>`, :rust:fn:`visible <krpc_ksa::ksa::Drawable::visible>`, :rust:fn:`set_visible <krpc_ksa::ksa::Drawable::set_visible>`, :rust:fn:`color <krpc_ksa::ksa::Drawable::color>`, :rust:fn:`set_color <krpc_ksa::ksa::Drawable::set_color>`, :rust:fn:`remove <krpc_ksa::ksa::Drawable::remove>`
+
+   .. rust:fn:: vertices(&self) -> krpc::Result<Vec<[f64; 3]>>
+              set_vertices(&self, value: &[[f64; 3]]) -> krpc::Result<()>
+
+      The points the line passes through, in meters.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: closed(&self) -> krpc::Result<bool>
+              set_closed(&self, value: bool) -> krpc::Result<()>
+
+      Whether the line joins the last point back to the first.
+
+      :Property: Can be read or written
+   
+
+
+
+.. rust:struct:: Circle
+
+   A circle. Created using :rust:fn:`~krpc_ksa::ksa::Drawing::add_circle`.
+
+   | Base class: :rust:struct:`~krpc_ksa::ksa::Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc_ksa::ksa::Drawable`: :rust:fn:`reference_frame <krpc_ksa::ksa::Drawable::reference_frame>`, :rust:fn:`set_reference_frame <krpc_ksa::ksa::Drawable::set_reference_frame>`, :rust:fn:`visible <krpc_ksa::ksa::Drawable::visible>`, :rust:fn:`set_visible <krpc_ksa::ksa::Drawable::set_visible>`, :rust:fn:`color <krpc_ksa::ksa::Drawable::color>`, :rust:fn:`set_color <krpc_ksa::ksa::Drawable::set_color>`, :rust:fn:`remove <krpc_ksa::ksa::Drawable::remove>`
+
+   .. rust:fn:: center(&self) -> krpc::Result<[f64; 3]>
+              set_center(&self, value: [f64; 3]) -> krpc::Result<()>
+
+      The position of the center of the circle, in meters.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: normal(&self) -> krpc::Result<[f64; 3]>
+              set_normal(&self, value: [f64; 3]) -> krpc::Result<()>
+
+      The direction normal to the plane of the circle, as a unit vector.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: radius(&self) -> krpc::Result<f32>
+              set_radius(&self, value: f32) -> krpc::Result<()>
+
+      The radius of the circle, in meters.
+
+      :Property: Can be read or written
+   
+
+
+
+.. rust:struct:: Arc
+
+   An arc of a circle. Created using :rust:fn:`~krpc_ksa::ksa::Drawing::add_arc`.
+
+   | Base class: :rust:struct:`~krpc_ksa::ksa::Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc_ksa::ksa::Drawable`: :rust:fn:`reference_frame <krpc_ksa::ksa::Drawable::reference_frame>`, :rust:fn:`set_reference_frame <krpc_ksa::ksa::Drawable::set_reference_frame>`, :rust:fn:`visible <krpc_ksa::ksa::Drawable::visible>`, :rust:fn:`set_visible <krpc_ksa::ksa::Drawable::set_visible>`, :rust:fn:`color <krpc_ksa::ksa::Drawable::color>`, :rust:fn:`set_color <krpc_ksa::ksa::Drawable::set_color>`, :rust:fn:`remove <krpc_ksa::ksa::Drawable::remove>`
+
+   .. rust:fn:: center(&self) -> krpc::Result<[f64; 3]>
+              set_center(&self, value: [f64; 3]) -> krpc::Result<()>
+
+      The position of the center of the arc's circle, in meters.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: normal(&self) -> krpc::Result<[f64; 3]>
+              set_normal(&self, value: [f64; 3]) -> krpc::Result<()>
+
+      The direction normal to the plane of the arc, as a unit vector.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: start_direction(&self) -> krpc::Result<[f64; 3]>
+              set_start_direction(&self, value: [f64; 3]) -> krpc::Result<()>
+
+      The direction from the center to the start of the arc, as a unit vector.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         The part of the direction along :rust:fn:`~krpc_ksa::ksa::Arc::normal` is ignored.
+
+   .. rust:fn:: angle(&self) -> krpc::Result<f32>
+              set_angle(&self, value: f32) -> krpc::Result<()>
+
+      The angle the arc turns through, counterclockwise about :rust:fn:`~krpc_ksa::ksa::Arc::normal`, in radians.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: radius(&self) -> krpc::Result<f32>
+              set_radius(&self, value: f32) -> krpc::Result<()>
+
+      The radius of the arc, in meters.
+
+      :Property: Can be read or written
+   
+
+
+
+.. rust:struct:: Box
+
+   The edges of a box. Created using :rust:fn:`~krpc_ksa::ksa::Drawing::add_box`.
+
+   | Base class: :rust:struct:`~krpc_ksa::ksa::Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc_ksa::ksa::Drawable`: :rust:fn:`reference_frame <krpc_ksa::ksa::Drawable::reference_frame>`, :rust:fn:`set_reference_frame <krpc_ksa::ksa::Drawable::set_reference_frame>`, :rust:fn:`visible <krpc_ksa::ksa::Drawable::visible>`, :rust:fn:`set_visible <krpc_ksa::ksa::Drawable::set_visible>`, :rust:fn:`color <krpc_ksa::ksa::Drawable::color>`, :rust:fn:`set_color <krpc_ksa::ksa::Drawable::set_color>`, :rust:fn:`remove <krpc_ksa::ksa::Drawable::remove>`
+
+   .. rust:fn:: center(&self) -> krpc::Result<[f64; 3]>
+              set_center(&self, value: [f64; 3]) -> krpc::Result<()>
+
+      The position of the center of the box, in meters.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: size(&self) -> krpc::Result<[f64; 3]>
+              set_size(&self, value: [f64; 3]) -> krpc::Result<()>
+
+      The lengths of the box's edges along its x, y and z axes, in meters.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: rotation(&self) -> krpc::Result<[f64; 4]>
+              set_rotation(&self, value: [f64; 4]) -> krpc::Result<()>
+
+      The rotation of the box's axes, as a quaternion of the form ``(x, y, z, w)``.
+
+      :Property: Can be read or written
+   
+
+
+
+.. rust:struct:: Sphere
+
+   A solid sphere. Created using :rust:fn:`~krpc_ksa::ksa::Drawing::add_sphere`.
+
+   | Base class: :rust:struct:`~krpc_ksa::ksa::Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc_ksa::ksa::Drawable`: :rust:fn:`reference_frame <krpc_ksa::ksa::Drawable::reference_frame>`, :rust:fn:`set_reference_frame <krpc_ksa::ksa::Drawable::set_reference_frame>`, :rust:fn:`visible <krpc_ksa::ksa::Drawable::visible>`, :rust:fn:`set_visible <krpc_ksa::ksa::Drawable::set_visible>`, :rust:fn:`color <krpc_ksa::ksa::Drawable::color>`, :rust:fn:`set_color <krpc_ksa::ksa::Drawable::set_color>`, :rust:fn:`remove <krpc_ksa::ksa::Drawable::remove>`
+
+   .. rust:fn:: center(&self) -> krpc::Result<[f64; 3]>
+              set_center(&self, value: [f64; 3]) -> krpc::Result<()>
+
+      The position of the center of the sphere, in meters.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: radius(&self) -> krpc::Result<f32>
+              set_radius(&self, value: f32) -> krpc::Result<()>
+
+      The radius of the sphere, in meters.
+
+      :Property: Can be read or written
+   
+
+
+
+.. rust:struct:: Text
+
+   Text drawn over the scene, centered on a position. Created using :rust:fn:`~krpc_ksa::ksa::Drawing::add_text`.
+
+   .. note::
+
+      The text is hidden with the game's UI.
+
+   | Base class: :rust:struct:`~krpc_ksa::ksa::Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc_ksa::ksa::Drawable`: :rust:fn:`reference_frame <krpc_ksa::ksa::Drawable::reference_frame>`, :rust:fn:`set_reference_frame <krpc_ksa::ksa::Drawable::set_reference_frame>`, :rust:fn:`visible <krpc_ksa::ksa::Drawable::visible>`, :rust:fn:`set_visible <krpc_ksa::ksa::Drawable::set_visible>`, :rust:fn:`color <krpc_ksa::ksa::Drawable::color>`, :rust:fn:`set_color <krpc_ksa::ksa::Drawable::set_color>`, :rust:fn:`remove <krpc_ksa::ksa::Drawable::remove>`
+
+   .. rust:fn:: content(&self) -> krpc::Result<String>
+              set_content(&self, value: &str) -> krpc::Result<()>
+
+      The text.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: position(&self) -> krpc::Result<[f64; 3]>
+              set_position(&self, value: [f64; 3]) -> krpc::Result<()>
+
+      The position of the center of the text, in meters.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: size(&self) -> krpc::Result<f32>
+              set_size(&self, value: f32) -> krpc::Result<()>
+
+      The height of the font, in pixels.
+
+      :Property: Can be read or written

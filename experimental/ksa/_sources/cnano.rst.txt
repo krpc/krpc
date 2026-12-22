@@ -2,7 +2,7 @@ C-nano
 ======
 
 This page covers using the kRPC C-nano client with the ``KSA`` service. The
-`kRPC C-nano client guide <https://krpc.github.io/krpc/0.8.0/cnano.html>`_ covers the client in full.
+`kRPC C-nano client guide <https://krpc.github.io/krpc/0.9.0/cnano.html>`_ covers the client in full.
 
 .. note::
 
@@ -13,7 +13,7 @@ This page covers using the kRPC C-nano client with the ``KSA`` service. The
 Installing
 ----------
 
-Install the kRPC C-nano client 0.8.0, for example from `vcpkg <https://vcpkg.io>`_.
+Install the kRPC C-nano client 0.9.0, for example from `vcpkg <https://vcpkg.io>`_.
 It includes the TCP/IP transport the server listens on:
 
 .. code-block:: bash
@@ -23,7 +23,7 @@ It includes the TCP/IP transport the server listens on:
 Add ``cnano/include`` from the ``stubs`` folder of the release archive to the include
 path.
 
-The `kRPC C-nano client guide <https://krpc.github.io/krpc/0.8.0/cnano.html#installing-the-library>`_ covers other ways to
+The `kRPC C-nano client guide <https://krpc.github.io/krpc/0.9.0/cnano.html#installing-the-library>`_ covers other ways to
 install the client.
 
 Connecting to the Server
@@ -35,7 +35,6 @@ before the service header:
 .. code-block:: c
 
    #include <stdio.h>
-   #include <stdlib.h>
    #include <krpc_cnano.h>
    #include <krpc_cnano/services/ksa.h>
 
@@ -45,12 +44,12 @@ before the service header:
 
    krpc_KSA_Vehicle_t vehicle;
    krpc_KSA_ActiveVehicle(conn, &vehicle);
-   char * name = NULL;
+   krpc_string_t name = KRPC_STRING_NULL;
    krpc_KSA_Vehicle_Name(conn, &name, vehicle);
-   printf("%s\n", name);
-   free(name);
+   printf("%s\n", name.data);
+   krpc_free_string(&name);
 
-The `kRPC C-nano client guide <https://krpc.github.io/krpc/0.8.0/cnano.html>`_ covers the build options and the
+The `kRPC C-nano client guide <https://krpc.github.io/krpc/0.9.0/cnano.html>`_ covers the build options and the
 client's other features.
 
 API Reference

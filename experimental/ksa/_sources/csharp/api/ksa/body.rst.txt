@@ -14,65 +14,65 @@ Body
 
       The name of the body.
 
-      :Game Scenes: All
+   
 
    .. property:: bool IsStar { get; }
 
       Whether the body is a star.
 
-      :Game Scenes: All
+   
 
    .. property:: double Mass { get; }
 
       The mass of the body, in kilograms.
 
-      :Game Scenes: All
+   
 
    .. property:: double GravitationalParameter { get; }
 
       The standard gravitational parameter of the body, in cubic meters per second squared.
 
-      :Game Scenes: All
+   
 
    .. property:: double Radius { get; }
 
       The radius of the body, in meters.
 
-      :Game Scenes: All
+   
 
    .. property:: double AtmosphereRadius { get; }
 
       The radius of the top of the atmosphere, in meters. Zero for a body with no
       atmosphere.
 
-      :Game Scenes: All
+   
 
    .. property:: bool HasAtmosphere { get; }
 
       Whether the body has an atmosphere.
 
-      :Game Scenes: All
+   
 
    .. property:: float SeaLevelPressure { get; }
 
       The atmospheric pressure at the body's mean radius, in pascals. Zero for a body
       with no atmosphere.
 
-      :Game Scenes: All
+   
 
    .. property:: float SeaLevelDensity { get; }
 
       The density of the atmosphere at the body's mean radius, in kilograms per cubic
       meter. Zero for a body with no atmosphere.
 
-      :Game Scenes: All
+   
 
    .. property:: float ScaleHeight { get; }
 
       The height over which the atmospheric pressure falls by a factor of ``e`` at
       sea level, in meters. Zero for a body with no atmosphere.
 
-      :Game Scenes: All
+   
 
    .. function:: float PressureAt(double altitude)
 
@@ -83,7 +83,7 @@ Body
 
        * **altitude** -- Altitude above the body's mean radius, in meters.
 
-      :Game Scenes: All
+   
 
    .. function:: float DensityAt(double altitude)
 
@@ -94,7 +94,7 @@ Body
 
        * **altitude** -- Altitude above the body's mean radius, in meters.
 
-      :Game Scenes: All
+   
 
    .. function:: float TemperatureAt(double altitude)
 
@@ -105,7 +105,7 @@ Body
 
        * **altitude** -- Altitude above the body's mean radius, in meters.
 
-      :Game Scenes: All
+   
 
    .. function:: float SpeedOfSoundAt(double altitude)
 
@@ -116,34 +116,34 @@ Body
 
        * **altitude** -- Altitude above the body's mean radius, in meters.
 
-      :Game Scenes: All
+   
 
    .. property:: float AtmosphereOxygenFraction { get; }
 
       The fraction of the atmosphere that is oxygen, by volume. Zero for a body with no
       atmosphere.
 
-      :Game Scenes: All
+   
 
    .. property:: float AtmosphereMolarMass { get; }
 
       The mean molar mass of the atmosphere, in kilograms per mole. Zero for a body with
       no atmosphere.
 
-      :Game Scenes: All
+   
 
    .. property:: bool HasOcean { get; }
 
       Whether the body has an ocean.
 
-      :Game Scenes: All
+   
 
    .. property:: float OceanDensity { get; }
 
       The density of the ocean, in kilograms per cubic meter. Zero for a body with no
       ocean.
 
-      :Game Scenes: All
+   
 
    .. property:: int GeomagneticStormLevel { get; }
 
@@ -151,101 +151,101 @@ Body
       severe. The G level of the game's space weather window. Zero for a body with no
       magnetosphere.
 
-      :Game Scenes: All
+   
 
    .. property:: float DstIndex { get; }
 
       The disturbance storm time index of the body, in teslas. It falls below zero in a
       geomagnetic storm. Zero for a body with no magnetosphere.
 
-      :Game Scenes: All
+   
 
    .. property:: float SolarActivity { get; }
 
       The activity of a star, from 0 at the minimum of its cycle to 1 at the maximum.
       Zero for a body that is not a star.
 
-      :Game Scenes: All
+   
 
    .. property:: bool SolarActivityRising { get; }
 
       Whether the activity of a star is rising toward the maximum of its cycle.
       False for a body that is not a star, or a star with no cycle.
 
-      :Game Scenes: All
+   
 
    .. property:: float TimeToSolarActivityTurn { get; }
 
       The time until the activity of a star reaches the maximum or minimum of its cycle,
       in seconds. Not a number for a body that is not a star, or a star with no cycle.
 
-      :Game Scenes: All
+   
 
    .. property:: float CoronalMassEjectionsPerDay { get; }
 
       The mean number of coronal mass ejections a star throws out per day, at its
       current activity. Zero for a body that is not a star.
 
-      :Game Scenes: All
+   
 
    .. property:: int ActiveRegionCount { get; }
 
       The number of active regions on a star, the sources of its eruptions. Zero for a
       body that is not a star.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<CoronalMassEjection> RecentCoronalMassEjections { get; }
 
       The fast coronal mass ejections a star threw out in the last three days, as the
       game's space weather window lists them. Empty for a body that is not a star.
 
-      :Game Scenes: All
+   
 
    .. property:: float SurfaceGravity { get; }
 
       The acceleration due to gravity at the body's mean radius, in meters per second
       squared.
 
-      :Game Scenes: All
+   
 
    .. property:: float RotationalSpeed { get; }
 
       The rate at which the body rotates about its axis, in radians per second.
 
-      :Game Scenes: All
+   
 
    .. property:: float RotationalPeriod { get; }
 
       The time the body takes to rotate once about its axis, relative to the stars, in
       seconds. Infinite for a body that does not rotate.
 
-      :Game Scenes: All
+   
 
    .. property:: double SphereOfInfluence { get; }
 
       The radius of the body's sphere of influence, in meters. Not a number for a body
       that orbits nothing.
 
-      :Game Scenes: All
+   
 
    .. property:: Body Parent { get; }
 
       The body this body orbits, or ``null`` if it orbits nothing.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<Body> Satellites { get; }
 
       The bodies that orbit this body.
 
-      :Game Scenes: All
+   
 
    .. property:: Orbit Orbit { get; }
 
       The orbit of the body, or ``null`` if it orbits nothing.
 
-      :Game Scenes: All
+   
 
    .. function:: double SurfaceHeight(double latitude, double longitude)
 
@@ -257,7 +257,7 @@ Body
        * **latitude** -- Latitude, in degrees.
        * **longitude** -- Longitude, in degrees.
 
-      :Game Scenes: All
+   
 
    .. function:: double BedrockHeight(double latitude, double longitude)
 
@@ -269,8 +269,7 @@ Body
        * **latitude** -- Latitude, in degrees.
        * **longitude** -- Longitude, in degrees.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -280,13 +279,19 @@ Body
 
       The names of the launch sites on the body. See :meth:`KSA.LaunchVehicle <KSA.KSA.LaunchVehicle>`.
 
-      :Game Scenes: All
+   
+
+   .. property:: System.Collections.Generic.IList<string> GroundStations { get; }
+
+      The names of the ground stations on the body.
+
+   
 
    .. property:: System.Collections.Generic.IList<string> Biomes { get; }
 
       The names of the body's biomes. Empty for a body with no biomes.
 
-      :Game Scenes: All
+   
 
    .. function:: string BiomeAt(double latitude, double longitude)
 
@@ -297,7 +302,7 @@ Body
        * **latitude** -- Latitude, in degrees.
        * **longitude** -- Longitude, in degrees.
 
-      :Game Scenes: All
+   
 
    .. property:: ReferenceFrame ReferenceFrame { get; }
 
@@ -306,7 +311,7 @@ Body
       y axis to latitude zero and longitude 90 degrees east. The frame rotates with the
       body.
 
-      :Game Scenes: All
+   
 
    .. property:: ReferenceFrame NonRotatingReferenceFrame { get; }
 
@@ -314,7 +319,7 @@ Body
       z axis points to the north pole, and the x and y axes are fixed relative to the
       stars.
 
-      :Game Scenes: All
+   
 
    .. function:: System.Tuple<double,double,double> Position(ReferenceFrame referenceFrame)
 
@@ -324,7 +329,7 @@ Body
 
        * **referenceFrame** -- The reference frame of the position.
 
-      :Game Scenes: All
+   
 
    .. function:: System.Tuple<double,double,double> Velocity(ReferenceFrame referenceFrame)
 
@@ -334,7 +339,7 @@ Body
 
        * **referenceFrame** -- The reference frame of the velocity.
 
-      :Game Scenes: All
+   
 
    .. function:: System.Tuple<double,double,double,double> Rotation(ReferenceFrame referenceFrame)
 
@@ -344,7 +349,7 @@ Body
 
        * **referenceFrame** -- The reference frame of the rotation.
 
-      :Game Scenes: All
+   
 
    .. function:: System.Tuple<double,double,double> AngularVelocity(ReferenceFrame referenceFrame)
 
@@ -355,7 +360,7 @@ Body
 
        * **referenceFrame** -- The reference frame of the angular velocity.
 
-      :Game Scenes: All
+   
 
    .. function:: System.Tuple<double,double,double> SurfacePosition(double latitude, double longitude, ReferenceFrame referenceFrame)
 
@@ -367,7 +372,7 @@ Body
        * **longitude** -- Longitude, in degrees.
        * **referenceFrame** -- The reference frame of the position.
 
-      :Game Scenes: All
+   
 
    .. function:: double LatitudeAtPosition(System.Tuple<double,double,double> position, ReferenceFrame referenceFrame)
 
@@ -378,7 +383,7 @@ Body
        * **position** -- Position, in meters.
        * **referenceFrame** -- The reference frame of the position.
 
-      :Game Scenes: All
+   
 
    .. function:: double LongitudeAtPosition(System.Tuple<double,double,double> position, ReferenceFrame referenceFrame)
 
@@ -389,7 +394,7 @@ Body
        * **position** -- Position, in meters.
        * **referenceFrame** -- The reference frame of the position.
 
-      :Game Scenes: All
+   
 
    .. function:: double AltitudeAtPosition(System.Tuple<double,double,double> position, ReferenceFrame referenceFrame)
 
@@ -399,5 +404,3 @@ Body
 
        * **position** -- Position, in meters.
        * **referenceFrame** -- The reference frame of the position.
-
-      :Game Scenes: All

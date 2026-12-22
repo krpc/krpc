@@ -1,0 +1,489 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: ksa
+   :no-index:
+
+Drawing
+=======
+
+
+.. go:type:: Drawing
+
+   Draws lines, shapes and text in the scene, each placed in a reference frame.
+
+   .. note::
+
+      The objects are drawn every frame until removed, and are removed when the client that
+      added them disconnects. Lines are drawn at the game's fixed gizmo width.
+
+
+
+
+
+
+
+
+
+
+
+.. go:func:: DrawingAddLine(ctx context.Context, conn *krpc.Connection, start [3]float64, end [3]float64, referenceFrame ReferenceFrame, opts ...DrawingAddLineOption) (Line, error)
+
+   Draw a line between two positions.
+
+   :param start: The position of the start of the line, in meters.
+   :param end: The position of the end of the line, in meters.
+   :param referenceFrame: The reference frame of the positions.
+   :param visible: Whether the line is visible. Pass it with ``WithVisible``. Defaults to ``true``.
+   :rtype: :go:type:`~ksa.Line`
+   
+
+
+
+
+
+.. go:func:: DrawingAddDirection(ctx context.Context, conn *krpc.Connection, direction [3]float64, referenceFrame ReferenceFrame, opts ...DrawingAddDirectionOption) (Line, error)
+
+   Draw a line from the origin of a reference frame in a direction.
+
+   :param direction: The direction of the line.
+   :param referenceFrame: The reference frame of the direction.
+   :param length: The length of the line, in meters. Pass it with ``WithLength``. Defaults to ``10.0``.
+   :param visible: Whether the line is visible. Pass it with ``WithVisible``. Defaults to ``true``.
+   :rtype: :go:type:`~ksa.Line`
+   
+
+
+
+
+
+.. go:func:: DrawingAddPolyline(ctx context.Context, conn *krpc.Connection, vertices [][3]float64, referenceFrame ReferenceFrame, opts ...DrawingAddPolylineOption) (Polyline, error)
+
+   Draw a line through a list of positions.
+
+   :param vertices: The positions the line passes through, in meters.
+   :param referenceFrame: The reference frame of the positions.
+   :param closed: Whether the line joins the last position back to the first. Pass it with ``WithClosed``. Defaults to ``false``.
+   :param visible: Whether the line is visible. Pass it with ``WithVisible``. Defaults to ``true``.
+   :rtype: :go:type:`~ksa.Polyline`
+   
+
+
+
+
+
+.. go:func:: DrawingAddCircle(ctx context.Context, conn *krpc.Connection, center [3]float64, normal [3]float64, radius float32, referenceFrame ReferenceFrame, opts ...DrawingAddCircleOption) (Circle, error)
+
+   Draw a circle.
+
+   :param center: The position of the center of the circle, in meters.
+   :param normal: The direction normal to the plane of the circle.
+   :param radius: The radius of the circle, in meters.
+   :param referenceFrame: The reference frame of the position and direction.
+   :param visible: Whether the circle is visible. Pass it with ``WithVisible``. Defaults to ``true``.
+   :rtype: :go:type:`~ksa.Circle`
+   
+
+
+
+
+
+.. go:func:: DrawingAddArc(ctx context.Context, conn *krpc.Connection, center [3]float64, normal [3]float64, startDirection [3]float64, angle float32, radius float32, referenceFrame ReferenceFrame, opts ...DrawingAddArcOption) (Arc, error)
+
+   Draw an arc of a circle.
+
+   :param center: The position of the center of the arc's circle, in meters.
+   :param normal: The direction normal to the plane of the arc.
+   :param startDirection: The direction from the center to the start of the arc.
+   :param angle: The angle the arc turns through, counterclockwise about the normal, in radians.
+   :param radius: The radius of the arc, in meters.
+   :param referenceFrame: The reference frame of the position and directions.
+   :param visible: Whether the arc is visible. Pass it with ``WithVisible``. Defaults to ``true``.
+   :rtype: :go:type:`~ksa.Arc`
+   
+
+
+
+
+
+.. go:func:: DrawingAddBox(ctx context.Context, conn *krpc.Connection, center [3]float64, size [3]float64, rotation [4]float64, referenceFrame ReferenceFrame, opts ...DrawingAddBoxOption) (Box, error)
+
+   Draw the edges of a box.
+
+   :param center: The position of the center of the box, in meters.
+   :param size: The lengths of the box's edges along its x, y and z axes, in meters.
+   :param rotation: The rotation of the box's axes, as a quaternion of the form ``(x, y, z, w)``.
+   :param referenceFrame: The reference frame of the position and rotation.
+   :param visible: Whether the box is visible. Pass it with ``WithVisible``. Defaults to ``true``.
+   :rtype: :go:type:`~ksa.Box`
+   
+
+
+
+
+
+.. go:func:: DrawingAddSphere(ctx context.Context, conn *krpc.Connection, center [3]float64, radius float32, referenceFrame ReferenceFrame, opts ...DrawingAddSphereOption) (Sphere, error)
+
+   Draw a solid sphere.
+
+   :param center: The position of the center of the sphere, in meters.
+   :param radius: The radius of the sphere, in meters.
+   :param referenceFrame: The reference frame of the position.
+   :param visible: Whether the sphere is visible. Pass it with ``WithVisible``. Defaults to ``true``.
+   :rtype: :go:type:`~ksa.Sphere`
+   
+
+
+
+
+
+.. go:func:: DrawingAddText(ctx context.Context, conn *krpc.Connection, text string, position [3]float64, referenceFrame ReferenceFrame, opts ...DrawingAddTextOption) (Text, error)
+
+   Draw text over the scene, centered on a position.
+
+   :param text: The text.
+   :param position: The position of the center of the text, in meters.
+   :param referenceFrame: The reference frame of the position.
+   :param size: The height of the font, in pixels. Pass it with ``WithSize``. Defaults to ``16.0``.
+   :param visible: Whether the text is visible. Pass it with ``WithVisible``. Defaults to ``true``.
+   :rtype: :go:type:`~ksa.Text`
+   
+
+
+
+
+
+.. go:func:: DrawingClear(ctx context.Context, conn *krpc.Connection, opts ...DrawingClearOption) error
+
+   Remove the drawing objects.
+
+   :param clientOnly: Whether to remove only the objects added by the calling client. Pass it with ``WithClientOnly``. Defaults to ``false``.
+   
+
+
+
+
+
+
+.. go:type:: Drawable
+
+   The base class of arcs, boxes, circles, lines, polylines, spheres and text.
+
+   | Derived classes: :go:type:`~ksa.Arc`, :go:type:`~ksa.Box`, :go:type:`~ksa.Circle`, :go:type:`~ksa.Line`, :go:type:`~ksa.Polyline`, :go:type:`~ksa.Sphere`, :go:type:`~ksa.Text`
+
+   .. go:method:: ReferenceFrame(ctx context.Context) (ReferenceFrame, error)
+                  SetReferenceFrame(ctx context.Context, value ReferenceFrame) error
+
+      The reference frame for the positions and directions of the object.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~ksa.ReferenceFrame`
+   
+
+   .. go:method:: Visible(ctx context.Context) (bool, error)
+                  SetVisible(ctx context.Context, value bool) error
+
+      Whether the object is visible.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+   
+
+   .. go:method:: Color(ctx context.Context) (stdlib.ColorRGB, error)
+                  SetColor(ctx context.Context, value stdlib.ColorRGB) error
+
+      The color of the object, as an RGB triple with components from 0 to 1.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~stdlib.ColorRGB`
+   
+
+   .. go:method:: Remove(ctx context.Context) error
+
+      Remove the object.
+
+   
+
+
+
+.. go:type:: Line
+
+   A line. Created using :go:func:`~ksa.DrawingAddLine` or :go:func:`~ksa.DrawingAddDirection`.
+
+   | Base class: :go:type:`~ksa.Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~ksa.Drawable`: :go:meth:`ReferenceFrame <ksa.Drawable.ReferenceFrame>`, :go:meth:`SetReferenceFrame <ksa.Drawable.SetReferenceFrame>`, :go:meth:`Visible <ksa.Drawable.Visible>`, :go:meth:`SetVisible <ksa.Drawable.SetVisible>`, :go:meth:`Color <ksa.Drawable.Color>`, :go:meth:`SetColor <ksa.Drawable.SetColor>`, :go:meth:`Remove <ksa.Drawable.Remove>`
+
+   .. go:method:: Start(ctx context.Context) ([3]float64, error)
+                  SetStart(ctx context.Context, value [3]float64) error
+
+      The start position of the line, in meters.
+
+      :Property: Can be read or written
+      :rtype: ``[3]float64``
+   
+
+   .. go:method:: End(ctx context.Context) ([3]float64, error)
+                  SetEnd(ctx context.Context, value [3]float64) error
+
+      The end position of the line, in meters.
+
+      :Property: Can be read or written
+      :rtype: ``[3]float64``
+   
+
+
+
+.. go:type:: Polyline
+
+   A line through a list of points. Created using :go:func:`~ksa.DrawingAddPolyline`.
+
+   | Base class: :go:type:`~ksa.Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~ksa.Drawable`: :go:meth:`ReferenceFrame <ksa.Drawable.ReferenceFrame>`, :go:meth:`SetReferenceFrame <ksa.Drawable.SetReferenceFrame>`, :go:meth:`Visible <ksa.Drawable.Visible>`, :go:meth:`SetVisible <ksa.Drawable.SetVisible>`, :go:meth:`Color <ksa.Drawable.Color>`, :go:meth:`SetColor <ksa.Drawable.SetColor>`, :go:meth:`Remove <ksa.Drawable.Remove>`
+
+   .. go:method:: Vertices(ctx context.Context) ([][3]float64, error)
+                  SetVertices(ctx context.Context, value [][3]float64) error
+
+      The points the line passes through, in meters.
+
+      :Property: Can be read or written
+      :rtype: ``[][3]float64``
+   
+
+   .. go:method:: Closed(ctx context.Context) (bool, error)
+                  SetClosed(ctx context.Context, value bool) error
+
+      Whether the line joins the last point back to the first.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+   
+
+
+
+.. go:type:: Circle
+
+   A circle. Created using :go:func:`~ksa.DrawingAddCircle`.
+
+   | Base class: :go:type:`~ksa.Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~ksa.Drawable`: :go:meth:`ReferenceFrame <ksa.Drawable.ReferenceFrame>`, :go:meth:`SetReferenceFrame <ksa.Drawable.SetReferenceFrame>`, :go:meth:`Visible <ksa.Drawable.Visible>`, :go:meth:`SetVisible <ksa.Drawable.SetVisible>`, :go:meth:`Color <ksa.Drawable.Color>`, :go:meth:`SetColor <ksa.Drawable.SetColor>`, :go:meth:`Remove <ksa.Drawable.Remove>`
+
+   .. go:method:: Center(ctx context.Context) ([3]float64, error)
+                  SetCenter(ctx context.Context, value [3]float64) error
+
+      The position of the center of the circle, in meters.
+
+      :Property: Can be read or written
+      :rtype: ``[3]float64``
+   
+
+   .. go:method:: Normal(ctx context.Context) ([3]float64, error)
+                  SetNormal(ctx context.Context, value [3]float64) error
+
+      The direction normal to the plane of the circle, as a unit vector.
+
+      :Property: Can be read or written
+      :rtype: ``[3]float64``
+   
+
+   .. go:method:: Radius(ctx context.Context) (float32, error)
+                  SetRadius(ctx context.Context, value float32) error
+
+      The radius of the circle, in meters.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+   
+
+
+
+.. go:type:: Arc
+
+   An arc of a circle. Created using :go:func:`~ksa.DrawingAddArc`.
+
+   | Base class: :go:type:`~ksa.Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~ksa.Drawable`: :go:meth:`ReferenceFrame <ksa.Drawable.ReferenceFrame>`, :go:meth:`SetReferenceFrame <ksa.Drawable.SetReferenceFrame>`, :go:meth:`Visible <ksa.Drawable.Visible>`, :go:meth:`SetVisible <ksa.Drawable.SetVisible>`, :go:meth:`Color <ksa.Drawable.Color>`, :go:meth:`SetColor <ksa.Drawable.SetColor>`, :go:meth:`Remove <ksa.Drawable.Remove>`
+
+   .. go:method:: Center(ctx context.Context) ([3]float64, error)
+                  SetCenter(ctx context.Context, value [3]float64) error
+
+      The position of the center of the arc's circle, in meters.
+
+      :Property: Can be read or written
+      :rtype: ``[3]float64``
+   
+
+   .. go:method:: Normal(ctx context.Context) ([3]float64, error)
+                  SetNormal(ctx context.Context, value [3]float64) error
+
+      The direction normal to the plane of the arc, as a unit vector.
+
+      :Property: Can be read or written
+      :rtype: ``[3]float64``
+   
+
+   .. go:method:: StartDirection(ctx context.Context) ([3]float64, error)
+                  SetStartDirection(ctx context.Context, value [3]float64) error
+
+      The direction from the center to the start of the arc, as a unit vector.
+
+      :Property: Can be read or written
+      :rtype: ``[3]float64``
+   
+
+      .. note::
+
+         The part of the direction along :go:meth:`~ksa.Arc.Normal` is ignored.
+
+   .. go:method:: Angle(ctx context.Context) (float32, error)
+                  SetAngle(ctx context.Context, value float32) error
+
+      The angle the arc turns through, counterclockwise about :go:meth:`~ksa.Arc.Normal`, in radians.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+   
+
+   .. go:method:: Radius(ctx context.Context) (float32, error)
+                  SetRadius(ctx context.Context, value float32) error
+
+      The radius of the arc, in meters.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+   
+
+
+
+.. go:type:: Box
+
+   The edges of a box. Created using :go:func:`~ksa.DrawingAddBox`.
+
+   | Base class: :go:type:`~ksa.Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~ksa.Drawable`: :go:meth:`ReferenceFrame <ksa.Drawable.ReferenceFrame>`, :go:meth:`SetReferenceFrame <ksa.Drawable.SetReferenceFrame>`, :go:meth:`Visible <ksa.Drawable.Visible>`, :go:meth:`SetVisible <ksa.Drawable.SetVisible>`, :go:meth:`Color <ksa.Drawable.Color>`, :go:meth:`SetColor <ksa.Drawable.SetColor>`, :go:meth:`Remove <ksa.Drawable.Remove>`
+
+   .. go:method:: Center(ctx context.Context) ([3]float64, error)
+                  SetCenter(ctx context.Context, value [3]float64) error
+
+      The position of the center of the box, in meters.
+
+      :Property: Can be read or written
+      :rtype: ``[3]float64``
+   
+
+   .. go:method:: Size(ctx context.Context) ([3]float64, error)
+                  SetSize(ctx context.Context, value [3]float64) error
+
+      The lengths of the box's edges along its x, y and z axes, in meters.
+
+      :Property: Can be read or written
+      :rtype: ``[3]float64``
+   
+
+   .. go:method:: Rotation(ctx context.Context) ([4]float64, error)
+                  SetRotation(ctx context.Context, value [4]float64) error
+
+      The rotation of the box's axes, as a quaternion of the form ``(x, y, z, w)``.
+
+      :Property: Can be read or written
+      :rtype: ``[4]float64``
+   
+
+
+
+.. go:type:: Sphere
+
+   A solid sphere. Created using :go:func:`~ksa.DrawingAddSphere`.
+
+   | Base class: :go:type:`~ksa.Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~ksa.Drawable`: :go:meth:`ReferenceFrame <ksa.Drawable.ReferenceFrame>`, :go:meth:`SetReferenceFrame <ksa.Drawable.SetReferenceFrame>`, :go:meth:`Visible <ksa.Drawable.Visible>`, :go:meth:`SetVisible <ksa.Drawable.SetVisible>`, :go:meth:`Color <ksa.Drawable.Color>`, :go:meth:`SetColor <ksa.Drawable.SetColor>`, :go:meth:`Remove <ksa.Drawable.Remove>`
+
+   .. go:method:: Center(ctx context.Context) ([3]float64, error)
+                  SetCenter(ctx context.Context, value [3]float64) error
+
+      The position of the center of the sphere, in meters.
+
+      :Property: Can be read or written
+      :rtype: ``[3]float64``
+   
+
+   .. go:method:: Radius(ctx context.Context) (float32, error)
+                  SetRadius(ctx context.Context, value float32) error
+
+      The radius of the sphere, in meters.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+   
+
+
+
+.. go:type:: Text
+
+   Text drawn over the scene, centered on a position. Created using :go:func:`~ksa.DrawingAddText`.
+
+   .. note::
+
+      The text is hidden with the game's UI.
+
+   | Base class: :go:type:`~ksa.Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :go:type:`~ksa.Drawable`: :go:meth:`ReferenceFrame <ksa.Drawable.ReferenceFrame>`, :go:meth:`SetReferenceFrame <ksa.Drawable.SetReferenceFrame>`, :go:meth:`Visible <ksa.Drawable.Visible>`, :go:meth:`SetVisible <ksa.Drawable.SetVisible>`, :go:meth:`Color <ksa.Drawable.Color>`, :go:meth:`SetColor <ksa.Drawable.SetColor>`, :go:meth:`Remove <ksa.Drawable.Remove>`
+
+   .. go:method:: Content(ctx context.Context) (string, error)
+                  SetContent(ctx context.Context, value string) error
+
+      The text.
+
+      :Property: Can be read or written
+      :rtype: ``string``
+   
+
+   .. go:method:: Position(ctx context.Context) ([3]float64, error)
+                  SetPosition(ctx context.Context, value [3]float64) error
+
+      The position of the center of the text, in meters.
+
+      :Property: Can be read or written
+      :rtype: ``[3]float64``
+   
+
+   .. go:method:: Size(ctx context.Context) (float32, error)
+                  SetSize(ctx context.Context, value float32) error
+
+      The height of the font, in pixels.
+
+      :Property: Can be read or written
+      :rtype: ``float32``

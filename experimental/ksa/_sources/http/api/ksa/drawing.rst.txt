@@ -18,8 +18,9 @@ Draws lines, shapes and text in the scene, each placed in a reference frame.
    added them disconnects. Lines are drawn at the game's fixed gizmo width.
 
 
-A ``Drawing`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Drawing`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:post:: /ksa/drawing/add-line
@@ -44,7 +45,7 @@ an object takes it as ``(id)``.
 
    :reqjson tuple<double, double, double> direction: The direction of the line.
    :reqjson KSA.ReferenceFrame reference_frame: The reference frame of the direction.
-   :reqjson float length: The length of the line, in meters. Optional, defaults to ``1e+01``.
+   :reqjson float length: The length of the line, in meters. Optional, defaults to ``10.0``.
    :reqjson bool visible: Whether the line is visible. Optional, defaults to ``true``.
    :resjson KSA.Line value:
 
@@ -160,14 +161,106 @@ an object takes it as ``(id)``.
 
 
 
+.. _http-KSA.Drawable:
+
+.. rubric:: Drawable
+
+The base class of arcs, boxes, circles, lines, polylines, spheres and text.
+
+| Derived classes: :ref:`Arc <http-KSA.Arc>`, :ref:`Box <http-KSA.Box>`, :ref:`Circle <http-KSA.Circle>`, :ref:`Line <http-KSA.Line>`, :ref:`Polyline <http-KSA.Polyline>`, :ref:`Sphere <http-KSA.Sphere>`, :ref:`Text <http-KSA.Text>`
+
+A ``Drawable`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
+
+
+.. http:get:: /ksa/drawable/(id)/reference-frame
+
+   The reference frame for the positions and directions of the object.
+
+
+   :param id: The identifier of the :ref:`Drawable <http-KSA.Drawable>` object.
+
+   :resjson KSA.ReferenceFrame value:
+
+.. http:put:: /ksa/drawable/(id)/reference-frame
+
+   The reference frame for the positions and directions of the object.
+
+
+   :param id: The identifier of the :ref:`Drawable <http-KSA.Drawable>` object.
+
+   :reqjson KSA.ReferenceFrame value: The new value.
+
+
+
+
+.. http:get:: /ksa/drawable/(id)/visible
+
+   Whether the object is visible.
+
+
+   :param id: The identifier of the :ref:`Drawable <http-KSA.Drawable>` object.
+
+   :resjson bool value:
+
+.. http:put:: /ksa/drawable/(id)/visible
+
+   Whether the object is visible.
+
+
+   :param id: The identifier of the :ref:`Drawable <http-KSA.Drawable>` object.
+
+   :reqjson bool value: The new value.
+
+
+
+
+.. http:get:: /ksa/drawable/(id)/color
+
+   The color of the object, as an RGB triple with components from 0 to 1.
+
+
+   :param id: The identifier of the :ref:`Drawable <http-KSA.Drawable>` object.
+
+   :resjson StdLib.ColorRGB value:
+
+.. http:put:: /ksa/drawable/(id)/color
+
+   The color of the object, as an RGB triple with components from 0 to 1.
+
+
+   :param id: The identifier of the :ref:`Drawable <http-KSA.Drawable>` object.
+
+   :reqjson StdLib.ColorRGB value: The new value.
+
+
+
+
+.. http:post:: /ksa/drawable/(id)/remove
+
+   Remove the object.
+
+
+   :param id: The identifier of the :ref:`Drawable <http-KSA.Drawable>` object.
+
+
+
+
+
+
+
 .. _http-KSA.Line:
 
 .. rubric:: Line
 
 A line. Created using :http:post:`/ksa/drawing/add-line` or :http:post:`/ksa/drawing/add-direction`.
 
-A ``Line`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+| Base class: :ref:`Drawable <http-KSA.Drawable>`
+
+A ``Line`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /ksa/line/(id)/start
@@ -216,6 +309,8 @@ an object takes it as ``(id)``.
 
    The reference frame for the positions and directions of the object.
 
+   Inherited from :ref:`Drawable <http-KSA.Drawable>`.
+
 
    :param id: The identifier of the :ref:`Line <http-KSA.Line>` object.
 
@@ -224,6 +319,8 @@ an object takes it as ``(id)``.
 .. http:put:: /ksa/line/(id)/reference-frame
 
    The reference frame for the positions and directions of the object.
+
+   Inherited from :ref:`Drawable <http-KSA.Drawable>`.
 
 
    :param id: The identifier of the :ref:`Line <http-KSA.Line>` object.
@@ -237,6 +334,8 @@ an object takes it as ``(id)``.
 
    Whether the object is visible.
 
+   Inherited from :ref:`Drawable <http-KSA.Drawable>`.
+
 
    :param id: The identifier of the :ref:`Line <http-KSA.Line>` object.
 
@@ -245,6 +344,8 @@ an object takes it as ``(id)``.
 .. http:put:: /ksa/line/(id)/visible
 
    Whether the object is visible.
+
+   Inherited from :ref:`Drawable <http-KSA.Drawable>`.
 
 
    :param id: The identifier of the :ref:`Line <http-KSA.Line>` object.
@@ -258,6 +359,8 @@ an object takes it as ``(id)``.
 
    The color of the object, as an RGB triple with components from 0 to 1.
 
+   Inherited from :ref:`Drawable <http-KSA.Drawable>`.
+
 
    :param id: The identifier of the :ref:`Line <http-KSA.Line>` object.
 
@@ -266,6 +369,8 @@ an object takes it as ``(id)``.
 .. http:put:: /ksa/line/(id)/color
 
    The color of the object, as an RGB triple with components from 0 to 1.
+
+   Inherited from :ref:`Drawable <http-KSA.Drawable>`.
 
 
    :param id: The identifier of the :ref:`Line <http-KSA.Line>` object.
@@ -278,6 +383,8 @@ an object takes it as ``(id)``.
 .. http:post:: /ksa/line/(id)/remove
 
    Remove the object.
+
+   Inherited from :ref:`Drawable <http-KSA.Drawable>`.
 
 
    :param id: The identifier of the :ref:`Line <http-KSA.Line>` object.
@@ -294,8 +401,11 @@ an object takes it as ``(id)``.
 
 A line through a list of points. Created using :http:post:`/ksa/drawing/add-polyline`.
 
-A ``Polyline`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+| Base class: :ref:`Drawable <http-KSA.Drawable>`
+
+A ``Polyline`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /ksa/polyline/(id)/vertices
@@ -344,6 +454,8 @@ an object takes it as ``(id)``.
 
    The reference frame for the positions and directions of the object.
 
+   Inherited from :ref:`Drawable <http-KSA.Drawable>`.
+
 
    :param id: The identifier of the :ref:`Polyline <http-KSA.Polyline>` object.
 
@@ -352,6 +464,8 @@ an object takes it as ``(id)``.
 .. http:put:: /ksa/polyline/(id)/reference-frame
 
    The reference frame for the positions and directions of the object.
+
+   Inherited from :ref:`Drawable <http-KSA.Drawable>`.
 
 
    :param id: The identifier of the :ref:`Polyline <http-KSA.Polyline>` object.
@@ -365,6 +479,8 @@ an object takes it as ``(id)``.
 
    Whether the object is visible.
 
+   Inherited from :ref:`Drawable <http-KSA.Drawable>`.
+
 
    :param id: The identifier of the :ref:`Polyline <http-KSA.Polyline>` object.
 
@@ -373,6 +489,8 @@ an object takes it as ``(id)``.
 .. http:put:: /ksa/polyline/(id)/visible
 
    Whether the object is visible.
+
+   Inherited from :ref:`Drawable <http-KSA.Drawable>`.
 
 
    :param id: The identifier of the :ref:`Polyline <http-KSA.Polyline>` object.
@@ -386,6 +504,8 @@ an object takes it as ``(id)``.
 
    The color of the object, as an RGB triple with components from 0 to 1.
 
+   Inherited from :ref:`Drawable <http-KSA.Drawable>`.
+
 
    :param id: The identifier of the :ref:`Polyline <http-KSA.Polyline>` object.
 
@@ -394,6 +514,8 @@ an object takes it as ``(id)``.
 .. http:put:: /ksa/polyline/(id)/color
 
    The color of the object, as an RGB triple with components from 0 to 1.
+
+   Inherited from :ref:`Drawable <http-KSA.Drawable>`.
 
 
    :param id: The identifier of the :ref:`Polyline <http-KSA.Polyline>` object.
@@ -406,6 +528,8 @@ an object takes it as ``(id)``.
 .. http:post:: /ksa/polyline/(id)/remove
 
    Remove the object.
+
+   Inherited from :ref:`Drawable <http-KSA.Drawable>`.
 
 
    :param id: The identifier of the :ref:`Polyline <http-KSA.Polyline>` object.
@@ -422,8 +546,11 @@ an object takes it as ``(id)``.
 
 A circle. Created using :http:post:`/ksa/drawing/add-circle`.
 
-A ``Circle`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+| Base class: :ref:`Drawable <http-KSA.Drawable>`
+
+A ``Circle`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /ksa/circle/(id)/center
@@ -493,6 +620,8 @@ an object takes it as ``(id)``.
 
    The reference frame for the positions and directions of the object.
 
+   Inherited from :ref:`Drawable <http-KSA.Drawable>`.
+
 
    :param id: The identifier of the :ref:`Circle <http-KSA.Circle>` object.
 
@@ -501,6 +630,8 @@ an object takes it as ``(id)``.
 .. http:put:: /ksa/circle/(id)/reference-frame
 
    The reference frame for the positions and directions of the object.
+
+   Inherited from :ref:`Drawable <http-KSA.Drawable>`.
 
 
    :param id: The identifier of the :ref:`Circle <http-KSA.Circle>` object.
@@ -514,6 +645,8 @@ an object takes it as ``(id)``.
 
    Whether the object is visible.
 
+   Inherited from :ref:`Drawable <http-KSA.Drawable>`.
+
 
    :param id: The identifier of the :ref:`Circle <http-KSA.Circle>` object.
 
@@ -522,6 +655,8 @@ an object takes it as ``(id)``.
 .. http:put:: /ksa/circle/(id)/visible
 
    Whether the object is visible.
+
+   Inherited from :ref:`Drawable <http-KSA.Drawable>`.
 
 
    :param id: The identifier of the :ref:`Circle <http-KSA.Circle>` object.
@@ -535,6 +670,8 @@ an object takes it as ``(id)``.
 
    The color of the object, as an RGB triple with components from 0 to 1.
 
+   Inherited from :ref:`Drawable <http-KSA.Drawable>`.
+
 
    :param id: The identifier of the :ref:`Circle <http-KSA.Circle>` object.
 
@@ -543,6 +680,8 @@ an object takes it as ``(id)``.
 .. http:put:: /ksa/circle/(id)/color
 
    The color of the object, as an RGB triple with components from 0 to 1.
+
+   Inherited from :ref:`Drawable <http-KSA.Drawable>`.
 
 
    :param id: The identifier of the :ref:`Circle <http-KSA.Circle>` object.
@@ -555,6 +694,8 @@ an object takes it as ``(id)``.
 .. http:post:: /ksa/circle/(id)/remove
 
    Remove the object.
+
+   Inherited from :ref:`Drawable <http-KSA.Drawable>`.
 
 
    :param id: The identifier of the :ref:`Circle <http-KSA.Circle>` object.
@@ -571,8 +712,11 @@ an object takes it as ``(id)``.
 
 An arc of a circle. Created using :http:post:`/ksa/drawing/add-arc`.
 
-A ``Arc`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+| Base class: :ref:`Drawable <http-KSA.Drawable>`
+
+A ``Arc`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /ksa/arc/(id)/center
@@ -692,6 +836,8 @@ an object takes it as ``(id)``.
 
    The reference frame for the positions and directions of the object.
 
+   Inherited from :ref:`Drawable <http-KSA.Drawable>`.
+
 
    :param id: The identifier of the :ref:`Arc <http-KSA.Arc>` object.
 
@@ -700,6 +846,8 @@ an object takes it as ``(id)``.
 .. http:put:: /ksa/arc/(id)/reference-frame
 
    The reference frame for the positions and directions of the object.
+
+   Inherited from :ref:`Drawable <http-KSA.Drawable>`.
 
 
    :param id: The identifier of the :ref:`Arc <http-KSA.Arc>` object.
@@ -713,6 +861,8 @@ an object takes it as ``(id)``.
 
    Whether the object is visible.
 
+   Inherited from :ref:`Drawable <http-KSA.Drawable>`.
+
 
    :param id: The identifier of the :ref:`Arc <http-KSA.Arc>` object.
 
@@ -721,6 +871,8 @@ an object takes it as ``(id)``.
 .. http:put:: /ksa/arc/(id)/visible
 
    Whether the object is visible.
+
+   Inherited from :ref:`Drawable <http-KSA.Drawable>`.
 
 
    :param id: The identifier of the :ref:`Arc <http-KSA.Arc>` object.
@@ -734,6 +886,8 @@ an object takes it as ``(id)``.
 
    The color of the object, as an RGB triple with components from 0 to 1.
 
+   Inherited from :ref:`Drawable <http-KSA.Drawable>`.
+
 
    :param id: The identifier of the :ref:`Arc <http-KSA.Arc>` object.
 
@@ -742,6 +896,8 @@ an object takes it as ``(id)``.
 .. http:put:: /ksa/arc/(id)/color
 
    The color of the object, as an RGB triple with components from 0 to 1.
+
+   Inherited from :ref:`Drawable <http-KSA.Drawable>`.
 
 
    :param id: The identifier of the :ref:`Arc <http-KSA.Arc>` object.
@@ -754,6 +910,8 @@ an object takes it as ``(id)``.
 .. http:post:: /ksa/arc/(id)/remove
 
    Remove the object.
+
+   Inherited from :ref:`Drawable <http-KSA.Drawable>`.
 
 
    :param id: The identifier of the :ref:`Arc <http-KSA.Arc>` object.
@@ -770,8 +928,11 @@ an object takes it as ``(id)``.
 
 The edges of a box. Created using :http:post:`/ksa/drawing/add-box`.
 
-A ``Box`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+| Base class: :ref:`Drawable <http-KSA.Drawable>`
+
+A ``Box`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /ksa/box/(id)/center
@@ -841,6 +1002,8 @@ an object takes it as ``(id)``.
 
    The reference frame for the positions and directions of the object.
 
+   Inherited from :ref:`Drawable <http-KSA.Drawable>`.
+
 
    :param id: The identifier of the :ref:`Box <http-KSA.Box>` object.
 
@@ -849,6 +1012,8 @@ an object takes it as ``(id)``.
 .. http:put:: /ksa/box/(id)/reference-frame
 
    The reference frame for the positions and directions of the object.
+
+   Inherited from :ref:`Drawable <http-KSA.Drawable>`.
 
 
    :param id: The identifier of the :ref:`Box <http-KSA.Box>` object.
@@ -862,6 +1027,8 @@ an object takes it as ``(id)``.
 
    Whether the object is visible.
 
+   Inherited from :ref:`Drawable <http-KSA.Drawable>`.
+
 
    :param id: The identifier of the :ref:`Box <http-KSA.Box>` object.
 
@@ -870,6 +1037,8 @@ an object takes it as ``(id)``.
 .. http:put:: /ksa/box/(id)/visible
 
    Whether the object is visible.
+
+   Inherited from :ref:`Drawable <http-KSA.Drawable>`.
 
 
    :param id: The identifier of the :ref:`Box <http-KSA.Box>` object.
@@ -883,6 +1052,8 @@ an object takes it as ``(id)``.
 
    The color of the object, as an RGB triple with components from 0 to 1.
 
+   Inherited from :ref:`Drawable <http-KSA.Drawable>`.
+
 
    :param id: The identifier of the :ref:`Box <http-KSA.Box>` object.
 
@@ -891,6 +1062,8 @@ an object takes it as ``(id)``.
 .. http:put:: /ksa/box/(id)/color
 
    The color of the object, as an RGB triple with components from 0 to 1.
+
+   Inherited from :ref:`Drawable <http-KSA.Drawable>`.
 
 
    :param id: The identifier of the :ref:`Box <http-KSA.Box>` object.
@@ -903,6 +1076,8 @@ an object takes it as ``(id)``.
 .. http:post:: /ksa/box/(id)/remove
 
    Remove the object.
+
+   Inherited from :ref:`Drawable <http-KSA.Drawable>`.
 
 
    :param id: The identifier of the :ref:`Box <http-KSA.Box>` object.
@@ -919,8 +1094,11 @@ an object takes it as ``(id)``.
 
 A solid sphere. Created using :http:post:`/ksa/drawing/add-sphere`.
 
-A ``Sphere`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+| Base class: :ref:`Drawable <http-KSA.Drawable>`
+
+A ``Sphere`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /ksa/sphere/(id)/center
@@ -969,6 +1147,8 @@ an object takes it as ``(id)``.
 
    The reference frame for the positions and directions of the object.
 
+   Inherited from :ref:`Drawable <http-KSA.Drawable>`.
+
 
    :param id: The identifier of the :ref:`Sphere <http-KSA.Sphere>` object.
 
@@ -977,6 +1157,8 @@ an object takes it as ``(id)``.
 .. http:put:: /ksa/sphere/(id)/reference-frame
 
    The reference frame for the positions and directions of the object.
+
+   Inherited from :ref:`Drawable <http-KSA.Drawable>`.
 
 
    :param id: The identifier of the :ref:`Sphere <http-KSA.Sphere>` object.
@@ -990,6 +1172,8 @@ an object takes it as ``(id)``.
 
    Whether the object is visible.
 
+   Inherited from :ref:`Drawable <http-KSA.Drawable>`.
+
 
    :param id: The identifier of the :ref:`Sphere <http-KSA.Sphere>` object.
 
@@ -998,6 +1182,8 @@ an object takes it as ``(id)``.
 .. http:put:: /ksa/sphere/(id)/visible
 
    Whether the object is visible.
+
+   Inherited from :ref:`Drawable <http-KSA.Drawable>`.
 
 
    :param id: The identifier of the :ref:`Sphere <http-KSA.Sphere>` object.
@@ -1011,6 +1197,8 @@ an object takes it as ``(id)``.
 
    The color of the object, as an RGB triple with components from 0 to 1.
 
+   Inherited from :ref:`Drawable <http-KSA.Drawable>`.
+
 
    :param id: The identifier of the :ref:`Sphere <http-KSA.Sphere>` object.
 
@@ -1019,6 +1207,8 @@ an object takes it as ``(id)``.
 .. http:put:: /ksa/sphere/(id)/color
 
    The color of the object, as an RGB triple with components from 0 to 1.
+
+   Inherited from :ref:`Drawable <http-KSA.Drawable>`.
 
 
    :param id: The identifier of the :ref:`Sphere <http-KSA.Sphere>` object.
@@ -1031,6 +1221,8 @@ an object takes it as ``(id)``.
 .. http:post:: /ksa/sphere/(id)/remove
 
    Remove the object.
+
+   Inherited from :ref:`Drawable <http-KSA.Drawable>`.
 
 
    :param id: The identifier of the :ref:`Sphere <http-KSA.Sphere>` object.
@@ -1052,8 +1244,11 @@ Text drawn over the scene, centered on a position. Created using :http:post:`/ks
    The text is hidden with the game's UI.
 
 
-A ``Text`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+| Base class: :ref:`Drawable <http-KSA.Drawable>`
+
+A ``Text`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /ksa/text/(id)/content
@@ -1123,6 +1318,8 @@ an object takes it as ``(id)``.
 
    The reference frame for the positions and directions of the object.
 
+   Inherited from :ref:`Drawable <http-KSA.Drawable>`.
+
 
    :param id: The identifier of the :ref:`Text <http-KSA.Text>` object.
 
@@ -1131,6 +1328,8 @@ an object takes it as ``(id)``.
 .. http:put:: /ksa/text/(id)/reference-frame
 
    The reference frame for the positions and directions of the object.
+
+   Inherited from :ref:`Drawable <http-KSA.Drawable>`.
 
 
    :param id: The identifier of the :ref:`Text <http-KSA.Text>` object.
@@ -1144,6 +1343,8 @@ an object takes it as ``(id)``.
 
    Whether the object is visible.
 
+   Inherited from :ref:`Drawable <http-KSA.Drawable>`.
+
 
    :param id: The identifier of the :ref:`Text <http-KSA.Text>` object.
 
@@ -1152,6 +1353,8 @@ an object takes it as ``(id)``.
 .. http:put:: /ksa/text/(id)/visible
 
    Whether the object is visible.
+
+   Inherited from :ref:`Drawable <http-KSA.Drawable>`.
 
 
    :param id: The identifier of the :ref:`Text <http-KSA.Text>` object.
@@ -1165,6 +1368,8 @@ an object takes it as ``(id)``.
 
    The color of the object, as an RGB triple with components from 0 to 1.
 
+   Inherited from :ref:`Drawable <http-KSA.Drawable>`.
+
 
    :param id: The identifier of the :ref:`Text <http-KSA.Text>` object.
 
@@ -1173,6 +1378,8 @@ an object takes it as ``(id)``.
 .. http:put:: /ksa/text/(id)/color
 
    The color of the object, as an RGB triple with components from 0 to 1.
+
+   Inherited from :ref:`Drawable <http-KSA.Drawable>`.
 
 
    :param id: The identifier of the :ref:`Text <http-KSA.Text>` object.
@@ -1185,6 +1392,8 @@ an object takes it as ``(id)``.
 .. http:post:: /ksa/text/(id)/remove
 
    Remove the object.
+
+   Inherited from :ref:`Drawable <http-KSA.Drawable>`.
 
 
    :param id: The identifier of the :ref:`Text <http-KSA.Text>` object.

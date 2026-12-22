@@ -20,7 +20,7 @@ Vehicle
 
       The name of the vehicle, which is unique in the system.
 
-      :Game Scenes: All
+   
 
    .. function:: void Destroy()
 
@@ -28,8 +28,8 @@ Vehicle
       the vehicle is gone.
 
 
-      :Game Scenes: All
-
+   
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -39,7 +39,7 @@ Vehicle
 
       Whether the vehicle can be recovered: at rest on the surface of the home planet.
 
-      :Game Scenes: All
+   
 
    .. function:: void Recover()
 
@@ -47,8 +47,8 @@ Vehicle
       Returns once the vehicle is gone.
 
 
-      :Game Scenes: All
-
+   
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -58,7 +58,7 @@ Vehicle
 
       The situation of the vehicle.
 
-      :Game Scenes: All
+   
 
    .. property:: bool OnRails { get; }
 
@@ -66,78 +66,78 @@ Vehicle
       orbit, or held on the surface. True in the freefall, landed, floating and bottomed
       situations.
 
-      :Game Scenes: All
+   
 
    .. property:: bool IsDebris { get; }
 
       Whether the vehicle is debris, such as a spent stage.
 
-      :Game Scenes: All
+   
 
    .. property:: bool HasLaunched { get; }
 
       Whether the vehicle has launched.
 
-      :Game Scenes: All
+   
 
    .. property:: double LaunchTime { get; }
 
       The universal time the vehicle was created, in seconds.
 
-      :Game Scenes: All
+   
 
    .. property:: float Mass { get; }
 
       The total mass of the vehicle, including propellant, in kilograms.
 
-      :Game Scenes: All
+   
 
    .. property:: float DryMass { get; }
 
       The mass of the vehicle's parts, without propellant or supplies, in kilograms.
 
-      :Game Scenes: All
+   
 
    .. property:: float PropellantMass { get; }
 
       The mass of the propellant in the vehicle, in kilograms.
 
-      :Game Scenes: All
+   
 
    .. property:: float Thrust { get; }
 
       The thrust of the engines at their current throttle and the current atmospheric
       pressure, in Newtons.
 
-      :Game Scenes: All
+   
 
    .. property:: float AvailableThrust { get; }
 
       The thrust of the active engines that have propellant, at full throttle and the
       current atmospheric pressure, in Newtons.
 
-      :Game Scenes: All
+   
 
    .. property:: float SpecificImpulse { get; }
 
       The combined specific impulse of the active engines that have propellant, at the
       current atmospheric pressure, in seconds. Zero when no engine is active.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Tuple<double,double,double> MomentOfInertia { get; }
 
       The vehicle's moments of inertia about the axes of :prop:`Vehicle.ReferenceFrame`
       through its center of mass, in :math:`\mathrm{kg \cdot m^{2}}`.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<System.Tuple<double,double,double>> InertiaTensor { get; }
 
       The vehicle's inertia tensor about its center of mass, along the axes of
       :prop:`Vehicle.ReferenceFrame`, in :math:`\mathrm{kg \cdot m^{2}}`, as its three rows.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Tuple<double,double,double> AvailableRCSTorque { get; }
 
@@ -145,8 +145,7 @@ Vehicle
       frame, in :math:`\mathrm{N \cdot m}`. Each is the smaller of the torques in the two
       directions about the axis.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -163,8 +162,7 @@ Vehicle
 
        * **referenceFrame** -- The reference frame of the acceleration.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -180,8 +178,7 @@ Vehicle
 
        * **referenceFrame** -- The reference frame of the angular acceleration.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -192,14 +189,14 @@ Vehicle
       The highest smoothed g-load on the vehicle during the last physics step, as a
       multiple of standard gravity. Zero while the vehicle is :prop:`Vehicle.OnRails`.
 
-      :Game Scenes: All
+   
 
    .. property:: float MaxGLoad { get; }
 
       The g-load the vehicle can take before it breaks up, as a multiple of standard
       gravity. Zero while the vehicle is :prop:`Vehicle.OnRails`.
 
-      :Game Scenes: All
+   
 
    .. property:: float PeakDynamicPressure { get; }
 
@@ -207,26 +204,26 @@ Vehicle
       pascals. In the sea, this is the dynamic pressure of the water. Zero while the
       vehicle is :prop:`Vehicle.OnRails`.
 
-      :Game Scenes: All
+   
 
    .. property:: float MaxDynamicPressure { get; }
 
       The dynamic pressure the vehicle can take before it breaks up, in pascals. Zero
       while the vehicle is :prop:`Vehicle.OnRails`.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<Part> Parts { get; }
 
       The vehicle's parts.
 
-      :Game Scenes: All
+   
 
    .. property:: Part RootPart { get; }
 
       The vehicle's root part, which the other parts are attached to.
 
-      :Game Scenes: All
+   
 
    .. function:: System.Collections.Generic.IList<Part> PartsWithName(string name)
 
@@ -236,56 +233,77 @@ Vehicle
 
        * **name** -- The template id.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<Seat> Seats { get; }
 
       The vehicle's crew seats.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<Kitten> Crew { get; }
 
       The kittens in the vehicle's seats.
 
-      :Game Scenes: All
+   
 
    .. property:: int CrewCapacity { get; }
 
       The number of crew seats in the vehicle.
 
-      :Game Scenes: All
+   
 
    .. property:: bool Controllable { get; }
 
-      Whether the vehicle can be flown. A vehicle needs a control module, and a crewed
-      vehicle with every kitten incapacitated also needs a probe core.
+      Whether the player can fly the vehicle. A vehicle needs a control module, and a
+      crewed vehicle with every kitten incapacitated also needs a probe core.
 
-      :Game Scenes: All
+   
+
+      .. note::
+
+         A probe also needs a signal while the game requires one. A client controls a vehicle
+         without signal until it disconnects. See :prop:`Vehicle.ControlState`.
 
    .. property:: bool HasControlModule { get; }
 
       Whether the vehicle has a control module, such as a capsule or a probe core.
 
-      :Game Scenes: All
+   
 
    .. property:: ControlState ControlState { get; }
 
       Whether the vehicle can be flown, or why not.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
          This is the reason the game gives when the vehicle does not respond to its controls.
 
+   .. property:: ControlAuthority ControlAuthority { get; }
+
+      How much of the vehicle the player controls.
+
+   
+
+      .. note::
+
+         A probe without signal loses control while :prop:`KSA.SignalRequired <KSA.KSA.SignalRequired>` is true,
+         down to :prop:`KSA.SignalLossControl <KSA.KSA.SignalLossControl>`. Clients control a vehicle whatever its
+         authority.
+
+   .. property:: Comms Comms { get; }
+
+      The vehicle's signal to a ground station.
+
+   
+
    .. property:: System.Collections.Generic.IList<CrewEvent> CrewEvents { get; }
 
       The most urgent coming event of each kitten in the vehicle, most urgent first.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -297,174 +315,202 @@ Vehicle
 
       The most urgent of :prop:`Vehicle.CrewEvents`, or ``null`` if there is none.
 
-      :Game Scenes: All
+   
 
    .. property:: LifeSupport LifeSupport { get; }
 
       How long the supplies of the vehicle's worst habitat zone last its crew, or
       ``null`` if the vehicle has no habitats.
 
-      :Game Scenes: All
+   
 
    .. property:: Mission Mission { get; }
 
       The mission planned for the vehicle, or ``null`` if it has none.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<HabitatZone> HabitatZones { get; }
 
       The vehicle's habitat zones.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<Habitat> Habitats { get; }
 
       The vehicle's habitats.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<Engine> Engines { get; }
 
       The vehicle's engines.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<RCS> RCS { get; }
 
       The vehicle's RCS thrusters.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<Decoupler> Decouplers { get; }
 
       The vehicle's decouplers.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<Parachute> Parachutes { get; }
 
       The vehicle's parachutes.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<Tank> Tanks { get; }
 
       The vehicle's propellant tanks.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<Battery> Batteries { get; }
 
       The vehicle's batteries.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<SolarPanel> SolarPanels { get; }
 
       The vehicle's solar panels.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<Generator> Generators { get; }
 
       The vehicle's generators.
 
-      :Game Scenes: All
+   
+
+   .. property:: System.Collections.Generic.IList<Antenna> Antennas { get; }
+
+      The vehicle's antennas.
+
+   
 
    .. property:: System.Collections.Generic.IList<PowerConsumer> PowerConsumers { get; }
 
       The vehicle's power consumers.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<Avionics> Avionics { get; }
 
       The avionics of the vehicle's probe cores.
 
-      :Game Scenes: All
+   
 
    .. property:: float StoredEnergy { get; }
 
       The energy stored in the vehicle's batteries, in joules.
 
-      :Game Scenes: All
+   
 
    .. property:: float EnergyCapacity { get; }
 
       The energy the vehicle's batteries can store, in joules.
 
-      :Game Scenes: All
+   
 
    .. property:: float NetPower { get; }
 
       The power produced by the vehicle's solar panels and generators, less the power its
       parts use, in watts.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<Light> Lights { get; }
 
       The vehicle's lights.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<Deployable> Deployables { get; }
 
       The vehicle's deployable sections.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<MagneticScoop> MagneticScoops { get; }
 
       The vehicle's magnetic scoops.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<FuelLink> FuelLinks { get; }
 
       The vehicle's fuel links.
 
-      :Game Scenes: All
+   
+
+   .. property:: ResourceTransfer ResourceTransfer { get; }
+
+      The transfer of propellant between the vehicle's tanks, or of charge between its
+      batteries.
+
+   
+
+   .. property:: System.Collections.Generic.IList<Destination> Destinations { get; }
+
+      The destinations the vehicle is at, the most specific first.
+
+   
+
+      .. note::
+
+         The game checks a vehicle's destinations every few seconds.
+
+   .. property:: System.Collections.Generic.IList<Destination> Firsts { get; }
+
+      The destinations the vehicle visited first, the latest first.
+
+   
 
    .. property:: System.Collections.Generic.IList<DockingPort> DockingPorts { get; }
 
       The vehicle's docking ports.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<Resource> Resources { get; }
 
       The resources the vehicle holds, one for each substance, totaled over its parts.
 
-      :Game Scenes: All
+   
 
    .. property:: float DeltaV { get; }
 
       The change in velocity of all the vehicle's sequences, in meters per second.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<Sequence> Sequences { get; }
 
       The vehicle's sequences, in activation order.
 
-      :Game Scenes: All
+   
 
    .. property:: Vehicle TargetVehicle { get; set; }
 
       The vehicle targeted by this vehicle, or ``null``. Setting it replaces the
       target, and ``null`` clears it.
 
-      :Game Scenes: All
+   
 
    .. property:: Body TargetBody { get; set; }
 
       The body targeted by this vehicle, or ``null``. Setting it replaces the target,
       and ``null`` clears it.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -476,13 +522,13 @@ Vehicle
       or ``null``. Setting it targets the part and its vehicle, and ``null`` clears
       the target.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<Burn> Burns { get; }
 
       The vehicle's planned burns, in time order.
 
-      :Game Scenes: All
+   
 
    .. function:: Burn AddBurn(double ut, float prograde = 0.0f, float normal = 0.0f, float radial = 0.0f)
 
@@ -496,8 +542,8 @@ Vehicle
        * **radial** -- Change in velocity radially outward, in meters per second.
 
       :returns: The burn.
-      :Game Scenes: All
-
+   
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -509,7 +555,7 @@ Vehicle
 
       The current orbit of the vehicle.
 
-      :Game Scenes: All
+   
 
    .. property:: Flight Flight { get; }
 
@@ -535,7 +581,7 @@ Vehicle
       The x axis points forward, the y axis to the right and the z axis down, relative to
       the vehicle's control point.
 
-      :Game Scenes: All
+   
 
    .. property:: ReferenceFrame SurfaceReferenceFrame { get; }
 
@@ -543,7 +589,7 @@ Vehicle
       the surface below it. The x axis points east, the y axis north and the z axis up.
       The frame rotates with the body.
 
-      :Game Scenes: All
+   
 
    .. property:: ReferenceFrame OrbitalReferenceFrame { get; }
 
@@ -551,7 +597,7 @@ Vehicle
       its orbit. The x axis points prograde, the y axis along the orbit normal and the z
       axis radially outward, perpendicular to the x axis.
 
-      :Game Scenes: All
+   
 
    .. function:: System.Tuple<double,double,double> Position(ReferenceFrame referenceFrame)
 
@@ -561,7 +607,7 @@ Vehicle
 
        * **referenceFrame** -- The reference frame of the position.
 
-      :Game Scenes: All
+   
 
    .. function:: System.Tuple<double,double,double> Velocity(ReferenceFrame referenceFrame)
 
@@ -571,7 +617,7 @@ Vehicle
 
        * **referenceFrame** -- The reference frame of the velocity.
 
-      :Game Scenes: All
+   
 
    .. function:: System.Tuple<double,double,double> Direction(ReferenceFrame referenceFrame)
 
@@ -582,7 +628,7 @@ Vehicle
 
        * **referenceFrame** -- The reference frame of the direction.
 
-      :Game Scenes: All
+   
 
    .. function:: System.Tuple<double,double,double,double> Rotation(ReferenceFrame referenceFrame)
 
@@ -592,7 +638,7 @@ Vehicle
 
        * **referenceFrame** -- The reference frame of the rotation.
 
-      :Game Scenes: All
+   
 
    .. function:: System.Tuple<double,double,double> AngularVelocity(ReferenceFrame referenceFrame)
 
@@ -603,7 +649,7 @@ Vehicle
 
        * **referenceFrame** -- The reference frame of the angular velocity.
 
-      :Game Scenes: All
+   
 
 
 
@@ -705,6 +751,146 @@ Vehicle
       The probe core is rebooting after a radiation upset.
 
 
+   .. enumerator:: NoSignal
+
+      The probe has no signal, and no crew that can fly it. Clients still control it.
+
+
+
+.. enum:: ControlAuthority
+
+   How much of a vehicle the player controls. See :prop:`Vehicle.ControlAuthority`.
+
+
+   .. enumerator:: None
+
+      No control.
+
+
+   .. enumerator:: UploadedBurnsOnly
+
+      Burns planned while the vehicle had a signal fly, and nothing else can be controlled.
+
+
+   .. enumerator:: AttitudeOnly
+
+      Attitude control only.
+
+
+   .. enumerator:: Full
+
+      Full control.
+
+
+
+.. class:: Destination
+
+   A place listed in the game's destination registry, such as a body, a biome or a launch
+   site. Obtained from :prop:`Vehicle.Destinations`, :prop:`Vehicle.Firsts` or
+   :prop:`Kitten.Firsts`.
+
+   .. note::
+
+      The game records each visit to a destination by a vehicle, and the first visit by each
+      kitten.
+
+   .. property:: string Id { get; }
+
+      The identifier of the destination, such as ``Earth.Biome.Ocean``.
+
+   
+
+   .. property:: string Name { get; }
+
+      The name of the destination.
+
+   
+
+   .. property:: Body Body { get; }
+
+      The body the destination is on or around, or ``null`` if the body is not in the
+      current star system.
+
+   
+
+   .. property:: DestinationShape Shape { get; }
+
+      The kind of place the destination is.
+
+   
+
+   .. property:: Destination Parent { get; }
+
+      The destination this one is in, such as the body of a biome, or ``null`` for a
+      body.
+
+   
+
+   .. property:: int VisitCount { get; }
+
+      The number of visits to the destination by any vehicle.
+
+   
+
+   .. property:: double FirstVisitUT { get; }
+
+      The universal time of the first visit to the destination, in seconds. Not a number
+      if no vehicle has visited it.
+
+   
+
+   .. property:: double LastVisitUT { get; }
+
+      The universal time of the latest visit to the destination, in seconds. Not a number
+      if no vehicle has visited it.
+
+   
+
+   .. property:: string FirstVehicle { get; }
+
+      The name of the vehicle that made the first visit, or ``null`` if no vehicle has
+      visited the destination. See :prop:`Vehicle.Name`.
+
+   
+
+   .. property:: System.Collections.Generic.IList<string> FirstCrew { get; }
+
+      The names of the kittens aboard the vehicle on the first visit.
+
+   
+
+
+
+.. enum:: DestinationShape
+
+   The kind of place a destination is. See :prop:`Destination.Shape`.
+
+
+   .. enumerator:: Body
+
+      A whole body.
+
+
+   .. enumerator:: Circle
+
+      A circle on the surface of a body, such as a launch site.
+
+
+   .. enumerator:: Outline
+
+      An area on the surface of a body with a drawn outline.
+
+
+   .. enumerator:: Biome
+
+      A biome of a body.
+
+
+   .. enumerator:: Orbit
+
+      A range of altitudes around a body.
+
+
 
 .. class:: VehicleDesign
 
@@ -719,38 +905,37 @@ Vehicle
 
       The name of the design, as passed to :meth:`KSA.LaunchVehicle <KSA.KSA.LaunchVehicle>`.
 
-      :Game Scenes: All
+   
 
    .. property:: bool IsDefault { get; }
 
       Whether the design is one of the game's default vehicles.
 
-      :Game Scenes: All
+   
 
    .. property:: int PartCount { get; }
 
       The number of parts in the design.
 
-      :Game Scenes: All
+   
 
    .. property:: float Mass { get; }
 
       The total mass of the design, including propellant, in kilograms.
 
-      :Game Scenes: All
+   
 
    .. property:: float DryMass { get; }
 
       The mass of the design without propellant, in kilograms.
 
-      :Game Scenes: All
+   
 
    .. property:: float DeltaV { get; }
 
       The change in velocity of all the design's sequences, in meters per second.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 

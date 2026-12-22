@@ -139,6 +139,12 @@ Parts
 
       :Attribute: Read-only, cannot be set
 
+   .. attribute:: antennas: List
+
+      The part's antennas.
+
+      :Attribute: Read-only, cannot be set
+
    .. attribute:: power_consumers: List
 
       The part's power consumers.
@@ -303,6 +309,8 @@ Parts
 
       :Attribute: Can be read or written
 
+      :Multi-Tick: Setting it may take more than one game update to complete.
+
    .. attribute:: has_propellant: boolean
 
       Whether the engine has propellant to burn.
@@ -395,6 +403,33 @@ Parts
          Some of the grain is left unburned when the motor burns out. Throws an exception
          if the engine is not a solid rocket motor.
 
+   .. attribute:: cycle: KSA.EngineCycle
+
+      How the engine feeds propellant to its combustion chamber.
+
+      :Attribute: Read-only, cannot be set
+
+
+
+.. class:: EngineCycle
+
+   How an engine feeds propellant to its combustion chamber. See :attr:`KSA.Engine.cycle`.
+
+
+   .. data:: not_modeled
+
+      The game does not model the feed, as for a solid rocket motor.
+
+
+   .. data:: pressure_fed
+
+      Tank pressure drives the propellant.
+
+
+   .. data:: gas_generator
+
+      Pumps driven by a turbine, which a gas generator drives.
+
 
 
 .. class:: Gimbal
@@ -473,6 +508,8 @@ Parts
 
       :Attribute: Can be read or written
 
+      :Multi-Tick: Setting it may take more than one game update to complete.
+
 
 
 .. class:: Decoupler
@@ -503,6 +540,8 @@ Parts
       Throws an exception if the decoupler is disabled or :attr:`KSA.Decoupler.decoupled`.
 
       :returns: The vehicles that separated from this one.
+
+      :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -545,10 +584,16 @@ Parts
       Arm the parachute, so that it deploys at :attr:`KSA.Parachute.deploy_altitude`. Returns once
       it is armed. Throws an exception if it is not stowed.
 
+
+      :Multi-Tick: May take more than one game update to complete.
+
    .. method:: cut()
 
       Cut the parachute away. Returns once it is cut. Throws an exception if it cannot
       be cut. See :attr:`KSA.Parachute.can_cut`.
+
+
+      :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -644,6 +689,8 @@ Parts
 
       :returns: The new vehicles.
 
+      :Multi-Tick: May take more than one game update to complete.
+
       .. note::
 
          Docking and undocking replace the vehicles involved. See :class:`KSA.Vehicle`.
@@ -677,6 +724,8 @@ Parts
       Deploy the part. Returns once it has started to move.
 
 
+      :Multi-Tick: May take more than one game update to complete.
+
       .. note::
 
          Throws an exception if the part is broken.
@@ -685,6 +734,8 @@ Parts
 
       Retract the part. Returns once it has started to move.
 
+
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 

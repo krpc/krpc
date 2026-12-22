@@ -1,0 +1,1317 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: ksa
+   :no-index:
+
+Life Support
+============
+
+
+.. go:type:: LifeSupport
+
+   How long the supplies of a vehicle, a habitat zone or a kitten's suit last. Obtained
+   from :go:meth:`~ksa.Vehicle.LifeSupport`, :go:meth:`~ksa.HabitatZone.LifeSupport` or
+   :go:meth:`~ksa.Kitten.LifeSupport`.
+
+   .. note::
+
+      The times count down only while :go:meth:`~ksa.Service.LifeSupportEnabled` is true. Air
+      lasts forever in breathable air outside the vehicle.
+
+   .. go:method:: Kittens(ctx context.Context) (int32, error)
+
+      The number of kittens the supplies are shared between.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``int32``
+   
+
+   .. go:method:: AirMass(ctx context.Context) (float32, error)
+
+      The mass of oxygen in the crew's tanks, in kilograms.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: WaterMass(ctx context.Context) (float32, error)
+
+      The mass of water in the crew's tanks, in kilograms.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: Meals(ctx context.Context) (int32, error)
+
+      The number of meals.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``int32``
+   
+
+   .. go:method:: AirTime(ctx context.Context) (float32, error)
+
+      The time the air lasts, in seconds. Infinite with no crew, or in breathable air.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: ScrubberTime(ctx context.Context) (float32, error)
+
+      The time the carbon dioxide scrubbers last, in seconds. Infinite with no crew.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: WaterTime(ctx context.Context) (float32, error)
+
+      The time the water lasts, in seconds. Infinite with no crew.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: FoodTime(ctx context.Context) (float32, error)
+
+      The time the food lasts, in seconds. Infinite with no crew.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: Time(ctx context.Context) (float32, error)
+
+      The time until the first supply runs out, in seconds. A suit counts its air and
+      scrubber only. Infinite with no crew.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: LimitingSupply(ctx context.Context) (LifeSupportSupply, error)
+
+      The supply that runs out first. Air when every time is infinite, as with no crew.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.LifeSupportSupply`
+   
+
+   .. go:method:: Level(ctx context.Context) (LifeSupportLevel, error)
+
+      How long the supplies last, as the game's life support gauge shows it.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.LifeSupportLevel`
+   
+
+   .. go:method:: TimeToNextLevel(ctx context.Context) (float32, error)
+
+      The time until :go:meth:`~ksa.LifeSupport.Level` next changes, in seconds. Infinite with no crew.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+
+
+.. go:type:: LifeSupportLevel int32
+
+   How long the crew's supplies last. See :go:meth:`~ksa.LifeSupport.Level`.
+
+
+.. go:const:: LifeSupportLevelOk
+
+   More than a day of supplies, or no crew.
+
+
+.. go:const:: LifeSupportLevelLow
+
+   A day of supplies or less.
+
+
+.. go:const:: LifeSupportLevelCritical
+
+   An hour of supplies or less.
+
+
+.. go:const:: LifeSupportLevelOut
+
+   A supply has run out.
+
+
+
+.. go:type:: LifeSupportSupply int32
+
+   A supply the crew needs. See :go:meth:`~ksa.LifeSupport.LimitingSupply`.
+
+
+.. go:const:: LifeSupportSupplyAir
+
+   Oxygen to breathe.
+
+
+.. go:const:: LifeSupportSupplyScrubber
+
+   Lithium hydroxide canisters, which scrub carbon dioxide from the air.
+
+
+.. go:const:: LifeSupportSupplyWater
+
+   Drinking water.
+
+
+.. go:const:: LifeSupportSupplyFood
+
+   Meals.
+
+
+
+.. go:type:: HabitatZone
+
+   The connected habitable parts of a vehicle, which share their crew's supplies.
+   Obtained from :go:meth:`~ksa.Vehicle.HabitatZones` or :go:meth:`~ksa.Habitat.Zone`.
+
+   .. note::
+
+      Parts join a zone through connections the crew can pass, such as an open docking
+      port hatch.
+
+   .. go:method:: Vehicle(ctx context.Context) (Vehicle, error)
+
+      The vehicle the zone is in.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.Vehicle`
+   
+
+   .. go:method:: Parts(ctx context.Context) ([]Part, error)
+
+      The parts in the zone.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Part``
+   
+
+   .. go:method:: Habitats(ctx context.Context) ([]Habitat, error)
+
+      The habitats in the zone.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Habitat``
+   
+
+   .. go:method:: Seats(ctx context.Context) ([]Seat, error)
+
+      The crew seats in the zone.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Seat``
+   
+
+   .. go:method:: Crew(ctx context.Context) ([]Kitten, error)
+
+      The kittens in the zone's seats.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Kitten``
+   
+
+   .. go:method:: LinkedZones(ctx context.Context) ([]HabitatZone, error)
+
+      The zones that join this one when closed docking port hatches between them open.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]HabitatZone``
+   
+
+   .. go:method:: HatchesTo(ctx context.Context, zone HabitatZone) ([]DockingPort, error)
+
+      The closed docking port hatches that join this zone to a linked zone when they
+      open.
+
+      :param zone: A zone in :go:meth:`~ksa.HabitatZone.LinkedZones`.
+      :rtype: ``[]DockingPort``
+   
+
+      .. note::
+
+         Throws an exception if the zone is not linked to this one.
+
+   .. go:method:: HabitableVolume(ctx context.Context) (float32, error)
+
+      The volume the crew can live in, in cubic meters.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: StorageVolume(ctx context.Context) (float32, error)
+
+      The volume for stored supplies, in cubic meters.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: LifeSupport(ctx context.Context) (LifeSupport, error)
+
+      How long the zone's supplies last its crew.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.LifeSupport`
+   
+
+   .. go:method:: MissionSupplies(ctx context.Context) (MissionSupplies, error)
+
+      Whether the zone's supplies last its crew through the vehicle's mission. ``nil``
+      without a feasible mission with time left, or while
+      :go:meth:`~ksa.Service.LifeSupportEnabled` is false.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.MissionSupplies`
+   
+
+   .. go:method:: PlannedKittens(ctx context.Context, leg MissionLeg) (int32, error)
+
+      The number of kittens planned in the zone for a leg of the vehicle's mission. The
+      plan defaults to the kittens seated in the zone.
+
+      :param leg: The leg.
+      :rtype: ``int32``
+   
+
+
+
+.. go:type:: Mission
+
+   The mission planned for a vehicle in the game's mission planner. Obtained from
+   :go:meth:`~ksa.Vehicle.Mission`.
+
+   .. note::
+
+      The game times the legs of the mission from the plan, and checks the supplies of each
+      habitat zone against them. See :go:meth:`~ksa.HabitatZone.MissionSupplies`.
+
+   .. go:method:: Destination(ctx context.Context) (MissionDestination, error)
+                  SetDestination(ctx context.Context, value MissionDestination) error
+
+      Where the mission goes.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~ksa.MissionDestination`
+   
+
+      .. note::
+
+         The destination, :go:meth:`~ksa.Mission.Arrival` and :go:meth:`~ksa.Mission.Trip` are the inputs of the
+         game's quick plan, which writes the mission's steps. Setting one of them rewrites the
+         steps, and clears :go:meth:`~ksa.Mission.Custom` and :go:meth:`~ksa.Mission.Edited`. A plan whose steps
+         were edited can differ from them.
+
+   .. go:method:: Body(ctx context.Context) (Body, error)
+                  SetBody(ctx context.Context, value Body) error
+
+      The body the mission goes to, or ``nil`` if it has no destination. For a low
+      orbit, this is the body the mission starts from.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~ksa.Body`
+   
+
+      .. note::
+
+         Setting a body sets :go:meth:`~ksa.Mission.Destination` to the body, and rewrites the steps.
+
+   .. go:method:: Arrival(ctx context.Context) (MissionArrival, error)
+                  SetArrival(ctx context.Context, value MissionArrival) error
+
+      What the mission does at its destination.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~ksa.MissionArrival`
+   
+
+   .. go:method:: Trip(ctx context.Context) (MissionTrip, error)
+                  SetTrip(ctx context.Context, value MissionTrip) error
+
+      Whether the mission comes back.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~ksa.MissionTrip`
+   
+
+   .. go:method:: Stay(ctx context.Context) (float32, error)
+                  SetStay(ctx context.Context, value float32) error
+
+      The time planned at each destination, in seconds.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+   
+
+      .. note::
+
+         The game rounds a stay before a return up to the next transfer window home. See
+         :go:meth:`~ksa.Mission.StayTime`. A stay step can set its own length.
+
+   .. go:method:: Custom(ctx context.Context) (bool, error)
+                  SetCustom(ctx context.Context, value bool) error
+
+      Whether the mission has a length set by the player, in place of legs timed from
+      its destination. See :go:meth:`~ksa.Mission.CustomLength`.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+   
+
+      .. note::
+
+         Setting it rewrites the steps. A mission made custom keeps its planned length.
+
+   .. go:method:: CustomLength(ctx context.Context) (float32, error)
+                  SetCustomLength(ctx context.Context, value float32) error
+
+      The length of a mission with :go:meth:`~ksa.Mission.Custom` set, in seconds.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+   
+
+   .. go:method:: Feasible(ctx context.Context) (bool, error)
+
+      Whether the game can time the legs of the mission. A mission with no destination,
+      or a flyby with no way back, cannot be timed.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+      .. note::
+
+         The leg times are zero when this is false.
+
+   .. go:method:: OutTime(ctx context.Context) (float32, error)
+
+      The planned time of the way out, in seconds.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: StayTime(ctx context.Context) (float32, error)
+
+      The planned time at the destination, in seconds.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: BackTime(ctx context.Context) (float32, error)
+
+      The planned time of the way back, in seconds. Zero for a one way trip.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: ReturnWait(ctx context.Context) (float32, error)
+
+      The time from arriving at the destination until the next transfer window home, in
+      seconds. Zero when there is no wait.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: TotalTime(ctx context.Context) (float32, error)
+
+      The planned length of the mission, in seconds.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: TimeLeft(ctx context.Context) (float32, error)
+
+      The time left in the mission, in seconds.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+      .. note::
+
+         Each leg is timed as planned, counted from the start of the plan, until the vehicle
+         arrives, leaves or returns home. The real times are used from then on. A plan starts
+         at the vehicle's launch, or where the player last planned it from in flight.
+
+   .. go:method:: ArrivalUT(ctx context.Context) (float64, error)
+
+      The universal time the vehicle arrived at the destination body, in seconds. Not a
+      number until it has.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+      .. note::
+
+         The game records the arrival for a mission to another body: on entering its sphere
+         of influence for a flyby, on capture into orbit for an orbit, and on touchdown for a
+         landing.
+
+   .. go:method:: DepartureUT(ctx context.Context) (float64, error)
+
+      The universal time the vehicle left the destination body, in seconds. Not a number
+      until it has.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: ReturnUT(ctx context.Context) (float64, error)
+
+      The universal time the vehicle landed or splashed down at the end of its trip home,
+      in seconds. Not a number until it has.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+      .. note::
+
+         The game records the return for a return trip to another body. The trip home ends at
+         the body the mission returns to, by default the body it launched from.
+
+   .. go:method:: Steps(ctx context.Context) ([]MissionStep, error)
+
+      The steps of the mission.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]MissionStep``
+   
+
+   .. go:method:: CurrentStep(ctx context.Context) (MissionStep, error)
+
+      The first step the vehicle has not done, or ``nil`` if it has done them all.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.MissionStep`
+   
+
+   .. go:method:: Edited(ctx context.Context) (bool, error)
+
+      Whether the steps were edited since the quick plan wrote them.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: AddDestination(ctx context.Context, body Body, arrival MissionArrival, opts ...MissionAddDestinationOption) (MissionStep, error)
+
+      Add a visit to a body: a transfer to it and the steps of the arrival.
+
+      :param body: The body.
+      :param arrival: What the visit does at the body.
+      :param after: The step to add the visit after, or ``nil`` for before the trip home. Pass it with ``WithAfter``. Defaults to ``nil``.
+      :returns: The last step of the visit.
+      :rtype: :go:type:`~ksa.MissionStep`
+   
+
+   .. go:method:: AddStep(ctx context.Context, kind MissionStepKind, opts ...MissionAddStepOption) (MissionStep, error)
+
+      Add a step at the body the plan is at.
+
+      :param kind: The kind of step.
+      :param after: The step to add it after, or ``nil`` for the end of the plan. Pass it with ``WithAfter``. Defaults to ``nil``.
+      :returns: The new step.
+      :rtype: :go:type:`~ksa.MissionStep`
+   
+
+      .. note::
+
+         Throws an exception if the plan cannot take the kind of step at that place, such as
+         a landing during a flyby. Use :go:meth:`~ksa.Mission.AddDestination` for a transfer to a body.
+
+   .. go:method:: ReturnTo(ctx context.Context) (Body, error)
+                  SetReturnTo(ctx context.Context, value Body) error
+
+      The body the mission returns to, by default the body it launched from.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~ksa.Body`
+   
+
+      .. note::
+
+         Setting it rewrites the trip home. Throws an exception if the body is not in the
+         current star system.
+
+   .. go:method:: StartUT(ctx context.Context) (float64, error)
+
+      The universal time the plan starts, in seconds. This is the vehicle's launch, or the
+      time of :go:meth:`~ksa.Mission.PlanFromHere`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: PlannedFromHere(ctx context.Context) (bool, error)
+
+      Whether the plan starts from where the vehicle was at :go:meth:`~ksa.Mission.StartUT`, rather
+      than from its launch.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: PlanFromHere(ctx context.Context) error
+
+      Start the plan from where the vehicle is now, and rewrite its steps from the quick
+      plan.
+
+   
+
+      .. note::
+
+         Clears :go:meth:`~ksa.Mission.ArrivalUT`, :go:meth:`~ksa.Mission.DepartureUT` and :go:meth:`~ksa.Mission.ReturnUT`.
+         Throws an exception if the vehicle is leaving its body, or is in a suborbital flight.
+
+   .. go:method:: PlanFromLaunch(ctx context.Context) error
+
+      Start the plan from the vehicle's launch, and rewrite its steps from the quick plan.
+
+   
+
+   .. go:method:: CorrectAutomatically(ctx context.Context) (bool, error)
+                  SetCorrectAutomatically(ctx context.Context, value bool) error
+
+      Whether the game corrects the planned burns of the mission as the vehicle flies.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+   
+
+   .. go:method:: DeltaV(ctx context.Context) (float32, error)
+
+      The delta-V the mission needs, with the margin, in :math:`\mathrm{m/s}`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+      .. note::
+
+         Each step is worked out as the game's mission planner does, with the thrust and
+         exhaust speed of the stages in air for launches and landings. Steps done, and steps
+         with planned burns, count as the planner counts them in flight.
+
+   .. go:method:: DeltaVCarried(ctx context.Context) (float32, error)
+
+      The delta-V the vehicle's stages carry for the mission, in :math:`\mathrm{m/s}`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: DeltaVShort(ctx context.Context) (float32, error)
+
+      The delta-V the mission needs beyond what the stages carry, in :math:`\mathrm{m/s}`.
+      Zero when the stages carry enough.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: DeltaVMargin(ctx context.Context) (float32, error)
+
+      The margin added to the delta-V of each step, as a fraction, e.g. 0.1 for ten
+      percent. The game's settings set it.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: StageDeltaV(ctx context.Context) (map[int32]float32, error)
+
+      The delta-V each stage delivers on the mission, in :math:`\mathrm{m/s}`, keyed by the
+      stage's sequence number.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``map[int32]float32``
+   
+
+      .. note::
+
+         A stage that fires in air delivers less than in vacuum. See
+         :go:meth:`~ksa.Mission.StageVacuumDeltaV` and :go:meth:`~ksa.Part.Sequence`.
+
+   .. go:method:: StageVacuumDeltaV(ctx context.Context) (map[int32]float32, error)
+
+      The delta-V of each stage in vacuum, in :math:`\mathrm{m/s}`, keyed by the stage's
+      sequence number.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``map[int32]float32``
+   
+
+   .. go:method:: PlanBurns(ctx context.Context) (MissionBurnPlanStatus, error)
+
+      Plan the burns of the steps ahead, as the game's mission planner does. Completes
+      once the planner has finished, and returns how far it got.
+
+      :rtype: :go:type:`~ksa.MissionBurnPlanStatus`
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         The planner stops at the next landing or aerobrake. The burns it plans are held as a
+         preview, until :go:meth:`~ksa.Mission.CreateBurns` adds them to the vehicle. The game holds one
+         preview for every vehicle, so planning discards the preview of another vehicle, and
+         the mission planner window shares it. Throws an exception if the vehicle is on the
+         ground, has not done its launch step, or has no steps ahead.
+
+   .. go:method:: PlannedBurnCount(ctx context.Context) (int32, error)
+
+      The number of burns in the preview of :go:meth:`~ksa.Mission.PlanBurns`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``int32``
+   
+
+      .. note::
+
+         Zero while the burns are being planned, and when the vehicle has no preview.
+
+   .. go:method:: CreateBurns(ctx context.Context) error
+
+      Add the burns of the preview of :go:meth:`~ksa.Mission.PlanBurns` to the vehicle, in place of
+      the burns created for the mission before. Completes once the vehicle has them.
+
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         Throws an exception if the vehicle has no preview with burns, or if the vehicle's
+         path has changed or a burn time has passed since the burns were planned. See
+         :go:meth:`~ksa.Burn.MissionStep`.
+
+   .. go:method:: DiscardBurns(ctx context.Context) error
+
+      Discard the preview of :go:meth:`~ksa.Mission.PlanBurns`, and stop the planner if it is running.
+
+   
+
+   .. go:method:: RemoveBurns(ctx context.Context) error
+
+      Remove the vehicle's burns created for the mission, and stop the game correcting
+      them. Completes once the vehicle no longer has them.
+
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+
+
+.. go:type:: MissionDestination int32
+
+   Where a mission goes. See :go:meth:`~ksa.Mission.Destination`.
+
+
+.. go:const:: MissionDestinationNone
+
+   No destination.
+
+
+.. go:const:: MissionDestinationLowOrbit
+
+   A low orbit around the body the mission starts from.
+
+
+.. go:const:: MissionDestinationBody
+
+   Another body, given by :go:meth:`~ksa.Mission.Body`.
+
+
+
+.. go:type:: MissionArrival int32
+
+   What a mission does at its destination. See :go:meth:`~ksa.Mission.Arrival`.
+
+
+.. go:const:: MissionArrivalFlyby
+
+   Flies past it.
+
+
+.. go:const:: MissionArrivalOrbit
+
+   Orbits it.
+
+
+.. go:const:: MissionArrivalLand
+
+   Lands on it.
+
+
+
+.. go:type:: MissionTrip int32
+
+   Whether a mission comes back. See :go:meth:`~ksa.Mission.Trip`.
+
+
+.. go:const:: MissionTripReturn
+
+   Goes and comes back.
+
+
+.. go:const:: MissionTripOneWay
+
+   Goes and stays.
+
+
+
+.. go:type:: MissionStep
+
+   A step of a mission, such as a transfer, a capture or a stay. Obtained from
+   :go:meth:`~ksa.Mission.Steps`.
+
+   .. note::
+
+      A step is identified by its place in the plan. Adding or removing a step before it
+      moves it to another step.
+
+   .. go:method:: Index(ctx context.Context) (int32, error)
+
+      The place of the step in the plan, counting from zero.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``int32``
+   
+
+   .. go:method:: Kind(ctx context.Context) (MissionStepKind, error)
+
+      The kind of step.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.MissionStepKind`
+   
+
+   .. go:method:: Body(ctx context.Context) (Body, error)
+
+      The body of the step, or ``nil`` if the body is not in the current star system.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.Body`
+   
+
+   .. go:method:: StayLength(ctx context.Context) (float32, error)
+                  SetStayLength(ctx context.Context, value float32) error
+
+      The length of a stay step, in seconds. Throws an exception if the step is not a stay.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+   
+
+      .. note::
+
+         A stay is :go:meth:`~ksa.Mission.Stay` long until a length is set. See
+         :go:meth:`~ksa.MissionStep.ResetStayLength`.
+
+   .. go:method:: ResetStayLength(ctx context.Context) error
+
+      Set the length of a stay step back to :go:meth:`~ksa.Mission.Stay`.
+
+   
+
+   .. go:method:: ArrivalAltitude(ctx context.Context) (float64, error)
+                  SetArrivalAltitude(ctx context.Context, value float64) error
+
+      The altitude the step arrives at, in meters above the body's mean radius. For an
+      aerobrake, the altitude the vehicle dips to.
+
+      :Property: Can be read or written
+      :rtype: ``float64``
+   
+
+      .. note::
+
+         Until set, the game picks a low orbit, or for an aerobrake a depth into the
+         atmosphere. See :go:meth:`~ksa.MissionStep.ResetArrivalAltitude`.
+
+   .. go:method:: ResetArrivalAltitude(ctx context.Context) error
+
+      Set the arrival altitude of the step back to the game's choice.
+
+   
+
+   .. go:method:: Aerobrake(ctx context.Context) (bool, error)
+                  SetAerobrake(ctx context.Context, value bool) error
+
+      Whether the step slows the vehicle in the body's atmosphere.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+   
+
+      .. note::
+
+         Setting it throws an exception if the body has no atmosphere, or the step is a
+         flyby.
+
+   .. go:method:: Time(ctx context.Context) (float32, error)
+
+      The planned time of the step, in seconds.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: Wait(ctx context.Context) (float32, error)
+
+      The time the step waits for a transfer window home, in seconds.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: Leg(ctx context.Context) (MissionLeg, error)
+
+      The leg of the mission the step is in.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.MissionLeg`
+   
+
+   .. go:method:: Done(ctx context.Context) (bool, error)
+
+      Whether the vehicle has done the step.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: DoneUT(ctx context.Context) (float64, error)
+
+      The universal time the vehicle did the step, in seconds. Not a number until it has.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: DeltaV(ctx context.Context) (float32, error)
+                  SetDeltaV(ctx context.Context, value float32) error
+
+      The delta-V the step needs, in :math:`\mathrm{m/s}`. Not a number if a body of the
+      plan, up to this step, is not in the current star system.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+   
+
+      .. note::
+
+         Setting it fixes the step's delta-V in place of the game's figure. See
+         :go:meth:`~ksa.MissionStep.ResetDeltaV`. Throws an exception if the value is negative.
+
+   .. go:method:: ResetDeltaV(ctx context.Context) error
+
+      Set the delta-V of the step back to the game's figure.
+
+   
+
+   .. go:method:: DeltaVStatus(ctx context.Context) (MissionDeltaVStatus, error)
+
+      How the delta-V of the step was found.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.MissionDeltaVStatus`
+   
+
+   .. go:method:: DeltaVWithMargin(ctx context.Context) (float32, error)
+
+      The delta-V of the step with the margin, in :math:`\mathrm{m/s}`. See
+      :go:meth:`~ksa.Mission.DeltaVMargin`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: DeltaVShort(ctx context.Context) (float32, error)
+
+      The delta-V of the step beyond what the stages have left, in :math:`\mathrm{m/s}`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: TWR(ctx context.Context) (float32, error)
+
+      The thrust to weight ratio of the stage that flies a launch or a powered landing.
+      Zero if the vehicle has no engines for it, and not a number for other steps.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: Remove(ctx context.Context) error
+
+      Remove the step from the plan. Removing a transfer removes the steps of its visit.
+
+   
+
+
+
+.. go:type:: MissionStepKind int32
+
+   The kind of a step of a mission. See :go:meth:`~ksa.MissionStep.Kind`.
+
+
+.. go:const:: MissionStepKindLaunch
+
+   Launch into low orbit.
+
+
+.. go:const:: MissionStepKindTransfer
+
+   Transfer to another body.
+
+
+.. go:const:: MissionStepKindCapture
+
+   Capture into orbit on arrival.
+
+
+.. go:const:: MissionStepKindLand
+
+   Land on the body.
+
+
+.. go:const:: MissionStepKindStay
+
+   Stay at the body.
+
+
+.. go:const:: MissionStepKindFlyby
+
+   Fly past the body.
+
+
+.. go:const:: MissionStepKindCustom
+
+   A mission with a length set by the player. See :go:meth:`~ksa.Mission.Custom`.
+
+
+
+.. go:type:: MissionDeltaVStatus int32
+
+   How the delta-V of a mission step was found. See :go:meth:`~ksa.MissionStep.DeltaVStatus`.
+
+
+.. go:const:: MissionDeltaVStatusWorked
+
+   Worked out from the orbits of the step.
+
+
+.. go:const:: MissionDeltaVStatusTyped
+
+   Set for the step. See :go:meth:`~ksa.MissionStep.DeltaV`.
+
+
+.. go:const:: MissionDeltaVStatusNoBurn
+
+   The step needs no burn.
+
+
+.. go:const:: MissionDeltaVStatusAerobraked
+
+   The step slows in the atmosphere.
+
+
+.. go:const:: MissionDeltaVStatusNoEngines
+
+   The vehicle has no engines to fly the step.
+
+
+.. go:const:: MissionDeltaVStatusInterstellar
+
+   The step goes to another star system.
+
+
+.. go:const:: MissionDeltaVStatusUnknownBody
+
+   The body of the step is not in the current star system.
+
+
+.. go:const:: MissionDeltaVStatusDone
+
+   The vehicle has done the step.
+
+
+.. go:const:: MissionDeltaVStatusFromBurns
+
+   The sum of the burns planned for the step.
+
+
+.. go:const:: MissionDeltaVStatusUnderWay
+
+   The vehicle is flying the step.
+
+
+
+.. go:type:: MissionBurnPlanStatus int32
+
+   The outcome of planning the burns of a mission. See :go:meth:`~ksa.Mission.PlanBurns`.
+
+
+.. go:const:: MissionBurnPlanStatusComplete
+
+   Burns are planned for every step.
+
+
+.. go:const:: MissionBurnPlanStatusStoppedAtLand
+
+   Planning stopped at a landing, which the planner leaves to the pilot.
+
+
+.. go:const:: MissionBurnPlanStatusLandingMissesDestination
+
+   The path lands short of the destination.
+
+
+.. go:const:: MissionBurnPlanStatusStoppedAtAerobrake
+
+   Planning stopped at an aerobrake, which changes the orbit in a way the planner cannot predict.
+
+
+.. go:const:: MissionBurnPlanStatusStepNotPlannable
+
+   A step cannot be planned.
+
+
+.. go:const:: MissionBurnPlanStatusNoUsableTransfer
+
+   No transfer to the next body was found.
+
+
+.. go:const:: MissionBurnPlanStatusCorrectionFailed
+
+   A correction burn could not be planned.
+
+
+.. go:const:: MissionBurnPlanStatusMissesTarget
+
+   The path misses the target body.
+
+
+.. go:const:: MissionBurnPlanStatusNoPathOnward
+
+   No path leads on from a step.
+
+
+.. go:const:: MissionBurnPlanStatusCanceled
+
+   The planning was canceled.
+
+
+.. go:const:: MissionBurnPlanStatusFailed
+
+   The planner failed.
+
+
+.. go:const:: MissionBurnPlanStatusUnderWayMisses
+
+   The step under way misses its target.
+
+
+
+.. go:type:: MissionLeg int32
+
+   A leg of a mission. See :go:meth:`~ksa.HabitatZone.PlannedKittens`.
+
+
+.. go:const:: MissionLegOut
+
+   The way out.
+
+
+.. go:const:: MissionLegStay
+
+   The stay at the destination.
+
+
+.. go:const:: MissionLegBack
+
+   The way back.
+
+
+
+.. go:type:: MissionSupplies
+
+   Whether the supplies of a habitat zone last its crew through the vehicle's mission, as
+   the life support window shows it. Obtained from :go:meth:`~ksa.HabitatZone.MissionSupplies`.
+
+   .. note::
+
+      The check takes the legs left in the mission, as :go:meth:`~ksa.Mission.TimeLeft` counts
+      them, and the kittens planned for each leg. The times are from now.
+
+   .. go:method:: Verdict(ctx context.Context) (MissionSupplyVerdict, error)
+
+      Whether the supplies last the mission.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.MissionSupplyVerdict`
+   
+
+   .. go:method:: ShortBy(ctx context.Context) (float32, error)
+
+      The time by which the first supply to run out falls short of the end of the
+      mission, in seconds. Zero when the supplies last.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: FirstSupply(ctx context.Context) (LifeSupportSupply, error)
+
+      The supply that runs out first.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.LifeSupportSupply`
+   
+
+   .. go:method:: TimeLeft(ctx context.Context, supply LifeSupportSupply) (float32, error)
+
+      The time until a supply runs out with the crew planned for each leg, in seconds.
+      Infinite if it lasts the mission.
+
+      :param supply: The supply.
+      :rtype: ``float32``
+   
+
+      .. note::
+
+         Air lasts while the vehicle is in breathable air.
+
+   .. go:method:: End(ctx context.Context) (float32, error)
+
+      The time until the zone has no crew left in the mission, in seconds.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+
+
+.. go:type:: MissionSupplyVerdict int32
+
+   Whether a habitat zone has the supplies for a mission. See :go:meth:`~ksa.MissionSupplies.Verdict`.
+
+
+.. go:const:: MissionSupplyVerdictUnused
+
+   The zone has no crew during the mission.
+
+
+.. go:const:: MissionSupplyVerdictEnough
+
+   The supplies last the mission.
+
+
+.. go:const:: MissionSupplyVerdictShort
+
+   A supply runs out before the end of the mission.
+
+
+
+.. go:type:: Habitat
+
+   A habitable or storage space in a part, which holds meals and carbon dioxide scrubber
+   canisters. Obtained from :go:meth:`~ksa.Part.Habitats`.
+
+   .. go:method:: Part(ctx context.Context) (Part, error)
+
+      The part the habitat is in.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.Part`
+   
+
+   .. go:method:: Zone(ctx context.Context) (HabitatZone, error)
+
+      The habitat zone the habitat is in.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.HabitatZone`
+   
+
+   .. go:method:: HabitableVolume(ctx context.Context) (float32, error)
+
+      The volume the crew can live in, in cubic meters.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: StorageVolume(ctx context.Context) (float32, error)
+
+      The volume for stored supplies, in cubic meters.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: Meals(ctx context.Context) (int32, error)
+
+      The number of meals in the habitat.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``int32``
+   
+
+   .. go:method:: Canisters(ctx context.Context) (int32, error)
+
+      The number of carbon dioxide scrubber canisters in the habitat.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``int32``
+   
+
+   .. go:method:: MealCapacity(ctx context.Context) (int32, error)
+
+      The number of meals the habitat holds when full.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``int32``
+   
+
+   .. go:method:: CanisterCapacity(ctx context.Context) (int32, error)
+
+      The number of carbon dioxide scrubber canisters the habitat holds when full.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``int32``
+   
+
+   .. go:method:: Transfer(ctx context.Context, to Habitat, opts ...HabitatTransferOption) error
+
+      Moves meals and canisters to another habitat in the same zone. Moves fewer when
+      this habitat holds fewer, or the other has less room.
+
+      :param to: The habitat to move the supplies to.
+      :param meals: The number of meals to move. Pass it with ``WithMeals``. Defaults to ``0``.
+      :param canisters: The number of canisters to move. Pass it with ``WithCanisters``. Defaults to ``0``.
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         A kitten in the zone moves the supplies. Throws an exception if life support is
+         disabled, the habitats are in different zones, or the zone has no crew able to
+         move them.

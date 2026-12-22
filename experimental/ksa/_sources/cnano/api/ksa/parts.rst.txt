@@ -19,13 +19,13 @@ Parts
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_KSA_Part_Name(krpc_connection_t connection, char * * returnValue, krpc_KSA_Part_t instance)
+   .. function:: krpc_error_t krpc_KSA_Part_Name(krpc_connection_t connection, krpc_string_t * returnValue, krpc_KSA_Part_t instance)
 
       The id of the part's template.
 
    
 
-   .. function:: krpc_error_t krpc_KSA_Part_Title(krpc_connection_t connection, char * * returnValue, krpc_KSA_Part_t instance)
+   .. function:: krpc_error_t krpc_KSA_Part_Title(krpc_connection_t connection, krpc_string_t * returnValue, krpc_KSA_Part_t instance)
 
       The name of the part, as shown in the game.
 
@@ -141,6 +141,12 @@ Parts
    .. function:: krpc_error_t krpc_KSA_Part_Generators(krpc_connection_t connection, krpc_list_object_t * returnValue, krpc_KSA_Part_t instance)
 
       The part's generators.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_Part_Antennas(krpc_connection_t connection, krpc_list_object_t * returnValue, krpc_KSA_Part_t instance)
+
+      The part's antennas.
 
    
 
@@ -329,6 +335,7 @@ Parts
       once the change has applied.
 
    
+      :Multi-Tick: Setting it may take more than one game update to complete.
 
    .. function:: krpc_error_t krpc_KSA_Engine_HasPropellant(krpc_connection_t connection, bool * returnValue, krpc_KSA_Engine_t instance)
 
@@ -430,6 +437,38 @@ Parts
          Some of the grain is left unburned when the motor burns out. Throws an exception
          if the engine is not a solid rocket motor.
 
+   .. function:: krpc_error_t krpc_KSA_Engine_Cycle(krpc_connection_t connection, krpc_KSA_EngineCycle_t * returnValue, krpc_KSA_Engine_t instance)
+
+      How the engine feeds propellant to its combustion chamber.
+
+   
+
+
+
+.. type:: krpc_KSA_EngineCycle_t
+
+   How an engine feeds propellant to its combustion chamber. See :func:`krpc_KSA_Engine_Cycle`.
+
+   .. macro:: KRPC_ENUMERATION_KSA_ENGINECYCLE
+
+      The service and enumeration ids of the enumeration, for
+      :func:`krpc_KRPC_Type_EnumerationTypeById` and :func:`krpc_KRPC_Expression_ConstantEnumById`.
+
+
+   .. macro:: KRPC_KSA_ENGINECYCLE_NOTMODELED
+
+      The game does not model the feed, as for a solid rocket motor.
+
+
+   .. macro:: KRPC_KSA_ENGINECYCLE_PRESSUREFED
+
+      Tank pressure drives the propellant.
+
+
+   .. macro:: KRPC_KSA_ENGINECYCLE_GASGENERATOR
+
+      Pumps driven by a turbine, which a gas generator drives.
+
 
 
 .. type:: krpc_KSA_Gimbal_t
@@ -520,6 +559,7 @@ Parts
       Whether the thrusters are active. Setting it returns once the change has applied.
 
    
+      :Multi-Tick: Setting it may take more than one game update to complete.
 
 
 
@@ -557,6 +597,7 @@ Parts
 
       :returns: The vehicles that separated from this one.
    
+      :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -605,6 +646,7 @@ Parts
 
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. function:: krpc_error_t krpc_KSA_Parachute_Cut(krpc_connection_t connection, krpc_KSA_Parachute_t instance)
 
@@ -613,6 +655,7 @@ Parts
 
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -719,6 +762,7 @@ Parts
 
       :returns: The new vehicles.
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -758,6 +802,7 @@ Parts
 
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -769,6 +814,7 @@ Parts
 
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -834,7 +880,7 @@ Parts
 
    
 
-   .. function:: krpc_error_t krpc_KSA_MagneticScoop_Substance(krpc_connection_t connection, char * * returnValue, krpc_KSA_MagneticScoop_t instance)
+   .. function:: krpc_error_t krpc_KSA_MagneticScoop_Substance(krpc_connection_t connection, krpc_string_t * returnValue, krpc_KSA_MagneticScoop_t instance)
 
       The name of the substance the scoop collects. See :func:`krpc_KSA_Resource_Name`.
 

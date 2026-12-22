@@ -1,0 +1,690 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: ksa
+   :no-index:
+
+Crew
+====
+
+
+.. go:type:: Kitten
+
+   A kitten in the agency's roster. Obtained from :go:meth:`~ksa.Service.Kittens`,
+   :go:meth:`~ksa.Vehicle.Crew` or :go:meth:`~ksa.Seat.Kitten`.
+
+   .. go:method:: Name(ctx context.Context) (string, error)
+
+      The kitten's name, which is unique in the roster.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``string``
+   
+
+   .. go:method:: RosterIndex(ctx context.Context) (int32, error)
+
+      The kitten's position in the agency's roster, from 0. See :go:meth:`~ksa.Service.Kittens`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``int32``
+   
+
+   .. go:method:: Vehicle(ctx context.Context) (Vehicle, error)
+
+      The vehicle the kitten is in, or ``nil`` if it is not in a seat.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.Vehicle`
+   
+
+   .. go:method:: Seat(ctx context.Context) (Seat, error)
+
+      The seat the kitten is in, or ``nil`` if it is not in a seat.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.Seat`
+   
+
+   .. go:method:: KilledInAction(ctx context.Context) (bool, error)
+
+      Whether the kitten has been killed in action.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: CauseOfDeath(ctx context.Context) (*DeathCause, error)
+
+      What killed the kitten, or ``nil`` if it is alive.
+
+      :Property: Read-only, cannot be set
+      :rtype: pointer to :go:type:`~ksa.DeathCause`, nil for null
+   
+
+   .. go:method:: MissionCount(ctx context.Context) (int32, error)
+
+      The number of missions the kitten has flown, including the current one.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``int32``
+   
+
+   .. go:method:: MissionTime(ctx context.Context) (float32, error)
+
+      The time the kitten has spent on missions, including the current one, in seconds.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: DistanceTraveled(ctx context.Context) (float32, error)
+
+      The distance the kitten has traveled on missions, in meters.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: FastestSpeed(ctx context.Context) (float32, error)
+
+      The kitten's highest speed on a mission, in meters per second.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: AcuteDose(ctx context.Context) (float32, error)
+
+      The kitten's acute radiation dose, in sieverts. It heals over time, and causes
+      radiation sickness from 1 sievert and death from 4 sieverts.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: LifetimeDose(ctx context.Context) (float32, error)
+
+      The kitten's lifetime radiation dose, in sieverts. The kitten retires after a
+      mission that takes it past 0.6 sieverts.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: DoseRate(ctx context.Context) (float32, error)
+
+      The radiation dose rate the kitten receives, in sieverts per second. The vehicle's
+      shielding reduces it in a seat, and on EVA the kitten is unshielded. Zero when the
+      kitten is not on a mission.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: RadiationSickness(ctx context.Context) (bool, error)
+
+      Whether the kitten has radiation sickness, which keeps it from flying.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: TimeToRadiationSickness(ctx context.Context) (float32, error)
+
+      The time until the kitten gets radiation sickness at its current dose rate, in
+      seconds. Infinite if it never does, or the kitten already has it.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+      .. note::
+
+         The game forecasts it for a kitten on a mission while
+         :go:meth:`~ksa.Service.RadiationEnabled` is true.
+
+   .. go:method:: TimeToLethalDose(ctx context.Context) (float32, error)
+
+      The time until the kitten takes a lethal radiation dose at its current dose rate, in
+      seconds. Infinite if it never does.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+      .. note::
+
+         The game forecasts it for a kitten on a mission while
+         :go:meth:`~ksa.Service.RadiationEnabled` is true, and only within a day of radiation
+         sickness.
+
+   .. go:method:: TimeUntilFitToFly(ctx context.Context) (float32, error)
+
+      The time until the kitten has recovered from radiation sickness and can fly, resting
+      at home, in seconds. Zero if the kitten does not have radiation sickness.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: RecoveryTime(ctx context.Context) (float32, error)
+
+      The time until the kitten's acute radiation dose has healed below 1 millisievert,
+      resting at home, in seconds.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: Retired(ctx context.Context) (bool, error)
+
+      Whether the kitten has retired, having reached its lifetime radiation dose limit.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: WorstCondition(ctx context.Context) (KittenCondition, error)
+
+      The kitten's worst condition across its supplies.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.KittenCondition`
+   
+
+   .. go:method:: Condition(ctx context.Context, supply LifeSupportSupply) (KittenCondition, error)
+
+      The effect on the kitten of going without a supply.
+
+      :param supply: The supply.
+      :rtype: :go:type:`~ksa.KittenCondition`
+   
+
+   .. go:method:: TimeWithout(ctx context.Context, supply LifeSupportSupply) (float32, error)
+
+      The time the kitten has gone without a supply, in seconds. It counts down again
+      once the supply returns.
+
+      :param supply: The supply.
+      :rtype: ``float32``
+   
+
+   .. go:method:: TimeToNextCondition(ctx context.Context, supply LifeSupportSupply) (float32, error)
+
+      The further time the kitten can go without a supply before its condition from the
+      supply worsens, in seconds. Infinite once the kitten is dead.
+
+      :param supply: The supply.
+      :rtype: ``float32``
+   
+
+   .. go:method:: Incapacitated(ctx context.Context) (bool, error)
+
+      Whether the kitten is incapacitated by going without a supply. An incapacitated
+      kitten cannot fly the vehicle or move supplies.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: OnEva(ctx context.Context) (bool, error)
+
+      Whether the kitten is on EVA.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: GoOnEva(ctx context.Context) error
+
+      Leave the kitten's vehicle through its EVA hatch, and return once the kitten is on
+      EVA. The kitten becomes the controlled kitten, see :go:meth:`~ksa.Service.ActiveKitten`.
+
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         Throws an exception if the kitten is not in a seat, or the vehicle has no EVA hatch.
+
+   .. go:method:: CanGoOnEva(ctx context.Context) (bool, error)
+
+      Whether the kitten can go on EVA. See :go:meth:`~ksa.Kitten.GoOnEva`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: Board(ctx context.Context) (Vehicle, error)
+
+      Board the nearest vehicle with a free seat, and return once the kitten is in the
+      seat. The vehicle becomes the controlled vehicle.
+
+      :returns: The vehicle the kitten boarded.
+      :rtype: :go:type:`~ksa.Vehicle`
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         Throws an exception if the kitten is not on EVA, or no EVA hatch with a free seat is
+         within one meter.
+
+   .. go:method:: CanBoard(ctx context.Context) (bool, error)
+
+      Whether the kitten is on EVA and an EVA hatch with a free seat is in range. See
+      :go:meth:`~ksa.Kitten.Board`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: LocomotionMode(ctx context.Context) (LocomotionMode, error)
+
+      How the kitten on EVA is moving. Throws an exception if the kitten is not on EVA.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.LocomotionMode`
+   
+
+   .. go:method:: Position(ctx context.Context, referenceFrame ReferenceFrame) ([3]float64, error)
+
+      The position of the kitten, in meters. For a kitten in a seat, the position of the
+      seat's part. Throws an exception if the kitten is neither in a seat nor on EVA.
+
+      :param referenceFrame: The reference frame of the position.
+      :rtype: ``[3]float64``
+   
+
+   .. go:method:: Velocity(ctx context.Context, referenceFrame ReferenceFrame) ([3]float64, error)
+
+      The velocity of the kitten, in meters per second. For a kitten in a seat, the
+      velocity of the seat's part. Throws an exception if the kitten is neither in a seat
+      nor on EVA.
+
+      :param referenceFrame: The reference frame of the velocity.
+      :rtype: ``[3]float64``
+   
+
+   .. go:method:: LifeSupport(ctx context.Context) (LifeSupport, error)
+
+      How long the supplies in the kitten's suit last, or ``nil`` if the kitten is
+      not on EVA.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.LifeSupport`
+   
+
+      .. note::
+
+         The suit is filled from the kitten's habitat zone when it goes on EVA, and what is
+         left returns to the zone when it boards.
+
+   .. go:method:: CarriedMeals(ctx context.Context) (int32, error)
+
+      The number of meals the kitten on EVA carries. Throws an exception if the kitten is
+      not on EVA.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``int32``
+   
+
+   .. go:method:: CarriedCanisters(ctx context.Context) (int32, error)
+
+      The number of carbon dioxide scrubber canisters the kitten on EVA carries. Throws an
+      exception if the kitten is not on EVA.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``int32``
+   
+
+   .. go:method:: CanCarry(ctx context.Context, habitat Habitat) (bool, error)
+
+      Whether the kitten can take supplies from or stow them in a habitat. See
+      :go:meth:`~ksa.Kitten.Take` and :go:meth:`~ksa.Kitten.Stow`.
+
+      :param habitat: The habitat.
+      :rtype: ``bool``
+   
+
+   .. go:method:: Take(ctx context.Context, habitat Habitat, opts ...KittenTakeOption) error
+
+      Take meals and canisters from a habitat within reach, and return once the kitten
+      carries them. Takes fewer when the habitat holds fewer, or the kitten cannot carry
+      more.
+
+      :param habitat: The habitat, which must store supplies.
+      :param meals: The number of meals to take. Pass it with ``WithMeals``. Defaults to ``0``.
+      :param canisters: The number of canisters to take. Pass it with ``WithCanisters``. Defaults to ``0``.
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         Throws an exception if the kitten is not on EVA or is unwell, life support is
+         disabled, or the habitat stores no supplies or is out of reach. See
+         :go:meth:`~ksa.Kitten.CanCarry`.
+
+   .. go:method:: Stow(ctx context.Context, habitat Habitat, opts ...KittenStowOption) error
+
+      Stow the meals and canisters the kitten carries in a habitat within reach, and
+      return once they are stowed. Stows fewer when the kitten carries fewer, or the
+      habitat has less room.
+
+      :param habitat: The habitat, which must store supplies.
+      :param meals: The number of meals to stow. Pass it with ``WithMeals``. Defaults to ``0``.
+      :param canisters: The number of canisters to stow. Pass it with ``WithCanisters``. Defaults to ``0``.
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         Throws an exception if the kitten is not on EVA or is unwell, life support is
+         disabled, or the habitat stores no supplies or is out of reach. See
+         :go:meth:`~ksa.Kitten.CanCarry`.
+
+   .. go:method:: Firsts(ctx context.Context) ([]Destination, error)
+
+      The destinations the kitten has visited.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Destination``
+   
+
+   .. go:method:: FirstVisitUT(ctx context.Context, destination Destination) (float64, error)
+
+      The universal time the kitten first visited a destination, in seconds. Not a number
+      if it has not visited it.
+
+      :param destination: The destination.
+      :rtype: ``float64``
+   
+
+
+
+.. go:type:: LocomotionMode int32
+
+   How a kitten on EVA is moving. See :go:meth:`~ksa.Kitten.LocomotionMode`.
+
+
+.. go:const:: LocomotionModeMMU
+
+   Flying with the maneuvering unit, away from any surface.
+
+
+.. go:const:: LocomotionModeGrounded
+
+   Standing or walking on a surface.
+
+
+.. go:const:: LocomotionModeAirborne
+
+   In the air above a surface, such as during a jump.
+
+
+.. go:const:: LocomotionModeTumbling
+
+   Tumbling after a fall or an impact.
+
+
+.. go:const:: LocomotionModeRighting
+
+   Getting back up after tumbling.
+
+
+.. go:const:: LocomotionModeLadder
+
+   Holding a ladder or grab rail.
+
+
+.. go:const:: LocomotionModeSwimming
+
+   Swimming in an ocean.
+
+
+
+.. go:type:: KittenCondition int32
+
+   The effect on a kitten of going without a supply. See :go:meth:`~ksa.Kitten.Condition`.
+
+
+.. go:const:: KittenConditionHealthy
+
+   Unaffected.
+
+
+.. go:const:: KittenConditionWarning
+
+   Going without, with no effect yet.
+
+
+.. go:const:: KittenConditionDegraded
+
+   Weakened, and unable to go on EVA.
+
+
+.. go:const:: KittenConditionIncapacitated
+
+   Unable to fly the vehicle or move supplies.
+
+
+.. go:const:: KittenConditionDead
+
+   Dead.
+
+
+
+.. go:type:: DeathCause int32
+
+   What killed a kitten. See :go:meth:`~ksa.Kitten.CauseOfDeath`.
+
+
+.. go:const:: DeathCauseUnknown
+
+   Not recorded.
+
+
+.. go:const:: DeathCauseNoOxygen
+
+   Lack of oxygen.
+
+
+.. go:const:: DeathCauseNoScrubber
+
+   Carbon dioxide, with no scrubber canisters left.
+
+
+.. go:const:: DeathCauseNoWater
+
+   Lack of water.
+
+
+.. go:const:: DeathCauseNoFood
+
+   Lack of food.
+
+
+.. go:const:: DeathCauseRadiation
+
+   A lethal radiation dose.
+
+
+.. go:const:: DeathCauseGroundImpact
+
+   Hitting the ground.
+
+
+.. go:const:: DeathCauseOceanImpact
+
+   Hitting the ocean.
+
+
+.. go:const:: DeathCauseCollision
+
+   A collision.
+
+
+.. go:const:: DeathCauseExcessiveGForce
+
+   Excessive acceleration.
+
+
+.. go:const:: DeathCauseAerodynamicForces
+
+   Aerodynamic forces breaking up the vehicle.
+
+
+.. go:const:: DeathCauseHydrodynamicForces
+
+   Hydrodynamic forces breaking up the vehicle.
+
+
+.. go:const:: DeathCauseFall
+
+   A fall on EVA.
+
+
+.. go:const:: DeathCauseAbandoned
+
+   Left in a vehicle that was abandoned.
+
+
+
+.. go:type:: CrewEvent
+
+   A kitten's most urgent coming event: its supplies running low, or its condition
+   worsening. Obtained from :go:meth:`~ksa.Vehicle.CrewEvents` or
+   :go:meth:`~ksa.Vehicle.NextCrewEvent`.
+
+   .. note::
+
+      As the game's crew clock, an event within a day is the worst stage the kitten reaches
+      in that time, and a later event is the soonest. The event is the game's forecast when it
+      is read from the vehicle. Read it again for a new forecast.
+
+   .. go:method:: Kitten(ctx context.Context) (Kitten, error)
+
+      The kitten.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.Kitten`
+   
+
+   .. go:method:: Stage(ctx context.Context) (CrewStage, error)
+
+      What happens to the kitten.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.CrewStage`
+   
+
+   .. go:method:: Hazard(ctx context.Context) (CrewHazard, error)
+
+      The cause of the event.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.CrewHazard`
+   
+
+   .. go:method:: UT(ctx context.Context) (float64, error)
+
+      The universal time of the event, in seconds.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: TimeTo(ctx context.Context) (float32, error)
+
+      The time until the event, in seconds. Zero once its time has passed.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+
+
+.. go:type:: CrewStage int32
+
+   What happens to a kitten in a crew event. See :go:meth:`~ksa.CrewEvent.Stage`.
+
+
+.. go:const:: CrewStageLow
+
+   The supply runs low.
+
+
+.. go:const:: CrewStageDegraded
+
+   The kitten is weakened, and unable to go on EVA. For radiation, the kitten gets
+   radiation sickness.
+
+
+.. go:const:: CrewStageIncapacitated
+
+   The kitten is unable to fly the vehicle or move supplies.
+
+
+.. go:const:: CrewStageDead
+
+   The kitten dies.
+
+
+
+.. go:type:: CrewHazard int32
+
+   The cause of a crew event. See :go:meth:`~ksa.CrewEvent.Hazard`.
+
+
+.. go:const:: CrewHazardAir
+
+   Running out of air.
+
+
+.. go:const:: CrewHazardScrubber
+
+   Running out of carbon dioxide scrubber.
+
+
+.. go:const:: CrewHazardWater
+
+   Running out of water.
+
+
+.. go:const:: CrewHazardFood
+
+   Running out of food.
+
+
+.. go:const:: CrewHazardRadiation
+
+   The radiation dose.
+
+
+
+.. go:type:: Seat
+
+   A crew seat. Obtained from :go:meth:`~ksa.Part.Seats`.
+
+   .. go:method:: Part(ctx context.Context) (Part, error)
+
+      The part the seat is in.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.Part`
+   
+
+   .. go:method:: Kitten(ctx context.Context) (Kitten, error)
+                  SetKitten(ctx context.Context, value Kitten) error
+
+      Returns the kitten in the seat, or ``nil`` if the seat is empty, and sets the
+      kitten in the seat. Setting ``nil`` empties the seat.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~ksa.Kitten`
+   
+
+      .. note::
+
+         A kitten in another seat of the vehicle moves to this one, within its habitat zone.
+         Throws an exception if the kitten is killed in action, retired, on EVA, in another
+         vehicle, or incapacitated, or the seat is in another habitat zone.

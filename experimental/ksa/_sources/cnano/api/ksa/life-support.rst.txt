@@ -264,7 +264,7 @@ Life Support
 
 .. type:: krpc_KSA_Mission_t
 
-   The mission planned for a vehicle in the editor's life support window. Obtained from
+   The mission planned for a vehicle in the game's mission planner. Obtained from
    :func:`krpc_KSA_Vehicle_Mission`.
 
    .. note::
@@ -277,49 +277,71 @@ Life Support
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
    .. function:: krpc_error_t krpc_KSA_Mission_Destination(krpc_connection_t connection, krpc_KSA_MissionDestination_t * returnValue, krpc_KSA_Mission_t instance)
+   .. function:: krpc_error_t krpc_KSA_Mission_set_Destination(krpc_connection_t connection, krpc_KSA_Mission_t instance, krpc_KSA_MissionDestination_t value)
 
       Where the mission goes.
 
    
 
+      .. note::
+
+         The destination, :func:`krpc_KSA_Mission_Arrival` and :func:`krpc_KSA_Mission_Trip` are the inputs of the
+         game's quick plan, which writes the mission's steps. Setting one of them rewrites the
+         steps, and clears :func:`krpc_KSA_Mission_Custom` and :func:`krpc_KSA_Mission_Edited`. A plan whose steps
+         were edited can differ from them.
+
    .. function:: krpc_error_t krpc_KSA_Mission_Body(krpc_connection_t connection, krpc_KSA_Body_t * returnValue, krpc_KSA_Mission_t instance)
+   .. function:: krpc_error_t krpc_KSA_Mission_set_Body(krpc_connection_t connection, krpc_KSA_Mission_t instance, krpc_KSA_Body_t value)
 
       The body the mission goes to, or ``nullptr`` if it has no destination. For a low
-      orbit, this is the home body.
+      orbit, this is the body the mission starts from.
 
    
 
+      .. note::
+
+         Setting a body sets :func:`krpc_KSA_Mission_Destination` to the body, and rewrites the steps.
+
    .. function:: krpc_error_t krpc_KSA_Mission_Arrival(krpc_connection_t connection, krpc_KSA_MissionArrival_t * returnValue, krpc_KSA_Mission_t instance)
+   .. function:: krpc_error_t krpc_KSA_Mission_set_Arrival(krpc_connection_t connection, krpc_KSA_Mission_t instance, krpc_KSA_MissionArrival_t value)
 
       What the mission does at its destination.
 
    
 
    .. function:: krpc_error_t krpc_KSA_Mission_Trip(krpc_connection_t connection, krpc_KSA_MissionTrip_t * returnValue, krpc_KSA_Mission_t instance)
+   .. function:: krpc_error_t krpc_KSA_Mission_set_Trip(krpc_connection_t connection, krpc_KSA_Mission_t instance, krpc_KSA_MissionTrip_t value)
 
       Whether the mission comes back.
 
    
 
    .. function:: krpc_error_t krpc_KSA_Mission_Stay(krpc_connection_t connection, float * returnValue, krpc_KSA_Mission_t instance)
+   .. function:: krpc_error_t krpc_KSA_Mission_set_Stay(krpc_connection_t connection, krpc_KSA_Mission_t instance, float value)
 
-      The time planned at the destination, in seconds.
+      The time planned at each destination, in seconds.
 
    
 
       .. note::
 
          The game rounds a stay before a return up to the next transfer window home. See
-         :func:`krpc_KSA_Mission_StayTime`.
+         :func:`krpc_KSA_Mission_StayTime`. A stay step can set its own length.
 
    .. function:: krpc_error_t krpc_KSA_Mission_Custom(krpc_connection_t connection, bool * returnValue, krpc_KSA_Mission_t instance)
+   .. function:: krpc_error_t krpc_KSA_Mission_set_Custom(krpc_connection_t connection, krpc_KSA_Mission_t instance, bool value)
 
       Whether the mission has a length set by the player, in place of legs timed from
       its destination. See :func:`krpc_KSA_Mission_CustomLength`.
 
    
 
+      .. note::
+
+         Setting it rewrites the steps. A mission made custom keeps its planned length.
+
    .. function:: krpc_error_t krpc_KSA_Mission_CustomLength(krpc_connection_t connection, float * returnValue, krpc_KSA_Mission_t instance)
+   .. function:: krpc_error_t krpc_KSA_Mission_set_CustomLength(krpc_connection_t connection, krpc_KSA_Mission_t instance, float value)
 
       The length of a mission with :func:`krpc_KSA_Mission_Custom` set, in seconds.
 
@@ -369,10 +391,15 @@ Life Support
 
    .. function:: krpc_error_t krpc_KSA_Mission_TimeLeft(krpc_connection_t connection, float * returnValue, krpc_KSA_Mission_t instance)
 
-      The time left in the mission as planned, counted from the vehicle's launch, in
-      seconds.
+      The time left in the mission, in seconds.
 
    
+
+      .. note::
+
+         Each leg is timed as planned, counted from the start of the plan, until the vehicle
+         arrives, leaves or returns home. The real times are used from then on. A plan starts
+         at the vehicle's launch, or where the player last planned it from in flight.
 
    .. function:: krpc_error_t krpc_KSA_Mission_ArrivalUT(krpc_connection_t connection, double * returnValue, krpc_KSA_Mission_t instance)
 
@@ -383,7 +410,9 @@ Life Support
 
       .. note::
 
-         The game records the arrival for a mission to another body.
+         The game records the arrival for a mission to another body: on entering its sphere
+         of influence for a flyby, on capture into orbit for an orbit, and on touchdown for a
+         landing.
 
    .. function:: krpc_error_t krpc_KSA_Mission_DepartureUT(krpc_connection_t connection, double * returnValue, krpc_KSA_Mission_t instance)
 
@@ -391,6 +420,228 @@ Life Support
       until it has.
 
    
+
+   .. function:: krpc_error_t krpc_KSA_Mission_ReturnUT(krpc_connection_t connection, double * returnValue, krpc_KSA_Mission_t instance)
+
+      The universal time the vehicle landed or splashed down at the end of its trip home,
+      in seconds. Not a number until it has.
+
+   
+
+      .. note::
+
+         The game records the return for a return trip to another body. The trip home ends at
+         the body the mission returns to, by default the body it launched from.
+
+   .. function:: krpc_error_t krpc_KSA_Mission_Steps(krpc_connection_t connection, krpc_list_object_t * returnValue, krpc_KSA_Mission_t instance)
+
+      The steps of the mission.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_Mission_CurrentStep(krpc_connection_t connection, krpc_KSA_MissionStep_t * returnValue, krpc_KSA_Mission_t instance)
+
+      The first step the vehicle has not done, or ``nullptr`` if it has done them all.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_Mission_Edited(krpc_connection_t connection, bool * returnValue, krpc_KSA_Mission_t instance)
+
+      Whether the steps were edited since the quick plan wrote them.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_Mission_AddDestination(krpc_connection_t connection, krpc_KSA_MissionStep_t * returnValue, krpc_KSA_Mission_t instance, krpc_KSA_Body_t body, krpc_KSA_MissionArrival_t arrival, krpc_KSA_MissionStep_t after)
+
+      Add a visit to a body: a transfer to it and the steps of the arrival.
+
+      :Parameters:
+
+       * **body** -- The body.
+       * **arrival** -- What the visit does at the body.
+       * **after** -- The step to add the visit after, or ``nullptr`` for before the trip home.
+
+      :returns: The last step of the visit.
+   
+
+   .. function:: krpc_error_t krpc_KSA_Mission_AddStep(krpc_connection_t connection, krpc_KSA_MissionStep_t * returnValue, krpc_KSA_Mission_t instance, krpc_KSA_MissionStepKind_t kind, krpc_KSA_MissionStep_t after)
+
+      Add a step at the body the plan is at.
+
+      :Parameters:
+
+       * **kind** -- The kind of step.
+       * **after** -- The step to add it after, or ``nullptr`` for the end of the plan.
+
+      :returns: The new step.
+   
+
+      .. note::
+
+         Throws an exception if the plan cannot take the kind of step at that place, such as
+         a landing during a flyby. Use :func:`krpc_KSA_Mission_AddDestination` for a transfer to a body.
+
+   .. function:: krpc_error_t krpc_KSA_Mission_ReturnTo(krpc_connection_t connection, krpc_KSA_Body_t * returnValue, krpc_KSA_Mission_t instance)
+   .. function:: krpc_error_t krpc_KSA_Mission_set_ReturnTo(krpc_connection_t connection, krpc_KSA_Mission_t instance, krpc_KSA_Body_t value)
+
+      The body the mission returns to, by default the body it launched from.
+
+   
+
+      .. note::
+
+         Setting it rewrites the trip home. Throws an exception if the body is not in the
+         current star system.
+
+   .. function:: krpc_error_t krpc_KSA_Mission_StartUT(krpc_connection_t connection, double * returnValue, krpc_KSA_Mission_t instance)
+
+      The universal time the plan starts, in seconds. This is the vehicle's launch, or the
+      time of :func:`krpc_KSA_Mission_PlanFromHere`.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_Mission_PlannedFromHere(krpc_connection_t connection, bool * returnValue, krpc_KSA_Mission_t instance)
+
+      Whether the plan starts from where the vehicle was at :func:`krpc_KSA_Mission_StartUT`, rather
+      than from its launch.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_Mission_PlanFromHere(krpc_connection_t connection, krpc_KSA_Mission_t instance)
+
+      Start the plan from where the vehicle is now, and rewrite its steps from the quick
+      plan.
+
+
+   
+
+      .. note::
+
+         Clears :func:`krpc_KSA_Mission_ArrivalUT`, :func:`krpc_KSA_Mission_DepartureUT` and :func:`krpc_KSA_Mission_ReturnUT`.
+         Throws an exception if the vehicle is leaving its body, or is in a suborbital flight.
+
+   .. function:: krpc_error_t krpc_KSA_Mission_PlanFromLaunch(krpc_connection_t connection, krpc_KSA_Mission_t instance)
+
+      Start the plan from the vehicle's launch, and rewrite its steps from the quick plan.
+
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_Mission_CorrectAutomatically(krpc_connection_t connection, bool * returnValue, krpc_KSA_Mission_t instance)
+   .. function:: krpc_error_t krpc_KSA_Mission_set_CorrectAutomatically(krpc_connection_t connection, krpc_KSA_Mission_t instance, bool value)
+
+      Whether the game corrects the planned burns of the mission as the vehicle flies.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_Mission_DeltaV(krpc_connection_t connection, float * returnValue, krpc_KSA_Mission_t instance)
+
+      The delta-V the mission needs, with the margin, in :math:`\mathrm{m/s}`.
+
+   
+
+      .. note::
+
+         Each step is worked out as the game's mission planner does, with the thrust and
+         exhaust speed of the stages in air for launches and landings. Steps done, and steps
+         with planned burns, count as the planner counts them in flight.
+
+   .. function:: krpc_error_t krpc_KSA_Mission_DeltaVCarried(krpc_connection_t connection, float * returnValue, krpc_KSA_Mission_t instance)
+
+      The delta-V the vehicle's stages carry for the mission, in :math:`\mathrm{m/s}`.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_Mission_DeltaVShort(krpc_connection_t connection, float * returnValue, krpc_KSA_Mission_t instance)
+
+      The delta-V the mission needs beyond what the stages carry, in :math:`\mathrm{m/s}`.
+      Zero when the stages carry enough.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_Mission_DeltaVMargin(krpc_connection_t connection, float * returnValue, krpc_KSA_Mission_t instance)
+
+      The margin added to the delta-V of each step, as a fraction, e.g. 0.1 for ten
+      percent. The game's settings set it.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_Mission_StageDeltaV(krpc_connection_t connection, krpc_dictionary_int32_float_t * returnValue, krpc_KSA_Mission_t instance)
+
+      The delta-V each stage delivers on the mission, in :math:`\mathrm{m/s}`, keyed by the
+      stage's sequence number.
+
+   
+
+      .. note::
+
+         A stage that fires in air delivers less than in vacuum. See
+         :func:`krpc_KSA_Mission_StageVacuumDeltaV` and :func:`krpc_KSA_Part_Sequence`.
+
+   .. function:: krpc_error_t krpc_KSA_Mission_StageVacuumDeltaV(krpc_connection_t connection, krpc_dictionary_int32_float_t * returnValue, krpc_KSA_Mission_t instance)
+
+      The delta-V of each stage in vacuum, in :math:`\mathrm{m/s}`, keyed by the stage's
+      sequence number.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_Mission_PlanBurns(krpc_connection_t connection, krpc_KSA_MissionBurnPlanStatus_t * returnValue, krpc_KSA_Mission_t instance)
+
+      Plan the burns of the steps ahead, as the game's mission planner does. Completes
+      once the planner has finished, and returns how far it got.
+
+
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         The planner stops at the next landing or aerobrake. The burns it plans are held as a
+         preview, until :func:`krpc_KSA_Mission_CreateBurns` adds them to the vehicle. The game holds one
+         preview for every vehicle, so planning discards the preview of another vehicle, and
+         the mission planner window shares it. Throws an exception if the vehicle is on the
+         ground, has not done its launch step, or has no steps ahead.
+
+   .. function:: krpc_error_t krpc_KSA_Mission_PlannedBurnCount(krpc_connection_t connection, int32_t * returnValue, krpc_KSA_Mission_t instance)
+
+      The number of burns in the preview of :func:`krpc_KSA_Mission_PlanBurns`.
+
+   
+
+      .. note::
+
+         Zero while the burns are being planned, and when the vehicle has no preview.
+
+   .. function:: krpc_error_t krpc_KSA_Mission_CreateBurns(krpc_connection_t connection, krpc_KSA_Mission_t instance)
+
+      Add the burns of the preview of :func:`krpc_KSA_Mission_PlanBurns` to the vehicle, in place of
+      the burns created for the mission before. Completes once the vehicle has them.
+
+
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         Throws an exception if the vehicle has no preview with burns, or if the vehicle's
+         path has changed or a burn time has passed since the burns were planned. See
+         :func:`krpc_KSA_Burn_MissionStep`.
+
+   .. function:: krpc_error_t krpc_KSA_Mission_DiscardBurns(krpc_connection_t connection, krpc_KSA_Mission_t instance)
+
+      Discard the preview of :func:`krpc_KSA_Mission_PlanBurns`, and stop the planner if it is running.
+
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_Mission_RemoveBurns(krpc_connection_t connection, krpc_KSA_Mission_t instance)
+
+      Remove the vehicle's burns created for the mission, and stop the game correcting
+      them. Completes once the vehicle no longer has them.
+
+
+   
+      :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -411,7 +662,7 @@ Life Support
 
    .. macro:: KRPC_KSA_MISSIONDESTINATION_LOWORBIT
 
-      A low orbit around the home body.
+      A low orbit around the body the mission starts from.
 
 
    .. macro:: KRPC_KSA_MISSIONDESTINATION_BODY
@@ -467,6 +718,352 @@ Life Support
 
 
 
+.. type:: krpc_KSA_MissionStep_t
+
+   A step of a mission, such as a transfer, a capture or a stay. Obtained from
+   :func:`krpc_KSA_Mission_Steps`.
+
+   .. note::
+
+      A step is identified by its place in the plan. Adding or removing a step before it
+      moves it to another step.
+
+   .. macro:: KRPC_CLASS_KSA_MISSIONSTEP
+
+      The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
+
+   .. function:: krpc_error_t krpc_KSA_MissionStep_Index(krpc_connection_t connection, int32_t * returnValue, krpc_KSA_MissionStep_t instance)
+
+      The place of the step in the plan, counting from zero.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_MissionStep_Kind(krpc_connection_t connection, krpc_KSA_MissionStepKind_t * returnValue, krpc_KSA_MissionStep_t instance)
+
+      The kind of step.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_MissionStep_Body(krpc_connection_t connection, krpc_KSA_Body_t * returnValue, krpc_KSA_MissionStep_t instance)
+
+      The body of the step, or ``nullptr`` if the body is not in the current star system.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_MissionStep_StayLength(krpc_connection_t connection, float * returnValue, krpc_KSA_MissionStep_t instance)
+   .. function:: krpc_error_t krpc_KSA_MissionStep_set_StayLength(krpc_connection_t connection, krpc_KSA_MissionStep_t instance, float value)
+
+      The length of a stay step, in seconds. Throws an exception if the step is not a stay.
+
+   
+
+      .. note::
+
+         A stay is :func:`krpc_KSA_Mission_Stay` long until a length is set. See
+         :func:`krpc_KSA_MissionStep_ResetStayLength`.
+
+   .. function:: krpc_error_t krpc_KSA_MissionStep_ResetStayLength(krpc_connection_t connection, krpc_KSA_MissionStep_t instance)
+
+      Set the length of a stay step back to :func:`krpc_KSA_Mission_Stay`.
+
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_MissionStep_ArrivalAltitude(krpc_connection_t connection, double * returnValue, krpc_KSA_MissionStep_t instance)
+   .. function:: krpc_error_t krpc_KSA_MissionStep_set_ArrivalAltitude(krpc_connection_t connection, krpc_KSA_MissionStep_t instance, double value)
+
+      The altitude the step arrives at, in meters above the body's mean radius. For an
+      aerobrake, the altitude the vehicle dips to.
+
+   
+
+      .. note::
+
+         Until set, the game picks a low orbit, or for an aerobrake a depth into the
+         atmosphere. See :func:`krpc_KSA_MissionStep_ResetArrivalAltitude`.
+
+   .. function:: krpc_error_t krpc_KSA_MissionStep_ResetArrivalAltitude(krpc_connection_t connection, krpc_KSA_MissionStep_t instance)
+
+      Set the arrival altitude of the step back to the game's choice.
+
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_MissionStep_Aerobrake(krpc_connection_t connection, bool * returnValue, krpc_KSA_MissionStep_t instance)
+   .. function:: krpc_error_t krpc_KSA_MissionStep_set_Aerobrake(krpc_connection_t connection, krpc_KSA_MissionStep_t instance, bool value)
+
+      Whether the step slows the vehicle in the body's atmosphere.
+
+   
+
+      .. note::
+
+         Setting it throws an exception if the body has no atmosphere, or the step is a
+         flyby.
+
+   .. function:: krpc_error_t krpc_KSA_MissionStep_Time(krpc_connection_t connection, float * returnValue, krpc_KSA_MissionStep_t instance)
+
+      The planned time of the step, in seconds.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_MissionStep_Wait(krpc_connection_t connection, float * returnValue, krpc_KSA_MissionStep_t instance)
+
+      The time the step waits for a transfer window home, in seconds.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_MissionStep_Leg(krpc_connection_t connection, krpc_KSA_MissionLeg_t * returnValue, krpc_KSA_MissionStep_t instance)
+
+      The leg of the mission the step is in.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_MissionStep_Done(krpc_connection_t connection, bool * returnValue, krpc_KSA_MissionStep_t instance)
+
+      Whether the vehicle has done the step.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_MissionStep_DoneUT(krpc_connection_t connection, double * returnValue, krpc_KSA_MissionStep_t instance)
+
+      The universal time the vehicle did the step, in seconds. Not a number until it has.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_MissionStep_DeltaV(krpc_connection_t connection, float * returnValue, krpc_KSA_MissionStep_t instance)
+   .. function:: krpc_error_t krpc_KSA_MissionStep_set_DeltaV(krpc_connection_t connection, krpc_KSA_MissionStep_t instance, float value)
+
+      The delta-V the step needs, in :math:`\mathrm{m/s}`. Not a number if a body of the
+      plan, up to this step, is not in the current star system.
+
+   
+
+      .. note::
+
+         Setting it fixes the step's delta-V in place of the game's figure. See
+         :func:`krpc_KSA_MissionStep_ResetDeltaV`. Throws an exception if the value is negative.
+
+   .. function:: krpc_error_t krpc_KSA_MissionStep_ResetDeltaV(krpc_connection_t connection, krpc_KSA_MissionStep_t instance)
+
+      Set the delta-V of the step back to the game's figure.
+
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_MissionStep_DeltaVStatus(krpc_connection_t connection, krpc_KSA_MissionDeltaVStatus_t * returnValue, krpc_KSA_MissionStep_t instance)
+
+      How the delta-V of the step was found.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_MissionStep_DeltaVWithMargin(krpc_connection_t connection, float * returnValue, krpc_KSA_MissionStep_t instance)
+
+      The delta-V of the step with the margin, in :math:`\mathrm{m/s}`. See
+      :func:`krpc_KSA_Mission_DeltaVMargin`.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_MissionStep_DeltaVShort(krpc_connection_t connection, float * returnValue, krpc_KSA_MissionStep_t instance)
+
+      The delta-V of the step beyond what the stages have left, in :math:`\mathrm{m/s}`.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_MissionStep_TWR(krpc_connection_t connection, float * returnValue, krpc_KSA_MissionStep_t instance)
+
+      The thrust to weight ratio of the stage that flies a launch or a powered landing.
+      Zero if the vehicle has no engines for it, and not a number for other steps.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_MissionStep_Remove(krpc_connection_t connection, krpc_KSA_MissionStep_t instance)
+
+      Remove the step from the plan. Removing a transfer removes the steps of its visit.
+
+
+   
+
+
+
+.. type:: krpc_KSA_MissionStepKind_t
+
+   The kind of a step of a mission. See :func:`krpc_KSA_MissionStep_Kind`.
+
+   .. macro:: KRPC_ENUMERATION_KSA_MISSIONSTEPKIND
+
+      The service and enumeration ids of the enumeration, for
+      :func:`krpc_KRPC_Type_EnumerationTypeById` and :func:`krpc_KRPC_Expression_ConstantEnumById`.
+
+
+   .. macro:: KRPC_KSA_MISSIONSTEPKIND_LAUNCH
+
+      Launch into low orbit.
+
+
+   .. macro:: KRPC_KSA_MISSIONSTEPKIND_TRANSFER
+
+      Transfer to another body.
+
+
+   .. macro:: KRPC_KSA_MISSIONSTEPKIND_CAPTURE
+
+      Capture into orbit on arrival.
+
+
+   .. macro:: KRPC_KSA_MISSIONSTEPKIND_LAND
+
+      Land on the body.
+
+
+   .. macro:: KRPC_KSA_MISSIONSTEPKIND_STAY
+
+      Stay at the body.
+
+
+   .. macro:: KRPC_KSA_MISSIONSTEPKIND_FLYBY
+
+      Fly past the body.
+
+
+   .. macro:: KRPC_KSA_MISSIONSTEPKIND_CUSTOM
+
+      A mission with a length set by the player. See :func:`krpc_KSA_Mission_Custom`.
+
+
+
+.. type:: krpc_KSA_MissionDeltaVStatus_t
+
+   How the delta-V of a mission step was found. See :func:`krpc_KSA_MissionStep_DeltaVStatus`.
+
+   .. macro:: KRPC_ENUMERATION_KSA_MISSIONDELTAVSTATUS
+
+      The service and enumeration ids of the enumeration, for
+      :func:`krpc_KRPC_Type_EnumerationTypeById` and :func:`krpc_KRPC_Expression_ConstantEnumById`.
+
+
+   .. macro:: KRPC_KSA_MISSIONDELTAVSTATUS_WORKED
+
+      Worked out from the orbits of the step.
+
+
+   .. macro:: KRPC_KSA_MISSIONDELTAVSTATUS_TYPED
+
+      Set for the step. See :func:`krpc_KSA_MissionStep_DeltaV`.
+
+
+   .. macro:: KRPC_KSA_MISSIONDELTAVSTATUS_NOBURN
+
+      The step needs no burn.
+
+
+   .. macro:: KRPC_KSA_MISSIONDELTAVSTATUS_AEROBRAKED
+
+      The step slows in the atmosphere.
+
+
+   .. macro:: KRPC_KSA_MISSIONDELTAVSTATUS_NOENGINES
+
+      The vehicle has no engines to fly the step.
+
+
+   .. macro:: KRPC_KSA_MISSIONDELTAVSTATUS_INTERSTELLAR
+
+      The step goes to another star system.
+
+
+   .. macro:: KRPC_KSA_MISSIONDELTAVSTATUS_UNKNOWNBODY
+
+      The body of the step is not in the current star system.
+
+
+   .. macro:: KRPC_KSA_MISSIONDELTAVSTATUS_DONE
+
+      The vehicle has done the step.
+
+
+   .. macro:: KRPC_KSA_MISSIONDELTAVSTATUS_FROMBURNS
+
+      The sum of the burns planned for the step.
+
+
+   .. macro:: KRPC_KSA_MISSIONDELTAVSTATUS_UNDERWAY
+
+      The vehicle is flying the step.
+
+
+
+.. type:: krpc_KSA_MissionBurnPlanStatus_t
+
+   The outcome of planning the burns of a mission. See :func:`krpc_KSA_Mission_PlanBurns`.
+
+   .. macro:: KRPC_ENUMERATION_KSA_MISSIONBURNPLANSTATUS
+
+      The service and enumeration ids of the enumeration, for
+      :func:`krpc_KRPC_Type_EnumerationTypeById` and :func:`krpc_KRPC_Expression_ConstantEnumById`.
+
+
+   .. macro:: KRPC_KSA_MISSIONBURNPLANSTATUS_COMPLETE
+
+      Burns are planned for every step.
+
+
+   .. macro:: KRPC_KSA_MISSIONBURNPLANSTATUS_STOPPEDATLAND
+
+      Planning stopped at a landing, which the planner leaves to the pilot.
+
+
+   .. macro:: KRPC_KSA_MISSIONBURNPLANSTATUS_LANDINGMISSESDESTINATION
+
+      The path lands short of the destination.
+
+
+   .. macro:: KRPC_KSA_MISSIONBURNPLANSTATUS_STOPPEDATAEROBRAKE
+
+      Planning stopped at an aerobrake, which changes the orbit in a way the planner cannot predict.
+
+
+   .. macro:: KRPC_KSA_MISSIONBURNPLANSTATUS_STEPNOTPLANNABLE
+
+      A step cannot be planned.
+
+
+   .. macro:: KRPC_KSA_MISSIONBURNPLANSTATUS_NOUSABLETRANSFER
+
+      No transfer to the next body was found.
+
+
+   .. macro:: KRPC_KSA_MISSIONBURNPLANSTATUS_CORRECTIONFAILED
+
+      A correction burn could not be planned.
+
+
+   .. macro:: KRPC_KSA_MISSIONBURNPLANSTATUS_MISSESTARGET
+
+      The path misses the target body.
+
+
+   .. macro:: KRPC_KSA_MISSIONBURNPLANSTATUS_NOPATHONWARD
+
+      No path leads on from a step.
+
+
+   .. macro:: KRPC_KSA_MISSIONBURNPLANSTATUS_CANCELED
+
+      The planning was canceled.
+
+
+   .. macro:: KRPC_KSA_MISSIONBURNPLANSTATUS_FAILED
+
+      The planner failed.
+
+
+   .. macro:: KRPC_KSA_MISSIONBURNPLANSTATUS_UNDERWAYMISSES
+
+      The step under way misses its target.
+
+
+
 .. type:: krpc_KSA_MissionLeg_t
 
    A leg of a mission. See :func:`krpc_KSA_HabitatZone_PlannedKittens`.
@@ -500,8 +1097,8 @@ Life Support
 
    .. note::
 
-      The check takes the legs left in the mission as planned, counted from the vehicle's
-      launch, and the kittens planned for each leg. The times are from now.
+      The check takes the legs left in the mission, as :func:`krpc_KSA_Mission_TimeLeft` counts
+      them, and the kittens planned for each leg. The times are from now.
 
    .. macro:: KRPC_CLASS_KSA_MISSIONSUPPLIES
 
@@ -644,6 +1241,7 @@ Life Support
        * **canisters** -- The number of canisters to move.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 

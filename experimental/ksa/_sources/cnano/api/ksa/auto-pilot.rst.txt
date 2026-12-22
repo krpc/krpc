@@ -150,6 +150,8 @@ Auto-Pilot
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. function:: krpc_error_t krpc_KSA_AutoPilot_AutoBurn(krpc_connection_t connection, bool * returnValue, krpc_KSA_AutoPilot_t instance)
    .. function:: krpc_error_t krpc_KSA_AutoPilot_set_AutoBurn(krpc_connection_t connection, krpc_KSA_AutoPilot_t instance, bool value)
 

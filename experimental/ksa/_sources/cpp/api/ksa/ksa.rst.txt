@@ -94,6 +94,55 @@ KSA
 
    
 
+   .. function:: bool signal_required()
+   .. function:: void set_signal_required(bool value)
+
+      Whether a probe needs a signal to a ground station for full control, the game's
+      Require Signal rule.
+
+   
+
+      .. note::
+
+         Clients control a vehicle whatever its signal. See :func:`Vehicle::comms`.
+
+   .. function:: float comms_range_scale()
+   .. function:: void set_comms_range_scale(float value)
+
+      The factor the comms rules scale the range of every antenna by.
+
+   
+
+      .. note::
+
+         Throws an exception if the factor is not a positive number.
+
+   .. function:: float ground_station_range_scale()
+   .. function:: void set_ground_station_range_scale(float value)
+
+      The factor the comms rules scale the range of links to ground stations by.
+
+   
+
+      .. note::
+
+         Throws an exception if the factor is not a positive number.
+
+   .. function:: bool comms_line_of_sight()
+   .. function:: void set_comms_line_of_sight(bool value)
+
+      Whether bodies block signals, a comms rule.
+
+   
+
+   .. function:: bool comms_relay_power()
+   .. function:: void set_comms_relay_power(bool value)
+
+      Whether an antenna draws power while it relays the signal of other vehicles, a comms
+      rule.
+
+   
+
    .. function:: void warp_to(double ut)
 
       Warp to the given universal time, and return once the warp has finished.
@@ -104,6 +153,7 @@ KSA
        * **ut** -- The universal time to warp to, in seconds.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -128,6 +178,8 @@ KSA
 
       :returns: The vehicle. Its name is the vehicle's name, with a number appended if another vehicle has that name.
    
+      :Multi-Tick: May take more than one game update to complete.
+      :Streamable: No
 
       .. note::
 
@@ -163,10 +215,13 @@ KSA
        * **name** -- Name of the save.
 
    
+      :Multi-Tick: May take more than one game update to complete.
+      :Streamable: No
 
       .. note::
 
-         Throws an exception if the save does not exist.
+         Throws an exception if the save does not exist, or was made in a star system that
+         the running one does not contain.
 
    .. function:: std::string take_screenshot(int32_t scale = 1, bool ui = false)
 
@@ -179,6 +234,7 @@ KSA
 
       :returns: The path of the PNG file, in the game's screenshots folder.
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -283,3 +339,9 @@ KSA
        * **to** -- The reference frame to convert the velocity to.
 
       :returns: The velocity in the frame *to*.
+   
+
+   .. function:: SignalLossControl signal_loss_control()
+   .. function:: void set_signal_loss_control(SignalLossControl value)
+
+      What the player can still do with a probe that loses its signal, a comms rule.

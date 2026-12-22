@@ -1,0 +1,62 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: ksa
+   :no-index:
+
+Space Weather
+=============
+
+
+.. go:type:: CoronalMassEjection
+
+   A coronal mass ejection: a cloud of plasma thrown out by a star. One that reaches a body
+   with a magnetosphere can cause a geomagnetic storm. See
+   :go:meth:`~ksa.Body.RecentCoronalMassEjections` and
+   :go:meth:`~ksa.Flight.IncomingCoronalMassEjections`.
+
+   .. go:method:: Star(ctx context.Context) (Body, error)
+
+      The star that threw out the ejection.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.Body`
+   
+
+   .. go:method:: UT(ctx context.Context) (float64, error)
+
+      The universal time at which the ejection left the star, in seconds.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: Speed(ctx context.Context) (float32, error)
+
+      The speed of the ejection as it leaves the star, in :math:`\mathrm{m/s}`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: ArrivalTime(ctx context.Context, vehicle Vehicle) (float64, error)
+
+      The universal time at which the shock of the ejection is forecast to reach the
+      vehicle, in seconds. Not a number if the ejection misses the vehicle, or has
+      already reached it.
+
+      :param vehicle: The vehicle.
+      :rtype: ``float64``
+   
+
+      .. note::
+
+         The forecast the game's space weather window shows. It is uncertain by up to
+         :go:meth:`~ksa.CoronalMassEjection.ArrivalUncertainty`, which shrinks as the ejection nears.
+
+   .. go:method:: ArrivalUncertainty(ctx context.Context, vehicle Vehicle) (float32, error)
+
+      The uncertainty of :go:meth:`~ksa.CoronalMassEjection.ArrivalTime`, in seconds. Not a number if the
+      ejection misses the vehicle, or has already reached it.
+
+      :param vehicle: The vehicle.
+      :rtype: ``float32``

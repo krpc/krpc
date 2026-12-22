@@ -1,0 +1,237 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: ksa
+   :no-index:
+
+Auto-Pilot
+==========
+
+
+.. go:type:: AutoPilot
+
+   The vehicle's flight computer, which steers the vehicle with its reaction control
+   thrusters and engine gimbals. Obtained from :go:meth:`~ksa.Vehicle.AutoPilot`.
+
+   .. note::
+
+      The auto-pilot points the vehicle in the direction set by :go:meth:`~ksa.AutoPilot.Mode`, once
+      engaged. It is the game's own flight computer, so the game's flight computer
+      controls change the same settings. Changing a setting throws an exception while a kFS
+      program controls the vehicle.
+
+   .. go:method:: Engage(ctx context.Context) error
+
+      Engage the auto-pilot.
+
+      :Game Scenes: Flight
+
+   .. go:method:: Disengage(ctx context.Context) error
+
+      Disengage the auto-pilot.
+
+      :Game Scenes: Flight
+
+   .. go:method:: Engaged(ctx context.Context) (bool, error)
+
+      Whether the auto-pilot is engaged.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The same setting as :go:meth:`~ksa.Control.Stabilization`.
+
+   .. go:method:: Mode(ctx context.Context) (AutoPilotMode, error)
+                  SetMode(ctx context.Context, value AutoPilotMode) error
+
+      The direction the auto-pilot points the vehicle in.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~ksa.AutoPilotMode`
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Setting :go:const:`~ksa.AutoPilotModeAttitude` targets the vehicle's current pitch,
+         heading and roll. Setting :go:const:`~ksa.AutoPilotModeOther` throws an exception.
+
+   .. go:method:: TargetPitch(ctx context.Context) (float32, error)
+                  SetTargetPitch(ctx context.Context, value float32) error
+
+      The target pitch, in degrees, between -90° and +90°.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Setting it sets :go:meth:`~ksa.AutoPilot.Mode` to :go:const:`~ksa.AutoPilotModeAttitude`.
+         Returns NaN in any other mode.
+
+   .. go:method:: TargetHeading(ctx context.Context) (float32, error)
+                  SetTargetHeading(ctx context.Context, value float32) error
+
+      The target heading, in degrees, between 0° and 360°.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Setting it sets :go:meth:`~ksa.AutoPilot.Mode` to :go:const:`~ksa.AutoPilotModeAttitude`.
+         Returns NaN in any other mode.
+
+   .. go:method:: TargetRoll(ctx context.Context) (float32, error)
+                  SetTargetRoll(ctx context.Context, value float32) error
+
+      The target roll, in degrees. NaN when the auto-pilot does not control roll.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Setting a number sets :go:meth:`~ksa.AutoPilot.Mode` to :go:const:`~ksa.AutoPilotModeAttitude`.
+         Setting NaN leaves roll free, in every mode. Returns NaN in modes other than
+         :go:const:`~ksa.AutoPilotModeAttitude`.
+
+   .. go:method:: TargetPitchAndHeading(ctx context.Context, pitch float32, heading float32) error
+
+      Set the target pitch and heading, and the mode to
+      :go:const:`~ksa.AutoPilotModeAttitude`.
+
+      :param pitch: Target pitch, in degrees, between -90° and +90°.
+      :param heading: Target heading, in degrees, between 0° and 360°.
+      :Game Scenes: Flight
+
+   .. go:method:: TargetDirection(ctx context.Context, direction [3]float64, referenceFrame ReferenceFrame) error
+
+      Point the vehicle in a direction, and set the mode to
+      :go:const:`~ksa.AutoPilotModeAttitude`. Sets :go:meth:`~ksa.AutoPilot.TargetPitch` and
+      :go:meth:`~ksa.AutoPilot.TargetHeading` to the direction at the time of the call, so the target
+      stays fixed relative to the surface.
+
+      :param direction: The direction to point in.
+      :param referenceFrame: The reference frame of the direction.
+      :Game Scenes: Flight
+
+   .. go:method:: Error(ctx context.Context) (float32, error)
+
+      The angle between the direction the vehicle points in and the target direction,
+      in degrees. NaN when the auto-pilot is not engaged.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+   .. go:method:: RollError(ctx context.Context) (float32, error)
+
+      The angle between the vehicle's roll and the target roll, in degrees.
+      NaN when the auto-pilot is not engaged.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+   .. go:method:: Wait(ctx context.Context) error
+
+      Wait until the vehicle points in the target direction, and has the target roll
+      if it has one. Returns when the errors are within twice the flight computer's
+      angle deadband, which defaults to 1°.
+      Throws an exception if the auto-pilot is not engaged.
+
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+   .. go:method:: AutoBurn(ctx context.Context) (bool, error)
+                  SetAutoBurn(ctx context.Context, value bool) error
+
+      Whether the flight computer executes the next burn in
+      :go:meth:`~ksa.Vehicle.Burns`. It points the vehicle along the burn, fires the
+      engines at :go:meth:`~ksa.Burn.IgnitionTime`, and stops once the burn is complete.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The flight computer clears it when the burn completes, and removes the burn if
+         another follows it. The engines fire only at normal speed, so warp to shortly before
+         the burn with :go:meth:`~ksa.Service.WarpTo`. Setting it with no burn planned throws an
+         exception.
+
+
+
+.. go:type:: AutoPilotMode int32
+
+   The direction the auto-pilot points the vehicle in.
+   See :go:meth:`~ksa.AutoPilot.Mode`.
+
+
+.. go:const:: AutoPilotModeAttitude
+
+   The pitch, heading and roll set by :go:meth:`~ksa.AutoPilot.TargetPitch`,
+   :go:meth:`~ksa.AutoPilot.TargetHeading` and :go:meth:`~ksa.AutoPilot.TargetRoll`.
+
+
+.. go:const:: AutoPilotModeHold
+
+   Holds the vehicle's rotation at zero, relative to the stars.
+
+
+.. go:const:: AutoPilotModePrograde
+
+   The direction of the vehicle's orbital velocity.
+
+
+.. go:const:: AutoPilotModeRetrograde
+
+   The opposite of :go:const:`~ksa.AutoPilotModePrograde`.
+
+
+.. go:const:: AutoPilotModeNormal
+
+   Normal to the orbital plane, along the orbit's angular momentum.
+
+
+.. go:const:: AutoPilotModeAntiNormal
+
+   The opposite of :go:const:`~ksa.AutoPilotModeNormal`.
+
+
+.. go:const:: AutoPilotModeRadialOut
+
+   Away from the center of the body being orbited.
+
+
+.. go:const:: AutoPilotModeRadialIn
+
+   Toward the center of the body being orbited.
+
+
+.. go:const:: AutoPilotModeSurfacePrograde
+
+   The direction of the vehicle's velocity relative to the surface.
+
+
+.. go:const:: AutoPilotModeSurfaceRetrograde
+
+   The opposite of :go:const:`~ksa.AutoPilotModeSurfacePrograde`.
+
+
+.. go:const:: AutoPilotModeOther
+
+   A target set in the game, which the API does not cover.

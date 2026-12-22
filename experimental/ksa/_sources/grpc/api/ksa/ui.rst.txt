@@ -33,6 +33,302 @@ UI
 
       :UI.ClearResponse: Empty
 
+.. grpc:service:: WidgetService
+
+   The base class of windows and the widgets in them.
+
+   .. grpc:rpc:: GetVisible (Widget.GetVisibleRequest) returns (Widget.GetVisibleResponse)
+
+      Whether the widget is visible.
+
+      :Widget.GetVisibleRequest:
+         * ``this`` (:grpc:service:`Widget <krpc.ksa.WidgetService>`)
+
+      :Widget.GetVisibleResponse: ``value`` (``bool``)
+
+   .. grpc:rpc:: SetVisible (Widget.SetVisibleRequest) returns (Widget.SetVisibleResponse)
+
+      Whether the widget is visible.
+
+      :Widget.SetVisibleRequest:
+         * ``this`` (:grpc:service:`Widget <krpc.ksa.WidgetService>`)
+         * ``value`` (``bool``)
+
+      :Widget.SetVisibleResponse: Empty
+
+   .. grpc:rpc:: GetEnabled (Widget.GetEnabledRequest) returns (Widget.GetEnabledResponse)
+
+      Whether the widget responds to input. A disabled widget is drawn dimmed.
+
+      :Widget.GetEnabledRequest:
+         * ``this`` (:grpc:service:`Widget <krpc.ksa.WidgetService>`)
+
+      :Widget.GetEnabledResponse: ``value`` (``bool``)
+
+   .. grpc:rpc:: SetEnabled (Widget.SetEnabledRequest) returns (Widget.SetEnabledResponse)
+
+      Whether the widget responds to input. A disabled widget is drawn dimmed.
+
+      :Widget.SetEnabledRequest:
+         * ``this`` (:grpc:service:`Widget <krpc.ksa.WidgetService>`)
+         * ``value`` (``bool``)
+
+      :Widget.SetEnabledResponse: Empty
+
+   .. grpc:rpc:: Remove (Widget.RemoveRequest) returns (Widget.RemoveResponse)
+
+      Remove the widget.
+
+      :Widget.RemoveRequest:
+         * ``this`` (:grpc:service:`Widget <krpc.ksa.WidgetService>`)
+
+      :Widget.RemoveResponse: Empty
+
+.. grpc:service:: ContainerService
+
+   The base class of windows and rows, which hold other widgets.
+
+   .. grpc:rpc:: GetVisible (Container.GetVisibleRequest) returns (Container.GetVisibleResponse)
+
+      Whether the widget is visible.
+
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
+
+      :Container.GetVisibleRequest:
+         * ``this`` (:grpc:service:`Container <krpc.ksa.ContainerService>`)
+
+      :Container.GetVisibleResponse: ``value`` (``bool``)
+
+   .. grpc:rpc:: SetVisible (Container.SetVisibleRequest) returns (Container.SetVisibleResponse)
+
+      Whether the widget is visible.
+
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
+
+      :Container.SetVisibleRequest:
+         * ``this`` (:grpc:service:`Container <krpc.ksa.ContainerService>`)
+         * ``value`` (``bool``)
+
+      :Container.SetVisibleResponse: Empty
+
+   .. grpc:rpc:: GetEnabled (Container.GetEnabledRequest) returns (Container.GetEnabledResponse)
+
+      Whether the widget responds to input. A disabled widget is drawn dimmed.
+
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
+
+      :Container.GetEnabledRequest:
+         * ``this`` (:grpc:service:`Container <krpc.ksa.ContainerService>`)
+
+      :Container.GetEnabledResponse: ``value`` (``bool``)
+
+   .. grpc:rpc:: SetEnabled (Container.SetEnabledRequest) returns (Container.SetEnabledResponse)
+
+      Whether the widget responds to input. A disabled widget is drawn dimmed.
+
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
+
+      :Container.SetEnabledRequest:
+         * ``this`` (:grpc:service:`Container <krpc.ksa.ContainerService>`)
+         * ``value`` (``bool``)
+
+      :Container.SetEnabledResponse: Empty
+
+   .. grpc:rpc:: AddLabel (Container.AddLabelRequest) returns (Container.AddLabelResponse)
+
+      Add a label.
+
+      :Container.AddLabelRequest:
+         * ``this`` (:grpc:service:`Container <krpc.ksa.ContainerService>`)
+         * ``content`` (``string``): The text of the label.
+         * ``visible`` (``optional bool``): Whether the label is visible. Defaults to ``true``.
+
+      :Container.AddLabelResponse: ``value`` (:grpc:service:`Label <krpc.ksa.LabelService>`)
+
+   .. grpc:rpc:: AddButton (Container.AddButtonRequest) returns (Container.AddButtonResponse)
+
+      Add a button.
+
+      :Container.AddButtonRequest:
+         * ``this`` (:grpc:service:`Container <krpc.ksa.ContainerService>`)
+         * ``content`` (``string``): The text on the button.
+         * ``visible`` (``optional bool``): Whether the button is visible. Defaults to ``true``.
+
+      :Container.AddButtonResponse: ``value`` (:grpc:service:`Button <krpc.ksa.ButtonService>`)
+
+   .. grpc:rpc:: AddInputField (Container.AddInputFieldRequest) returns (Container.AddInputFieldResponse)
+
+      Add a text input field, empty.
+
+      :Container.AddInputFieldRequest:
+         * ``this`` (:grpc:service:`Container <krpc.ksa.ContainerService>`)
+         * ``label`` (``optional string``): The text shown next to the field. Defaults to ``""``.
+         * ``visible`` (``optional bool``): Whether the field is visible. Defaults to ``true``.
+
+      :Container.AddInputFieldResponse: ``value`` (:grpc:service:`InputField <krpc.ksa.InputFieldService>`)
+
+   .. grpc:rpc:: AddSlider (Container.AddSliderRequest) returns (Container.AddSliderResponse)
+
+      Add a slider, at its minimum value.
+
+      :Container.AddSliderRequest:
+         * ``this`` (:grpc:service:`Container <krpc.ksa.ContainerService>`)
+         * ``label`` (``optional string``): The text shown next to the slider. Defaults to ``""``.
+         * ``minimum`` (``optional float``): The minimum value. Defaults to ``0.0``.
+         * ``maximum`` (``optional float``): The maximum value. Defaults to ``1.0``.
+         * ``visible`` (``optional bool``): Whether the slider is visible. Defaults to ``true``.
+
+      :Container.AddSliderResponse: ``value`` (:grpc:service:`Slider <krpc.ksa.SliderService>`)
+
+      .. note::
+
+         Throws an exception if the minimum is not less than the maximum.
+
+   .. grpc:rpc:: AddToggle (Container.AddToggleRequest) returns (Container.AddToggleResponse)
+
+      Add a toggle, unchecked.
+
+      :Container.AddToggleRequest:
+         * ``this`` (:grpc:service:`Container <krpc.ksa.ContainerService>`)
+         * ``content`` (``string``): The text shown next to the toggle.
+         * ``visible`` (``optional bool``): Whether the toggle is visible. Defaults to ``true``.
+
+      :Container.AddToggleResponse: ``value`` (:grpc:service:`Toggle <krpc.ksa.ToggleService>`)
+
+   .. grpc:rpc:: AddDropdown (Container.AddDropdownRequest) returns (Container.AddDropdownResponse)
+
+      Add a dropdown, with no option selected.
+
+      :Container.AddDropdownRequest:
+         * ``this`` (:grpc:service:`Container <krpc.ksa.ContainerService>`)
+         * ``options`` (``repeated string``): The options to choose from.
+         * ``label`` (``optional string``): The text shown next to the dropdown. Defaults to ``""``.
+         * ``visible`` (``optional bool``): Whether the dropdown is visible. Defaults to ``true``.
+
+      :Container.AddDropdownResponse: ``value`` (:grpc:service:`Dropdown <krpc.ksa.DropdownService>`)
+
+   .. grpc:rpc:: AddSeparator (Container.AddSeparatorRequest) returns (Container.AddSeparatorResponse)
+
+      Add a horizontal line.
+
+      :Container.AddSeparatorRequest:
+         * ``this`` (:grpc:service:`Container <krpc.ksa.ContainerService>`)
+         * ``visible`` (``optional bool``): Whether the line is visible. Defaults to ``true``.
+
+      :Container.AddSeparatorResponse: ``value`` (:grpc:service:`Separator <krpc.ksa.SeparatorService>`)
+
+   .. grpc:rpc:: AddRow (Container.AddRowRequest) returns (Container.AddRowResponse)
+
+      Add a row, which lays out its widgets from left to right.
+
+      :Container.AddRowRequest:
+         * ``this`` (:grpc:service:`Container <krpc.ksa.ContainerService>`)
+         * ``visible`` (``optional bool``): Whether the row is visible. Defaults to ``true``.
+
+      :Container.AddRowResponse: ``value`` (:grpc:service:`Row <krpc.ksa.RowService>`)
+
+   .. grpc:rpc:: Remove (Container.RemoveRequest) returns (Container.RemoveResponse)
+
+      Remove the widget.
+
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
+
+      :Container.RemoveRequest:
+         * ``this`` (:grpc:service:`Container <krpc.ksa.ContainerService>`)
+
+      :Container.RemoveResponse: Empty
+
+.. grpc:service:: InputWidgetService
+
+   The base class of dropdowns, input fields, sliders and toggles, which hold a value the
+   player can change.
+
+   .. grpc:rpc:: GetChanged (InputWidget.GetChangedRequest) returns (InputWidget.GetChangedResponse)
+
+      Whether the player has changed the widget's value.
+
+      :InputWidget.GetChangedRequest:
+         * ``this`` (:grpc:service:`InputWidget <krpc.ksa.InputWidgetService>`)
+
+      :InputWidget.GetChangedResponse: ``value`` (``bool``)
+
+      .. note::
+
+         A change sets this to ``true``, and it stays ``true`` until set to
+         ``false``. Setting the value from a client leaves it unchanged.
+
+   .. grpc:rpc:: SetChanged (InputWidget.SetChangedRequest) returns (InputWidget.SetChangedResponse)
+
+      Whether the player has changed the widget's value.
+
+      :InputWidget.SetChangedRequest:
+         * ``this`` (:grpc:service:`InputWidget <krpc.ksa.InputWidgetService>`)
+         * ``value`` (``bool``)
+
+      :InputWidget.SetChangedResponse: Empty
+
+      .. note::
+
+         A change sets this to ``true``, and it stays ``true`` until set to
+         ``false``. Setting the value from a client leaves it unchanged.
+
+   .. grpc:rpc:: GetVisible (InputWidget.GetVisibleRequest) returns (InputWidget.GetVisibleResponse)
+
+      Whether the widget is visible.
+
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
+
+      :InputWidget.GetVisibleRequest:
+         * ``this`` (:grpc:service:`InputWidget <krpc.ksa.InputWidgetService>`)
+
+      :InputWidget.GetVisibleResponse: ``value`` (``bool``)
+
+   .. grpc:rpc:: SetVisible (InputWidget.SetVisibleRequest) returns (InputWidget.SetVisibleResponse)
+
+      Whether the widget is visible.
+
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
+
+      :InputWidget.SetVisibleRequest:
+         * ``this`` (:grpc:service:`InputWidget <krpc.ksa.InputWidgetService>`)
+         * ``value`` (``bool``)
+
+      :InputWidget.SetVisibleResponse: Empty
+
+   .. grpc:rpc:: GetEnabled (InputWidget.GetEnabledRequest) returns (InputWidget.GetEnabledResponse)
+
+      Whether the widget responds to input. A disabled widget is drawn dimmed.
+
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
+
+      :InputWidget.GetEnabledRequest:
+         * ``this`` (:grpc:service:`InputWidget <krpc.ksa.InputWidgetService>`)
+
+      :InputWidget.GetEnabledResponse: ``value`` (``bool``)
+
+   .. grpc:rpc:: SetEnabled (InputWidget.SetEnabledRequest) returns (InputWidget.SetEnabledResponse)
+
+      Whether the widget responds to input. A disabled widget is drawn dimmed.
+
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
+
+      :InputWidget.SetEnabledRequest:
+         * ``this`` (:grpc:service:`InputWidget <krpc.ksa.InputWidgetService>`)
+         * ``value`` (``bool``)
+
+      :InputWidget.SetEnabledResponse: Empty
+
+   .. grpc:rpc:: Remove (InputWidget.RemoveRequest) returns (InputWidget.RemoveResponse)
+
+      Remove the widget.
+
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
+
+      :InputWidget.RemoveRequest:
+         * ``this`` (:grpc:service:`InputWidget <krpc.ksa.InputWidgetService>`)
+
+      :InputWidget.RemoveResponse: Empty
+
 .. grpc:service:: WindowService
 
    A window, holding widgets one per line. Created using :grpc:rpc:`UIService.AddWindow <krpc.ksa.UIService.AddWindow>`.
@@ -113,6 +409,8 @@ UI
 
       Whether the widget is visible.
 
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
+
       :Window.GetVisibleRequest:
          * ``this`` (:grpc:service:`Window <krpc.ksa.WindowService>`)
 
@@ -121,6 +419,8 @@ UI
    .. grpc:rpc:: SetVisible (Window.SetVisibleRequest) returns (Window.SetVisibleResponse)
 
       Whether the widget is visible.
+
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
 
       :Window.SetVisibleRequest:
          * ``this`` (:grpc:service:`Window <krpc.ksa.WindowService>`)
@@ -132,6 +432,8 @@ UI
 
       Whether the widget responds to input. A disabled widget is drawn dimmed.
 
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
+
       :Window.GetEnabledRequest:
          * ``this`` (:grpc:service:`Window <krpc.ksa.WindowService>`)
 
@@ -140,6 +442,8 @@ UI
    .. grpc:rpc:: SetEnabled (Window.SetEnabledRequest) returns (Window.SetEnabledResponse)
 
       Whether the widget responds to input. A disabled widget is drawn dimmed.
+
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
 
       :Window.SetEnabledRequest:
          * ``this`` (:grpc:service:`Window <krpc.ksa.WindowService>`)
@@ -150,6 +454,8 @@ UI
    .. grpc:rpc:: AddLabel (Window.AddLabelRequest) returns (Window.AddLabelResponse)
 
       Add a label.
+
+      Inherited from :grpc:service:`Container <krpc.ksa.ContainerService>`.
 
       :Window.AddLabelRequest:
          * ``this`` (:grpc:service:`Window <krpc.ksa.WindowService>`)
@@ -162,6 +468,8 @@ UI
 
       Add a button.
 
+      Inherited from :grpc:service:`Container <krpc.ksa.ContainerService>`.
+
       :Window.AddButtonRequest:
          * ``this`` (:grpc:service:`Window <krpc.ksa.WindowService>`)
          * ``content`` (``string``): The text on the button.
@@ -173,6 +481,8 @@ UI
 
       Add a text input field, empty.
 
+      Inherited from :grpc:service:`Container <krpc.ksa.ContainerService>`.
+
       :Window.AddInputFieldRequest:
          * ``this`` (:grpc:service:`Window <krpc.ksa.WindowService>`)
          * ``label`` (``optional string``): The text shown next to the field. Defaults to ``""``.
@@ -183,6 +493,8 @@ UI
    .. grpc:rpc:: AddSlider (Window.AddSliderRequest) returns (Window.AddSliderResponse)
 
       Add a slider, at its minimum value.
+
+      Inherited from :grpc:service:`Container <krpc.ksa.ContainerService>`.
 
       :Window.AddSliderRequest:
          * ``this`` (:grpc:service:`Window <krpc.ksa.WindowService>`)
@@ -201,6 +513,8 @@ UI
 
       Add a toggle, unchecked.
 
+      Inherited from :grpc:service:`Container <krpc.ksa.ContainerService>`.
+
       :Window.AddToggleRequest:
          * ``this`` (:grpc:service:`Window <krpc.ksa.WindowService>`)
          * ``content`` (``string``): The text shown next to the toggle.
@@ -211,6 +525,8 @@ UI
    .. grpc:rpc:: AddDropdown (Window.AddDropdownRequest) returns (Window.AddDropdownResponse)
 
       Add a dropdown, with no option selected.
+
+      Inherited from :grpc:service:`Container <krpc.ksa.ContainerService>`.
 
       :Window.AddDropdownRequest:
          * ``this`` (:grpc:service:`Window <krpc.ksa.WindowService>`)
@@ -224,6 +540,8 @@ UI
 
       Add a horizontal line.
 
+      Inherited from :grpc:service:`Container <krpc.ksa.ContainerService>`.
+
       :Window.AddSeparatorRequest:
          * ``this`` (:grpc:service:`Window <krpc.ksa.WindowService>`)
          * ``visible`` (``optional bool``): Whether the line is visible. Defaults to ``true``.
@@ -234,6 +552,8 @@ UI
 
       Add a row, which lays out its widgets from left to right.
 
+      Inherited from :grpc:service:`Container <krpc.ksa.ContainerService>`.
+
       :Window.AddRowRequest:
          * ``this`` (:grpc:service:`Window <krpc.ksa.WindowService>`)
          * ``visible`` (``optional bool``): Whether the row is visible. Defaults to ``true``.
@@ -243,6 +563,8 @@ UI
    .. grpc:rpc:: Remove (Window.RemoveRequest) returns (Window.RemoveResponse)
 
       Remove the widget.
+
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
 
       :Window.RemoveRequest:
          * ``this`` (:grpc:service:`Window <krpc.ksa.WindowService>`)
@@ -257,6 +579,8 @@ UI
 
       Whether the widget is visible.
 
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
+
       :Row.GetVisibleRequest:
          * ``this`` (:grpc:service:`Row <krpc.ksa.RowService>`)
 
@@ -265,6 +589,8 @@ UI
    .. grpc:rpc:: SetVisible (Row.SetVisibleRequest) returns (Row.SetVisibleResponse)
 
       Whether the widget is visible.
+
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
 
       :Row.SetVisibleRequest:
          * ``this`` (:grpc:service:`Row <krpc.ksa.RowService>`)
@@ -276,6 +602,8 @@ UI
 
       Whether the widget responds to input. A disabled widget is drawn dimmed.
 
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
+
       :Row.GetEnabledRequest:
          * ``this`` (:grpc:service:`Row <krpc.ksa.RowService>`)
 
@@ -284,6 +612,8 @@ UI
    .. grpc:rpc:: SetEnabled (Row.SetEnabledRequest) returns (Row.SetEnabledResponse)
 
       Whether the widget responds to input. A disabled widget is drawn dimmed.
+
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
 
       :Row.SetEnabledRequest:
          * ``this`` (:grpc:service:`Row <krpc.ksa.RowService>`)
@@ -294,6 +624,8 @@ UI
    .. grpc:rpc:: AddLabel (Row.AddLabelRequest) returns (Row.AddLabelResponse)
 
       Add a label.
+
+      Inherited from :grpc:service:`Container <krpc.ksa.ContainerService>`.
 
       :Row.AddLabelRequest:
          * ``this`` (:grpc:service:`Row <krpc.ksa.RowService>`)
@@ -306,6 +638,8 @@ UI
 
       Add a button.
 
+      Inherited from :grpc:service:`Container <krpc.ksa.ContainerService>`.
+
       :Row.AddButtonRequest:
          * ``this`` (:grpc:service:`Row <krpc.ksa.RowService>`)
          * ``content`` (``string``): The text on the button.
@@ -317,6 +651,8 @@ UI
 
       Add a text input field, empty.
 
+      Inherited from :grpc:service:`Container <krpc.ksa.ContainerService>`.
+
       :Row.AddInputFieldRequest:
          * ``this`` (:grpc:service:`Row <krpc.ksa.RowService>`)
          * ``label`` (``optional string``): The text shown next to the field. Defaults to ``""``.
@@ -327,6 +663,8 @@ UI
    .. grpc:rpc:: AddSlider (Row.AddSliderRequest) returns (Row.AddSliderResponse)
 
       Add a slider, at its minimum value.
+
+      Inherited from :grpc:service:`Container <krpc.ksa.ContainerService>`.
 
       :Row.AddSliderRequest:
          * ``this`` (:grpc:service:`Row <krpc.ksa.RowService>`)
@@ -345,6 +683,8 @@ UI
 
       Add a toggle, unchecked.
 
+      Inherited from :grpc:service:`Container <krpc.ksa.ContainerService>`.
+
       :Row.AddToggleRequest:
          * ``this`` (:grpc:service:`Row <krpc.ksa.RowService>`)
          * ``content`` (``string``): The text shown next to the toggle.
@@ -355,6 +695,8 @@ UI
    .. grpc:rpc:: AddDropdown (Row.AddDropdownRequest) returns (Row.AddDropdownResponse)
 
       Add a dropdown, with no option selected.
+
+      Inherited from :grpc:service:`Container <krpc.ksa.ContainerService>`.
 
       :Row.AddDropdownRequest:
          * ``this`` (:grpc:service:`Row <krpc.ksa.RowService>`)
@@ -368,6 +710,8 @@ UI
 
       Add a horizontal line.
 
+      Inherited from :grpc:service:`Container <krpc.ksa.ContainerService>`.
+
       :Row.AddSeparatorRequest:
          * ``this`` (:grpc:service:`Row <krpc.ksa.RowService>`)
          * ``visible`` (``optional bool``): Whether the line is visible. Defaults to ``true``.
@@ -378,6 +722,8 @@ UI
 
       Add a row, which lays out its widgets from left to right.
 
+      Inherited from :grpc:service:`Container <krpc.ksa.ContainerService>`.
+
       :Row.AddRowRequest:
          * ``this`` (:grpc:service:`Row <krpc.ksa.RowService>`)
          * ``visible`` (``optional bool``): Whether the row is visible. Defaults to ``true``.
@@ -387,6 +733,8 @@ UI
    .. grpc:rpc:: Remove (Row.RemoveRequest) returns (Row.RemoveResponse)
 
       Remove the widget.
+
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
 
       :Row.RemoveRequest:
          * ``this`` (:grpc:service:`Row <krpc.ksa.RowService>`)
@@ -420,6 +768,8 @@ UI
 
       Whether the widget is visible.
 
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
+
       :Label.GetVisibleRequest:
          * ``this`` (:grpc:service:`Label <krpc.ksa.LabelService>`)
 
@@ -428,6 +778,8 @@ UI
    .. grpc:rpc:: SetVisible (Label.SetVisibleRequest) returns (Label.SetVisibleResponse)
 
       Whether the widget is visible.
+
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
 
       :Label.SetVisibleRequest:
          * ``this`` (:grpc:service:`Label <krpc.ksa.LabelService>`)
@@ -439,6 +791,8 @@ UI
 
       Whether the widget responds to input. A disabled widget is drawn dimmed.
 
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
+
       :Label.GetEnabledRequest:
          * ``this`` (:grpc:service:`Label <krpc.ksa.LabelService>`)
 
@@ -447,6 +801,8 @@ UI
    .. grpc:rpc:: SetEnabled (Label.SetEnabledRequest) returns (Label.SetEnabledResponse)
 
       Whether the widget responds to input. A disabled widget is drawn dimmed.
+
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
 
       :Label.SetEnabledRequest:
          * ``this`` (:grpc:service:`Label <krpc.ksa.LabelService>`)
@@ -457,6 +813,8 @@ UI
    .. grpc:rpc:: Remove (Label.RemoveRequest) returns (Label.RemoveResponse)
 
       Remove the widget.
+
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
 
       :Label.RemoveRequest:
          * ``this`` (:grpc:service:`Label <krpc.ksa.LabelService>`)
@@ -519,6 +877,8 @@ UI
 
       Whether the widget is visible.
 
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
+
       :Button.GetVisibleRequest:
          * ``this`` (:grpc:service:`Button <krpc.ksa.ButtonService>`)
 
@@ -527,6 +887,8 @@ UI
    .. grpc:rpc:: SetVisible (Button.SetVisibleRequest) returns (Button.SetVisibleResponse)
 
       Whether the widget is visible.
+
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
 
       :Button.SetVisibleRequest:
          * ``this`` (:grpc:service:`Button <krpc.ksa.ButtonService>`)
@@ -538,6 +900,8 @@ UI
 
       Whether the widget responds to input. A disabled widget is drawn dimmed.
 
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
+
       :Button.GetEnabledRequest:
          * ``this`` (:grpc:service:`Button <krpc.ksa.ButtonService>`)
 
@@ -546,6 +910,8 @@ UI
    .. grpc:rpc:: SetEnabled (Button.SetEnabledRequest) returns (Button.SetEnabledResponse)
 
       Whether the widget responds to input. A disabled widget is drawn dimmed.
+
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
 
       :Button.SetEnabledRequest:
          * ``this`` (:grpc:service:`Button <krpc.ksa.ButtonService>`)
@@ -556,6 +922,8 @@ UI
    .. grpc:rpc:: Remove (Button.RemoveRequest) returns (Button.RemoveResponse)
 
       Remove the widget.
+
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
 
       :Button.RemoveRequest:
          * ``this`` (:grpc:service:`Button <krpc.ksa.ButtonService>`)
@@ -611,7 +979,9 @@ UI
 
    .. grpc:rpc:: GetChanged (InputField.GetChangedRequest) returns (InputField.GetChangedResponse)
 
-      Whether the text has been edited.
+      Whether the player has changed the widget's value.
+
+      Inherited from :grpc:service:`InputWidget <krpc.ksa.InputWidgetService>`.
 
       :InputField.GetChangedRequest:
          * ``this`` (:grpc:service:`InputField <krpc.ksa.InputFieldService>`)
@@ -620,12 +990,14 @@ UI
 
       .. note::
 
-         An edit sets this to ``true``, and it stays ``true`` until set to
-         ``false``. Setting :grpc:rpc:`InputFieldService.GetValue <krpc.ksa.InputFieldService.GetValue>` leaves it unchanged.
+         A change sets this to ``true``, and it stays ``true`` until set to
+         ``false``. Setting the value from a client leaves it unchanged.
 
    .. grpc:rpc:: SetChanged (InputField.SetChangedRequest) returns (InputField.SetChangedResponse)
 
-      Whether the text has been edited.
+      Whether the player has changed the widget's value.
+
+      Inherited from :grpc:service:`InputWidget <krpc.ksa.InputWidgetService>`.
 
       :InputField.SetChangedRequest:
          * ``this`` (:grpc:service:`InputField <krpc.ksa.InputFieldService>`)
@@ -635,12 +1007,14 @@ UI
 
       .. note::
 
-         An edit sets this to ``true``, and it stays ``true`` until set to
-         ``false``. Setting :grpc:rpc:`InputFieldService.GetValue <krpc.ksa.InputFieldService.GetValue>` leaves it unchanged.
+         A change sets this to ``true``, and it stays ``true`` until set to
+         ``false``. Setting the value from a client leaves it unchanged.
 
    .. grpc:rpc:: GetVisible (InputField.GetVisibleRequest) returns (InputField.GetVisibleResponse)
 
       Whether the widget is visible.
+
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
 
       :InputField.GetVisibleRequest:
          * ``this`` (:grpc:service:`InputField <krpc.ksa.InputFieldService>`)
@@ -650,6 +1024,8 @@ UI
    .. grpc:rpc:: SetVisible (InputField.SetVisibleRequest) returns (InputField.SetVisibleResponse)
 
       Whether the widget is visible.
+
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
 
       :InputField.SetVisibleRequest:
          * ``this`` (:grpc:service:`InputField <krpc.ksa.InputFieldService>`)
@@ -661,6 +1037,8 @@ UI
 
       Whether the widget responds to input. A disabled widget is drawn dimmed.
 
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
+
       :InputField.GetEnabledRequest:
          * ``this`` (:grpc:service:`InputField <krpc.ksa.InputFieldService>`)
 
@@ -669,6 +1047,8 @@ UI
    .. grpc:rpc:: SetEnabled (InputField.SetEnabledRequest) returns (InputField.SetEnabledResponse)
 
       Whether the widget responds to input. A disabled widget is drawn dimmed.
+
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
 
       :InputField.SetEnabledRequest:
          * ``this`` (:grpc:service:`InputField <krpc.ksa.InputFieldService>`)
@@ -679,6 +1059,8 @@ UI
    .. grpc:rpc:: Remove (InputField.RemoveRequest) returns (InputField.RemoveResponse)
 
       Remove the widget.
+
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
 
       :InputField.RemoveRequest:
          * ``this`` (:grpc:service:`InputField <krpc.ksa.InputFieldService>`)
@@ -783,7 +1165,9 @@ UI
 
    .. grpc:rpc:: GetChanged (Slider.GetChangedRequest) returns (Slider.GetChangedResponse)
 
-      Whether the value has been changed by dragging the slider.
+      Whether the player has changed the widget's value.
+
+      Inherited from :grpc:service:`InputWidget <krpc.ksa.InputWidgetService>`.
 
       :Slider.GetChangedRequest:
          * ``this`` (:grpc:service:`Slider <krpc.ksa.SliderService>`)
@@ -793,11 +1177,13 @@ UI
       .. note::
 
          A change sets this to ``true``, and it stays ``true`` until set to
-         ``false``. Setting :grpc:rpc:`SliderService.GetValue <krpc.ksa.SliderService.GetValue>` leaves it unchanged.
+         ``false``. Setting the value from a client leaves it unchanged.
 
    .. grpc:rpc:: SetChanged (Slider.SetChangedRequest) returns (Slider.SetChangedResponse)
 
-      Whether the value has been changed by dragging the slider.
+      Whether the player has changed the widget's value.
+
+      Inherited from :grpc:service:`InputWidget <krpc.ksa.InputWidgetService>`.
 
       :Slider.SetChangedRequest:
          * ``this`` (:grpc:service:`Slider <krpc.ksa.SliderService>`)
@@ -808,11 +1194,13 @@ UI
       .. note::
 
          A change sets this to ``true``, and it stays ``true`` until set to
-         ``false``. Setting :grpc:rpc:`SliderService.GetValue <krpc.ksa.SliderService.GetValue>` leaves it unchanged.
+         ``false``. Setting the value from a client leaves it unchanged.
 
    .. grpc:rpc:: GetVisible (Slider.GetVisibleRequest) returns (Slider.GetVisibleResponse)
 
       Whether the widget is visible.
+
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
 
       :Slider.GetVisibleRequest:
          * ``this`` (:grpc:service:`Slider <krpc.ksa.SliderService>`)
@@ -822,6 +1210,8 @@ UI
    .. grpc:rpc:: SetVisible (Slider.SetVisibleRequest) returns (Slider.SetVisibleResponse)
 
       Whether the widget is visible.
+
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
 
       :Slider.SetVisibleRequest:
          * ``this`` (:grpc:service:`Slider <krpc.ksa.SliderService>`)
@@ -833,6 +1223,8 @@ UI
 
       Whether the widget responds to input. A disabled widget is drawn dimmed.
 
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
+
       :Slider.GetEnabledRequest:
          * ``this`` (:grpc:service:`Slider <krpc.ksa.SliderService>`)
 
@@ -841,6 +1233,8 @@ UI
    .. grpc:rpc:: SetEnabled (Slider.SetEnabledRequest) returns (Slider.SetEnabledResponse)
 
       Whether the widget responds to input. A disabled widget is drawn dimmed.
+
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
 
       :Slider.SetEnabledRequest:
          * ``this`` (:grpc:service:`Slider <krpc.ksa.SliderService>`)
@@ -851,6 +1245,8 @@ UI
    .. grpc:rpc:: Remove (Slider.RemoveRequest) returns (Slider.RemoveResponse)
 
       Remove the widget.
+
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
 
       :Slider.RemoveRequest:
          * ``this`` (:grpc:service:`Slider <krpc.ksa.SliderService>`)
@@ -901,7 +1297,9 @@ UI
 
    .. grpc:rpc:: GetChanged (Toggle.GetChangedRequest) returns (Toggle.GetChangedResponse)
 
-      Whether the toggle has been clicked.
+      Whether the player has changed the widget's value.
+
+      Inherited from :grpc:service:`InputWidget <krpc.ksa.InputWidgetService>`.
 
       :Toggle.GetChangedRequest:
          * ``this`` (:grpc:service:`Toggle <krpc.ksa.ToggleService>`)
@@ -910,12 +1308,14 @@ UI
 
       .. note::
 
-         A click sets this to ``true``, and it stays ``true`` until set to
-         ``false``. Setting :grpc:rpc:`ToggleService.GetChecked <krpc.ksa.ToggleService.GetChecked>` leaves it unchanged.
+         A change sets this to ``true``, and it stays ``true`` until set to
+         ``false``. Setting the value from a client leaves it unchanged.
 
    .. grpc:rpc:: SetChanged (Toggle.SetChangedRequest) returns (Toggle.SetChangedResponse)
 
-      Whether the toggle has been clicked.
+      Whether the player has changed the widget's value.
+
+      Inherited from :grpc:service:`InputWidget <krpc.ksa.InputWidgetService>`.
 
       :Toggle.SetChangedRequest:
          * ``this`` (:grpc:service:`Toggle <krpc.ksa.ToggleService>`)
@@ -925,12 +1325,14 @@ UI
 
       .. note::
 
-         A click sets this to ``true``, and it stays ``true`` until set to
-         ``false``. Setting :grpc:rpc:`ToggleService.GetChecked <krpc.ksa.ToggleService.GetChecked>` leaves it unchanged.
+         A change sets this to ``true``, and it stays ``true`` until set to
+         ``false``. Setting the value from a client leaves it unchanged.
 
    .. grpc:rpc:: GetVisible (Toggle.GetVisibleRequest) returns (Toggle.GetVisibleResponse)
 
       Whether the widget is visible.
+
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
 
       :Toggle.GetVisibleRequest:
          * ``this`` (:grpc:service:`Toggle <krpc.ksa.ToggleService>`)
@@ -940,6 +1342,8 @@ UI
    .. grpc:rpc:: SetVisible (Toggle.SetVisibleRequest) returns (Toggle.SetVisibleResponse)
 
       Whether the widget is visible.
+
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
 
       :Toggle.SetVisibleRequest:
          * ``this`` (:grpc:service:`Toggle <krpc.ksa.ToggleService>`)
@@ -951,6 +1355,8 @@ UI
 
       Whether the widget responds to input. A disabled widget is drawn dimmed.
 
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
+
       :Toggle.GetEnabledRequest:
          * ``this`` (:grpc:service:`Toggle <krpc.ksa.ToggleService>`)
 
@@ -959,6 +1365,8 @@ UI
    .. grpc:rpc:: SetEnabled (Toggle.SetEnabledRequest) returns (Toggle.SetEnabledResponse)
 
       Whether the widget responds to input. A disabled widget is drawn dimmed.
+
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
 
       :Toggle.SetEnabledRequest:
          * ``this`` (:grpc:service:`Toggle <krpc.ksa.ToggleService>`)
@@ -969,6 +1377,8 @@ UI
    .. grpc:rpc:: Remove (Toggle.RemoveRequest) returns (Toggle.RemoveResponse)
 
       Remove the widget.
+
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
 
       :Toggle.RemoveRequest:
          * ``this`` (:grpc:service:`Toggle <krpc.ksa.ToggleService>`)
@@ -1056,7 +1466,9 @@ UI
 
    .. grpc:rpc:: GetChanged (Dropdown.GetChangedRequest) returns (Dropdown.GetChangedResponse)
 
-      Whether an option has been chosen from the list.
+      Whether the player has changed the widget's value.
+
+      Inherited from :grpc:service:`InputWidget <krpc.ksa.InputWidgetService>`.
 
       :Dropdown.GetChangedRequest:
          * ``this`` (:grpc:service:`Dropdown <krpc.ksa.DropdownService>`)
@@ -1065,12 +1477,14 @@ UI
 
       .. note::
 
-         A choice sets this to ``true``, and it stays ``true`` until set to
-         ``false``. Setting :grpc:rpc:`DropdownService.GetSelectedIndex <krpc.ksa.DropdownService.GetSelectedIndex>` leaves it unchanged.
+         A change sets this to ``true``, and it stays ``true`` until set to
+         ``false``. Setting the value from a client leaves it unchanged.
 
    .. grpc:rpc:: SetChanged (Dropdown.SetChangedRequest) returns (Dropdown.SetChangedResponse)
 
-      Whether an option has been chosen from the list.
+      Whether the player has changed the widget's value.
+
+      Inherited from :grpc:service:`InputWidget <krpc.ksa.InputWidgetService>`.
 
       :Dropdown.SetChangedRequest:
          * ``this`` (:grpc:service:`Dropdown <krpc.ksa.DropdownService>`)
@@ -1080,12 +1494,14 @@ UI
 
       .. note::
 
-         A choice sets this to ``true``, and it stays ``true`` until set to
-         ``false``. Setting :grpc:rpc:`DropdownService.GetSelectedIndex <krpc.ksa.DropdownService.GetSelectedIndex>` leaves it unchanged.
+         A change sets this to ``true``, and it stays ``true`` until set to
+         ``false``. Setting the value from a client leaves it unchanged.
 
    .. grpc:rpc:: GetVisible (Dropdown.GetVisibleRequest) returns (Dropdown.GetVisibleResponse)
 
       Whether the widget is visible.
+
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
 
       :Dropdown.GetVisibleRequest:
          * ``this`` (:grpc:service:`Dropdown <krpc.ksa.DropdownService>`)
@@ -1095,6 +1511,8 @@ UI
    .. grpc:rpc:: SetVisible (Dropdown.SetVisibleRequest) returns (Dropdown.SetVisibleResponse)
 
       Whether the widget is visible.
+
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
 
       :Dropdown.SetVisibleRequest:
          * ``this`` (:grpc:service:`Dropdown <krpc.ksa.DropdownService>`)
@@ -1106,6 +1524,8 @@ UI
 
       Whether the widget responds to input. A disabled widget is drawn dimmed.
 
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
+
       :Dropdown.GetEnabledRequest:
          * ``this`` (:grpc:service:`Dropdown <krpc.ksa.DropdownService>`)
 
@@ -1114,6 +1534,8 @@ UI
    .. grpc:rpc:: SetEnabled (Dropdown.SetEnabledRequest) returns (Dropdown.SetEnabledResponse)
 
       Whether the widget responds to input. A disabled widget is drawn dimmed.
+
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
 
       :Dropdown.SetEnabledRequest:
          * ``this`` (:grpc:service:`Dropdown <krpc.ksa.DropdownService>`)
@@ -1124,6 +1546,8 @@ UI
    .. grpc:rpc:: Remove (Dropdown.RemoveRequest) returns (Dropdown.RemoveResponse)
 
       Remove the widget.
+
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
 
       :Dropdown.RemoveRequest:
          * ``this`` (:grpc:service:`Dropdown <krpc.ksa.DropdownService>`)
@@ -1138,6 +1562,8 @@ UI
 
       Whether the widget is visible.
 
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
+
       :Separator.GetVisibleRequest:
          * ``this`` (:grpc:service:`Separator <krpc.ksa.SeparatorService>`)
 
@@ -1146,6 +1572,8 @@ UI
    .. grpc:rpc:: SetVisible (Separator.SetVisibleRequest) returns (Separator.SetVisibleResponse)
 
       Whether the widget is visible.
+
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
 
       :Separator.SetVisibleRequest:
          * ``this`` (:grpc:service:`Separator <krpc.ksa.SeparatorService>`)
@@ -1157,6 +1585,8 @@ UI
 
       Whether the widget responds to input. A disabled widget is drawn dimmed.
 
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
+
       :Separator.GetEnabledRequest:
          * ``this`` (:grpc:service:`Separator <krpc.ksa.SeparatorService>`)
 
@@ -1165,6 +1595,8 @@ UI
    .. grpc:rpc:: SetEnabled (Separator.SetEnabledRequest) returns (Separator.SetEnabledResponse)
 
       Whether the widget responds to input. A disabled widget is drawn dimmed.
+
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
 
       :Separator.SetEnabledRequest:
          * ``this`` (:grpc:service:`Separator <krpc.ksa.SeparatorService>`)
@@ -1175,6 +1607,8 @@ UI
    .. grpc:rpc:: Remove (Separator.RemoveRequest) returns (Separator.RemoveResponse)
 
       Remove the widget.
+
+      Inherited from :grpc:service:`Widget <krpc.ksa.WidgetService>`.
 
       :Separator.RemoveRequest:
          * ``this`` (:grpc:service:`Separator <krpc.ksa.SeparatorService>`)

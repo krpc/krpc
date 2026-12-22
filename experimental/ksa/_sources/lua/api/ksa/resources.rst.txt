@@ -74,8 +74,8 @@ Resources
       .. note::
 
          Propellant flows from tanks transferring out to tanks of the same vehicle transferring
-         in, and the transfer draws battery power. Setting a transfer throws an exception if
-         the running version of KSA does not support it.
+         in, and the transfer draws battery power. Setting a direction starts the vehicle's
+         transfer, as the part window's buttons do. See :attr:`KSA.Vehicle.resource_transfer`.
 
 
 
@@ -97,6 +97,268 @@ Resources
    .. data:: out
 
       Out of the tank, to tanks transferring in.
+
+
+
+.. class:: ResourceTransfer
+
+   The transfer of propellant between a vehicle's tanks, or of charge between its batteries,
+   as the game's Resources window sets it up. Obtained from
+   :attr:`KSA.Vehicle.resource_transfer`.
+
+   .. note::
+
+      A vehicle has one transfer. It runs from the tanks or batteries on its from side to those
+      on its to side, until the from side is empty or the to side full. Pumping propellant
+      draws power. The game does not save the transfer.
+
+   .. attribute:: kind: KSA.TransferKind
+
+      Whether the transfer moves propellant or charge.
+
+      :Attribute: Can be read or written
+
+      .. note::
+
+         Changing it stops the transfer. Adding a tank or a battery sets it.
+
+   .. attribute:: from_tanks: List
+
+      The tanks the transfer draws from.
+
+      :Attribute: Read-only, cannot be set
+
+   .. attribute:: to_tanks: List
+
+      The tanks the transfer fills.
+
+      :Attribute: Read-only, cannot be set
+
+   .. attribute:: from_batteries: List
+
+      The batteries the transfer draws from.
+
+      :Attribute: Read-only, cannot be set
+
+   .. attribute:: to_batteries: List
+
+      The batteries the transfer charges.
+
+      :Attribute: Read-only, cannot be set
+
+   .. method:: add_tank(tank: KSA.Tank, side: KSA.TransferSide)
+
+      Put a tank on a side of the transfer, and set :attr:`KSA.ResourceTransfer.kind` to tanks.
+
+      :param tank: A tank of the vehicle.
+      :param side: The side.
+
+      .. note::
+
+         Throws an exception if the tank is not in the vehicle.
+
+   .. method:: remove_tank(tank: KSA.Tank)
+
+      Take a tank off the transfer.
+
+      :param tank: The tank.
+
+   .. method:: add_battery(battery: KSA.Battery, side: KSA.TransferSide)
+
+      Put a battery on a side of the transfer, and set :attr:`KSA.ResourceTransfer.kind` to batteries.
+
+      :param battery: A battery of the vehicle.
+      :param side: The side.
+
+      .. note::
+
+         Throws an exception if the battery is not in the vehicle.
+
+   .. method:: remove_battery(battery: KSA.Battery)
+
+      Take a battery off the transfer.
+
+      :param battery: The battery.
+
+   .. method:: clear()
+
+      Take every tank and battery off the transfer, and stop it.
+
+   .. attribute:: resources: List
+
+      The names of the substances the vehicle's tanks hold, which
+      :attr:`KSA.ResourceTransfer.resource` can be set to.
+
+      :Attribute: Read-only, cannot be set
+
+   .. attribute:: mixtures: List
+
+      The names of the mixtures the vehicle's tanks are set up for, which
+      :attr:`KSA.ResourceTransfer.mixture` can be set to.
+
+      :Attribute: Read-only, cannot be set
+
+   .. attribute:: resource: string | nil
+
+      The name of the one substance the transfer moves, or ``nil`` if it moves every
+      substance or a mixture.
+
+      :Attribute: Can be read or written
+
+      .. note::
+
+         Setting it clears :attr:`KSA.ResourceTransfer.mixture`. Throws an exception if no tank of the vehicle
+         holds the substance. See :attr:`KSA.ResourceTransfer.resources`.
+
+   .. attribute:: mixture: string | nil
+
+      The name of the mixture the transfer moves, at its mix ratio, or ``nil`` if it
+      moves no mixture.
+
+      :Attribute: Can be read or written
+
+      .. note::
+
+         Setting it clears :attr:`KSA.ResourceTransfer.resource`. Throws an exception if no tank of the vehicle
+         is set up for the mixture. See :attr:`KSA.ResourceTransfer.mixtures`.
+
+   .. attribute:: amount_limit: number
+
+      The amount after which the transfer stops, in kilograms of propellant or joules of
+      charge. Infinite for no limit.
+
+      :Attribute: Can be read or written
+
+      .. note::
+
+         Throws an exception if the amount is not a positive number.
+
+   .. attribute:: moved: number
+
+      The amount the transfer has moved since it started, in kilograms of propellant or
+      joules of charge.
+
+      :Attribute: Read-only, cannot be set
+
+   .. attribute:: running: boolean
+
+      Whether the transfer is running.
+
+      :Attribute: Read-only, cannot be set
+
+      .. note::
+
+         A running transfer waits while it has no power or the propellant use of its tanks
+         is off. See :attr:`KSA.ResourceTransfer.block`.
+
+   .. attribute:: block: KSA.TransferBlock
+
+      Why the transfer waits or last stopped, or :data:`KSA.TransferBlock.none` if it is
+      moving or has never run.
+
+      :Attribute: Read-only, cannot be set
+
+   .. method:: start()
+
+      Start the transfer.
+
+
+      .. note::
+
+         Throws an exception if the transfer cannot start, with the reason the Resources
+         window gives.
+
+   .. method:: stop()
+
+      Stop the transfer.
+
+
+
+.. class:: TransferKind
+
+   What a resource transfer moves. See :attr:`KSA.ResourceTransfer.kind`.
+
+
+   .. data:: tanks
+
+      Propellant between tanks.
+
+
+   .. data:: batteries
+
+      Charge between batteries.
+
+
+
+.. class:: TransferSide
+
+   The side of a resource transfer a tank or battery is on.
+
+
+   .. data:: from
+
+      The transfer draws from it.
+
+
+   .. data:: to
+
+      The transfer fills it.
+
+
+
+.. class:: TransferBlock
+
+   Why a resource transfer is not moving. See :attr:`KSA.ResourceTransfer.block`.
+
+
+   .. data:: none
+
+      Nothing blocks the transfer.
+
+
+   .. data:: no_from
+
+      No tank or battery is on the from side.
+
+
+   .. data:: no_to
+
+      No tank or battery is on the to side.
+
+
+   .. data:: nothing_matches
+
+      The from side holds nothing the to side can take.
+
+
+   .. data:: from_empty
+
+      The from side is empty.
+
+
+   .. data:: to_full
+
+      The to side is full.
+
+
+   .. data:: no_power
+
+      The pumps have no power.
+
+
+   .. data:: from_use_disabled
+
+      Propellant use is off for the tanks on the from side.
+
+
+   .. data:: amount_reached
+
+      The transfer moved its amount limit.
+
+
+   .. data:: not_wired
+
+      The batteries are not on the same electrical circuit.
 
 
 

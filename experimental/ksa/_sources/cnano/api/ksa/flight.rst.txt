@@ -66,7 +66,7 @@ Flight
 
       :Game Scenes: Flight
 
-   .. function:: krpc_error_t krpc_KSA_Flight_Biome(krpc_connection_t connection, char * * returnValue, bool * returnValueIsNull, krpc_KSA_Flight_t instance)
+   .. function:: krpc_error_t krpc_KSA_Flight_Biome(krpc_connection_t connection, krpc_string_t * returnValue, bool * returnValueIsNull, krpc_KSA_Flight_t instance)
 
       The biome below the vehicle, or ``nullptr`` if the body has no biomes.
 

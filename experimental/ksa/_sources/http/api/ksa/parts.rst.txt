@@ -18,8 +18,9 @@ A part of a vehicle. Obtained from :http:get:`/ksa/vehicle/(id)/parts`.
    decoupler separates it. Throws an exception once the part no longer exists.
 
 
-A ``Part`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Part`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /ksa/part/(id)/name
@@ -270,6 +271,18 @@ an object takes it as ``(id)``.
    :param id: The identifier of the :ref:`Part <http-KSA.Part>` object.
 
    :resjson list<KSA.Generator> value:
+
+
+
+
+.. http:get:: /ksa/part/(id)/antennas
+
+   The part's antennas.
+
+
+   :param id: The identifier of the :ref:`Part <http-KSA.Part>` object.
+
+   :resjson list<KSA.Antenna> value:
 
 
 
@@ -528,8 +541,9 @@ An engine. Obtained from :http:get:`/ksa/part/(id)/engine`.
    See :http:get:`/ksa/control/(id)/engine-on` and :http:get:`/ksa/control/(id)/throttle`.
 
 
-A ``Engine`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Engine`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /ksa/engine/(id)/part
@@ -575,6 +589,7 @@ an object takes it as ``(id)``.
    :param id: The identifier of the :ref:`Engine <http-KSA.Engine>` object.
 
    :reqjson bool value: The new value.
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -753,6 +768,40 @@ an object takes it as ``(id)``.
 
 
 
+.. http:get:: /ksa/engine/(id)/cycle
+
+   How the engine feeds propellant to its combustion chamber.
+
+
+   :param id: The identifier of the :ref:`Engine <http-KSA.Engine>` object.
+
+   :resjson KSA.EngineCycle value:
+
+
+
+
+
+.. _http-KSA.EngineCycle:
+
+.. rubric:: EngineCycle
+
+How an engine feeds propellant to its combustion chamber. See :http:get:`/ksa/engine/(id)/cycle`.
+
+Passed and returned as the name of one of its values:
+
+
+``"not_modeled"``
+   The game does not model the feed, as for a solid rocket motor.
+
+
+``"pressure_fed"``
+   Tank pressure drives the propellant.
+
+
+``"gas_generator"``
+   Pumps driven by a turbine, which a gas generator drives.
+
+
 
 .. _http-KSA.Gimbal:
 
@@ -767,8 +816,9 @@ A gimbal that steers an engine nozzle. Obtained from :http:get:`/ksa/part/(id)/g
    The flight computer steers it while an engine it belongs to is :http:get:`/ksa/gimbal/(id)/active`.
 
 
-A ``Gimbal`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Gimbal`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /ksa/gimbal/(id)/part
@@ -871,8 +921,9 @@ The RCS thrusters of a part. Obtained from :http:get:`/ksa/part/(id)/rcs`.
    Active thrusters fire when the vehicle's RCS is on. See :http:get:`/ksa/control/(id)/rcs`.
 
 
-A ``RCS`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``RCS`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /ksa/rcs/(id)/part
@@ -904,6 +955,7 @@ an object takes it as ``(id)``.
    :param id: The identifier of the :ref:`RCS <http-KSA.RCS>` object.
 
    :reqjson bool value: The new value.
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -915,8 +967,9 @@ an object takes it as ``(id)``.
 
 A decoupler. Obtained from :http:get:`/ksa/part/(id)/decoupler`.
 
-A ``Decoupler`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Decoupler`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /ksa/decoupler/(id)/part
@@ -964,6 +1017,7 @@ an object takes it as ``(id)``.
    :param id: The identifier of the :ref:`Decoupler <http-KSA.Decoupler>` object.
 
    :resjson list<KSA.Vehicle> value: The vehicles that separated from this one.
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -976,8 +1030,9 @@ an object takes it as ``(id)``.
 
 A parachute. Obtained from :http:get:`/ksa/part/(id)/parachute`.
 
-A ``Parachute`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Parachute`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /ksa/parachute/(id)/part
@@ -1048,6 +1103,7 @@ an object takes it as ``(id)``.
 
    :param id: The identifier of the :ref:`Parachute <http-KSA.Parachute>` object.
 
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -1061,6 +1117,7 @@ an object takes it as ``(id)``.
 
    :param id: The identifier of the :ref:`Parachute <http-KSA.Parachute>` object.
 
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -1119,8 +1176,9 @@ Passed and returned as the name of one of its values:
 
 A docking port. Obtained from :http:get:`/ksa/part/(id)/docking-port`.
 
-A ``DockingPort`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``DockingPort`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /ksa/docking-port/(id)/part
@@ -1205,6 +1263,7 @@ an object takes it as ``(id)``.
    :param id: The identifier of the :ref:`DockingPort <http-KSA.DockingPort>` object.
 
    :resjson list<KSA.Vehicle> value: The new vehicles.
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -1224,8 +1283,9 @@ module door. Obtained from :http:get:`/ksa/part/(id)/deployables`.
    in the game does.
 
 
-A ``Deployable`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Deployable`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /ksa/deployable/(id)/part
@@ -1263,6 +1323,7 @@ an object takes it as ``(id)``.
 
    :param id: The identifier of the :ref:`Deployable <http-KSA.Deployable>` object.
 
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -1279,6 +1340,7 @@ an object takes it as ``(id)``.
 
    :param id: The identifier of the :ref:`Deployable <http-KSA.Deployable>` object.
 
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -1322,8 +1384,9 @@ Passed and returned as the name of one of its values:
 A magnetic scoop, which collects gas from space into the vehicle's tanks. Obtained from
 :http:get:`/ksa/part/(id)/magnetic-scoops`.
 
-A ``MagneticScoop`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``MagneticScoop`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /ksa/magnetic-scoop/(id)/part

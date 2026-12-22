@@ -1,0 +1,446 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: ksa
+   :no-index:
+
+Body
+====
+
+
+.. go:type:: Body
+
+   A planet, moon or star. See :go:meth:`~ksa.Service.Bodies`.
+
+   .. go:method:: Name(ctx context.Context) (string, error)
+
+      The name of the body.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``string``
+   
+
+   .. go:method:: IsStar(ctx context.Context) (bool, error)
+
+      Whether the body is a star.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: Mass(ctx context.Context) (float64, error)
+
+      The mass of the body, in kilograms.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: GravitationalParameter(ctx context.Context) (float64, error)
+
+      The standard gravitational parameter of the body, in cubic meters per second squared.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: Radius(ctx context.Context) (float64, error)
+
+      The radius of the body, in meters.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: AtmosphereRadius(ctx context.Context) (float64, error)
+
+      The radius of the top of the atmosphere, in meters. Zero for a body with no
+      atmosphere.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: HasAtmosphere(ctx context.Context) (bool, error)
+
+      Whether the body has an atmosphere.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: SeaLevelPressure(ctx context.Context) (float32, error)
+
+      The atmospheric pressure at the body's mean radius, in pascals. Zero for a body
+      with no atmosphere.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: SeaLevelDensity(ctx context.Context) (float32, error)
+
+      The density of the atmosphere at the body's mean radius, in kilograms per cubic
+      meter. Zero for a body with no atmosphere.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: ScaleHeight(ctx context.Context) (float32, error)
+
+      The height over which the atmospheric pressure falls by a factor of ``e`` at
+      sea level, in meters. Zero for a body with no atmosphere.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: PressureAt(ctx context.Context, altitude float64) (float32, error)
+
+      The atmospheric pressure at an altitude, in pascals. Zero for a body with no
+      atmosphere.
+
+      :param altitude: Altitude above the body's mean radius, in meters.
+      :rtype: ``float32``
+   
+
+   .. go:method:: DensityAt(ctx context.Context, altitude float64) (float32, error)
+
+      The density of the atmosphere at an altitude, in kilograms per cubic meter. Zero
+      for a body with no atmosphere.
+
+      :param altitude: Altitude above the body's mean radius, in meters.
+      :rtype: ``float32``
+   
+
+   .. go:method:: TemperatureAt(ctx context.Context, altitude float64) (float32, error)
+
+      The temperature of the atmosphere at an altitude, in kelvin. Zero for a body with
+      no atmosphere, or above the atmosphere.
+
+      :param altitude: Altitude above the body's mean radius, in meters.
+      :rtype: ``float32``
+   
+
+   .. go:method:: SpeedOfSoundAt(ctx context.Context, altitude float64) (float32, error)
+
+      The speed of sound in the atmosphere at an altitude, in meters per second. Zero for
+      a body with no atmosphere, or above the atmosphere.
+
+      :param altitude: Altitude above the body's mean radius, in meters.
+      :rtype: ``float32``
+   
+
+   .. go:method:: AtmosphereOxygenFraction(ctx context.Context) (float32, error)
+
+      The fraction of the atmosphere that is oxygen, by volume. Zero for a body with no
+      atmosphere.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: AtmosphereMolarMass(ctx context.Context) (float32, error)
+
+      The mean molar mass of the atmosphere, in kilograms per mole. Zero for a body with
+      no atmosphere.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: HasOcean(ctx context.Context) (bool, error)
+
+      Whether the body has an ocean.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: OceanDensity(ctx context.Context) (float32, error)
+
+      The density of the ocean, in kilograms per cubic meter. Zero for a body with no
+      ocean.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: GeomagneticStormLevel(ctx context.Context) (int32, error)
+
+      The level of the geomagnetic storm at the body, from 0 for none to 5 for the most
+      severe. The G level of the game's space weather window. Zero for a body with no
+      magnetosphere.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``int32``
+   
+
+   .. go:method:: DstIndex(ctx context.Context) (float32, error)
+
+      The disturbance storm time index of the body, in teslas. It falls below zero in a
+      geomagnetic storm. Zero for a body with no magnetosphere.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: SolarActivity(ctx context.Context) (float32, error)
+
+      The activity of a star, from 0 at the minimum of its cycle to 1 at the maximum.
+      Zero for a body that is not a star.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: SolarActivityRising(ctx context.Context) (bool, error)
+
+      Whether the activity of a star is rising toward the maximum of its cycle.
+      False for a body that is not a star, or a star with no cycle.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: TimeToSolarActivityTurn(ctx context.Context) (float32, error)
+
+      The time until the activity of a star reaches the maximum or minimum of its cycle,
+      in seconds. Not a number for a body that is not a star, or a star with no cycle.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: CoronalMassEjectionsPerDay(ctx context.Context) (float32, error)
+
+      The mean number of coronal mass ejections a star throws out per day, at its
+      current activity. Zero for a body that is not a star.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: ActiveRegionCount(ctx context.Context) (int32, error)
+
+      The number of active regions on a star, the sources of its eruptions. Zero for a
+      body that is not a star.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``int32``
+   
+
+   .. go:method:: RecentCoronalMassEjections(ctx context.Context) ([]CoronalMassEjection, error)
+
+      The fast coronal mass ejections a star threw out in the last three days, as the
+      game's space weather window lists them. Empty for a body that is not a star.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]CoronalMassEjection``
+   
+
+   .. go:method:: SurfaceGravity(ctx context.Context) (float32, error)
+
+      The acceleration due to gravity at the body's mean radius, in meters per second
+      squared.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: RotationalSpeed(ctx context.Context) (float32, error)
+
+      The rate at which the body rotates about its axis, in radians per second.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: RotationalPeriod(ctx context.Context) (float32, error)
+
+      The time the body takes to rotate once about its axis, relative to the stars, in
+      seconds. Infinite for a body that does not rotate.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: SphereOfInfluence(ctx context.Context) (float64, error)
+
+      The radius of the body's sphere of influence, in meters. Not a number for a body
+      that orbits nothing.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: Parent(ctx context.Context) (Body, error)
+
+      The body this body orbits, or ``nil`` if it orbits nothing.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.Body`
+   
+
+   .. go:method:: Satellites(ctx context.Context) ([]Body, error)
+
+      The bodies that orbit this body.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Body``
+   
+
+   .. go:method:: Orbit(ctx context.Context) (Orbit, error)
+
+      The orbit of the body, or ``nil`` if it orbits nothing.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.Orbit`
+   
+
+   .. go:method:: SurfaceHeight(ctx context.Context, latitude float64, longitude float64) (float64, error)
+
+      The height of the terrain or the sea surface, whichever is higher, at a point on
+      the body, in meters above the body's mean radius.
+
+      :param latitude: Latitude, in degrees.
+      :param longitude: Longitude, in degrees.
+      :rtype: ``float64``
+   
+
+   .. go:method:: BedrockHeight(ctx context.Context, latitude float64, longitude float64) (float64, error)
+
+      The height of the terrain at a point on the body, in meters above the body's mean
+      radius. Below the sea, this is the height of the sea floor.
+
+      :param latitude: Latitude, in degrees.
+      :param longitude: Longitude, in degrees.
+      :rtype: ``float64``
+   
+
+      .. note::
+
+         Zero for a body with no terrain, such as a gas giant.
+
+   .. go:method:: LaunchSites(ctx context.Context) ([]string, error)
+
+      The names of the launch sites on the body. See :go:meth:`~ksa.Service.LaunchVehicle`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]string``
+   
+
+   .. go:method:: GroundStations(ctx context.Context) ([]string, error)
+
+      The names of the ground stations on the body.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]string``
+   
+
+   .. go:method:: Biomes(ctx context.Context) ([]string, error)
+
+      The names of the body's biomes. Empty for a body with no biomes.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]string``
+   
+
+   .. go:method:: BiomeAt(ctx context.Context, latitude float64, longitude float64) (*string, error)
+
+      The biome at a point on the body, or ``nil`` if the body has no biomes.
+
+      :param latitude: Latitude, in degrees.
+      :param longitude: Longitude, in degrees.
+      :rtype: ``*string``
+   
+
+   .. go:method:: ReferenceFrame(ctx context.Context) (ReferenceFrame, error)
+
+      The reference frame fixed to the body, with its origin at the body's center. The
+      z axis points to the north pole, the x axis to latitude and longitude zero, and the
+      y axis to latitude zero and longitude 90 degrees east. The frame rotates with the
+      body.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.ReferenceFrame`
+   
+
+   .. go:method:: NonRotatingReferenceFrame(ctx context.Context) (ReferenceFrame, error)
+
+      The reference frame with its origin at the body's center that does not rotate. The
+      z axis points to the north pole, and the x and y axes are fixed relative to the
+      stars.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.ReferenceFrame`
+   
+
+   .. go:method:: Position(ctx context.Context, referenceFrame ReferenceFrame) ([3]float64, error)
+
+      The position of the center of the body, in meters.
+
+      :param referenceFrame: The reference frame of the position.
+      :rtype: ``[3]float64``
+   
+
+   .. go:method:: Velocity(ctx context.Context, referenceFrame ReferenceFrame) ([3]float64, error)
+
+      The velocity of the body, in meters per second.
+
+      :param referenceFrame: The reference frame of the velocity.
+      :rtype: ``[3]float64``
+   
+
+   .. go:method:: Rotation(ctx context.Context, referenceFrame ReferenceFrame) ([4]float64, error)
+
+      The rotation of :go:meth:`~ksa.Body.ReferenceFrame` relative to the given frame.
+
+      :param referenceFrame: The reference frame of the rotation.
+      :rtype: ``[4]float64``
+   
+
+   .. go:method:: AngularVelocity(ctx context.Context, referenceFrame ReferenceFrame) ([3]float64, error)
+
+      The angular velocity of the body, in radians per second. The vector points along
+      the axis of rotation, and its length is the rate of rotation.
+
+      :param referenceFrame: The reference frame of the angular velocity.
+      :rtype: ``[3]float64``
+   
+
+   .. go:method:: SurfacePosition(ctx context.Context, latitude float64, longitude float64, referenceFrame ReferenceFrame) ([3]float64, error)
+
+      The position of a point on the surface, at the body's mean radius, in meters.
+
+      :param latitude: Latitude, in degrees.
+      :param longitude: Longitude, in degrees.
+      :param referenceFrame: The reference frame of the position.
+      :rtype: ``[3]float64``
+   
+
+   .. go:method:: LatitudeAtPosition(ctx context.Context, position [3]float64, referenceFrame ReferenceFrame) (float64, error)
+
+      The latitude of a position, in degrees.
+
+      :param position: Position, in meters.
+      :param referenceFrame: The reference frame of the position.
+      :rtype: ``float64``
+   
+
+   .. go:method:: LongitudeAtPosition(ctx context.Context, position [3]float64, referenceFrame ReferenceFrame) (float64, error)
+
+      The longitude of a position, in degrees.
+
+      :param position: Position, in meters.
+      :param referenceFrame: The reference frame of the position.
+      :rtype: ``float64``
+   
+
+   .. go:method:: AltitudeAtPosition(ctx context.Context, position [3]float64, referenceFrame ReferenceFrame) (float64, error)
+
+      The altitude of a position above the body's mean radius, in meters.
+
+      :param position: Position, in meters.
+      :param referenceFrame: The reference frame of the position.
+      :rtype: ``float64``

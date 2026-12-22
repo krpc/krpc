@@ -1,0 +1,146 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc_ksa::ksa
+
+Control
+=======
+
+
+.. rust:struct:: Control
+
+   The controls of a vehicle: engines, manual inputs, stabilization and sequences.
+   Obtained from :rust:fn:`~krpc_ksa::ksa::Vehicle::control`.
+
+   .. note::
+
+      The rotation and translation inputs act as held keys. Each is on or off, with no
+      partial strength. A held rotation input overrides the auto-pilot on its axis. The game
+      releases the inputs when its window gains or loses focus, or the active vehicle changes.
+
+   .. rust:fn:: throttle(&self) -> krpc::Result<f32>
+              set_throttle(&self, value: f32) -> krpc::Result<()>
+
+      The manual throttle. A value between 0 and 1.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The game raises a value below the vehicle's minimum throttle to the minimum.
+         The engines fire only while :rust:fn:`~krpc_ksa::ksa::Control::engine_on` is set.
+
+   .. rust:fn:: engine_on(&self) -> krpc::Result<bool>
+              set_engine_on(&self, value: bool) -> krpc::Result<()>
+
+      Whether the engines are ignited.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: pitch(&self) -> krpc::Result<i32>
+              set_pitch(&self, value: i32) -> krpc::Result<()>
+
+      The pitch input: 1 for pitch up, -1 for pitch down, 0 for neither.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: yaw(&self) -> krpc::Result<i32>
+              set_yaw(&self, value: i32) -> krpc::Result<()>
+
+      The yaw input: 1 for yaw right, -1 for yaw left, 0 for neither.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: roll(&self) -> krpc::Result<i32>
+              set_roll(&self, value: i32) -> krpc::Result<()>
+
+      The roll input: 1 for roll right, -1 for roll left, 0 for neither.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: forward(&self) -> krpc::Result<i32>
+              set_forward(&self, value: i32) -> krpc::Result<()>
+
+      The forward translation input: 1 for forward, -1 for backward, 0 for neither.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: right(&self) -> krpc::Result<i32>
+              set_right(&self, value: i32) -> krpc::Result<()>
+
+      The right translation input: 1 for right, -1 for left, 0 for neither.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: up(&self) -> krpc::Result<i32>
+              set_up(&self, value: i32) -> krpc::Result<()>
+
+      The up translation input: 1 for up, -1 for down, 0 for neither.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: pulse(&self) -> krpc::Result<bool>
+              set_pulse(&self, value: bool) -> krpc::Result<()>
+
+      Whether the rotation and translation inputs fire the thrusters in short pulses.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: stabilization(&self) -> krpc::Result<bool>
+              set_stabilization(&self, value: bool) -> krpc::Result<()>
+
+      Whether the flight computer is controlling the vehicle's attitude.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Setting it to ``true`` holds the current attitude.
+
+   .. rust:fn:: rcs(&self) -> krpc::Result<bool>
+              set_rcs(&self, value: bool) -> krpc::Result<()>
+
+      Whether the flight computer may use the reaction control thrusters for attitude
+      control.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: lights(&self) -> krpc::Result<bool>
+              set_lights(&self, value: bool) -> krpc::Result<()>
+
+      Whether the vehicle's lights are switched on, as the lights key does.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+   .. rust:fn:: active_sequence(&self) -> krpc::Result<i32>
+
+      The number of the most recently activated sequence, or 0 if none has been.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: activate_next_sequence(&self) -> krpc::Result<Vec<Vehicle>>
+
+      Activates the next sequence, as the staging key does.
+
+      :returns: The vehicles that separated from this one.
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         Throws an exception if the vehicle is not the :rust:fn:`~krpc_ksa::ksa::Ksa::active_vehicle`.

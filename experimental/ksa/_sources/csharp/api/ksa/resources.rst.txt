@@ -15,19 +15,19 @@ Resources
 
       The name of the substance.
 
-      :Game Scenes: All
+   
 
    .. property:: float Amount { get; }
 
       The mass of the substance held, in kilograms.
 
-      :Game Scenes: All
+   
 
    .. property:: float Max { get; }
 
       The mass of the substance the tanks can hold, in kilograms.
 
-      :Game Scenes: All
+   
 
 
 
@@ -39,44 +39,43 @@ Resources
 
       The part the tank is in.
 
-      :Game Scenes: All
+   
 
    .. property:: float Volume { get; }
 
       The volume of the tank, in cubic meters.
 
-      :Game Scenes: All
+   
 
    .. property:: float RatedPressure { get; }
 
       The pressure the tank stores gas at, in pascals. Zero if the tank cannot store gas.
 
-      :Game Scenes: All
+   
 
    .. property:: float FilledFraction { get; }
 
       The fraction of the tank's volume that is filled, between 0 and 1.
 
-      :Game Scenes: All
+   
 
    .. property:: bool PropellantUseEnabled { get; set; }
 
       Whether engines can draw propellant from the tank.
 
-      :Game Scenes: All
+   
 
    .. property:: TankTransferMode TransferMode { get; set; }
 
       The direction the tank transfers propellant in.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
          Propellant flows from tanks transferring out to tanks of the same vehicle transferring
-         in, and the transfer draws battery power. Setting a transfer throws an exception if
-         the running version of KSA does not support it.
+         in, and the transfer draws battery power. Setting a direction starts the vehicle's
+         transfer, as the part window's buttons do. See :prop:`Vehicle.ResourceTransfer`.
 
 
 
@@ -101,6 +100,292 @@ Resources
 
 
 
+.. class:: ResourceTransfer
+
+   The transfer of propellant between a vehicle's tanks, or of charge between its batteries,
+   as the game's Resources window sets it up. Obtained from
+   :prop:`Vehicle.ResourceTransfer`.
+
+   .. note::
+
+      A vehicle has one transfer. It runs from the tanks or batteries on its from side to those
+      on its to side, until the from side is empty or the to side full. Pumping propellant
+      draws power. The game does not save the transfer.
+
+   .. property:: TransferKind Kind { get; set; }
+
+      Whether the transfer moves propellant or charge.
+
+   
+
+      .. note::
+
+         Changing it stops the transfer. Adding a tank or a battery sets it.
+
+   .. property:: System.Collections.Generic.IList<Tank> FromTanks { get; }
+
+      The tanks the transfer draws from.
+
+   
+
+   .. property:: System.Collections.Generic.IList<Tank> ToTanks { get; }
+
+      The tanks the transfer fills.
+
+   
+
+   .. property:: System.Collections.Generic.IList<Battery> FromBatteries { get; }
+
+      The batteries the transfer draws from.
+
+   
+
+   .. property:: System.Collections.Generic.IList<Battery> ToBatteries { get; }
+
+      The batteries the transfer charges.
+
+   
+
+   .. function:: void AddTank(Tank tank, TransferSide side)
+
+      Put a tank on a side of the transfer, and set :prop:`ResourceTransfer.Kind` to tanks.
+
+      :parameters:
+
+       * **tank** -- A tank of the vehicle.
+       * **side** -- The side.
+
+   
+
+      .. note::
+
+         Throws an exception if the tank is not in the vehicle.
+
+   .. function:: void RemoveTank(Tank tank)
+
+      Take a tank off the transfer.
+
+      :parameters:
+
+       * **tank** -- The tank.
+
+   
+
+   .. function:: void AddBattery(Battery battery, TransferSide side)
+
+      Put a battery on a side of the transfer, and set :prop:`ResourceTransfer.Kind` to batteries.
+
+      :parameters:
+
+       * **battery** -- A battery of the vehicle.
+       * **side** -- The side.
+
+   
+
+      .. note::
+
+         Throws an exception if the battery is not in the vehicle.
+
+   .. function:: void RemoveBattery(Battery battery)
+
+      Take a battery off the transfer.
+
+      :parameters:
+
+       * **battery** -- The battery.
+
+   
+
+   .. function:: void Clear()
+
+      Take every tank and battery off the transfer, and stop it.
+
+
+   
+
+   .. property:: System.Collections.Generic.IList<string> Resources { get; }
+
+      The names of the substances the vehicle's tanks hold, which
+      :prop:`ResourceTransfer.Resource` can be set to.
+
+   
+
+   .. property:: System.Collections.Generic.IList<string> Mixtures { get; }
+
+      The names of the mixtures the vehicle's tanks are set up for, which
+      :prop:`ResourceTransfer.Mixture` can be set to.
+
+   
+
+   .. property:: string Resource { get; set; }
+
+      The name of the one substance the transfer moves, or ``null`` if it moves every
+      substance or a mixture.
+
+   
+
+      .. note::
+
+         Setting it clears :prop:`ResourceTransfer.Mixture`. Throws an exception if no tank of the vehicle
+         holds the substance. See :prop:`ResourceTransfer.Resources`.
+
+   .. property:: string Mixture { get; set; }
+
+      The name of the mixture the transfer moves, at its mix ratio, or ``null`` if it
+      moves no mixture.
+
+   
+
+      .. note::
+
+         Setting it clears :prop:`ResourceTransfer.Resource`. Throws an exception if no tank of the vehicle
+         is set up for the mixture. See :prop:`ResourceTransfer.Mixtures`.
+
+   .. property:: float AmountLimit { get; set; }
+
+      The amount after which the transfer stops, in kilograms of propellant or joules of
+      charge. Infinite for no limit.
+
+   
+
+      .. note::
+
+         Throws an exception if the amount is not a positive number.
+
+   .. property:: float Moved { get; }
+
+      The amount the transfer has moved since it started, in kilograms of propellant or
+      joules of charge.
+
+   
+
+   .. property:: bool Running { get; }
+
+      Whether the transfer is running.
+
+   
+
+      .. note::
+
+         A running transfer waits while it has no power or the propellant use of its tanks
+         is off. See :prop:`ResourceTransfer.Block`.
+
+   .. property:: TransferBlock Block { get; }
+
+      Why the transfer waits or last stopped, or :value:`TransferBlock.None` if it is
+      moving or has never run.
+
+   
+
+   .. function:: void Start()
+
+      Start the transfer.
+
+
+   
+
+      .. note::
+
+         Throws an exception if the transfer cannot start, with the reason the Resources
+         window gives.
+
+   .. function:: void Stop()
+
+      Stop the transfer.
+
+
+   
+
+
+
+.. enum:: TransferKind
+
+   What a resource transfer moves. See :prop:`ResourceTransfer.Kind`.
+
+
+   .. enumerator:: Tanks
+
+      Propellant between tanks.
+
+
+   .. enumerator:: Batteries
+
+      Charge between batteries.
+
+
+
+.. enum:: TransferSide
+
+   The side of a resource transfer a tank or battery is on.
+
+
+   .. enumerator:: From
+
+      The transfer draws from it.
+
+
+   .. enumerator:: To
+
+      The transfer fills it.
+
+
+
+.. enum:: TransferBlock
+
+   Why a resource transfer is not moving. See :prop:`ResourceTransfer.Block`.
+
+
+   .. enumerator:: None
+
+      Nothing blocks the transfer.
+
+
+   .. enumerator:: NoFrom
+
+      No tank or battery is on the from side.
+
+
+   .. enumerator:: NoTo
+
+      No tank or battery is on the to side.
+
+
+   .. enumerator:: NothingMatches
+
+      The from side holds nothing the to side can take.
+
+
+   .. enumerator:: FromEmpty
+
+      The from side is empty.
+
+
+   .. enumerator:: ToFull
+
+      The to side is full.
+
+
+   .. enumerator:: NoPower
+
+      The pumps have no power.
+
+
+   .. enumerator:: FromUseDisabled
+
+      Propellant use is off for the tanks on the from side.
+
+
+   .. enumerator:: AmountReached
+
+      The transfer moved its amount limit.
+
+
+   .. enumerator:: NotWired
+
+      The batteries are not on the same electrical circuit.
+
+
+
 .. class:: FuelLink
 
    A fuel line between two parts of a vehicle, which lets propellant flow between them.
@@ -110,25 +395,25 @@ Resources
 
       One of the parts the link joins.
 
-      :Game Scenes: All
+   
 
    .. property:: Part PartB { get; }
 
       The other part the link joins.
 
-      :Game Scenes: All
+   
 
    .. property:: FuelLinkFlow Flow { get; set; }
 
       The direction propellant flows through the link.
 
-      :Game Scenes: All
+   
 
    .. property:: bool Enabled { get; set; }
 
       Whether propellant can flow through the link.
 
-      :Game Scenes: All
+   
 
 
 

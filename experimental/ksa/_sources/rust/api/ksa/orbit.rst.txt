@@ -1,0 +1,442 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc_ksa::ksa
+
+Orbit
+=====
+
+
+.. rust:struct:: Orbit
+
+   An orbit. Obtained from :rust:fn:`~krpc_ksa::ksa::Vehicle::orbit`, :rust:fn:`~krpc_ksa::ksa::Body::orbit`,
+   :rust:fn:`~krpc_ksa::ksa::Burn::orbit` or :rust:fn:`~krpc_ksa::ksa::Orbit::next_orbit`.
+
+   .. note::
+
+      An orbit follows the game's prediction as the trajectory changes. A predicted orbit, from
+      :rust:fn:`~krpc_ksa::ksa::Orbit::next_orbit` or :rust:fn:`~krpc_ksa::ksa::Burn::orbit`, is a position in the vehicle's or the
+      burn's predicted trajectory, and throws an exception while the trajectory is too short to
+      reach it.
+
+   .. rust:fn:: body(&self) -> krpc::Result<Body>
+
+      The body being orbited.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: apoapsis(&self) -> krpc::Result<f64>
+
+      The apoapsis of the orbit, in meters, from the center of the body being orbited.
+      Not a number for a parabolic or hyperbolic orbit.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: periapsis(&self) -> krpc::Result<f64>
+
+      The periapsis of the orbit, in meters, from the center of the body being orbited.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: apoapsis_altitude(&self) -> krpc::Result<f64>
+
+      The apoapsis of the orbit, in meters, above the mean radius of the body being orbited.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: periapsis_altitude(&self) -> krpc::Result<f64>
+
+      The periapsis of the orbit, in meters, above the mean radius of the body being orbited.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: semi_major_axis(&self) -> krpc::Result<f64>
+
+      The semi-major axis of the orbit, in meters. Negative for a hyperbolic orbit.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: semi_minor_axis(&self) -> krpc::Result<f64>
+
+      The semi-minor axis of the orbit, in meters. Not a number for a parabolic or
+      hyperbolic orbit.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: speed(&self) -> krpc::Result<f64>
+
+      The current orbital speed, in meters per second.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: radius(&self) -> krpc::Result<f64>
+
+      The current distance from the center of the body being orbited, in meters.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: period(&self) -> krpc::Result<f64>
+
+      The orbital period, in seconds. Not a number for a parabolic or hyperbolic orbit.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: mean_motion(&self) -> krpc::Result<f64>
+
+      The mean angular motion of the orbit, in radians per second.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: specific_energy(&self) -> krpc::Result<f64>
+
+      The specific orbital energy, the sum of the kinetic and potential energy per unit
+      mass, in joules per kilogram. Negative for an elliptical orbit.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: time_to_apoapsis(&self) -> krpc::Result<f64>
+
+      The time until the next apoapsis, in seconds. Not a number for a parabolic or
+      hyperbolic orbit.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: time_to_periapsis(&self) -> krpc::Result<f64>
+
+      The time until the next periapsis, in seconds. Negative once a parabolic or
+      hyperbolic orbit has passed it.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: eccentricity(&self) -> krpc::Result<f64>
+
+      The `eccentricity <https://en.wikipedia.org/wiki/Orbital_eccentricity>`_
+      of the orbit.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: inclination(&self) -> krpc::Result<f64>
+
+      The `inclination <https://en.wikipedia.org/wiki/Orbital_inclination>`_
+      of the orbit, in radians, against the equator of the body being orbited.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: longitude_of_ascending_node(&self) -> krpc::Result<f64>
+
+      The `longitude of the ascending node <https://en.wikipedia.org/wiki/Longitude_of_the_ascending_node>`_, in radians.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: argument_of_periapsis(&self) -> krpc::Result<f64>
+
+      The `argument of periapsis <https://en.wikipedia.org/wiki/Argument_of_periapsis>`_, in radians.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: true_anomaly(&self) -> krpc::Result<f64>
+
+      The current `true anomaly <https://en.wikipedia.org/wiki/True_anomaly>`_,
+      in radians.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: mean_anomaly(&self) -> krpc::Result<f64>
+
+      The current `mean anomaly <https://en.wikipedia.org/wiki/Mean_anomaly>`_,
+      in radians.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: eccentric_anomaly(&self) -> krpc::Result<f64>
+
+      The current `eccentric anomaly <https://en.wikipedia.org/wiki/Eccentric_anomaly>`_, in radians. For a hyperbolic orbit, this is the hyperbolic anomaly.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: semi_latus_rectum(&self) -> krpc::Result<f64>
+
+      The `semi-latus rectum <https://en.wikipedia.org/wiki/Conic_section#Conic_parameters>`_ of the orbit, in meters.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: specific_angular_momentum(&self) -> krpc::Result<f64>
+
+      The specific angular momentum of the orbit, in :math:`\mathrm{m^{2}/s}`.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: true_anomaly_at_ut(&self, ut: f64) -> krpc::Result<f64>
+
+      The true anomaly at the given time, in radians.
+
+      :param ut: Universal time, in seconds.
+   
+
+   .. rust:fn:: mean_anomaly_at_ut(&self, ut: f64) -> krpc::Result<f64>
+
+      The mean anomaly at the given time, in radians.
+
+      :param ut: Universal time, in seconds.
+   
+
+   .. rust:fn:: eccentric_anomaly_at_ut(&self, ut: f64) -> krpc::Result<f64>
+
+      The eccentric anomaly at the given time, in radians. For a hyperbolic orbit, this
+      is the hyperbolic anomaly.
+
+      :param ut: Universal time, in seconds.
+   
+
+   .. rust:fn:: ut_at_true_anomaly(&self, true_anomaly: f64) -> krpc::Result<f64>
+
+      The next universal time, from now, at which the orbit reaches the given true
+      anomaly, in seconds. Not a number if it never does, such as beyond the asymptote of
+      a hyperbolic orbit.
+
+      :param true_anomaly: True anomaly, in radians.
+   
+
+   .. rust:fn:: true_anomaly_at_radius(&self, radius: f64) -> krpc::Result<f64>
+
+      The true anomaly at which the orbit reaches the given distance from the center of
+      the body, in radians, between 0 and :math:`\pi`. Not a number if the orbit
+      never reaches it.
+
+      :param radius: The distance from the center of the body, in meters.
+   
+
+      .. note::
+
+         The orbit also reaches the distance at the negative of this anomaly. Zero for a
+         circular orbit at the distance. Throws an exception if the distance is not
+         positive.
+
+   .. rust:fn:: radius_at(&self, ut: f64) -> krpc::Result<f64>
+
+      The distance from the center of the body being orbited at the given time, in
+      meters.
+
+      :param ut: Universal time, in seconds.
+   
+
+   .. rust:fn:: speed_at(&self, ut: f64) -> krpc::Result<f64>
+
+      The orbital speed at the given time, in meters per second.
+
+      :param ut: Universal time, in seconds.
+   
+
+   .. rust:fn:: position_at(&self, ut: f64, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      The position on the orbit at the given time, in meters, relative to where the body
+      being orbited is now.
+
+      :param ut: Universal time, in seconds.
+      :param reference_frame: The reference frame of the position.
+   
+
+   .. rust:fn:: velocity_at(&self, ut: f64, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      The orbital velocity at the given time, in meters per second, relative to the body
+      being orbited and along the axes of the given frame.
+
+      :param ut: Universal time, in seconds.
+      :param reference_frame: The reference frame of the velocity.
+   
+
+   .. rust:fn:: relative_inclination(&self, orbit: &Orbit) -> krpc::Result<f64>
+
+      The inclination of the orbit relative to another orbit, in radians.
+
+      :param orbit: The other orbit.
+   
+
+   .. rust:fn:: true_anomaly_at_an(&self, orbit: &Orbit) -> krpc::Result<f64>
+
+      The true anomaly of the ascending node with another orbit, in radians.
+
+      :param orbit: The other orbit.
+   
+
+      .. note::
+
+         Throws an exception if the orbits are around different bodies.
+
+   .. rust:fn:: true_anomaly_at_dn(&self, orbit: &Orbit) -> krpc::Result<f64>
+
+      The true anomaly of the descending node with another orbit, in radians.
+
+      :param orbit: The other orbit.
+   
+
+      .. note::
+
+         Throws an exception if the orbits are around different bodies.
+
+   .. rust:fn:: time_of_closest_approach(&self) -> krpc::Result<f64>
+
+      The universal time of the closest approach on this orbit to the vehicle's target,
+      in seconds. Not a number if there is none.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         Only the vehicle's current orbit has a target. The game predicts the trajectory on a
+         worker thread, so a new target shows here shortly after it is set.
+
+   .. rust:fn:: distance_at_closest_approach(&self) -> krpc::Result<f64>
+
+      The distance at the closest approach on this orbit to the vehicle's target, in
+      meters. Not a number if there is none.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         Only the vehicle's current orbit has a target. The game predicts the trajectory on a
+         worker thread, so a new target shows here shortly after it is set.
+
+   .. rust:fn:: start_ut(&self) -> krpc::Result<f64>
+
+      The universal time at which this orbit starts, in seconds. Not a number for the
+      orbit of a body.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: end_ut(&self) -> krpc::Result<f64>
+
+      The universal time at which this orbit ends, in seconds. Infinite for an orbit that
+      does not end, such as the orbit of a body.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: end_transition(&self) -> krpc::Result<OrbitTransition>
+
+      How the orbit ends.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: time_to_soi_change(&self) -> krpc::Result<f64>
+
+      The time until the orbit enters or leaves a sphere of influence, in seconds. Not a
+      number if it does neither.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: next_orbit(&self) -> krpc::Result<Option<Orbit>>
+
+      The orbit that follows this one after it enters or leaves a sphere of influence, or
+      ``None`` if there is none.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: create_from_elements(connection: &krpc::Connection, body: &Body, semi_major_axis: f64, eccentricity: f64, inclination: f64, longitude_of_ascending_node: f64, argument_of_periapsis: f64, mean_anomaly_at_epoch: f64, epoch: f64) -> krpc::Result<Orbit>
+
+      Create the orbit with the given elements around a body. The angles are those of
+      :rust:struct:`~krpc_ksa::ksa::Orbit`.
+
+      :param body: The body being orbited.
+      :param semi_major_axis: The semi-major axis, in meters. Negative or positive for a hyperbolic orbit.
+      :param eccentricity: The eccentricity. Below 1 for an elliptical orbit, and above 1 for a hyperbolic one.
+      :param inclination: The inclination, in radians.
+      :param longitude_of_ascending_node: The longitude of the ascending node, in radians.
+      :param argument_of_periapsis: The argument of periapsis, in radians.
+      :param mean_anomaly_at_epoch: The mean anomaly at the epoch, in radians.
+      :param epoch: The universal time of the epoch, in seconds.
+   
+
+      .. note::
+
+         The orbit is a single conic around *body*, with no
+         :rust:fn:`~krpc_ksa::ksa::Orbit::next_orbit`. It is held until :rust:fn:`~krpc_ksa::ksa::Orbit::remove` is called on it, or
+         the client that created it disconnects.
+
+   .. rust:fn:: create_from_position_and_velocity(connection: &krpc::Connection, body: &Body, position: [f64; 3], velocity: [f64; 3], ut: f64, reference_frame: &ReferenceFrame) -> krpc::Result<Orbit>
+
+      Create the orbit around a body through the given position and velocity.
+
+      :param body: The body being orbited.
+      :param position: The position, in meters, relative to where the body is now.
+      :param velocity: The velocity, in meters per second.
+      :param ut: The universal time of the position and velocity, in seconds.
+      :param reference_frame: The reference frame of the position and velocity.
+   
+
+      .. note::
+
+         The orbit is a single conic around *body*, with no
+         :rust:fn:`~krpc_ksa::ksa::Orbit::next_orbit`. It is held until :rust:fn:`~krpc_ksa::ksa::Orbit::remove` is called on it, or
+         the client that created it disconnects.
+
+   .. rust:fn:: remove(&self) -> krpc::Result<()>
+
+      Remove an orbit created by :rust:fn:`~krpc_ksa::ksa::Orbit::create_from_elements` or
+      :rust:fn:`~krpc_ksa::ksa::Orbit::create_from_position_and_velocity`.
+
+   
+
+      .. note::
+
+         Throws an exception if the orbit was not created by a client.
+
+
+
+.. rust:enum:: OrbitTransition
+
+   How an orbit ends. See :rust:fn:`~krpc_ksa::ksa::Orbit::end_transition`.
+
+
+   .. rust:variant:: None
+
+      The orbit does not end.
+
+
+   .. rust:variant:: Encounter
+
+      The orbit enters the sphere of influence of another body.
+
+
+   .. rust:variant:: Escape
+
+      The orbit leaves the sphere of influence of the body being orbited.
+
+
+   .. rust:variant:: Impact
+
+      The orbit hits the surface of the body being orbited.
+
+
+   .. rust:variant:: Burn
+
+      The orbit ends at a planned burn.

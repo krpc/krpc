@@ -1,0 +1,323 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc_ksa::ksa
+
+KSA
+===
+
+
+.. rust:struct:: Ksa
+
+   Provides functionality to interact with Kitten Space Agency.
+
+   Made with ``Ksa::new(&conn)``. A member also has a ``_call`` form, for
+   :ref:`async code <rust-client-async>` and :ref:`streams <rust-client-streams>`, and a
+   ``_call_template`` form for :ref:`server side functions <rust-client-functions>`.
+
+   .. rust:fn:: active_vehicle(&self) -> krpc::Result<Option<Vehicle>>
+              set_active_vehicle(&self, value: Option<&Vehicle>) -> krpc::Result<()>
+
+      The vehicle under the player's control, or ``None`` if there is none or the
+      player controls a kitten on EVA.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         Setting it moves the camera to the vehicle, as the switch vehicle key does. See
+         :rust:fn:`~krpc_ksa::ksa::Ksa::active_kitten` for a kitten on EVA.
+
+   .. rust:fn:: vehicles(&self) -> krpc::Result<Vec<Vehicle>>
+
+      The vehicles in the current system, excluding kittens on EVA.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: active_kitten(&self) -> krpc::Result<Option<Kitten>>
+              set_active_kitten(&self, value: Option<&Kitten>) -> krpc::Result<()>
+
+      The kitten on EVA under the player's control, or ``None`` if the player
+      controls a vehicle.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         Setting it moves the camera to the kitten. Throws an exception if the kitten is not
+         on EVA. See :rust:fn:`~krpc_ksa::ksa::Ksa::active_vehicle` for a vehicle.
+
+   .. rust:fn:: kittens(&self) -> krpc::Result<HashMap<String, Kitten>>
+
+      The kittens in the agency's roster, including those killed in action, keyed by name.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: camera(&self) -> krpc::Result<Camera>
+
+      The game's main camera.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: bodies(&self) -> krpc::Result<HashMap<String, Body>>
+
+      The planets, moons and stars in the current system, keyed by name.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: ut(&self) -> krpc::Result<f64>
+
+      The universal time, in seconds.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: simulation_speed(&self) -> krpc::Result<f32>
+              set_simulation_speed(&self, value: f32) -> krpc::Result<()>
+
+      The simulation speed, as a multiple of real time. Zero when paused.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         Setting it stops a warp in progress, such as one started by :rust:fn:`~krpc_ksa::ksa::Ksa::warp_to`.
+
+   .. rust:fn:: life_support_enabled(&self) -> krpc::Result<bool>
+
+      Whether the crew use up supplies, as set when the game was created.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: radiation_enabled(&self) -> krpc::Result<bool>
+
+      Whether radiation harms the crew, as set when the game was created.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: signal_required(&self) -> krpc::Result<bool>
+              set_signal_required(&self, value: bool) -> krpc::Result<()>
+
+      Whether a probe needs a signal to a ground station for full control, the game's
+      Require Signal rule.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         Clients control a vehicle whatever its signal. See :rust:fn:`~krpc_ksa::ksa::Vehicle::comms`.
+
+   .. rust:fn:: comms_range_scale(&self) -> krpc::Result<f32>
+              set_comms_range_scale(&self, value: f32) -> krpc::Result<()>
+
+      The factor the comms rules scale the range of every antenna by.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         Throws an exception if the factor is not a positive number.
+
+   .. rust:fn:: ground_station_range_scale(&self) -> krpc::Result<f32>
+              set_ground_station_range_scale(&self, value: f32) -> krpc::Result<()>
+
+      The factor the comms rules scale the range of links to ground stations by.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         Throws an exception if the factor is not a positive number.
+
+   .. rust:fn:: comms_line_of_sight(&self) -> krpc::Result<bool>
+              set_comms_line_of_sight(&self, value: bool) -> krpc::Result<()>
+
+      Whether bodies block signals, a comms rule.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: comms_relay_power(&self) -> krpc::Result<bool>
+              set_comms_relay_power(&self, value: bool) -> krpc::Result<()>
+
+      Whether an antenna draws power while it relays the signal of other vehicles, a comms
+      rule.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: warp_to(&self, ut: f64) -> krpc::Result<()>
+
+      Warp to the given universal time, and return once the warp has finished.
+      The game slows the warp down to normal speed toward the end.
+
+      :param ut: The universal time to warp to, in seconds.
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         Does nothing when the time is in the past. Returns early if the game stops the
+         warp, for example when its menu pauses the game, or a vehicle's supplies run out.
+
+   .. rust:fn:: vehicle_designs(&self) -> krpc::Result<HashMap<String, VehicleDesign>>
+
+      The vehicle designs that can be launched, keyed by name.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: launch_vehicle(&self, name: &str, site: &str) -> krpc::Result<Vehicle>
+
+      Launch a vehicle from a launch site, and make it the active vehicle. Returns once
+      the vehicle is on the launch site.
+
+      :param name: The name of the vehicle design. See :rust:fn:`~krpc_ksa::ksa::Ksa::vehicle_designs`.
+      :param site: The name of the launch site. See :rust:fn:`~krpc_ksa::ksa::Body::launch_sites`.
+      :returns: The vehicle. Its name is the vehicle's name, with a number appended if another vehicle has that name.
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         Throws an exception if there is no such vehicle or launch site, or the name is one
+         of the game's kittens.
+
+   .. rust:fn:: save_exists(&self, name: &str) -> krpc::Result<bool>
+
+      Whether a save with the given name exists.
+
+      :param name: Name of the save.
+   
+
+   .. rust:fn:: save(&self, name: &str) -> krpc::Result<()>
+
+      Save the game, replacing any save with the same name.
+
+      :param name: Name of the save.
+   
+
+   .. rust:fn:: load(&self, name: &str) -> krpc::Result<()>
+
+      Load a save, and return once it has loaded. The game is paused after loading.
+
+      :param name: Name of the save.
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         Throws an exception if the save does not exist, or was made in a star system that
+         the running one does not contain.
+
+   .. rust:fn:: take_screenshot(&self, scale: Option<i32>, ui: Option<bool>) -> krpc::Result<String>
+
+      Save a screenshot, as the screenshot key does, and return once the file is written.
+
+      :param scale: The size of the image, as a multiple of the window size, from 1 to 8. The game reduces it to fit the graphics memory. Defaults to ``1``, which ``None`` passes.
+      :param ui: Whether to include the game's windows. The image is then the size of the window. Defaults to ``false``, which ``None`` passes.
+      :returns: The path of the PNG file, in the game's screenshots folder.
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         Throws an exception in the vehicle editor, or if a screenshot is already being taken.
+
+   .. rust:fn:: show_message(&self, text: &str, duration: Option<f32>, warning: Option<bool>) -> krpc::Result<()>
+
+      Show a message in the middle of the screen.
+
+      :param text: The message.
+      :param duration: How long to show the message for, in seconds. The game shows a message for at least 2 seconds. Defaults to ``5.0``, which ``None`` passes.
+      :param warning: Whether to show the message in the warning color. Defaults to ``false``, which ``None`` passes.
+   
+
+   .. rust:fn:: raycast_distance(&self, position: [f64; 3], direction: [f64; 3], reference_frame: &ReferenceFrame) -> krpc::Result<f64>
+
+      The distance from a position to the first part of a vehicle along a ray, in
+      meters. Infinite if the ray hits no part.
+
+      :param position: The start of the ray, in meters.
+      :param direction: The direction of the ray.
+      :param reference_frame: The reference frame of the position and direction.
+   
+
+      .. note::
+
+         The ray tests the meshes of the parts, as picking a part with the mouse does.
+         It passes through terrain and kittens on EVA.
+
+   .. rust:fn:: raycast_part(&self, position: [f64; 3], direction: [f64; 3], reference_frame: &ReferenceFrame) -> krpc::Result<Option<Part>>
+
+      The first part of a vehicle along a ray, or ``None`` if the ray hits no part.
+
+      :param position: The start of the ray, in meters.
+      :param direction: The direction of the ray.
+      :param reference_frame: The reference frame of the position and direction.
+   
+
+      .. note::
+
+         The ray tests the meshes of the parts, as picking a part with the mouse does.
+         It passes through terrain and kittens on EVA.
+
+   .. rust:fn:: transform_position(&self, position: [f64; 3], from: &ReferenceFrame, to: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      Convert a position from one reference frame to another.
+
+      :param position: Position, in meters, in the frame *from*.
+      :param from: The reference frame the position is in.
+      :param to: The reference frame to convert the position to.
+      :returns: The position in the frame *to*.
+   
+
+   .. rust:fn:: transform_direction(&self, direction: [f64; 3], from: &ReferenceFrame, to: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      Convert a direction from one reference frame to another.
+
+      :param direction: Direction in the frame *from*.
+      :param from: The reference frame the direction is in.
+      :param to: The reference frame to convert the direction to.
+      :returns: The direction in the frame *to*.
+   
+
+   .. rust:fn:: transform_rotation(&self, rotation: [f64; 4], from: &ReferenceFrame, to: &ReferenceFrame) -> krpc::Result<[f64; 4]>
+
+      Convert a rotation from one reference frame to another.
+
+      :param rotation: Rotation in the frame *from*.
+      :param from: The reference frame the rotation is in.
+      :param to: The reference frame to convert the rotation to.
+      :returns: The rotation in the frame *to*.
+   
+
+   .. rust:fn:: transform_velocity(&self, position: [f64; 3], velocity: [f64; 3], from: &ReferenceFrame, to: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      Convert a velocity from one reference frame to another. The velocity of a point
+      depends on its position in a rotating frame, so the position is also needed.
+
+      :param position: Position, in meters, in the frame *from*.
+      :param velocity: Velocity, in meters per second, in the frame *from*.
+      :param from: The reference frame the position and velocity are in.
+      :param to: The reference frame to convert the velocity to.
+      :returns: The velocity in the frame *to*.
+   
+
+   .. rust:fn:: signal_loss_control(&self) -> krpc::Result<SignalLossControl>
+              set_signal_loss_control(&self, value: SignalLossControl) -> krpc::Result<()>
+
+      What the player can still do with a probe that loses its signal, a comms rule.
+
+      :Property: Can be read or written

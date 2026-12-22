@@ -12,8 +12,9 @@ Power
 
 A battery, which stores electrical energy. Obtained from :http:get:`/ksa/part/(id)/batteries`.
 
-A ``Battery`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Battery`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /ksa/battery/(id)/part
@@ -59,8 +60,9 @@ an object takes it as ``(id)``.
 
 A solar panel, which turns sunlight into electrical power. Obtained from :http:get:`/ksa/part/(id)/solar-panels`.
 
-A ``SolarPanel`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``SolarPanel`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /ksa/solar-panel/(id)/part
@@ -150,8 +152,9 @@ A generator, which produces electrical power. Obtained from :http:get:`/ksa/part
    proportion to the engine's throttle.
 
 
-A ``Generator`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Generator`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /ksa/generator/(id)/part
@@ -210,8 +213,9 @@ an object takes it as ``(id)``.
 A power consumer, which uses electrical power, such as a light. Obtained from
 :http:get:`/ksa/part/(id)/power-consumers`.
 
-A ``PowerConsumer`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``PowerConsumer`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /ksa/power-consumer/(id)/part
@@ -416,8 +420,9 @@ batteries last. Obtained from :http:get:`/ksa/part/(id)/power-forecast`.
    forecast the game shows for a probe core.
 
 
-A ``PowerForecast`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``PowerForecast`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /ksa/power-forecast/(id)/has-battery
@@ -495,8 +500,9 @@ The avionics of a probe core, which radiation wears out and upsets. Obtained fro
    off or on standby, they take half the dose and no upsets.
 
 
-A ``Avionics`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Avionics`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /ksa/avionics/(id)/part
@@ -620,8 +626,9 @@ A light. Obtained from :http:get:`/ksa/part/(id)/lights`.
    Cabin lights are always on.
 
 
-A ``Light`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Light`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /ksa/light/(id)/part

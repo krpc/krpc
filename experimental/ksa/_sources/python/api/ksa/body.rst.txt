@@ -329,6 +329,14 @@ Body
       :rtype: list(str)
    
 
+   .. attribute:: ground_stations
+
+      The names of the ground stations on the body.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: list(str)
+   
+
    .. attribute:: biomes
 
       The names of the body's biomes. Empty for a body with no biomes.

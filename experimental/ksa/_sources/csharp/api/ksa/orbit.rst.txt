@@ -22,148 +22,148 @@ Orbit
 
       The body being orbited.
 
-      :Game Scenes: All
+   
 
    .. property:: double Apoapsis { get; }
 
       The apoapsis of the orbit, in meters, from the center of the body being orbited.
       Not a number for a parabolic or hyperbolic orbit.
 
-      :Game Scenes: All
+   
 
    .. property:: double Periapsis { get; }
 
       The periapsis of the orbit, in meters, from the center of the body being orbited.
 
-      :Game Scenes: All
+   
 
    .. property:: double ApoapsisAltitude { get; }
 
       The apoapsis of the orbit, in meters, above the mean radius of the body being orbited.
 
-      :Game Scenes: All
+   
 
    .. property:: double PeriapsisAltitude { get; }
 
       The periapsis of the orbit, in meters, above the mean radius of the body being orbited.
 
-      :Game Scenes: All
+   
 
    .. property:: double SemiMajorAxis { get; }
 
       The semi-major axis of the orbit, in meters. Negative for a hyperbolic orbit.
 
-      :Game Scenes: All
+   
 
    .. property:: double SemiMinorAxis { get; }
 
       The semi-minor axis of the orbit, in meters. Not a number for a parabolic or
       hyperbolic orbit.
 
-      :Game Scenes: All
+   
 
    .. property:: double Speed { get; }
 
       The current orbital speed, in meters per second.
 
-      :Game Scenes: All
+   
 
    .. property:: double Radius { get; }
 
       The current distance from the center of the body being orbited, in meters.
 
-      :Game Scenes: All
+   
 
    .. property:: double Period { get; }
 
       The orbital period, in seconds. Not a number for a parabolic or hyperbolic orbit.
 
-      :Game Scenes: All
+   
 
    .. property:: double MeanMotion { get; }
 
       The mean angular motion of the orbit, in radians per second.
 
-      :Game Scenes: All
+   
 
    .. property:: double SpecificEnergy { get; }
 
       The specific orbital energy, the sum of the kinetic and potential energy per unit
       mass, in joules per kilogram. Negative for an elliptical orbit.
 
-      :Game Scenes: All
+   
 
    .. property:: double TimeToApoapsis { get; }
 
       The time until the next apoapsis, in seconds. Not a number for a parabolic or
       hyperbolic orbit.
 
-      :Game Scenes: All
+   
 
    .. property:: double TimeToPeriapsis { get; }
 
       The time until the next periapsis, in seconds. Negative once a parabolic or
       hyperbolic orbit has passed it.
 
-      :Game Scenes: All
+   
 
    .. property:: double Eccentricity { get; }
 
       The `eccentricity <https://en.wikipedia.org/wiki/Orbital_eccentricity>`_
       of the orbit.
 
-      :Game Scenes: All
+   
 
    .. property:: double Inclination { get; }
 
       The `inclination <https://en.wikipedia.org/wiki/Orbital_inclination>`_
       of the orbit, in radians, against the equator of the body being orbited.
 
-      :Game Scenes: All
+   
 
    .. property:: double LongitudeOfAscendingNode { get; }
 
       The `longitude of the ascending node <https://en.wikipedia.org/wiki/Longitude_of_the_ascending_node>`_, in radians.
 
-      :Game Scenes: All
+   
 
    .. property:: double ArgumentOfPeriapsis { get; }
 
       The `argument of periapsis <https://en.wikipedia.org/wiki/Argument_of_periapsis>`_, in radians.
 
-      :Game Scenes: All
+   
 
    .. property:: double TrueAnomaly { get; }
 
       The current `true anomaly <https://en.wikipedia.org/wiki/True_anomaly>`_,
       in radians.
 
-      :Game Scenes: All
+   
 
    .. property:: double MeanAnomaly { get; }
 
       The current `mean anomaly <https://en.wikipedia.org/wiki/Mean_anomaly>`_,
       in radians.
 
-      :Game Scenes: All
+   
 
    .. property:: double EccentricAnomaly { get; }
 
       The current `eccentric anomaly <https://en.wikipedia.org/wiki/Eccentric_anomaly>`_, in radians. For a hyperbolic orbit, this is the hyperbolic anomaly.
 
-      :Game Scenes: All
+   
 
    .. property:: double SemiLatusRectum { get; }
 
       The `semi-latus rectum <https://en.wikipedia.org/wiki/Conic_section#Conic_parameters>`_ of the orbit, in meters.
 
-      :Game Scenes: All
+   
 
    .. property:: double SpecificAngularMomentum { get; }
 
       The specific angular momentum of the orbit, in :math:`\mathrm{m^{2}/s}`.
 
-      :Game Scenes: All
+   
 
    .. function:: double TrueAnomalyAtUT(double ut)
 
@@ -173,7 +173,7 @@ Orbit
 
        * **ut** -- Universal time, in seconds.
 
-      :Game Scenes: All
+   
 
    .. function:: double MeanAnomalyAtUT(double ut)
 
@@ -183,7 +183,7 @@ Orbit
 
        * **ut** -- Universal time, in seconds.
 
-      :Game Scenes: All
+   
 
    .. function:: double EccentricAnomalyAtUT(double ut)
 
@@ -194,7 +194,7 @@ Orbit
 
        * **ut** -- Universal time, in seconds.
 
-      :Game Scenes: All
+   
 
    .. function:: double UTAtTrueAnomaly(double trueAnomaly)
 
@@ -206,7 +206,7 @@ Orbit
 
        * **trueAnomaly** -- True anomaly, in radians.
 
-      :Game Scenes: All
+   
 
    .. function:: double TrueAnomalyAtRadius(double radius)
 
@@ -218,8 +218,7 @@ Orbit
 
        * **radius** -- The distance from the center of the body, in meters.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -236,7 +235,7 @@ Orbit
 
        * **ut** -- Universal time, in seconds.
 
-      :Game Scenes: All
+   
 
    .. function:: double SpeedAt(double ut)
 
@@ -246,7 +245,7 @@ Orbit
 
        * **ut** -- Universal time, in seconds.
 
-      :Game Scenes: All
+   
 
    .. function:: System.Tuple<double,double,double> PositionAt(double ut, ReferenceFrame referenceFrame)
 
@@ -258,7 +257,7 @@ Orbit
        * **ut** -- Universal time, in seconds.
        * **referenceFrame** -- The reference frame of the position.
 
-      :Game Scenes: All
+   
 
    .. function:: System.Tuple<double,double,double> VelocityAt(double ut, ReferenceFrame referenceFrame)
 
@@ -270,7 +269,7 @@ Orbit
        * **ut** -- Universal time, in seconds.
        * **referenceFrame** -- The reference frame of the velocity.
 
-      :Game Scenes: All
+   
 
    .. function:: double RelativeInclination(Orbit orbit)
 
@@ -280,7 +279,7 @@ Orbit
 
        * **orbit** -- The other orbit.
 
-      :Game Scenes: All
+   
 
    .. function:: double TrueAnomalyAtAN(Orbit orbit)
 
@@ -290,8 +289,7 @@ Orbit
 
        * **orbit** -- The other orbit.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -305,8 +303,7 @@ Orbit
 
        * **orbit** -- The other orbit.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -317,8 +314,7 @@ Orbit
       The universal time of the closest approach on this orbit to the vehicle's target,
       in seconds. Not a number if there is none.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -330,8 +326,7 @@ Orbit
       The distance at the closest approach on this orbit to the vehicle's target, in
       meters. Not a number if there is none.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -343,34 +338,34 @@ Orbit
       The universal time at which this orbit starts, in seconds. Not a number for the
       orbit of a body.
 
-      :Game Scenes: All
+   
 
    .. property:: double EndUT { get; }
 
       The universal time at which this orbit ends, in seconds. Infinite for an orbit that
       does not end, such as the orbit of a body.
 
-      :Game Scenes: All
+   
 
    .. property:: OrbitTransition EndTransition { get; }
 
       How the orbit ends.
 
-      :Game Scenes: All
+   
 
    .. property:: double TimeToSOIChange { get; }
 
       The time until the orbit enters or leaves a sphere of influence, in seconds. Not a
       number if it does neither.
 
-      :Game Scenes: All
+   
 
    .. property:: Orbit NextOrbit { get; }
 
       The orbit that follows this one after it enters or leaves a sphere of influence, or
       ``null`` if there is none.
 
-      :Game Scenes: All
+   
 
    .. function:: static Orbit CreateFromElements(IConnection connection, Body body, double semiMajorAxis, double eccentricity, double inclination, double longitudeOfAscendingNode, double argumentOfPeriapsis, double meanAnomalyAtEpoch, double epoch)
 
@@ -388,8 +383,7 @@ Orbit
        * **meanAnomalyAtEpoch** -- The mean anomaly at the epoch, in radians.
        * **epoch** -- The universal time of the epoch, in seconds.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -409,8 +403,7 @@ Orbit
        * **ut** -- The universal time of the position and velocity, in seconds.
        * **referenceFrame** -- The reference frame of the position and velocity.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -424,8 +417,7 @@ Orbit
       :meth:`Orbit.CreateFromPositionAndVelocity`.
 
 
-      :Game Scenes: All
-
+   
 
       .. note::
 

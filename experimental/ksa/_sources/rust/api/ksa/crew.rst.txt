@@ -1,0 +1,645 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc_ksa::ksa
+
+Crew
+====
+
+
+.. rust:struct:: Kitten
+
+   A kitten in the agency's roster. Obtained from :rust:fn:`~krpc_ksa::ksa::Ksa::kittens`,
+   :rust:fn:`~krpc_ksa::ksa::Vehicle::crew` or :rust:fn:`~krpc_ksa::ksa::Seat::kitten`.
+
+   .. rust:fn:: name(&self) -> krpc::Result<String>
+
+      The kitten's name, which is unique in the roster.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: roster_index(&self) -> krpc::Result<i32>
+
+      The kitten's position in the agency's roster, from 0. See :rust:fn:`~krpc_ksa::ksa::Ksa::kittens`.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: vehicle(&self) -> krpc::Result<Option<Vehicle>>
+
+      The vehicle the kitten is in, or ``None`` if it is not in a seat.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: seat(&self) -> krpc::Result<Option<Seat>>
+
+      The seat the kitten is in, or ``None`` if it is not in a seat.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: killed_in_action(&self) -> krpc::Result<bool>
+
+      Whether the kitten has been killed in action.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: cause_of_death(&self) -> krpc::Result<Option<DeathCause>>
+
+      What killed the kitten, or ``None`` if it is alive.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: mission_count(&self) -> krpc::Result<i32>
+
+      The number of missions the kitten has flown, including the current one.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: mission_time(&self) -> krpc::Result<f32>
+
+      The time the kitten has spent on missions, including the current one, in seconds.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: distance_traveled(&self) -> krpc::Result<f32>
+
+      The distance the kitten has traveled on missions, in meters.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: fastest_speed(&self) -> krpc::Result<f32>
+
+      The kitten's highest speed on a mission, in meters per second.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: acute_dose(&self) -> krpc::Result<f32>
+
+      The kitten's acute radiation dose, in sieverts. It heals over time, and causes
+      radiation sickness from 1 sievert and death from 4 sieverts.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: lifetime_dose(&self) -> krpc::Result<f32>
+
+      The kitten's lifetime radiation dose, in sieverts. The kitten retires after a
+      mission that takes it past 0.6 sieverts.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: dose_rate(&self) -> krpc::Result<f32>
+
+      The radiation dose rate the kitten receives, in sieverts per second. The vehicle's
+      shielding reduces it in a seat, and on EVA the kitten is unshielded. Zero when the
+      kitten is not on a mission.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: radiation_sickness(&self) -> krpc::Result<bool>
+
+      Whether the kitten has radiation sickness, which keeps it from flying.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: time_to_radiation_sickness(&self) -> krpc::Result<f32>
+
+      The time until the kitten gets radiation sickness at its current dose rate, in
+      seconds. Infinite if it never does, or the kitten already has it.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         The game forecasts it for a kitten on a mission while
+         :rust:fn:`~krpc_ksa::ksa::Ksa::radiation_enabled` is true.
+
+   .. rust:fn:: time_to_lethal_dose(&self) -> krpc::Result<f32>
+
+      The time until the kitten takes a lethal radiation dose at its current dose rate, in
+      seconds. Infinite if it never does.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         The game forecasts it for a kitten on a mission while
+         :rust:fn:`~krpc_ksa::ksa::Ksa::radiation_enabled` is true, and only within a day of radiation
+         sickness.
+
+   .. rust:fn:: time_until_fit_to_fly(&self) -> krpc::Result<f32>
+
+      The time until the kitten has recovered from radiation sickness and can fly, resting
+      at home, in seconds. Zero if the kitten does not have radiation sickness.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: recovery_time(&self) -> krpc::Result<f32>
+
+      The time until the kitten's acute radiation dose has healed below 1 millisievert,
+      resting at home, in seconds.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: retired(&self) -> krpc::Result<bool>
+
+      Whether the kitten has retired, having reached its lifetime radiation dose limit.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: worst_condition(&self) -> krpc::Result<KittenCondition>
+
+      The kitten's worst condition across its supplies.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: condition(&self, supply: LifeSupportSupply) -> krpc::Result<KittenCondition>
+
+      The effect on the kitten of going without a supply.
+
+      :param supply: The supply.
+   
+
+   .. rust:fn:: time_without(&self, supply: LifeSupportSupply) -> krpc::Result<f32>
+
+      The time the kitten has gone without a supply, in seconds. It counts down again
+      once the supply returns.
+
+      :param supply: The supply.
+   
+
+   .. rust:fn:: time_to_next_condition(&self, supply: LifeSupportSupply) -> krpc::Result<f32>
+
+      The further time the kitten can go without a supply before its condition from the
+      supply worsens, in seconds. Infinite once the kitten is dead.
+
+      :param supply: The supply.
+   
+
+   .. rust:fn:: incapacitated(&self) -> krpc::Result<bool>
+
+      Whether the kitten is incapacitated by going without a supply. An incapacitated
+      kitten cannot fly the vehicle or move supplies.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: on_eva(&self) -> krpc::Result<bool>
+
+      Whether the kitten is on EVA.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: go_on_eva(&self) -> krpc::Result<()>
+
+      Leave the kitten's vehicle through its EVA hatch, and return once the kitten is on
+      EVA. The kitten becomes the controlled kitten, see :rust:fn:`~krpc_ksa::ksa::Ksa::active_kitten`.
+
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         Throws an exception if the kitten is not in a seat, or the vehicle has no EVA hatch.
+
+   .. rust:fn:: can_go_on_eva(&self) -> krpc::Result<bool>
+
+      Whether the kitten can go on EVA. See :rust:fn:`~krpc_ksa::ksa::Kitten::go_on_eva`.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: board(&self) -> krpc::Result<Vehicle>
+
+      Board the nearest vehicle with a free seat, and return once the kitten is in the
+      seat. The vehicle becomes the controlled vehicle.
+
+      :returns: The vehicle the kitten boarded.
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         Throws an exception if the kitten is not on EVA, or no EVA hatch with a free seat is
+         within one meter.
+
+   .. rust:fn:: can_board(&self) -> krpc::Result<bool>
+
+      Whether the kitten is on EVA and an EVA hatch with a free seat is in range. See
+      :rust:fn:`~krpc_ksa::ksa::Kitten::board`.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: locomotion_mode(&self) -> krpc::Result<LocomotionMode>
+
+      How the kitten on EVA is moving. Throws an exception if the kitten is not on EVA.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: position(&self, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      The position of the kitten, in meters. For a kitten in a seat, the position of the
+      seat's part. Throws an exception if the kitten is neither in a seat nor on EVA.
+
+      :param reference_frame: The reference frame of the position.
+   
+
+   .. rust:fn:: velocity(&self, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      The velocity of the kitten, in meters per second. For a kitten in a seat, the
+      velocity of the seat's part. Throws an exception if the kitten is neither in a seat
+      nor on EVA.
+
+      :param reference_frame: The reference frame of the velocity.
+   
+
+   .. rust:fn:: life_support(&self) -> krpc::Result<Option<LifeSupport>>
+
+      How long the supplies in the kitten's suit last, or ``None`` if the kitten is
+      not on EVA.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         The suit is filled from the kitten's habitat zone when it goes on EVA, and what is
+         left returns to the zone when it boards.
+
+   .. rust:fn:: carried_meals(&self) -> krpc::Result<i32>
+
+      The number of meals the kitten on EVA carries. Throws an exception if the kitten is
+      not on EVA.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: carried_canisters(&self) -> krpc::Result<i32>
+
+      The number of carbon dioxide scrubber canisters the kitten on EVA carries. Throws an
+      exception if the kitten is not on EVA.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: can_carry(&self, habitat: &Habitat) -> krpc::Result<bool>
+
+      Whether the kitten can take supplies from or stow them in a habitat. See
+      :rust:fn:`~krpc_ksa::ksa::Kitten::take` and :rust:fn:`~krpc_ksa::ksa::Kitten::stow`.
+
+      :param habitat: The habitat.
+   
+
+   .. rust:fn:: take(&self, habitat: &Habitat, meals: Option<i32>, canisters: Option<i32>) -> krpc::Result<()>
+
+      Take meals and canisters from a habitat within reach, and return once the kitten
+      carries them. Takes fewer when the habitat holds fewer, or the kitten cannot carry
+      more.
+
+      :param habitat: The habitat, which must store supplies.
+      :param meals: The number of meals to take. Defaults to ``0``, which ``None`` passes.
+      :param canisters: The number of canisters to take. Defaults to ``0``, which ``None`` passes.
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         Throws an exception if the kitten is not on EVA or is unwell, life support is
+         disabled, or the habitat stores no supplies or is out of reach. See
+         :rust:fn:`~krpc_ksa::ksa::Kitten::can_carry`.
+
+   .. rust:fn:: stow(&self, habitat: &Habitat, meals: Option<i32>, canisters: Option<i32>) -> krpc::Result<()>
+
+      Stow the meals and canisters the kitten carries in a habitat within reach, and
+      return once they are stowed. Stows fewer when the kitten carries fewer, or the
+      habitat has less room.
+
+      :param habitat: The habitat, which must store supplies.
+      :param meals: The number of meals to stow. Defaults to ``0``, which ``None`` passes.
+      :param canisters: The number of canisters to stow. Defaults to ``0``, which ``None`` passes.
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         Throws an exception if the kitten is not on EVA or is unwell, life support is
+         disabled, or the habitat stores no supplies or is out of reach. See
+         :rust:fn:`~krpc_ksa::ksa::Kitten::can_carry`.
+
+   .. rust:fn:: firsts(&self) -> krpc::Result<Vec<Destination>>
+
+      The destinations the kitten has visited.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: first_visit_ut(&self, destination: &Destination) -> krpc::Result<f64>
+
+      The universal time the kitten first visited a destination, in seconds. Not a number
+      if it has not visited it.
+
+      :param destination: The destination.
+   
+
+
+
+.. rust:enum:: LocomotionMode
+
+   How a kitten on EVA is moving. See :rust:fn:`~krpc_ksa::ksa::Kitten::locomotion_mode`.
+
+
+   .. rust:variant:: Mmu
+
+      Flying with the maneuvering unit, away from any surface.
+
+
+   .. rust:variant:: Grounded
+
+      Standing or walking on a surface.
+
+
+   .. rust:variant:: Airborne
+
+      In the air above a surface, such as during a jump.
+
+
+   .. rust:variant:: Tumbling
+
+      Tumbling after a fall or an impact.
+
+
+   .. rust:variant:: Righting
+
+      Getting back up after tumbling.
+
+
+   .. rust:variant:: Ladder
+
+      Holding a ladder or grab rail.
+
+
+   .. rust:variant:: Swimming
+
+      Swimming in an ocean.
+
+
+
+.. rust:enum:: KittenCondition
+
+   The effect on a kitten of going without a supply. See :rust:fn:`~krpc_ksa::ksa::Kitten::condition`.
+
+
+   .. rust:variant:: Healthy
+
+      Unaffected.
+
+
+   .. rust:variant:: Warning
+
+      Going without, with no effect yet.
+
+
+   .. rust:variant:: Degraded
+
+      Weakened, and unable to go on EVA.
+
+
+   .. rust:variant:: Incapacitated
+
+      Unable to fly the vehicle or move supplies.
+
+
+   .. rust:variant:: Dead
+
+      Dead.
+
+
+
+.. rust:enum:: DeathCause
+
+   What killed a kitten. See :rust:fn:`~krpc_ksa::ksa::Kitten::cause_of_death`.
+
+
+   .. rust:variant:: Unknown
+
+      Not recorded.
+
+
+   .. rust:variant:: NoOxygen
+
+      Lack of oxygen.
+
+
+   .. rust:variant:: NoScrubber
+
+      Carbon dioxide, with no scrubber canisters left.
+
+
+   .. rust:variant:: NoWater
+
+      Lack of water.
+
+
+   .. rust:variant:: NoFood
+
+      Lack of food.
+
+
+   .. rust:variant:: Radiation
+
+      A lethal radiation dose.
+
+
+   .. rust:variant:: GroundImpact
+
+      Hitting the ground.
+
+
+   .. rust:variant:: OceanImpact
+
+      Hitting the ocean.
+
+
+   .. rust:variant:: Collision
+
+      A collision.
+
+
+   .. rust:variant:: ExcessiveGForce
+
+      Excessive acceleration.
+
+
+   .. rust:variant:: AerodynamicForces
+
+      Aerodynamic forces breaking up the vehicle.
+
+
+   .. rust:variant:: HydrodynamicForces
+
+      Hydrodynamic forces breaking up the vehicle.
+
+
+   .. rust:variant:: Fall
+
+      A fall on EVA.
+
+
+   .. rust:variant:: Abandoned
+
+      Left in a vehicle that was abandoned.
+
+
+
+.. rust:struct:: CrewEvent
+
+   A kitten's most urgent coming event: its supplies running low, or its condition
+   worsening. Obtained from :rust:fn:`~krpc_ksa::ksa::Vehicle::crew_events` or
+   :rust:fn:`~krpc_ksa::ksa::Vehicle::next_crew_event`.
+
+   .. note::
+
+      As the game's crew clock, an event within a day is the worst stage the kitten reaches
+      in that time, and a later event is the soonest. The event is the game's forecast when it
+      is read from the vehicle. Read it again for a new forecast.
+
+   .. rust:fn:: kitten(&self) -> krpc::Result<Kitten>
+
+      The kitten.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: stage(&self) -> krpc::Result<CrewStage>
+
+      What happens to the kitten.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: hazard(&self) -> krpc::Result<CrewHazard>
+
+      The cause of the event.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: ut(&self) -> krpc::Result<f64>
+
+      The universal time of the event, in seconds.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: time_to(&self) -> krpc::Result<f32>
+
+      The time until the event, in seconds. Zero once its time has passed.
+
+      :Property: Read-only, cannot be set
+   
+
+
+
+.. rust:enum:: CrewStage
+
+   What happens to a kitten in a crew event. See :rust:fn:`~krpc_ksa::ksa::CrewEvent::stage`.
+
+
+   .. rust:variant:: Low
+
+      The supply runs low.
+
+
+   .. rust:variant:: Degraded
+
+      The kitten is weakened, and unable to go on EVA. For radiation, the kitten gets
+      radiation sickness.
+
+
+   .. rust:variant:: Incapacitated
+
+      The kitten is unable to fly the vehicle or move supplies.
+
+
+   .. rust:variant:: Dead
+
+      The kitten dies.
+
+
+
+.. rust:enum:: CrewHazard
+
+   The cause of a crew event. See :rust:fn:`~krpc_ksa::ksa::CrewEvent::hazard`.
+
+
+   .. rust:variant:: Air
+
+      Running out of air.
+
+
+   .. rust:variant:: Scrubber
+
+      Running out of carbon dioxide scrubber.
+
+
+   .. rust:variant:: Water
+
+      Running out of water.
+
+
+   .. rust:variant:: Food
+
+      Running out of food.
+
+
+   .. rust:variant:: Radiation
+
+      The radiation dose.
+
+
+
+.. rust:struct:: Seat
+
+   A crew seat. Obtained from :rust:fn:`~krpc_ksa::ksa::Part::seats`.
+
+   .. rust:fn:: part(&self) -> krpc::Result<Part>
+
+      The part the seat is in.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: kitten(&self) -> krpc::Result<Option<Kitten>>
+              set_kitten(&self, value: Option<&Kitten>) -> krpc::Result<()>
+
+      Returns the kitten in the seat, or ``None`` if the seat is empty, and sets the
+      kitten in the seat. Setting ``None`` empties the seat.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         A kitten in another seat of the vehicle moves to this one, within its habitat zone.
+         Throws an exception if the kitten is killed in action, retired, on EVA, in another
+         vehicle, or incapacitated, or the seat is in another habitat zone.

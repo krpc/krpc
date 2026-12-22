@@ -156,6 +156,8 @@ Auto-Pilot
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. method:: getAutoBurn()
                setAutoBurn(value)
 

@@ -28,6 +28,8 @@ Vehicle
       the vehicle is gone.
 
 
+      :Multi-Tick: May take more than one game update to complete.
+
       .. note::
 
          If the vehicle is the active vehicle, the game hands control to a nearby vehicle.
@@ -43,6 +45,8 @@ Vehicle
       Recover the vehicle, ending its crew's missions, as the game's recover button does.
       Returns once the vehicle is gone.
 
+
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -237,10 +241,15 @@ Vehicle
 
    .. attribute:: controllable: boolean
 
-      Whether the vehicle can be flown. A vehicle needs a control module, and a crewed
-      vehicle with every kitten incapacitated also needs a probe core.
+      Whether the player can fly the vehicle. A vehicle needs a control module, and a
+      crewed vehicle with every kitten incapacitated also needs a probe core.
 
       :Attribute: Read-only, cannot be set
+
+      .. note::
+
+         A probe also needs a signal while the game requires one. A client controls a vehicle
+         without signal until it disconnects. See :attr:`KSA.Vehicle.control_state`.
 
    .. attribute:: has_control_module: boolean
 
@@ -257,6 +266,24 @@ Vehicle
       .. note::
 
          This is the reason the game gives when the vehicle does not respond to its controls.
+
+   .. attribute:: control_authority: KSA.ControlAuthority
+
+      How much of the vehicle the player controls.
+
+      :Attribute: Read-only, cannot be set
+
+      .. note::
+
+         A probe without signal loses control while :attr:`KSA.signal_required` is true,
+         down to :attr:`KSA.signal_loss_control`. Clients control a vehicle whatever its
+         authority.
+
+   .. attribute:: comms: KSA.Comms
+
+      The vehicle's signal to a ground station.
+
+      :Attribute: Read-only, cannot be set
 
    .. attribute:: crew_events: List
 
@@ -349,6 +376,12 @@ Vehicle
 
       :Attribute: Read-only, cannot be set
 
+   .. attribute:: antennas: List
+
+      The vehicle's antennas.
+
+      :Attribute: Read-only, cannot be set
+
    .. attribute:: power_consumers: List
 
       The vehicle's power consumers.
@@ -401,6 +434,29 @@ Vehicle
    .. attribute:: fuel_links: List
 
       The vehicle's fuel links.
+
+      :Attribute: Read-only, cannot be set
+
+   .. attribute:: resource_transfer: KSA.ResourceTransfer
+
+      The transfer of propellant between the vehicle's tanks, or of charge between its
+      batteries.
+
+      :Attribute: Read-only, cannot be set
+
+   .. attribute:: destinations: List
+
+      The destinations the vehicle is at, the most specific first.
+
+      :Attribute: Read-only, cannot be set
+
+      .. note::
+
+         The game checks a vehicle's destinations every few seconds.
+
+   .. attribute:: firsts: List
+
+      The destinations the vehicle visited first, the latest first.
 
       :Attribute: Read-only, cannot be set
 
@@ -469,6 +525,8 @@ Vehicle
       :param normal: Change in velocity along the orbit normal, in meters per second. Defaults to ``0.0``.
       :param radial: Change in velocity radially outward, in meters per second. Defaults to ``0.0``.
       :returns: The burn.
+
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -654,6 +712,146 @@ Vehicle
    .. data:: probe_core_rebooting
 
       The probe core is rebooting after a radiation upset.
+
+
+   .. data:: no_signal
+
+      The probe has no signal, and no crew that can fly it. Clients still control it.
+
+
+
+.. class:: ControlAuthority
+
+   How much of a vehicle the player controls. See :attr:`KSA.Vehicle.control_authority`.
+
+
+   .. data:: none
+
+      No control.
+
+
+   .. data:: uploaded_burns_only
+
+      Burns planned while the vehicle had a signal fly, and nothing else can be controlled.
+
+
+   .. data:: attitude_only
+
+      Attitude control only.
+
+
+   .. data:: full
+
+      Full control.
+
+
+
+.. class:: Destination
+
+   A place listed in the game's destination registry, such as a body, a biome or a launch
+   site. Obtained from :attr:`KSA.Vehicle.destinations`, :attr:`KSA.Vehicle.firsts` or
+   :attr:`KSA.Kitten.firsts`.
+
+   .. note::
+
+      The game records each visit to a destination by a vehicle, and the first visit by each
+      kitten.
+
+   .. attribute:: id: string
+
+      The identifier of the destination, such as ``Earth.Biome.Ocean``.
+
+      :Attribute: Read-only, cannot be set
+
+   .. attribute:: name: string
+
+      The name of the destination.
+
+      :Attribute: Read-only, cannot be set
+
+   .. attribute:: body: KSA.Body | nil
+
+      The body the destination is on or around, or ``nil`` if the body is not in the
+      current star system.
+
+      :Attribute: Read-only, cannot be set
+
+   .. attribute:: shape: KSA.DestinationShape
+
+      The kind of place the destination is.
+
+      :Attribute: Read-only, cannot be set
+
+   .. attribute:: parent: KSA.Destination | nil
+
+      The destination this one is in, such as the body of a biome, or ``nil`` for a
+      body.
+
+      :Attribute: Read-only, cannot be set
+
+   .. attribute:: visit_count: number
+
+      The number of visits to the destination by any vehicle.
+
+      :Attribute: Read-only, cannot be set
+
+   .. attribute:: first_visit_ut: number
+
+      The universal time of the first visit to the destination, in seconds. Not a number
+      if no vehicle has visited it.
+
+      :Attribute: Read-only, cannot be set
+
+   .. attribute:: last_visit_ut: number
+
+      The universal time of the latest visit to the destination, in seconds. Not a number
+      if no vehicle has visited it.
+
+      :Attribute: Read-only, cannot be set
+
+   .. attribute:: first_vehicle: string | nil
+
+      The name of the vehicle that made the first visit, or ``nil`` if no vehicle has
+      visited the destination. See :attr:`KSA.Vehicle.name`.
+
+      :Attribute: Read-only, cannot be set
+
+   .. attribute:: first_crew: List
+
+      The names of the kittens aboard the vehicle on the first visit.
+
+      :Attribute: Read-only, cannot be set
+
+
+
+.. class:: DestinationShape
+
+   The kind of place a destination is. See :attr:`KSA.Destination.shape`.
+
+
+   .. data:: body
+
+      A whole body.
+
+
+   .. data:: circle
+
+      A circle on the surface of a body, such as a launch site.
+
+
+   .. data:: outline
+
+      An area on the surface of a body with a drawn outline.
+
+
+   .. data:: biome
+
+      A biome of a body.
+
+
+   .. data:: orbit
+
+      A range of altitudes around a body.
 
 
 

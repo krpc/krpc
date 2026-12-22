@@ -1,0 +1,140 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: ksa
+   :no-index:
+
+Camera
+======
+
+
+.. go:type:: Camera
+
+   The game's main camera. Obtained from :go:meth:`~ksa.Service.Camera`.
+
+   .. go:method:: Mode(ctx context.Context) (CameraMode, error)
+                  SetMode(ctx context.Context, value CameraMode) error
+
+      The mode of the camera.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~ksa.CameraMode`
+   
+
+      .. note::
+
+         Setting :go:const:`~ksa.CameraModeIVA` while the camera is not focused on a vehicle
+         with a crew seat sets :go:const:`~ksa.CameraModeOrbit` instead, as the game does. A
+         change of mode releases the active vehicle's held rotation and translation inputs.
+
+   .. go:method:: Azimuth(ctx context.Context) (float32, error)
+                  SetAzimuth(ctx context.Context, value float32) error
+
+      The angle of the camera around the focused object, in degrees. Throws an exception
+      in any mode other than orbit and map.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+   
+
+   .. go:method:: Elevation(ctx context.Context) (float32, error)
+                  SetElevation(ctx context.Context, value float32) error
+
+      The angle of the camera above the plane it orbits in, in degrees, between -90 and
+      90. Throws an exception in any mode other than orbit and map.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+   
+
+   .. go:method:: Distance(ctx context.Context) (float32, error)
+                  SetDistance(ctx context.Context, value float32) error
+
+      The distance from the camera to the focused object, in meters. Throws an exception
+      in any mode other than orbit and map.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+   
+
+      .. note::
+
+         The camera moves smoothly to a new distance, and stays at least the focused object's
+         radius from it in map mode, and half its radius in orbit mode.
+
+   .. go:method:: FieldOfView(ctx context.Context) (float32, error)
+                  SetFieldOfView(ctx context.Context, value float32) error
+
+      The camera's vertical field of view, in degrees, between 15 and 120.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+   
+
+   .. go:method:: FocusedVehicle(ctx context.Context) (Vehicle, error)
+                  SetFocusedVehicle(ctx context.Context, value Vehicle) error
+
+      Returns the vehicle the camera is focused on, or ``nil`` if it is focused on
+      something else, and sets the focus to a vehicle.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~ksa.Vehicle`
+   
+
+      .. note::
+
+         Setting the focus leaves the active vehicle as it is.
+
+   .. go:method:: FocusedBody(ctx context.Context) (Body, error)
+                  SetFocusedBody(ctx context.Context, value Body) error
+
+      Returns the body the camera is focused on, or ``nil`` if it is focused on
+      something else, and sets the focus to a body.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~ksa.Body`
+   
+
+   .. go:method:: FocusedKitten(ctx context.Context) (Kitten, error)
+                  SetFocusedKitten(ctx context.Context, value Kitten) error
+
+      Returns the kitten on EVA the camera is focused on, or ``nil`` if it is focused
+      on something else, and sets the focus to a kitten on EVA.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~ksa.Kitten`
+   
+
+      .. note::
+
+         Throws an exception if the kitten is not on EVA.
+
+
+
+.. go:type:: CameraMode int32
+
+   The mode of the camera. See :go:meth:`~ksa.Camera.Mode`.
+
+
+.. go:const:: CameraModeOrbit
+
+   Orbits the focused object.
+
+
+.. go:const:: CameraModeFree
+
+   Flies freely.
+
+
+.. go:const:: CameraModeMap
+
+   The map view.
+
+
+.. go:const:: CameraModeIVA
+
+   Inside the vehicle, from a crew seat.
+
+
+.. go:const:: CameraModeFixed
+
+   Fixed to a part of the vehicle, such as a docking port.

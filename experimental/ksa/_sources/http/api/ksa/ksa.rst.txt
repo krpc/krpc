@@ -164,6 +164,119 @@ Provides functionality to interact with Kitten Space Agency.
 
 
 
+.. http:get:: /ksa/signal-required
+
+   Whether a probe needs a signal to a ground station for full control, the game's
+   Require Signal rule.
+
+   .. note::
+
+      Clients control a vehicle whatever its signal. See :http:get:`/ksa/vehicle/(id)/comms`.
+
+
+   :resjson bool value:
+
+.. http:put:: /ksa/signal-required
+
+   Whether a probe needs a signal to a ground station for full control, the game's
+   Require Signal rule.
+
+   .. note::
+
+      Clients control a vehicle whatever its signal. See :http:get:`/ksa/vehicle/(id)/comms`.
+
+
+   :reqjson bool value: The new value.
+
+
+
+
+.. http:get:: /ksa/comms-range-scale
+
+   The factor the comms rules scale the range of every antenna by.
+
+   .. note::
+
+      Throws an exception if the factor is not a positive number.
+
+
+   :resjson float value:
+
+.. http:put:: /ksa/comms-range-scale
+
+   The factor the comms rules scale the range of every antenna by.
+
+   .. note::
+
+      Throws an exception if the factor is not a positive number.
+
+
+   :reqjson float value: The new value.
+
+
+
+
+.. http:get:: /ksa/ground-station-range-scale
+
+   The factor the comms rules scale the range of links to ground stations by.
+
+   .. note::
+
+      Throws an exception if the factor is not a positive number.
+
+
+   :resjson float value:
+
+.. http:put:: /ksa/ground-station-range-scale
+
+   The factor the comms rules scale the range of links to ground stations by.
+
+   .. note::
+
+      Throws an exception if the factor is not a positive number.
+
+
+   :reqjson float value: The new value.
+
+
+
+
+.. http:get:: /ksa/comms-line-of-sight
+
+   Whether bodies block signals, a comms rule.
+
+
+   :resjson bool value:
+
+.. http:put:: /ksa/comms-line-of-sight
+
+   Whether bodies block signals, a comms rule.
+
+
+   :reqjson bool value: The new value.
+
+
+
+
+.. http:get:: /ksa/comms-relay-power
+
+   Whether an antenna draws power while it relays the signal of other vehicles, a comms
+   rule.
+
+
+   :resjson bool value:
+
+.. http:put:: /ksa/comms-relay-power
+
+   Whether an antenna draws power while it relays the signal of other vehicles, a comms
+   rule.
+
+
+   :reqjson bool value: The new value.
+
+
+
+
 .. http:post:: /ksa/warp-to
 
    Warp to the given universal time, and return once the warp has finished.
@@ -176,6 +289,7 @@ Provides functionality to interact with Kitten Space Agency.
 
 
    :reqjson double ut: The universal time to warp to, in seconds.
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -205,6 +319,7 @@ Provides functionality to interact with Kitten Space Agency.
    :reqjson string name: The name of the vehicle design. See :http:get:`/ksa/vehicle-designs`.
    :reqjson string site: The name of the launch site. See :http:get:`/ksa/body/(id)/launch-sites`.
    :resjson KSA.Vehicle value: The vehicle. Its name is the vehicle's name, with a number appended if another vehicle has that name.
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -239,10 +354,12 @@ Provides functionality to interact with Kitten Space Agency.
 
    .. note::
 
-      Throws an exception if the save does not exist.
+      Throws an exception if the save does not exist, or was made in a star system that
+      the running one does not contain.
 
 
    :reqjson string name: Name of the save.
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -260,6 +377,7 @@ Provides functionality to interact with Kitten Space Agency.
    :reqjson int32 scale: The size of the image, as a multiple of the window size, from 1 to 8. The game reduces it to fit the graphics memory. Optional, defaults to ``1``.
    :reqjson bool ui: Whether to include the game's windows. The image is then the size of the window. Optional, defaults to ``false``.
    :resjson string value: The path of the PNG file, in the game's screenshots folder.
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -370,3 +488,21 @@ Provides functionality to interact with Kitten Space Agency.
    :reqjson KSA.ReferenceFrame from: The reference frame the position and velocity are in.
    :reqjson KSA.ReferenceFrame to: The reference frame to convert the velocity to.
    :resjson tuple<double, double, double> value: The velocity in the frame *to*.
+
+
+
+
+
+.. http:get:: /ksa/signal-loss-control
+
+   What the player can still do with a probe that loses its signal, a comms rule.
+
+
+   :resjson KSA.SignalLossControl value:
+
+.. http:put:: /ksa/signal-loss-control
+
+   What the player can still do with a probe that loses its signal, a comms rule.
+
+
+   :reqjson KSA.SignalLossControl value: The new value.

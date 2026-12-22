@@ -177,6 +177,14 @@ Parts
       :rtype: list(:class:`Generator`)
    
 
+   .. attribute:: antennas
+
+      The part's antennas.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: list(:class:`Antenna`)
+   
+
    .. attribute:: power_consumers
 
       The part's power consumers.
@@ -380,6 +388,7 @@ Parts
       :Attribute: Can be read or written
       :rtype: bool
    
+      :Multi-Tick: Setting it may take more than one game update to complete.
 
    .. attribute:: has_propellant
 
@@ -499,6 +508,35 @@ Parts
          Some of the grain is left unburned when the motor burns out. Throws an exception
          if the engine is not a solid rocket motor.
 
+   .. attribute:: cycle
+
+      How the engine feeds propellant to its combustion chamber.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: :class:`EngineCycle`
+   
+
+
+
+.. class:: EngineCycle
+
+   How an engine feeds propellant to its combustion chamber. See :attr:`Engine.cycle`.
+
+
+   .. data:: not_modeled
+
+      The game does not model the feed, as for a solid rocket motor.
+
+
+   .. data:: pressure_fed
+
+      Tank pressure drives the propellant.
+
+
+   .. data:: gas_generator
+
+      Pumps driven by a turbine, which a gas generator drives.
+
 
 
 .. class:: Gimbal
@@ -594,6 +632,7 @@ Parts
       :Attribute: Can be read or written
       :rtype: bool
    
+      :Multi-Tick: Setting it may take more than one game update to complete.
 
 
 
@@ -633,6 +672,7 @@ Parts
       :returns: The vehicles that separated from this one.
       :rtype: list(:class:`Vehicle`)
    
+      :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -686,6 +726,7 @@ Parts
       it is armed. Throws an exception if it is not stowed.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. method:: cut()
 
@@ -693,6 +734,7 @@ Parts
       be cut. See :attr:`Parachute.can_cut`.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -797,6 +839,7 @@ Parts
       :returns: The new vehicles.
       :rtype: list(:class:`Vehicle`)
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -835,6 +878,7 @@ Parts
       Deploy the part. Returns once it has started to move.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -845,6 +889,7 @@ Parts
       Retract the part. Returns once it has started to move.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 

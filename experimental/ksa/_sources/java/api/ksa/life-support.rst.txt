@@ -262,7 +262,7 @@ Life Support
 
 .. type:: public class Mission
 
-   The mission planned for a vehicle in the editor's life support window. Obtained from
+   The mission planned for a vehicle in the game's mission planner. Obtained from
    :meth:`Vehicle.getMission()`.
 
    .. note::
@@ -272,21 +272,35 @@ Life Support
 
    .. method:: MissionDestination getDestination()
 
+   .. method:: void setDestination(MissionDestination value)
 
       Where the mission goes.
 
    
 
+      .. note::
+
+         The destination, :meth:`Mission.getArrival()` and :meth:`Mission.getTrip()` are the inputs of the
+         game's quick plan, which writes the mission's steps. Setting one of them rewrites the
+         steps, and clears :meth:`Mission.getCustom()` and :meth:`Mission.getEdited()`. A plan whose steps
+         were edited can differ from them.
+
    .. method:: Body getBody()
 
+   .. method:: void setBody(Body value)
 
       The body the mission goes to, or ``null`` if it has no destination. For a low
-      orbit, this is the home body.
+      orbit, this is the body the mission starts from.
 
    
 
+      .. note::
+
+         Setting a body sets :meth:`Mission.getDestination()` to the body, and rewrites the steps.
+
    .. method:: MissionArrival getArrival()
 
+   .. method:: void setArrival(MissionArrival value)
 
       What the mission does at its destination.
 
@@ -294,6 +308,7 @@ Life Support
 
    .. method:: MissionTrip getTrip()
 
+   .. method:: void setTrip(MissionTrip value)
 
       Whether the mission comes back.
 
@@ -301,26 +316,33 @@ Life Support
 
    .. method:: float getStay()
 
+   .. method:: void setStay(float value)
 
-      The time planned at the destination, in seconds.
+      The time planned at each destination, in seconds.
 
    
 
       .. note::
 
          The game rounds a stay before a return up to the next transfer window home. See
-         :meth:`Mission.getStayTime()`.
+         :meth:`Mission.getStayTime()`. A stay step can set its own length.
 
    .. method:: boolean getCustom()
 
+   .. method:: void setCustom(boolean value)
 
       Whether the mission has a length set by the player, in place of legs timed from
       its destination. See :meth:`Mission.getCustomLength()`.
 
    
 
+      .. note::
+
+         Setting it rewrites the steps. A mission made custom keeps its planned length.
+
    .. method:: float getCustomLength()
 
+   .. method:: void setCustomLength(float value)
 
       The length of a mission with :meth:`Mission.getCustom()` set, in seconds.
 
@@ -377,10 +399,15 @@ Life Support
    .. method:: float getTimeLeft()
 
 
-      The time left in the mission as planned, counted from the vehicle's launch, in
-      seconds.
+      The time left in the mission, in seconds.
 
    
+
+      .. note::
+
+         Each leg is timed as planned, counted from the start of the plan, until the vehicle
+         arrives, leaves or returns home. The real times are used from then on. A plan starts
+         at the vehicle's launch, or where the player last planned it from in flight.
 
    .. method:: double getArrivalUT()
 
@@ -392,7 +419,9 @@ Life Support
 
       .. note::
 
-         The game records the arrival for a mission to another body.
+         The game records the arrival for a mission to another body: on entering its sphere
+         of influence for a flyby, on capture into orbit for an orbit, and on touchdown for a
+         landing.
 
    .. method:: double getDepartureUT()
 
@@ -401,6 +430,231 @@ Life Support
       until it has.
 
    
+
+   .. method:: double getReturnUT()
+
+
+      The universal time the vehicle landed or splashed down at the end of its trip home,
+      in seconds. Not a number until it has.
+
+   
+
+      .. note::
+
+         The game records the return for a return trip to another body. The trip home ends at
+         the body the mission returns to, by default the body it launched from.
+
+   .. method:: java.util.List<MissionStep> getSteps()
+
+
+      The steps of the mission.
+
+   
+
+   .. method:: MissionStep getCurrentStep()
+
+
+      The first step the vehicle has not done, or ``null`` if it has done them all.
+
+   
+
+   .. method:: boolean getEdited()
+
+
+      Whether the steps were edited since the quick plan wrote them.
+
+   
+
+   .. method:: MissionStep addDestination(Body body, MissionArrival arrival, MissionStep after)
+
+      Add a visit to a body: a transfer to it and the steps of the arrival.
+
+      :param Body body: The body.
+      :param MissionArrival arrival: What the visit does at the body.
+      :param MissionStep after: The step to add the visit after, or ``null`` for before the trip home.
+      :returns: The last step of the visit.
+   
+
+   .. method:: MissionStep addStep(MissionStepKind kind, MissionStep after)
+
+      Add a step at the body the plan is at.
+
+      :param MissionStepKind kind: The kind of step.
+      :param MissionStep after: The step to add it after, or ``null`` for the end of the plan.
+      :returns: The new step.
+   
+
+      .. note::
+
+         Throws an exception if the plan cannot take the kind of step at that place, such as
+         a landing during a flyby. Use :meth:`Mission.addDestination(Body, MissionArrival, MissionStep)` for a transfer to a body.
+
+   .. method:: Body getReturnTo()
+
+   .. method:: void setReturnTo(Body value)
+
+      The body the mission returns to, by default the body it launched from.
+
+   
+
+      .. note::
+
+         Setting it rewrites the trip home. Throws an exception if the body is not in the
+         current star system.
+
+   .. method:: double getStartUT()
+
+
+      The universal time the plan starts, in seconds. This is the vehicle's launch, or the
+      time of :meth:`Mission.planFromHere()`.
+
+   
+
+   .. method:: boolean getPlannedFromHere()
+
+
+      Whether the plan starts from where the vehicle was at :meth:`Mission.getStartUT()`, rather
+      than from its launch.
+
+   
+
+   .. method:: void planFromHere()
+
+      Start the plan from where the vehicle is now, and rewrite its steps from the quick
+      plan.
+
+   
+
+      .. note::
+
+         Clears :meth:`Mission.getArrivalUT()`, :meth:`Mission.getDepartureUT()` and :meth:`Mission.getReturnUT()`.
+         Throws an exception if the vehicle is leaving its body, or is in a suborbital flight.
+
+   .. method:: void planFromLaunch()
+
+      Start the plan from the vehicle's launch, and rewrite its steps from the quick plan.
+
+   
+
+   .. method:: boolean getCorrectAutomatically()
+
+   .. method:: void setCorrectAutomatically(boolean value)
+
+      Whether the game corrects the planned burns of the mission as the vehicle flies.
+
+   
+
+   .. method:: float getDeltaV()
+
+
+      The delta-V the mission needs, with the margin, in :math:`\mathrm{m/s}`.
+
+   
+
+      .. note::
+
+         Each step is worked out as the game's mission planner does, with the thrust and
+         exhaust speed of the stages in air for launches and landings. Steps done, and steps
+         with planned burns, count as the planner counts them in flight.
+
+   .. method:: float getDeltaVCarried()
+
+
+      The delta-V the vehicle's stages carry for the mission, in :math:`\mathrm{m/s}`.
+
+   
+
+   .. method:: float getDeltaVShort()
+
+
+      The delta-V the mission needs beyond what the stages carry, in :math:`\mathrm{m/s}`.
+      Zero when the stages carry enough.
+
+   
+
+   .. method:: float getDeltaVMargin()
+
+
+      The margin added to the delta-V of each step, as a fraction, e.g. 0.1 for ten
+      percent. The game's settings set it.
+
+   
+
+   .. method:: java.util.Map<Integer,Float> getStageDeltaV()
+
+
+      The delta-V each stage delivers on the mission, in :math:`\mathrm{m/s}`, keyed by the
+      stage's sequence number.
+
+   
+
+      .. note::
+
+         A stage that fires in air delivers less than in vacuum. See
+         :meth:`Mission.getStageVacuumDeltaV()` and :meth:`Part.getSequence()`.
+
+   .. method:: java.util.Map<Integer,Float> getStageVacuumDeltaV()
+
+
+      The delta-V of each stage in vacuum, in :math:`\mathrm{m/s}`, keyed by the stage's
+      sequence number.
+
+   
+
+   .. method:: MissionBurnPlanStatus planBurns()
+
+      Plan the burns of the steps ahead, as the game's mission planner does. Completes
+      once the planner has finished, and returns how far it got.
+
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         The planner stops at the next landing or aerobrake. The burns it plans are held as a
+         preview, until :meth:`Mission.createBurns()` adds them to the vehicle. The game holds one
+         preview for every vehicle, so planning discards the preview of another vehicle, and
+         the mission planner window shares it. Throws an exception if the vehicle is on the
+         ground, has not done its launch step, or has no steps ahead.
+
+   .. method:: int getPlannedBurnCount()
+
+
+      The number of burns in the preview of :meth:`Mission.planBurns()`.
+
+   
+
+      .. note::
+
+         Zero while the burns are being planned, and when the vehicle has no preview.
+
+   .. method:: void createBurns()
+
+      Add the burns of the preview of :meth:`Mission.planBurns()` to the vehicle, in place of
+      the burns created for the mission before. Completes once the vehicle has them.
+
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         Throws an exception if the vehicle has no preview with burns, or if the vehicle's
+         path has changed or a burn time has passed since the burns were planned. See
+         :meth:`Burn.getMissionStep()`.
+
+   .. method:: void discardBurns()
+
+      Discard the preview of :meth:`Mission.planBurns()`, and stop the planner if it is running.
+
+   
+
+   .. method:: void removeBurns()
+
+      Remove the vehicle's burns created for the mission, and stop the game correcting
+      them. Completes once the vehicle no longer has them.
+
+   
+      :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -416,7 +670,7 @@ Life Support
 
    .. field:: public MissionDestination LOW_ORBIT
 
-      A low orbit around the home body.
+      A low orbit around the body the mission starts from.
 
 
    .. field:: public MissionDestination BODY
@@ -462,6 +716,345 @@ Life Support
 
 
 
+.. type:: public class MissionStep
+
+   A step of a mission, such as a transfer, a capture or a stay. Obtained from
+   :meth:`Mission.getSteps()`.
+
+   .. note::
+
+      A step is identified by its place in the plan. Adding or removing a step before it
+      moves it to another step.
+
+   .. method:: int getIndex()
+
+
+      The place of the step in the plan, counting from zero.
+
+   
+
+   .. method:: MissionStepKind getKind()
+
+
+      The kind of step.
+
+   
+
+   .. method:: Body getBody()
+
+
+      The body of the step, or ``null`` if the body is not in the current star system.
+
+   
+
+   .. method:: float getStayLength()
+
+   .. method:: void setStayLength(float value)
+
+      The length of a stay step, in seconds. Throws an exception if the step is not a stay.
+
+   
+
+      .. note::
+
+         A stay is :meth:`Mission.getStay()` long until a length is set. See
+         :meth:`MissionStep.resetStayLength()`.
+
+   .. method:: void resetStayLength()
+
+      Set the length of a stay step back to :meth:`Mission.getStay()`.
+
+   
+
+   .. method:: double getArrivalAltitude()
+
+   .. method:: void setArrivalAltitude(double value)
+
+      The altitude the step arrives at, in meters above the body's mean radius. For an
+      aerobrake, the altitude the vehicle dips to.
+
+   
+
+      .. note::
+
+         Until set, the game picks a low orbit, or for an aerobrake a depth into the
+         atmosphere. See :meth:`MissionStep.resetArrivalAltitude()`.
+
+   .. method:: void resetArrivalAltitude()
+
+      Set the arrival altitude of the step back to the game's choice.
+
+   
+
+   .. method:: boolean getAerobrake()
+
+   .. method:: void setAerobrake(boolean value)
+
+      Whether the step slows the vehicle in the body's atmosphere.
+
+   
+
+      .. note::
+
+         Setting it throws an exception if the body has no atmosphere, or the step is a
+         flyby.
+
+   .. method:: float getTime()
+
+
+      The planned time of the step, in seconds.
+
+   
+
+   .. method:: float getWait()
+
+
+      The time the step waits for a transfer window home, in seconds.
+
+   
+
+   .. method:: MissionLeg getLeg()
+
+
+      The leg of the mission the step is in.
+
+   
+
+   .. method:: boolean getDone()
+
+
+      Whether the vehicle has done the step.
+
+   
+
+   .. method:: double getDoneUT()
+
+
+      The universal time the vehicle did the step, in seconds. Not a number until it has.
+
+   
+
+   .. method:: float getDeltaV()
+
+   .. method:: void setDeltaV(float value)
+
+      The delta-V the step needs, in :math:`\mathrm{m/s}`. Not a number if a body of the
+      plan, up to this step, is not in the current star system.
+
+   
+
+      .. note::
+
+         Setting it fixes the step's delta-V in place of the game's figure. See
+         :meth:`MissionStep.resetDeltaV()`. Throws an exception if the value is negative.
+
+   .. method:: void resetDeltaV()
+
+      Set the delta-V of the step back to the game's figure.
+
+   
+
+   .. method:: MissionDeltaVStatus getDeltaVStatus()
+
+
+      How the delta-V of the step was found.
+
+   
+
+   .. method:: float getDeltaVWithMargin()
+
+
+      The delta-V of the step with the margin, in :math:`\mathrm{m/s}`. See
+      :meth:`Mission.getDeltaVMargin()`.
+
+   
+
+   .. method:: float getDeltaVShort()
+
+
+      The delta-V of the step beyond what the stages have left, in :math:`\mathrm{m/s}`.
+
+   
+
+   .. method:: float getTWR()
+
+
+      The thrust to weight ratio of the stage that flies a launch or a powered landing.
+      Zero if the vehicle has no engines for it, and not a number for other steps.
+
+   
+
+   .. method:: void remove()
+
+      Remove the step from the plan. Removing a transfer removes the steps of its visit.
+
+   
+
+
+
+.. type:: public enum MissionStepKind
+
+   The kind of a step of a mission. See :meth:`MissionStep.getKind()`.
+
+
+   .. field:: public MissionStepKind LAUNCH
+
+      Launch into low orbit.
+
+
+   .. field:: public MissionStepKind TRANSFER
+
+      Transfer to another body.
+
+
+   .. field:: public MissionStepKind CAPTURE
+
+      Capture into orbit on arrival.
+
+
+   .. field:: public MissionStepKind LAND
+
+      Land on the body.
+
+
+   .. field:: public MissionStepKind STAY
+
+      Stay at the body.
+
+
+   .. field:: public MissionStepKind FLYBY
+
+      Fly past the body.
+
+
+   .. field:: public MissionStepKind CUSTOM
+
+      A mission with a length set by the player. See :meth:`Mission.getCustom()`.
+
+
+
+.. type:: public enum MissionDeltaVStatus
+
+   How the delta-V of a mission step was found. See :meth:`MissionStep.getDeltaVStatus()`.
+
+
+   .. field:: public MissionDeltaVStatus WORKED
+
+      Worked out from the orbits of the step.
+
+
+   .. field:: public MissionDeltaVStatus TYPED
+
+      Set for the step. See :meth:`MissionStep.getDeltaV()`.
+
+
+   .. field:: public MissionDeltaVStatus NO_BURN
+
+      The step needs no burn.
+
+
+   .. field:: public MissionDeltaVStatus AEROBRAKED
+
+      The step slows in the atmosphere.
+
+
+   .. field:: public MissionDeltaVStatus NO_ENGINES
+
+      The vehicle has no engines to fly the step.
+
+
+   .. field:: public MissionDeltaVStatus INTERSTELLAR
+
+      The step goes to another star system.
+
+
+   .. field:: public MissionDeltaVStatus UNKNOWN_BODY
+
+      The body of the step is not in the current star system.
+
+
+   .. field:: public MissionDeltaVStatus DONE
+
+      The vehicle has done the step.
+
+
+   .. field:: public MissionDeltaVStatus FROM_BURNS
+
+      The sum of the burns planned for the step.
+
+
+   .. field:: public MissionDeltaVStatus UNDER_WAY
+
+      The vehicle is flying the step.
+
+
+
+.. type:: public enum MissionBurnPlanStatus
+
+   The outcome of planning the burns of a mission. See :meth:`Mission.planBurns()`.
+
+
+   .. field:: public MissionBurnPlanStatus COMPLETE
+
+      Burns are planned for every step.
+
+
+   .. field:: public MissionBurnPlanStatus STOPPED_AT_LAND
+
+      Planning stopped at a landing, which the planner leaves to the pilot.
+
+
+   .. field:: public MissionBurnPlanStatus LANDING_MISSES_DESTINATION
+
+      The path lands short of the destination.
+
+
+   .. field:: public MissionBurnPlanStatus STOPPED_AT_AEROBRAKE
+
+      Planning stopped at an aerobrake, which changes the orbit in a way the planner cannot predict.
+
+
+   .. field:: public MissionBurnPlanStatus STEP_NOT_PLANNABLE
+
+      A step cannot be planned.
+
+
+   .. field:: public MissionBurnPlanStatus NO_USABLE_TRANSFER
+
+      No transfer to the next body was found.
+
+
+   .. field:: public MissionBurnPlanStatus CORRECTION_FAILED
+
+      A correction burn could not be planned.
+
+
+   .. field:: public MissionBurnPlanStatus MISSES_TARGET
+
+      The path misses the target body.
+
+
+   .. field:: public MissionBurnPlanStatus NO_PATH_ONWARD
+
+      No path leads on from a step.
+
+
+   .. field:: public MissionBurnPlanStatus CANCELED
+
+      The planning was canceled.
+
+
+   .. field:: public MissionBurnPlanStatus FAILED
+
+      The planner failed.
+
+
+   .. field:: public MissionBurnPlanStatus UNDER_WAY_MISSES
+
+      The step under way misses its target.
+
+
+
 .. type:: public enum MissionLeg
 
    A leg of a mission. See :meth:`HabitatZone.plannedKittens(MissionLeg)`.
@@ -490,8 +1083,8 @@ Life Support
 
    .. note::
 
-      The check takes the legs left in the mission as planned, counted from the vehicle's
-      launch, and the kittens planned for each leg. The times are from now.
+      The check takes the legs left in the mission, as :meth:`Mission.getTimeLeft()` counts
+      them, and the kittens planned for each leg. The times are from now.
 
    .. method:: MissionSupplyVerdict getVerdict()
 
@@ -627,6 +1220,7 @@ Life Support
       :param int meals: The number of meals to move.
       :param int canisters: The number of canisters to move.
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 

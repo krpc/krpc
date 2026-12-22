@@ -1,0 +1,264 @@
+.. default-domain:: py
+.. highlight:: py
+.. currentmodule:: KSA
+
+Comms
+=====
+
+
+.. class:: Comms
+
+   A vehicle's signal to a ground station, through the game's comms network. Obtained from
+   :attr:`Vehicle.comms`.
+
+   .. note::
+
+      The game finds the signal of each vehicle once per simulation step, while
+      :attr:`signal_required` is true. A client controls a vehicle whatever its signal, until it disconnects.
+
+   .. attribute:: can_communicate
+
+      Whether the vehicle has a signal to a ground station. True while
+      :attr:`signal_required` is false.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: bool
+   
+
+   .. attribute:: signal_status
+
+      Whether the vehicle has a signal, or why not.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: :class:`SignalStatus`
+   
+
+   .. attribute:: ground_station
+
+      The name of the ground station the signal reaches, or ``None`` if it has none.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: str or None
+   
+
+   .. attribute:: relay
+
+      The vehicle the signal passes through first, or ``None`` if it goes straight to a
+      ground station.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: :class:`Vehicle` or None
+   
+
+      .. note::
+
+         For a vehicle without signal, this is the relay its signal came closest to reaching.
+
+   .. attribute:: occluder
+
+      The body that blocks the signal, or ``None`` if none does.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: :class:`Body` or None
+   
+
+   .. attribute:: hops
+
+      The number of links from the vehicle to the ground station. Zero without a signal.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: int
+   
+
+   .. attribute:: range_to_ground
+
+      The distance at which the vehicle's best antenna reaches a ground station, in meters.
+      Zero if the vehicle has no antenna.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: float
+   
+
+      .. note::
+
+         The range follows the comms rules, such as :attr:`comms_range_scale`.
+
+   .. attribute:: relaying_for
+
+      The number of vehicles whose signal passes through this vehicle.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: int
+   
+
+   .. attribute:: path
+
+      The links from the vehicle to its ground station, in order. Empty without a signal.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: list(:class:`CommsLink`)
+   
+
+
+
+.. class:: SignalStatus
+
+   Whether a vehicle has a signal to a ground station, or why not. See :attr:`Comms.signal_status`.
+
+
+   .. data:: not_tracked
+
+      The game does not track signals, as :attr:`signal_required` is false.
+
+
+   .. data:: no_antenna
+
+      The vehicle has no antenna.
+
+
+   .. data:: lost
+
+      The vehicle has no signal, for a reason the game has not worked out.
+
+
+   .. data:: out_of_range
+
+      Every ground station and relay is out of range.
+
+
+   .. data:: occluded
+
+      A body blocks the signal. See :attr:`Comms.occluder`.
+
+
+   .. data:: relay_unpowered
+
+      The relay the signal would pass through has no power.
+
+
+   .. data:: connected
+
+      The vehicle has a signal.
+
+
+
+.. class:: CommsLink
+
+   A link in the path of a vehicle's signal to its ground station. Obtained from
+   :attr:`Comms.path`.
+
+   .. note::
+
+      The link is the one in the path when it was read. Read the path again for the current
+      links.
+
+   .. attribute:: distance
+
+      The length of the link, in meters.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: float
+   
+
+   .. attribute:: range
+
+      The longest the link can be, in meters.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: float
+   
+
+   .. attribute:: vehicle
+
+      The vehicle at the far end of the link, or ``None`` if it ends at a ground station.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: :class:`Vehicle` or None
+   
+
+   .. attribute:: ground_station
+
+      The name of the ground station at the far end of the link, or ``None`` if it ends
+      at a vehicle.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: str or None
+   
+
+
+
+.. class:: Antenna
+
+   An antenna, which links its vehicle to ground stations and other vehicles. Obtained from
+   :attr:`Part.antennas`.
+
+   .. note::
+
+      The range of a link is the square root of the range powers at its two ends. A vehicle
+      uses its antenna with the most range power.
+
+   .. attribute:: part
+
+      The part the antenna is in.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: :class:`Part`
+   
+
+   .. attribute:: range_power
+
+      The range power of the antenna, in meters.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: float
+   
+
+   .. attribute:: range_to_ground
+
+      The distance at which the antenna reaches a ground station, in meters.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: float
+   
+
+      .. note::
+
+         The range follows the comms rules, such as :attr:`comms_range_scale`, as the
+         editor's part info shows it.
+
+   .. attribute:: relay_power
+
+      The power the antenna draws while it relays the signal of other vehicles, in watts.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: float
+   
+
+   .. attribute:: relaying
+
+      Whether the antenna relays the signal of other vehicles.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: bool
+   
+
+
+
+.. class:: SignalLossControl
+
+   What the player can still do with a probe that loses its signal. See :attr:`signal_loss_control`.
+
+
+   .. data:: no_control
+
+      Burns uploaded while the probe had a signal fly, and nothing else can be controlled.
+
+
+   .. data:: attitude_only
+
+      Attitude control only.
+
+
+   .. data:: full
+
+      Full control.

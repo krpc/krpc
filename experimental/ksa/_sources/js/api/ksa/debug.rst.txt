@@ -23,6 +23,7 @@ Debug
       :param altitude: The altitude of the orbit above the mean radius, in meters.
       :type altitude: ``number``
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -53,6 +54,7 @@ Debug
       :param epoch: The universal time of the epoch, in seconds.
       :type epoch: ``number``
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -73,6 +75,7 @@ Debug
       :param longitude: The longitude, in degrees.
       :type longitude: ``number``
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -90,6 +93,7 @@ Debug
       :param referenceFrame: The reference frame of the position.
       :type referenceFrame: :class:`KSA.ReferenceFrame`
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -107,6 +111,7 @@ Debug
       :param referenceFrame: The reference frame of the velocity.
       :type referenceFrame: :class:`KSA.ReferenceFrame`
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -124,6 +129,7 @@ Debug
       :param referenceFrame: The reference frame of the rotation.
       :type referenceFrame: :class:`KSA.ReferenceFrame`
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -140,6 +146,7 @@ Debug
       :param referenceFrame: The reference frame of the angular velocity.
       :type referenceFrame: :class:`KSA.ReferenceFrame`
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -153,6 +160,7 @@ Debug
       :param vehicle: The vehicle.
       :type vehicle: :class:`KSA.Vehicle`
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -166,6 +174,7 @@ Debug
       :param vehicle: The vehicle.
       :type vehicle: :class:`KSA.Vehicle`
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -183,6 +192,7 @@ Debug
       :returns: The copy.
       :rtype: :class:`KSA.Vehicle`
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -196,6 +206,7 @@ Debug
       :param vehicle: The vehicle.
       :type vehicle: :class:`KSA.Vehicle`
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. function:: showVelocityArrows(visible)
 

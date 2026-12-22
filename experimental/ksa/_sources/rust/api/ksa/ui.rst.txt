@@ -1,0 +1,479 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc_ksa::ksa
+
+UI
+==
+
+
+.. rust:struct:: Ui
+
+   Adds windows of buttons, text fields and other widgets to the game's UI.
+
+   .. note::
+
+      The windows are removed when the client that added them disconnects. For messages on
+      the screen, see :rust:fn:`~krpc_ksa::ksa::Ksa::show_message`.
+
+   .. rust:fn:: add_window(connection: &krpc::Connection, title: &str, visible: Option<bool>) -> krpc::Result<Window>
+
+      Add a window, with no widgets.
+
+      :param title: The text in the title bar.
+      :param visible: Whether the window is visible. Defaults to ``true``, which ``None`` passes.
+   
+
+   .. rust:fn:: clear(connection: &krpc::Connection, client_only: Option<bool>) -> krpc::Result<()>
+
+      Remove the windows.
+
+      :param client_only: Whether to remove only the windows added by the calling client. Defaults to ``false``, which ``None`` passes.
+   
+
+
+
+.. rust:struct:: Widget
+
+   The base class of windows and the widgets in them.
+
+   | Derived classes: :rust:struct:`~krpc_ksa::ksa::Button`, :rust:struct:`~krpc_ksa::ksa::Container`, :rust:struct:`~krpc_ksa::ksa::InputWidget`, :rust:struct:`~krpc_ksa::ksa::Label`, :rust:struct:`~krpc_ksa::ksa::Separator`
+
+   .. rust:fn:: visible(&self) -> krpc::Result<bool>
+              set_visible(&self, value: bool) -> krpc::Result<()>
+
+      Whether the widget is visible.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: enabled(&self) -> krpc::Result<bool>
+              set_enabled(&self, value: bool) -> krpc::Result<()>
+
+      Whether the widget responds to input. A disabled widget is drawn dimmed.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: remove(&self) -> krpc::Result<()>
+
+      Remove the widget.
+
+   
+
+
+
+.. rust:struct:: Container
+
+   The base class of windows and rows, which hold other widgets.
+
+   | Base class: :rust:struct:`~krpc_ksa::ksa::Widget`
+   | Derived classes: :rust:struct:`~krpc_ksa::ksa::Row`, :rust:struct:`~krpc_ksa::ksa::Window`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc_ksa::ksa::Widget`: :rust:fn:`visible <krpc_ksa::ksa::Widget::visible>`, :rust:fn:`set_visible <krpc_ksa::ksa::Widget::set_visible>`, :rust:fn:`enabled <krpc_ksa::ksa::Widget::enabled>`, :rust:fn:`set_enabled <krpc_ksa::ksa::Widget::set_enabled>`, :rust:fn:`remove <krpc_ksa::ksa::Widget::remove>`
+
+   .. rust:fn:: add_label(&self, content: &str, visible: Option<bool>) -> krpc::Result<Label>
+
+      Add a label.
+
+      :param content: The text of the label.
+      :param visible: Whether the label is visible. Defaults to ``true``, which ``None`` passes.
+   
+
+   .. rust:fn:: add_button(&self, content: &str, visible: Option<bool>) -> krpc::Result<Button>
+
+      Add a button.
+
+      :param content: The text on the button.
+      :param visible: Whether the button is visible. Defaults to ``true``, which ``None`` passes.
+   
+
+   .. rust:fn:: add_input_field(&self, label: Option<&str>, visible: Option<bool>) -> krpc::Result<InputField>
+
+      Add a text input field, empty.
+
+      :param label: The text shown next to the field. Defaults to ``""``, which ``None`` passes.
+      :param visible: Whether the field is visible. Defaults to ``true``, which ``None`` passes.
+   
+
+   .. rust:fn:: add_slider(&self, label: Option<&str>, minimum: Option<f32>, maximum: Option<f32>, visible: Option<bool>) -> krpc::Result<Slider>
+
+      Add a slider, at its minimum value.
+
+      :param label: The text shown next to the slider. Defaults to ``""``, which ``None`` passes.
+      :param minimum: The minimum value. Defaults to ``0.0``, which ``None`` passes.
+      :param maximum: The maximum value. Defaults to ``1.0``, which ``None`` passes.
+      :param visible: Whether the slider is visible. Defaults to ``true``, which ``None`` passes.
+   
+
+      .. note::
+
+         Throws an exception if the minimum is not less than the maximum.
+
+   .. rust:fn:: add_toggle(&self, content: &str, visible: Option<bool>) -> krpc::Result<Toggle>
+
+      Add a toggle, unchecked.
+
+      :param content: The text shown next to the toggle.
+      :param visible: Whether the toggle is visible. Defaults to ``true``, which ``None`` passes.
+   
+
+   .. rust:fn:: add_dropdown(&self, options: &[String], label: Option<&str>, visible: Option<bool>) -> krpc::Result<Dropdown>
+
+      Add a dropdown, with no option selected.
+
+      :param options: The options to choose from.
+      :param label: The text shown next to the dropdown. Defaults to ``""``, which ``None`` passes.
+      :param visible: Whether the dropdown is visible. Defaults to ``true``, which ``None`` passes.
+   
+
+   .. rust:fn:: add_separator(&self, visible: Option<bool>) -> krpc::Result<Separator>
+
+      Add a horizontal line.
+
+      :param visible: Whether the line is visible. Defaults to ``true``, which ``None`` passes.
+   
+
+   .. rust:fn:: add_row(&self, visible: Option<bool>) -> krpc::Result<Row>
+
+      Add a row, which lays out its widgets from left to right.
+
+      :param visible: Whether the row is visible. Defaults to ``true``, which ``None`` passes.
+   
+
+
+
+.. rust:struct:: InputWidget
+
+   The base class of dropdowns, input fields, sliders and toggles, which hold a value the
+   player can change.
+
+   | Base class: :rust:struct:`~krpc_ksa::ksa::Widget`
+   | Derived classes: :rust:struct:`~krpc_ksa::ksa::Dropdown`, :rust:struct:`~krpc_ksa::ksa::InputField`, :rust:struct:`~krpc_ksa::ksa::Slider`, :rust:struct:`~krpc_ksa::ksa::Toggle`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc_ksa::ksa::Widget`: :rust:fn:`visible <krpc_ksa::ksa::Widget::visible>`, :rust:fn:`set_visible <krpc_ksa::ksa::Widget::set_visible>`, :rust:fn:`enabled <krpc_ksa::ksa::Widget::enabled>`, :rust:fn:`set_enabled <krpc_ksa::ksa::Widget::set_enabled>`, :rust:fn:`remove <krpc_ksa::ksa::Widget::remove>`
+
+   .. rust:fn:: changed(&self) -> krpc::Result<bool>
+              set_changed(&self, value: bool) -> krpc::Result<()>
+
+      Whether the player has changed the widget's value.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         A change sets this to ``true``, and it stays ``true`` until set to
+         ``false``. Setting the value from a client leaves it unchanged.
+
+
+
+.. rust:struct:: Window
+
+   A window, holding widgets one per line. Created using :rust:fn:`~krpc_ksa::ksa::Ui::add_window`.
+
+   .. note::
+
+      The window fits its widgets until its size is set. Closing the window makes it
+      invisible. The window is hidden with the game's UI.
+
+   | Base class: :rust:struct:`~krpc_ksa::ksa::Container`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc_ksa::ksa::Container`: :rust:fn:`add_label <krpc_ksa::ksa::Container::add_label>`, :rust:fn:`add_button <krpc_ksa::ksa::Container::add_button>`, :rust:fn:`add_input_field <krpc_ksa::ksa::Container::add_input_field>`, :rust:fn:`add_slider <krpc_ksa::ksa::Container::add_slider>`, :rust:fn:`add_toggle <krpc_ksa::ksa::Container::add_toggle>`, :rust:fn:`add_dropdown <krpc_ksa::ksa::Container::add_dropdown>`, :rust:fn:`add_separator <krpc_ksa::ksa::Container::add_separator>`, :rust:fn:`add_row <krpc_ksa::ksa::Container::add_row>`
+      * From :rust:struct:`~krpc_ksa::ksa::Widget`: :rust:fn:`visible <krpc_ksa::ksa::Widget::visible>`, :rust:fn:`set_visible <krpc_ksa::ksa::Widget::set_visible>`, :rust:fn:`enabled <krpc_ksa::ksa::Widget::enabled>`, :rust:fn:`set_enabled <krpc_ksa::ksa::Widget::set_enabled>`, :rust:fn:`remove <krpc_ksa::ksa::Widget::remove>`
+
+   .. rust:fn:: title(&self) -> krpc::Result<String>
+              set_title(&self, value: &str) -> krpc::Result<()>
+
+      The text in the title bar.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: position(&self) -> krpc::Result<[f32; 2]>
+              set_position(&self, value: [f32; 2]) -> krpc::Result<()>
+
+      The position of the top left corner of the window, from the top left corner of the
+      game window, in pixels.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: size(&self) -> krpc::Result<[f32; 2]>
+              set_size(&self, value: [f32; 2]) -> krpc::Result<()>
+
+      The width and height of the window, in pixels.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         Throws an exception if the width or height is not positive.
+
+
+
+.. rust:struct:: Row
+
+   A row of widgets, laid out from left to right. Added to a window or a row.
+
+   | Base class: :rust:struct:`~krpc_ksa::ksa::Container`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc_ksa::ksa::Container`: :rust:fn:`add_label <krpc_ksa::ksa::Container::add_label>`, :rust:fn:`add_button <krpc_ksa::ksa::Container::add_button>`, :rust:fn:`add_input_field <krpc_ksa::ksa::Container::add_input_field>`, :rust:fn:`add_slider <krpc_ksa::ksa::Container::add_slider>`, :rust:fn:`add_toggle <krpc_ksa::ksa::Container::add_toggle>`, :rust:fn:`add_dropdown <krpc_ksa::ksa::Container::add_dropdown>`, :rust:fn:`add_separator <krpc_ksa::ksa::Container::add_separator>`, :rust:fn:`add_row <krpc_ksa::ksa::Container::add_row>`
+      * From :rust:struct:`~krpc_ksa::ksa::Widget`: :rust:fn:`visible <krpc_ksa::ksa::Widget::visible>`, :rust:fn:`set_visible <krpc_ksa::ksa::Widget::set_visible>`, :rust:fn:`enabled <krpc_ksa::ksa::Widget::enabled>`, :rust:fn:`set_enabled <krpc_ksa::ksa::Widget::set_enabled>`, :rust:fn:`remove <krpc_ksa::ksa::Widget::remove>`
+
+
+
+.. rust:struct:: Label
+
+   A line of text. Added to a window or a row.
+
+   | Base class: :rust:struct:`~krpc_ksa::ksa::Widget`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc_ksa::ksa::Widget`: :rust:fn:`visible <krpc_ksa::ksa::Widget::visible>`, :rust:fn:`set_visible <krpc_ksa::ksa::Widget::set_visible>`, :rust:fn:`enabled <krpc_ksa::ksa::Widget::enabled>`, :rust:fn:`set_enabled <krpc_ksa::ksa::Widget::set_enabled>`, :rust:fn:`remove <krpc_ksa::ksa::Widget::remove>`
+
+   .. rust:fn:: content(&self) -> krpc::Result<String>
+              set_content(&self, value: &str) -> krpc::Result<()>
+
+      The text of the label.
+
+      :Property: Can be read or written
+   
+
+
+
+.. rust:struct:: Button
+
+   A button. Added to a window or a row.
+
+   | Base class: :rust:struct:`~krpc_ksa::ksa::Widget`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc_ksa::ksa::Widget`: :rust:fn:`visible <krpc_ksa::ksa::Widget::visible>`, :rust:fn:`set_visible <krpc_ksa::ksa::Widget::set_visible>`, :rust:fn:`enabled <krpc_ksa::ksa::Widget::enabled>`, :rust:fn:`set_enabled <krpc_ksa::ksa::Widget::set_enabled>`, :rust:fn:`remove <krpc_ksa::ksa::Widget::remove>`
+
+   .. rust:fn:: content(&self) -> krpc::Result<String>
+              set_content(&self, value: &str) -> krpc::Result<()>
+
+      The text on the button.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: clicked(&self) -> krpc::Result<bool>
+              set_clicked(&self, value: bool) -> krpc::Result<()>
+
+      Whether the button has been clicked.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         A click sets this to ``true``, and it stays ``true`` until set to
+         ``false``.
+
+
+
+.. rust:struct:: InputField
+
+   A single line text input field. Added to a window or a row.
+
+   .. note::
+
+      While the field is being edited, the game clears the rotation and translation inputs
+      of the controlled vehicle each frame.
+
+   | Base class: :rust:struct:`~krpc_ksa::ksa::InputWidget`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc_ksa::ksa::InputWidget`: :rust:fn:`changed <krpc_ksa::ksa::InputWidget::changed>`, :rust:fn:`set_changed <krpc_ksa::ksa::InputWidget::set_changed>`
+      * From :rust:struct:`~krpc_ksa::ksa::Widget`: :rust:fn:`visible <krpc_ksa::ksa::Widget::visible>`, :rust:fn:`set_visible <krpc_ksa::ksa::Widget::set_visible>`, :rust:fn:`enabled <krpc_ksa::ksa::Widget::enabled>`, :rust:fn:`set_enabled <krpc_ksa::ksa::Widget::set_enabled>`, :rust:fn:`remove <krpc_ksa::ksa::Widget::remove>`
+
+   .. rust:fn:: label(&self) -> krpc::Result<String>
+              set_label(&self, value: &str) -> krpc::Result<()>
+
+      The text shown next to the field.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: value(&self) -> krpc::Result<String>
+              set_value(&self, value: &str) -> krpc::Result<()>
+
+      The text in the field.
+
+      :Property: Can be read or written
+   
+
+
+
+.. rust:struct:: Slider
+
+   A horizontal slider. Added to a window or a row.
+
+   | Base class: :rust:struct:`~krpc_ksa::ksa::InputWidget`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc_ksa::ksa::InputWidget`: :rust:fn:`changed <krpc_ksa::ksa::InputWidget::changed>`, :rust:fn:`set_changed <krpc_ksa::ksa::InputWidget::set_changed>`
+      * From :rust:struct:`~krpc_ksa::ksa::Widget`: :rust:fn:`visible <krpc_ksa::ksa::Widget::visible>`, :rust:fn:`set_visible <krpc_ksa::ksa::Widget::set_visible>`, :rust:fn:`enabled <krpc_ksa::ksa::Widget::enabled>`, :rust:fn:`set_enabled <krpc_ksa::ksa::Widget::set_enabled>`, :rust:fn:`remove <krpc_ksa::ksa::Widget::remove>`
+
+   .. rust:fn:: label(&self) -> krpc::Result<String>
+              set_label(&self, value: &str) -> krpc::Result<()>
+
+      The text shown next to the slider.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: value(&self) -> krpc::Result<f32>
+              set_value(&self, value: f32) -> krpc::Result<()>
+
+      The value of the slider, clamped to its range.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: minimum(&self) -> krpc::Result<f32>
+              set_minimum(&self, value: f32) -> krpc::Result<()>
+
+      The minimum value.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         Throws an exception if set to a value not less than the maximum.
+
+   .. rust:fn:: maximum(&self) -> krpc::Result<f32>
+              set_maximum(&self, value: f32) -> krpc::Result<()>
+
+      The maximum value.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         Throws an exception if set to a value not greater than the minimum.
+
+
+
+.. rust:struct:: Toggle
+
+   A check box with a label. Added to a window or a row.
+
+   | Base class: :rust:struct:`~krpc_ksa::ksa::InputWidget`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc_ksa::ksa::InputWidget`: :rust:fn:`changed <krpc_ksa::ksa::InputWidget::changed>`, :rust:fn:`set_changed <krpc_ksa::ksa::InputWidget::set_changed>`
+      * From :rust:struct:`~krpc_ksa::ksa::Widget`: :rust:fn:`visible <krpc_ksa::ksa::Widget::visible>`, :rust:fn:`set_visible <krpc_ksa::ksa::Widget::set_visible>`, :rust:fn:`enabled <krpc_ksa::ksa::Widget::enabled>`, :rust:fn:`set_enabled <krpc_ksa::ksa::Widget::set_enabled>`, :rust:fn:`remove <krpc_ksa::ksa::Widget::remove>`
+
+   .. rust:fn:: content(&self) -> krpc::Result<String>
+              set_content(&self, value: &str) -> krpc::Result<()>
+
+      The text shown next to the toggle.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: checked(&self) -> krpc::Result<bool>
+              set_checked(&self, value: bool) -> krpc::Result<()>
+
+      Whether the toggle is checked.
+
+      :Property: Can be read or written
+   
+
+
+
+.. rust:struct:: Dropdown
+
+   A dropdown list of options. Added to a window or a row.
+
+   | Base class: :rust:struct:`~krpc_ksa::ksa::InputWidget`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc_ksa::ksa::InputWidget`: :rust:fn:`changed <krpc_ksa::ksa::InputWidget::changed>`, :rust:fn:`set_changed <krpc_ksa::ksa::InputWidget::set_changed>`
+      * From :rust:struct:`~krpc_ksa::ksa::Widget`: :rust:fn:`visible <krpc_ksa::ksa::Widget::visible>`, :rust:fn:`set_visible <krpc_ksa::ksa::Widget::set_visible>`, :rust:fn:`enabled <krpc_ksa::ksa::Widget::enabled>`, :rust:fn:`set_enabled <krpc_ksa::ksa::Widget::set_enabled>`, :rust:fn:`remove <krpc_ksa::ksa::Widget::remove>`
+
+   .. rust:fn:: label(&self) -> krpc::Result<String>
+              set_label(&self, value: &str) -> krpc::Result<()>
+
+      The text shown next to the dropdown.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: options(&self) -> krpc::Result<Vec<String>>
+              set_options(&self, value: &[String]) -> krpc::Result<()>
+
+      The options to choose from.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         Setting the options clears the selection if the selected index is no longer in
+         the list.
+
+   .. rust:fn:: selected_index(&self) -> krpc::Result<i32>
+              set_selected_index(&self, value: i32) -> krpc::Result<()>
+
+      The index of the selected option, or -1 for none.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         Throws an exception if the index is out of range.
+
+
+
+.. rust:struct:: Separator
+
+   A horizontal line between widgets. Added to a window or a row.
+
+   | Base class: :rust:struct:`~krpc_ksa::ksa::Widget`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :rust:struct:`~krpc_ksa::ksa::Widget`: :rust:fn:`visible <krpc_ksa::ksa::Widget::visible>`, :rust:fn:`set_visible <krpc_ksa::ksa::Widget::set_visible>`, :rust:fn:`enabled <krpc_ksa::ksa::Widget::enabled>`, :rust:fn:`set_enabled <krpc_ksa::ksa::Widget::set_enabled>`, :rust:fn:`remove <krpc_ksa::ksa::Widget::remove>`

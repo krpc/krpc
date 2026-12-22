@@ -99,6 +99,60 @@ KSA
 
    
 
+   .. method:: boolean getSignalRequired()
+
+   .. method:: void setSignalRequired(boolean value)
+
+      Whether a probe needs a signal to a ground station for full control, the game's
+      Require Signal rule.
+
+   
+
+      .. note::
+
+         Clients control a vehicle whatever its signal. See :meth:`Vehicle.getComms()`.
+
+   .. method:: float getCommsRangeScale()
+
+   .. method:: void setCommsRangeScale(float value)
+
+      The factor the comms rules scale the range of every antenna by.
+
+   
+
+      .. note::
+
+         Throws an exception if the factor is not a positive number.
+
+   .. method:: float getGroundStationRangeScale()
+
+   .. method:: void setGroundStationRangeScale(float value)
+
+      The factor the comms rules scale the range of links to ground stations by.
+
+   
+
+      .. note::
+
+         Throws an exception if the factor is not a positive number.
+
+   .. method:: boolean getCommsLineOfSight()
+
+   .. method:: void setCommsLineOfSight(boolean value)
+
+      Whether bodies block signals, a comms rule.
+
+   
+
+   .. method:: boolean getCommsRelayPower()
+
+   .. method:: void setCommsRelayPower(boolean value)
+
+      Whether an antenna draws power while it relays the signal of other vehicles, a comms
+      rule.
+
+   
+
    .. method:: void warpTo(double ut)
 
       Warp to the given universal time, and return once the warp has finished.
@@ -106,6 +160,7 @@ KSA
 
       :param double ut: The universal time to warp to, in seconds.
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -128,6 +183,8 @@ KSA
       :param String site: The name of the launch site. See :meth:`Body.getLaunchSites()`.
       :returns: The vehicle. Its name is the vehicle's name, with a number appended if another vehicle has that name.
    
+      :Multi-Tick: May take more than one game update to complete.
+      :Streamable: No
 
       .. note::
 
@@ -154,10 +211,13 @@ KSA
 
       :param String name: Name of the save.
    
+      :Multi-Tick: May take more than one game update to complete.
+      :Streamable: No
 
       .. note::
 
-         Throws an exception if the save does not exist.
+         Throws an exception if the save does not exist, or was made in a star system that
+         the running one does not contain.
 
    .. method:: String takeScreenshot(int scale, boolean ui)
 
@@ -167,6 +227,7 @@ KSA
       :param boolean ui: Whether to include the game's windows. The image is then the size of the window.
       :returns: The path of the PNG file, in the game's screenshots folder.
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -250,3 +311,10 @@ KSA
       :param ReferenceFrame from: The reference frame the position and velocity are in.
       :param ReferenceFrame to: The reference frame to convert the velocity to.
       :returns: The velocity in the frame *to*.
+   
+
+   .. method:: SignalLossControl getSignalLossControl()
+
+   .. method:: void setSignalLossControl(SignalLossControl value)
+
+      What the player can still do with a probe that loses its signal, a comms rule.

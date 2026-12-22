@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Developer Guide &#8212; kRPC v0.3.0 documentation</title>
+    <title>Developer Guide &#8212; kRPC v0.4.0 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=e259d695"></script>
+    <script src="_static/documentation_options.js?v=6c02275b"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
@@ -55,7 +55,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.3.0" />
+  <meta name="docsearch:version" content="0.4.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -459,7 +459,8 @@ generated API pages in <code class="docutils literal notranslate"><span class="p
 that publishes this documentation.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">tools/TestingTools/</span></code> - the <code class="docutils literal notranslate"><span class="pre">TestingTools</span></code> service, its server settings and test
 vehicles, installed only for the tests.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">config.bzl</span></code> - the versions of the mod, the kRPC clients, KSA and StarMap.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">config.bzl</span></code> - the versions of the kRPC clients, KSA and StarMap. The versions of the mod
+are the <code class="docutils literal notranslate"><span class="pre">ksa</span></code> train’s, in the root <code class="docutils literal notranslate"><span class="pre">config.bzl</span></code>.</p></li>
 </ul>
 </section>
 <section id="building">
@@ -538,7 +539,7 @@ example tests, in <code class="docutils literal notranslate"><span class="pre">t
 </section>
 <section id="documentation">
 <h2>Documentation<a class="headerlink" href="#documentation" title="Link to this heading">#</a></h2>
-<p>Build this documentation, or serve it on <a class="reference external" href="http://localhost:8080">http://localhost:8080</a> with rebuild on edit:</p>
+<p>Build this documentation, or serve it on <code class="docutils literal notranslate"><span class="pre">http://localhost:8080</span></code> with rebuild on edit:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>bazel<span class="w"> </span>build<span class="w"> </span>//experimental/ksa/doc:html
 bazel<span class="w"> </span>run<span class="w"> </span>//experimental/ksa/doc:serve
 </pre></div>

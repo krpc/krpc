@@ -85,8 +85,8 @@ Resources
       .. note::
 
          Propellant flows from tanks transferring out to tanks of the same vehicle transferring
-         in, and the transfer draws battery power. Setting a transfer throws an exception if
-         the running version of KSA does not support it.
+         in, and the transfer draws battery power. Setting a direction starts the vehicle's
+         transfer, as the part window's buttons do. See :meth:`Vehicle.getResourceTransfer()`.
 
 
 
@@ -108,6 +108,294 @@ Resources
    .. field:: public TankTransferMode OUT
 
       Out of the tank, to tanks transferring in.
+
+
+
+.. type:: public class ResourceTransfer
+
+   The transfer of propellant between a vehicle's tanks, or of charge between its batteries,
+   as the game's Resources window sets it up. Obtained from
+   :meth:`Vehicle.getResourceTransfer()`.
+
+   .. note::
+
+      A vehicle has one transfer. It runs from the tanks or batteries on its from side to those
+      on its to side, until the from side is empty or the to side full. Pumping propellant
+      draws power. The game does not save the transfer.
+
+   .. method:: TransferKind getKind()
+
+   .. method:: void setKind(TransferKind value)
+
+      Whether the transfer moves propellant or charge.
+
+   
+
+      .. note::
+
+         Changing it stops the transfer. Adding a tank or a battery sets it.
+
+   .. method:: java.util.List<Tank> getFromTanks()
+
+
+      The tanks the transfer draws from.
+
+   
+
+   .. method:: java.util.List<Tank> getToTanks()
+
+
+      The tanks the transfer fills.
+
+   
+
+   .. method:: java.util.List<Battery> getFromBatteries()
+
+
+      The batteries the transfer draws from.
+
+   
+
+   .. method:: java.util.List<Battery> getToBatteries()
+
+
+      The batteries the transfer charges.
+
+   
+
+   .. method:: void addTank(Tank tank, TransferSide side)
+
+      Put a tank on a side of the transfer, and set :meth:`ResourceTransfer.getKind()` to tanks.
+
+      :param Tank tank: A tank of the vehicle.
+      :param TransferSide side: The side.
+   
+
+      .. note::
+
+         Throws an exception if the tank is not in the vehicle.
+
+   .. method:: void removeTank(Tank tank)
+
+      Take a tank off the transfer.
+
+      :param Tank tank: The tank.
+   
+
+   .. method:: void addBattery(Battery battery, TransferSide side)
+
+      Put a battery on a side of the transfer, and set :meth:`ResourceTransfer.getKind()` to batteries.
+
+      :param Battery battery: A battery of the vehicle.
+      :param TransferSide side: The side.
+   
+
+      .. note::
+
+         Throws an exception if the battery is not in the vehicle.
+
+   .. method:: void removeBattery(Battery battery)
+
+      Take a battery off the transfer.
+
+      :param Battery battery: The battery.
+   
+
+   .. method:: void clear()
+
+      Take every tank and battery off the transfer, and stop it.
+
+   
+
+   .. method:: java.util.List<String> getResources()
+
+
+      The names of the substances the vehicle's tanks hold, which
+      :meth:`ResourceTransfer.getResource()` can be set to.
+
+   
+
+   .. method:: java.util.List<String> getMixtures()
+
+
+      The names of the mixtures the vehicle's tanks are set up for, which
+      :meth:`ResourceTransfer.getMixture()` can be set to.
+
+   
+
+   .. method:: String getResource()
+
+   .. method:: void setResource(String value)
+
+      The name of the one substance the transfer moves, or ``null`` if it moves every
+      substance or a mixture.
+
+   
+
+      .. note::
+
+         Setting it clears :meth:`ResourceTransfer.getMixture()`. Throws an exception if no tank of the vehicle
+         holds the substance. See :meth:`ResourceTransfer.getResources()`.
+
+   .. method:: String getMixture()
+
+   .. method:: void setMixture(String value)
+
+      The name of the mixture the transfer moves, at its mix ratio, or ``null`` if it
+      moves no mixture.
+
+   
+
+      .. note::
+
+         Setting it clears :meth:`ResourceTransfer.getResource()`. Throws an exception if no tank of the vehicle
+         is set up for the mixture. See :meth:`ResourceTransfer.getMixtures()`.
+
+   .. method:: float getAmountLimit()
+
+   .. method:: void setAmountLimit(float value)
+
+      The amount after which the transfer stops, in kilograms of propellant or joules of
+      charge. Infinite for no limit.
+
+   
+
+      .. note::
+
+         Throws an exception if the amount is not a positive number.
+
+   .. method:: float getMoved()
+
+
+      The amount the transfer has moved since it started, in kilograms of propellant or
+      joules of charge.
+
+   
+
+   .. method:: boolean getRunning()
+
+
+      Whether the transfer is running.
+
+   
+
+      .. note::
+
+         A running transfer waits while it has no power or the propellant use of its tanks
+         is off. See :meth:`ResourceTransfer.getBlock()`.
+
+   .. method:: TransferBlock getBlock()
+
+
+      Why the transfer waits or last stopped, or :field:`TransferBlock.NONE` if it is
+      moving or has never run.
+
+   
+
+   .. method:: void start()
+
+      Start the transfer.
+
+   
+
+      .. note::
+
+         Throws an exception if the transfer cannot start, with the reason the Resources
+         window gives.
+
+   .. method:: void stop()
+
+      Stop the transfer.
+
+   
+
+
+
+.. type:: public enum TransferKind
+
+   What a resource transfer moves. See :meth:`ResourceTransfer.getKind()`.
+
+
+   .. field:: public TransferKind TANKS
+
+      Propellant between tanks.
+
+
+   .. field:: public TransferKind BATTERIES
+
+      Charge between batteries.
+
+
+
+.. type:: public enum TransferSide
+
+   The side of a resource transfer a tank or battery is on.
+
+
+   .. field:: public TransferSide FROM
+
+      The transfer draws from it.
+
+
+   .. field:: public TransferSide TO
+
+      The transfer fills it.
+
+
+
+.. type:: public enum TransferBlock
+
+   Why a resource transfer is not moving. See :meth:`ResourceTransfer.getBlock()`.
+
+
+   .. field:: public TransferBlock NONE
+
+      Nothing blocks the transfer.
+
+
+   .. field:: public TransferBlock NO_FROM
+
+      No tank or battery is on the from side.
+
+
+   .. field:: public TransferBlock NO_TO
+
+      No tank or battery is on the to side.
+
+
+   .. field:: public TransferBlock NOTHING_MATCHES
+
+      The from side holds nothing the to side can take.
+
+
+   .. field:: public TransferBlock FROM_EMPTY
+
+      The from side is empty.
+
+
+   .. field:: public TransferBlock TO_FULL
+
+      The to side is full.
+
+
+   .. field:: public TransferBlock NO_POWER
+
+      The pumps have no power.
+
+
+   .. field:: public TransferBlock FROM_USE_DISABLED
+
+      Propellant use is off for the tanks on the from side.
+
+
+   .. field:: public TransferBlock AMOUNT_REACHED
+
+      The transfer moved its amount limit.
+
+
+   .. field:: public TransferBlock NOT_WIRED
+
+      The batteries are not on the same electrical circuit.
 
 
 

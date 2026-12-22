@@ -1,0 +1,265 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: ksa
+   :no-index:
+
+Comms
+=====
+
+
+.. go:type:: Comms
+
+   A vehicle's signal to a ground station, through the game's comms network. Obtained from
+   :go:meth:`~ksa.Vehicle.Comms`.
+
+   .. note::
+
+      The game finds the signal of each vehicle once per simulation step, while
+      :go:meth:`~ksa.Service.SignalRequired` is true. A client controls a vehicle whatever its signal, until it disconnects.
+
+   .. go:method:: CanCommunicate(ctx context.Context) (bool, error)
+
+      Whether the vehicle has a signal to a ground station. True while
+      :go:meth:`~ksa.Service.SignalRequired` is false.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: SignalStatus(ctx context.Context) (SignalStatus, error)
+
+      Whether the vehicle has a signal, or why not.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.SignalStatus`
+   
+
+   .. go:method:: GroundStation(ctx context.Context) (*string, error)
+
+      The name of the ground station the signal reaches, or ``nil`` if it has none.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``*string``
+   
+
+   .. go:method:: Relay(ctx context.Context) (Vehicle, error)
+
+      The vehicle the signal passes through first, or ``nil`` if it goes straight to a
+      ground station.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.Vehicle`
+   
+
+      .. note::
+
+         For a vehicle without signal, this is the relay its signal came closest to reaching.
+
+   .. go:method:: Occluder(ctx context.Context) (Body, error)
+
+      The body that blocks the signal, or ``nil`` if none does.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.Body`
+   
+
+   .. go:method:: Hops(ctx context.Context) (int32, error)
+
+      The number of links from the vehicle to the ground station. Zero without a signal.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``int32``
+   
+
+   .. go:method:: RangeToGround(ctx context.Context) (float64, error)
+
+      The distance at which the vehicle's best antenna reaches a ground station, in meters.
+      Zero if the vehicle has no antenna.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+      .. note::
+
+         The range follows the comms rules, such as :go:meth:`~ksa.Service.CommsRangeScale`.
+
+   .. go:method:: RelayingFor(ctx context.Context) (int32, error)
+
+      The number of vehicles whose signal passes through this vehicle.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``int32``
+   
+
+   .. go:method:: Path(ctx context.Context) ([]CommsLink, error)
+
+      The links from the vehicle to its ground station, in order. Empty without a signal.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]CommsLink``
+   
+
+
+
+.. go:type:: SignalStatus int32
+
+   Whether a vehicle has a signal to a ground station, or why not. See :go:meth:`~ksa.Comms.SignalStatus`.
+
+
+.. go:const:: SignalStatusNotTracked
+
+   The game does not track signals, as :go:meth:`~ksa.Service.SignalRequired` is false.
+
+
+.. go:const:: SignalStatusNoAntenna
+
+   The vehicle has no antenna.
+
+
+.. go:const:: SignalStatusLost
+
+   The vehicle has no signal, for a reason the game has not worked out.
+
+
+.. go:const:: SignalStatusOutOfRange
+
+   Every ground station and relay is out of range.
+
+
+.. go:const:: SignalStatusOccluded
+
+   A body blocks the signal. See :go:meth:`~ksa.Comms.Occluder`.
+
+
+.. go:const:: SignalStatusRelayUnpowered
+
+   The relay the signal would pass through has no power.
+
+
+.. go:const:: SignalStatusConnected
+
+   The vehicle has a signal.
+
+
+
+.. go:type:: CommsLink
+
+   A link in the path of a vehicle's signal to its ground station. Obtained from
+   :go:meth:`~ksa.Comms.Path`.
+
+   .. note::
+
+      The link is the one in the path when it was read. Read the path again for the current
+      links.
+
+   .. go:method:: Distance(ctx context.Context) (float64, error)
+
+      The length of the link, in meters.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: Range(ctx context.Context) (float64, error)
+
+      The longest the link can be, in meters.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: Vehicle(ctx context.Context) (Vehicle, error)
+
+      The vehicle at the far end of the link, or ``nil`` if it ends at a ground station.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.Vehicle`
+   
+
+   .. go:method:: GroundStation(ctx context.Context) (*string, error)
+
+      The name of the ground station at the far end of the link, or ``nil`` if it ends
+      at a vehicle.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``*string``
+   
+
+
+
+.. go:type:: Antenna
+
+   An antenna, which links its vehicle to ground stations and other vehicles. Obtained from
+   :go:meth:`~ksa.Part.Antennas`.
+
+   .. note::
+
+      The range of a link is the square root of the range powers at its two ends. A vehicle
+      uses its antenna with the most range power.
+
+   .. go:method:: Part(ctx context.Context) (Part, error)
+
+      The part the antenna is in.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.Part`
+   
+
+   .. go:method:: RangePower(ctx context.Context) (float64, error)
+
+      The range power of the antenna, in meters.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: RangeToGround(ctx context.Context) (float64, error)
+
+      The distance at which the antenna reaches a ground station, in meters.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+      .. note::
+
+         The range follows the comms rules, such as :go:meth:`~ksa.Service.CommsRangeScale`, as the
+         editor's part info shows it.
+
+   .. go:method:: RelayPower(ctx context.Context) (float32, error)
+
+      The power the antenna draws while it relays the signal of other vehicles, in watts.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: Relaying(ctx context.Context) (bool, error)
+
+      Whether the antenna relays the signal of other vehicles.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+
+
+.. go:type:: SignalLossControl int32
+
+   What the player can still do with a probe that loses its signal. See :go:meth:`~ksa.Service.SignalLossControl`.
+
+
+.. go:const:: SignalLossControlNoControl
+
+   Burns uploaded while the probe had a signal fly, and nothing else can be controlled.
+
+
+.. go:const:: SignalLossControlAttitudeOnly
+
+   Attitude control only.
+
+
+.. go:const:: SignalLossControlFull
+
+   Full control.

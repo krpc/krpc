@@ -1,0 +1,422 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: kfs
+   :no-index:
+
+Computer
+========
+
+
+.. go:type:: Computer
+
+   A vehicle's flight computer, which runs a kFS program. Obtained from
+   :go:meth:`~kfs.Service.Computer`.
+
+   .. note::
+
+      A program is written in kC, a subset of C, or in kASM. The calls that change the
+      computer, and :go:meth:`~kfs.Computer.WriteGlobals`, take effect before the computer's next tick, and
+      return once they have. The computer ticks while the game is running and the vehicle is
+      in the physics bubble, so until then they wait. The game does not save a program.
+
+   .. go:method:: Build(ctx context.Context, files map[string]string) ([]Diagnostic, error)
+
+      Build a program, without loading it.
+
+      :param files: The source files, by name. A program with a ``.c`` file is kC, and one with only ``.kasm`` files is kASM.
+      :returns: The errors and warnings.
+      :rtype: ``[]Diagnostic``
+      :Game Scenes: Flight
+
+   .. go:method:: Load(ctx context.Context, files map[string]string) error
+
+      Build a program and load it onto the computer. Throws an exception if the program has
+      errors, or the computer rejects it.
+
+      :param files: The source files, by name, as for :go:meth:`~kfs.Computer.Build`.
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         The program is in standby once loaded. See :go:meth:`~kfs.Computer.Start`.
+
+   .. go:method:: Start(ctx context.Context) error
+
+      Start the loaded program. Throws an exception if no program is loaded.
+
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+   .. go:method:: Reset(ctx context.Context) error
+
+      Restart the loaded program, as the reset button does. Throws an exception if no
+      program is loaded.
+
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+   .. go:method:: Stop(ctx context.Context) error
+
+      Stop the program, and give the vehicle back to the pilot. The program stays loaded.
+
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+   .. go:method:: Kill(ctx context.Context) error
+
+      Halt the program with the kill switch, and give the vehicle back to the pilot.
+
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+   .. go:method:: State(ctx context.Context) (ComputerState, error)
+
+      The state of the computer.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~kfs.ComputerState`
+      :Game Scenes: Flight
+
+   .. go:method:: Mode(ctx context.Context) (ControlMode, error)
+
+      The control mode the loaded program claims.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~kfs.ControlMode`
+      :Game Scenes: Flight
+
+   .. go:method:: UnderControl(ctx context.Context) (bool, error)
+
+      Whether the program controls the vehicle: it is running, or halted with its last
+      commands held.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+   .. go:method:: TickRate(ctx context.Context) (int32, error)
+
+      The ticks per second of the loaded program, or zero if no program is loaded.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``int32``
+      :Game Scenes: Flight
+
+   .. go:method:: CyclesUsed(ctx context.Context) (int64, error)
+
+      The processor cycles the latest tick used.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``int64``
+      :Game Scenes: Flight
+
+   .. go:method:: CycleBudget(ctx context.Context) (int64, error)
+
+      The processor cycles a tick may use.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``int64``
+      :Game Scenes: Flight
+
+   .. go:method:: Overruns(ctx context.Context) (int64, error)
+
+      The number of ticks that ran past their budget since the program started.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``int64``
+      :Game Scenes: Flight
+
+   .. go:method:: Trap(ctx context.Context) (*Trap, error)
+
+      The error that halted the program, or ``nil`` if no error halted it.
+
+      :Property: Read-only, cannot be set
+      :rtype: pointer to :go:type:`~kfs.Trap`, nil for null
+      :Game Scenes: Flight
+
+   .. go:method:: Fault(ctx context.Context) (*string, error)
+
+      The game's error that halted the computer, or ``nil`` if there is none.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``*string``
+      :Game Scenes: Flight
+
+   .. go:method:: Log(ctx context.Context) ([]string, error)
+
+      The computer's console: the lines the program logs, and the computer's own messages.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]string``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The computer keeps the last 4,096 lines, and a program logs at most 10 lines a
+         second.
+
+   .. go:method:: ClearLog(ctx context.Context) error
+
+      Clear the computer's console.
+
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+   .. go:method:: Globals(ctx context.Context) ([]string, error)
+
+      The paths of the loaded program's global variables, one for each number in them,
+      such as ``command.args[2]``.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]string``
+      :Game Scenes: Flight
+
+   .. go:method:: ReadGlobal(ctx context.Context, path string) (float64, error)
+
+      The value of one of the program's global variables, as of its latest tick.
+
+      :param path: The path of the variable, as in :go:meth:`~kfs.Computer.Globals`.
+      :rtype: ``float64``
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+   .. go:method:: WriteGlobals(ctx context.Context, values map[string]float64) error
+
+      Write the program's global variables. The program sees all of them from the same
+      tick.
+
+      :param values: The values, by the paths in :go:meth:`~kfs.Computer.Globals`.
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         A value is converted to the variable's type. Throws an exception if a value does not
+         fit, such as a fraction for an integer.
+
+   .. go:method:: TraceChannels(ctx context.Context) ([]string, error)
+
+      The names of the channels the program has traced to.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]string``
+      :Game Scenes: Flight
+
+   .. go:method:: Trace(ctx context.Context, channel string) (float32, error)
+
+      The latest value the program traced to a channel. Throws an exception if the program
+      has not traced to it.
+
+      :param channel: The name of the channel.
+      :rtype: ``float32``
+      :Game Scenes: Flight
+
+
+
+.. go:type:: ComputerState int32
+
+   The state of a flight computer. See :go:meth:`~kfs.Computer.State`.
+
+
+.. go:const:: ComputerStateNoSoftware
+
+   No program is loaded.
+
+
+.. go:const:: ComputerStateStandby
+
+   A program is loaded, and not running.
+
+
+.. go:const:: ComputerStateBoot
+
+   The program is running its initialization.
+
+
+.. go:const:: ComputerStateRunning
+
+   The program is running.
+
+
+.. go:const:: ComputerStateIdle
+
+   The program is running, with no task to run.
+
+
+.. go:const:: ComputerStateHalted
+
+   The program has stopped, after a trap, a halt or the kill switch.
+
+
+
+.. go:type:: ControlMode int32
+
+   The control a program has of a vehicle. See :go:meth:`~kfs.Computer.Mode`.
+
+
+.. go:const:: ControlModePilot
+
+   The game's flight computer flies the vehicle, and the program steers it.
+
+
+.. go:const:: ControlModeFullControl
+
+   The program commands the thrusters, engines and gimbals itself. A program claims it
+   with ``#pragma kfs claim ALLOCATION``.
+
+
+
+.. go:type:: Diagnostic struct
+
+   An error or warning from building a program. See :go:meth:`~kfs.Computer.Build`.
+
+
+   .. go:field:: Error bool
+
+      Whether it is an error. An error stops the program from being built.
+
+   .. go:field:: Code string
+
+      The diagnostic's code, such as ``KC-E016``.
+
+   .. go:field:: File string
+
+      The source file.
+
+   .. go:field:: Line int32
+
+      The line in the source file, from 1. Zero for the whole file.
+
+   .. go:field:: Column int32
+
+      The column in the line, from 1.
+
+   .. go:field:: Message string
+
+      The message.
+
+   .. go:field:: Hint *string
+
+      A hint at the fix, or ``nil`` if there is none.
+
+
+.. go:type:: Trap struct
+
+   The error that halted a program, and where it happened. See :go:meth:`~kfs.Computer.Trap`.
+
+
+   .. go:field:: Code TrapCode
+
+      The error.
+
+   .. go:field:: Function string
+
+      The function that was running.
+
+   .. go:field:: File *string
+
+      The source file, or ``nil`` if it is not known.
+
+   .. go:field:: Line int32
+
+      The line in the source file, or zero if it is not known.
+
+
+.. go:type:: TrapCode int32
+
+   The error that halted a program. See :go:field:`~kfs.Trap.Code`.
+
+
+.. go:const:: TrapCodeIllegalOpcode
+
+   An instruction the processor does not have.
+
+
+.. go:const:: TrapCodeOperandOverflow
+
+   The operand stack overflowed.
+
+
+.. go:const:: TrapCodeOperandUnderflow
+
+   The operand stack underflowed.
+
+
+.. go:const:: TrapCodeReturnOverflow
+
+   The return stack overflowed.
+
+
+.. go:const:: TrapCodeInitOverrun
+
+   The initialization ran past its budget.
+
+
+.. go:const:: TrapCodeStackOverflow
+
+   The stack overflowed.
+
+
+.. go:const:: TrapCodeNullAccess
+
+   A read or write through a null pointer.
+
+
+.. go:const:: TrapCodeBadAddress
+
+   A read or write outside memory.
+
+
+.. go:const:: TrapCodeReadOnly
+
+   A write to read-only memory.
+
+
+.. go:const:: TrapCodeMisaligned
+
+   A misaligned read or write.
+
+
+.. go:const:: TrapCodeDivisionByZero
+
+   A division by zero.
+
+
+.. go:const:: TrapCodeBounds
+
+   An array index out of bounds.
+
+
+.. go:const:: TrapCodeUser
+
+   A trap raised by the program.
+
+
+.. go:const:: TrapCodeBadJump
+
+   A jump to an invalid address.
+
+
+.. go:const:: TrapCodeBadSyscall
+
+   A call to a service that does not exist.
+
+
+.. go:const:: TrapCodeBadYield
+
+   A task yielded where it may not.
+
+
+.. go:const:: TrapCodeMemoryError
+
+   A memory error, such as a radiation upset.

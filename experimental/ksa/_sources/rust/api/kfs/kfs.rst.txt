@@ -1,0 +1,43 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc_ksa::kfs
+
+Service
+=======
+
+
+.. rust:struct:: Kfs
+
+   Provides access to kFS, the game's flight software: programs that run on a vehicle's
+   flight computer.
+
+   Made with ``Kfs::new(&conn)``. A member also has a ``_call`` form, for
+   :ref:`async code <rust-client-async>` and :ref:`streams <rust-client-streams>`, and a
+   ``_call_template`` form for :ref:`server side functions <rust-client-functions>`.
+
+   .. note::
+
+      kFS is a prototype in the game, and is off until it is turned on, by setting
+      :rust:fn:`~krpc_ksa::kfs::Kfs::available` or with the game's ``kfs on`` console command. This service
+      follows the prototype, and changes with it.
+
+   .. rust:fn:: available(&self) -> krpc::Result<bool>
+              set_available(&self, value: bool) -> krpc::Result<()>
+
+      Returns whether kFS is on, and turns it on or off.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Turning it off stops every program, and gives each vehicle back to the pilot, as the
+         game's ``kfs off`` console command does.
+
+   .. rust:fn:: computer(&self, vehicle: &krpc_ksa::ksa::Vehicle) -> krpc::Result<Computer>
+
+      The flight computer of a vehicle. Throws an exception if kFS is off.
+
+      :param vehicle: The vehicle.
+      :Game Scenes: Flight

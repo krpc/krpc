@@ -44,6 +44,7 @@ Computer
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -56,6 +57,8 @@ Computer
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. function:: krpc_error_t krpc_KFS_Computer_Reset(krpc_connection_t connection, krpc_KFS_Computer_t instance)
 
       Restart the loaded program, as the reset button does. Throws an exception if no
@@ -64,6 +67,8 @@ Computer
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. function:: krpc_error_t krpc_KFS_Computer_Stop(krpc_connection_t connection, krpc_KFS_Computer_t instance)
 
       Stop the program, and give the vehicle back to the pilot. The program stays loaded.
@@ -71,12 +76,16 @@ Computer
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. function:: krpc_error_t krpc_KFS_Computer_Kill(krpc_connection_t connection, krpc_KFS_Computer_t instance)
 
       Halt the program with the kill switch, and give the vehicle back to the pilot.
 
 
       :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
 
    .. function:: krpc_error_t krpc_KFS_Computer_State(krpc_connection_t connection, krpc_KFS_ComputerState_t * returnValue, krpc_KFS_Computer_t instance)
 
@@ -127,7 +136,7 @@ Computer
 
       :Game Scenes: Flight
 
-   .. function:: krpc_error_t krpc_KFS_Computer_Fault(krpc_connection_t connection, char * * returnValue, bool * returnValueIsNull, krpc_KFS_Computer_t instance)
+   .. function:: krpc_error_t krpc_KFS_Computer_Fault(krpc_connection_t connection, krpc_string_t * returnValue, bool * returnValueIsNull, krpc_KFS_Computer_t instance)
 
       The game's error that halted the computer, or ``nullptr`` if there is none.
 
@@ -152,6 +161,8 @@ Computer
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. function:: krpc_error_t krpc_KFS_Computer_Globals(krpc_connection_t connection, krpc_list_string_t * returnValue, krpc_KFS_Computer_t instance)
 
       The paths of the loaded program's global variables, one for each number in them,
@@ -159,7 +170,7 @@ Computer
 
       :Game Scenes: Flight
 
-   .. function:: krpc_error_t krpc_KFS_Computer_ReadGlobal(krpc_connection_t connection, double * returnValue, krpc_KFS_Computer_t instance, const char * path)
+   .. function:: krpc_error_t krpc_KFS_Computer_ReadGlobal(krpc_connection_t connection, double * returnValue, krpc_KFS_Computer_t instance, krpc_string_t path)
 
       The value of one of the program's global variables, as of its latest tick.
 
@@ -168,6 +179,8 @@ Computer
        * **path** -- The path of the variable, as in :func:`krpc_KFS_Computer_Globals`.
 
       :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
 
    .. function:: krpc_error_t krpc_KFS_Computer_WriteGlobals(krpc_connection_t connection, krpc_KFS_Computer_t instance, const krpc_dictionary_string_double_t * values)
 
@@ -180,6 +193,7 @@ Computer
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -192,7 +206,7 @@ Computer
 
       :Game Scenes: Flight
 
-   .. function:: krpc_error_t krpc_KFS_Computer_Trace(krpc_connection_t connection, float * returnValue, krpc_KFS_Computer_t instance, const char * channel)
+   .. function:: krpc_error_t krpc_KFS_Computer_Trace(krpc_connection_t connection, float * returnValue, krpc_KFS_Computer_t instance, krpc_string_t channel)
 
       The latest value the program traced to a channel. Throws an exception if the program
       has not traced to it.
@@ -286,7 +300,7 @@ Computer
          The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
 
 
-   .. member:: char * code
+   .. member:: krpc_string_t code
 
       The diagnostic's code, such as ``KC-E016``.
 
@@ -295,7 +309,7 @@ Computer
          The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
 
 
-   .. member:: char * file
+   .. member:: krpc_string_t file
 
       The source file.
 
@@ -322,7 +336,7 @@ Computer
          The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
 
 
-   .. member:: char * message
+   .. member:: krpc_string_t message
 
       The message.
 
@@ -359,7 +373,7 @@ Computer
          The position of the field, for :func:`krpc_KRPC_Expression_GetFieldByIndex`.
 
 
-   .. member:: char * function
+   .. member:: krpc_string_t function
 
       The function that was running.
 

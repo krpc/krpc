@@ -82,6 +82,24 @@ Burn
          The flight computer tracks the progress of the next burn only. For later burns this
          is :func:`krpc_KSA_Burn_DeltaV`.
 
+   .. function:: krpc_error_t krpc_KSA_Burn_Uploaded(krpc_connection_t connection, bool * returnValue, krpc_KSA_Burn_t instance)
+
+      Whether the burn was planned or last changed while the vehicle had a signal. The
+      game flies an uploaded burn without signal.
+
+   
+
+      .. note::
+
+         A burn a client adds or changes keeps this setting.
+
+   .. function:: krpc_error_t krpc_KSA_Burn_MissionStep(krpc_connection_t connection, krpc_KSA_MissionStep_t * returnValue, krpc_KSA_Burn_t instance)
+
+      The mission step the burn flies, or ``nullptr`` if the mission planner did not
+      create it or the plan no longer has the step. See :func:`krpc_KSA_Mission_CreateBurns`.
+
+   
+
    .. function:: krpc_error_t krpc_KSA_Burn_IgnitionTime(krpc_connection_t connection, double * returnValue, krpc_KSA_Burn_t instance)
 
       The universal time at which to start the burn, in seconds. Not a number for a burn

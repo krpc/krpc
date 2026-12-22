@@ -15,7 +15,7 @@ Resources
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_KSA_Resource_Name(krpc_connection_t connection, char * * returnValue, krpc_KSA_Resource_t instance)
+   .. function:: krpc_error_t krpc_KSA_Resource_Name(krpc_connection_t connection, krpc_string_t * returnValue, krpc_KSA_Resource_t instance)
 
       The name of the substance.
 
@@ -84,8 +84,8 @@ Resources
       .. note::
 
          Propellant flows from tanks transferring out to tanks of the same vehicle transferring
-         in, and the transfer draws battery power. Setting a transfer throws an exception if
-         the running version of KSA does not support it.
+         in, and the transfer draws battery power. Setting a direction starts the vehicle's
+         transfer, as the part window's buttons do. See :func:`krpc_KSA_Vehicle_ResourceTransfer`.
 
 
 
@@ -112,6 +112,315 @@ Resources
    .. macro:: KRPC_KSA_TANKTRANSFERMODE_OUT
 
       Out of the tank, to tanks transferring in.
+
+
+
+.. type:: krpc_KSA_ResourceTransfer_t
+
+   The transfer of propellant between a vehicle's tanks, or of charge between its batteries,
+   as the game's Resources window sets it up. Obtained from
+   :func:`krpc_KSA_Vehicle_ResourceTransfer`.
+
+   .. note::
+
+      A vehicle has one transfer. It runs from the tanks or batteries on its from side to those
+      on its to side, until the from side is empty or the to side full. Pumping propellant
+      draws power. The game does not save the transfer.
+
+   .. macro:: KRPC_CLASS_KSA_RESOURCETRANSFER
+
+      The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
+
+   .. function:: krpc_error_t krpc_KSA_ResourceTransfer_Kind(krpc_connection_t connection, krpc_KSA_TransferKind_t * returnValue, krpc_KSA_ResourceTransfer_t instance)
+   .. function:: krpc_error_t krpc_KSA_ResourceTransfer_set_Kind(krpc_connection_t connection, krpc_KSA_ResourceTransfer_t instance, krpc_KSA_TransferKind_t value)
+
+      Whether the transfer moves propellant or charge.
+
+   
+
+      .. note::
+
+         Changing it stops the transfer. Adding a tank or a battery sets it.
+
+   .. function:: krpc_error_t krpc_KSA_ResourceTransfer_FromTanks(krpc_connection_t connection, krpc_list_object_t * returnValue, krpc_KSA_ResourceTransfer_t instance)
+
+      The tanks the transfer draws from.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_ResourceTransfer_ToTanks(krpc_connection_t connection, krpc_list_object_t * returnValue, krpc_KSA_ResourceTransfer_t instance)
+
+      The tanks the transfer fills.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_ResourceTransfer_FromBatteries(krpc_connection_t connection, krpc_list_object_t * returnValue, krpc_KSA_ResourceTransfer_t instance)
+
+      The batteries the transfer draws from.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_ResourceTransfer_ToBatteries(krpc_connection_t connection, krpc_list_object_t * returnValue, krpc_KSA_ResourceTransfer_t instance)
+
+      The batteries the transfer charges.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_ResourceTransfer_AddTank(krpc_connection_t connection, krpc_KSA_ResourceTransfer_t instance, krpc_KSA_Tank_t tank, krpc_KSA_TransferSide_t side)
+
+      Put a tank on a side of the transfer, and set :func:`krpc_KSA_ResourceTransfer_Kind` to tanks.
+
+      :Parameters:
+
+       * **tank** -- A tank of the vehicle.
+       * **side** -- The side.
+
+   
+
+      .. note::
+
+         Throws an exception if the tank is not in the vehicle.
+
+   .. function:: krpc_error_t krpc_KSA_ResourceTransfer_RemoveTank(krpc_connection_t connection, krpc_KSA_ResourceTransfer_t instance, krpc_KSA_Tank_t tank)
+
+      Take a tank off the transfer.
+
+      :Parameters:
+
+       * **tank** -- The tank.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_ResourceTransfer_AddBattery(krpc_connection_t connection, krpc_KSA_ResourceTransfer_t instance, krpc_KSA_Battery_t battery, krpc_KSA_TransferSide_t side)
+
+      Put a battery on a side of the transfer, and set :func:`krpc_KSA_ResourceTransfer_Kind` to batteries.
+
+      :Parameters:
+
+       * **battery** -- A battery of the vehicle.
+       * **side** -- The side.
+
+   
+
+      .. note::
+
+         Throws an exception if the battery is not in the vehicle.
+
+   .. function:: krpc_error_t krpc_KSA_ResourceTransfer_RemoveBattery(krpc_connection_t connection, krpc_KSA_ResourceTransfer_t instance, krpc_KSA_Battery_t battery)
+
+      Take a battery off the transfer.
+
+      :Parameters:
+
+       * **battery** -- The battery.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_ResourceTransfer_Clear(krpc_connection_t connection, krpc_KSA_ResourceTransfer_t instance)
+
+      Take every tank and battery off the transfer, and stop it.
+
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_ResourceTransfer_Resources(krpc_connection_t connection, krpc_list_string_t * returnValue, krpc_KSA_ResourceTransfer_t instance)
+
+      The names of the substances the vehicle's tanks hold, which
+      :func:`krpc_KSA_ResourceTransfer_Resource` can be set to.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_ResourceTransfer_Mixtures(krpc_connection_t connection, krpc_list_string_t * returnValue, krpc_KSA_ResourceTransfer_t instance)
+
+      The names of the mixtures the vehicle's tanks are set up for, which
+      :func:`krpc_KSA_ResourceTransfer_Mixture` can be set to.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_ResourceTransfer_Resource(krpc_connection_t connection, krpc_string_t * returnValue, bool * returnValueIsNull, krpc_KSA_ResourceTransfer_t instance)
+   .. function:: krpc_error_t krpc_KSA_ResourceTransfer_set_Resource(krpc_connection_t connection, krpc_KSA_ResourceTransfer_t instance, const krpc_string_t * value)
+
+      The name of the one substance the transfer moves, or ``nullptr`` if it moves every
+      substance or a mixture.
+
+   
+
+      .. note::
+
+         Setting it clears :func:`krpc_KSA_ResourceTransfer_Mixture`. Throws an exception if no tank of the vehicle
+         holds the substance. See :func:`krpc_KSA_ResourceTransfer_Resources`.
+
+   .. function:: krpc_error_t krpc_KSA_ResourceTransfer_Mixture(krpc_connection_t connection, krpc_string_t * returnValue, bool * returnValueIsNull, krpc_KSA_ResourceTransfer_t instance)
+   .. function:: krpc_error_t krpc_KSA_ResourceTransfer_set_Mixture(krpc_connection_t connection, krpc_KSA_ResourceTransfer_t instance, const krpc_string_t * value)
+
+      The name of the mixture the transfer moves, at its mix ratio, or ``nullptr`` if it
+      moves no mixture.
+
+   
+
+      .. note::
+
+         Setting it clears :func:`krpc_KSA_ResourceTransfer_Resource`. Throws an exception if no tank of the vehicle
+         is set up for the mixture. See :func:`krpc_KSA_ResourceTransfer_Mixtures`.
+
+   .. function:: krpc_error_t krpc_KSA_ResourceTransfer_AmountLimit(krpc_connection_t connection, float * returnValue, krpc_KSA_ResourceTransfer_t instance)
+   .. function:: krpc_error_t krpc_KSA_ResourceTransfer_set_AmountLimit(krpc_connection_t connection, krpc_KSA_ResourceTransfer_t instance, float value)
+
+      The amount after which the transfer stops, in kilograms of propellant or joules of
+      charge. Infinite for no limit.
+
+   
+
+      .. note::
+
+         Throws an exception if the amount is not a positive number.
+
+   .. function:: krpc_error_t krpc_KSA_ResourceTransfer_Moved(krpc_connection_t connection, float * returnValue, krpc_KSA_ResourceTransfer_t instance)
+
+      The amount the transfer has moved since it started, in kilograms of propellant or
+      joules of charge.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_ResourceTransfer_Running(krpc_connection_t connection, bool * returnValue, krpc_KSA_ResourceTransfer_t instance)
+
+      Whether the transfer is running.
+
+   
+
+      .. note::
+
+         A running transfer waits while it has no power or the propellant use of its tanks
+         is off. See :func:`krpc_KSA_ResourceTransfer_Block`.
+
+   .. function:: krpc_error_t krpc_KSA_ResourceTransfer_Block(krpc_connection_t connection, krpc_KSA_TransferBlock_t * returnValue, krpc_KSA_ResourceTransfer_t instance)
+
+      Why the transfer waits or last stopped, or :macro:`KRPC_KSA_TRANSFERBLOCK_NONE` if it is
+      moving or has never run.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_ResourceTransfer_Start(krpc_connection_t connection, krpc_KSA_ResourceTransfer_t instance)
+
+      Start the transfer.
+
+
+   
+
+      .. note::
+
+         Throws an exception if the transfer cannot start, with the reason the Resources
+         window gives.
+
+   .. function:: krpc_error_t krpc_KSA_ResourceTransfer_Stop(krpc_connection_t connection, krpc_KSA_ResourceTransfer_t instance)
+
+      Stop the transfer.
+
+
+   
+
+
+
+.. type:: krpc_KSA_TransferKind_t
+
+   What a resource transfer moves. See :func:`krpc_KSA_ResourceTransfer_Kind`.
+
+   .. macro:: KRPC_ENUMERATION_KSA_TRANSFERKIND
+
+      The service and enumeration ids of the enumeration, for
+      :func:`krpc_KRPC_Type_EnumerationTypeById` and :func:`krpc_KRPC_Expression_ConstantEnumById`.
+
+
+   .. macro:: KRPC_KSA_TRANSFERKIND_TANKS
+
+      Propellant between tanks.
+
+
+   .. macro:: KRPC_KSA_TRANSFERKIND_BATTERIES
+
+      Charge between batteries.
+
+
+
+.. type:: krpc_KSA_TransferSide_t
+
+   The side of a resource transfer a tank or battery is on.
+
+   .. macro:: KRPC_ENUMERATION_KSA_TRANSFERSIDE
+
+      The service and enumeration ids of the enumeration, for
+      :func:`krpc_KRPC_Type_EnumerationTypeById` and :func:`krpc_KRPC_Expression_ConstantEnumById`.
+
+
+   .. macro:: KRPC_KSA_TRANSFERSIDE_FROM
+
+      The transfer draws from it.
+
+
+   .. macro:: KRPC_KSA_TRANSFERSIDE_TO
+
+      The transfer fills it.
+
+
+
+.. type:: krpc_KSA_TransferBlock_t
+
+   Why a resource transfer is not moving. See :func:`krpc_KSA_ResourceTransfer_Block`.
+
+   .. macro:: KRPC_ENUMERATION_KSA_TRANSFERBLOCK
+
+      The service and enumeration ids of the enumeration, for
+      :func:`krpc_KRPC_Type_EnumerationTypeById` and :func:`krpc_KRPC_Expression_ConstantEnumById`.
+
+
+   .. macro:: KRPC_KSA_TRANSFERBLOCK_NONE
+
+      Nothing blocks the transfer.
+
+
+   .. macro:: KRPC_KSA_TRANSFERBLOCK_NOFROM
+
+      No tank or battery is on the from side.
+
+
+   .. macro:: KRPC_KSA_TRANSFERBLOCK_NOTO
+
+      No tank or battery is on the to side.
+
+
+   .. macro:: KRPC_KSA_TRANSFERBLOCK_NOTHINGMATCHES
+
+      The from side holds nothing the to side can take.
+
+
+   .. macro:: KRPC_KSA_TRANSFERBLOCK_FROMEMPTY
+
+      The from side is empty.
+
+
+   .. macro:: KRPC_KSA_TRANSFERBLOCK_TOFULL
+
+      The to side is full.
+
+
+   .. macro:: KRPC_KSA_TRANSFERBLOCK_NOPOWER
+
+      The pumps have no power.
+
+
+   .. macro:: KRPC_KSA_TRANSFERBLOCK_FROMUSEDISABLED
+
+      Propellant use is off for the tanks on the from side.
+
+
+   .. macro:: KRPC_KSA_TRANSFERBLOCK_AMOUNTREACHED
+
+      The transfer moved its amount limit.
+
+
+   .. macro:: KRPC_KSA_TRANSFERBLOCK_NOTWIRED
+
+      The batteries are not on the same electrical circuit.
 
 
 

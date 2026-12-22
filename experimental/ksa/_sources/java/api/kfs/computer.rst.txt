@@ -34,6 +34,7 @@ Computer
       :param java.util.Map<String,String> files: The source files, by name, as for :meth:`Computer.build(java.util.Map<String,String>)`.
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -45,6 +46,8 @@ Computer
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. method:: void reset()
 
       Restart the loaded program, as the reset button does. Throws an exception if no
@@ -52,17 +55,23 @@ Computer
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. method:: void stop()
 
       Stop the program, and give the vehicle back to the pilot. The program stays loaded.
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. method:: void kill()
 
       Halt the program with the kill switch, and give the vehicle back to the pilot.
 
       :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
 
    .. method:: ComputerState getState()
 
@@ -147,6 +156,8 @@ Computer
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. method:: java.util.List<String> getGlobals()
 
 
@@ -162,6 +173,8 @@ Computer
       :param String path: The path of the variable, as in :meth:`Computer.getGlobals()`.
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. method:: void writeGlobals(java.util.Map<String,Double> values)
 
       Write the program's global variables. The program sees all of them from the same
@@ -170,6 +183,7 @@ Computer
       :param java.util.Map<String,Double> values: The values, by the paths in :meth:`Computer.getGlobals()`.
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 

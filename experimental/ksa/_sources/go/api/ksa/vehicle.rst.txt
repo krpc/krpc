@@ -1,0 +1,1104 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: ksa
+   :no-index:
+
+Vehicle
+=======
+
+
+.. go:type:: Vehicle
+
+   A vehicle in the current system. Obtained from :go:meth:`~ksa.Service.ActiveVehicle`
+   or :go:meth:`~ksa.Service.Vehicles`.
+
+   .. note::
+
+      Docking and undocking replace the vehicles involved, so an object for one of them
+      throws an exception afterwards.
+
+   .. go:method:: Name(ctx context.Context) (string, error)
+                  SetName(ctx context.Context, value string) error
+
+      The name of the vehicle, which is unique in the system.
+
+      :Property: Can be read or written
+      :rtype: ``string``
+   
+
+   .. go:method:: Destroy(ctx context.Context) error
+
+      Destroy the vehicle, killing its crew, as abandoning the vehicle does. Returns once
+      the vehicle is gone.
+
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         If the vehicle is the active vehicle, the game hands control to a nearby vehicle.
+
+   .. go:method:: CanRecover(ctx context.Context) (bool, error)
+
+      Whether the vehicle can be recovered: at rest on the surface of the home planet.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: Recover(ctx context.Context) error
+
+      Recover the vehicle, ending its crew's missions, as the game's recover button does.
+      Returns once the vehicle is gone.
+
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         Throws an exception if the vehicle cannot be recovered, see :go:meth:`~ksa.Vehicle.CanRecover`.
+
+   .. go:method:: Situation(ctx context.Context) (Situation, error)
+
+      The situation of the vehicle.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.Situation`
+   
+
+   .. go:method:: OnRails(ctx context.Context) (bool, error)
+
+      Whether the game moves the vehicle without simulating the forces on it: along its
+      orbit, or held on the surface. True in the freefall, landed, floating and bottomed
+      situations.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: IsDebris(ctx context.Context) (bool, error)
+
+      Whether the vehicle is debris, such as a spent stage.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: HasLaunched(ctx context.Context) (bool, error)
+
+      Whether the vehicle has launched.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: LaunchTime(ctx context.Context) (float64, error)
+
+      The universal time the vehicle was created, in seconds.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: Mass(ctx context.Context) (float32, error)
+
+      The total mass of the vehicle, including propellant, in kilograms.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: DryMass(ctx context.Context) (float32, error)
+
+      The mass of the vehicle's parts, without propellant or supplies, in kilograms.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: PropellantMass(ctx context.Context) (float32, error)
+
+      The mass of the propellant in the vehicle, in kilograms.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: Thrust(ctx context.Context) (float32, error)
+
+      The thrust of the engines at their current throttle and the current atmospheric
+      pressure, in Newtons.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: AvailableThrust(ctx context.Context) (float32, error)
+
+      The thrust of the active engines that have propellant, at full throttle and the
+      current atmospheric pressure, in Newtons.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: SpecificImpulse(ctx context.Context) (float32, error)
+
+      The combined specific impulse of the active engines that have propellant, at the
+      current atmospheric pressure, in seconds. Zero when no engine is active.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: MomentOfInertia(ctx context.Context) ([3]float64, error)
+
+      The vehicle's moments of inertia about the axes of :go:meth:`~ksa.Vehicle.ReferenceFrame`
+      through its center of mass, in :math:`\mathrm{kg \cdot m^{2}}`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[3]float64``
+   
+
+   .. go:method:: InertiaTensor(ctx context.Context) ([][3]float64, error)
+
+      The vehicle's inertia tensor about its center of mass, along the axes of
+      :go:meth:`~ksa.Vehicle.ReferenceFrame`, in :math:`\mathrm{kg \cdot m^{2}}`, as its three rows.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[][3]float64``
+   
+
+   .. go:method:: AvailableRCSTorque(ctx context.Context) ([3]float64, error)
+
+      The torque the vehicle's RCS thrusters can give about each axis of its control
+      frame, in :math:`\mathrm{N \cdot m}`. Each is the smaller of the torques in the two
+      directions about the axis.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[3]float64``
+   
+
+      .. note::
+
+         The control frame has the axes of :go:meth:`~ksa.Vehicle.ReferenceFrame`, unless the flight
+         computer steers along the thrust. The thrusters give this torque while
+         :go:meth:`~ksa.Control.RCS` is on.
+
+   .. go:method:: Acceleration(ctx context.Context, referenceFrame ReferenceFrame) ([3]float64, error)
+
+      The vehicle's acceleration from the forces on it other than gravity, in
+      :math:`\mathrm{m/s^{2}}`.
+
+      :param referenceFrame: The reference frame of the acceleration.
+      :rtype: ``[3]float64``
+   
+
+      .. note::
+
+         The game measures it over the last physics step. Its length divided by standard
+         gravity is :go:meth:`~ksa.Flight.GForce`.
+
+   .. go:method:: AngularAcceleration(ctx context.Context, referenceFrame ReferenceFrame) ([3]float64, error)
+
+      The vehicle's angular acceleration, in :math:`\mathrm{rad/s^{2}}`. The vector points
+      along the axis of rotation.
+
+      :param referenceFrame: The reference frame of the angular acceleration.
+      :rtype: ``[3]float64``
+   
+
+      .. note::
+
+         The game measures it over the last physics step.
+
+   .. go:method:: PeakGLoad(ctx context.Context) (float32, error)
+
+      The highest smoothed g-load on the vehicle during the last physics step, as a
+      multiple of standard gravity. Zero while the vehicle is :go:meth:`~ksa.Vehicle.OnRails`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: MaxGLoad(ctx context.Context) (float32, error)
+
+      The g-load the vehicle can take before it breaks up, as a multiple of standard
+      gravity. Zero while the vehicle is :go:meth:`~ksa.Vehicle.OnRails`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: PeakDynamicPressure(ctx context.Context) (float32, error)
+
+      The highest dynamic pressure on the vehicle during the last physics step, in
+      pascals. In the sea, this is the dynamic pressure of the water. Zero while the
+      vehicle is :go:meth:`~ksa.Vehicle.OnRails`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: MaxDynamicPressure(ctx context.Context) (float32, error)
+
+      The dynamic pressure the vehicle can take before it breaks up, in pascals. Zero
+      while the vehicle is :go:meth:`~ksa.Vehicle.OnRails`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: Parts(ctx context.Context) ([]Part, error)
+
+      The vehicle's parts.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Part``
+   
+
+   .. go:method:: RootPart(ctx context.Context) (Part, error)
+
+      The vehicle's root part, which the other parts are attached to.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.Part`
+   
+
+   .. go:method:: PartsWithName(ctx context.Context, name string) ([]Part, error)
+
+      The vehicle's parts with the given template id. See :go:meth:`~ksa.Part.Name`.
+
+      :param name: The template id.
+      :rtype: ``[]Part``
+   
+
+   .. go:method:: Seats(ctx context.Context) ([]Seat, error)
+
+      The vehicle's crew seats.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Seat``
+   
+
+   .. go:method:: Crew(ctx context.Context) ([]Kitten, error)
+
+      The kittens in the vehicle's seats.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Kitten``
+   
+
+   .. go:method:: CrewCapacity(ctx context.Context) (int32, error)
+
+      The number of crew seats in the vehicle.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``int32``
+   
+
+   .. go:method:: Controllable(ctx context.Context) (bool, error)
+
+      Whether the player can fly the vehicle. A vehicle needs a control module, and a
+      crewed vehicle with every kitten incapacitated also needs a probe core.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+      .. note::
+
+         A probe also needs a signal while the game requires one. A client controls a vehicle
+         without signal until it disconnects. See :go:meth:`~ksa.Vehicle.ControlState`.
+
+   .. go:method:: HasControlModule(ctx context.Context) (bool, error)
+
+      Whether the vehicle has a control module, such as a capsule or a probe core.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: ControlState(ctx context.Context) (ControlState, error)
+
+      Whether the vehicle can be flown, or why not.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.ControlState`
+   
+
+      .. note::
+
+         This is the reason the game gives when the vehicle does not respond to its controls.
+
+   .. go:method:: ControlAuthority(ctx context.Context) (ControlAuthority, error)
+
+      How much of the vehicle the player controls.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.ControlAuthority`
+   
+
+      .. note::
+
+         A probe without signal loses control while :go:meth:`~ksa.Service.SignalRequired` is true,
+         down to :go:meth:`~ksa.Service.SignalLossControl`. Clients control a vehicle whatever its
+         authority.
+
+   .. go:method:: Comms(ctx context.Context) (Comms, error)
+
+      The vehicle's signal to a ground station.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.Comms`
+   
+
+   .. go:method:: CrewEvents(ctx context.Context) ([]CrewEvent, error)
+
+      The most urgent coming event of each kitten in the vehicle, most urgent first.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]CrewEvent``
+   
+
+      .. note::
+
+         The order is the game's crew clock's: events within a day come first, the worst
+         first. Empty while :go:meth:`~ksa.Service.LifeSupportEnabled` and
+         :go:meth:`~ksa.Service.RadiationEnabled` are both false.
+
+   .. go:method:: NextCrewEvent(ctx context.Context) (CrewEvent, error)
+
+      The most urgent of :go:meth:`~ksa.Vehicle.CrewEvents`, or ``nil`` if there is none.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.CrewEvent`
+   
+
+   .. go:method:: LifeSupport(ctx context.Context) (LifeSupport, error)
+
+      How long the supplies of the vehicle's worst habitat zone last its crew, or
+      ``nil`` if the vehicle has no habitats.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.LifeSupport`
+   
+
+   .. go:method:: Mission(ctx context.Context) (Mission, error)
+
+      The mission planned for the vehicle, or ``nil`` if it has none.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.Mission`
+   
+
+   .. go:method:: HabitatZones(ctx context.Context) ([]HabitatZone, error)
+
+      The vehicle's habitat zones.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]HabitatZone``
+   
+
+   .. go:method:: Habitats(ctx context.Context) ([]Habitat, error)
+
+      The vehicle's habitats.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Habitat``
+   
+
+   .. go:method:: Engines(ctx context.Context) ([]Engine, error)
+
+      The vehicle's engines.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Engine``
+   
+
+   .. go:method:: RCS(ctx context.Context) ([]RCS, error)
+
+      The vehicle's RCS thrusters.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]RCS``
+   
+
+   .. go:method:: Decouplers(ctx context.Context) ([]Decoupler, error)
+
+      The vehicle's decouplers.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Decoupler``
+   
+
+   .. go:method:: Parachutes(ctx context.Context) ([]Parachute, error)
+
+      The vehicle's parachutes.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Parachute``
+   
+
+   .. go:method:: Tanks(ctx context.Context) ([]Tank, error)
+
+      The vehicle's propellant tanks.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Tank``
+   
+
+   .. go:method:: Batteries(ctx context.Context) ([]Battery, error)
+
+      The vehicle's batteries.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Battery``
+   
+
+   .. go:method:: SolarPanels(ctx context.Context) ([]SolarPanel, error)
+
+      The vehicle's solar panels.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]SolarPanel``
+   
+
+   .. go:method:: Generators(ctx context.Context) ([]Generator, error)
+
+      The vehicle's generators.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Generator``
+   
+
+   .. go:method:: Antennas(ctx context.Context) ([]Antenna, error)
+
+      The vehicle's antennas.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Antenna``
+   
+
+   .. go:method:: PowerConsumers(ctx context.Context) ([]PowerConsumer, error)
+
+      The vehicle's power consumers.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]PowerConsumer``
+   
+
+   .. go:method:: Avionics(ctx context.Context) ([]Avionics, error)
+
+      The avionics of the vehicle's probe cores.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Avionics``
+   
+
+   .. go:method:: StoredEnergy(ctx context.Context) (float32, error)
+
+      The energy stored in the vehicle's batteries, in joules.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: EnergyCapacity(ctx context.Context) (float32, error)
+
+      The energy the vehicle's batteries can store, in joules.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: NetPower(ctx context.Context) (float32, error)
+
+      The power produced by the vehicle's solar panels and generators, less the power its
+      parts use, in watts.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: Lights(ctx context.Context) ([]Light, error)
+
+      The vehicle's lights.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Light``
+   
+
+   .. go:method:: Deployables(ctx context.Context) ([]Deployable, error)
+
+      The vehicle's deployable sections.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Deployable``
+   
+
+   .. go:method:: MagneticScoops(ctx context.Context) ([]MagneticScoop, error)
+
+      The vehicle's magnetic scoops.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]MagneticScoop``
+   
+
+   .. go:method:: FuelLinks(ctx context.Context) ([]FuelLink, error)
+
+      The vehicle's fuel links.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]FuelLink``
+   
+
+   .. go:method:: ResourceTransfer(ctx context.Context) (ResourceTransfer, error)
+
+      The transfer of propellant between the vehicle's tanks, or of charge between its
+      batteries.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.ResourceTransfer`
+   
+
+   .. go:method:: Destinations(ctx context.Context) ([]Destination, error)
+
+      The destinations the vehicle is at, the most specific first.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Destination``
+   
+
+      .. note::
+
+         The game checks a vehicle's destinations every few seconds.
+
+   .. go:method:: Firsts(ctx context.Context) ([]Destination, error)
+
+      The destinations the vehicle visited first, the latest first.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Destination``
+   
+
+   .. go:method:: DockingPorts(ctx context.Context) ([]DockingPort, error)
+
+      The vehicle's docking ports.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]DockingPort``
+   
+
+   .. go:method:: Resources(ctx context.Context) ([]Resource, error)
+
+      The resources the vehicle holds, one for each substance, totaled over its parts.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Resource``
+   
+
+   .. go:method:: DeltaV(ctx context.Context) (float32, error)
+
+      The change in velocity of all the vehicle's sequences, in meters per second.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: Sequences(ctx context.Context) ([]Sequence, error)
+
+      The vehicle's sequences, in activation order.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Sequence``
+   
+
+   .. go:method:: TargetVehicle(ctx context.Context) (Vehicle, error)
+                  SetTargetVehicle(ctx context.Context, value Vehicle) error
+
+      The vehicle targeted by this vehicle, or ``nil``. Setting it replaces the
+      target, and ``nil`` clears it.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~ksa.Vehicle`
+   
+
+   .. go:method:: TargetBody(ctx context.Context) (Body, error)
+                  SetTargetBody(ctx context.Context, value Body) error
+
+      The body targeted by this vehicle, or ``nil``. Setting it replaces the target,
+      and ``nil`` clears it.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~ksa.Body`
+   
+
+      .. note::
+
+         Setting a body that orbits nothing, such as the star, throws an exception.
+
+   .. go:method:: TargetPart(ctx context.Context) (Part, error)
+                  SetTargetPart(ctx context.Context, value Part) error
+
+      The part targeted by this vehicle, on the vehicle in :go:meth:`~ksa.Vehicle.TargetVehicle`,
+      or ``nil``. Setting it targets the part and its vehicle, and ``nil`` clears
+      the target.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~ksa.Part`
+   
+
+   .. go:method:: Burns(ctx context.Context) ([]Burn, error)
+
+      The vehicle's planned burns, in time order.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Burn``
+   
+
+   .. go:method:: AddBurn(ctx context.Context, ut float64, opts ...VehicleAddBurnOption) (Burn, error)
+
+      Plan a burn, and add it to the vehicle's burn plan.
+
+      :param ut: Universal time of the burn, in seconds.
+      :param prograde: Change in velocity in the prograde direction, in meters per second. Pass it with ``WithPrograde``. Defaults to ``0.0``.
+      :param normal: Change in velocity along the orbit normal, in meters per second. Pass it with ``WithNormal``. Defaults to ``0.0``.
+      :param radial: Change in velocity radially outward, in meters per second. Pass it with ``WithRadial``. Defaults to ``0.0``.
+      :returns: The burn.
+      :rtype: :go:type:`~ksa.Burn`
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         Returns once the flight computer has timed the burn, if it is the next one. Throws
+         an exception if the time is in the past, or beyond the vehicle's predicted
+         trajectory.
+
+   .. go:method:: Orbit(ctx context.Context) (Orbit, error)
+
+      The current orbit of the vehicle.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.Orbit`
+   
+
+   .. go:method:: Flight(ctx context.Context) (Flight, error)
+
+      Flight telemetry for the vehicle, relative to the surface of the body it orbits.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.Flight`
+      :Game Scenes: Flight
+
+   .. go:method:: Control(ctx context.Context) (Control, error)
+
+      The controls of the vehicle.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.Control`
+      :Game Scenes: Flight
+
+   .. go:method:: AutoPilot(ctx context.Context) (AutoPilot, error)
+
+      The auto-pilot of the vehicle.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.AutoPilot`
+      :Game Scenes: Flight
+
+   .. go:method:: ReferenceFrame(ctx context.Context) (ReferenceFrame, error)
+
+      The reference frame fixed to the vehicle, with its origin at the vehicle's position.
+      The x axis points forward, the y axis to the right and the z axis down, relative to
+      the vehicle's control point.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.ReferenceFrame`
+   
+
+   .. go:method:: SurfaceReferenceFrame(ctx context.Context) (ReferenceFrame, error)
+
+      The reference frame with its origin at the vehicle's position, and axes aligned with
+      the surface below it. The x axis points east, the y axis north and the z axis up.
+      The frame rotates with the body.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.ReferenceFrame`
+   
+
+   .. go:method:: OrbitalReferenceFrame(ctx context.Context) (ReferenceFrame, error)
+
+      The reference frame with its origin at the vehicle's position, and axes aligned with
+      its orbit. The x axis points prograde, the y axis along the orbit normal and the z
+      axis radially outward, perpendicular to the x axis.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.ReferenceFrame`
+   
+
+   .. go:method:: Position(ctx context.Context, referenceFrame ReferenceFrame) ([3]float64, error)
+
+      The position of the vehicle, in meters.
+
+      :param referenceFrame: The reference frame of the position.
+      :rtype: ``[3]float64``
+   
+
+   .. go:method:: Velocity(ctx context.Context, referenceFrame ReferenceFrame) ([3]float64, error)
+
+      The velocity of the vehicle, in meters per second.
+
+      :param referenceFrame: The reference frame of the velocity.
+      :rtype: ``[3]float64``
+   
+
+   .. go:method:: Direction(ctx context.Context, referenceFrame ReferenceFrame) ([3]float64, error)
+
+      The unit vector in which the vehicle points, the x axis of
+      :go:meth:`~ksa.Vehicle.ReferenceFrame`.
+
+      :param referenceFrame: The reference frame of the direction.
+      :rtype: ``[3]float64``
+   
+
+   .. go:method:: Rotation(ctx context.Context, referenceFrame ReferenceFrame) ([4]float64, error)
+
+      The rotation of :go:meth:`~ksa.Vehicle.ReferenceFrame` relative to the given frame.
+
+      :param referenceFrame: The reference frame of the rotation.
+      :rtype: ``[4]float64``
+   
+
+   .. go:method:: AngularVelocity(ctx context.Context, referenceFrame ReferenceFrame) ([3]float64, error)
+
+      The angular velocity of the vehicle, in radians per second. The vector points along
+      the axis of rotation, and its length is the rate of rotation.
+
+      :param referenceFrame: The reference frame of the angular velocity.
+      :rtype: ``[3]float64``
+   
+
+
+
+.. go:type:: Situation int32
+
+   The situation of a vehicle: its contact with the surface, and whether the game is
+   simulating it with physics or propagating it along its orbit.
+   See :go:meth:`~ksa.Vehicle.Situation`.
+
+
+.. go:const:: SituationManeuvering
+
+   No surface contact, simulated with physics.
+
+
+.. go:const:: SituationFreefall
+
+   No surface contact, on rails.
+
+
+.. go:const:: SituationRolling
+
+   On terrain, simulated with physics.
+
+
+.. go:const:: SituationLanded
+
+   At rest on terrain.
+
+
+.. go:const:: SituationSailing
+
+   In the ocean, simulated with physics.
+
+
+.. go:const:: SituationFloating
+
+   At rest in the ocean.
+
+
+.. go:const:: SituationDragging
+
+   On terrain and in the ocean, simulated with physics.
+
+
+.. go:const:: SituationBottomed
+
+   At rest on terrain and in the ocean.
+
+
+
+.. go:type:: ControlState int32
+
+   Whether a vehicle can be flown, or why not. See :go:meth:`~ksa.Vehicle.ControlState`.
+
+
+.. go:const:: ControlStateControllable
+
+   The vehicle can be flown.
+
+
+.. go:const:: ControlStateNoControlModule
+
+   The vehicle has no control module, such as a capsule or a probe core.
+
+
+.. go:const:: ControlStateNoCrew
+
+   The capsules have no crew, and no probe core is on.
+
+
+.. go:const:: ControlStateCrewIncapacitated
+
+   Every kitten in the capsules is incapacitated, and no probe core is on.
+
+
+.. go:const:: ControlStateProbeCoreUnpowered
+
+   The probe core has no power.
+
+
+.. go:const:: ControlStateProbeCoreOff
+
+   The probe core is switched off.
+
+
+.. go:const:: ControlStateProbeCoreFailed
+
+   The probe core has failed from its radiation dose.
+
+
+.. go:const:: ControlStateProbeCoreStormStandby
+
+   The probe core is on standby for a radiation storm.
+
+
+.. go:const:: ControlStateProbeCoreRebooting
+
+   The probe core is rebooting after a radiation upset.
+
+
+.. go:const:: ControlStateNoSignal
+
+   The probe has no signal, and no crew that can fly it. Clients still control it.
+
+
+
+.. go:type:: ControlAuthority int32
+
+   How much of a vehicle the player controls. See :go:meth:`~ksa.Vehicle.ControlAuthority`.
+
+
+.. go:const:: ControlAuthorityNone
+
+   No control.
+
+
+.. go:const:: ControlAuthorityUploadedBurnsOnly
+
+   Burns planned while the vehicle had a signal fly, and nothing else can be controlled.
+
+
+.. go:const:: ControlAuthorityAttitudeOnly
+
+   Attitude control only.
+
+
+.. go:const:: ControlAuthorityFull
+
+   Full control.
+
+
+
+.. go:type:: Destination
+
+   A place listed in the game's destination registry, such as a body, a biome or a launch
+   site. Obtained from :go:meth:`~ksa.Vehicle.Destinations`, :go:meth:`~ksa.Vehicle.Firsts` or
+   :go:meth:`~ksa.Kitten.Firsts`.
+
+   .. note::
+
+      The game records each visit to a destination by a vehicle, and the first visit by each
+      kitten.
+
+   .. go:method:: Id(ctx context.Context) (string, error)
+
+      The identifier of the destination, such as ``Earth.Biome.Ocean``.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``string``
+   
+
+   .. go:method:: Name(ctx context.Context) (string, error)
+
+      The name of the destination.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``string``
+   
+
+   .. go:method:: Body(ctx context.Context) (Body, error)
+
+      The body the destination is on or around, or ``nil`` if the body is not in the
+      current star system.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.Body`
+   
+
+   .. go:method:: Shape(ctx context.Context) (DestinationShape, error)
+
+      The kind of place the destination is.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.DestinationShape`
+   
+
+   .. go:method:: Parent(ctx context.Context) (Destination, error)
+
+      The destination this one is in, such as the body of a biome, or ``nil`` for a
+      body.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.Destination`
+   
+
+   .. go:method:: VisitCount(ctx context.Context) (int32, error)
+
+      The number of visits to the destination by any vehicle.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``int32``
+   
+
+   .. go:method:: FirstVisitUT(ctx context.Context) (float64, error)
+
+      The universal time of the first visit to the destination, in seconds. Not a number
+      if no vehicle has visited it.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: LastVisitUT(ctx context.Context) (float64, error)
+
+      The universal time of the latest visit to the destination, in seconds. Not a number
+      if no vehicle has visited it.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: FirstVehicle(ctx context.Context) (*string, error)
+
+      The name of the vehicle that made the first visit, or ``nil`` if no vehicle has
+      visited the destination. See :go:meth:`~ksa.Vehicle.Name`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``*string``
+   
+
+   .. go:method:: FirstCrew(ctx context.Context) ([]string, error)
+
+      The names of the kittens aboard the vehicle on the first visit.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]string``
+   
+
+
+
+.. go:type:: DestinationShape int32
+
+   The kind of place a destination is. See :go:meth:`~ksa.Destination.Shape`.
+
+
+.. go:const:: DestinationShapeBody
+
+   A whole body.
+
+
+.. go:const:: DestinationShapeCircle
+
+   A circle on the surface of a body, such as a launch site.
+
+
+.. go:const:: DestinationShapeOutline
+
+   An area on the surface of a body with a drawn outline.
+
+
+.. go:const:: DestinationShapeBiome
+
+   A biome of a body.
+
+
+.. go:const:: DestinationShapeOrbit
+
+   A range of altitudes around a body.
+
+
+
+.. go:type:: VehicleDesign
+
+   A vehicle design that can be launched: one of the game's default vehicles, or a vehicle
+   saved by the player in the editor. Obtained from :go:meth:`~ksa.Service.VehicleDesigns`.
+
+   .. note::
+
+      The mass and delta-v are those the editor shows for the design.
+
+   .. go:method:: Name(ctx context.Context) (string, error)
+
+      The name of the design, as passed to :go:meth:`~ksa.Service.LaunchVehicle`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``string``
+   
+
+   .. go:method:: IsDefault(ctx context.Context) (bool, error)
+
+      Whether the design is one of the game's default vehicles.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: PartCount(ctx context.Context) (int32, error)
+
+      The number of parts in the design.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``int32``
+   
+
+   .. go:method:: Mass(ctx context.Context) (float32, error)
+
+      The total mass of the design, including propellant, in kilograms.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: DryMass(ctx context.Context) (float32, error)
+
+      The mass of the design without propellant, in kilograms.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: DeltaV(ctx context.Context) (float32, error)
+
+      The change in velocity of all the design's sequences, in meters per second.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+      .. note::
+
+         Each sequence is computed in the environment chosen for it in the editor, in vacuum
+         or at sea level.

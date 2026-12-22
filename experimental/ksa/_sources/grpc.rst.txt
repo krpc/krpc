@@ -15,8 +15,8 @@ Configuring the Server
 The gRPC server is not enabled by default. To add it in the server window:
 
 1. Open the server window from **Mods > kRPC** in the game's menu bar at the top.
-2. Click **Add server**, then **Edit** on the new server.
-3. Set **Protocol** to **gRPC**, and the **Port**, by default 50002. Click **Save**.
+2. Click **Add server**, which opens the new server for editing.
+3. Set **Protocol** to **gRPC**, and the **Port**, by default 50003. Click **Save**.
 4. Click **Start** on the new server.
 
 The server auto-accepts a new client as the other servers do. With **Auto-accept new clients** turned
@@ -101,6 +101,16 @@ such as ``Vehicle.GetNameResponse``.
      - ``UIService.Clear``
      - ``UI.ClearRequest``
 
+A class can derive from a base class, as ``Line`` derives from ``Drawable``. Its service has a
+method for each member it inherits, so ``LineService.SetVisible`` and
+``DrawableService.SetVisible`` do the same. To pass an object where its base class is expected,
+make the base class's message with the object's id:
+
+.. code-block:: python
+
+   drawable = ksa.Drawable(id=line.id)
+   drawables.SetVisible(ksa.Drawable.SetVisibleRequest(this=drawable, value=False))
+
 Types
 -----
 
@@ -138,8 +148,9 @@ The gRPC server provides procedures as unary calls:
 * **Calls run in game.** A call that waits, such as ``WarpTo``, holds up only the calls of its
   own connection. The game finishes a call even after the client cancels it or its deadline
   passes, and drops the response.
-* **Errors are status codes.** An argument error is ``INVALID_ARGUMENT``, an invalid operation
-  is ``FAILED_PRECONDITION`` and any other error is ``UNKNOWN``. The ``krpc-error-name`` and
+* **Errors are status codes.** An argument error is ``INVALID_ARGUMENT``. A call the game state
+  does not allow, such as an invalid operation, is ``FAILED_PRECONDITION``. An object that no
+  longer exists is ``NOT_FOUND``, and any other error is ``UNKNOWN``. The ``krpc-error-name`` and
   ``krpc-error-service`` trailers name the exception, as the other clients raise it.
 
 API Reference

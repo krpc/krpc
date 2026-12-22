@@ -1,0 +1,40 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc_ksa::ksa
+
+Reference Frame
+===============
+
+
+.. rust:struct:: ReferenceFrame
+
+   A reference frame, in which positions, directions, rotations and velocities are given.
+   Obtained from the reference frame properties of :rust:struct:`~krpc_ksa::ksa::Vehicle` and
+   :rust:struct:`~krpc_ksa::ksa::Body`, or created with :rust:fn:`~krpc_ksa::ksa::ReferenceFrame::create_relative` and
+   :rust:fn:`~krpc_ksa::ksa::ReferenceFrame::create_hybrid`.
+
+   .. note::
+
+      Every reference frame is right-handed. Positions are in meters, velocities in meters
+      per second, and angular velocities in radians per second. A rotation is a quaternion
+      ``(x, y, z, w)``.
+
+   .. rust:fn:: create_relative(connection: &krpc::Connection, reference_frame: &ReferenceFrame, position: Option<[f64; 3]>, rotation: Option<[f64; 4]>, velocity: Option<[f64; 3]>, angular_velocity: Option<[f64; 3]>) -> krpc::Result<ReferenceFrame>
+
+      Create a reference frame that is offset from a parent frame.
+
+      :param reference_frame: The parent reference frame.
+      :param position: The position of the origin in the parent frame, in meters. Defaults to ``(0, 0, 0)``. Defaults to ``[0.0, 0.0, 0.0]``, which ``None`` passes.
+      :param rotation: The rotation of the frame relative to the parent frame. Defaults to ``(0, 0, 0, 1)``, no rotation. Defaults to ``[0.0, 0.0, 0.0, 1.0]``, which ``None`` passes.
+      :param velocity: The velocity of the origin in the parent frame, in meters per second. Defaults to ``(0, 0, 0)``. Defaults to ``[0.0, 0.0, 0.0]``, which ``None`` passes.
+      :param angular_velocity: The angular velocity of the frame relative to the parent frame, in radians per second, in the axes of the parent frame. Defaults to ``(0, 0, 0)``. Defaults to ``[0.0, 0.0, 0.0]``, which ``None`` passes.
+   
+
+   .. rust:fn:: create_hybrid(connection: &krpc::Connection, position: &ReferenceFrame, rotation: Option<Option<&ReferenceFrame>>, velocity: Option<Option<&ReferenceFrame>>, angular_velocity: Option<Option<&ReferenceFrame>>) -> krpc::Result<ReferenceFrame>
+
+      Create a reference frame that takes its components from other frames.
+
+      :param position: The reference frame that gives the origin.
+      :param rotation: The reference frame that gives the axes. Defaults to *position*. Defaults to null, which ``None`` passes.
+      :param velocity: The reference frame that gives the velocity of the origin. Defaults to *position*. Defaults to null, which ``None`` passes.
+      :param angular_velocity: The reference frame that gives the angular velocity. Defaults to *position*. Defaults to null, which ``None`` passes.

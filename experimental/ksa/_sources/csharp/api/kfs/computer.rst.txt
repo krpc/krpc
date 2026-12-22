@@ -40,6 +40,7 @@ Computer
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -52,6 +53,8 @@ Computer
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. function:: void Reset()
 
       Restart the loaded program, as the reset button does. Throws an exception if no
@@ -60,6 +63,8 @@ Computer
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. function:: void Stop()
 
       Stop the program, and give the vehicle back to the pilot. The program stays loaded.
@@ -67,12 +72,16 @@ Computer
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. function:: void Kill()
 
       Halt the program with the kill switch, and give the vehicle back to the pilot.
 
 
       :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
 
    .. property:: ComputerState State { get; }
 
@@ -148,6 +157,8 @@ Computer
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. property:: System.Collections.Generic.IList<string> Globals { get; }
 
       The paths of the loaded program's global variables, one for each number in them,
@@ -165,6 +176,8 @@ Computer
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. function:: void WriteGlobals(System.Collections.Generic.IDictionary<string,double> values)
 
       Write the program's global variables. The program sees all of them from the same
@@ -176,6 +189,7 @@ Computer
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 

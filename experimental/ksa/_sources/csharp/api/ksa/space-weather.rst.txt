@@ -17,19 +17,19 @@ Space Weather
 
       The star that threw out the ejection.
 
-      :Game Scenes: All
+   
 
    .. property:: double UT { get; }
 
       The universal time at which the ejection left the star, in seconds.
 
-      :Game Scenes: All
+   
 
    .. property:: float Speed { get; }
 
       The speed of the ejection as it leaves the star, in :math:`\mathrm{m/s}`.
 
-      :Game Scenes: All
+   
 
    .. function:: double ArrivalTime(Vehicle vehicle)
 
@@ -41,8 +41,7 @@ Space Weather
 
        * **vehicle** -- The vehicle.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -57,5 +56,3 @@ Space Weather
       :parameters:
 
        * **vehicle** -- The vehicle.
-
-      :Game Scenes: All

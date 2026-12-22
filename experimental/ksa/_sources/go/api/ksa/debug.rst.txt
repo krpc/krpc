@@ -1,0 +1,260 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: ksa
+   :no-index:
+
+Debug
+=====
+
+
+.. go:type:: Debug
+
+   Changes the state of the simulation directly, as the game's debug windows and console
+   commands do: teleporting a vehicle, setting its attitude, refilling its tanks.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.. go:func:: DebugSetCircularOrbit(ctx context.Context, conn *krpc.Connection, vehicle Vehicle, body Body, altitude float64) error
+
+   Move a vehicle onto a circular orbit around a body, and return once it is there.
+
+   :param vehicle: The vehicle.
+   :param body: The body to orbit.
+   :param altitude: The altitude of the orbit above the mean radius, in meters.
+   
+   :Multi-Tick: May take more than one game update to complete.
+
+   .. note::
+
+      Throws an exception if the game cannot compute the vehicle's trajectory on the
+      orbit.
+
+
+
+
+
+.. go:func:: DebugSetOrbit(ctx context.Context, conn *krpc.Connection, vehicle Vehicle, body Body, semiMajorAxis float64, eccentricity float64, inclination float64, longitudeOfAscendingNode float64, argumentOfPeriapsis float64, meanAnomalyAtEpoch float64, epoch float64) error
+
+   Move a vehicle onto the orbit with the given elements, and return once it is there.
+   The angles are those of :go:type:`~ksa.Orbit`.
+
+   :param vehicle: The vehicle.
+   :param body: The body to orbit.
+   :param semiMajorAxis: The semi-major axis, in meters. Negative or positive for a hyperbolic orbit.
+   :param eccentricity: The eccentricity. Below 1 for an elliptical orbit, and above 1 for a hyperbolic one.
+   :param inclination: The inclination, in radians.
+   :param longitudeOfAscendingNode: The longitude of the ascending node, in radians.
+   :param argumentOfPeriapsis: The argument of periapsis, in radians.
+   :param meanAnomalyAtEpoch: The mean anomaly at the epoch, in radians.
+   :param epoch: The universal time of the epoch, in seconds.
+   
+   :Multi-Tick: May take more than one game update to complete.
+
+   .. note::
+
+      Throws an exception if the game cannot compute the vehicle's trajectory on the
+      orbit.
+
+
+
+
+
+.. go:func:: DebugSetLanded(ctx context.Context, conn *krpc.Connection, vehicle Vehicle, body Body, latitude float64, longitude float64) error
+
+   Place a vehicle on the surface of a body, as the game's teleport window does, and
+   return once it is there.
+
+   :param vehicle: The vehicle.
+   :param body: The body to land on.
+   :param latitude: The latitude, in degrees.
+   :param longitude: The longitude, in degrees.
+   
+   :Multi-Tick: May take more than one game update to complete.
+
+   .. note::
+
+      Throws an exception if the body has no surface.
+
+
+
+
+
+.. go:func:: DebugSetPosition(ctx context.Context, conn *krpc.Connection, vehicle Vehicle, position [3]float64, referenceFrame ReferenceFrame) error
+
+   Move a vehicle to the given position, keeping its velocity, and return once it is
+   there.
+
+   :param vehicle: The vehicle.
+   :param position: The position of the vehicle, in meters.
+   :param referenceFrame: The reference frame of the position.
+   
+   :Multi-Tick: May take more than one game update to complete.
+
+   .. note::
+
+      This is the inverse of :go:meth:`~ksa.Vehicle.Position`. The vehicle keeps orbiting
+      the same body.
+
+
+
+
+
+.. go:func:: DebugSetVelocity(ctx context.Context, conn *krpc.Connection, vehicle Vehicle, velocity [3]float64, referenceFrame ReferenceFrame) error
+
+   Set the velocity of a vehicle, keeping its position, and return once it is set.
+
+   :param vehicle: The vehicle.
+   :param velocity: The velocity of the vehicle, in meters per second.
+   :param referenceFrame: The reference frame of the velocity.
+   
+   :Multi-Tick: May take more than one game update to complete.
+
+   .. note::
+
+      This is the inverse of :go:meth:`~ksa.Vehicle.Velocity`. The vehicle keeps orbiting
+      the same body.
+
+
+
+
+
+.. go:func:: DebugSetRotation(ctx context.Context, conn *krpc.Connection, vehicle Vehicle, rotation [4]float64, referenceFrame ReferenceFrame) error
+
+   Set the rotation of a vehicle, and return once it is set.
+
+   :param vehicle: The vehicle.
+   :param rotation: The rotation of the vehicle, as a quaternion of the form ``(x, y, z, w)``.
+   :param referenceFrame: The reference frame of the rotation.
+   
+   :Multi-Tick: May take more than one game update to complete.
+
+   .. note::
+
+      This is the inverse of :go:meth:`~ksa.Vehicle.Rotation`.
+
+
+
+
+
+.. go:func:: DebugSetAngularVelocity(ctx context.Context, conn *krpc.Connection, vehicle Vehicle, angularVelocity [3]float64, referenceFrame ReferenceFrame) error
+
+   Set the angular velocity of a vehicle, and return once it is set.
+
+   :param vehicle: The vehicle.
+   :param angularVelocity: The angular velocity, in radians per second. The vector points along the axis of rotation, and its length is the rate.
+   :param referenceFrame: The reference frame of the angular velocity.
+   
+   :Multi-Tick: May take more than one game update to complete.
+
+   .. note::
+
+      This is the inverse of :go:meth:`~ksa.Vehicle.AngularVelocity`.
+
+
+
+
+
+.. go:func:: DebugFillResources(ctx context.Context, conn *krpc.Connection, vehicle Vehicle) error
+
+   Fill the propellant and other substances in the tanks of a vehicle, as the game's
+   refill command does.
+
+   :param vehicle: The vehicle.
+   
+   :Multi-Tick: May take more than one game update to complete.
+
+   .. note::
+
+      The batteries keep their charge.
+
+
+
+
+
+.. go:func:: DebugEmptyResources(ctx context.Context, conn *krpc.Connection, vehicle Vehicle) error
+
+   Empty the propellant and other substances in the tanks of a vehicle, as the game's
+   empty command does.
+
+   :param vehicle: The vehicle.
+   
+   :Multi-Tick: May take more than one game update to complete.
+
+   .. note::
+
+      The batteries keep their charge.
+
+
+
+
+
+.. go:func:: DebugDuplicateVehicle(ctx context.Context, conn *krpc.Connection, vehicle Vehicle, name string) (Vehicle, error)
+
+   Create a copy of a vehicle beside it, as the game's duplicate command does, and
+   return once it is created.
+
+   :param vehicle: The vehicle to copy.
+   :param name: The name of the copy.
+   :returns: The copy.
+   :rtype: :go:type:`~ksa.Vehicle`
+   
+   :Multi-Tick: May take more than one game update to complete.
+
+   .. note::
+
+      Throws an exception if the name is in use.
+
+
+
+
+
+.. go:func:: DebugExplodeVehicle(ctx context.Context, conn *krpc.Connection, vehicle Vehicle) error
+
+   Destroy a vehicle in an explosion, as the game's explode command does, and return
+   once the vehicle is gone. Its crew are killed.
+
+   :param vehicle: The vehicle.
+   
+   :Multi-Tick: May take more than one game update to complete.
+
+
+
+
+
+.. go:func:: DebugShowVelocityArrows(ctx context.Context, conn *krpc.Connection, visible bool) error
+
+   Show or hide the game's debug arrows for the velocities of the vehicles.
+
+   :param visible: Whether to show the arrows.
+   
+
+
+
+
+
+.. go:func:: DebugRunCommand(ctx context.Context, conn *krpc.Connection, command string) ([]string, error)
+
+   Run a command in the game's console, as typed in the console.
+
+   :param command: The command and its arguments.
+   :returns: The console output of the command, one line per message.
+   :rtype: ``[]string``
+   
+
+   .. note::
+
+      Most commands write their messages to the game's log, not the returned output.
+      Throws an exception if the console has no such command, or the arguments are not
+      valid.

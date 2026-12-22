@@ -1,0 +1,497 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: ksa
+   :no-index:
+
+Orbit
+=====
+
+
+.. go:type:: Orbit
+
+   An orbit. Obtained from :go:meth:`~ksa.Vehicle.Orbit`, :go:meth:`~ksa.Body.Orbit`,
+   :go:meth:`~ksa.Burn.Orbit` or :go:meth:`~ksa.Orbit.NextOrbit`.
+
+   .. note::
+
+      An orbit follows the game's prediction as the trajectory changes. A predicted orbit, from
+      :go:meth:`~ksa.Orbit.NextOrbit` or :go:meth:`~ksa.Burn.Orbit`, is a position in the vehicle's or the
+      burn's predicted trajectory, and throws an exception while the trajectory is too short to
+      reach it.
+
+   .. go:method:: Body(ctx context.Context) (Body, error)
+
+      The body being orbited.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.Body`
+   
+
+   .. go:method:: Apoapsis(ctx context.Context) (float64, error)
+
+      The apoapsis of the orbit, in meters, from the center of the body being orbited.
+      Not a number for a parabolic or hyperbolic orbit.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: Periapsis(ctx context.Context) (float64, error)
+
+      The periapsis of the orbit, in meters, from the center of the body being orbited.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: ApoapsisAltitude(ctx context.Context) (float64, error)
+
+      The apoapsis of the orbit, in meters, above the mean radius of the body being orbited.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: PeriapsisAltitude(ctx context.Context) (float64, error)
+
+      The periapsis of the orbit, in meters, above the mean radius of the body being orbited.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: SemiMajorAxis(ctx context.Context) (float64, error)
+
+      The semi-major axis of the orbit, in meters. Negative for a hyperbolic orbit.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: SemiMinorAxis(ctx context.Context) (float64, error)
+
+      The semi-minor axis of the orbit, in meters. Not a number for a parabolic or
+      hyperbolic orbit.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: Speed(ctx context.Context) (float64, error)
+
+      The current orbital speed, in meters per second.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: Radius(ctx context.Context) (float64, error)
+
+      The current distance from the center of the body being orbited, in meters.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: Period(ctx context.Context) (float64, error)
+
+      The orbital period, in seconds. Not a number for a parabolic or hyperbolic orbit.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: MeanMotion(ctx context.Context) (float64, error)
+
+      The mean angular motion of the orbit, in radians per second.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: SpecificEnergy(ctx context.Context) (float64, error)
+
+      The specific orbital energy, the sum of the kinetic and potential energy per unit
+      mass, in joules per kilogram. Negative for an elliptical orbit.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: TimeToApoapsis(ctx context.Context) (float64, error)
+
+      The time until the next apoapsis, in seconds. Not a number for a parabolic or
+      hyperbolic orbit.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: TimeToPeriapsis(ctx context.Context) (float64, error)
+
+      The time until the next periapsis, in seconds. Negative once a parabolic or
+      hyperbolic orbit has passed it.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: Eccentricity(ctx context.Context) (float64, error)
+
+      The `eccentricity <https://en.wikipedia.org/wiki/Orbital_eccentricity>`_
+      of the orbit.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: Inclination(ctx context.Context) (float64, error)
+
+      The `inclination <https://en.wikipedia.org/wiki/Orbital_inclination>`_
+      of the orbit, in radians, against the equator of the body being orbited.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: LongitudeOfAscendingNode(ctx context.Context) (float64, error)
+
+      The `longitude of the ascending node <https://en.wikipedia.org/wiki/Longitude_of_the_ascending_node>`_, in radians.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: ArgumentOfPeriapsis(ctx context.Context) (float64, error)
+
+      The `argument of periapsis <https://en.wikipedia.org/wiki/Argument_of_periapsis>`_, in radians.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: TrueAnomaly(ctx context.Context) (float64, error)
+
+      The current `true anomaly <https://en.wikipedia.org/wiki/True_anomaly>`_,
+      in radians.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: MeanAnomaly(ctx context.Context) (float64, error)
+
+      The current `mean anomaly <https://en.wikipedia.org/wiki/Mean_anomaly>`_,
+      in radians.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: EccentricAnomaly(ctx context.Context) (float64, error)
+
+      The current `eccentric anomaly <https://en.wikipedia.org/wiki/Eccentric_anomaly>`_, in radians. For a hyperbolic orbit, this is the hyperbolic anomaly.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: SemiLatusRectum(ctx context.Context) (float64, error)
+
+      The `semi-latus rectum <https://en.wikipedia.org/wiki/Conic_section#Conic_parameters>`_ of the orbit, in meters.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: SpecificAngularMomentum(ctx context.Context) (float64, error)
+
+      The specific angular momentum of the orbit, in :math:`\mathrm{m^{2}/s}`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: TrueAnomalyAtUT(ctx context.Context, ut float64) (float64, error)
+
+      The true anomaly at the given time, in radians.
+
+      :param ut: Universal time, in seconds.
+      :rtype: ``float64``
+   
+
+   .. go:method:: MeanAnomalyAtUT(ctx context.Context, ut float64) (float64, error)
+
+      The mean anomaly at the given time, in radians.
+
+      :param ut: Universal time, in seconds.
+      :rtype: ``float64``
+   
+
+   .. go:method:: EccentricAnomalyAtUT(ctx context.Context, ut float64) (float64, error)
+
+      The eccentric anomaly at the given time, in radians. For a hyperbolic orbit, this
+      is the hyperbolic anomaly.
+
+      :param ut: Universal time, in seconds.
+      :rtype: ``float64``
+   
+
+   .. go:method:: UTAtTrueAnomaly(ctx context.Context, trueAnomaly float64) (float64, error)
+
+      The next universal time, from now, at which the orbit reaches the given true
+      anomaly, in seconds. Not a number if it never does, such as beyond the asymptote of
+      a hyperbolic orbit.
+
+      :param trueAnomaly: True anomaly, in radians.
+      :rtype: ``float64``
+   
+
+   .. go:method:: TrueAnomalyAtRadius(ctx context.Context, radius float64) (float64, error)
+
+      The true anomaly at which the orbit reaches the given distance from the center of
+      the body, in radians, between 0 and :math:`\pi`. Not a number if the orbit
+      never reaches it.
+
+      :param radius: The distance from the center of the body, in meters.
+      :rtype: ``float64``
+   
+
+      .. note::
+
+         The orbit also reaches the distance at the negative of this anomaly. Zero for a
+         circular orbit at the distance. Throws an exception if the distance is not
+         positive.
+
+   .. go:method:: RadiusAt(ctx context.Context, ut float64) (float64, error)
+
+      The distance from the center of the body being orbited at the given time, in
+      meters.
+
+      :param ut: Universal time, in seconds.
+      :rtype: ``float64``
+   
+
+   .. go:method:: SpeedAt(ctx context.Context, ut float64) (float64, error)
+
+      The orbital speed at the given time, in meters per second.
+
+      :param ut: Universal time, in seconds.
+      :rtype: ``float64``
+   
+
+   .. go:method:: PositionAt(ctx context.Context, ut float64, referenceFrame ReferenceFrame) ([3]float64, error)
+
+      The position on the orbit at the given time, in meters, relative to where the body
+      being orbited is now.
+
+      :param ut: Universal time, in seconds.
+      :param referenceFrame: The reference frame of the position.
+      :rtype: ``[3]float64``
+   
+
+   .. go:method:: VelocityAt(ctx context.Context, ut float64, referenceFrame ReferenceFrame) ([3]float64, error)
+
+      The orbital velocity at the given time, in meters per second, relative to the body
+      being orbited and along the axes of the given frame.
+
+      :param ut: Universal time, in seconds.
+      :param referenceFrame: The reference frame of the velocity.
+      :rtype: ``[3]float64``
+   
+
+   .. go:method:: RelativeInclination(ctx context.Context, orbit Orbit) (float64, error)
+
+      The inclination of the orbit relative to another orbit, in radians.
+
+      :param orbit: The other orbit.
+      :rtype: ``float64``
+   
+
+   .. go:method:: TrueAnomalyAtAN(ctx context.Context, orbit Orbit) (float64, error)
+
+      The true anomaly of the ascending node with another orbit, in radians.
+
+      :param orbit: The other orbit.
+      :rtype: ``float64``
+   
+
+      .. note::
+
+         Throws an exception if the orbits are around different bodies.
+
+   .. go:method:: TrueAnomalyAtDN(ctx context.Context, orbit Orbit) (float64, error)
+
+      The true anomaly of the descending node with another orbit, in radians.
+
+      :param orbit: The other orbit.
+      :rtype: ``float64``
+   
+
+      .. note::
+
+         Throws an exception if the orbits are around different bodies.
+
+   .. go:method:: TimeOfClosestApproach(ctx context.Context) (float64, error)
+
+      The universal time of the closest approach on this orbit to the vehicle's target,
+      in seconds. Not a number if there is none.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+      .. note::
+
+         Only the vehicle's current orbit has a target. The game predicts the trajectory on a
+         worker thread, so a new target shows here shortly after it is set.
+
+   .. go:method:: DistanceAtClosestApproach(ctx context.Context) (float64, error)
+
+      The distance at the closest approach on this orbit to the vehicle's target, in
+      meters. Not a number if there is none.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+      .. note::
+
+         Only the vehicle's current orbit has a target. The game predicts the trajectory on a
+         worker thread, so a new target shows here shortly after it is set.
+
+   .. go:method:: StartUT(ctx context.Context) (float64, error)
+
+      The universal time at which this orbit starts, in seconds. Not a number for the
+      orbit of a body.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: EndUT(ctx context.Context) (float64, error)
+
+      The universal time at which this orbit ends, in seconds. Infinite for an orbit that
+      does not end, such as the orbit of a body.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: EndTransition(ctx context.Context) (OrbitTransition, error)
+
+      How the orbit ends.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.OrbitTransition`
+   
+
+   .. go:method:: TimeToSOIChange(ctx context.Context) (float64, error)
+
+      The time until the orbit enters or leaves a sphere of influence, in seconds. Not a
+      number if it does neither.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: NextOrbit(ctx context.Context) (Orbit, error)
+
+      The orbit that follows this one after it enters or leaves a sphere of influence, or
+      ``nil`` if there is none.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.Orbit`
+   
+
+
+
+   .. go:method:: Remove(ctx context.Context) error
+
+      Remove an orbit created by :go:func:`~ksa.OrbitCreateFromElements` or
+      :go:func:`~ksa.OrbitCreateFromPositionAndVelocity`.
+
+   
+
+      .. note::
+
+         Throws an exception if the orbit was not created by a client.
+
+
+.. go:func:: OrbitCreateFromElements(ctx context.Context, conn *krpc.Connection, body Body, semiMajorAxis float64, eccentricity float64, inclination float64, longitudeOfAscendingNode float64, argumentOfPeriapsis float64, meanAnomalyAtEpoch float64, epoch float64) (Orbit, error)
+
+   Create the orbit with the given elements around a body. The angles are those of
+   :go:type:`~ksa.Orbit`.
+
+   :param body: The body being orbited.
+   :param semiMajorAxis: The semi-major axis, in meters. Negative or positive for a hyperbolic orbit.
+   :param eccentricity: The eccentricity. Below 1 for an elliptical orbit, and above 1 for a hyperbolic one.
+   :param inclination: The inclination, in radians.
+   :param longitudeOfAscendingNode: The longitude of the ascending node, in radians.
+   :param argumentOfPeriapsis: The argument of periapsis, in radians.
+   :param meanAnomalyAtEpoch: The mean anomaly at the epoch, in radians.
+   :param epoch: The universal time of the epoch, in seconds.
+   :rtype: :go:type:`~ksa.Orbit`
+   
+
+   .. note::
+
+      The orbit is a single conic around *body*, with no
+      :go:meth:`~ksa.Orbit.NextOrbit`. It is held until :go:meth:`~ksa.Orbit.Remove` is called on it, or
+      the client that created it disconnects.
+
+
+
+
+
+.. go:func:: OrbitCreateFromPositionAndVelocity(ctx context.Context, conn *krpc.Connection, body Body, position [3]float64, velocity [3]float64, ut float64, referenceFrame ReferenceFrame) (Orbit, error)
+
+   Create the orbit around a body through the given position and velocity.
+
+   :param body: The body being orbited.
+   :param position: The position, in meters, relative to where the body is now.
+   :param velocity: The velocity, in meters per second.
+   :param ut: The universal time of the position and velocity, in seconds.
+   :param referenceFrame: The reference frame of the position and velocity.
+   :rtype: :go:type:`~ksa.Orbit`
+   
+
+   .. note::
+
+      The orbit is a single conic around *body*, with no
+      :go:meth:`~ksa.Orbit.NextOrbit`. It is held until :go:meth:`~ksa.Orbit.Remove` is called on it, or
+      the client that created it disconnects.
+
+
+
+
+
+
+.. go:type:: OrbitTransition int32
+
+   How an orbit ends. See :go:meth:`~ksa.Orbit.EndTransition`.
+
+
+.. go:const:: OrbitTransitionNone
+
+   The orbit does not end.
+
+
+.. go:const:: OrbitTransitionEncounter
+
+   The orbit enters the sphere of influence of another body.
+
+
+.. go:const:: OrbitTransitionEscape
+
+   The orbit leaves the sphere of influence of the body being orbited.
+
+
+.. go:const:: OrbitTransitionImpact
+
+   The orbit hits the surface of the body being orbited.
+
+
+.. go:const:: OrbitTransitionBurn
+
+   The orbit ends at a planned burn.

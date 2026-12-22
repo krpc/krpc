@@ -140,7 +140,7 @@ Control
 
    .. method:: getActiveSequence()
 
-      The number of the most recently activated sequence.
+      The number of the most recently activated sequence, or 0 if none has been.
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
@@ -154,6 +154,7 @@ Control
       :rtype: ``Array`` of :class:`KSA.Vehicle`
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 

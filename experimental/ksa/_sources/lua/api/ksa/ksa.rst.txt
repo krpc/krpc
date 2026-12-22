@@ -117,12 +117,73 @@ Provides functionality to interact with Kitten Space Agency.
 
 
 
+.. attribute:: signal_required: boolean
+
+   Whether a probe needs a signal to a ground station for full control, the game's
+   Require Signal rule.
+
+   :Attribute: Can be read or written
+
+   .. note::
+
+      Clients control a vehicle whatever its signal. See :attr:`KSA.Vehicle.comms`.
+
+
+
+
+.. attribute:: comms_range_scale: number
+
+   The factor the comms rules scale the range of every antenna by.
+
+   :Attribute: Can be read or written
+
+   .. note::
+
+      Throws an exception if the factor is not a positive number.
+
+
+
+
+.. attribute:: ground_station_range_scale: number
+
+   The factor the comms rules scale the range of links to ground stations by.
+
+   :Attribute: Can be read or written
+
+   .. note::
+
+      Throws an exception if the factor is not a positive number.
+
+
+
+
+.. attribute:: comms_line_of_sight: boolean
+
+   Whether bodies block signals, a comms rule.
+
+   :Attribute: Can be read or written
+
+
+
+
+.. attribute:: comms_relay_power: boolean
+
+   Whether an antenna draws power while it relays the signal of other vehicles, a comms
+   rule.
+
+   :Attribute: Can be read or written
+
+
+
+
 .. staticmethod:: warp_to(ut: number)
 
    Warp to the given universal time, and return once the warp has finished.
    The game slows the warp down to normal speed toward the end.
 
    :param ut: The universal time to warp to, in seconds.
+
+   :Multi-Tick: May take more than one game update to complete.
 
    .. note::
 
@@ -149,6 +210,10 @@ Provides functionality to interact with Kitten Space Agency.
    :param name: The name of the vehicle design. See :attr:`KSA.vehicle_designs`.
    :param site: The name of the launch site. See :attr:`KSA.Body.launch_sites`.
    :returns: The vehicle. Its name is the vehicle's name, with a number appended if another vehicle has that name.
+
+   :Multi-Tick: May take more than one game update to complete.
+
+   :Streamable: No
 
    .. note::
 
@@ -182,9 +247,14 @@ Provides functionality to interact with Kitten Space Agency.
 
    :param name: Name of the save.
 
+   :Multi-Tick: May take more than one game update to complete.
+
+   :Streamable: No
+
    .. note::
 
-      Throws an exception if the save does not exist.
+      Throws an exception if the save does not exist, or was made in a star system that
+      the running one does not contain.
 
 
 
@@ -196,6 +266,8 @@ Provides functionality to interact with Kitten Space Agency.
    :param scale: The size of the image, as a multiple of the window size, from 1 to 8. The game reduces it to fit the graphics memory. Defaults to ``1``.
    :param ui: Whether to include the game's windows. The image is then the size of the window. Defaults to ``false``.
    :returns: The path of the PNG file, in the game's screenshots folder.
+
+   :Multi-Tick: May take more than one game update to complete.
 
    .. note::
 
@@ -294,3 +366,12 @@ Provides functionality to interact with Kitten Space Agency.
    :param from: The reference frame the position and velocity are in.
    :param to: The reference frame to convert the velocity to.
    :returns: The velocity in the frame *to*.
+
+
+
+
+.. attribute:: signal_loss_control: KSA.SignalLossControl
+
+   What the player can still do with a probe that loses its signal, a comms rule.
+
+   :Attribute: Can be read or written

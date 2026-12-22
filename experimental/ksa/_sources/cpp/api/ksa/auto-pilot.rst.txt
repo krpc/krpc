@@ -146,6 +146,8 @@ Auto-Pilot
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. function:: bool auto_burn()
    .. function:: void set_auto_burn(bool value)
 

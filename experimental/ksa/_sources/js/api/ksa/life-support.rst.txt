@@ -289,7 +289,7 @@ Life Support
 
 .. class:: Mission
 
-   The mission planned for a vehicle in the editor's life support window. Obtained from
+   The mission planned for a vehicle in the game's mission planner. Obtained from
    :meth:`KSA.Vehicle.getMission`.
 
    .. note::
@@ -298,65 +298,87 @@ Life Support
       habitat zone against them. See :meth:`KSA.HabitatZone.getMissionSupplies`.
 
    .. method:: getDestination()
+               setDestination(value)
 
       Where the mission goes.
 
-      :Property: Read-only, cannot be set
+      :Property: Can be read or written
       :rtype: :class:`KSA.MissionDestination`
    
 
+      .. note::
+
+         The destination, :meth:`KSA.Mission.getArrival` and :meth:`KSA.Mission.getTrip` are the inputs of the
+         game's quick plan, which writes the mission's steps. Setting one of them rewrites the
+         steps, and clears :meth:`KSA.Mission.getCustom` and :meth:`KSA.Mission.getEdited`. A plan whose steps
+         were edited can differ from them.
+
    .. method:: getBody()
+               setBody(value)
 
       The body the mission goes to, or ``null`` if it has no destination. For a low
-      orbit, this is the home body.
+      orbit, this is the body the mission starts from.
 
-      :Property: Read-only, cannot be set
+      :Property: Can be read or written
       :rtype: :class:`KSA.Body` or ``null``
    
 
+      .. note::
+
+         Setting a body sets :meth:`KSA.Mission.getDestination` to the body, and rewrites the steps.
+
    .. method:: getArrival()
+               setArrival(value)
 
       What the mission does at its destination.
 
-      :Property: Read-only, cannot be set
+      :Property: Can be read or written
       :rtype: :class:`KSA.MissionArrival`
    
 
    .. method:: getTrip()
+               setTrip(value)
 
       Whether the mission comes back.
 
-      :Property: Read-only, cannot be set
+      :Property: Can be read or written
       :rtype: :class:`KSA.MissionTrip`
    
 
    .. method:: getStay()
+               setStay(value)
 
-      The time planned at the destination, in seconds.
+      The time planned at each destination, in seconds.
 
-      :Property: Read-only, cannot be set
+      :Property: Can be read or written
       :rtype: ``number``
    
 
       .. note::
 
          The game rounds a stay before a return up to the next transfer window home. See
-         :meth:`KSA.Mission.getStayTime`.
+         :meth:`KSA.Mission.getStayTime`. A stay step can set its own length.
 
    .. method:: getCustom()
+               setCustom(value)
 
       Whether the mission has a length set by the player, in place of legs timed from
       its destination. See :meth:`KSA.Mission.getCustomLength`.
 
-      :Property: Read-only, cannot be set
+      :Property: Can be read or written
       :rtype: ``boolean``
    
 
+      .. note::
+
+         Setting it rewrites the steps. A mission made custom keeps its planned length.
+
    .. method:: getCustomLength()
+               setCustomLength(value)
 
       The length of a mission with :meth:`KSA.Mission.getCustom` set, in seconds.
 
-      :Property: Read-only, cannot be set
+      :Property: Can be read or written
       :rtype: ``number``
    
 
@@ -416,12 +438,17 @@ Life Support
 
    .. method:: getTimeLeft()
 
-      The time left in the mission as planned, counted from the vehicle's launch, in
-      seconds.
+      The time left in the mission, in seconds.
 
       :Property: Read-only, cannot be set
       :rtype: ``number``
    
+
+      .. note::
+
+         Each leg is timed as planned, counted from the start of the plan, until the vehicle
+         arrives, leaves or returns home. The real times are used from then on. A plan starts
+         at the vehicle's launch, or where the player last planned it from in flight.
 
    .. method:: getArrivalUT()
 
@@ -434,7 +461,9 @@ Life Support
 
       .. note::
 
-         The game records the arrival for a mission to another body.
+         The game records the arrival for a mission to another body: on entering its sphere
+         of influence for a flyby, on capture into orbit for an orbit, and on touchdown for a
+         landing.
 
    .. method:: getDepartureUT()
 
@@ -444,6 +473,254 @@ Life Support
       :Property: Read-only, cannot be set
       :rtype: ``number``
    
+
+   .. method:: getReturnUT()
+
+      The universal time the vehicle landed or splashed down at the end of its trip home,
+      in seconds. Not a number until it has.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+   
+
+      .. note::
+
+         The game records the return for a return trip to another body. The trip home ends at
+         the body the mission returns to, by default the body it launched from.
+
+   .. method:: getSteps()
+
+      The steps of the mission.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``Array`` of :class:`KSA.MissionStep`
+   
+
+   .. method:: getCurrentStep()
+
+      The first step the vehicle has not done, or ``null`` if it has done them all.
+
+      :Property: Read-only, cannot be set
+      :rtype: :class:`KSA.MissionStep` or ``null``
+   
+
+   .. method:: getEdited()
+
+      Whether the steps were edited since the quick plan wrote them.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``boolean``
+   
+
+   .. method:: addDestination(body, arrival[, after])
+
+      Add a visit to a body: a transfer to it and the steps of the arrival.
+
+      :param body: The body.
+      :type body: :class:`KSA.Body`
+      :param arrival: What the visit does at the body.
+      :type arrival: :class:`KSA.MissionArrival`
+      :param after: The step to add the visit after, or ``null`` for before the trip home.
+      :type after: :class:`KSA.MissionStep` or ``null``
+      :returns: The last step of the visit.
+      :rtype: :class:`KSA.MissionStep`
+   
+
+   .. method:: addStep(kind[, after])
+
+      Add a step at the body the plan is at.
+
+      :param kind: The kind of step.
+      :type kind: :class:`KSA.MissionStepKind`
+      :param after: The step to add it after, or ``null`` for the end of the plan.
+      :type after: :class:`KSA.MissionStep` or ``null``
+      :returns: The new step.
+      :rtype: :class:`KSA.MissionStep`
+   
+
+      .. note::
+
+         Throws an exception if the plan cannot take the kind of step at that place, such as
+         a landing during a flyby. Use :meth:`KSA.Mission.addDestination` for a transfer to a body.
+
+   .. method:: getReturnTo()
+               setReturnTo(value)
+
+      The body the mission returns to, by default the body it launched from.
+
+      :Property: Can be read or written
+      :rtype: :class:`KSA.Body`
+   
+
+      .. note::
+
+         Setting it rewrites the trip home. Throws an exception if the body is not in the
+         current star system.
+
+   .. method:: getStartUT()
+
+      The universal time the plan starts, in seconds. This is the vehicle's launch, or the
+      time of :meth:`KSA.Mission.planFromHere`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+   
+
+   .. method:: getPlannedFromHere()
+
+      Whether the plan starts from where the vehicle was at :meth:`KSA.Mission.getStartUT`, rather
+      than from its launch.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``boolean``
+   
+
+   .. method:: planFromHere()
+
+      Start the plan from where the vehicle is now, and rewrite its steps from the quick
+      plan.
+
+   
+
+      .. note::
+
+         Clears :meth:`KSA.Mission.getArrivalUT`, :meth:`KSA.Mission.getDepartureUT` and :meth:`KSA.Mission.getReturnUT`.
+         Throws an exception if the vehicle is leaving its body, or is in a suborbital flight.
+
+   .. method:: planFromLaunch()
+
+      Start the plan from the vehicle's launch, and rewrite its steps from the quick plan.
+
+   
+
+   .. method:: getCorrectAutomatically()
+               setCorrectAutomatically(value)
+
+      Whether the game corrects the planned burns of the mission as the vehicle flies.
+
+      :Property: Can be read or written
+      :rtype: ``boolean``
+   
+
+   .. method:: getDeltaV()
+
+      The delta-V the mission needs, with the margin, in :math:`\mathrm{m/s}`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+   
+
+      .. note::
+
+         Each step is worked out as the game's mission planner does, with the thrust and
+         exhaust speed of the stages in air for launches and landings. Steps done, and steps
+         with planned burns, count as the planner counts them in flight.
+
+   .. method:: getDeltaVCarried()
+
+      The delta-V the vehicle's stages carry for the mission, in :math:`\mathrm{m/s}`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+   
+
+   .. method:: getDeltaVShort()
+
+      The delta-V the mission needs beyond what the stages carry, in :math:`\mathrm{m/s}`.
+      Zero when the stages carry enough.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+   
+
+   .. method:: getDeltaVMargin()
+
+      The margin added to the delta-V of each step, as a fraction, e.g. 0.1 for ten
+      percent. The game's settings set it.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+   
+
+   .. method:: getStageDeltaV()
+
+      The delta-V each stage delivers on the mission, in :math:`\mathrm{m/s}`, keyed by the
+      stage's sequence number.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``Map`` from ``number`` to ``number``
+   
+
+      .. note::
+
+         A stage that fires in air delivers less than in vacuum. See
+         :meth:`KSA.Mission.getStageVacuumDeltaV` and :meth:`KSA.Part.getSequence`.
+
+   .. method:: getStageVacuumDeltaV()
+
+      The delta-V of each stage in vacuum, in :math:`\mathrm{m/s}`, keyed by the stage's
+      sequence number.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``Map`` from ``number`` to ``number``
+   
+
+   .. method:: planBurns()
+
+      Plan the burns of the steps ahead, as the game's mission planner does. Completes
+      once the planner has finished, and returns how far it got.
+
+      :rtype: :class:`KSA.MissionBurnPlanStatus`
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         The planner stops at the next landing or aerobrake. The burns it plans are held as a
+         preview, until :meth:`KSA.Mission.createBurns` adds them to the vehicle. The game holds one
+         preview for every vehicle, so planning discards the preview of another vehicle, and
+         the mission planner window shares it. Throws an exception if the vehicle is on the
+         ground, has not done its launch step, or has no steps ahead.
+
+   .. method:: getPlannedBurnCount()
+
+      The number of burns in the preview of :meth:`KSA.Mission.planBurns`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+   
+
+      .. note::
+
+         Zero while the burns are being planned, and when the vehicle has no preview.
+
+   .. method:: createBurns()
+
+      Add the burns of the preview of :meth:`KSA.Mission.planBurns` to the vehicle, in place of
+      the burns created for the mission before. Completes once the vehicle has them.
+
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         Throws an exception if the vehicle has no preview with burns, or if the vehicle's
+         path has changed or a burn time has passed since the burns were planned. See
+         :meth:`KSA.Burn.getMissionStep`.
+
+   .. method:: discardBurns()
+
+      Discard the preview of :meth:`KSA.Mission.planBurns`, and stop the planner if it is running.
+
+   
+
+   .. method:: removeBurns()
+
+      Remove the vehicle's burns created for the mission, and stop the game correcting
+      them. Completes once the vehicle no longer has them.
+
+   
+      :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -459,7 +736,7 @@ Life Support
 
    .. attribute:: lowOrbit
 
-      A low orbit around the home body.
+      A low orbit around the body the mission starts from.
 
 
    .. attribute:: body
@@ -505,6 +782,361 @@ Life Support
 
 
 
+.. class:: MissionStep
+
+   A step of a mission, such as a transfer, a capture or a stay. Obtained from
+   :meth:`KSA.Mission.getSteps`.
+
+   .. note::
+
+      A step is identified by its place in the plan. Adding or removing a step before it
+      moves it to another step.
+
+   .. method:: getIndex()
+
+      The place of the step in the plan, counting from zero.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+   
+
+   .. method:: getKind()
+
+      The kind of step.
+
+      :Property: Read-only, cannot be set
+      :rtype: :class:`KSA.MissionStepKind`
+   
+
+   .. method:: getBody()
+
+      The body of the step, or ``null`` if the body is not in the current star system.
+
+      :Property: Read-only, cannot be set
+      :rtype: :class:`KSA.Body` or ``null``
+   
+
+   .. method:: getStayLength()
+               setStayLength(value)
+
+      The length of a stay step, in seconds. Throws an exception if the step is not a stay.
+
+      :Property: Can be read or written
+      :rtype: ``number``
+   
+
+      .. note::
+
+         A stay is :meth:`KSA.Mission.getStay` long until a length is set. See
+         :meth:`KSA.MissionStep.resetStayLength`.
+
+   .. method:: resetStayLength()
+
+      Set the length of a stay step back to :meth:`KSA.Mission.getStay`.
+
+   
+
+   .. method:: getArrivalAltitude()
+               setArrivalAltitude(value)
+
+      The altitude the step arrives at, in meters above the body's mean radius. For an
+      aerobrake, the altitude the vehicle dips to.
+
+      :Property: Can be read or written
+      :rtype: ``number``
+   
+
+      .. note::
+
+         Until set, the game picks a low orbit, or for an aerobrake a depth into the
+         atmosphere. See :meth:`KSA.MissionStep.resetArrivalAltitude`.
+
+   .. method:: resetArrivalAltitude()
+
+      Set the arrival altitude of the step back to the game's choice.
+
+   
+
+   .. method:: getAerobrake()
+               setAerobrake(value)
+
+      Whether the step slows the vehicle in the body's atmosphere.
+
+      :Property: Can be read or written
+      :rtype: ``boolean``
+   
+
+      .. note::
+
+         Setting it throws an exception if the body has no atmosphere, or the step is a
+         flyby.
+
+   .. method:: getTime()
+
+      The planned time of the step, in seconds.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+   
+
+   .. method:: getWait()
+
+      The time the step waits for a transfer window home, in seconds.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+   
+
+   .. method:: getLeg()
+
+      The leg of the mission the step is in.
+
+      :Property: Read-only, cannot be set
+      :rtype: :class:`KSA.MissionLeg`
+   
+
+   .. method:: getDone()
+
+      Whether the vehicle has done the step.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``boolean``
+   
+
+   .. method:: getDoneUT()
+
+      The universal time the vehicle did the step, in seconds. Not a number until it has.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+   
+
+   .. method:: getDeltaV()
+               setDeltaV(value)
+
+      The delta-V the step needs, in :math:`\mathrm{m/s}`. Not a number if a body of the
+      plan, up to this step, is not in the current star system.
+
+      :Property: Can be read or written
+      :rtype: ``number``
+   
+
+      .. note::
+
+         Setting it fixes the step's delta-V in place of the game's figure. See
+         :meth:`KSA.MissionStep.resetDeltaV`. Throws an exception if the value is negative.
+
+   .. method:: resetDeltaV()
+
+      Set the delta-V of the step back to the game's figure.
+
+   
+
+   .. method:: getDeltaVStatus()
+
+      How the delta-V of the step was found.
+
+      :Property: Read-only, cannot be set
+      :rtype: :class:`KSA.MissionDeltaVStatus`
+   
+
+   .. method:: getDeltaVWithMargin()
+
+      The delta-V of the step with the margin, in :math:`\mathrm{m/s}`. See
+      :meth:`KSA.Mission.getDeltaVMargin`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+   
+
+   .. method:: getDeltaVShort()
+
+      The delta-V of the step beyond what the stages have left, in :math:`\mathrm{m/s}`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+   
+
+   .. method:: getTWR()
+
+      The thrust to weight ratio of the stage that flies a launch or a powered landing.
+      Zero if the vehicle has no engines for it, and not a number for other steps.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+   
+
+   .. method:: remove()
+
+      Remove the step from the plan. Removing a transfer removes the steps of its visit.
+
+   
+
+
+
+.. class:: MissionStepKind
+
+   The kind of a step of a mission. See :meth:`KSA.MissionStep.getKind`.
+
+
+   .. attribute:: launch
+
+      Launch into low orbit.
+
+
+   .. attribute:: transfer
+
+      Transfer to another body.
+
+
+   .. attribute:: capture
+
+      Capture into orbit on arrival.
+
+
+   .. attribute:: land
+
+      Land on the body.
+
+
+   .. attribute:: stay
+
+      Stay at the body.
+
+
+   .. attribute:: flyby
+
+      Fly past the body.
+
+
+   .. attribute:: custom
+
+      A mission with a length set by the player. See :meth:`KSA.Mission.getCustom`.
+
+
+
+.. class:: MissionDeltaVStatus
+
+   How the delta-V of a mission step was found. See :meth:`KSA.MissionStep.getDeltaVStatus`.
+
+
+   .. attribute:: worked
+
+      Worked out from the orbits of the step.
+
+
+   .. attribute:: typed
+
+      Set for the step. See :meth:`KSA.MissionStep.getDeltaV`.
+
+
+   .. attribute:: noBurn
+
+      The step needs no burn.
+
+
+   .. attribute:: aerobraked
+
+      The step slows in the atmosphere.
+
+
+   .. attribute:: noEngines
+
+      The vehicle has no engines to fly the step.
+
+
+   .. attribute:: interstellar
+
+      The step goes to another star system.
+
+
+   .. attribute:: unknownBody
+
+      The body of the step is not in the current star system.
+
+
+   .. attribute:: done
+
+      The vehicle has done the step.
+
+
+   .. attribute:: fromBurns
+
+      The sum of the burns planned for the step.
+
+
+   .. attribute:: underWay
+
+      The vehicle is flying the step.
+
+
+
+.. class:: MissionBurnPlanStatus
+
+   The outcome of planning the burns of a mission. See :meth:`KSA.Mission.planBurns`.
+
+
+   .. attribute:: complete
+
+      Burns are planned for every step.
+
+
+   .. attribute:: stoppedAtLand
+
+      Planning stopped at a landing, which the planner leaves to the pilot.
+
+
+   .. attribute:: landingMissesDestination
+
+      The path lands short of the destination.
+
+
+   .. attribute:: stoppedAtAerobrake
+
+      Planning stopped at an aerobrake, which changes the orbit in a way the planner cannot predict.
+
+
+   .. attribute:: stepNotPlannable
+
+      A step cannot be planned.
+
+
+   .. attribute:: noUsableTransfer
+
+      No transfer to the next body was found.
+
+
+   .. attribute:: correctionFailed
+
+      A correction burn could not be planned.
+
+
+   .. attribute:: missesTarget
+
+      The path misses the target body.
+
+
+   .. attribute:: noPathOnward
+
+      No path leads on from a step.
+
+
+   .. attribute:: canceled
+
+      The planning was canceled.
+
+
+   .. attribute:: failed
+
+      The planner failed.
+
+
+   .. attribute:: underWayMisses
+
+      The step under way misses its target.
+
+
+
 .. class:: MissionLeg
 
    A leg of a mission. See :meth:`KSA.HabitatZone.plannedKittens`.
@@ -533,8 +1165,8 @@ Life Support
 
    .. note::
 
-      The check takes the legs left in the mission as planned, counted from the vehicle's
-      launch, and the kittens planned for each leg. The times are from now.
+      The check takes the legs left in the mission, as :meth:`KSA.Mission.getTimeLeft` counts
+      them, and the kittens planned for each leg. The times are from now.
 
    .. method:: getVerdict()
 
@@ -687,6 +1319,7 @@ Life Support
       :param canisters: The number of canisters to move. Defaults to ``0``.
       :type canisters: ``number``
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 

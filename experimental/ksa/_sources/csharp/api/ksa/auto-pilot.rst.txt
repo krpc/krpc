@@ -142,6 +142,8 @@ Auto-Pilot
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. property:: bool AutoBurn { get; set; }
 
       Whether the flight computer executes the next burn in

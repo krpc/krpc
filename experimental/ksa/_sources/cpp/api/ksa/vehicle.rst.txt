@@ -30,6 +30,7 @@ Vehicle
 
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -48,6 +49,7 @@ Vehicle
 
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -254,10 +256,15 @@ Vehicle
 
    .. function:: bool controllable()
 
-      Whether the vehicle can be flown. A vehicle needs a control module, and a crewed
-      vehicle with every kitten incapacitated also needs a probe core.
+      Whether the player can fly the vehicle. A vehicle needs a control module, and a
+      crewed vehicle with every kitten incapacitated also needs a probe core.
 
    
+
+      .. note::
+
+         A probe also needs a signal while the game requires one. A client controls a vehicle
+         without signal until it disconnects. See :func:`Vehicle::control_state`.
 
    .. function:: bool has_control_module()
 
@@ -274,6 +281,24 @@ Vehicle
       .. note::
 
          This is the reason the game gives when the vehicle does not respond to its controls.
+
+   .. function:: ControlAuthority control_authority()
+
+      How much of the vehicle the player controls.
+
+   
+
+      .. note::
+
+         A probe without signal loses control while :func:`signal_required` is true,
+         down to :func:`signal_loss_control`. Clients control a vehicle whatever its
+         authority.
+
+   .. function:: Comms comms()
+
+      The vehicle's signal to a ground station.
+
+   
 
    .. function:: std::vector<CrewEvent> crew_events()
 
@@ -366,6 +391,12 @@ Vehicle
 
    
 
+   .. function:: std::vector<Antenna> antennas()
+
+      The vehicle's antennas.
+
+   
+
    .. function:: std::vector<PowerConsumer> power_consumers()
 
       The vehicle's power consumers.
@@ -418,6 +449,29 @@ Vehicle
    .. function:: std::vector<FuelLink> fuel_links()
 
       The vehicle's fuel links.
+
+   
+
+   .. function:: ResourceTransfer resource_transfer()
+
+      The transfer of propellant between the vehicle's tanks, or of charge between its
+      batteries.
+
+   
+
+   .. function:: std::vector<Destination> destinations()
+
+      The destinations the vehicle is at, the most specific first.
+
+   
+
+      .. note::
+
+         The game checks a vehicle's destinations every few seconds.
+
+   .. function:: std::vector<Destination> firsts()
+
+      The destinations the vehicle visited first, the latest first.
 
    
 
@@ -493,6 +547,7 @@ Vehicle
 
       :returns: The burn.
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -700,6 +755,148 @@ Vehicle
    .. enumerator:: probe_core_rebooting
 
       The probe core is rebooting after a radiation upset.
+
+
+   .. enumerator:: no_signal
+
+      The probe has no signal, and no crew that can fly it. Clients still control it.
+
+
+
+.. namespace:: krpc::services::KSA
+.. enum-struct:: ControlAuthority
+
+   How much of a vehicle the player controls. See :func:`Vehicle::control_authority`.
+
+
+   .. enumerator:: none
+
+      No control.
+
+
+   .. enumerator:: uploaded_burns_only
+
+      Burns planned while the vehicle had a signal fly, and nothing else can be controlled.
+
+
+   .. enumerator:: attitude_only
+
+      Attitude control only.
+
+
+   .. enumerator:: full
+
+      Full control.
+
+
+
+.. class:: Destination
+
+   A place listed in the game's destination registry, such as a body, a biome or a launch
+   site. Obtained from :func:`Vehicle::destinations`, :func:`Vehicle::firsts` or
+   :func:`Kitten::firsts`.
+
+   .. note::
+
+      The game records each visit to a destination by a vehicle, and the first visit by each
+      kitten.
+
+   .. function:: std::string id()
+
+      The identifier of the destination, such as ``Earth.Biome.Ocean``.
+
+   
+
+   .. function:: std::string name()
+
+      The name of the destination.
+
+   
+
+   .. function:: std::optional<Body> body()
+
+      The body the destination is on or around, or ``NULL`` if the body is not in the
+      current star system.
+
+   
+
+   .. function:: DestinationShape shape()
+
+      The kind of place the destination is.
+
+   
+
+   .. function:: std::optional<Destination> parent()
+
+      The destination this one is in, such as the body of a biome, or ``NULL`` for a
+      body.
+
+   
+
+   .. function:: int32_t visit_count()
+
+      The number of visits to the destination by any vehicle.
+
+   
+
+   .. function:: double first_visit_ut()
+
+      The universal time of the first visit to the destination, in seconds. Not a number
+      if no vehicle has visited it.
+
+   
+
+   .. function:: double last_visit_ut()
+
+      The universal time of the latest visit to the destination, in seconds. Not a number
+      if no vehicle has visited it.
+
+   
+
+   .. function:: std::optional<std::string> first_vehicle()
+
+      The name of the vehicle that made the first visit, or ``NULL`` if no vehicle has
+      visited the destination. See :func:`Vehicle::name`.
+
+   
+
+   .. function:: std::vector<std::string> first_crew()
+
+      The names of the kittens aboard the vehicle on the first visit.
+
+   
+
+
+
+.. namespace:: krpc::services::KSA
+.. enum-struct:: DestinationShape
+
+   The kind of place a destination is. See :func:`Destination::shape`.
+
+
+   .. enumerator:: body
+
+      A whole body.
+
+
+   .. enumerator:: circle
+
+      A circle on the surface of a body, such as a launch site.
+
+
+   .. enumerator:: outline
+
+      An area on the surface of a body with a drawn outline.
+
+
+   .. enumerator:: biome
+
+      A biome of a body.
+
+
+   .. enumerator:: orbit
+
+      A range of altitudes around a body.
 
 
 

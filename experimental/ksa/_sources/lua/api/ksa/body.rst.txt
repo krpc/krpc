@@ -257,6 +257,12 @@ Body
 
       :Attribute: Read-only, cannot be set
 
+   .. attribute:: ground_stations: List
+
+      The names of the ground stations on the body.
+
+      :Attribute: Read-only, cannot be set
+
    .. attribute:: biomes: List
 
       The names of the body's biomes. Empty for a body with no biomes.

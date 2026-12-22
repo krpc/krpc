@@ -147,6 +147,8 @@ Auto-Pilot
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. attribute:: auto_burn
 
       Whether the flight computer executes the next burn in

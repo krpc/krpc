@@ -22,8 +22,9 @@ A planned burn, the game's equivalent of a maneuver node. Obtained from
    stops part way, such as when the engines run out of propellant.
 
 
-A ``Burn`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Burn`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /ksa/burn/(id)/ut
@@ -162,6 +163,36 @@ an object takes it as ``(id)``.
    :param id: The identifier of the :ref:`Burn <http-KSA.Burn>` object.
 
    :resjson float value:
+
+
+
+
+.. http:get:: /ksa/burn/(id)/uploaded
+
+   Whether the burn was planned or last changed while the vehicle had a signal. The
+   game flies an uploaded burn without signal.
+
+   .. note::
+
+      A burn a client adds or changes keeps this setting.
+
+
+   :param id: The identifier of the :ref:`Burn <http-KSA.Burn>` object.
+
+   :resjson bool value:
+
+
+
+
+.. http:get:: /ksa/burn/(id)/mission-step
+
+   The mission step the burn flies, or ``null`` if the mission planner did not
+   create it or the plan no longer has the step. See :http:post:`/ksa/mission/(id)/create-burns`.
+
+
+   :param id: The identifier of the :ref:`Burn <http-KSA.Burn>` object.
+
+   :resjson KSA.MissionStep? value:
 
 
 

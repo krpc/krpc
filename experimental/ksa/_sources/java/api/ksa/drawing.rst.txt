@@ -110,9 +110,55 @@ Drawing
 
 
 
+.. type:: public class Drawable
+
+   The base class of arcs, boxes, circles, lines, polylines, spheres and text.
+
+   | Derived classes: :type:`Arc`, :type:`Box`, :type:`Circle`, :type:`Line`, :type:`Polyline`, :type:`Sphere`, :type:`Text`
+
+   .. method:: ReferenceFrame getReferenceFrame()
+
+   .. method:: void setReferenceFrame(ReferenceFrame value)
+
+      The reference frame for the positions and directions of the object.
+
+   
+
+   .. method:: boolean getVisible()
+
+   .. method:: void setVisible(boolean value)
+
+      Whether the object is visible.
+
+   
+
+   .. method:: StdLib.ColorRGB getColor()
+
+   .. method:: void setColor(StdLib.ColorRGB value)
+
+      The color of the object, as an RGB triple with components from 0 to 1.
+
+   
+
+   .. method:: void remove()
+
+      Remove the object.
+
+   
+
+
+
 .. type:: public class Line
 
    A line. Created using :meth:`Drawing.addLine(org.javatuples.Triplet<Double,Double,Double>, org.javatuples.Triplet<Double,Double,Double>, ReferenceFrame, boolean)` or :meth:`Drawing.addDirection(org.javatuples.Triplet<Double,Double,Double>, ReferenceFrame, float, boolean)`.
+
+   | Base class: :type:`Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :type:`Drawable`: :meth:`getReferenceFrame <Drawable.getReferenceFrame()>`, :meth:`setReferenceFrame <Drawable.setReferenceFrame(ReferenceFrame)>`, :meth:`getVisible <Drawable.getVisible()>`, :meth:`setVisible <Drawable.setVisible(boolean)>`, :meth:`getColor <Drawable.getColor()>`, :meth:`setColor <Drawable.setColor(StdLib.ColorRGB)>`, :meth:`remove <Drawable.remove()>`
 
    .. method:: org.javatuples.Triplet<Double,Double,Double> getStart()
 
@@ -130,41 +176,19 @@ Drawing
 
    
 
-   .. method:: ReferenceFrame getReferenceFrame()
-
-   .. method:: void setReferenceFrame(ReferenceFrame value)
-
-      The reference frame for the positions and directions of the object.
-
-   
-
-   .. method:: boolean getVisible()
-
-   .. method:: void setVisible(boolean value)
-
-      Whether the object is visible.
-
-   
-
-   .. method:: StdLib.ColorRGB getColor()
-
-   .. method:: void setColor(StdLib.ColorRGB value)
-
-      The color of the object, as an RGB triple with components from 0 to 1.
-
-   
-
-   .. method:: void remove()
-
-      Remove the object.
-
-   
-
 
 
 .. type:: public class Polyline
 
    A line through a list of points. Created using :meth:`Drawing.addPolyline(java.util.List<org.javatuples.Triplet<Double,Double,Double>>, ReferenceFrame, boolean, boolean)`.
+
+   | Base class: :type:`Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :type:`Drawable`: :meth:`getReferenceFrame <Drawable.getReferenceFrame()>`, :meth:`setReferenceFrame <Drawable.setReferenceFrame(ReferenceFrame)>`, :meth:`getVisible <Drawable.getVisible()>`, :meth:`setVisible <Drawable.setVisible(boolean)>`, :meth:`getColor <Drawable.getColor()>`, :meth:`setColor <Drawable.setColor(StdLib.ColorRGB)>`, :meth:`remove <Drawable.remove()>`
 
    .. method:: java.util.List<org.javatuples.Triplet<Double,Double,Double>> getVertices()
 
@@ -182,41 +206,19 @@ Drawing
 
    
 
-   .. method:: ReferenceFrame getReferenceFrame()
-
-   .. method:: void setReferenceFrame(ReferenceFrame value)
-
-      The reference frame for the positions and directions of the object.
-
-   
-
-   .. method:: boolean getVisible()
-
-   .. method:: void setVisible(boolean value)
-
-      Whether the object is visible.
-
-   
-
-   .. method:: StdLib.ColorRGB getColor()
-
-   .. method:: void setColor(StdLib.ColorRGB value)
-
-      The color of the object, as an RGB triple with components from 0 to 1.
-
-   
-
-   .. method:: void remove()
-
-      Remove the object.
-
-   
-
 
 
 .. type:: public class Circle
 
    A circle. Created using :meth:`Drawing.addCircle(org.javatuples.Triplet<Double,Double,Double>, org.javatuples.Triplet<Double,Double,Double>, float, ReferenceFrame, boolean)`.
+
+   | Base class: :type:`Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :type:`Drawable`: :meth:`getReferenceFrame <Drawable.getReferenceFrame()>`, :meth:`setReferenceFrame <Drawable.setReferenceFrame(ReferenceFrame)>`, :meth:`getVisible <Drawable.getVisible()>`, :meth:`setVisible <Drawable.setVisible(boolean)>`, :meth:`getColor <Drawable.getColor()>`, :meth:`setColor <Drawable.setColor(StdLib.ColorRGB)>`, :meth:`remove <Drawable.remove()>`
 
    .. method:: org.javatuples.Triplet<Double,Double,Double> getCenter()
 
@@ -242,41 +244,19 @@ Drawing
 
    
 
-   .. method:: ReferenceFrame getReferenceFrame()
-
-   .. method:: void setReferenceFrame(ReferenceFrame value)
-
-      The reference frame for the positions and directions of the object.
-
-   
-
-   .. method:: boolean getVisible()
-
-   .. method:: void setVisible(boolean value)
-
-      Whether the object is visible.
-
-   
-
-   .. method:: StdLib.ColorRGB getColor()
-
-   .. method:: void setColor(StdLib.ColorRGB value)
-
-      The color of the object, as an RGB triple with components from 0 to 1.
-
-   
-
-   .. method:: void remove()
-
-      Remove the object.
-
-   
-
 
 
 .. type:: public class Arc
 
    An arc of a circle. Created using :meth:`Drawing.addArc(org.javatuples.Triplet<Double,Double,Double>, org.javatuples.Triplet<Double,Double,Double>, org.javatuples.Triplet<Double,Double,Double>, float, float, ReferenceFrame, boolean)`.
+
+   | Base class: :type:`Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :type:`Drawable`: :meth:`getReferenceFrame <Drawable.getReferenceFrame()>`, :meth:`setReferenceFrame <Drawable.setReferenceFrame(ReferenceFrame)>`, :meth:`getVisible <Drawable.getVisible()>`, :meth:`setVisible <Drawable.setVisible(boolean)>`, :meth:`getColor <Drawable.getColor()>`, :meth:`setColor <Drawable.setColor(StdLib.ColorRGB)>`, :meth:`remove <Drawable.remove()>`
 
    .. method:: org.javatuples.Triplet<Double,Double,Double> getCenter()
 
@@ -322,41 +302,19 @@ Drawing
 
    
 
-   .. method:: ReferenceFrame getReferenceFrame()
-
-   .. method:: void setReferenceFrame(ReferenceFrame value)
-
-      The reference frame for the positions and directions of the object.
-
-   
-
-   .. method:: boolean getVisible()
-
-   .. method:: void setVisible(boolean value)
-
-      Whether the object is visible.
-
-   
-
-   .. method:: StdLib.ColorRGB getColor()
-
-   .. method:: void setColor(StdLib.ColorRGB value)
-
-      The color of the object, as an RGB triple with components from 0 to 1.
-
-   
-
-   .. method:: void remove()
-
-      Remove the object.
-
-   
-
 
 
 .. type:: public class Box
 
    The edges of a box. Created using :meth:`Drawing.addBox(org.javatuples.Triplet<Double,Double,Double>, org.javatuples.Triplet<Double,Double,Double>, org.javatuples.Quartet<Double,Double,Double,Double>, ReferenceFrame, boolean)`.
+
+   | Base class: :type:`Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :type:`Drawable`: :meth:`getReferenceFrame <Drawable.getReferenceFrame()>`, :meth:`setReferenceFrame <Drawable.setReferenceFrame(ReferenceFrame)>`, :meth:`getVisible <Drawable.getVisible()>`, :meth:`setVisible <Drawable.setVisible(boolean)>`, :meth:`getColor <Drawable.getColor()>`, :meth:`setColor <Drawable.setColor(StdLib.ColorRGB)>`, :meth:`remove <Drawable.remove()>`
 
    .. method:: org.javatuples.Triplet<Double,Double,Double> getCenter()
 
@@ -382,41 +340,19 @@ Drawing
 
    
 
-   .. method:: ReferenceFrame getReferenceFrame()
-
-   .. method:: void setReferenceFrame(ReferenceFrame value)
-
-      The reference frame for the positions and directions of the object.
-
-   
-
-   .. method:: boolean getVisible()
-
-   .. method:: void setVisible(boolean value)
-
-      Whether the object is visible.
-
-   
-
-   .. method:: StdLib.ColorRGB getColor()
-
-   .. method:: void setColor(StdLib.ColorRGB value)
-
-      The color of the object, as an RGB triple with components from 0 to 1.
-
-   
-
-   .. method:: void remove()
-
-      Remove the object.
-
-   
-
 
 
 .. type:: public class Sphere
 
    A solid sphere. Created using :meth:`Drawing.addSphere(org.javatuples.Triplet<Double,Double,Double>, float, ReferenceFrame, boolean)`.
+
+   | Base class: :type:`Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :type:`Drawable`: :meth:`getReferenceFrame <Drawable.getReferenceFrame()>`, :meth:`setReferenceFrame <Drawable.setReferenceFrame(ReferenceFrame)>`, :meth:`getVisible <Drawable.getVisible()>`, :meth:`setVisible <Drawable.setVisible(boolean)>`, :meth:`getColor <Drawable.getColor()>`, :meth:`setColor <Drawable.setColor(StdLib.ColorRGB)>`, :meth:`remove <Drawable.remove()>`
 
    .. method:: org.javatuples.Triplet<Double,Double,Double> getCenter()
 
@@ -434,36 +370,6 @@ Drawing
 
    
 
-   .. method:: ReferenceFrame getReferenceFrame()
-
-   .. method:: void setReferenceFrame(ReferenceFrame value)
-
-      The reference frame for the positions and directions of the object.
-
-   
-
-   .. method:: boolean getVisible()
-
-   .. method:: void setVisible(boolean value)
-
-      Whether the object is visible.
-
-   
-
-   .. method:: StdLib.ColorRGB getColor()
-
-   .. method:: void setColor(StdLib.ColorRGB value)
-
-      The color of the object, as an RGB triple with components from 0 to 1.
-
-   
-
-   .. method:: void remove()
-
-      Remove the object.
-
-   
-
 
 
 .. type:: public class Text
@@ -473,6 +379,14 @@ Drawing
    .. note::
 
       The text is hidden with the game's UI.
+
+   | Base class: :type:`Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :type:`Drawable`: :meth:`getReferenceFrame <Drawable.getReferenceFrame()>`, :meth:`setReferenceFrame <Drawable.setReferenceFrame(ReferenceFrame)>`, :meth:`getVisible <Drawable.getVisible()>`, :meth:`setVisible <Drawable.setVisible(boolean)>`, :meth:`getColor <Drawable.getColor()>`, :meth:`setColor <Drawable.setColor(StdLib.ColorRGB)>`, :meth:`remove <Drawable.remove()>`
 
    .. method:: String getContent()
 
@@ -495,33 +409,3 @@ Drawing
    .. method:: void setSize(float value)
 
       The height of the font, in pixels.
-
-   
-
-   .. method:: ReferenceFrame getReferenceFrame()
-
-   .. method:: void setReferenceFrame(ReferenceFrame value)
-
-      The reference frame for the positions and directions of the object.
-
-   
-
-   .. method:: boolean getVisible()
-
-   .. method:: void setVisible(boolean value)
-
-      Whether the object is visible.
-
-   
-
-   .. method:: StdLib.ColorRGB getColor()
-
-   .. method:: void setColor(StdLib.ColorRGB value)
-
-      The color of the object, as an RGB triple with components from 0 to 1.
-
-   
-
-   .. method:: void remove()
-
-      Remove the object.

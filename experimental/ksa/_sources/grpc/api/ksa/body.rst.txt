@@ -370,6 +370,15 @@ Body
 
       :Body.GetLaunchSitesResponse: ``value`` (``repeated string``)
 
+   .. grpc:rpc:: GetGroundStations (Body.GetGroundStationsRequest) returns (Body.GetGroundStationsResponse)
+
+      The names of the ground stations on the body.
+
+      :Body.GetGroundStationsRequest:
+         * ``this`` (:grpc:service:`Body <krpc.ksa.BodyService>`)
+
+      :Body.GetGroundStationsResponse: ``value`` (``repeated string``)
+
    .. grpc:rpc:: GetBiomes (Body.GetBiomesRequest) returns (Body.GetBiomesResponse)
 
       The names of the body's biomes. Empty for a body with no biomes.

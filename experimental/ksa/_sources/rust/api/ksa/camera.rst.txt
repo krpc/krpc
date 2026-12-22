@@ -1,0 +1,131 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc_ksa::ksa
+
+Camera
+======
+
+
+.. rust:struct:: Camera
+
+   The game's main camera. Obtained from :rust:fn:`~krpc_ksa::ksa::Ksa::camera`.
+
+   .. rust:fn:: mode(&self) -> krpc::Result<CameraMode>
+              set_mode(&self, value: CameraMode) -> krpc::Result<()>
+
+      The mode of the camera.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         Setting :rust:variant:`~krpc_ksa::ksa::CameraMode::Iva` while the camera is not focused on a vehicle
+         with a crew seat sets :rust:variant:`~krpc_ksa::ksa::CameraMode::Orbit` instead, as the game does. A
+         change of mode releases the active vehicle's held rotation and translation inputs.
+
+   .. rust:fn:: azimuth(&self) -> krpc::Result<f32>
+              set_azimuth(&self, value: f32) -> krpc::Result<()>
+
+      The angle of the camera around the focused object, in degrees. Throws an exception
+      in any mode other than orbit and map.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: elevation(&self) -> krpc::Result<f32>
+              set_elevation(&self, value: f32) -> krpc::Result<()>
+
+      The angle of the camera above the plane it orbits in, in degrees, between -90 and
+      90. Throws an exception in any mode other than orbit and map.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: distance(&self) -> krpc::Result<f32>
+              set_distance(&self, value: f32) -> krpc::Result<()>
+
+      The distance from the camera to the focused object, in meters. Throws an exception
+      in any mode other than orbit and map.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         The camera moves smoothly to a new distance, and stays at least the focused object's
+         radius from it in map mode, and half its radius in orbit mode.
+
+   .. rust:fn:: field_of_view(&self) -> krpc::Result<f32>
+              set_field_of_view(&self, value: f32) -> krpc::Result<()>
+
+      The camera's vertical field of view, in degrees, between 15 and 120.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: focused_vehicle(&self) -> krpc::Result<Option<Vehicle>>
+              set_focused_vehicle(&self, value: Option<&Vehicle>) -> krpc::Result<()>
+
+      Returns the vehicle the camera is focused on, or ``None`` if it is focused on
+      something else, and sets the focus to a vehicle.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         Setting the focus leaves the active vehicle as it is.
+
+   .. rust:fn:: focused_body(&self) -> krpc::Result<Option<Body>>
+              set_focused_body(&self, value: Option<&Body>) -> krpc::Result<()>
+
+      Returns the body the camera is focused on, or ``None`` if it is focused on
+      something else, and sets the focus to a body.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: focused_kitten(&self) -> krpc::Result<Option<Kitten>>
+              set_focused_kitten(&self, value: Option<&Kitten>) -> krpc::Result<()>
+
+      Returns the kitten on EVA the camera is focused on, or ``None`` if it is focused
+      on something else, and sets the focus to a kitten on EVA.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         Throws an exception if the kitten is not on EVA.
+
+
+
+.. rust:enum:: CameraMode
+
+   The mode of the camera. See :rust:fn:`~krpc_ksa::ksa::Camera::mode`.
+
+
+   .. rust:variant:: Orbit
+
+      Orbits the focused object.
+
+
+   .. rust:variant:: Free
+
+      Flies freely.
+
+
+   .. rust:variant:: Map
+
+      The map view.
+
+
+   .. rust:variant:: Iva
+
+      Inside the vehicle, from a crew seat.
+
+
+   .. rust:variant:: Fixed
+
+      Fixed to a part of the vehicle, such as a docking port.

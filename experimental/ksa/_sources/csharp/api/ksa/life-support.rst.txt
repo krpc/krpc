@@ -21,74 +21,74 @@ Life Support
 
       The number of kittens the supplies are shared between.
 
-      :Game Scenes: All
+   
 
    .. property:: float AirMass { get; }
 
       The mass of oxygen in the crew's tanks, in kilograms.
 
-      :Game Scenes: All
+   
 
    .. property:: float WaterMass { get; }
 
       The mass of water in the crew's tanks, in kilograms.
 
-      :Game Scenes: All
+   
 
    .. property:: int Meals { get; }
 
       The number of meals.
 
-      :Game Scenes: All
+   
 
    .. property:: float AirTime { get; }
 
       The time the air lasts, in seconds. Infinite with no crew, or in breathable air.
 
-      :Game Scenes: All
+   
 
    .. property:: float ScrubberTime { get; }
 
       The time the carbon dioxide scrubbers last, in seconds. Infinite with no crew.
 
-      :Game Scenes: All
+   
 
    .. property:: float WaterTime { get; }
 
       The time the water lasts, in seconds. Infinite with no crew.
 
-      :Game Scenes: All
+   
 
    .. property:: float FoodTime { get; }
 
       The time the food lasts, in seconds. Infinite with no crew.
 
-      :Game Scenes: All
+   
 
    .. property:: float Time { get; }
 
       The time until the first supply runs out, in seconds. A suit counts its air and
       scrubber only. Infinite with no crew.
 
-      :Game Scenes: All
+   
 
    .. property:: LifeSupportSupply LimitingSupply { get; }
 
       The supply that runs out first. Air when every time is infinite, as with no crew.
 
-      :Game Scenes: All
+   
 
    .. property:: LifeSupportLevel Level { get; }
 
       How long the supplies last, as the game's life support gauge shows it.
 
-      :Game Scenes: All
+   
 
    .. property:: float TimeToNextLevel { get; }
 
       The time until :prop:`LifeSupport.Level` next changes, in seconds. Infinite with no crew.
 
-      :Game Scenes: All
+   
 
 
 
@@ -158,37 +158,37 @@ Life Support
 
       The vehicle the zone is in.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<Part> Parts { get; }
 
       The parts in the zone.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<Habitat> Habitats { get; }
 
       The habitats in the zone.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<Seat> Seats { get; }
 
       The crew seats in the zone.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<Kitten> Crew { get; }
 
       The kittens in the zone's seats.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<HabitatZone> LinkedZones { get; }
 
       The zones that join this one when closed docking port hatches between them open.
 
-      :Game Scenes: All
+   
 
    .. function:: System.Collections.Generic.IList<DockingPort> HatchesTo(HabitatZone zone)
 
@@ -199,8 +199,7 @@ Life Support
 
        * **zone** -- A zone in :prop:`HabitatZone.LinkedZones`.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -210,19 +209,19 @@ Life Support
 
       The volume the crew can live in, in cubic meters.
 
-      :Game Scenes: All
+   
 
    .. property:: float StorageVolume { get; }
 
       The volume for stored supplies, in cubic meters.
 
-      :Game Scenes: All
+   
 
    .. property:: LifeSupport LifeSupport { get; }
 
       How long the zone's supplies last its crew.
 
-      :Game Scenes: All
+   
 
    .. property:: MissionSupplies MissionSupplies { get; }
 
@@ -230,7 +229,7 @@ Life Support
       without a feasible mission with time left, or while
       :prop:`KSA.LifeSupportEnabled <KSA.KSA.LifeSupportEnabled>` is false.
 
-      :Game Scenes: All
+   
 
    .. function:: int PlannedKittens(MissionLeg leg)
 
@@ -241,13 +240,13 @@ Life Support
 
        * **leg** -- The leg.
 
-      :Game Scenes: All
+   
 
 
 
 .. class:: Mission
 
-   The mission planned for a vehicle in the editor's life support window. Obtained from
+   The mission planned for a vehicle in the game's mission planner. Obtained from
    :prop:`Vehicle.Mission`.
 
    .. note::
@@ -255,63 +254,76 @@ Life Support
       The game times the legs of the mission from the plan, and checks the supplies of each
       habitat zone against them. See :prop:`HabitatZone.MissionSupplies`.
 
-   .. property:: MissionDestination Destination { get; }
+   .. property:: MissionDestination Destination { get; set; }
 
       Where the mission goes.
 
-      :Game Scenes: All
+   
 
-   .. property:: Body Body { get; }
+      .. note::
+
+         The destination, :prop:`Mission.Arrival` and :prop:`Mission.Trip` are the inputs of the
+         game's quick plan, which writes the mission's steps. Setting one of them rewrites the
+         steps, and clears :prop:`Mission.Custom` and :prop:`Mission.Edited`. A plan whose steps
+         were edited can differ from them.
+
+   .. property:: Body Body { get; set; }
 
       The body the mission goes to, or ``null`` if it has no destination. For a low
-      orbit, this is the home body.
+      orbit, this is the body the mission starts from.
 
-      :Game Scenes: All
+   
 
-   .. property:: MissionArrival Arrival { get; }
+      .. note::
+
+         Setting a body sets :prop:`Mission.Destination` to the body, and rewrites the steps.
+
+   .. property:: MissionArrival Arrival { get; set; }
 
       What the mission does at its destination.
 
-      :Game Scenes: All
+   
 
-   .. property:: MissionTrip Trip { get; }
+   .. property:: MissionTrip Trip { get; set; }
 
       Whether the mission comes back.
 
-      :Game Scenes: All
+   
 
-   .. property:: float Stay { get; }
+   .. property:: float Stay { get; set; }
 
-      The time planned at the destination, in seconds.
+      The time planned at each destination, in seconds.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
          The game rounds a stay before a return up to the next transfer window home. See
-         :prop:`Mission.StayTime`.
+         :prop:`Mission.StayTime`. A stay step can set its own length.
 
-   .. property:: bool Custom { get; }
+   .. property:: bool Custom { get; set; }
 
       Whether the mission has a length set by the player, in place of legs timed from
       its destination. See :prop:`Mission.CustomLength`.
 
-      :Game Scenes: All
+   
 
-   .. property:: float CustomLength { get; }
+      .. note::
+
+         Setting it rewrites the steps. A mission made custom keeps its planned length.
+
+   .. property:: float CustomLength { get; set; }
 
       The length of a mission with :prop:`Mission.Custom` set, in seconds.
 
-      :Game Scenes: All
+   
 
    .. property:: bool Feasible { get; }
 
       Whether the game can time the legs of the mission. A mission with no destination,
       or a flyby with no way back, cannot be timed.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -321,58 +333,284 @@ Life Support
 
       The planned time of the way out, in seconds.
 
-      :Game Scenes: All
+   
 
    .. property:: float StayTime { get; }
 
       The planned time at the destination, in seconds.
 
-      :Game Scenes: All
+   
 
    .. property:: float BackTime { get; }
 
       The planned time of the way back, in seconds. Zero for a one way trip.
 
-      :Game Scenes: All
+   
 
    .. property:: float ReturnWait { get; }
 
       The time from arriving at the destination until the next transfer window home, in
       seconds. Zero when there is no wait.
 
-      :Game Scenes: All
+   
 
    .. property:: float TotalTime { get; }
 
       The planned length of the mission, in seconds.
 
-      :Game Scenes: All
+   
 
    .. property:: float TimeLeft { get; }
 
-      The time left in the mission as planned, counted from the vehicle's launch, in
-      seconds.
+      The time left in the mission, in seconds.
 
-      :Game Scenes: All
+   
+
+      .. note::
+
+         Each leg is timed as planned, counted from the start of the plan, until the vehicle
+         arrives, leaves or returns home. The real times are used from then on. A plan starts
+         at the vehicle's launch, or where the player last planned it from in flight.
 
    .. property:: double ArrivalUT { get; }
 
       The universal time the vehicle arrived at the destination body, in seconds. Not a
       number until it has.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
-         The game records the arrival for a mission to another body.
+         The game records the arrival for a mission to another body: on entering its sphere
+         of influence for a flyby, on capture into orbit for an orbit, and on touchdown for a
+         landing.
 
    .. property:: double DepartureUT { get; }
 
       The universal time the vehicle left the destination body, in seconds. Not a number
       until it has.
 
-      :Game Scenes: All
+   
+
+   .. property:: double ReturnUT { get; }
+
+      The universal time the vehicle landed or splashed down at the end of its trip home,
+      in seconds. Not a number until it has.
+
+   
+
+      .. note::
+
+         The game records the return for a return trip to another body. The trip home ends at
+         the body the mission returns to, by default the body it launched from.
+
+   .. property:: System.Collections.Generic.IList<MissionStep> Steps { get; }
+
+      The steps of the mission.
+
+   
+
+   .. property:: MissionStep CurrentStep { get; }
+
+      The first step the vehicle has not done, or ``null`` if it has done them all.
+
+   
+
+   .. property:: bool Edited { get; }
+
+      Whether the steps were edited since the quick plan wrote them.
+
+   
+
+   .. function:: MissionStep AddDestination(Body body, MissionArrival arrival, MissionStep after = null)
+
+      Add a visit to a body: a transfer to it and the steps of the arrival.
+
+      :parameters:
+
+       * **body** -- The body.
+       * **arrival** -- What the visit does at the body.
+       * **after** -- The step to add the visit after, or ``null`` for before the trip home.
+
+      :returns: The last step of the visit.
+   
+
+   .. function:: MissionStep AddStep(MissionStepKind kind, MissionStep after = null)
+
+      Add a step at the body the plan is at.
+
+      :parameters:
+
+       * **kind** -- The kind of step.
+       * **after** -- The step to add it after, or ``null`` for the end of the plan.
+
+      :returns: The new step.
+   
+
+      .. note::
+
+         Throws an exception if the plan cannot take the kind of step at that place, such as
+         a landing during a flyby. Use :meth:`Mission.AddDestination` for a transfer to a body.
+
+   .. property:: Body ReturnTo { get; set; }
+
+      The body the mission returns to, by default the body it launched from.
+
+   
+
+      .. note::
+
+         Setting it rewrites the trip home. Throws an exception if the body is not in the
+         current star system.
+
+   .. property:: double StartUT { get; }
+
+      The universal time the plan starts, in seconds. This is the vehicle's launch, or the
+      time of :meth:`Mission.PlanFromHere`.
+
+   
+
+   .. property:: bool PlannedFromHere { get; }
+
+      Whether the plan starts from where the vehicle was at :prop:`Mission.StartUT`, rather
+      than from its launch.
+
+   
+
+   .. function:: void PlanFromHere()
+
+      Start the plan from where the vehicle is now, and rewrite its steps from the quick
+      plan.
+
+
+   
+
+      .. note::
+
+         Clears :prop:`Mission.ArrivalUT`, :prop:`Mission.DepartureUT` and :prop:`Mission.ReturnUT`.
+         Throws an exception if the vehicle is leaving its body, or is in a suborbital flight.
+
+   .. function:: void PlanFromLaunch()
+
+      Start the plan from the vehicle's launch, and rewrite its steps from the quick plan.
+
+
+   
+
+   .. property:: bool CorrectAutomatically { get; set; }
+
+      Whether the game corrects the planned burns of the mission as the vehicle flies.
+
+   
+
+   .. property:: float DeltaV { get; }
+
+      The delta-V the mission needs, with the margin, in :math:`\mathrm{m/s}`.
+
+   
+
+      .. note::
+
+         Each step is worked out as the game's mission planner does, with the thrust and
+         exhaust speed of the stages in air for launches and landings. Steps done, and steps
+         with planned burns, count as the planner counts them in flight.
+
+   .. property:: float DeltaVCarried { get; }
+
+      The delta-V the vehicle's stages carry for the mission, in :math:`\mathrm{m/s}`.
+
+   
+
+   .. property:: float DeltaVShort { get; }
+
+      The delta-V the mission needs beyond what the stages carry, in :math:`\mathrm{m/s}`.
+      Zero when the stages carry enough.
+
+   
+
+   .. property:: float DeltaVMargin { get; }
+
+      The margin added to the delta-V of each step, as a fraction, e.g. 0.1 for ten
+      percent. The game's settings set it.
+
+   
+
+   .. property:: System.Collections.Generic.IDictionary<int,float> StageDeltaV { get; }
+
+      The delta-V each stage delivers on the mission, in :math:`\mathrm{m/s}`, keyed by the
+      stage's sequence number.
+
+   
+
+      .. note::
+
+         A stage that fires in air delivers less than in vacuum. See
+         :prop:`Mission.StageVacuumDeltaV` and :prop:`Part.Sequence`.
+
+   .. property:: System.Collections.Generic.IDictionary<int,float> StageVacuumDeltaV { get; }
+
+      The delta-V of each stage in vacuum, in :math:`\mathrm{m/s}`, keyed by the stage's
+      sequence number.
+
+   
+
+   .. function:: MissionBurnPlanStatus PlanBurns()
+
+      Plan the burns of the steps ahead, as the game's mission planner does. Completes
+      once the planner has finished, and returns how far it got.
+
+
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         The planner stops at the next landing or aerobrake. The burns it plans are held as a
+         preview, until :meth:`Mission.CreateBurns` adds them to the vehicle. The game holds one
+         preview for every vehicle, so planning discards the preview of another vehicle, and
+         the mission planner window shares it. Throws an exception if the vehicle is on the
+         ground, has not done its launch step, or has no steps ahead.
+
+   .. property:: int PlannedBurnCount { get; }
+
+      The number of burns in the preview of :meth:`Mission.PlanBurns`.
+
+   
+
+      .. note::
+
+         Zero while the burns are being planned, and when the vehicle has no preview.
+
+   .. function:: void CreateBurns()
+
+      Add the burns of the preview of :meth:`Mission.PlanBurns` to the vehicle, in place of
+      the burns created for the mission before. Completes once the vehicle has them.
+
+
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         Throws an exception if the vehicle has no preview with burns, or if the vehicle's
+         path has changed or a burn time has passed since the burns were planned. See
+         :prop:`Burn.MissionStep`.
+
+   .. function:: void DiscardBurns()
+
+      Discard the preview of :meth:`Mission.PlanBurns`, and stop the planner if it is running.
+
+
+   
+
+   .. function:: void RemoveBurns()
+
+      Remove the vehicle's burns created for the mission, and stop the game correcting
+      them. Completes once the vehicle no longer has them.
+
+
+   
+      :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -388,7 +626,7 @@ Life Support
 
    .. enumerator:: LowOrbit
 
-      A low orbit around the home body.
+      A low orbit around the body the mission starts from.
 
 
    .. enumerator:: Body
@@ -434,6 +672,329 @@ Life Support
 
 
 
+.. class:: MissionStep
+
+   A step of a mission, such as a transfer, a capture or a stay. Obtained from
+   :prop:`Mission.Steps`.
+
+   .. note::
+
+      A step is identified by its place in the plan. Adding or removing a step before it
+      moves it to another step.
+
+   .. property:: int Index { get; }
+
+      The place of the step in the plan, counting from zero.
+
+   
+
+   .. property:: MissionStepKind Kind { get; }
+
+      The kind of step.
+
+   
+
+   .. property:: Body Body { get; }
+
+      The body of the step, or ``null`` if the body is not in the current star system.
+
+   
+
+   .. property:: float StayLength { get; set; }
+
+      The length of a stay step, in seconds. Throws an exception if the step is not a stay.
+
+   
+
+      .. note::
+
+         A stay is :prop:`Mission.Stay` long until a length is set. See
+         :meth:`MissionStep.ResetStayLength`.
+
+   .. function:: void ResetStayLength()
+
+      Set the length of a stay step back to :prop:`Mission.Stay`.
+
+
+   
+
+   .. property:: double ArrivalAltitude { get; set; }
+
+      The altitude the step arrives at, in meters above the body's mean radius. For an
+      aerobrake, the altitude the vehicle dips to.
+
+   
+
+      .. note::
+
+         Until set, the game picks a low orbit, or for an aerobrake a depth into the
+         atmosphere. See :meth:`MissionStep.ResetArrivalAltitude`.
+
+   .. function:: void ResetArrivalAltitude()
+
+      Set the arrival altitude of the step back to the game's choice.
+
+
+   
+
+   .. property:: bool Aerobrake { get; set; }
+
+      Whether the step slows the vehicle in the body's atmosphere.
+
+   
+
+      .. note::
+
+         Setting it throws an exception if the body has no atmosphere, or the step is a
+         flyby.
+
+   .. property:: float Time { get; }
+
+      The planned time of the step, in seconds.
+
+   
+
+   .. property:: float Wait { get; }
+
+      The time the step waits for a transfer window home, in seconds.
+
+   
+
+   .. property:: MissionLeg Leg { get; }
+
+      The leg of the mission the step is in.
+
+   
+
+   .. property:: bool Done { get; }
+
+      Whether the vehicle has done the step.
+
+   
+
+   .. property:: double DoneUT { get; }
+
+      The universal time the vehicle did the step, in seconds. Not a number until it has.
+
+   
+
+   .. property:: float DeltaV { get; set; }
+
+      The delta-V the step needs, in :math:`\mathrm{m/s}`. Not a number if a body of the
+      plan, up to this step, is not in the current star system.
+
+   
+
+      .. note::
+
+         Setting it fixes the step's delta-V in place of the game's figure. See
+         :meth:`MissionStep.ResetDeltaV`. Throws an exception if the value is negative.
+
+   .. function:: void ResetDeltaV()
+
+      Set the delta-V of the step back to the game's figure.
+
+
+   
+
+   .. property:: MissionDeltaVStatus DeltaVStatus { get; }
+
+      How the delta-V of the step was found.
+
+   
+
+   .. property:: float DeltaVWithMargin { get; }
+
+      The delta-V of the step with the margin, in :math:`\mathrm{m/s}`. See
+      :prop:`Mission.DeltaVMargin`.
+
+   
+
+   .. property:: float DeltaVShort { get; }
+
+      The delta-V of the step beyond what the stages have left, in :math:`\mathrm{m/s}`.
+
+   
+
+   .. property:: float TWR { get; }
+
+      The thrust to weight ratio of the stage that flies a launch or a powered landing.
+      Zero if the vehicle has no engines for it, and not a number for other steps.
+
+   
+
+   .. function:: void Remove()
+
+      Remove the step from the plan. Removing a transfer removes the steps of its visit.
+
+
+   
+
+
+
+.. enum:: MissionStepKind
+
+   The kind of a step of a mission. See :prop:`MissionStep.Kind`.
+
+
+   .. enumerator:: Launch
+
+      Launch into low orbit.
+
+
+   .. enumerator:: Transfer
+
+      Transfer to another body.
+
+
+   .. enumerator:: Capture
+
+      Capture into orbit on arrival.
+
+
+   .. enumerator:: Land
+
+      Land on the body.
+
+
+   .. enumerator:: Stay
+
+      Stay at the body.
+
+
+   .. enumerator:: Flyby
+
+      Fly past the body.
+
+
+   .. enumerator:: Custom
+
+      A mission with a length set by the player. See :prop:`Mission.Custom`.
+
+
+
+.. enum:: MissionDeltaVStatus
+
+   How the delta-V of a mission step was found. See :prop:`MissionStep.DeltaVStatus`.
+
+
+   .. enumerator:: Worked
+
+      Worked out from the orbits of the step.
+
+
+   .. enumerator:: Typed
+
+      Set for the step. See :prop:`MissionStep.DeltaV`.
+
+
+   .. enumerator:: NoBurn
+
+      The step needs no burn.
+
+
+   .. enumerator:: Aerobraked
+
+      The step slows in the atmosphere.
+
+
+   .. enumerator:: NoEngines
+
+      The vehicle has no engines to fly the step.
+
+
+   .. enumerator:: Interstellar
+
+      The step goes to another star system.
+
+
+   .. enumerator:: UnknownBody
+
+      The body of the step is not in the current star system.
+
+
+   .. enumerator:: Done
+
+      The vehicle has done the step.
+
+
+   .. enumerator:: FromBurns
+
+      The sum of the burns planned for the step.
+
+
+   .. enumerator:: UnderWay
+
+      The vehicle is flying the step.
+
+
+
+.. enum:: MissionBurnPlanStatus
+
+   The outcome of planning the burns of a mission. See :meth:`Mission.PlanBurns`.
+
+
+   .. enumerator:: Complete
+
+      Burns are planned for every step.
+
+
+   .. enumerator:: StoppedAtLand
+
+      Planning stopped at a landing, which the planner leaves to the pilot.
+
+
+   .. enumerator:: LandingMissesDestination
+
+      The path lands short of the destination.
+
+
+   .. enumerator:: StoppedAtAerobrake
+
+      Planning stopped at an aerobrake, which changes the orbit in a way the planner cannot predict.
+
+
+   .. enumerator:: StepNotPlannable
+
+      A step cannot be planned.
+
+
+   .. enumerator:: NoUsableTransfer
+
+      No transfer to the next body was found.
+
+
+   .. enumerator:: CorrectionFailed
+
+      A correction burn could not be planned.
+
+
+   .. enumerator:: MissesTarget
+
+      The path misses the target body.
+
+
+   .. enumerator:: NoPathOnward
+
+      No path leads on from a step.
+
+
+   .. enumerator:: Canceled
+
+      The planning was canceled.
+
+
+   .. enumerator:: Failed
+
+      The planner failed.
+
+
+   .. enumerator:: UnderWayMisses
+
+      The step under way misses its target.
+
+
+
 .. enum:: MissionLeg
 
    A leg of a mission. See :meth:`HabitatZone.PlannedKittens`.
@@ -462,27 +1023,27 @@ Life Support
 
    .. note::
 
-      The check takes the legs left in the mission as planned, counted from the vehicle's
-      launch, and the kittens planned for each leg. The times are from now.
+      The check takes the legs left in the mission, as :prop:`Mission.TimeLeft` counts
+      them, and the kittens planned for each leg. The times are from now.
 
    .. property:: MissionSupplyVerdict Verdict { get; }
 
       Whether the supplies last the mission.
 
-      :Game Scenes: All
+   
 
    .. property:: float ShortBy { get; }
 
       The time by which the first supply to run out falls short of the end of the
       mission, in seconds. Zero when the supplies last.
 
-      :Game Scenes: All
+   
 
    .. property:: LifeSupportSupply FirstSupply { get; }
 
       The supply that runs out first.
 
-      :Game Scenes: All
+   
 
    .. function:: float TimeLeft(LifeSupportSupply supply)
 
@@ -493,8 +1054,7 @@ Life Support
 
        * **supply** -- The supply.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -504,7 +1064,7 @@ Life Support
 
       The time until the zone has no crew left in the mission, in seconds.
 
-      :Game Scenes: All
+   
 
 
 
@@ -538,49 +1098,49 @@ Life Support
 
       The part the habitat is in.
 
-      :Game Scenes: All
+   
 
    .. property:: HabitatZone Zone { get; }
 
       The habitat zone the habitat is in.
 
-      :Game Scenes: All
+   
 
    .. property:: float HabitableVolume { get; }
 
       The volume the crew can live in, in cubic meters.
 
-      :Game Scenes: All
+   
 
    .. property:: float StorageVolume { get; }
 
       The volume for stored supplies, in cubic meters.
 
-      :Game Scenes: All
+   
 
    .. property:: int Meals { get; }
 
       The number of meals in the habitat.
 
-      :Game Scenes: All
+   
 
    .. property:: int Canisters { get; }
 
       The number of carbon dioxide scrubber canisters in the habitat.
 
-      :Game Scenes: All
+   
 
    .. property:: int MealCapacity { get; }
 
       The number of meals the habitat holds when full.
 
-      :Game Scenes: All
+   
 
    .. property:: int CanisterCapacity { get; }
 
       The number of carbon dioxide scrubber canisters the habitat holds when full.
 
-      :Game Scenes: All
+   
 
    .. function:: void Transfer(Habitat to, int meals = 0, int canisters = 0)
 
@@ -593,8 +1153,8 @@ Life Support
        * **meals** -- The number of meals to move.
        * **canisters** -- The number of canisters to move.
 
-      :Game Scenes: All
-
+   
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 

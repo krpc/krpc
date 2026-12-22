@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Getting Started &#8212; kRPC v0.3.0 documentation</title>
+    <title>Getting Started &#8212; kRPC v0.4.0 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=e259d695"></script>
+    <script src="_static/documentation_options.js?v=6c02275b"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
@@ -55,7 +55,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.3.0" />
+  <meta name="docsearch:version" content="0.4.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -449,7 +449,8 @@ manager. Borea installs StarMap and the mod, and launches the game through StarM
 <li><p>Install <a class="reference external" href="https://github.com/StarMapLoader/StarMap/releases">StarMap</a>
 0.5.4.</p></li>
 <li><p>Copy the <code class="docutils literal notranslate"><span class="pre">kRPC</span></code> folder from the release archive into the KSA mods folder,
-<code class="docutils literal notranslate"><span class="pre">&lt;Documents&gt;/My</span> <span class="pre">Games/Kitten</span> <span class="pre">Space</span> <span class="pre">Agency/mods</span></code>.</p></li>
+<code class="docutils literal notranslate"><span class="pre">&lt;Documents&gt;/My</span> <span class="pre">Games/Kitten</span> <span class="pre">Space</span> <span class="pre">Agency/mods</span></code>. Delete any existing
+<code class="docutils literal notranslate"><span class="pre">kRPC</span></code> folder there first.</p></li>
 <li><p>Enable the mod in <code class="docutils literal notranslate"><span class="pre">&lt;Documents&gt;/My</span> <span class="pre">Games/Kitten</span> <span class="pre">Space</span> <span class="pre">Agency/manifest.toml</span></code>:</p>
 <div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[[mods]]</span>
 <span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"kRPC"</span>
@@ -459,32 +460,43 @@ manager. Borea installs StarMap and the mod, and launches the game through StarM
 </li>
 <li><p>Launch the game through StarMap.</p></li>
 </ol>
-<p>The servers start once the game has loaded its mods. They listen on <code class="docutils literal notranslate"><span class="pre">127.0.0.1</span></code>, with TCP/IP on
-port 50000 and WebSockets on port 50001, and accept every connection.</p>
+<p>The servers start once the game loads a system. They listen on <code class="docutils literal notranslate"><span class="pre">127.0.0.1</span></code>, with TCP/IP on
+port 50000, WebSockets on port 50001 and HTTP on port 50002, and accept every connection.</p>
 </section>
-<section id="game-versions">
-<h3>Game Versions<a class="headerlink" href="#game-versions" title="Link to this heading">#</a></h3>
-<p>kRPC for KSA 0.3.0 is built for KSA 2026.11.16.5901, and may run on other versions. On another
-version, a pop-up warns you, and lists the RPCs that use game code missing from it, or that rely
-on a patch to the game that failed. An RPC that uses missing code throws an exception when
-called, and one that relies on a failed patch may not take effect. Other RPCs may still behave
-differently, as the check finds only missing code. <strong>Don’t show again for this version</strong> hides
-the pop-up until the game updates.</p>
+<section id="problems">
+<h3>Problems<a class="headerlink" href="#problems" title="Link to this heading">#</a></h3>
+<p>kRPC for KSA 0.4.0 is built and tested for KSA 2026.12.7.6067, and may run on other versions.
+On another version, the kRPC Problems window opens as the game starts. It lists the RPCs that use
+game code missing from the running game, or that rely on a patch to the game that failed, and
+any service that failed to load. It also lists other game code that the mod cannot use, such as a
+patch that failed, with what the mod loses without it. An RPC that uses missing code throws an exception when called,
+and one that relies on a failed patch may not take effect. Other RPCs may still behave
+differently, as the check finds only missing code.</p>
+<p><strong>Hide</strong> hides the window until the problems change, such as when the game updates.
+<strong>Problems</strong> in the server window opens it again.</p>
 </section>
 <section id="configuration">
 <h3>Configuration<a class="headerlink" href="#configuration" title="Link to this heading">#</a></h3>
-<p><strong>Mods &gt; kRPC</strong> in the game’s menu bar opens the server window. The server window shows each
-server’s address and connected clients, and edits its protocol, address and ports. For a
-WebSockets or HTTP server, <strong>Origins</strong> lists the other sites whose web pages may connect, as the
-<a class="reference external" href="https://krpc.github.io/krpc/0.8.0/communication-protocols/websockets.html#web-pages">WebSockets protocol page</a>
-and the <a class="reference internal" href="http.html#ksa-http-origins"><span class="std std-ref">HTTP page</span></a> describe. <strong>Advanced settings</strong> at the bottom of the window holds the connection and rate
-control settings, and shows the server info window. The kRPC documentation describes the
-<a class="reference external" href="https://krpc.github.io/krpc/0.8.0/user-guide/server-performance.html#settings">rate control settings</a> in
+<p><strong>Mods &gt; kRPC</strong> in the game’s menu bar opens the server window, which also opens the first time
+the game runs with kRPC. The server window shows each server’s address and connected clients,
+and edits its protocol, address and ports. Drag a server’s header to move it up or down the list.
+For a WebSockets or HTTP server, <strong>Origins</strong> lists the other sites whose web pages may connect, as
+the <a class="reference external" href="https://krpc.github.io/krpc/0.9.0/communication-protocols/websockets.html#web-pages">WebSockets protocol page</a>
+and the <a class="reference internal" href="http.html#ksa-http-origins"><span class="std std-ref">HTTP page</span></a> describe. <strong>Settings</strong> opens the window of connection
+and rate control settings, and <strong>Info</strong> opens the server info window. The kRPC documentation
+describes the <a class="reference external" href="https://krpc.github.io/krpc/0.9.0/user-guide/server-performance.html#settings">rate control settings</a> in
 more detail.</p>
+<p>Right-click a kRPC window for its view menu. <strong>Detached</strong> moves the window out of the game’s
+window, such as onto another screen.</p>
 <p>Set the address to <strong>Any</strong> to accept connections from other machines.</p>
+<p>The servers run while the game has a system loaded, and start once it loads one, unless
+<strong>Auto-start servers</strong> in <strong>Settings</strong> is off. Loading a save starts them again.</p>
 <p>The window saves its settings to <code class="docutils literal notranslate"><span class="pre">&lt;Documents&gt;/My</span> <span class="pre">Games/Kitten</span> <span class="pre">Space</span> <span class="pre">Agency/kRPC/settings.toml</span></code>,
 beside the game’s own settings. They apply to every save, and are kept when you update the mod.
 Delete the file to restore the default settings.</p>
+<p>When the file cannot be read, such as while a file sync client holds it open, the server window
+opens in place of starting the servers. <strong>Retry</strong> reads the file again, and <strong>Use defaults</strong>
+copies it to <code class="docutils literal notranslate"><span class="pre">settings.toml.bak</span></code>, when it can, and replaces it with the default settings.</p>
 </section>
 </section>
 <section id="the-python-client">
@@ -492,7 +504,7 @@ Delete the file to restore the default settings.</p>
 <section id="id1">
 <h3>Installation<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
 <p>Install the kRPC Python client from PyPI:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="nv">krpc</span><span class="o">==</span><span class="m">0</span>.8.0
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="nv">krpc</span><span class="o">==</span><span class="m">0</span>.9.0
 </pre></div>
 </div>
 </section>
@@ -574,7 +586,7 @@ reference.</p></li>
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-server-mod">The Server Mod</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#installation">Installation</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#game-versions">Game Versions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problems">Problems</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration">Configuration</a></li>
 </ul>
 </li>

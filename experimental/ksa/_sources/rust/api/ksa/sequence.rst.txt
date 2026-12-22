@@ -1,0 +1,81 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc_ksa::ksa
+
+Sequence
+========
+
+
+.. rust:struct:: Sequence
+
+   A sequence of a vehicle, the group of parts activated together, and its predicted
+   performance. Obtained from :rust:fn:`~krpc_ksa::ksa::Vehicle::sequences`.
+
+   .. note::
+
+      The performance is the game's prediction at the current atmospheric pressure. It
+      assumes the sequences activate in order, each once the one before has burned its
+      propellant.
+
+   .. rust:fn:: number(&self) -> krpc::Result<i32>
+
+      The number of the sequence, as shown in the game.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: activated(&self) -> krpc::Result<bool>
+
+      Whether the sequence has been activated.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: delta_v(&self) -> krpc::Result<f32>
+
+      The change in velocity the sequence provides, in meters per second.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: thrust(&self) -> krpc::Result<f32>
+
+      The thrust of the sequence's engines at full throttle, in Newtons.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: specific_impulse(&self) -> krpc::Result<f32>
+
+      The combined specific impulse of the sequence's engines, in seconds.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: burn_time(&self) -> krpc::Result<f32>
+
+      The time the sequence's engines take to burn its propellant at full throttle,
+      in seconds.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: start_mass(&self) -> krpc::Result<f32>
+
+      The mass of the vehicle when the sequence starts to burn, in kilograms.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: end_mass(&self) -> krpc::Result<f32>
+
+      The mass of the vehicle once the sequence has burned its propellant, in kilograms.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: propellant_mass(&self) -> krpc::Result<f32>
+
+      The mass of propellant the sequence burns, in kilograms.
+
+      :Property: Read-only, cannot be set

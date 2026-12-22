@@ -1,0 +1,228 @@
+.. default-domain:: lua
+.. highlight:: lua
+.. currentmodule:: KSA
+
+Comms
+=====
+
+
+.. class:: Comms
+
+   A vehicle's signal to a ground station, through the game's comms network. Obtained from
+   :attr:`KSA.Vehicle.comms`.
+
+   .. note::
+
+      The game finds the signal of each vehicle once per simulation step, while
+      :attr:`KSA.signal_required` is true. A client controls a vehicle whatever its signal, until it disconnects.
+
+   .. attribute:: can_communicate: boolean
+
+      Whether the vehicle has a signal to a ground station. True while
+      :attr:`KSA.signal_required` is false.
+
+      :Attribute: Read-only, cannot be set
+
+   .. attribute:: signal_status: KSA.SignalStatus
+
+      Whether the vehicle has a signal, or why not.
+
+      :Attribute: Read-only, cannot be set
+
+   .. attribute:: ground_station: string | nil
+
+      The name of the ground station the signal reaches, or ``nil`` if it has none.
+
+      :Attribute: Read-only, cannot be set
+
+   .. attribute:: relay: KSA.Vehicle | nil
+
+      The vehicle the signal passes through first, or ``nil`` if it goes straight to a
+      ground station.
+
+      :Attribute: Read-only, cannot be set
+
+      .. note::
+
+         For a vehicle without signal, this is the relay its signal came closest to reaching.
+
+   .. attribute:: occluder: KSA.Body | nil
+
+      The body that blocks the signal, or ``nil`` if none does.
+
+      :Attribute: Read-only, cannot be set
+
+   .. attribute:: hops: number
+
+      The number of links from the vehicle to the ground station. Zero without a signal.
+
+      :Attribute: Read-only, cannot be set
+
+   .. attribute:: range_to_ground: number
+
+      The distance at which the vehicle's best antenna reaches a ground station, in meters.
+      Zero if the vehicle has no antenna.
+
+      :Attribute: Read-only, cannot be set
+
+      .. note::
+
+         The range follows the comms rules, such as :attr:`KSA.comms_range_scale`.
+
+   .. attribute:: relaying_for: number
+
+      The number of vehicles whose signal passes through this vehicle.
+
+      :Attribute: Read-only, cannot be set
+
+   .. attribute:: path: List
+
+      The links from the vehicle to its ground station, in order. Empty without a signal.
+
+      :Attribute: Read-only, cannot be set
+
+
+
+.. class:: SignalStatus
+
+   Whether a vehicle has a signal to a ground station, or why not. See :attr:`KSA.Comms.signal_status`.
+
+
+   .. data:: not_tracked
+
+      The game does not track signals, as :attr:`KSA.signal_required` is false.
+
+
+   .. data:: no_antenna
+
+      The vehicle has no antenna.
+
+
+   .. data:: lost
+
+      The vehicle has no signal, for a reason the game has not worked out.
+
+
+   .. data:: out_of_range
+
+      Every ground station and relay is out of range.
+
+
+   .. data:: occluded
+
+      A body blocks the signal. See :attr:`KSA.Comms.occluder`.
+
+
+   .. data:: relay_unpowered
+
+      The relay the signal would pass through has no power.
+
+
+   .. data:: connected
+
+      The vehicle has a signal.
+
+
+
+.. class:: CommsLink
+
+   A link in the path of a vehicle's signal to its ground station. Obtained from
+   :attr:`KSA.Comms.path`.
+
+   .. note::
+
+      The link is the one in the path when it was read. Read the path again for the current
+      links.
+
+   .. attribute:: distance: number
+
+      The length of the link, in meters.
+
+      :Attribute: Read-only, cannot be set
+
+   .. attribute:: range: number
+
+      The longest the link can be, in meters.
+
+      :Attribute: Read-only, cannot be set
+
+   .. attribute:: vehicle: KSA.Vehicle | nil
+
+      The vehicle at the far end of the link, or ``nil`` if it ends at a ground station.
+
+      :Attribute: Read-only, cannot be set
+
+   .. attribute:: ground_station: string | nil
+
+      The name of the ground station at the far end of the link, or ``nil`` if it ends
+      at a vehicle.
+
+      :Attribute: Read-only, cannot be set
+
+
+
+.. class:: Antenna
+
+   An antenna, which links its vehicle to ground stations and other vehicles. Obtained from
+   :attr:`KSA.Part.antennas`.
+
+   .. note::
+
+      The range of a link is the square root of the range powers at its two ends. A vehicle
+      uses its antenna with the most range power.
+
+   .. attribute:: part: KSA.Part
+
+      The part the antenna is in.
+
+      :Attribute: Read-only, cannot be set
+
+   .. attribute:: range_power: number
+
+      The range power of the antenna, in meters.
+
+      :Attribute: Read-only, cannot be set
+
+   .. attribute:: range_to_ground: number
+
+      The distance at which the antenna reaches a ground station, in meters.
+
+      :Attribute: Read-only, cannot be set
+
+      .. note::
+
+         The range follows the comms rules, such as :attr:`KSA.comms_range_scale`, as the
+         editor's part info shows it.
+
+   .. attribute:: relay_power: number
+
+      The power the antenna draws while it relays the signal of other vehicles, in watts.
+
+      :Attribute: Read-only, cannot be set
+
+   .. attribute:: relaying: boolean
+
+      Whether the antenna relays the signal of other vehicles.
+
+      :Attribute: Read-only, cannot be set
+
+
+
+.. class:: SignalLossControl
+
+   What the player can still do with a probe that loses its signal. See :attr:`KSA.signal_loss_control`.
+
+
+   .. data:: no_control
+
+      Burns uploaded while the probe had a signal fly, and nothing else can be controlled.
+
+
+   .. data:: attitude_only
+
+      Attitude control only.
+
+
+   .. data:: full
+
+      Full control.

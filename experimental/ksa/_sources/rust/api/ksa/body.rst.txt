@@ -1,0 +1,396 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc_ksa::ksa
+
+Body
+====
+
+
+.. rust:struct:: Body
+
+   A planet, moon or star. See :rust:fn:`~krpc_ksa::ksa::Ksa::bodies`.
+
+   .. rust:fn:: name(&self) -> krpc::Result<String>
+
+      The name of the body.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: is_star(&self) -> krpc::Result<bool>
+
+      Whether the body is a star.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: mass(&self) -> krpc::Result<f64>
+
+      The mass of the body, in kilograms.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: gravitational_parameter(&self) -> krpc::Result<f64>
+
+      The standard gravitational parameter of the body, in cubic meters per second squared.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: radius(&self) -> krpc::Result<f64>
+
+      The radius of the body, in meters.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: atmosphere_radius(&self) -> krpc::Result<f64>
+
+      The radius of the top of the atmosphere, in meters. Zero for a body with no
+      atmosphere.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: has_atmosphere(&self) -> krpc::Result<bool>
+
+      Whether the body has an atmosphere.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: sea_level_pressure(&self) -> krpc::Result<f32>
+
+      The atmospheric pressure at the body's mean radius, in pascals. Zero for a body
+      with no atmosphere.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: sea_level_density(&self) -> krpc::Result<f32>
+
+      The density of the atmosphere at the body's mean radius, in kilograms per cubic
+      meter. Zero for a body with no atmosphere.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: scale_height(&self) -> krpc::Result<f32>
+
+      The height over which the atmospheric pressure falls by a factor of ``e`` at
+      sea level, in meters. Zero for a body with no atmosphere.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: pressure_at(&self, altitude: f64) -> krpc::Result<f32>
+
+      The atmospheric pressure at an altitude, in pascals. Zero for a body with no
+      atmosphere.
+
+      :param altitude: Altitude above the body's mean radius, in meters.
+   
+
+   .. rust:fn:: density_at(&self, altitude: f64) -> krpc::Result<f32>
+
+      The density of the atmosphere at an altitude, in kilograms per cubic meter. Zero
+      for a body with no atmosphere.
+
+      :param altitude: Altitude above the body's mean radius, in meters.
+   
+
+   .. rust:fn:: temperature_at(&self, altitude: f64) -> krpc::Result<f32>
+
+      The temperature of the atmosphere at an altitude, in kelvin. Zero for a body with
+      no atmosphere, or above the atmosphere.
+
+      :param altitude: Altitude above the body's mean radius, in meters.
+   
+
+   .. rust:fn:: speed_of_sound_at(&self, altitude: f64) -> krpc::Result<f32>
+
+      The speed of sound in the atmosphere at an altitude, in meters per second. Zero for
+      a body with no atmosphere, or above the atmosphere.
+
+      :param altitude: Altitude above the body's mean radius, in meters.
+   
+
+   .. rust:fn:: atmosphere_oxygen_fraction(&self) -> krpc::Result<f32>
+
+      The fraction of the atmosphere that is oxygen, by volume. Zero for a body with no
+      atmosphere.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: atmosphere_molar_mass(&self) -> krpc::Result<f32>
+
+      The mean molar mass of the atmosphere, in kilograms per mole. Zero for a body with
+      no atmosphere.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: has_ocean(&self) -> krpc::Result<bool>
+
+      Whether the body has an ocean.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: ocean_density(&self) -> krpc::Result<f32>
+
+      The density of the ocean, in kilograms per cubic meter. Zero for a body with no
+      ocean.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: geomagnetic_storm_level(&self) -> krpc::Result<i32>
+
+      The level of the geomagnetic storm at the body, from 0 for none to 5 for the most
+      severe. The G level of the game's space weather window. Zero for a body with no
+      magnetosphere.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: dst_index(&self) -> krpc::Result<f32>
+
+      The disturbance storm time index of the body, in teslas. It falls below zero in a
+      geomagnetic storm. Zero for a body with no magnetosphere.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: solar_activity(&self) -> krpc::Result<f32>
+
+      The activity of a star, from 0 at the minimum of its cycle to 1 at the maximum.
+      Zero for a body that is not a star.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: solar_activity_rising(&self) -> krpc::Result<bool>
+
+      Whether the activity of a star is rising toward the maximum of its cycle.
+      False for a body that is not a star, or a star with no cycle.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: time_to_solar_activity_turn(&self) -> krpc::Result<f32>
+
+      The time until the activity of a star reaches the maximum or minimum of its cycle,
+      in seconds. Not a number for a body that is not a star, or a star with no cycle.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: coronal_mass_ejections_per_day(&self) -> krpc::Result<f32>
+
+      The mean number of coronal mass ejections a star throws out per day, at its
+      current activity. Zero for a body that is not a star.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: active_region_count(&self) -> krpc::Result<i32>
+
+      The number of active regions on a star, the sources of its eruptions. Zero for a
+      body that is not a star.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: recent_coronal_mass_ejections(&self) -> krpc::Result<Vec<CoronalMassEjection>>
+
+      The fast coronal mass ejections a star threw out in the last three days, as the
+      game's space weather window lists them. Empty for a body that is not a star.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: surface_gravity(&self) -> krpc::Result<f32>
+
+      The acceleration due to gravity at the body's mean radius, in meters per second
+      squared.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: rotational_speed(&self) -> krpc::Result<f32>
+
+      The rate at which the body rotates about its axis, in radians per second.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: rotational_period(&self) -> krpc::Result<f32>
+
+      The time the body takes to rotate once about its axis, relative to the stars, in
+      seconds. Infinite for a body that does not rotate.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: sphere_of_influence(&self) -> krpc::Result<f64>
+
+      The radius of the body's sphere of influence, in meters. Not a number for a body
+      that orbits nothing.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: parent(&self) -> krpc::Result<Option<Body>>
+
+      The body this body orbits, or ``None`` if it orbits nothing.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: satellites(&self) -> krpc::Result<Vec<Body>>
+
+      The bodies that orbit this body.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: orbit(&self) -> krpc::Result<Option<Orbit>>
+
+      The orbit of the body, or ``None`` if it orbits nothing.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: surface_height(&self, latitude: f64, longitude: f64) -> krpc::Result<f64>
+
+      The height of the terrain or the sea surface, whichever is higher, at a point on
+      the body, in meters above the body's mean radius.
+
+      :param latitude: Latitude, in degrees.
+      :param longitude: Longitude, in degrees.
+   
+
+   .. rust:fn:: bedrock_height(&self, latitude: f64, longitude: f64) -> krpc::Result<f64>
+
+      The height of the terrain at a point on the body, in meters above the body's mean
+      radius. Below the sea, this is the height of the sea floor.
+
+      :param latitude: Latitude, in degrees.
+      :param longitude: Longitude, in degrees.
+   
+
+      .. note::
+
+         Zero for a body with no terrain, such as a gas giant.
+
+   .. rust:fn:: launch_sites(&self) -> krpc::Result<Vec<String>>
+
+      The names of the launch sites on the body. See :rust:fn:`~krpc_ksa::ksa::Ksa::launch_vehicle`.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: ground_stations(&self) -> krpc::Result<Vec<String>>
+
+      The names of the ground stations on the body.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: biomes(&self) -> krpc::Result<Vec<String>>
+
+      The names of the body's biomes. Empty for a body with no biomes.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: biome_at(&self, latitude: f64, longitude: f64) -> krpc::Result<Option<String>>
+
+      The biome at a point on the body, or ``None`` if the body has no biomes.
+
+      :param latitude: Latitude, in degrees.
+      :param longitude: Longitude, in degrees.
+   
+
+   .. rust:fn:: reference_frame(&self) -> krpc::Result<ReferenceFrame>
+
+      The reference frame fixed to the body, with its origin at the body's center. The
+      z axis points to the north pole, the x axis to latitude and longitude zero, and the
+      y axis to latitude zero and longitude 90 degrees east. The frame rotates with the
+      body.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: non_rotating_reference_frame(&self) -> krpc::Result<ReferenceFrame>
+
+      The reference frame with its origin at the body's center that does not rotate. The
+      z axis points to the north pole, and the x and y axes are fixed relative to the
+      stars.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: position(&self, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      The position of the center of the body, in meters.
+
+      :param reference_frame: The reference frame of the position.
+   
+
+   .. rust:fn:: velocity(&self, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      The velocity of the body, in meters per second.
+
+      :param reference_frame: The reference frame of the velocity.
+   
+
+   .. rust:fn:: rotation(&self, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 4]>
+
+      The rotation of :rust:fn:`~krpc_ksa::ksa::Body::reference_frame` relative to the given frame.
+
+      :param reference_frame: The reference frame of the rotation.
+   
+
+   .. rust:fn:: angular_velocity(&self, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      The angular velocity of the body, in radians per second. The vector points along
+      the axis of rotation, and its length is the rate of rotation.
+
+      :param reference_frame: The reference frame of the angular velocity.
+   
+
+   .. rust:fn:: surface_position(&self, latitude: f64, longitude: f64, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      The position of a point on the surface, at the body's mean radius, in meters.
+
+      :param latitude: Latitude, in degrees.
+      :param longitude: Longitude, in degrees.
+      :param reference_frame: The reference frame of the position.
+   
+
+   .. rust:fn:: latitude_at_position(&self, position: [f64; 3], reference_frame: &ReferenceFrame) -> krpc::Result<f64>
+
+      The latitude of a position, in degrees.
+
+      :param position: Position, in meters.
+      :param reference_frame: The reference frame of the position.
+   
+
+   .. rust:fn:: longitude_at_position(&self, position: [f64; 3], reference_frame: &ReferenceFrame) -> krpc::Result<f64>
+
+      The longitude of a position, in degrees.
+
+      :param position: Position, in meters.
+      :param reference_frame: The reference frame of the position.
+   
+
+   .. rust:fn:: altitude_at_position(&self, position: [f64; 3], reference_frame: &ReferenceFrame) -> krpc::Result<f64>
+
+      The altitude of a position above the body's mean radius, in meters.
+
+      :param position: Position, in meters.
+      :param reference_frame: The reference frame of the position.

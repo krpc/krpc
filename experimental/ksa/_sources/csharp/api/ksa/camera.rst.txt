@@ -14,8 +14,7 @@ Camera
 
       The mode of the camera.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -28,22 +27,21 @@ Camera
       The angle of the camera around the focused object, in degrees. Throws an exception
       in any mode other than orbit and map.
 
-      :Game Scenes: All
+   
 
    .. property:: float Elevation { get; set; }
 
       The angle of the camera above the plane it orbits in, in degrees, between -90 and
       90. Throws an exception in any mode other than orbit and map.
 
-      :Game Scenes: All
+   
 
    .. property:: float Distance { get; set; }
 
       The distance from the camera to the focused object, in meters. Throws an exception
       in any mode other than orbit and map.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -54,15 +52,14 @@ Camera
 
       The camera's vertical field of view, in degrees, between 15 and 120.
 
-      :Game Scenes: All
+   
 
    .. property:: Vehicle FocusedVehicle { get; set; }
 
       Returns the vehicle the camera is focused on, or ``null`` if it is focused on
       something else, and sets the focus to a vehicle.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -73,15 +70,14 @@ Camera
       Returns the body the camera is focused on, or ``null`` if it is focused on
       something else, and sets the focus to a body.
 
-      :Game Scenes: All
+   
 
    .. property:: Kitten FocusedKitten { get; set; }
 
       Returns the kitten on EVA the camera is focused on, or ``null`` if it is focused
       on something else, and sets the focus to a kitten on EVA.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 

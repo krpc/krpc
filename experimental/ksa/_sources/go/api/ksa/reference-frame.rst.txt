@@ -1,0 +1,50 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: ksa
+   :no-index:
+
+Reference Frame
+===============
+
+
+.. go:type:: ReferenceFrame
+
+   A reference frame, in which positions, directions, rotations and velocities are given.
+   Obtained from the reference frame properties of :go:type:`~ksa.Vehicle` and
+   :go:type:`~ksa.Body`, or created with :go:func:`~ksa.ReferenceFrameCreateRelative` and
+   :go:func:`~ksa.ReferenceFrameCreateHybrid`.
+
+   .. note::
+
+      Every reference frame is right-handed. Positions are in meters, velocities in meters
+      per second, and angular velocities in radians per second. A rotation is a quaternion
+      ``(x, y, z, w)``.
+
+
+
+
+.. go:func:: ReferenceFrameCreateRelative(ctx context.Context, conn *krpc.Connection, referenceFrame ReferenceFrame, opts ...ReferenceFrameCreateRelativeOption) (ReferenceFrame, error)
+
+   Create a reference frame that is offset from a parent frame.
+
+   :param referenceFrame: The parent reference frame.
+   :param position: The position of the origin in the parent frame, in meters. Defaults to ``(0, 0, 0)``. Pass it with ``WithPosition``. Defaults to ``[3]float64{0.0, 0.0, 0.0}``.
+   :param rotation: The rotation of the frame relative to the parent frame. Defaults to ``(0, 0, 0, 1)``, no rotation. Pass it with ``WithReferenceFrameCreateRelativeRotation``. Defaults to ``[4]float64{0.0, 0.0, 0.0, 1.0}``.
+   :param velocity: The velocity of the origin in the parent frame, in meters per second. Defaults to ``(0, 0, 0)``. Pass it with ``WithReferenceFrameCreateRelativeVelocity``. Defaults to ``[3]float64{0.0, 0.0, 0.0}``.
+   :param angularVelocity: The angular velocity of the frame relative to the parent frame, in radians per second, in the axes of the parent frame. Defaults to ``(0, 0, 0)``. Pass it with ``WithReferenceFrameCreateRelativeAngularVelocity``. Defaults to ``[3]float64{0.0, 0.0, 0.0}``.
+   :rtype: :go:type:`~ksa.ReferenceFrame`
+   
+
+
+
+
+
+.. go:func:: ReferenceFrameCreateHybrid(ctx context.Context, conn *krpc.Connection, position ReferenceFrame, opts ...ReferenceFrameCreateHybridOption) (ReferenceFrame, error)
+
+   Create a reference frame that takes its components from other frames.
+
+   :param position: The reference frame that gives the origin.
+   :param rotation: The reference frame that gives the axes. Defaults to *position*. Pass it with ``WithReferenceFrameCreateHybridRotation``. Defaults to ``nil``.
+   :param velocity: The reference frame that gives the velocity of the origin. Defaults to *position*. Pass it with ``WithReferenceFrameCreateHybridVelocity``. Defaults to ``nil``.
+   :param angularVelocity: The reference frame that gives the angular velocity. Defaults to *position*. Pass it with ``WithReferenceFrameCreateHybridAngularVelocity``. Defaults to ``nil``.
+   :rtype: :go:type:`~ksa.ReferenceFrame`

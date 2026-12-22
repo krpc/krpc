@@ -74,6 +74,24 @@ Burn
          The flight computer tracks the progress of the next burn only. For later burns this
          is :attr:`KSA.Burn.delta_v`.
 
+   .. attribute:: uploaded: boolean
+
+      Whether the burn was planned or last changed while the vehicle had a signal. The
+      game flies an uploaded burn without signal.
+
+      :Attribute: Read-only, cannot be set
+
+      .. note::
+
+         A burn a client adds or changes keeps this setting.
+
+   .. attribute:: mission_step: KSA.MissionStep | nil
+
+      The mission step the burn flies, or ``nil`` if the mission planner did not
+      create it or the plan no longer has the step. See :meth:`KSA.Mission.create_burns`.
+
+      :Attribute: Read-only, cannot be set
+
    .. attribute:: ignition_time: number
 
       The universal time at which to start the burn, in seconds. Not a number for a burn

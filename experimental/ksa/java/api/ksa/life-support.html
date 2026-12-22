@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Life Support &#8212; kRPC v0.3.0 documentation</title>
+    <title>Life Support &#8212; kRPC v0.4.0 documentation</title>
   
   
   
@@ -40,10 +40,11 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=e259d695"></script>
+    <script src="../../../_static/documentation_options.js?v=6c02275b"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'java/api/ksa/life-support';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../../../_static/external-links.js?v=e8892020"></script>
@@ -55,7 +56,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.3.0" />
+  <meta name="docsearch:version" content="0.4.0" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -386,6 +387,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/parts.html">Parts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/resources.html">Resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/comms.html">Comms</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/crew.html">Crew</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/life-support.html">Life Support</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/body.html">Body</a></li>
@@ -417,6 +419,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/parts.html">Parts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/resources.html">Resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/comms.html">Comms</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/crew.html">Crew</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/life-support.html">Life Support</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/body.html">Body</a></li>
@@ -448,6 +451,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/parts.html">Parts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/resources.html">Resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/comms.html">Comms</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/crew.html">Crew</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/life-support.html">Life Support</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/body.html">Body</a></li>
@@ -479,6 +483,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/parts.html">Parts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/resources.html">Resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/comms.html">Comms</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/crew.html">Crew</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/life-support.html">Life Support</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/body.html">Body</a></li>
@@ -510,6 +515,7 @@
 <li class="toctree-l3"><a class="reference internal" href="parts.html">Parts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="resources.html">Resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="comms.html">Comms</a></li>
 <li class="toctree-l3"><a class="reference internal" href="crew.html">Crew</a></li>
 <li class="toctree-l3 current active"><a aria-current="page" class="current reference internal" href="#">Life Support</a></li>
 <li class="toctree-l3"><a class="reference internal" href="body.html">Body</a></li>
@@ -541,6 +547,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/parts.html">Parts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/resources.html">Resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/comms.html">Comms</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/crew.html">Crew</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/life-support.html">Life Support</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/body.html">Body</a></li>
@@ -572,6 +579,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/parts.html">Parts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/resources.html">Resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/comms.html">Comms</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/crew.html">Crew</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/life-support.html">Life Support</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/body.html">Body</a></li>
@@ -595,6 +603,70 @@
 </details></li>
 </ul>
 </details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../go.html">Go</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../go/api/ksa.html">KSA API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/ksa.html">KSA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/vehicle.html">Vehicle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/sequence.html">Sequence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/parts.html">Parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/resources.html">Resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/comms.html">Comms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/crew.html">Crew</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/life-support.html">Life Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/body.html">Body</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/flight.html">Flight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/space-weather.html">Space Weather</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/orbit.html">Orbit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/auto-pilot.html">Auto-Pilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/burn.html">Burn</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/reference-frame.html">Reference Frame</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/drawing.html">Drawing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/ui.html">UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/debug.html">Debug</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../go/api/kfs.html">kFS API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/kfs/kfs.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/kfs/computer.html">Computer</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../rust.html">Rust</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../rust/api/ksa.html">KSA API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/ksa.html">KSA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/vehicle.html">Vehicle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/sequence.html">Sequence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/parts.html">Parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/resources.html">Resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/comms.html">Comms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/crew.html">Crew</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/life-support.html">Life Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/body.html">Body</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/flight.html">Flight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/space-weather.html">Space Weather</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/orbit.html">Orbit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/auto-pilot.html">Auto-Pilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/burn.html">Burn</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/reference-frame.html">Reference Frame</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/drawing.html">Drawing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/ui.html">UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/ksa/debug.html">Debug</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../rust/api/kfs.html">kFS API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/kfs/kfs.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../rust/api/kfs/computer.html">Computer</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../../http.html">HTTP</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../http/api/ksa.html">KSA API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/ksa.html">KSA</a></li>
@@ -603,6 +675,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/parts.html">Parts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/resources.html">Resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/comms.html">Comms</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/crew.html">Crew</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/life-support.html">Life Support</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/body.html">Body</a></li>
@@ -636,6 +709,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/parts.html">Parts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/resources.html">Resources</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/comms.html">Comms</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/crew.html">Crew</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/life-support.html">Life Support</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/body.html">Body</a></li>
@@ -983,7 +1057,7 @@ plan defaults to the kittens seated in the zone.</p>
 <dl class="java type">
 <dt class="sig sig-object java" id="krpc.client.services.KSA.Mission">
 <span class="pre">public</span> <span class="pre">class</span> <span class="sig-name descname"><span class="pre">Mission</span></span><a class="headerlink" href="#krpc.client.services.KSA.Mission" title="Link to this definition">#</a></dt>
-<dd><p>The mission planned for a vehicle in the editor’s life support window. Obtained from
+<dd><p>The mission planned for a vehicle in the game’s mission planner. Obtained from
 <a class="reference internal" href="vehicle.html#krpc.client.services.KSA.Vehicle.getMission()" title="krpc.client.services.KSA.Vehicle.getMission()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Vehicle.getMission()</span></code></a>.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -993,49 +1067,99 @@ habitat zone against them. See <a class="reference internal" href="#krpc.client.
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.KSA.Mission.getDestination()">
 <a class="reference internal" href="#krpc.client.services.KSA.MissionDestination" title="krpc.client.services.KSA.MissionDestination"><span class="pre">MissionDestination</span></a> <span class="sig-name descname"><span class="pre">getDestination</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.Mission.getDestination()" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.Mission.setDestination(MissionDestination)">
+<span class="pre">void</span> <span class="sig-name descname"><span class="pre">setDestination</span></span><span class="sig-paren">(</span><a class="reference internal" href="#krpc.client.services.KSA.MissionDestination" title="krpc.client.services.KSA.MissionDestination"><span class="pre">MissionDestination</span></a><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.Mission.setDestination(MissionDestination)" title="Link to this definition">#</a></dt>
 <dd><p>Where the mission goes.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The destination, <a class="reference internal" href="#krpc.client.services.KSA.Mission.getArrival()" title="krpc.client.services.KSA.Mission.getArrival()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Mission.getArrival()</span></code></a> and <a class="reference internal" href="#krpc.client.services.KSA.Mission.getTrip()" title="krpc.client.services.KSA.Mission.getTrip()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Mission.getTrip()</span></code></a> are the inputs of the
+game’s quick plan, which writes the mission’s steps. Setting one of them rewrites the
+steps, and clears <a class="reference internal" href="#krpc.client.services.KSA.Mission.getCustom()" title="krpc.client.services.KSA.Mission.getCustom()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Mission.getCustom()</span></code></a> and <a class="reference internal" href="#krpc.client.services.KSA.Mission.getEdited()" title="krpc.client.services.KSA.Mission.getEdited()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Mission.getEdited()</span></code></a>. A plan whose steps
+were edited can differ from them.</p>
+</div>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.KSA.Mission.getBody()">
 <a class="reference internal" href="body.html#krpc.client.services.KSA.Body" title="krpc.client.services.KSA.Body"><span class="pre">Body</span></a> <span class="sig-name descname"><span class="pre">getBody</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.Mission.getBody()" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.Mission.setBody(Body)">
+<span class="pre">void</span> <span class="sig-name descname"><span class="pre">setBody</span></span><span class="sig-paren">(</span><a class="reference internal" href="body.html#krpc.client.services.KSA.Body" title="krpc.client.services.KSA.Body"><span class="pre">Body</span></a><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.Mission.setBody(Body)" title="Link to this definition">#</a></dt>
 <dd><p>The body the mission goes to, or <code class="docutils literal notranslate"><span class="pre">null</span></code> if it has no destination. For a low
-orbit, this is the home body.</p>
+orbit, this is the body the mission starts from.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Setting a body sets <a class="reference internal" href="#krpc.client.services.KSA.Mission.getDestination()" title="krpc.client.services.KSA.Mission.getDestination()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Mission.getDestination()</span></code></a> to the body, and rewrites the steps.</p>
+</div>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.KSA.Mission.getArrival()">
 <a class="reference internal" href="#krpc.client.services.KSA.MissionArrival" title="krpc.client.services.KSA.MissionArrival"><span class="pre">MissionArrival</span></a> <span class="sig-name descname"><span class="pre">getArrival</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.Mission.getArrival()" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.Mission.setArrival(MissionArrival)">
+<span class="pre">void</span> <span class="sig-name descname"><span class="pre">setArrival</span></span><span class="sig-paren">(</span><a class="reference internal" href="#krpc.client.services.KSA.MissionArrival" title="krpc.client.services.KSA.MissionArrival"><span class="pre">MissionArrival</span></a><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.Mission.setArrival(MissionArrival)" title="Link to this definition">#</a></dt>
 <dd><p>What the mission does at its destination.</p>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.KSA.Mission.getTrip()">
 <a class="reference internal" href="#krpc.client.services.KSA.MissionTrip" title="krpc.client.services.KSA.MissionTrip"><span class="pre">MissionTrip</span></a> <span class="sig-name descname"><span class="pre">getTrip</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.Mission.getTrip()" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.Mission.setTrip(MissionTrip)">
+<span class="pre">void</span> <span class="sig-name descname"><span class="pre">setTrip</span></span><span class="sig-paren">(</span><a class="reference internal" href="#krpc.client.services.KSA.MissionTrip" title="krpc.client.services.KSA.MissionTrip"><span class="pre">MissionTrip</span></a><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.Mission.setTrip(MissionTrip)" title="Link to this definition">#</a></dt>
 <dd><p>Whether the mission comes back.</p>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.KSA.Mission.getStay()">
 <span class="pre">float</span> <span class="sig-name descname"><span class="pre">getStay</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.Mission.getStay()" title="Link to this definition">#</a></dt>
-<dd><p>The time planned at the destination, in seconds.</p>
+<dd></dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.Mission.setStay(float)">
+<span class="pre">void</span> <span class="sig-name descname"><span class="pre">setStay</span></span><span class="sig-paren">(</span><span class="pre">float</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.Mission.setStay(float)" title="Link to this definition">#</a></dt>
+<dd><p>The time planned at each destination, in seconds.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>The game rounds a stay before a return up to the next transfer window home. See
-<a class="reference internal" href="#krpc.client.services.KSA.Mission.getStayTime()" title="krpc.client.services.KSA.Mission.getStayTime()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Mission.getStayTime()</span></code></a>.</p>
+<a class="reference internal" href="#krpc.client.services.KSA.Mission.getStayTime()" title="krpc.client.services.KSA.Mission.getStayTime()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Mission.getStayTime()</span></code></a>. A stay step can set its own length.</p>
 </div>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.KSA.Mission.getCustom()">
 <span class="pre">boolean</span> <span class="sig-name descname"><span class="pre">getCustom</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.Mission.getCustom()" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.Mission.setCustom(boolean)">
+<span class="pre">void</span> <span class="sig-name descname"><span class="pre">setCustom</span></span><span class="sig-paren">(</span><span class="pre">boolean</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.Mission.setCustom(boolean)" title="Link to this definition">#</a></dt>
 <dd><p>Whether the mission has a length set by the player, in place of legs timed from
 its destination. See <a class="reference internal" href="#krpc.client.services.KSA.Mission.getCustomLength()" title="krpc.client.services.KSA.Mission.getCustomLength()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Mission.getCustomLength()</span></code></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Setting it rewrites the steps. A mission made custom keeps its planned length.</p>
+</div>
 </dd></dl>
 
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.KSA.Mission.getCustomLength()">
 <span class="pre">float</span> <span class="sig-name descname"><span class="pre">getCustomLength</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.Mission.getCustomLength()" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.Mission.setCustomLength(float)">
+<span class="pre">void</span> <span class="sig-name descname"><span class="pre">setCustomLength</span></span><span class="sig-paren">(</span><span class="pre">float</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.Mission.setCustomLength(float)" title="Link to this definition">#</a></dt>
 <dd><p>The length of a mission with <a class="reference internal" href="#krpc.client.services.KSA.Mission.getCustom()" title="krpc.client.services.KSA.Mission.getCustom()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Mission.getCustom()</span></code></a> set, in seconds.</p>
 </dd></dl>
 
@@ -1084,8 +1208,13 @@ seconds. Zero when there is no wait.</p>
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.KSA.Mission.getTimeLeft()">
 <span class="pre">float</span> <span class="sig-name descname"><span class="pre">getTimeLeft</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.Mission.getTimeLeft()" title="Link to this definition">#</a></dt>
-<dd><p>The time left in the mission as planned, counted from the vehicle’s launch, in
-seconds.</p>
+<dd><p>The time left in the mission, in seconds.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Each leg is timed as planned, counted from the start of the plan, until the vehicle
+arrives, leaves or returns home. The real times are used from then on. A plan starts
+at the vehicle’s launch, or where the player last planned it from in flight.</p>
+</div>
 </dd></dl>
 
 <dl class="java method">
@@ -1095,7 +1224,9 @@ seconds.</p>
 number until it has.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The game records the arrival for a mission to another body.</p>
+<p>The game records the arrival for a mission to another body: on entering its sphere
+of influence for a flyby, on capture into orbit for an orbit, and on touchdown for a
+landing.</p>
 </div>
 </dd></dl>
 
@@ -1104,6 +1235,252 @@ number until it has.</p>
 <span class="pre">double</span> <span class="sig-name descname"><span class="pre">getDepartureUT</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.Mission.getDepartureUT()" title="Link to this definition">#</a></dt>
 <dd><p>The universal time the vehicle left the destination body, in seconds. Not a number
 until it has.</p>
+</dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.Mission.getReturnUT()">
+<span class="pre">double</span> <span class="sig-name descname"><span class="pre">getReturnUT</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.Mission.getReturnUT()" title="Link to this definition">#</a></dt>
+<dd><p>The universal time the vehicle landed or splashed down at the end of its trip home,
+in seconds. Not a number until it has.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The game records the return for a return trip to another body. The trip home ends at
+the body the mission returns to, by default the body it launched from.</p>
+</div>
+</dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.Mission.getSteps()">
+<a class="reference external" href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/package-summary.html" title="java.util"><span class="pre">java.util</span></a><span class="pre">.</span><a class="reference external" href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="java.util.List"><span class="pre">List</span></a><span class="pre">&lt;</span><a class="reference internal" href="#krpc.client.services.KSA.MissionStep" title="krpc.client.services.KSA.MissionStep"><span class="pre">MissionStep</span></a><span class="pre">&gt;</span> <span class="sig-name descname"><span class="pre">getSteps</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.Mission.getSteps()" title="Link to this definition">#</a></dt>
+<dd><p>The steps of the mission.</p>
+</dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.Mission.getCurrentStep()">
+<a class="reference internal" href="#krpc.client.services.KSA.MissionStep" title="krpc.client.services.KSA.MissionStep"><span class="pre">MissionStep</span></a> <span class="sig-name descname"><span class="pre">getCurrentStep</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.Mission.getCurrentStep()" title="Link to this definition">#</a></dt>
+<dd><p>The first step the vehicle has not done, or <code class="docutils literal notranslate"><span class="pre">null</span></code> if it has done them all.</p>
+</dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.Mission.getEdited()">
+<span class="pre">boolean</span> <span class="sig-name descname"><span class="pre">getEdited</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.Mission.getEdited()" title="Link to this definition">#</a></dt>
+<dd><p>Whether the steps were edited since the quick plan wrote them.</p>
+</dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.Mission.addDestination(Body, MissionArrival, MissionStep)">
+<a class="reference internal" href="#krpc.client.services.KSA.MissionStep" title="krpc.client.services.KSA.MissionStep"><span class="pre">MissionStep</span></a> <span class="sig-name descname"><span class="pre">addDestination</span></span><span class="sig-paren">(</span><a class="reference internal" href="body.html#krpc.client.services.KSA.Body" title="krpc.client.services.KSA.Body"><span class="pre">Body</span></a><em> <span class="pre">body</span></em>, <a class="reference internal" href="#krpc.client.services.KSA.MissionArrival" title="krpc.client.services.KSA.MissionArrival"><span class="pre">MissionArrival</span></a><em> <span class="pre">arrival</span></em>, <a class="reference internal" href="#krpc.client.services.KSA.MissionStep" title="krpc.client.services.KSA.MissionStep"><span class="pre">MissionStep</span></a><em> <span class="pre">after</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.Mission.addDestination(Body, MissionArrival, MissionStep)" title="Link to this definition">#</a></dt>
+<dd><p>Add a visit to a body: a transfer to it and the steps of the arrival.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>body</strong> (<span><a class="reference internal" href="body.html#krpc.client.services.KSA.Body" title="krpc.client.services.KSA.Body"><code class="xref java java-type docutils literal notranslate"><span class="pre">Body</span></code></a></span>) – The body.</p></li>
+<li><p><strong>arrival</strong> (<span><a class="reference internal" href="#krpc.client.services.KSA.MissionArrival" title="krpc.client.services.KSA.MissionArrival"><code class="xref java java-type docutils literal notranslate"><span class="pre">MissionArrival</span></code></a></span>) – What the visit does at the body.</p></li>
+<li><p><strong>after</strong> (<span><a class="reference internal" href="#krpc.client.services.KSA.MissionStep" title="krpc.client.services.KSA.MissionStep"><code class="xref java java-type docutils literal notranslate"><span class="pre">MissionStep</span></code></a></span>) – The step to add the visit after, or <code class="docutils literal notranslate"><span class="pre">null</span></code> for before the trip home.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The last step of the visit.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.Mission.addStep(MissionStepKind, MissionStep)">
+<a class="reference internal" href="#krpc.client.services.KSA.MissionStep" title="krpc.client.services.KSA.MissionStep"><span class="pre">MissionStep</span></a> <span class="sig-name descname"><span class="pre">addStep</span></span><span class="sig-paren">(</span><a class="reference internal" href="#krpc.client.services.KSA.MissionStepKind" title="krpc.client.services.KSA.MissionStepKind"><span class="pre">MissionStepKind</span></a><em> <span class="pre">kind</span></em>, <a class="reference internal" href="#krpc.client.services.KSA.MissionStep" title="krpc.client.services.KSA.MissionStep"><span class="pre">MissionStep</span></a><em> <span class="pre">after</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.Mission.addStep(MissionStepKind, MissionStep)" title="Link to this definition">#</a></dt>
+<dd><p>Add a step at the body the plan is at.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>kind</strong> (<span><a class="reference internal" href="#krpc.client.services.KSA.MissionStepKind" title="krpc.client.services.KSA.MissionStepKind"><code class="xref java java-type docutils literal notranslate"><span class="pre">MissionStepKind</span></code></a></span>) – The kind of step.</p></li>
+<li><p><strong>after</strong> (<span><a class="reference internal" href="#krpc.client.services.KSA.MissionStep" title="krpc.client.services.KSA.MissionStep"><code class="xref java java-type docutils literal notranslate"><span class="pre">MissionStep</span></code></a></span>) – The step to add it after, or <code class="docutils literal notranslate"><span class="pre">null</span></code> for the end of the plan.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The new step.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Throws an exception if the plan cannot take the kind of step at that place, such as
+a landing during a flyby. Use <a class="reference internal" href="#krpc.client.services.KSA.Mission.addDestination(Body, MissionArrival, MissionStep)" title="krpc.client.services.KSA.Mission.addDestination(Body, MissionArrival, MissionStep)"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Mission.addDestination(Body,</span> <span class="pre">MissionArrival,</span> <span class="pre">MissionStep)</span></code></a> for a transfer to a body.</p>
+</div>
+</dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.Mission.getReturnTo()">
+<a class="reference internal" href="body.html#krpc.client.services.KSA.Body" title="krpc.client.services.KSA.Body"><span class="pre">Body</span></a> <span class="sig-name descname"><span class="pre">getReturnTo</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.Mission.getReturnTo()" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.Mission.setReturnTo(Body)">
+<span class="pre">void</span> <span class="sig-name descname"><span class="pre">setReturnTo</span></span><span class="sig-paren">(</span><a class="reference internal" href="body.html#krpc.client.services.KSA.Body" title="krpc.client.services.KSA.Body"><span class="pre">Body</span></a><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.Mission.setReturnTo(Body)" title="Link to this definition">#</a></dt>
+<dd><p>The body the mission returns to, by default the body it launched from.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Setting it rewrites the trip home. Throws an exception if the body is not in the
+current star system.</p>
+</div>
+</dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.Mission.getStartUT()">
+<span class="pre">double</span> <span class="sig-name descname"><span class="pre">getStartUT</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.Mission.getStartUT()" title="Link to this definition">#</a></dt>
+<dd><p>The universal time the plan starts, in seconds. This is the vehicle’s launch, or the
+time of <a class="reference internal" href="#krpc.client.services.KSA.Mission.planFromHere()" title="krpc.client.services.KSA.Mission.planFromHere()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Mission.planFromHere()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.Mission.getPlannedFromHere()">
+<span class="pre">boolean</span> <span class="sig-name descname"><span class="pre">getPlannedFromHere</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.Mission.getPlannedFromHere()" title="Link to this definition">#</a></dt>
+<dd><p>Whether the plan starts from where the vehicle was at <a class="reference internal" href="#krpc.client.services.KSA.Mission.getStartUT()" title="krpc.client.services.KSA.Mission.getStartUT()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Mission.getStartUT()</span></code></a>, rather
+than from its launch.</p>
+</dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.Mission.planFromHere()">
+<span class="pre">void</span> <span class="sig-name descname"><span class="pre">planFromHere</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.Mission.planFromHere()" title="Link to this definition">#</a></dt>
+<dd><p>Start the plan from where the vehicle is now, and rewrite its steps from the quick
+plan.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Clears <a class="reference internal" href="#krpc.client.services.KSA.Mission.getArrivalUT()" title="krpc.client.services.KSA.Mission.getArrivalUT()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Mission.getArrivalUT()</span></code></a>, <a class="reference internal" href="#krpc.client.services.KSA.Mission.getDepartureUT()" title="krpc.client.services.KSA.Mission.getDepartureUT()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Mission.getDepartureUT()</span></code></a> and <a class="reference internal" href="#krpc.client.services.KSA.Mission.getReturnUT()" title="krpc.client.services.KSA.Mission.getReturnUT()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Mission.getReturnUT()</span></code></a>.
+Throws an exception if the vehicle is leaving its body, or is in a suborbital flight.</p>
+</div>
+</dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.Mission.planFromLaunch()">
+<span class="pre">void</span> <span class="sig-name descname"><span class="pre">planFromLaunch</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.Mission.planFromLaunch()" title="Link to this definition">#</a></dt>
+<dd><p>Start the plan from the vehicle’s launch, and rewrite its steps from the quick plan.</p>
+</dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.Mission.getCorrectAutomatically()">
+<span class="pre">boolean</span> <span class="sig-name descname"><span class="pre">getCorrectAutomatically</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.Mission.getCorrectAutomatically()" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.Mission.setCorrectAutomatically(boolean)">
+<span class="pre">void</span> <span class="sig-name descname"><span class="pre">setCorrectAutomatically</span></span><span class="sig-paren">(</span><span class="pre">boolean</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.Mission.setCorrectAutomatically(boolean)" title="Link to this definition">#</a></dt>
+<dd><p>Whether the game corrects the planned burns of the mission as the vehicle flies.</p>
+</dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.Mission.getDeltaV()">
+<span class="pre">float</span> <span class="sig-name descname"><span class="pre">getDeltaV</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.Mission.getDeltaV()" title="Link to this definition">#</a></dt>
+<dd><p>The delta-V the mission needs, with the margin, in <span class="math notranslate nohighlight">\(\mathrm{m/s}\)</span>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Each step is worked out as the game’s mission planner does, with the thrust and
+exhaust speed of the stages in air for launches and landings. Steps done, and steps
+with planned burns, count as the planner counts them in flight.</p>
+</div>
+</dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.Mission.getDeltaVCarried()">
+<span class="pre">float</span> <span class="sig-name descname"><span class="pre">getDeltaVCarried</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.Mission.getDeltaVCarried()" title="Link to this definition">#</a></dt>
+<dd><p>The delta-V the vehicle’s stages carry for the mission, in <span class="math notranslate nohighlight">\(\mathrm{m/s}\)</span>.</p>
+</dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.Mission.getDeltaVShort()">
+<span class="pre">float</span> <span class="sig-name descname"><span class="pre">getDeltaVShort</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.Mission.getDeltaVShort()" title="Link to this definition">#</a></dt>
+<dd><p>The delta-V the mission needs beyond what the stages carry, in <span class="math notranslate nohighlight">\(\mathrm{m/s}\)</span>.
+Zero when the stages carry enough.</p>
+</dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.Mission.getDeltaVMargin()">
+<span class="pre">float</span> <span class="sig-name descname"><span class="pre">getDeltaVMargin</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.Mission.getDeltaVMargin()" title="Link to this definition">#</a></dt>
+<dd><p>The margin added to the delta-V of each step, as a fraction, e.g. 0.1 for ten
+percent. The game’s settings set it.</p>
+</dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.Mission.getStageDeltaV()">
+<a class="reference external" href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/package-summary.html" title="java.util"><span class="pre">java.util</span></a><span class="pre">.</span><a class="reference external" href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="java.util.Map"><span class="pre">Map</span></a><span class="pre">&lt;</span><a class="reference external" href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="java.lang.Integer"><span class="pre">Integer</span></a><span class="pre">,</span> <a class="reference external" href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Float.html" title="java.lang.Float"><span class="pre">Float</span></a><span class="pre">&gt;</span> <span class="sig-name descname"><span class="pre">getStageDeltaV</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.Mission.getStageDeltaV()" title="Link to this definition">#</a></dt>
+<dd><p>The delta-V each stage delivers on the mission, in <span class="math notranslate nohighlight">\(\mathrm{m/s}\)</span>, keyed by the
+stage’s sequence number.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A stage that fires in air delivers less than in vacuum. See
+<a class="reference internal" href="#krpc.client.services.KSA.Mission.getStageVacuumDeltaV()" title="krpc.client.services.KSA.Mission.getStageVacuumDeltaV()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Mission.getStageVacuumDeltaV()</span></code></a> and <a class="reference internal" href="parts.html#krpc.client.services.KSA.Part.getSequence()" title="krpc.client.services.KSA.Part.getSequence()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Part.getSequence()</span></code></a>.</p>
+</div>
+</dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.Mission.getStageVacuumDeltaV()">
+<a class="reference external" href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/package-summary.html" title="java.util"><span class="pre">java.util</span></a><span class="pre">.</span><a class="reference external" href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="java.util.Map"><span class="pre">Map</span></a><span class="pre">&lt;</span><a class="reference external" href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="java.lang.Integer"><span class="pre">Integer</span></a><span class="pre">,</span> <a class="reference external" href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Float.html" title="java.lang.Float"><span class="pre">Float</span></a><span class="pre">&gt;</span> <span class="sig-name descname"><span class="pre">getStageVacuumDeltaV</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.Mission.getStageVacuumDeltaV()" title="Link to this definition">#</a></dt>
+<dd><p>The delta-V of each stage in vacuum, in <span class="math notranslate nohighlight">\(\mathrm{m/s}\)</span>, keyed by the stage’s
+sequence number.</p>
+</dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.Mission.planBurns()">
+<a class="reference internal" href="#krpc.client.services.KSA.MissionBurnPlanStatus" title="krpc.client.services.KSA.MissionBurnPlanStatus"><span class="pre">MissionBurnPlanStatus</span></a> <span class="sig-name descname"><span class="pre">planBurns</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.Mission.planBurns()" title="Link to this definition">#</a></dt>
+<dd><p>Plan the burns of the steps ahead, as the game’s mission planner does. Completes
+once the planner has finished, and returns how far it got.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>May take more than one game update to complete.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The planner stops at the next landing or aerobrake. The burns it plans are held as a
+preview, until <a class="reference internal" href="#krpc.client.services.KSA.Mission.createBurns()" title="krpc.client.services.KSA.Mission.createBurns()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Mission.createBurns()</span></code></a> adds them to the vehicle. The game holds one
+preview for every vehicle, so planning discards the preview of another vehicle, and
+the mission planner window shares it. Throws an exception if the vehicle is on the
+ground, has not done its launch step, or has no steps ahead.</p>
+</div>
+</dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.Mission.getPlannedBurnCount()">
+<span class="pre">int</span> <span class="sig-name descname"><span class="pre">getPlannedBurnCount</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.Mission.getPlannedBurnCount()" title="Link to this definition">#</a></dt>
+<dd><p>The number of burns in the preview of <a class="reference internal" href="#krpc.client.services.KSA.Mission.planBurns()" title="krpc.client.services.KSA.Mission.planBurns()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Mission.planBurns()</span></code></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Zero while the burns are being planned, and when the vehicle has no preview.</p>
+</div>
+</dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.Mission.createBurns()">
+<span class="pre">void</span> <span class="sig-name descname"><span class="pre">createBurns</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.Mission.createBurns()" title="Link to this definition">#</a></dt>
+<dd><p>Add the burns of the preview of <a class="reference internal" href="#krpc.client.services.KSA.Mission.planBurns()" title="krpc.client.services.KSA.Mission.planBurns()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Mission.planBurns()</span></code></a> to the vehicle, in place of
+the burns created for the mission before. Completes once the vehicle has them.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>May take more than one game update to complete.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Throws an exception if the vehicle has no preview with burns, or if the vehicle’s
+path has changed or a burn time has passed since the burns were planned. See
+<a class="reference internal" href="burn.html#krpc.client.services.KSA.Burn.getMissionStep()" title="krpc.client.services.KSA.Burn.getMissionStep()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Burn.getMissionStep()</span></code></a>.</p>
+</div>
+</dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.Mission.discardBurns()">
+<span class="pre">void</span> <span class="sig-name descname"><span class="pre">discardBurns</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.Mission.discardBurns()" title="Link to this definition">#</a></dt>
+<dd><p>Discard the preview of <a class="reference internal" href="#krpc.client.services.KSA.Mission.planBurns()" title="krpc.client.services.KSA.Mission.planBurns()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Mission.planBurns()</span></code></a>, and stop the planner if it is running.</p>
+</dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.Mission.removeBurns()">
+<span class="pre">void</span> <span class="sig-name descname"><span class="pre">removeBurns</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.Mission.removeBurns()" title="Link to this definition">#</a></dt>
+<dd><p>Remove the vehicle’s burns created for the mission, and stop the game correcting
+them. Completes once the vehicle no longer has them.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>May take more than one game update to complete.</p>
+</dd>
+</dl>
 </dd></dl>
 
 </dd></dl>
@@ -1121,7 +1498,7 @@ until it has.</p>
 <dl class="java field">
 <dt class="sig sig-object java" id="krpc.client.services.KSA.MissionDestination.LOW_ORBIT">
 <span class="pre">public</span> <a class="reference internal" href="#krpc.client.services.KSA.MissionDestination" title="krpc.client.services.KSA.MissionDestination"><span class="pre">MissionDestination</span></a> <span class="sig-name descname"><span class="pre">LOW_ORBIT</span></span><a class="headerlink" href="#krpc.client.services.KSA.MissionDestination.LOW_ORBIT" title="Link to this definition">#</a></dt>
-<dd><p>A low orbit around the home body.</p>
+<dd><p>A low orbit around the body the mission starts from.</p>
 </dd></dl>
 
 <dl class="java field">
@@ -1175,6 +1552,374 @@ until it has.</p>
 </dd></dl>
 
 <dl class="java type">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionStep">
+<span class="pre">public</span> <span class="pre">class</span> <span class="sig-name descname"><span class="pre">MissionStep</span></span><a class="headerlink" href="#krpc.client.services.KSA.MissionStep" title="Link to this definition">#</a></dt>
+<dd><p>A step of a mission, such as a transfer, a capture or a stay. Obtained from
+<a class="reference internal" href="#krpc.client.services.KSA.Mission.getSteps()" title="krpc.client.services.KSA.Mission.getSteps()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Mission.getSteps()</span></code></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A step is identified by its place in the plan. Adding or removing a step before it
+moves it to another step.</p>
+</div>
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionStep.getIndex()">
+<span class="pre">int</span> <span class="sig-name descname"><span class="pre">getIndex</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.MissionStep.getIndex()" title="Link to this definition">#</a></dt>
+<dd><p>The place of the step in the plan, counting from zero.</p>
+</dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionStep.getKind()">
+<a class="reference internal" href="#krpc.client.services.KSA.MissionStepKind" title="krpc.client.services.KSA.MissionStepKind"><span class="pre">MissionStepKind</span></a> <span class="sig-name descname"><span class="pre">getKind</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.MissionStep.getKind()" title="Link to this definition">#</a></dt>
+<dd><p>The kind of step.</p>
+</dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionStep.getBody()">
+<a class="reference internal" href="body.html#krpc.client.services.KSA.Body" title="krpc.client.services.KSA.Body"><span class="pre">Body</span></a> <span class="sig-name descname"><span class="pre">getBody</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.MissionStep.getBody()" title="Link to this definition">#</a></dt>
+<dd><p>The body of the step, or <code class="docutils literal notranslate"><span class="pre">null</span></code> if the body is not in the current star system.</p>
+</dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionStep.getStayLength()">
+<span class="pre">float</span> <span class="sig-name descname"><span class="pre">getStayLength</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.MissionStep.getStayLength()" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionStep.setStayLength(float)">
+<span class="pre">void</span> <span class="sig-name descname"><span class="pre">setStayLength</span></span><span class="sig-paren">(</span><span class="pre">float</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.MissionStep.setStayLength(float)" title="Link to this definition">#</a></dt>
+<dd><p>The length of a stay step, in seconds. Throws an exception if the step is not a stay.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A stay is <a class="reference internal" href="#krpc.client.services.KSA.Mission.getStay()" title="krpc.client.services.KSA.Mission.getStay()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Mission.getStay()</span></code></a> long until a length is set. See
+<a class="reference internal" href="#krpc.client.services.KSA.MissionStep.resetStayLength()" title="krpc.client.services.KSA.MissionStep.resetStayLength()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">MissionStep.resetStayLength()</span></code></a>.</p>
+</div>
+</dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionStep.resetStayLength()">
+<span class="pre">void</span> <span class="sig-name descname"><span class="pre">resetStayLength</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.MissionStep.resetStayLength()" title="Link to this definition">#</a></dt>
+<dd><p>Set the length of a stay step back to <a class="reference internal" href="#krpc.client.services.KSA.Mission.getStay()" title="krpc.client.services.KSA.Mission.getStay()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Mission.getStay()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionStep.getArrivalAltitude()">
+<span class="pre">double</span> <span class="sig-name descname"><span class="pre">getArrivalAltitude</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.MissionStep.getArrivalAltitude()" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionStep.setArrivalAltitude(double)">
+<span class="pre">void</span> <span class="sig-name descname"><span class="pre">setArrivalAltitude</span></span><span class="sig-paren">(</span><span class="pre">double</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.MissionStep.setArrivalAltitude(double)" title="Link to this definition">#</a></dt>
+<dd><p>The altitude the step arrives at, in meters above the body’s mean radius. For an
+aerobrake, the altitude the vehicle dips to.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Until set, the game picks a low orbit, or for an aerobrake a depth into the
+atmosphere. See <a class="reference internal" href="#krpc.client.services.KSA.MissionStep.resetArrivalAltitude()" title="krpc.client.services.KSA.MissionStep.resetArrivalAltitude()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">MissionStep.resetArrivalAltitude()</span></code></a>.</p>
+</div>
+</dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionStep.resetArrivalAltitude()">
+<span class="pre">void</span> <span class="sig-name descname"><span class="pre">resetArrivalAltitude</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.MissionStep.resetArrivalAltitude()" title="Link to this definition">#</a></dt>
+<dd><p>Set the arrival altitude of the step back to the game’s choice.</p>
+</dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionStep.getAerobrake()">
+<span class="pre">boolean</span> <span class="sig-name descname"><span class="pre">getAerobrake</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.MissionStep.getAerobrake()" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionStep.setAerobrake(boolean)">
+<span class="pre">void</span> <span class="sig-name descname"><span class="pre">setAerobrake</span></span><span class="sig-paren">(</span><span class="pre">boolean</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.MissionStep.setAerobrake(boolean)" title="Link to this definition">#</a></dt>
+<dd><p>Whether the step slows the vehicle in the body’s atmosphere.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Setting it throws an exception if the body has no atmosphere, or the step is a
+flyby.</p>
+</div>
+</dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionStep.getTime()">
+<span class="pre">float</span> <span class="sig-name descname"><span class="pre">getTime</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.MissionStep.getTime()" title="Link to this definition">#</a></dt>
+<dd><p>The planned time of the step, in seconds.</p>
+</dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionStep.getWait()">
+<span class="pre">float</span> <span class="sig-name descname"><span class="pre">getWait</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.MissionStep.getWait()" title="Link to this definition">#</a></dt>
+<dd><p>The time the step waits for a transfer window home, in seconds.</p>
+</dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionStep.getLeg()">
+<a class="reference internal" href="#krpc.client.services.KSA.MissionLeg" title="krpc.client.services.KSA.MissionLeg"><span class="pre">MissionLeg</span></a> <span class="sig-name descname"><span class="pre">getLeg</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.MissionStep.getLeg()" title="Link to this definition">#</a></dt>
+<dd><p>The leg of the mission the step is in.</p>
+</dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionStep.getDone()">
+<span class="pre">boolean</span> <span class="sig-name descname"><span class="pre">getDone</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.MissionStep.getDone()" title="Link to this definition">#</a></dt>
+<dd><p>Whether the vehicle has done the step.</p>
+</dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionStep.getDoneUT()">
+<span class="pre">double</span> <span class="sig-name descname"><span class="pre">getDoneUT</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.MissionStep.getDoneUT()" title="Link to this definition">#</a></dt>
+<dd><p>The universal time the vehicle did the step, in seconds. Not a number until it has.</p>
+</dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionStep.getDeltaV()">
+<span class="pre">float</span> <span class="sig-name descname"><span class="pre">getDeltaV</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.MissionStep.getDeltaV()" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionStep.setDeltaV(float)">
+<span class="pre">void</span> <span class="sig-name descname"><span class="pre">setDeltaV</span></span><span class="sig-paren">(</span><span class="pre">float</span><em> <span class="pre">value</span></em><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.MissionStep.setDeltaV(float)" title="Link to this definition">#</a></dt>
+<dd><p>The delta-V the step needs, in <span class="math notranslate nohighlight">\(\mathrm{m/s}\)</span>. Not a number if a body of the
+plan, up to this step, is not in the current star system.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Setting it fixes the step’s delta-V in place of the game’s figure. See
+<a class="reference internal" href="#krpc.client.services.KSA.MissionStep.resetDeltaV()" title="krpc.client.services.KSA.MissionStep.resetDeltaV()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">MissionStep.resetDeltaV()</span></code></a>. Throws an exception if the value is negative.</p>
+</div>
+</dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionStep.resetDeltaV()">
+<span class="pre">void</span> <span class="sig-name descname"><span class="pre">resetDeltaV</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.MissionStep.resetDeltaV()" title="Link to this definition">#</a></dt>
+<dd><p>Set the delta-V of the step back to the game’s figure.</p>
+</dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionStep.getDeltaVStatus()">
+<a class="reference internal" href="#krpc.client.services.KSA.MissionDeltaVStatus" title="krpc.client.services.KSA.MissionDeltaVStatus"><span class="pre">MissionDeltaVStatus</span></a> <span class="sig-name descname"><span class="pre">getDeltaVStatus</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.MissionStep.getDeltaVStatus()" title="Link to this definition">#</a></dt>
+<dd><p>How the delta-V of the step was found.</p>
+</dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionStep.getDeltaVWithMargin()">
+<span class="pre">float</span> <span class="sig-name descname"><span class="pre">getDeltaVWithMargin</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.MissionStep.getDeltaVWithMargin()" title="Link to this definition">#</a></dt>
+<dd><p>The delta-V of the step with the margin, in <span class="math notranslate nohighlight">\(\mathrm{m/s}\)</span>. See
+<a class="reference internal" href="#krpc.client.services.KSA.Mission.getDeltaVMargin()" title="krpc.client.services.KSA.Mission.getDeltaVMargin()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Mission.getDeltaVMargin()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionStep.getDeltaVShort()">
+<span class="pre">float</span> <span class="sig-name descname"><span class="pre">getDeltaVShort</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.MissionStep.getDeltaVShort()" title="Link to this definition">#</a></dt>
+<dd><p>The delta-V of the step beyond what the stages have left, in <span class="math notranslate nohighlight">\(\mathrm{m/s}\)</span>.</p>
+</dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionStep.getTWR()">
+<span class="pre">float</span> <span class="sig-name descname"><span class="pre">getTWR</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.MissionStep.getTWR()" title="Link to this definition">#</a></dt>
+<dd><p>The thrust to weight ratio of the stage that flies a launch or a powered landing.
+Zero if the vehicle has no engines for it, and not a number for other steps.</p>
+</dd></dl>
+
+<dl class="java method">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionStep.remove()">
+<span class="pre">void</span> <span class="sig-name descname"><span class="pre">remove</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krpc.client.services.KSA.MissionStep.remove()" title="Link to this definition">#</a></dt>
+<dd><p>Remove the step from the plan. Removing a transfer removes the steps of its visit.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="java type">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionStepKind">
+<span class="pre">public</span> <span class="pre">enum</span> <span class="sig-name descname"><span class="pre">MissionStepKind</span></span><a class="headerlink" href="#krpc.client.services.KSA.MissionStepKind" title="Link to this definition">#</a></dt>
+<dd><p>The kind of a step of a mission. See <a class="reference internal" href="#krpc.client.services.KSA.MissionStep.getKind()" title="krpc.client.services.KSA.MissionStep.getKind()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">MissionStep.getKind()</span></code></a>.</p>
+<dl class="java field">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionStepKind.LAUNCH">
+<span class="pre">public</span> <a class="reference internal" href="#krpc.client.services.KSA.MissionStepKind" title="krpc.client.services.KSA.MissionStepKind"><span class="pre">MissionStepKind</span></a> <span class="sig-name descname"><span class="pre">LAUNCH</span></span><a class="headerlink" href="#krpc.client.services.KSA.MissionStepKind.LAUNCH" title="Link to this definition">#</a></dt>
+<dd><p>Launch into low orbit.</p>
+</dd></dl>
+
+<dl class="java field">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionStepKind.TRANSFER">
+<span class="pre">public</span> <a class="reference internal" href="#krpc.client.services.KSA.MissionStepKind" title="krpc.client.services.KSA.MissionStepKind"><span class="pre">MissionStepKind</span></a> <span class="sig-name descname"><span class="pre">TRANSFER</span></span><a class="headerlink" href="#krpc.client.services.KSA.MissionStepKind.TRANSFER" title="Link to this definition">#</a></dt>
+<dd><p>Transfer to another body.</p>
+</dd></dl>
+
+<dl class="java field">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionStepKind.CAPTURE">
+<span class="pre">public</span> <a class="reference internal" href="#krpc.client.services.KSA.MissionStepKind" title="krpc.client.services.KSA.MissionStepKind"><span class="pre">MissionStepKind</span></a> <span class="sig-name descname"><span class="pre">CAPTURE</span></span><a class="headerlink" href="#krpc.client.services.KSA.MissionStepKind.CAPTURE" title="Link to this definition">#</a></dt>
+<dd><p>Capture into orbit on arrival.</p>
+</dd></dl>
+
+<dl class="java field">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionStepKind.LAND">
+<span class="pre">public</span> <a class="reference internal" href="#krpc.client.services.KSA.MissionStepKind" title="krpc.client.services.KSA.MissionStepKind"><span class="pre">MissionStepKind</span></a> <span class="sig-name descname"><span class="pre">LAND</span></span><a class="headerlink" href="#krpc.client.services.KSA.MissionStepKind.LAND" title="Link to this definition">#</a></dt>
+<dd><p>Land on the body.</p>
+</dd></dl>
+
+<dl class="java field">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionStepKind.STAY">
+<span class="pre">public</span> <a class="reference internal" href="#krpc.client.services.KSA.MissionStepKind" title="krpc.client.services.KSA.MissionStepKind"><span class="pre">MissionStepKind</span></a> <span class="sig-name descname"><span class="pre">STAY</span></span><a class="headerlink" href="#krpc.client.services.KSA.MissionStepKind.STAY" title="Link to this definition">#</a></dt>
+<dd><p>Stay at the body.</p>
+</dd></dl>
+
+<dl class="java field">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionStepKind.FLYBY">
+<span class="pre">public</span> <a class="reference internal" href="#krpc.client.services.KSA.MissionStepKind" title="krpc.client.services.KSA.MissionStepKind"><span class="pre">MissionStepKind</span></a> <span class="sig-name descname"><span class="pre">FLYBY</span></span><a class="headerlink" href="#krpc.client.services.KSA.MissionStepKind.FLYBY" title="Link to this definition">#</a></dt>
+<dd><p>Fly past the body.</p>
+</dd></dl>
+
+<dl class="java field">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionStepKind.CUSTOM">
+<span class="pre">public</span> <a class="reference internal" href="#krpc.client.services.KSA.MissionStepKind" title="krpc.client.services.KSA.MissionStepKind"><span class="pre">MissionStepKind</span></a> <span class="sig-name descname"><span class="pre">CUSTOM</span></span><a class="headerlink" href="#krpc.client.services.KSA.MissionStepKind.CUSTOM" title="Link to this definition">#</a></dt>
+<dd><p>A mission with a length set by the player. See <a class="reference internal" href="#krpc.client.services.KSA.Mission.getCustom()" title="krpc.client.services.KSA.Mission.getCustom()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Mission.getCustom()</span></code></a>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="java type">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionDeltaVStatus">
+<span class="pre">public</span> <span class="pre">enum</span> <span class="sig-name descname"><span class="pre">MissionDeltaVStatus</span></span><a class="headerlink" href="#krpc.client.services.KSA.MissionDeltaVStatus" title="Link to this definition">#</a></dt>
+<dd><p>How the delta-V of a mission step was found. See <a class="reference internal" href="#krpc.client.services.KSA.MissionStep.getDeltaVStatus()" title="krpc.client.services.KSA.MissionStep.getDeltaVStatus()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">MissionStep.getDeltaVStatus()</span></code></a>.</p>
+<dl class="java field">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionDeltaVStatus.WORKED">
+<span class="pre">public</span> <a class="reference internal" href="#krpc.client.services.KSA.MissionDeltaVStatus" title="krpc.client.services.KSA.MissionDeltaVStatus"><span class="pre">MissionDeltaVStatus</span></a> <span class="sig-name descname"><span class="pre">WORKED</span></span><a class="headerlink" href="#krpc.client.services.KSA.MissionDeltaVStatus.WORKED" title="Link to this definition">#</a></dt>
+<dd><p>Worked out from the orbits of the step.</p>
+</dd></dl>
+
+<dl class="java field">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionDeltaVStatus.TYPED">
+<span class="pre">public</span> <a class="reference internal" href="#krpc.client.services.KSA.MissionDeltaVStatus" title="krpc.client.services.KSA.MissionDeltaVStatus"><span class="pre">MissionDeltaVStatus</span></a> <span class="sig-name descname"><span class="pre">TYPED</span></span><a class="headerlink" href="#krpc.client.services.KSA.MissionDeltaVStatus.TYPED" title="Link to this definition">#</a></dt>
+<dd><p>Set for the step. See <a class="reference internal" href="#krpc.client.services.KSA.MissionStep.getDeltaV()" title="krpc.client.services.KSA.MissionStep.getDeltaV()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">MissionStep.getDeltaV()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="java field">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionDeltaVStatus.NO_BURN">
+<span class="pre">public</span> <a class="reference internal" href="#krpc.client.services.KSA.MissionDeltaVStatus" title="krpc.client.services.KSA.MissionDeltaVStatus"><span class="pre">MissionDeltaVStatus</span></a> <span class="sig-name descname"><span class="pre">NO_BURN</span></span><a class="headerlink" href="#krpc.client.services.KSA.MissionDeltaVStatus.NO_BURN" title="Link to this definition">#</a></dt>
+<dd><p>The step needs no burn.</p>
+</dd></dl>
+
+<dl class="java field">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionDeltaVStatus.AEROBRAKED">
+<span class="pre">public</span> <a class="reference internal" href="#krpc.client.services.KSA.MissionDeltaVStatus" title="krpc.client.services.KSA.MissionDeltaVStatus"><span class="pre">MissionDeltaVStatus</span></a> <span class="sig-name descname"><span class="pre">AEROBRAKED</span></span><a class="headerlink" href="#krpc.client.services.KSA.MissionDeltaVStatus.AEROBRAKED" title="Link to this definition">#</a></dt>
+<dd><p>The step slows in the atmosphere.</p>
+</dd></dl>
+
+<dl class="java field">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionDeltaVStatus.NO_ENGINES">
+<span class="pre">public</span> <a class="reference internal" href="#krpc.client.services.KSA.MissionDeltaVStatus" title="krpc.client.services.KSA.MissionDeltaVStatus"><span class="pre">MissionDeltaVStatus</span></a> <span class="sig-name descname"><span class="pre">NO_ENGINES</span></span><a class="headerlink" href="#krpc.client.services.KSA.MissionDeltaVStatus.NO_ENGINES" title="Link to this definition">#</a></dt>
+<dd><p>The vehicle has no engines to fly the step.</p>
+</dd></dl>
+
+<dl class="java field">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionDeltaVStatus.INTERSTELLAR">
+<span class="pre">public</span> <a class="reference internal" href="#krpc.client.services.KSA.MissionDeltaVStatus" title="krpc.client.services.KSA.MissionDeltaVStatus"><span class="pre">MissionDeltaVStatus</span></a> <span class="sig-name descname"><span class="pre">INTERSTELLAR</span></span><a class="headerlink" href="#krpc.client.services.KSA.MissionDeltaVStatus.INTERSTELLAR" title="Link to this definition">#</a></dt>
+<dd><p>The step goes to another star system.</p>
+</dd></dl>
+
+<dl class="java field">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionDeltaVStatus.UNKNOWN_BODY">
+<span class="pre">public</span> <a class="reference internal" href="#krpc.client.services.KSA.MissionDeltaVStatus" title="krpc.client.services.KSA.MissionDeltaVStatus"><span class="pre">MissionDeltaVStatus</span></a> <span class="sig-name descname"><span class="pre">UNKNOWN_BODY</span></span><a class="headerlink" href="#krpc.client.services.KSA.MissionDeltaVStatus.UNKNOWN_BODY" title="Link to this definition">#</a></dt>
+<dd><p>The body of the step is not in the current star system.</p>
+</dd></dl>
+
+<dl class="java field">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionDeltaVStatus.DONE">
+<span class="pre">public</span> <a class="reference internal" href="#krpc.client.services.KSA.MissionDeltaVStatus" title="krpc.client.services.KSA.MissionDeltaVStatus"><span class="pre">MissionDeltaVStatus</span></a> <span class="sig-name descname"><span class="pre">DONE</span></span><a class="headerlink" href="#krpc.client.services.KSA.MissionDeltaVStatus.DONE" title="Link to this definition">#</a></dt>
+<dd><p>The vehicle has done the step.</p>
+</dd></dl>
+
+<dl class="java field">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionDeltaVStatus.FROM_BURNS">
+<span class="pre">public</span> <a class="reference internal" href="#krpc.client.services.KSA.MissionDeltaVStatus" title="krpc.client.services.KSA.MissionDeltaVStatus"><span class="pre">MissionDeltaVStatus</span></a> <span class="sig-name descname"><span class="pre">FROM_BURNS</span></span><a class="headerlink" href="#krpc.client.services.KSA.MissionDeltaVStatus.FROM_BURNS" title="Link to this definition">#</a></dt>
+<dd><p>The sum of the burns planned for the step.</p>
+</dd></dl>
+
+<dl class="java field">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionDeltaVStatus.UNDER_WAY">
+<span class="pre">public</span> <a class="reference internal" href="#krpc.client.services.KSA.MissionDeltaVStatus" title="krpc.client.services.KSA.MissionDeltaVStatus"><span class="pre">MissionDeltaVStatus</span></a> <span class="sig-name descname"><span class="pre">UNDER_WAY</span></span><a class="headerlink" href="#krpc.client.services.KSA.MissionDeltaVStatus.UNDER_WAY" title="Link to this definition">#</a></dt>
+<dd><p>The vehicle is flying the step.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="java type">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionBurnPlanStatus">
+<span class="pre">public</span> <span class="pre">enum</span> <span class="sig-name descname"><span class="pre">MissionBurnPlanStatus</span></span><a class="headerlink" href="#krpc.client.services.KSA.MissionBurnPlanStatus" title="Link to this definition">#</a></dt>
+<dd><p>The outcome of planning the burns of a mission. See <a class="reference internal" href="#krpc.client.services.KSA.Mission.planBurns()" title="krpc.client.services.KSA.Mission.planBurns()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Mission.planBurns()</span></code></a>.</p>
+<dl class="java field">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionBurnPlanStatus.COMPLETE">
+<span class="pre">public</span> <a class="reference internal" href="#krpc.client.services.KSA.MissionBurnPlanStatus" title="krpc.client.services.KSA.MissionBurnPlanStatus"><span class="pre">MissionBurnPlanStatus</span></a> <span class="sig-name descname"><span class="pre">COMPLETE</span></span><a class="headerlink" href="#krpc.client.services.KSA.MissionBurnPlanStatus.COMPLETE" title="Link to this definition">#</a></dt>
+<dd><p>Burns are planned for every step.</p>
+</dd></dl>
+
+<dl class="java field">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionBurnPlanStatus.STOPPED_AT_LAND">
+<span class="pre">public</span> <a class="reference internal" href="#krpc.client.services.KSA.MissionBurnPlanStatus" title="krpc.client.services.KSA.MissionBurnPlanStatus"><span class="pre">MissionBurnPlanStatus</span></a> <span class="sig-name descname"><span class="pre">STOPPED_AT_LAND</span></span><a class="headerlink" href="#krpc.client.services.KSA.MissionBurnPlanStatus.STOPPED_AT_LAND" title="Link to this definition">#</a></dt>
+<dd><p>Planning stopped at a landing, which the planner leaves to the pilot.</p>
+</dd></dl>
+
+<dl class="java field">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionBurnPlanStatus.LANDING_MISSES_DESTINATION">
+<span class="pre">public</span> <a class="reference internal" href="#krpc.client.services.KSA.MissionBurnPlanStatus" title="krpc.client.services.KSA.MissionBurnPlanStatus"><span class="pre">MissionBurnPlanStatus</span></a> <span class="sig-name descname"><span class="pre">LANDING_MISSES_DESTINATION</span></span><a class="headerlink" href="#krpc.client.services.KSA.MissionBurnPlanStatus.LANDING_MISSES_DESTINATION" title="Link to this definition">#</a></dt>
+<dd><p>The path lands short of the destination.</p>
+</dd></dl>
+
+<dl class="java field">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionBurnPlanStatus.STOPPED_AT_AEROBRAKE">
+<span class="pre">public</span> <a class="reference internal" href="#krpc.client.services.KSA.MissionBurnPlanStatus" title="krpc.client.services.KSA.MissionBurnPlanStatus"><span class="pre">MissionBurnPlanStatus</span></a> <span class="sig-name descname"><span class="pre">STOPPED_AT_AEROBRAKE</span></span><a class="headerlink" href="#krpc.client.services.KSA.MissionBurnPlanStatus.STOPPED_AT_AEROBRAKE" title="Link to this definition">#</a></dt>
+<dd><p>Planning stopped at an aerobrake, which changes the orbit in a way the planner cannot predict.</p>
+</dd></dl>
+
+<dl class="java field">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionBurnPlanStatus.STEP_NOT_PLANNABLE">
+<span class="pre">public</span> <a class="reference internal" href="#krpc.client.services.KSA.MissionBurnPlanStatus" title="krpc.client.services.KSA.MissionBurnPlanStatus"><span class="pre">MissionBurnPlanStatus</span></a> <span class="sig-name descname"><span class="pre">STEP_NOT_PLANNABLE</span></span><a class="headerlink" href="#krpc.client.services.KSA.MissionBurnPlanStatus.STEP_NOT_PLANNABLE" title="Link to this definition">#</a></dt>
+<dd><p>A step cannot be planned.</p>
+</dd></dl>
+
+<dl class="java field">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionBurnPlanStatus.NO_USABLE_TRANSFER">
+<span class="pre">public</span> <a class="reference internal" href="#krpc.client.services.KSA.MissionBurnPlanStatus" title="krpc.client.services.KSA.MissionBurnPlanStatus"><span class="pre">MissionBurnPlanStatus</span></a> <span class="sig-name descname"><span class="pre">NO_USABLE_TRANSFER</span></span><a class="headerlink" href="#krpc.client.services.KSA.MissionBurnPlanStatus.NO_USABLE_TRANSFER" title="Link to this definition">#</a></dt>
+<dd><p>No transfer to the next body was found.</p>
+</dd></dl>
+
+<dl class="java field">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionBurnPlanStatus.CORRECTION_FAILED">
+<span class="pre">public</span> <a class="reference internal" href="#krpc.client.services.KSA.MissionBurnPlanStatus" title="krpc.client.services.KSA.MissionBurnPlanStatus"><span class="pre">MissionBurnPlanStatus</span></a> <span class="sig-name descname"><span class="pre">CORRECTION_FAILED</span></span><a class="headerlink" href="#krpc.client.services.KSA.MissionBurnPlanStatus.CORRECTION_FAILED" title="Link to this definition">#</a></dt>
+<dd><p>A correction burn could not be planned.</p>
+</dd></dl>
+
+<dl class="java field">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionBurnPlanStatus.MISSES_TARGET">
+<span class="pre">public</span> <a class="reference internal" href="#krpc.client.services.KSA.MissionBurnPlanStatus" title="krpc.client.services.KSA.MissionBurnPlanStatus"><span class="pre">MissionBurnPlanStatus</span></a> <span class="sig-name descname"><span class="pre">MISSES_TARGET</span></span><a class="headerlink" href="#krpc.client.services.KSA.MissionBurnPlanStatus.MISSES_TARGET" title="Link to this definition">#</a></dt>
+<dd><p>The path misses the target body.</p>
+</dd></dl>
+
+<dl class="java field">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionBurnPlanStatus.NO_PATH_ONWARD">
+<span class="pre">public</span> <a class="reference internal" href="#krpc.client.services.KSA.MissionBurnPlanStatus" title="krpc.client.services.KSA.MissionBurnPlanStatus"><span class="pre">MissionBurnPlanStatus</span></a> <span class="sig-name descname"><span class="pre">NO_PATH_ONWARD</span></span><a class="headerlink" href="#krpc.client.services.KSA.MissionBurnPlanStatus.NO_PATH_ONWARD" title="Link to this definition">#</a></dt>
+<dd><p>No path leads on from a step.</p>
+</dd></dl>
+
+<dl class="java field">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionBurnPlanStatus.CANCELED">
+<span class="pre">public</span> <a class="reference internal" href="#krpc.client.services.KSA.MissionBurnPlanStatus" title="krpc.client.services.KSA.MissionBurnPlanStatus"><span class="pre">MissionBurnPlanStatus</span></a> <span class="sig-name descname"><span class="pre">CANCELED</span></span><a class="headerlink" href="#krpc.client.services.KSA.MissionBurnPlanStatus.CANCELED" title="Link to this definition">#</a></dt>
+<dd><p>The planning was canceled.</p>
+</dd></dl>
+
+<dl class="java field">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionBurnPlanStatus.FAILED">
+<span class="pre">public</span> <a class="reference internal" href="#krpc.client.services.KSA.MissionBurnPlanStatus" title="krpc.client.services.KSA.MissionBurnPlanStatus"><span class="pre">MissionBurnPlanStatus</span></a> <span class="sig-name descname"><span class="pre">FAILED</span></span><a class="headerlink" href="#krpc.client.services.KSA.MissionBurnPlanStatus.FAILED" title="Link to this definition">#</a></dt>
+<dd><p>The planner failed.</p>
+</dd></dl>
+
+<dl class="java field">
+<dt class="sig sig-object java" id="krpc.client.services.KSA.MissionBurnPlanStatus.UNDER_WAY_MISSES">
+<span class="pre">public</span> <a class="reference internal" href="#krpc.client.services.KSA.MissionBurnPlanStatus" title="krpc.client.services.KSA.MissionBurnPlanStatus"><span class="pre">MissionBurnPlanStatus</span></a> <span class="sig-name descname"><span class="pre">UNDER_WAY_MISSES</span></span><a class="headerlink" href="#krpc.client.services.KSA.MissionBurnPlanStatus.UNDER_WAY_MISSES" title="Link to this definition">#</a></dt>
+<dd><p>The step under way misses its target.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="java type">
 <dt class="sig sig-object java" id="krpc.client.services.KSA.MissionLeg">
 <span class="pre">public</span> <span class="pre">enum</span> <span class="sig-name descname"><span class="pre">MissionLeg</span></span><a class="headerlink" href="#krpc.client.services.KSA.MissionLeg" title="Link to this definition">#</a></dt>
 <dd><p>A leg of a mission. See <a class="reference internal" href="#krpc.client.services.KSA.HabitatZone.plannedKittens(MissionLeg)" title="krpc.client.services.KSA.HabitatZone.plannedKittens(MissionLeg)"><code class="xref java java-meth docutils literal notranslate"><span class="pre">HabitatZone.plannedKittens(MissionLeg)</span></code></a>.</p>
@@ -1205,8 +1950,8 @@ until it has.</p>
 the life support window shows it. Obtained from <a class="reference internal" href="#krpc.client.services.KSA.HabitatZone.getMissionSupplies()" title="krpc.client.services.KSA.HabitatZone.getMissionSupplies()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">HabitatZone.getMissionSupplies()</span></code></a>.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The check takes the legs left in the mission as planned, counted from the vehicle’s
-launch, and the kittens planned for each leg. The times are from now.</p>
+<p>The check takes the legs left in the mission, as <a class="reference internal" href="#krpc.client.services.KSA.Mission.getTimeLeft()" title="krpc.client.services.KSA.Mission.getTimeLeft()"><code class="xref java java-meth docutils literal notranslate"><span class="pre">Mission.getTimeLeft()</span></code></a> counts
+them, and the kittens planned for each leg. The times are from now.</p>
 </div>
 <dl class="java method">
 <dt class="sig sig-object java" id="krpc.client.services.KSA.MissionSupplies.getVerdict()">
@@ -1342,6 +2087,9 @@ this habitat holds fewer, or the other has less room.</p>
 <li><p><strong>meals</strong> (<span><code class="xref java java-type docutils literal notranslate"><span class="pre">int</span></code></span>) – The number of meals to move.</p></li>
 <li><p><strong>canisters</strong> (<span><code class="xref java java-type docutils literal notranslate"><span class="pre">int</span></code></span>) – The number of canisters to move.</p></li>
 </ul>
+</dd>
+<dt class="field-even">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-even"><p>May take more than one game update to complete.</p>
 </dd>
 </dl>
 <div class="admonition note">

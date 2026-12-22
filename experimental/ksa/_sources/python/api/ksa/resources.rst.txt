@@ -92,8 +92,8 @@ Resources
       .. note::
 
          Propellant flows from tanks transferring out to tanks of the same vehicle transferring
-         in, and the transfer draws battery power. Setting a transfer throws an exception if
-         the running version of KSA does not support it.
+         in, and the transfer draws battery power. Setting a direction starts the vehicle's
+         transfer, as the part window's buttons do. See :attr:`Vehicle.resource_transfer`.
 
 
 
@@ -107,7 +107,7 @@ Resources
       No transfer.
 
 
-   .. data:: in
+   .. data:: in_
 
       Into the tank, from tanks transferring out.
 
@@ -115,6 +115,303 @@ Resources
    .. data:: out
 
       Out of the tank, to tanks transferring in.
+
+
+
+.. class:: ResourceTransfer
+
+   The transfer of propellant between a vehicle's tanks, or of charge between its batteries,
+   as the game's Resources window sets it up. Obtained from
+   :attr:`Vehicle.resource_transfer`.
+
+   .. note::
+
+      A vehicle has one transfer. It runs from the tanks or batteries on its from side to those
+      on its to side, until the from side is empty or the to side full. Pumping propellant
+      draws power. The game does not save the transfer.
+
+   .. attribute:: kind
+
+      Whether the transfer moves propellant or charge.
+
+      :Attribute: Can be read or written
+      :rtype: :class:`TransferKind`
+   
+
+      .. note::
+
+         Changing it stops the transfer. Adding a tank or a battery sets it.
+
+   .. attribute:: from_tanks
+
+      The tanks the transfer draws from.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: list(:class:`Tank`)
+   
+
+   .. attribute:: to_tanks
+
+      The tanks the transfer fills.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: list(:class:`Tank`)
+   
+
+   .. attribute:: from_batteries
+
+      The batteries the transfer draws from.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: list(:class:`Battery`)
+   
+
+   .. attribute:: to_batteries
+
+      The batteries the transfer charges.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: list(:class:`Battery`)
+   
+
+   .. method:: add_tank(tank, side)
+
+      Put a tank on a side of the transfer, and set :attr:`ResourceTransfer.kind` to tanks.
+
+      :param Tank tank: A tank of the vehicle.
+      :param TransferSide side: The side.
+   
+
+      .. note::
+
+         Throws an exception if the tank is not in the vehicle.
+
+   .. method:: remove_tank(tank)
+
+      Take a tank off the transfer.
+
+      :param Tank tank: The tank.
+   
+
+   .. method:: add_battery(battery, side)
+
+      Put a battery on a side of the transfer, and set :attr:`ResourceTransfer.kind` to batteries.
+
+      :param Battery battery: A battery of the vehicle.
+      :param TransferSide side: The side.
+   
+
+      .. note::
+
+         Throws an exception if the battery is not in the vehicle.
+
+   .. method:: remove_battery(battery)
+
+      Take a battery off the transfer.
+
+      :param Battery battery: The battery.
+   
+
+   .. method:: clear()
+
+      Take every tank and battery off the transfer, and stop it.
+
+   
+
+   .. attribute:: resources
+
+      The names of the substances the vehicle's tanks hold, which
+      :attr:`ResourceTransfer.resource` can be set to.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: list(str)
+   
+
+   .. attribute:: mixtures
+
+      The names of the mixtures the vehicle's tanks are set up for, which
+      :attr:`ResourceTransfer.mixture` can be set to.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: list(str)
+   
+
+   .. attribute:: resource
+
+      The name of the one substance the transfer moves, or ``None`` if it moves every
+      substance or a mixture.
+
+      :Attribute: Can be read or written
+      :rtype: str or None
+   
+
+      .. note::
+
+         Setting it clears :attr:`ResourceTransfer.mixture`. Throws an exception if no tank of the vehicle
+         holds the substance. See :attr:`ResourceTransfer.resources`.
+
+   .. attribute:: mixture
+
+      The name of the mixture the transfer moves, at its mix ratio, or ``None`` if it
+      moves no mixture.
+
+      :Attribute: Can be read or written
+      :rtype: str or None
+   
+
+      .. note::
+
+         Setting it clears :attr:`ResourceTransfer.resource`. Throws an exception if no tank of the vehicle
+         is set up for the mixture. See :attr:`ResourceTransfer.mixtures`.
+
+   .. attribute:: amount_limit
+
+      The amount after which the transfer stops, in kilograms of propellant or joules of
+      charge. Infinite for no limit.
+
+      :Attribute: Can be read or written
+      :rtype: float
+   
+
+      .. note::
+
+         Throws an exception if the amount is not a positive number.
+
+   .. attribute:: moved
+
+      The amount the transfer has moved since it started, in kilograms of propellant or
+      joules of charge.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: float
+   
+
+   .. attribute:: running
+
+      Whether the transfer is running.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: bool
+   
+
+      .. note::
+
+         A running transfer waits while it has no power or the propellant use of its tanks
+         is off. See :attr:`ResourceTransfer.block`.
+
+   .. attribute:: block
+
+      Why the transfer waits or last stopped, or :attr:`TransferBlock.none` if it is
+      moving or has never run.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: :class:`TransferBlock`
+   
+
+   .. method:: start()
+
+      Start the transfer.
+
+   
+
+      .. note::
+
+         Throws an exception if the transfer cannot start, with the reason the Resources
+         window gives.
+
+   .. method:: stop()
+
+      Stop the transfer.
+
+   
+
+
+
+.. class:: TransferKind
+
+   What a resource transfer moves. See :attr:`ResourceTransfer.kind`.
+
+
+   .. data:: tanks
+
+      Propellant between tanks.
+
+
+   .. data:: batteries
+
+      Charge between batteries.
+
+
+
+.. class:: TransferSide
+
+   The side of a resource transfer a tank or battery is on.
+
+
+   .. data:: from_
+
+      The transfer draws from it.
+
+
+   .. data:: to
+
+      The transfer fills it.
+
+
+
+.. class:: TransferBlock
+
+   Why a resource transfer is not moving. See :attr:`ResourceTransfer.block`.
+
+
+   .. data:: none
+
+      Nothing blocks the transfer.
+
+
+   .. data:: no_from
+
+      No tank or battery is on the from side.
+
+
+   .. data:: no_to
+
+      No tank or battery is on the to side.
+
+
+   .. data:: nothing_matches
+
+      The from side holds nothing the to side can take.
+
+
+   .. data:: from_empty
+
+      The from side is empty.
+
+
+   .. data:: to_full
+
+      The to side is full.
+
+
+   .. data:: no_power
+
+      The pumps have no power.
+
+
+   .. data:: from_use_disabled
+
+      Propellant use is off for the tanks on the from side.
+
+
+   .. data:: amount_reached
+
+      The transfer moved its amount limit.
+
+
+   .. data:: not_wired
+
+      The batteries are not on the same electrical circuit.
 
 
 

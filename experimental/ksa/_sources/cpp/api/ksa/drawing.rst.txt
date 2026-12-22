@@ -28,7 +28,7 @@ Drawing
 
    
 
-   .. function:: static Line add_direction(krpc::Connection& connection, std::tuple<double, double, double> direction, ReferenceFrame reference_frame, float length = 1e+01f, bool visible = true)
+   .. function:: static Line add_direction(krpc::Connection& connection, std::tuple<double, double, double> direction, ReferenceFrame reference_frame, float length = 10.0f, bool visible = true)
 
       Draw a line from the origin of a reference frame in a direction.
 
@@ -137,9 +137,53 @@ Drawing
 
 
 
+.. class:: Drawable
+
+   The base class of arcs, boxes, circles, lines, polylines, spheres and text.
+
+   | Derived classes: :class:`Arc`, :class:`Box`, :class:`Circle`, :class:`Line`, :class:`Polyline`, :class:`Sphere`, :class:`Text`
+
+   .. function:: ReferenceFrame reference_frame()
+   .. function:: void set_reference_frame(ReferenceFrame value)
+
+      The reference frame for the positions and directions of the object.
+
+   
+
+   .. function:: bool visible()
+   .. function:: void set_visible(bool value)
+
+      Whether the object is visible.
+
+   
+
+   .. function:: StdLib::ColorRGB color()
+   .. function:: void set_color(StdLib::ColorRGB value)
+
+      The color of the object, as an RGB triple with components from 0 to 1.
+
+   
+
+   .. function:: void remove()
+
+      Remove the object.
+
+
+   
+
+
+
 .. class:: Line
 
    A line. Created using :func:`Drawing::add_line` or :func:`Drawing::add_direction`.
+
+   | Base class: :class:`Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Drawable`: :func:`reference_frame <Drawable::reference_frame>`, :func:`set_reference_frame <Drawable::set_reference_frame>`, :func:`visible <Drawable::visible>`, :func:`set_visible <Drawable::set_visible>`, :func:`color <Drawable::color>`, :func:`set_color <Drawable::set_color>`, :func:`remove <Drawable::remove>`
 
    .. function:: std::tuple<double, double, double> start()
    .. function:: void set_start(std::tuple<double, double, double> value)
@@ -155,39 +199,19 @@ Drawing
 
    
 
-   .. function:: ReferenceFrame reference_frame()
-   .. function:: void set_reference_frame(ReferenceFrame value)
-
-      The reference frame for the positions and directions of the object.
-
-   
-
-   .. function:: bool visible()
-   .. function:: void set_visible(bool value)
-
-      Whether the object is visible.
-
-   
-
-   .. function:: StdLib::ColorRGB color()
-   .. function:: void set_color(StdLib::ColorRGB value)
-
-      The color of the object, as an RGB triple with components from 0 to 1.
-
-   
-
-   .. function:: void remove()
-
-      Remove the object.
-
-
-   
-
 
 
 .. class:: Polyline
 
    A line through a list of points. Created using :func:`Drawing::add_polyline`.
+
+   | Base class: :class:`Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Drawable`: :func:`reference_frame <Drawable::reference_frame>`, :func:`set_reference_frame <Drawable::set_reference_frame>`, :func:`visible <Drawable::visible>`, :func:`set_visible <Drawable::set_visible>`, :func:`color <Drawable::color>`, :func:`set_color <Drawable::set_color>`, :func:`remove <Drawable::remove>`
 
    .. function:: std::vector<std::tuple<double, double, double>> vertices()
    .. function:: void set_vertices(std::vector<std::tuple<double, double, double>> value)
@@ -203,39 +227,19 @@ Drawing
 
    
 
-   .. function:: ReferenceFrame reference_frame()
-   .. function:: void set_reference_frame(ReferenceFrame value)
-
-      The reference frame for the positions and directions of the object.
-
-   
-
-   .. function:: bool visible()
-   .. function:: void set_visible(bool value)
-
-      Whether the object is visible.
-
-   
-
-   .. function:: StdLib::ColorRGB color()
-   .. function:: void set_color(StdLib::ColorRGB value)
-
-      The color of the object, as an RGB triple with components from 0 to 1.
-
-   
-
-   .. function:: void remove()
-
-      Remove the object.
-
-
-   
-
 
 
 .. class:: Circle
 
    A circle. Created using :func:`Drawing::add_circle`.
+
+   | Base class: :class:`Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Drawable`: :func:`reference_frame <Drawable::reference_frame>`, :func:`set_reference_frame <Drawable::set_reference_frame>`, :func:`visible <Drawable::visible>`, :func:`set_visible <Drawable::set_visible>`, :func:`color <Drawable::color>`, :func:`set_color <Drawable::set_color>`, :func:`remove <Drawable::remove>`
 
    .. function:: std::tuple<double, double, double> center()
    .. function:: void set_center(std::tuple<double, double, double> value)
@@ -258,39 +262,19 @@ Drawing
 
    
 
-   .. function:: ReferenceFrame reference_frame()
-   .. function:: void set_reference_frame(ReferenceFrame value)
-
-      The reference frame for the positions and directions of the object.
-
-   
-
-   .. function:: bool visible()
-   .. function:: void set_visible(bool value)
-
-      Whether the object is visible.
-
-   
-
-   .. function:: StdLib::ColorRGB color()
-   .. function:: void set_color(StdLib::ColorRGB value)
-
-      The color of the object, as an RGB triple with components from 0 to 1.
-
-   
-
-   .. function:: void remove()
-
-      Remove the object.
-
-
-   
-
 
 
 .. class:: Arc
 
    An arc of a circle. Created using :func:`Drawing::add_arc`.
+
+   | Base class: :class:`Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Drawable`: :func:`reference_frame <Drawable::reference_frame>`, :func:`set_reference_frame <Drawable::set_reference_frame>`, :func:`visible <Drawable::visible>`, :func:`set_visible <Drawable::set_visible>`, :func:`color <Drawable::color>`, :func:`set_color <Drawable::set_color>`, :func:`remove <Drawable::remove>`
 
    .. function:: std::tuple<double, double, double> center()
    .. function:: void set_center(std::tuple<double, double, double> value)
@@ -331,39 +315,19 @@ Drawing
 
    
 
-   .. function:: ReferenceFrame reference_frame()
-   .. function:: void set_reference_frame(ReferenceFrame value)
-
-      The reference frame for the positions and directions of the object.
-
-   
-
-   .. function:: bool visible()
-   .. function:: void set_visible(bool value)
-
-      Whether the object is visible.
-
-   
-
-   .. function:: StdLib::ColorRGB color()
-   .. function:: void set_color(StdLib::ColorRGB value)
-
-      The color of the object, as an RGB triple with components from 0 to 1.
-
-   
-
-   .. function:: void remove()
-
-      Remove the object.
-
-
-   
-
 
 
 .. class:: Box
 
    The edges of a box. Created using :func:`Drawing::add_box`.
+
+   | Base class: :class:`Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Drawable`: :func:`reference_frame <Drawable::reference_frame>`, :func:`set_reference_frame <Drawable::set_reference_frame>`, :func:`visible <Drawable::visible>`, :func:`set_visible <Drawable::set_visible>`, :func:`color <Drawable::color>`, :func:`set_color <Drawable::set_color>`, :func:`remove <Drawable::remove>`
 
    .. function:: std::tuple<double, double, double> center()
    .. function:: void set_center(std::tuple<double, double, double> value)
@@ -386,39 +350,19 @@ Drawing
 
    
 
-   .. function:: ReferenceFrame reference_frame()
-   .. function:: void set_reference_frame(ReferenceFrame value)
-
-      The reference frame for the positions and directions of the object.
-
-   
-
-   .. function:: bool visible()
-   .. function:: void set_visible(bool value)
-
-      Whether the object is visible.
-
-   
-
-   .. function:: StdLib::ColorRGB color()
-   .. function:: void set_color(StdLib::ColorRGB value)
-
-      The color of the object, as an RGB triple with components from 0 to 1.
-
-   
-
-   .. function:: void remove()
-
-      Remove the object.
-
-
-   
-
 
 
 .. class:: Sphere
 
    A solid sphere. Created using :func:`Drawing::add_sphere`.
+
+   | Base class: :class:`Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Drawable`: :func:`reference_frame <Drawable::reference_frame>`, :func:`set_reference_frame <Drawable::set_reference_frame>`, :func:`visible <Drawable::visible>`, :func:`set_visible <Drawable::set_visible>`, :func:`color <Drawable::color>`, :func:`set_color <Drawable::set_color>`, :func:`remove <Drawable::remove>`
 
    .. function:: std::tuple<double, double, double> center()
    .. function:: void set_center(std::tuple<double, double, double> value)
@@ -434,34 +378,6 @@ Drawing
 
    
 
-   .. function:: ReferenceFrame reference_frame()
-   .. function:: void set_reference_frame(ReferenceFrame value)
-
-      The reference frame for the positions and directions of the object.
-
-   
-
-   .. function:: bool visible()
-   .. function:: void set_visible(bool value)
-
-      Whether the object is visible.
-
-   
-
-   .. function:: StdLib::ColorRGB color()
-   .. function:: void set_color(StdLib::ColorRGB value)
-
-      The color of the object, as an RGB triple with components from 0 to 1.
-
-   
-
-   .. function:: void remove()
-
-      Remove the object.
-
-
-   
-
 
 
 .. class:: Text
@@ -471,6 +387,14 @@ Drawing
    .. note::
 
       The text is hidden with the game's UI.
+
+   | Base class: :class:`Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Drawable`: :func:`reference_frame <Drawable::reference_frame>`, :func:`set_reference_frame <Drawable::set_reference_frame>`, :func:`visible <Drawable::visible>`, :func:`set_visible <Drawable::set_visible>`, :func:`color <Drawable::color>`, :func:`set_color <Drawable::set_color>`, :func:`remove <Drawable::remove>`
 
    .. function:: std::string content()
    .. function:: void set_content(std::string value)
@@ -490,30 +414,3 @@ Drawing
    .. function:: void set_size(float value)
 
       The height of the font, in pixels.
-
-   
-
-   .. function:: ReferenceFrame reference_frame()
-   .. function:: void set_reference_frame(ReferenceFrame value)
-
-      The reference frame for the positions and directions of the object.
-
-   
-
-   .. function:: bool visible()
-   .. function:: void set_visible(bool value)
-
-      Whether the object is visible.
-
-   
-
-   .. function:: StdLib::ColorRGB color()
-   .. function:: void set_color(StdLib::ColorRGB value)
-
-      The color of the object, as an RGB triple with components from 0 to 1.
-
-   
-
-   .. function:: void remove()
-
-      Remove the object.

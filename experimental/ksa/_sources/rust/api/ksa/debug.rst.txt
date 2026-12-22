@@ -1,0 +1,195 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc_ksa::ksa
+
+Debug
+=====
+
+
+.. rust:struct:: Debug
+
+   Changes the state of the simulation directly, as the game's debug windows and console
+   commands do: teleporting a vehicle, setting its attitude, refilling its tanks.
+
+   .. rust:fn:: set_circular_orbit(connection: &krpc::Connection, vehicle: &Vehicle, body: &Body, altitude: f64) -> krpc::Result<()>
+
+      Move a vehicle onto a circular orbit around a body, and return once it is there.
+
+      :param vehicle: The vehicle.
+      :param body: The body to orbit.
+      :param altitude: The altitude of the orbit above the mean radius, in meters.
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         Throws an exception if the game cannot compute the vehicle's trajectory on the
+         orbit.
+
+   .. rust:fn:: set_orbit(connection: &krpc::Connection, vehicle: &Vehicle, body: &Body, semi_major_axis: f64, eccentricity: f64, inclination: f64, longitude_of_ascending_node: f64, argument_of_periapsis: f64, mean_anomaly_at_epoch: f64, epoch: f64) -> krpc::Result<()>
+
+      Move a vehicle onto the orbit with the given elements, and return once it is there.
+      The angles are those of :rust:struct:`~krpc_ksa::ksa::Orbit`.
+
+      :param vehicle: The vehicle.
+      :param body: The body to orbit.
+      :param semi_major_axis: The semi-major axis, in meters. Negative or positive for a hyperbolic orbit.
+      :param eccentricity: The eccentricity. Below 1 for an elliptical orbit, and above 1 for a hyperbolic one.
+      :param inclination: The inclination, in radians.
+      :param longitude_of_ascending_node: The longitude of the ascending node, in radians.
+      :param argument_of_periapsis: The argument of periapsis, in radians.
+      :param mean_anomaly_at_epoch: The mean anomaly at the epoch, in radians.
+      :param epoch: The universal time of the epoch, in seconds.
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         Throws an exception if the game cannot compute the vehicle's trajectory on the
+         orbit.
+
+   .. rust:fn:: set_landed(connection: &krpc::Connection, vehicle: &Vehicle, body: &Body, latitude: f64, longitude: f64) -> krpc::Result<()>
+
+      Place a vehicle on the surface of a body, as the game's teleport window does, and
+      return once it is there.
+
+      :param vehicle: The vehicle.
+      :param body: The body to land on.
+      :param latitude: The latitude, in degrees.
+      :param longitude: The longitude, in degrees.
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         Throws an exception if the body has no surface.
+
+   .. rust:fn:: set_position(connection: &krpc::Connection, vehicle: &Vehicle, position: [f64; 3], reference_frame: &ReferenceFrame) -> krpc::Result<()>
+
+      Move a vehicle to the given position, keeping its velocity, and return once it is
+      there.
+
+      :param vehicle: The vehicle.
+      :param position: The position of the vehicle, in meters.
+      :param reference_frame: The reference frame of the position.
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         This is the inverse of :rust:fn:`~krpc_ksa::ksa::Vehicle::position`. The vehicle keeps orbiting
+         the same body.
+
+   .. rust:fn:: set_velocity(connection: &krpc::Connection, vehicle: &Vehicle, velocity: [f64; 3], reference_frame: &ReferenceFrame) -> krpc::Result<()>
+
+      Set the velocity of a vehicle, keeping its position, and return once it is set.
+
+      :param vehicle: The vehicle.
+      :param velocity: The velocity of the vehicle, in meters per second.
+      :param reference_frame: The reference frame of the velocity.
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         This is the inverse of :rust:fn:`~krpc_ksa::ksa::Vehicle::velocity`. The vehicle keeps orbiting
+         the same body.
+
+   .. rust:fn:: set_rotation(connection: &krpc::Connection, vehicle: &Vehicle, rotation: [f64; 4], reference_frame: &ReferenceFrame) -> krpc::Result<()>
+
+      Set the rotation of a vehicle, and return once it is set.
+
+      :param vehicle: The vehicle.
+      :param rotation: The rotation of the vehicle, as a quaternion of the form ``(x, y, z, w)``.
+      :param reference_frame: The reference frame of the rotation.
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         This is the inverse of :rust:fn:`~krpc_ksa::ksa::Vehicle::rotation`.
+
+   .. rust:fn:: set_angular_velocity(connection: &krpc::Connection, vehicle: &Vehicle, angular_velocity: [f64; 3], reference_frame: &ReferenceFrame) -> krpc::Result<()>
+
+      Set the angular velocity of a vehicle, and return once it is set.
+
+      :param vehicle: The vehicle.
+      :param angular_velocity: The angular velocity, in radians per second. The vector points along the axis of rotation, and its length is the rate.
+      :param reference_frame: The reference frame of the angular velocity.
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         This is the inverse of :rust:fn:`~krpc_ksa::ksa::Vehicle::angular_velocity`.
+
+   .. rust:fn:: fill_resources(connection: &krpc::Connection, vehicle: &Vehicle) -> krpc::Result<()>
+
+      Fill the propellant and other substances in the tanks of a vehicle, as the game's
+      refill command does.
+
+      :param vehicle: The vehicle.
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         The batteries keep their charge.
+
+   .. rust:fn:: empty_resources(connection: &krpc::Connection, vehicle: &Vehicle) -> krpc::Result<()>
+
+      Empty the propellant and other substances in the tanks of a vehicle, as the game's
+      empty command does.
+
+      :param vehicle: The vehicle.
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         The batteries keep their charge.
+
+   .. rust:fn:: duplicate_vehicle(connection: &krpc::Connection, vehicle: &Vehicle, name: &str) -> krpc::Result<Vehicle>
+
+      Create a copy of a vehicle beside it, as the game's duplicate command does, and
+      return once it is created.
+
+      :param vehicle: The vehicle to copy.
+      :param name: The name of the copy.
+      :returns: The copy.
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         Throws an exception if the name is in use.
+
+   .. rust:fn:: explode_vehicle(connection: &krpc::Connection, vehicle: &Vehicle) -> krpc::Result<()>
+
+      Destroy a vehicle in an explosion, as the game's explode command does, and return
+      once the vehicle is gone. Its crew are killed.
+
+      :param vehicle: The vehicle.
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+   .. rust:fn:: show_velocity_arrows(connection: &krpc::Connection, visible: bool) -> krpc::Result<()>
+
+      Show or hide the game's debug arrows for the velocities of the vehicles.
+
+      :param visible: Whether to show the arrows.
+   
+
+   .. rust:fn:: run_command(connection: &krpc::Connection, command: &str) -> krpc::Result<Vec<String>>
+
+      Run a command in the game's console, as typed in the console.
+
+      :param command: The command and its arguments.
+      :returns: The console output of the command, one line per message.
+   
+
+      .. note::
+
+         Most commands write their messages to the game's log, not the returned output.
+         Throws an exception if the console has no such command, or the arguments are not
+         valid.

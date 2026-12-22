@@ -1,0 +1,265 @@
+.. default-domain:: js
+.. highlight:: js
+.. module:: KSA
+   :no-index:
+
+Comms
+=====
+
+
+.. class:: Comms
+
+   A vehicle's signal to a ground station, through the game's comms network. Obtained from
+   :meth:`KSA.Vehicle.getComms`.
+
+   .. note::
+
+      The game finds the signal of each vehicle once per simulation step, while
+      :func:`KSA.getSignalRequired` is true. A client controls a vehicle whatever its signal, until it disconnects.
+
+   .. method:: getCanCommunicate()
+
+      Whether the vehicle has a signal to a ground station. True while
+      :func:`KSA.getSignalRequired` is false.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``boolean``
+   
+
+   .. method:: getSignalStatus()
+
+      Whether the vehicle has a signal, or why not.
+
+      :Property: Read-only, cannot be set
+      :rtype: :class:`KSA.SignalStatus`
+   
+
+   .. method:: getGroundStation()
+
+      The name of the ground station the signal reaches, or ``null`` if it has none.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``string`` or ``null``
+   
+
+   .. method:: getRelay()
+
+      The vehicle the signal passes through first, or ``null`` if it goes straight to a
+      ground station.
+
+      :Property: Read-only, cannot be set
+      :rtype: :class:`KSA.Vehicle` or ``null``
+   
+
+      .. note::
+
+         For a vehicle without signal, this is the relay its signal came closest to reaching.
+
+   .. method:: getOccluder()
+
+      The body that blocks the signal, or ``null`` if none does.
+
+      :Property: Read-only, cannot be set
+      :rtype: :class:`KSA.Body` or ``null``
+   
+
+   .. method:: getHops()
+
+      The number of links from the vehicle to the ground station. Zero without a signal.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+   
+
+   .. method:: getRangeToGround()
+
+      The distance at which the vehicle's best antenna reaches a ground station, in meters.
+      Zero if the vehicle has no antenna.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+   
+
+      .. note::
+
+         The range follows the comms rules, such as :func:`KSA.getCommsRangeScale`.
+
+   .. method:: getRelayingFor()
+
+      The number of vehicles whose signal passes through this vehicle.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+   
+
+   .. method:: getPath()
+
+      The links from the vehicle to its ground station, in order. Empty without a signal.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``Array`` of :class:`KSA.CommsLink`
+   
+
+
+
+.. class:: SignalStatus
+
+   Whether a vehicle has a signal to a ground station, or why not. See :meth:`KSA.Comms.getSignalStatus`.
+
+
+   .. attribute:: notTracked
+
+      The game does not track signals, as :func:`KSA.getSignalRequired` is false.
+
+
+   .. attribute:: noAntenna
+
+      The vehicle has no antenna.
+
+
+   .. attribute:: lost
+
+      The vehicle has no signal, for a reason the game has not worked out.
+
+
+   .. attribute:: outOfRange
+
+      Every ground station and relay is out of range.
+
+
+   .. attribute:: occluded
+
+      A body blocks the signal. See :meth:`KSA.Comms.getOccluder`.
+
+
+   .. attribute:: relayUnpowered
+
+      The relay the signal would pass through has no power.
+
+
+   .. attribute:: connected
+
+      The vehicle has a signal.
+
+
+
+.. class:: CommsLink
+
+   A link in the path of a vehicle's signal to its ground station. Obtained from
+   :meth:`KSA.Comms.getPath`.
+
+   .. note::
+
+      The link is the one in the path when it was read. Read the path again for the current
+      links.
+
+   .. method:: getDistance()
+
+      The length of the link, in meters.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+   
+
+   .. method:: getRange()
+
+      The longest the link can be, in meters.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+   
+
+   .. method:: getVehicle()
+
+      The vehicle at the far end of the link, or ``null`` if it ends at a ground station.
+
+      :Property: Read-only, cannot be set
+      :rtype: :class:`KSA.Vehicle` or ``null``
+   
+
+   .. method:: getGroundStation()
+
+      The name of the ground station at the far end of the link, or ``null`` if it ends
+      at a vehicle.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``string`` or ``null``
+   
+
+
+
+.. class:: Antenna
+
+   An antenna, which links its vehicle to ground stations and other vehicles. Obtained from
+   :meth:`KSA.Part.getAntennas`.
+
+   .. note::
+
+      The range of a link is the square root of the range powers at its two ends. A vehicle
+      uses its antenna with the most range power.
+
+   .. method:: getPart()
+
+      The part the antenna is in.
+
+      :Property: Read-only, cannot be set
+      :rtype: :class:`KSA.Part`
+   
+
+   .. method:: getRangePower()
+
+      The range power of the antenna, in meters.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+   
+
+   .. method:: getRangeToGround()
+
+      The distance at which the antenna reaches a ground station, in meters.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+   
+
+      .. note::
+
+         The range follows the comms rules, such as :func:`KSA.getCommsRangeScale`, as the
+         editor's part info shows it.
+
+   .. method:: getRelayPower()
+
+      The power the antenna draws while it relays the signal of other vehicles, in watts.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+   
+
+   .. method:: getRelaying()
+
+      Whether the antenna relays the signal of other vehicles.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``boolean``
+   
+
+
+
+.. class:: SignalLossControl
+
+   What the player can still do with a probe that loses its signal. See :func:`KSA.getSignalLossControl`.
+
+
+   .. attribute:: noControl
+
+      Burns uploaded while the probe had a signal fly, and nothing else can be controlled.
+
+
+   .. attribute:: attitudeOnly
+
+      Attitude control only.
+
+
+   .. attribute:: full
+
+      Full control.

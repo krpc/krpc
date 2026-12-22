@@ -19,6 +19,7 @@ Debug
       :param Body body: The body to orbit.
       :param double altitude: The altitude of the orbit above the mean radius, in meters.
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -40,6 +41,7 @@ Debug
       :param double meanAnomalyAtEpoch: The mean anomaly at the epoch, in radians.
       :param double epoch: The universal time of the epoch, in seconds.
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -56,6 +58,7 @@ Debug
       :param double latitude: The latitude, in degrees.
       :param double longitude: The longitude, in degrees.
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -70,6 +73,7 @@ Debug
       :param org.javatuples.Triplet<Double,Double,Double> position: The position of the vehicle, in meters.
       :param ReferenceFrame referenceFrame: The reference frame of the position.
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -84,6 +88,7 @@ Debug
       :param org.javatuples.Triplet<Double,Double,Double> velocity: The velocity of the vehicle, in meters per second.
       :param ReferenceFrame referenceFrame: The reference frame of the velocity.
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -98,6 +103,7 @@ Debug
       :param org.javatuples.Quartet<Double,Double,Double,Double> rotation: The rotation of the vehicle, as a quaternion of the form ``(x, y, z, w)``.
       :param ReferenceFrame referenceFrame: The reference frame of the rotation.
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -111,6 +117,7 @@ Debug
       :param org.javatuples.Triplet<Double,Double,Double> angularVelocity: The angular velocity, in radians per second. The vector points along the axis of rotation, and its length is the rate.
       :param ReferenceFrame referenceFrame: The reference frame of the angular velocity.
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -123,6 +130,7 @@ Debug
 
       :param Vehicle vehicle: The vehicle.
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -135,6 +143,7 @@ Debug
 
       :param Vehicle vehicle: The vehicle.
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -149,6 +158,7 @@ Debug
       :param String name: The name of the copy.
       :returns: The copy.
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -161,6 +171,7 @@ Debug
 
       :param Vehicle vehicle: The vehicle.
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. method:: static void showVelocityArrows(Connection connection, boolean visible)
 

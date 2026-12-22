@@ -19,8 +19,9 @@ or :http:get:`/ksa/vehicles`.
    throws an exception afterwards.
 
 
-A ``Vehicle`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Vehicle`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /ksa/vehicle/(id)/name
@@ -56,6 +57,7 @@ an object takes it as ``(id)``.
 
    :param id: The identifier of the :ref:`Vehicle <http-KSA.Vehicle>` object.
 
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -85,6 +87,7 @@ an object takes it as ``(id)``.
 
    :param id: The identifier of the :ref:`Vehicle <http-KSA.Vehicle>` object.
 
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -441,8 +444,13 @@ an object takes it as ``(id)``.
 
 .. http:get:: /ksa/vehicle/(id)/controllable
 
-   Whether the vehicle can be flown. A vehicle needs a control module, and a crewed
-   vehicle with every kitten incapacitated also needs a probe core.
+   Whether the player can fly the vehicle. A vehicle needs a control module, and a
+   crewed vehicle with every kitten incapacitated also needs a probe core.
+
+   .. note::
+
+      A probe also needs a signal while the game requires one. A client controls a vehicle
+      without signal until it disconnects. See :http:get:`/ksa/vehicle/(id)/control-state`.
 
 
    :param id: The identifier of the :ref:`Vehicle <http-KSA.Vehicle>` object.
@@ -476,6 +484,36 @@ an object takes it as ``(id)``.
    :param id: The identifier of the :ref:`Vehicle <http-KSA.Vehicle>` object.
 
    :resjson KSA.ControlState value:
+
+
+
+
+.. http:get:: /ksa/vehicle/(id)/control-authority
+
+   How much of the vehicle the player controls.
+
+   .. note::
+
+      A probe without signal loses control while :http:get:`/ksa/signal-required` is true,
+      down to :http:get:`/ksa/signal-loss-control`. Clients control a vehicle whatever its
+      authority.
+
+
+   :param id: The identifier of the :ref:`Vehicle <http-KSA.Vehicle>` object.
+
+   :resjson KSA.ControlAuthority value:
+
+
+
+
+.. http:get:: /ksa/vehicle/(id)/comms
+
+   The vehicle's signal to a ground station.
+
+
+   :param id: The identifier of the :ref:`Vehicle <http-KSA.Vehicle>` object.
+
+   :resjson KSA.Comms value:
 
 
 
@@ -655,6 +693,18 @@ an object takes it as ``(id)``.
 
 
 
+.. http:get:: /ksa/vehicle/(id)/antennas
+
+   The vehicle's antennas.
+
+
+   :param id: The identifier of the :ref:`Vehicle <http-KSA.Vehicle>` object.
+
+   :resjson list<KSA.Antenna> value:
+
+
+
+
 .. http:get:: /ksa/vehicle/(id)/power-consumers
 
    The vehicle's power consumers.
@@ -760,6 +810,47 @@ an object takes it as ``(id)``.
    :param id: The identifier of the :ref:`Vehicle <http-KSA.Vehicle>` object.
 
    :resjson list<KSA.FuelLink> value:
+
+
+
+
+.. http:get:: /ksa/vehicle/(id)/resource-transfer
+
+   The transfer of propellant between the vehicle's tanks, or of charge between its
+   batteries.
+
+
+   :param id: The identifier of the :ref:`Vehicle <http-KSA.Vehicle>` object.
+
+   :resjson KSA.ResourceTransfer value:
+
+
+
+
+.. http:get:: /ksa/vehicle/(id)/destinations
+
+   The destinations the vehicle is at, the most specific first.
+
+   .. note::
+
+      The game checks a vehicle's destinations every few seconds.
+
+
+   :param id: The identifier of the :ref:`Vehicle <http-KSA.Vehicle>` object.
+
+   :resjson list<KSA.Destination> value:
+
+
+
+
+.. http:get:: /ksa/vehicle/(id)/firsts
+
+   The destinations the vehicle visited first, the latest first.
+
+
+   :param id: The identifier of the :ref:`Vehicle <http-KSA.Vehicle>` object.
+
+   :resjson list<KSA.Destination> value:
 
 
 
@@ -921,6 +1012,7 @@ an object takes it as ``(id)``.
    :reqjson float normal: Change in velocity along the orbit normal, in meters per second. Optional, defaults to ``0.0``.
    :reqjson float radial: Change in velocity radially outward, in meters per second. Optional, defaults to ``0.0``.
    :resjson KSA.Burn value: The burn.
+   :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -1178,6 +1270,211 @@ Passed and returned as the name of one of its values:
    The probe core is rebooting after a radiation upset.
 
 
+``"no_signal"``
+   The probe has no signal, and no crew that can fly it. Clients still control it.
+
+
+
+.. _http-KSA.ControlAuthority:
+
+.. rubric:: ControlAuthority
+
+How much of a vehicle the player controls. See :http:get:`/ksa/vehicle/(id)/control-authority`.
+
+Passed and returned as the name of one of its values:
+
+
+``"none"``
+   No control.
+
+
+``"uploaded_burns_only"``
+   Burns planned while the vehicle had a signal fly, and nothing else can be controlled.
+
+
+``"attitude_only"``
+   Attitude control only.
+
+
+``"full"``
+   Full control.
+
+
+
+.. _http-KSA.Destination:
+
+.. rubric:: Destination
+
+A place listed in the game's destination registry, such as a body, a biome or a launch
+site. Obtained from :http:get:`/ksa/vehicle/(id)/destinations`, :http:get:`/ksa/vehicle/(id)/firsts` or
+:http:get:`/ksa/kitten/(id)/firsts`.
+
+.. note::
+
+   The game records each visit to a destination by a vehicle, and the first visit by each
+   kitten.
+
+
+A ``Destination`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
+
+
+.. http:get:: /ksa/destination/(id)/id
+
+   The identifier of the destination, such as ``Earth.Biome.Ocean``.
+
+
+   :param id: The identifier of the :ref:`Destination <http-KSA.Destination>` object.
+
+   :resjson string value:
+
+
+
+
+.. http:get:: /ksa/destination/(id)/name
+
+   The name of the destination.
+
+
+   :param id: The identifier of the :ref:`Destination <http-KSA.Destination>` object.
+
+   :resjson string value:
+
+
+
+
+.. http:get:: /ksa/destination/(id)/body
+
+   The body the destination is on or around, or ``null`` if the body is not in the
+   current star system.
+
+
+   :param id: The identifier of the :ref:`Destination <http-KSA.Destination>` object.
+
+   :resjson KSA.Body? value:
+
+
+
+
+.. http:get:: /ksa/destination/(id)/shape
+
+   The kind of place the destination is.
+
+
+   :param id: The identifier of the :ref:`Destination <http-KSA.Destination>` object.
+
+   :resjson KSA.DestinationShape value:
+
+
+
+
+.. http:get:: /ksa/destination/(id)/parent
+
+   The destination this one is in, such as the body of a biome, or ``null`` for a
+   body.
+
+
+   :param id: The identifier of the :ref:`Destination <http-KSA.Destination>` object.
+
+   :resjson KSA.Destination? value:
+
+
+
+
+.. http:get:: /ksa/destination/(id)/visit-count
+
+   The number of visits to the destination by any vehicle.
+
+
+   :param id: The identifier of the :ref:`Destination <http-KSA.Destination>` object.
+
+   :resjson int32 value:
+
+
+
+
+.. http:get:: /ksa/destination/(id)/first-visit-ut
+
+   The universal time of the first visit to the destination, in seconds. Not a number
+   if no vehicle has visited it.
+
+
+   :param id: The identifier of the :ref:`Destination <http-KSA.Destination>` object.
+
+   :resjson double value:
+
+
+
+
+.. http:get:: /ksa/destination/(id)/last-visit-ut
+
+   The universal time of the latest visit to the destination, in seconds. Not a number
+   if no vehicle has visited it.
+
+
+   :param id: The identifier of the :ref:`Destination <http-KSA.Destination>` object.
+
+   :resjson double value:
+
+
+
+
+.. http:get:: /ksa/destination/(id)/first-vehicle
+
+   The name of the vehicle that made the first visit, or ``null`` if no vehicle has
+   visited the destination. See :http:get:`/ksa/vehicle/(id)/name`.
+
+
+   :param id: The identifier of the :ref:`Destination <http-KSA.Destination>` object.
+
+   :resjson string? value:
+
+
+
+
+.. http:get:: /ksa/destination/(id)/first-crew
+
+   The names of the kittens aboard the vehicle on the first visit.
+
+
+   :param id: The identifier of the :ref:`Destination <http-KSA.Destination>` object.
+
+   :resjson list<string> value:
+
+
+
+
+
+.. _http-KSA.DestinationShape:
+
+.. rubric:: DestinationShape
+
+The kind of place a destination is. See :http:get:`/ksa/destination/(id)/shape`.
+
+Passed and returned as the name of one of its values:
+
+
+``"body"``
+   A whole body.
+
+
+``"circle"``
+   A circle on the surface of a body, such as a launch site.
+
+
+``"outline"``
+   An area on the surface of a body with a drawn outline.
+
+
+``"biome"``
+   A biome of a body.
+
+
+``"orbit"``
+   A range of altitudes around a body.
+
+
 
 .. _http-KSA.VehicleDesign:
 
@@ -1191,8 +1488,9 @@ saved by the player in the editor. Obtained from :http:get:`/ksa/vehicle-designs
    The mass and delta-v are those the editor shows for the design.
 
 
-A ``VehicleDesign`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``VehicleDesign`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /ksa/vehicle-design/(id)/name

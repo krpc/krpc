@@ -1,0 +1,230 @@
+.. default-domain:: cpp
+.. highlight:: cpp
+.. namespace:: krpc::services::KSA
+
+Comms
+=====
+
+
+.. class:: Comms
+
+   A vehicle's signal to a ground station, through the game's comms network. Obtained from
+   :func:`Vehicle::comms`.
+
+   .. note::
+
+      The game finds the signal of each vehicle once per simulation step, while
+      :func:`signal_required` is true. A client controls a vehicle whatever its signal, until it disconnects.
+
+   .. function:: bool can_communicate()
+
+      Whether the vehicle has a signal to a ground station. True while
+      :func:`signal_required` is false.
+
+   
+
+   .. function:: SignalStatus signal_status()
+
+      Whether the vehicle has a signal, or why not.
+
+   
+
+   .. function:: std::optional<std::string> ground_station()
+
+      The name of the ground station the signal reaches, or ``NULL`` if it has none.
+
+   
+
+   .. function:: std::optional<Vehicle> relay()
+
+      The vehicle the signal passes through first, or ``NULL`` if it goes straight to a
+      ground station.
+
+   
+
+      .. note::
+
+         For a vehicle without signal, this is the relay its signal came closest to reaching.
+
+   .. function:: std::optional<Body> occluder()
+
+      The body that blocks the signal, or ``NULL`` if none does.
+
+   
+
+   .. function:: int32_t hops()
+
+      The number of links from the vehicle to the ground station. Zero without a signal.
+
+   
+
+   .. function:: double range_to_ground()
+
+      The distance at which the vehicle's best antenna reaches a ground station, in meters.
+      Zero if the vehicle has no antenna.
+
+   
+
+      .. note::
+
+         The range follows the comms rules, such as :func:`comms_range_scale`.
+
+   .. function:: int32_t relaying_for()
+
+      The number of vehicles whose signal passes through this vehicle.
+
+   
+
+   .. function:: std::vector<CommsLink> path()
+
+      The links from the vehicle to its ground station, in order. Empty without a signal.
+
+   
+
+
+
+.. namespace:: krpc::services::KSA
+.. enum-struct:: SignalStatus
+
+   Whether a vehicle has a signal to a ground station, or why not. See :func:`Comms::signal_status`.
+
+
+   .. enumerator:: not_tracked
+
+      The game does not track signals, as :func:`signal_required` is false.
+
+
+   .. enumerator:: no_antenna
+
+      The vehicle has no antenna.
+
+
+   .. enumerator:: lost
+
+      The vehicle has no signal, for a reason the game has not worked out.
+
+
+   .. enumerator:: out_of_range
+
+      Every ground station and relay is out of range.
+
+
+   .. enumerator:: occluded
+
+      A body blocks the signal. See :func:`Comms::occluder`.
+
+
+   .. enumerator:: relay_unpowered
+
+      The relay the signal would pass through has no power.
+
+
+   .. enumerator:: connected
+
+      The vehicle has a signal.
+
+
+
+.. class:: CommsLink
+
+   A link in the path of a vehicle's signal to its ground station. Obtained from
+   :func:`Comms::path`.
+
+   .. note::
+
+      The link is the one in the path when it was read. Read the path again for the current
+      links.
+
+   .. function:: double distance()
+
+      The length of the link, in meters.
+
+   
+
+   .. function:: double range()
+
+      The longest the link can be, in meters.
+
+   
+
+   .. function:: std::optional<Vehicle> vehicle()
+
+      The vehicle at the far end of the link, or ``NULL`` if it ends at a ground station.
+
+   
+
+   .. function:: std::optional<std::string> ground_station()
+
+      The name of the ground station at the far end of the link, or ``NULL`` if it ends
+      at a vehicle.
+
+   
+
+
+
+.. class:: Antenna
+
+   An antenna, which links its vehicle to ground stations and other vehicles. Obtained from
+   :func:`Part::antennas`.
+
+   .. note::
+
+      The range of a link is the square root of the range powers at its two ends. A vehicle
+      uses its antenna with the most range power.
+
+   .. function:: Part part()
+
+      The part the antenna is in.
+
+   
+
+   .. function:: double range_power()
+
+      The range power of the antenna, in meters.
+
+   
+
+   .. function:: double range_to_ground()
+
+      The distance at which the antenna reaches a ground station, in meters.
+
+   
+
+      .. note::
+
+         The range follows the comms rules, such as :func:`comms_range_scale`, as the
+         editor's part info shows it.
+
+   .. function:: float relay_power()
+
+      The power the antenna draws while it relays the signal of other vehicles, in watts.
+
+   
+
+   .. function:: bool relaying()
+
+      Whether the antenna relays the signal of other vehicles.
+
+   
+
+
+
+.. namespace:: krpc::services::KSA
+.. enum-struct:: SignalLossControl
+
+   What the player can still do with a probe that loses its signal. See :func:`signal_loss_control`.
+
+
+   .. enumerator:: no_control
+
+      Burns uploaded while the probe had a signal fly, and nothing else can be controlled.
+
+
+   .. enumerator:: attitude_only
+
+      Attitude control only.
+
+
+   .. enumerator:: full
+
+      Full control.

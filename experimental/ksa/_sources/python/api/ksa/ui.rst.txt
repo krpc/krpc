@@ -33,6 +33,157 @@ UI
 
 
 
+.. class:: Widget
+
+   The base class of windows and the widgets in them.
+
+   | Derived classes: :class:`Button`, :class:`Container`, :class:`InputWidget`, :class:`Label`, :class:`Separator`
+
+   .. attribute:: visible
+
+      Whether the widget is visible.
+
+      :Attribute: Can be read or written
+      :rtype: bool
+   
+
+   .. attribute:: enabled
+
+      Whether the widget responds to input. A disabled widget is drawn dimmed.
+
+      :Attribute: Can be read or written
+      :rtype: bool
+   
+
+   .. method:: remove()
+
+      Remove the widget.
+
+   
+
+
+
+.. class:: Container
+
+   The base class of windows and rows, which hold other widgets.
+
+   | Base class: :class:`Widget`
+   | Derived classes: :class:`Row`, :class:`Window`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Widget`: :attr:`~Widget.visible`, :attr:`~Widget.enabled`, :meth:`~Widget.remove`
+
+   .. method:: add_label(content, [visible = True])
+
+      Add a label.
+
+      :param str content: The text of the label.
+      :param bool visible: Whether the label is visible.
+      :rtype: :class:`Label`
+   
+
+   .. method:: add_button(content, [visible = True])
+
+      Add a button.
+
+      :param str content: The text on the button.
+      :param bool visible: Whether the button is visible.
+      :rtype: :class:`Button`
+   
+
+   .. method:: add_input_field([label = ''], [visible = True])
+
+      Add a text input field, empty.
+
+      :param str label: The text shown next to the field.
+      :param bool visible: Whether the field is visible.
+      :rtype: :class:`InputField`
+   
+
+   .. method:: add_slider([label = ''], [minimum = 0.0], [maximum = 1.0], [visible = True])
+
+      Add a slider, at its minimum value.
+
+      :param str label: The text shown next to the slider.
+      :param float minimum: The minimum value.
+      :param float maximum: The maximum value.
+      :param bool visible: Whether the slider is visible.
+      :rtype: :class:`Slider`
+   
+
+      .. note::
+
+         Throws an exception if the minimum is not less than the maximum.
+
+   .. method:: add_toggle(content, [visible = True])
+
+      Add a toggle, unchecked.
+
+      :param str content: The text shown next to the toggle.
+      :param bool visible: Whether the toggle is visible.
+      :rtype: :class:`Toggle`
+   
+
+   .. method:: add_dropdown(options, [label = ''], [visible = True])
+
+      Add a dropdown, with no option selected.
+
+      :param list options: The options to choose from.
+      :param str label: The text shown next to the dropdown.
+      :param bool visible: Whether the dropdown is visible.
+      :rtype: :class:`Dropdown`
+   
+
+   .. method:: add_separator([visible = True])
+
+      Add a horizontal line.
+
+      :param bool visible: Whether the line is visible.
+      :rtype: :class:`Separator`
+   
+
+   .. method:: add_row([visible = True])
+
+      Add a row, which lays out its widgets from left to right.
+
+      :param bool visible: Whether the row is visible.
+      :rtype: :class:`Row`
+   
+
+
+
+.. class:: InputWidget
+
+   The base class of dropdowns, input fields, sliders and toggles, which hold a value the
+   player can change.
+
+   | Base class: :class:`Widget`
+   | Derived classes: :class:`Dropdown`, :class:`InputField`, :class:`Slider`, :class:`Toggle`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Widget`: :attr:`~Widget.visible`, :attr:`~Widget.enabled`, :meth:`~Widget.remove`
+
+   .. attribute:: changed
+
+      Whether the player has changed the widget's value.
+
+      :Attribute: Can be read or written
+      :rtype: bool
+   
+
+      .. note::
+
+         A change sets this to ``True``, and it stays ``True`` until set to
+         ``False``. Setting the value from a client leaves it unchanged.
+
+
+
 .. class:: Window
 
    A window, holding widgets one per line. Created using :meth:`UI.add_window`.
@@ -41,6 +192,15 @@ UI
 
       The window fits its widgets until its size is set. Closing the window makes it
       invisible. The window is hidden with the game's UI.
+
+   | Base class: :class:`Container`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Container`: :meth:`~Container.add_label`, :meth:`~Container.add_button`, :meth:`~Container.add_input_field`, :meth:`~Container.add_slider`, :meth:`~Container.add_toggle`, :meth:`~Container.add_dropdown`, :meth:`~Container.add_separator`, :meth:`~Container.add_row`
+      * From :class:`Widget`: :attr:`~Widget.visible`, :attr:`~Widget.enabled`, :meth:`~Widget.remove`
 
    .. attribute:: title
 
@@ -71,215 +231,34 @@ UI
 
          Throws an exception if the width or height is not positive.
 
-   .. attribute:: visible
-
-      Whether the widget is visible.
-
-      :Attribute: Can be read or written
-      :rtype: bool
-   
-
-   .. attribute:: enabled
-
-      Whether the widget responds to input. A disabled widget is drawn dimmed.
-
-      :Attribute: Can be read or written
-      :rtype: bool
-   
-
-   .. method:: add_label(content, [visible = True])
-
-      Add a label.
-
-      :param str content: The text of the label.
-      :param bool visible: Whether the label is visible.
-      :rtype: :class:`Label`
-   
-
-   .. method:: add_button(content, [visible = True])
-
-      Add a button.
-
-      :param str content: The text on the button.
-      :param bool visible: Whether the button is visible.
-      :rtype: :class:`Button`
-   
-
-   .. method:: add_input_field([label = ''], [visible = True])
-
-      Add a text input field, empty.
-
-      :param str label: The text shown next to the field.
-      :param bool visible: Whether the field is visible.
-      :rtype: :class:`InputField`
-   
-
-   .. method:: add_slider([label = ''], [minimum = 0.0], [maximum = 1.0], [visible = True])
-
-      Add a slider, at its minimum value.
-
-      :param str label: The text shown next to the slider.
-      :param float minimum: The minimum value.
-      :param float maximum: The maximum value.
-      :param bool visible: Whether the slider is visible.
-      :rtype: :class:`Slider`
-   
-
-      .. note::
-
-         Throws an exception if the minimum is not less than the maximum.
-
-   .. method:: add_toggle(content, [visible = True])
-
-      Add a toggle, unchecked.
-
-      :param str content: The text shown next to the toggle.
-      :param bool visible: Whether the toggle is visible.
-      :rtype: :class:`Toggle`
-   
-
-   .. method:: add_dropdown(options, [label = ''], [visible = True])
-
-      Add a dropdown, with no option selected.
-
-      :param list options: The options to choose from.
-      :param str label: The text shown next to the dropdown.
-      :param bool visible: Whether the dropdown is visible.
-      :rtype: :class:`Dropdown`
-   
-
-   .. method:: add_separator([visible = True])
-
-      Add a horizontal line.
-
-      :param bool visible: Whether the line is visible.
-      :rtype: :class:`Separator`
-   
-
-   .. method:: add_row([visible = True])
-
-      Add a row, which lays out its widgets from left to right.
-
-      :param bool visible: Whether the row is visible.
-      :rtype: :class:`Row`
-   
-
-   .. method:: remove()
-
-      Remove the widget.
-
-   
-
 
 
 .. class:: Row
 
    A row of widgets, laid out from left to right. Added to a window or a row.
 
-   .. attribute:: visible
+   | Base class: :class:`Container`
 
-      Whether the widget is visible.
+   .. container:: inherited-members
 
-      :Attribute: Can be read or written
-      :rtype: bool
-   
+      .. rubric:: Inherited Members
 
-   .. attribute:: enabled
-
-      Whether the widget responds to input. A disabled widget is drawn dimmed.
-
-      :Attribute: Can be read or written
-      :rtype: bool
-   
-
-   .. method:: add_label(content, [visible = True])
-
-      Add a label.
-
-      :param str content: The text of the label.
-      :param bool visible: Whether the label is visible.
-      :rtype: :class:`Label`
-   
-
-   .. method:: add_button(content, [visible = True])
-
-      Add a button.
-
-      :param str content: The text on the button.
-      :param bool visible: Whether the button is visible.
-      :rtype: :class:`Button`
-   
-
-   .. method:: add_input_field([label = ''], [visible = True])
-
-      Add a text input field, empty.
-
-      :param str label: The text shown next to the field.
-      :param bool visible: Whether the field is visible.
-      :rtype: :class:`InputField`
-   
-
-   .. method:: add_slider([label = ''], [minimum = 0.0], [maximum = 1.0], [visible = True])
-
-      Add a slider, at its minimum value.
-
-      :param str label: The text shown next to the slider.
-      :param float minimum: The minimum value.
-      :param float maximum: The maximum value.
-      :param bool visible: Whether the slider is visible.
-      :rtype: :class:`Slider`
-   
-
-      .. note::
-
-         Throws an exception if the minimum is not less than the maximum.
-
-   .. method:: add_toggle(content, [visible = True])
-
-      Add a toggle, unchecked.
-
-      :param str content: The text shown next to the toggle.
-      :param bool visible: Whether the toggle is visible.
-      :rtype: :class:`Toggle`
-   
-
-   .. method:: add_dropdown(options, [label = ''], [visible = True])
-
-      Add a dropdown, with no option selected.
-
-      :param list options: The options to choose from.
-      :param str label: The text shown next to the dropdown.
-      :param bool visible: Whether the dropdown is visible.
-      :rtype: :class:`Dropdown`
-   
-
-   .. method:: add_separator([visible = True])
-
-      Add a horizontal line.
-
-      :param bool visible: Whether the line is visible.
-      :rtype: :class:`Separator`
-   
-
-   .. method:: add_row([visible = True])
-
-      Add a row, which lays out its widgets from left to right.
-
-      :param bool visible: Whether the row is visible.
-      :rtype: :class:`Row`
-   
-
-   .. method:: remove()
-
-      Remove the widget.
-
-   
+      * From :class:`Container`: :meth:`~Container.add_label`, :meth:`~Container.add_button`, :meth:`~Container.add_input_field`, :meth:`~Container.add_slider`, :meth:`~Container.add_toggle`, :meth:`~Container.add_dropdown`, :meth:`~Container.add_separator`, :meth:`~Container.add_row`
+      * From :class:`Widget`: :attr:`~Widget.visible`, :attr:`~Widget.enabled`, :meth:`~Widget.remove`
 
 
 
 .. class:: Label
 
    A line of text. Added to a window or a row.
+
+   | Base class: :class:`Widget`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Widget`: :attr:`~Widget.visible`, :attr:`~Widget.enabled`, :meth:`~Widget.remove`
 
    .. attribute:: content
 
@@ -289,33 +268,19 @@ UI
       :rtype: str
    
 
-   .. attribute:: visible
-
-      Whether the widget is visible.
-
-      :Attribute: Can be read or written
-      :rtype: bool
-   
-
-   .. attribute:: enabled
-
-      Whether the widget responds to input. A disabled widget is drawn dimmed.
-
-      :Attribute: Can be read or written
-      :rtype: bool
-   
-
-   .. method:: remove()
-
-      Remove the widget.
-
-   
-
 
 
 .. class:: Button
 
    A button. Added to a window or a row.
+
+   | Base class: :class:`Widget`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Widget`: :attr:`~Widget.visible`, :attr:`~Widget.enabled`, :meth:`~Widget.remove`
 
    .. attribute:: content
 
@@ -338,28 +303,6 @@ UI
          A click sets this to ``True``, and it stays ``True`` until set to
          ``False``.
 
-   .. attribute:: visible
-
-      Whether the widget is visible.
-
-      :Attribute: Can be read or written
-      :rtype: bool
-   
-
-   .. attribute:: enabled
-
-      Whether the widget responds to input. A disabled widget is drawn dimmed.
-
-      :Attribute: Can be read or written
-      :rtype: bool
-   
-
-   .. method:: remove()
-
-      Remove the widget.
-
-   
-
 
 
 .. class:: InputField
@@ -370,6 +313,15 @@ UI
 
       While the field is being edited, the game clears the rotation and translation inputs
       of the controlled vehicle each frame.
+
+   | Base class: :class:`InputWidget`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`InputWidget`: :attr:`~InputWidget.changed`
+      * From :class:`Widget`: :attr:`~Widget.visible`, :attr:`~Widget.enabled`, :meth:`~Widget.remove`
 
    .. attribute:: label
 
@@ -387,46 +339,20 @@ UI
       :rtype: str
    
 
-   .. attribute:: changed
-
-      Whether the text has been edited.
-
-      :Attribute: Can be read or written
-      :rtype: bool
-   
-
-      .. note::
-
-         An edit sets this to ``True``, and it stays ``True`` until set to
-         ``False``. Setting :attr:`InputField.value` leaves it unchanged.
-
-   .. attribute:: visible
-
-      Whether the widget is visible.
-
-      :Attribute: Can be read or written
-      :rtype: bool
-   
-
-   .. attribute:: enabled
-
-      Whether the widget responds to input. A disabled widget is drawn dimmed.
-
-      :Attribute: Can be read or written
-      :rtype: bool
-   
-
-   .. method:: remove()
-
-      Remove the widget.
-
-   
-
 
 
 .. class:: Slider
 
    A horizontal slider. Added to a window or a row.
+
+   | Base class: :class:`InputWidget`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`InputWidget`: :attr:`~InputWidget.changed`
+      * From :class:`Widget`: :attr:`~Widget.visible`, :attr:`~Widget.enabled`, :meth:`~Widget.remove`
 
    .. attribute:: label
 
@@ -468,46 +394,20 @@ UI
 
          Throws an exception if set to a value not greater than the minimum.
 
-   .. attribute:: changed
-
-      Whether the value has been changed by dragging the slider.
-
-      :Attribute: Can be read or written
-      :rtype: bool
-   
-
-      .. note::
-
-         A change sets this to ``True``, and it stays ``True`` until set to
-         ``False``. Setting :attr:`Slider.value` leaves it unchanged.
-
-   .. attribute:: visible
-
-      Whether the widget is visible.
-
-      :Attribute: Can be read or written
-      :rtype: bool
-   
-
-   .. attribute:: enabled
-
-      Whether the widget responds to input. A disabled widget is drawn dimmed.
-
-      :Attribute: Can be read or written
-      :rtype: bool
-   
-
-   .. method:: remove()
-
-      Remove the widget.
-
-   
-
 
 
 .. class:: Toggle
 
    A check box with a label. Added to a window or a row.
+
+   | Base class: :class:`InputWidget`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`InputWidget`: :attr:`~InputWidget.changed`
+      * From :class:`Widget`: :attr:`~Widget.visible`, :attr:`~Widget.enabled`, :meth:`~Widget.remove`
 
    .. attribute:: content
 
@@ -525,46 +425,20 @@ UI
       :rtype: bool
    
 
-   .. attribute:: changed
-
-      Whether the toggle has been clicked.
-
-      :Attribute: Can be read or written
-      :rtype: bool
-   
-
-      .. note::
-
-         A click sets this to ``True``, and it stays ``True`` until set to
-         ``False``. Setting :attr:`Toggle.checked` leaves it unchanged.
-
-   .. attribute:: visible
-
-      Whether the widget is visible.
-
-      :Attribute: Can be read or written
-      :rtype: bool
-   
-
-   .. attribute:: enabled
-
-      Whether the widget responds to input. A disabled widget is drawn dimmed.
-
-      :Attribute: Can be read or written
-      :rtype: bool
-   
-
-   .. method:: remove()
-
-      Remove the widget.
-
-   
-
 
 
 .. class:: Dropdown
 
    A dropdown list of options. Added to a window or a row.
+
+   | Base class: :class:`InputWidget`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`InputWidget`: :attr:`~InputWidget.changed`
+      * From :class:`Widget`: :attr:`~Widget.visible`, :attr:`~Widget.enabled`, :meth:`~Widget.remove`
 
    .. attribute:: label
 
@@ -599,63 +473,16 @@ UI
 
          Throws an exception if the index is out of range.
 
-   .. attribute:: changed
-
-      Whether an option has been chosen from the list.
-
-      :Attribute: Can be read or written
-      :rtype: bool
-   
-
-      .. note::
-
-         A choice sets this to ``True``, and it stays ``True`` until set to
-         ``False``. Setting :attr:`Dropdown.selected_index` leaves it unchanged.
-
-   .. attribute:: visible
-
-      Whether the widget is visible.
-
-      :Attribute: Can be read or written
-      :rtype: bool
-   
-
-   .. attribute:: enabled
-
-      Whether the widget responds to input. A disabled widget is drawn dimmed.
-
-      :Attribute: Can be read or written
-      :rtype: bool
-   
-
-   .. method:: remove()
-
-      Remove the widget.
-
-   
-
 
 
 .. class:: Separator
 
    A horizontal line between widgets. Added to a window or a row.
 
-   .. attribute:: visible
+   | Base class: :class:`Widget`
 
-      Whether the widget is visible.
+   .. container:: inherited-members
 
-      :Attribute: Can be read or written
-      :rtype: bool
-   
+      .. rubric:: Inherited Members
 
-   .. attribute:: enabled
-
-      Whether the widget responds to input. A disabled widget is drawn dimmed.
-
-      :Attribute: Can be read or written
-      :rtype: bool
-   
-
-   .. method:: remove()
-
-      Remove the widget.
+      * From :class:`Widget`: :attr:`~Widget.visible`, :attr:`~Widget.enabled`, :meth:`~Widget.remove`

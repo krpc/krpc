@@ -293,6 +293,13 @@ Body
 
    
 
+   .. method:: java.util.List<String> getGroundStations()
+
+
+      The names of the ground stations on the body.
+
+   
+
    .. method:: java.util.List<String> getBiomes()
 
 

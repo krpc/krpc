@@ -1,0 +1,250 @@
+.. default-domain:: c
+.. highlight:: c
+
+
+Comms
+=====
+
+
+.. type:: krpc_KSA_Comms_t
+
+   A vehicle's signal to a ground station, through the game's comms network. Obtained from
+   :func:`krpc_KSA_Vehicle_Comms`.
+
+   .. note::
+
+      The game finds the signal of each vehicle once per simulation step, while
+      :func:`krpc_KSA_SignalRequired` is true. A client controls a vehicle whatever its signal, until it disconnects.
+
+   .. macro:: KRPC_CLASS_KSA_COMMS
+
+      The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
+
+   .. function:: krpc_error_t krpc_KSA_Comms_CanCommunicate(krpc_connection_t connection, bool * returnValue, krpc_KSA_Comms_t instance)
+
+      Whether the vehicle has a signal to a ground station. True while
+      :func:`krpc_KSA_SignalRequired` is false.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_Comms_SignalStatus(krpc_connection_t connection, krpc_KSA_SignalStatus_t * returnValue, krpc_KSA_Comms_t instance)
+
+      Whether the vehicle has a signal, or why not.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_Comms_GroundStation(krpc_connection_t connection, krpc_string_t * returnValue, bool * returnValueIsNull, krpc_KSA_Comms_t instance)
+
+      The name of the ground station the signal reaches, or ``nullptr`` if it has none.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_Comms_Relay(krpc_connection_t connection, krpc_KSA_Vehicle_t * returnValue, krpc_KSA_Comms_t instance)
+
+      The vehicle the signal passes through first, or ``nullptr`` if it goes straight to a
+      ground station.
+
+   
+
+      .. note::
+
+         For a vehicle without signal, this is the relay its signal came closest to reaching.
+
+   .. function:: krpc_error_t krpc_KSA_Comms_Occluder(krpc_connection_t connection, krpc_KSA_Body_t * returnValue, krpc_KSA_Comms_t instance)
+
+      The body that blocks the signal, or ``nullptr`` if none does.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_Comms_Hops(krpc_connection_t connection, int32_t * returnValue, krpc_KSA_Comms_t instance)
+
+      The number of links from the vehicle to the ground station. Zero without a signal.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_Comms_RangeToGround(krpc_connection_t connection, double * returnValue, krpc_KSA_Comms_t instance)
+
+      The distance at which the vehicle's best antenna reaches a ground station, in meters.
+      Zero if the vehicle has no antenna.
+
+   
+
+      .. note::
+
+         The range follows the comms rules, such as :func:`krpc_KSA_CommsRangeScale`.
+
+   .. function:: krpc_error_t krpc_KSA_Comms_RelayingFor(krpc_connection_t connection, int32_t * returnValue, krpc_KSA_Comms_t instance)
+
+      The number of vehicles whose signal passes through this vehicle.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_Comms_Path(krpc_connection_t connection, krpc_list_object_t * returnValue, krpc_KSA_Comms_t instance)
+
+      The links from the vehicle to its ground station, in order. Empty without a signal.
+
+   
+
+
+
+.. type:: krpc_KSA_SignalStatus_t
+
+   Whether a vehicle has a signal to a ground station, or why not. See :func:`krpc_KSA_Comms_SignalStatus`.
+
+   .. macro:: KRPC_ENUMERATION_KSA_SIGNALSTATUS
+
+      The service and enumeration ids of the enumeration, for
+      :func:`krpc_KRPC_Type_EnumerationTypeById` and :func:`krpc_KRPC_Expression_ConstantEnumById`.
+
+
+   .. macro:: KRPC_KSA_SIGNALSTATUS_NOTTRACKED
+
+      The game does not track signals, as :func:`krpc_KSA_SignalRequired` is false.
+
+
+   .. macro:: KRPC_KSA_SIGNALSTATUS_NOANTENNA
+
+      The vehicle has no antenna.
+
+
+   .. macro:: KRPC_KSA_SIGNALSTATUS_LOST
+
+      The vehicle has no signal, for a reason the game has not worked out.
+
+
+   .. macro:: KRPC_KSA_SIGNALSTATUS_OUTOFRANGE
+
+      Every ground station and relay is out of range.
+
+
+   .. macro:: KRPC_KSA_SIGNALSTATUS_OCCLUDED
+
+      A body blocks the signal. See :func:`krpc_KSA_Comms_Occluder`.
+
+
+   .. macro:: KRPC_KSA_SIGNALSTATUS_RELAYUNPOWERED
+
+      The relay the signal would pass through has no power.
+
+
+   .. macro:: KRPC_KSA_SIGNALSTATUS_CONNECTED
+
+      The vehicle has a signal.
+
+
+
+.. type:: krpc_KSA_CommsLink_t
+
+   A link in the path of a vehicle's signal to its ground station. Obtained from
+   :func:`krpc_KSA_Comms_Path`.
+
+   .. note::
+
+      The link is the one in the path when it was read. Read the path again for the current
+      links.
+
+   .. macro:: KRPC_CLASS_KSA_COMMSLINK
+
+      The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
+
+   .. function:: krpc_error_t krpc_KSA_CommsLink_Distance(krpc_connection_t connection, double * returnValue, krpc_KSA_CommsLink_t instance)
+
+      The length of the link, in meters.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_CommsLink_Range(krpc_connection_t connection, double * returnValue, krpc_KSA_CommsLink_t instance)
+
+      The longest the link can be, in meters.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_CommsLink_Vehicle(krpc_connection_t connection, krpc_KSA_Vehicle_t * returnValue, krpc_KSA_CommsLink_t instance)
+
+      The vehicle at the far end of the link, or ``nullptr`` if it ends at a ground station.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_CommsLink_GroundStation(krpc_connection_t connection, krpc_string_t * returnValue, bool * returnValueIsNull, krpc_KSA_CommsLink_t instance)
+
+      The name of the ground station at the far end of the link, or ``nullptr`` if it ends
+      at a vehicle.
+
+   
+
+
+
+.. type:: krpc_KSA_Antenna_t
+
+   An antenna, which links its vehicle to ground stations and other vehicles. Obtained from
+   :func:`krpc_KSA_Part_Antennas`.
+
+   .. note::
+
+      The range of a link is the square root of the range powers at its two ends. A vehicle
+      uses its antenna with the most range power.
+
+   .. macro:: KRPC_CLASS_KSA_ANTENNA
+
+      The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
+
+   .. function:: krpc_error_t krpc_KSA_Antenna_Part(krpc_connection_t connection, krpc_KSA_Part_t * returnValue, krpc_KSA_Antenna_t instance)
+
+      The part the antenna is in.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_Antenna_RangePower(krpc_connection_t connection, double * returnValue, krpc_KSA_Antenna_t instance)
+
+      The range power of the antenna, in meters.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_Antenna_RangeToGround(krpc_connection_t connection, double * returnValue, krpc_KSA_Antenna_t instance)
+
+      The distance at which the antenna reaches a ground station, in meters.
+
+   
+
+      .. note::
+
+         The range follows the comms rules, such as :func:`krpc_KSA_CommsRangeScale`, as the
+         editor's part info shows it.
+
+   .. function:: krpc_error_t krpc_KSA_Antenna_RelayPower(krpc_connection_t connection, float * returnValue, krpc_KSA_Antenna_t instance)
+
+      The power the antenna draws while it relays the signal of other vehicles, in watts.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_Antenna_Relaying(krpc_connection_t connection, bool * returnValue, krpc_KSA_Antenna_t instance)
+
+      Whether the antenna relays the signal of other vehicles.
+
+   
+
+
+
+.. type:: krpc_KSA_SignalLossControl_t
+
+   What the player can still do with a probe that loses its signal. See :func:`krpc_KSA_SignalLossControl`.
+
+   .. macro:: KRPC_ENUMERATION_KSA_SIGNALLOSSCONTROL
+
+      The service and enumeration ids of the enumeration, for
+      :func:`krpc_KRPC_Type_EnumerationTypeById` and :func:`krpc_KRPC_Expression_ConstantEnumById`.
+
+
+   .. macro:: KRPC_KSA_SIGNALLOSSCONTROL_NOCONTROL
+
+      Burns uploaded while the probe had a signal fly, and nothing else can be controlled.
+
+
+   .. macro:: KRPC_KSA_SIGNALLOSSCONTROL_ATTITUDEONLY
+
+      Attitude control only.
+
+
+   .. macro:: KRPC_KSA_SIGNALLOSSCONTROL_FULL
+
+      Full control.

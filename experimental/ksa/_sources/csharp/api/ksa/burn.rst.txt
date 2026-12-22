@@ -23,8 +23,7 @@ Burn
 
       The universal time of the burn, in seconds. The burn is centered on this time.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -37,65 +36,81 @@ Burn
 
       The time until :prop:`Burn.UT`, in seconds. Negative once that time has passed.
 
-      :Game Scenes: All
+   
 
    .. property:: float Prograde { get; set; }
 
       The change in velocity in the prograde direction, in meters per second.
 
-      :Game Scenes: All
+   
 
    .. property:: float Normal { get; set; }
 
       The change in velocity along the orbit normal, in meters per second.
 
-      :Game Scenes: All
+   
 
    .. property:: float Radial { get; set; }
 
       The change in velocity radially outward, in meters per second.
 
-      :Game Scenes: All
+   
 
    .. property:: float DeltaV { get; }
 
       The magnitude of the change in velocity, in meters per second.
 
-      :Game Scenes: All
+   
 
    .. property:: float RemainingDeltaV { get; }
 
       The change in velocity still to burn, in meters per second. Less than
       :prop:`Burn.DeltaV` once the vehicle has started the burn.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
          The flight computer tracks the progress of the next burn only. For later burns this
          is :prop:`Burn.DeltaV`.
 
+   .. property:: bool Uploaded { get; }
+
+      Whether the burn was planned or last changed while the vehicle had a signal. The
+      game flies an uploaded burn without signal.
+
+   
+
+      .. note::
+
+         A burn a client adds or changes keeps this setting.
+
+   .. property:: MissionStep MissionStep { get; }
+
+      The mission step the burn flies, or ``null`` if the mission planner did not
+      create it or the plan no longer has the step. See :meth:`Mission.CreateBurns`.
+
+   
+
    .. property:: double IgnitionTime { get; }
 
       The universal time at which to start the burn, in seconds. Not a number for a burn
       other than the next one, and until the flight computer has timed it.
 
-      :Game Scenes: All
+   
 
    .. property:: float BurnTime { get; }
 
       The time the remaining burn takes with the active engines, in seconds. Not a number
       for a burn other than the next one, and until the flight computer has timed it.
 
-      :Game Scenes: All
+   
 
    .. property:: Orbit Orbit { get; }
 
       The orbit after the burn.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -108,7 +123,7 @@ Burn
       second. Not a number if the body has no magnetosphere, or the orbit dips below the
       surface.
 
-      :Game Scenes: All
+   
 
    .. property:: ReferenceFrame ReferenceFrame { get; }
 
@@ -117,7 +132,7 @@ Burn
       orbit normal and the z axis radially outward, perpendicular to the x axis. The
       frame does not move or rotate relative to the body being orbited.
 
-      :Game Scenes: All
+   
 
    .. function:: System.Tuple<double,double,double> Position(ReferenceFrame referenceFrame)
 
@@ -128,7 +143,7 @@ Burn
 
        * **referenceFrame** -- The reference frame of the position.
 
-      :Game Scenes: All
+   
 
    .. function:: System.Tuple<double,double,double> Direction(ReferenceFrame referenceFrame)
 
@@ -138,7 +153,7 @@ Burn
 
        * **referenceFrame** -- The reference frame of the direction.
 
-      :Game Scenes: All
+   
 
    .. function:: System.Tuple<double,double,double> BurnVector(ReferenceFrame referenceFrame)
 
@@ -148,8 +163,7 @@ Burn
 
        * **referenceFrame** -- The reference frame of the vector.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -164,8 +178,7 @@ Burn
 
        * **referenceFrame** -- The reference frame of the vector.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -176,6 +189,3 @@ Burn
    .. function:: void Remove()
 
       Remove the burn from the vehicle's burn plan.
-
-
-      :Game Scenes: All

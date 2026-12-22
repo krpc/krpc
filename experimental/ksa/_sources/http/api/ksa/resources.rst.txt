@@ -13,8 +13,9 @@ Resources
 A substance held in tanks, such as a propellant, in a part or across a whole vehicle.
 Obtained from :http:get:`/ksa/part/(id)/resources` or :http:get:`/ksa/vehicle/(id)/resources`.
 
-A ``Resource`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Resource`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /ksa/resource/(id)/name
@@ -60,8 +61,9 @@ an object takes it as ``(id)``.
 
 A propellant tank. Obtained from :http:get:`/ksa/part/(id)/tanks` or :http:get:`/ksa/vehicle/(id)/tanks`.
 
-A ``Tank`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``Tank`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /ksa/tank/(id)/part
@@ -140,8 +142,8 @@ an object takes it as ``(id)``.
    .. note::
 
       Propellant flows from tanks transferring out to tanks of the same vehicle transferring
-      in, and the transfer draws battery power. Setting a transfer throws an exception if
-      the running version of KSA does not support it.
+      in, and the transfer draws battery power. Setting a direction starts the vehicle's
+      transfer, as the part window's buttons do. See :http:get:`/ksa/vehicle/(id)/resource-transfer`.
 
 
    :param id: The identifier of the :ref:`Tank <http-KSA.Tank>` object.
@@ -155,8 +157,8 @@ an object takes it as ``(id)``.
    .. note::
 
       Propellant flows from tanks transferring out to tanks of the same vehicle transferring
-      in, and the transfer draws battery power. Setting a transfer throws an exception if
-      the running version of KSA does not support it.
+      in, and the transfer draws battery power. Setting a direction starts the vehicle's
+      transfer, as the part window's buttons do. See :http:get:`/ksa/vehicle/(id)/resource-transfer`.
 
 
    :param id: The identifier of the :ref:`Tank <http-KSA.Tank>` object.
@@ -189,6 +191,459 @@ Passed and returned as the name of one of its values:
 
 
 
+.. _http-KSA.ResourceTransfer:
+
+.. rubric:: ResourceTransfer
+
+The transfer of propellant between a vehicle's tanks, or of charge between its batteries,
+as the game's Resources window sets it up. Obtained from
+:http:get:`/ksa/vehicle/(id)/resource-transfer`.
+
+.. note::
+
+   A vehicle has one transfer. It runs from the tanks or batteries on its from side to those
+   on its to side, until the from side is empty or the to side full. Pumping propellant
+   draws power. The game does not save the transfer.
+
+
+A ``ResourceTransfer`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
+
+
+.. http:get:: /ksa/resource-transfer/(id)/kind
+
+   Whether the transfer moves propellant or charge.
+
+   .. note::
+
+      Changing it stops the transfer. Adding a tank or a battery sets it.
+
+
+   :param id: The identifier of the :ref:`ResourceTransfer <http-KSA.ResourceTransfer>` object.
+
+   :resjson KSA.TransferKind value:
+
+.. http:put:: /ksa/resource-transfer/(id)/kind
+
+   Whether the transfer moves propellant or charge.
+
+   .. note::
+
+      Changing it stops the transfer. Adding a tank or a battery sets it.
+
+
+   :param id: The identifier of the :ref:`ResourceTransfer <http-KSA.ResourceTransfer>` object.
+
+   :reqjson KSA.TransferKind value: The new value.
+
+
+
+
+.. http:get:: /ksa/resource-transfer/(id)/from-tanks
+
+   The tanks the transfer draws from.
+
+
+   :param id: The identifier of the :ref:`ResourceTransfer <http-KSA.ResourceTransfer>` object.
+
+   :resjson list<KSA.Tank> value:
+
+
+
+
+.. http:get:: /ksa/resource-transfer/(id)/to-tanks
+
+   The tanks the transfer fills.
+
+
+   :param id: The identifier of the :ref:`ResourceTransfer <http-KSA.ResourceTransfer>` object.
+
+   :resjson list<KSA.Tank> value:
+
+
+
+
+.. http:get:: /ksa/resource-transfer/(id)/from-batteries
+
+   The batteries the transfer draws from.
+
+
+   :param id: The identifier of the :ref:`ResourceTransfer <http-KSA.ResourceTransfer>` object.
+
+   :resjson list<KSA.Battery> value:
+
+
+
+
+.. http:get:: /ksa/resource-transfer/(id)/to-batteries
+
+   The batteries the transfer charges.
+
+
+   :param id: The identifier of the :ref:`ResourceTransfer <http-KSA.ResourceTransfer>` object.
+
+   :resjson list<KSA.Battery> value:
+
+
+
+
+.. http:post:: /ksa/resource-transfer/(id)/add-tank
+
+   Put a tank on a side of the transfer, and set :http:get:`/ksa/resource-transfer/(id)/kind` to tanks.
+
+   .. note::
+
+      Throws an exception if the tank is not in the vehicle.
+
+
+   :param id: The identifier of the :ref:`ResourceTransfer <http-KSA.ResourceTransfer>` object.
+
+   :reqjson KSA.Tank tank: A tank of the vehicle.
+   :reqjson KSA.TransferSide side: The side.
+
+
+
+
+
+.. http:post:: /ksa/resource-transfer/(id)/remove-tank
+
+   Take a tank off the transfer.
+
+
+   :param id: The identifier of the :ref:`ResourceTransfer <http-KSA.ResourceTransfer>` object.
+
+   :reqjson KSA.Tank tank: The tank.
+
+
+
+
+
+.. http:post:: /ksa/resource-transfer/(id)/add-battery
+
+   Put a battery on a side of the transfer, and set :http:get:`/ksa/resource-transfer/(id)/kind` to batteries.
+
+   .. note::
+
+      Throws an exception if the battery is not in the vehicle.
+
+
+   :param id: The identifier of the :ref:`ResourceTransfer <http-KSA.ResourceTransfer>` object.
+
+   :reqjson KSA.Battery battery: A battery of the vehicle.
+   :reqjson KSA.TransferSide side: The side.
+
+
+
+
+
+.. http:post:: /ksa/resource-transfer/(id)/remove-battery
+
+   Take a battery off the transfer.
+
+
+   :param id: The identifier of the :ref:`ResourceTransfer <http-KSA.ResourceTransfer>` object.
+
+   :reqjson KSA.Battery battery: The battery.
+
+
+
+
+
+.. http:post:: /ksa/resource-transfer/(id)/clear
+
+   Take every tank and battery off the transfer, and stop it.
+
+
+   :param id: The identifier of the :ref:`ResourceTransfer <http-KSA.ResourceTransfer>` object.
+
+
+
+
+
+
+.. http:get:: /ksa/resource-transfer/(id)/resources
+
+   The names of the substances the vehicle's tanks hold, which
+   :http:get:`/ksa/resource-transfer/(id)/resource` can be set to.
+
+
+   :param id: The identifier of the :ref:`ResourceTransfer <http-KSA.ResourceTransfer>` object.
+
+   :resjson list<string> value:
+
+
+
+
+.. http:get:: /ksa/resource-transfer/(id)/mixtures
+
+   The names of the mixtures the vehicle's tanks are set up for, which
+   :http:get:`/ksa/resource-transfer/(id)/mixture` can be set to.
+
+
+   :param id: The identifier of the :ref:`ResourceTransfer <http-KSA.ResourceTransfer>` object.
+
+   :resjson list<string> value:
+
+
+
+
+.. http:get:: /ksa/resource-transfer/(id)/resource
+
+   The name of the one substance the transfer moves, or ``null`` if it moves every
+   substance or a mixture.
+
+   .. note::
+
+      Setting it clears :http:get:`/ksa/resource-transfer/(id)/mixture`. Throws an exception if no tank of the vehicle
+      holds the substance. See :http:get:`/ksa/resource-transfer/(id)/resources`.
+
+
+   :param id: The identifier of the :ref:`ResourceTransfer <http-KSA.ResourceTransfer>` object.
+
+   :resjson string? value:
+
+.. http:put:: /ksa/resource-transfer/(id)/resource
+
+   The name of the one substance the transfer moves, or ``null`` if it moves every
+   substance or a mixture.
+
+   .. note::
+
+      Setting it clears :http:get:`/ksa/resource-transfer/(id)/mixture`. Throws an exception if no tank of the vehicle
+      holds the substance. See :http:get:`/ksa/resource-transfer/(id)/resources`.
+
+
+   :param id: The identifier of the :ref:`ResourceTransfer <http-KSA.ResourceTransfer>` object.
+
+   :reqjson string? value: The new value.
+
+
+
+
+.. http:get:: /ksa/resource-transfer/(id)/mixture
+
+   The name of the mixture the transfer moves, at its mix ratio, or ``null`` if it
+   moves no mixture.
+
+   .. note::
+
+      Setting it clears :http:get:`/ksa/resource-transfer/(id)/resource`. Throws an exception if no tank of the vehicle
+      is set up for the mixture. See :http:get:`/ksa/resource-transfer/(id)/mixtures`.
+
+
+   :param id: The identifier of the :ref:`ResourceTransfer <http-KSA.ResourceTransfer>` object.
+
+   :resjson string? value:
+
+.. http:put:: /ksa/resource-transfer/(id)/mixture
+
+   The name of the mixture the transfer moves, at its mix ratio, or ``null`` if it
+   moves no mixture.
+
+   .. note::
+
+      Setting it clears :http:get:`/ksa/resource-transfer/(id)/resource`. Throws an exception if no tank of the vehicle
+      is set up for the mixture. See :http:get:`/ksa/resource-transfer/(id)/mixtures`.
+
+
+   :param id: The identifier of the :ref:`ResourceTransfer <http-KSA.ResourceTransfer>` object.
+
+   :reqjson string? value: The new value.
+
+
+
+
+.. http:get:: /ksa/resource-transfer/(id)/amount-limit
+
+   The amount after which the transfer stops, in kilograms of propellant or joules of
+   charge. Infinite for no limit.
+
+   .. note::
+
+      Throws an exception if the amount is not a positive number.
+
+
+   :param id: The identifier of the :ref:`ResourceTransfer <http-KSA.ResourceTransfer>` object.
+
+   :resjson float value:
+
+.. http:put:: /ksa/resource-transfer/(id)/amount-limit
+
+   The amount after which the transfer stops, in kilograms of propellant or joules of
+   charge. Infinite for no limit.
+
+   .. note::
+
+      Throws an exception if the amount is not a positive number.
+
+
+   :param id: The identifier of the :ref:`ResourceTransfer <http-KSA.ResourceTransfer>` object.
+
+   :reqjson float value: The new value.
+
+
+
+
+.. http:get:: /ksa/resource-transfer/(id)/moved
+
+   The amount the transfer has moved since it started, in kilograms of propellant or
+   joules of charge.
+
+
+   :param id: The identifier of the :ref:`ResourceTransfer <http-KSA.ResourceTransfer>` object.
+
+   :resjson float value:
+
+
+
+
+.. http:get:: /ksa/resource-transfer/(id)/running
+
+   Whether the transfer is running.
+
+   .. note::
+
+      A running transfer waits while it has no power or the propellant use of its tanks
+      is off. See :http:get:`/ksa/resource-transfer/(id)/block`.
+
+
+   :param id: The identifier of the :ref:`ResourceTransfer <http-KSA.ResourceTransfer>` object.
+
+   :resjson bool value:
+
+
+
+
+.. http:get:: /ksa/resource-transfer/(id)/block
+
+   Why the transfer waits or last stopped, or ``"none"`` if it is
+   moving or has never run.
+
+
+   :param id: The identifier of the :ref:`ResourceTransfer <http-KSA.ResourceTransfer>` object.
+
+   :resjson KSA.TransferBlock value:
+
+
+
+
+.. http:post:: /ksa/resource-transfer/(id)/start
+
+   Start the transfer.
+
+   .. note::
+
+      Throws an exception if the transfer cannot start, with the reason the Resources
+      window gives.
+
+
+   :param id: The identifier of the :ref:`ResourceTransfer <http-KSA.ResourceTransfer>` object.
+
+
+
+
+
+
+.. http:post:: /ksa/resource-transfer/(id)/stop
+
+   Stop the transfer.
+
+
+   :param id: The identifier of the :ref:`ResourceTransfer <http-KSA.ResourceTransfer>` object.
+
+
+
+
+
+
+
+.. _http-KSA.TransferKind:
+
+.. rubric:: TransferKind
+
+What a resource transfer moves. See :http:get:`/ksa/resource-transfer/(id)/kind`.
+
+Passed and returned as the name of one of its values:
+
+
+``"tanks"``
+   Propellant between tanks.
+
+
+``"batteries"``
+   Charge between batteries.
+
+
+
+.. _http-KSA.TransferSide:
+
+.. rubric:: TransferSide
+
+The side of a resource transfer a tank or battery is on.
+
+Passed and returned as the name of one of its values:
+
+
+``"from"``
+   The transfer draws from it.
+
+
+``"to"``
+   The transfer fills it.
+
+
+
+.. _http-KSA.TransferBlock:
+
+.. rubric:: TransferBlock
+
+Why a resource transfer is not moving. See :http:get:`/ksa/resource-transfer/(id)/block`.
+
+Passed and returned as the name of one of its values:
+
+
+``"none"``
+   Nothing blocks the transfer.
+
+
+``"no_from"``
+   No tank or battery is on the from side.
+
+
+``"no_to"``
+   No tank or battery is on the to side.
+
+
+``"nothing_matches"``
+   The from side holds nothing the to side can take.
+
+
+``"from_empty"``
+   The from side is empty.
+
+
+``"to_full"``
+   The to side is full.
+
+
+``"no_power"``
+   The pumps have no power.
+
+
+``"from_use_disabled"``
+   Propellant use is off for the tanks on the from side.
+
+
+``"amount_reached"``
+   The transfer moved its amount limit.
+
+
+``"not_wired"``
+   The batteries are not on the same electrical circuit.
+
+
+
 .. _http-KSA.FuelLink:
 
 .. rubric:: FuelLink
@@ -196,8 +651,9 @@ Passed and returned as the name of one of its values:
 A fuel line between two parts of a vehicle, which lets propellant flow between them.
 Obtained from :http:get:`/ksa/vehicle/(id)/fuel-links`.
 
-A ``FuelLink`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``FuelLink`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /ksa/fuel-link/(id)/part-a

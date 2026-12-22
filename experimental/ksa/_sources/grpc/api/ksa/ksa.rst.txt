@@ -148,6 +148,119 @@ KSA
 
       :KSA.GetRadiationEnabledResponse: ``value`` (``bool``)
 
+   .. grpc:rpc:: GetSignalRequired (KSA.GetSignalRequiredRequest) returns (KSA.GetSignalRequiredResponse)
+
+      Whether a probe needs a signal to a ground station for full control, the game's
+      Require Signal rule.
+
+      :KSA.GetSignalRequiredRequest: Empty
+
+      :KSA.GetSignalRequiredResponse: ``value`` (``bool``)
+
+      .. note::
+
+         Clients control a vehicle whatever its signal. See :grpc:rpc:`VehicleService.GetComms <krpc.ksa.VehicleService.GetComms>`.
+
+   .. grpc:rpc:: SetSignalRequired (KSA.SetSignalRequiredRequest) returns (KSA.SetSignalRequiredResponse)
+
+      Whether a probe needs a signal to a ground station for full control, the game's
+      Require Signal rule.
+
+      :KSA.SetSignalRequiredRequest:
+         * ``value`` (``bool``)
+
+      :KSA.SetSignalRequiredResponse: Empty
+
+      .. note::
+
+         Clients control a vehicle whatever its signal. See :grpc:rpc:`VehicleService.GetComms <krpc.ksa.VehicleService.GetComms>`.
+
+   .. grpc:rpc:: GetCommsRangeScale (KSA.GetCommsRangeScaleRequest) returns (KSA.GetCommsRangeScaleResponse)
+
+      The factor the comms rules scale the range of every antenna by.
+
+      :KSA.GetCommsRangeScaleRequest: Empty
+
+      :KSA.GetCommsRangeScaleResponse: ``value`` (``float``)
+
+      .. note::
+
+         Throws an exception if the factor is not a positive number.
+
+   .. grpc:rpc:: SetCommsRangeScale (KSA.SetCommsRangeScaleRequest) returns (KSA.SetCommsRangeScaleResponse)
+
+      The factor the comms rules scale the range of every antenna by.
+
+      :KSA.SetCommsRangeScaleRequest:
+         * ``value`` (``float``)
+
+      :KSA.SetCommsRangeScaleResponse: Empty
+
+      .. note::
+
+         Throws an exception if the factor is not a positive number.
+
+   .. grpc:rpc:: GetGroundStationRangeScale (KSA.GetGroundStationRangeScaleRequest) returns (KSA.GetGroundStationRangeScaleResponse)
+
+      The factor the comms rules scale the range of links to ground stations by.
+
+      :KSA.GetGroundStationRangeScaleRequest: Empty
+
+      :KSA.GetGroundStationRangeScaleResponse: ``value`` (``float``)
+
+      .. note::
+
+         Throws an exception if the factor is not a positive number.
+
+   .. grpc:rpc:: SetGroundStationRangeScale (KSA.SetGroundStationRangeScaleRequest) returns (KSA.SetGroundStationRangeScaleResponse)
+
+      The factor the comms rules scale the range of links to ground stations by.
+
+      :KSA.SetGroundStationRangeScaleRequest:
+         * ``value`` (``float``)
+
+      :KSA.SetGroundStationRangeScaleResponse: Empty
+
+      .. note::
+
+         Throws an exception if the factor is not a positive number.
+
+   .. grpc:rpc:: GetCommsLineOfSight (KSA.GetCommsLineOfSightRequest) returns (KSA.GetCommsLineOfSightResponse)
+
+      Whether bodies block signals, a comms rule.
+
+      :KSA.GetCommsLineOfSightRequest: Empty
+
+      :KSA.GetCommsLineOfSightResponse: ``value`` (``bool``)
+
+   .. grpc:rpc:: SetCommsLineOfSight (KSA.SetCommsLineOfSightRequest) returns (KSA.SetCommsLineOfSightResponse)
+
+      Whether bodies block signals, a comms rule.
+
+      :KSA.SetCommsLineOfSightRequest:
+         * ``value`` (``bool``)
+
+      :KSA.SetCommsLineOfSightResponse: Empty
+
+   .. grpc:rpc:: GetCommsRelayPower (KSA.GetCommsRelayPowerRequest) returns (KSA.GetCommsRelayPowerResponse)
+
+      Whether an antenna draws power while it relays the signal of other vehicles, a comms
+      rule.
+
+      :KSA.GetCommsRelayPowerRequest: Empty
+
+      :KSA.GetCommsRelayPowerResponse: ``value`` (``bool``)
+
+   .. grpc:rpc:: SetCommsRelayPower (KSA.SetCommsRelayPowerRequest) returns (KSA.SetCommsRelayPowerResponse)
+
+      Whether an antenna draws power while it relays the signal of other vehicles, a comms
+      rule.
+
+      :KSA.SetCommsRelayPowerRequest:
+         * ``value`` (``bool``)
+
+      :KSA.SetCommsRelayPowerResponse: Empty
+
    .. grpc:rpc:: WarpTo (KSA.WarpToRequest) returns (KSA.WarpToResponse)
 
       Warp to the given universal time, and return once the warp has finished.
@@ -216,7 +329,8 @@ KSA
 
       .. note::
 
-         Throws an exception if the save does not exist.
+         Throws an exception if the save does not exist, or was made in a star system that
+         the running one does not contain.
 
    .. grpc:rpc:: TakeScreenshot (KSA.TakeScreenshotRequest) returns (KSA.TakeScreenshotResponse)
 
@@ -321,3 +435,20 @@ KSA
          * ``to`` (:grpc:service:`ReferenceFrame <krpc.ksa.ReferenceFrameService>`): The reference frame to convert the velocity to.
 
       :KSA.TransformVelocityResponse: ``value`` (:grpc:message:`Tuple_double_double_double <krpc.ksa.Tuple_double_double_double>`): The velocity in the frame ``to``.
+
+   .. grpc:rpc:: GetSignalLossControl (KSA.GetSignalLossControlRequest) returns (KSA.GetSignalLossControlResponse)
+
+      What the player can still do with a probe that loses its signal, a comms rule.
+
+      :KSA.GetSignalLossControlRequest: Empty
+
+      :KSA.GetSignalLossControlResponse: ``value`` (:grpc:enum:`SignalLossControl <krpc.ksa.SignalLossControl>`)
+
+   .. grpc:rpc:: SetSignalLossControl (KSA.SetSignalLossControlRequest) returns (KSA.SetSignalLossControlResponse)
+
+      What the player can still do with a probe that loses its signal, a comms rule.
+
+      :KSA.SetSignalLossControlRequest:
+         * ``value`` (:grpc:enum:`SignalLossControl <krpc.ksa.SignalLossControl>`)
+
+      :KSA.SetSignalLossControlResponse: Empty

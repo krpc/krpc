@@ -1,0 +1,46 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: kfs
+   :no-index:
+
+Service
+=======
+
+
+.. go:package:: kfs
+
+.. go:type:: Service
+
+   Provides access to kFS, the game's flight software: programs that run on a vehicle's
+   flight computer.
+
+   Made with ``New(conn)`` in package ``kfs``.
+
+   .. note::
+
+      kFS is a prototype in the game, and is off until it is turned on, by setting
+      :go:meth:`~kfs.Service.Available` or with the game's ``kfs on`` console command. This service
+      follows the prototype, and changes with it.
+
+   .. go:method:: Available(ctx context.Context) (bool, error)
+                  SetAvailable(ctx context.Context, value bool) error
+
+      Returns whether kFS is on, and turns it on or off.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Turning it off stops every program, and gives each vehicle back to the pilot, as the
+         game's ``kfs off`` console command does.
+
+   .. go:method:: Computer(ctx context.Context, vehicle ksa.Vehicle) (Computer, error)
+
+      The flight computer of a vehicle. Throws an exception if kFS is off.
+
+      :param vehicle: The vehicle.
+      :rtype: :go:type:`~kfs.Computer`
+      :Game Scenes: Flight

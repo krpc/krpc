@@ -1,0 +1,406 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc_ksa::kfs
+
+Computer
+========
+
+
+.. rust:struct:: Computer
+
+   A vehicle's flight computer, which runs a kFS program. Obtained from
+   :rust:fn:`~krpc_ksa::kfs::Kfs::computer`.
+
+   .. note::
+
+      A program is written in kC, a subset of C, or in kASM. The calls that change the
+      computer, and :rust:fn:`~krpc_ksa::kfs::Computer::write_globals`, take effect before the computer's next tick, and
+      return once they have. The computer ticks while the game is running and the vehicle is
+      in the physics bubble, so until then they wait. The game does not save a program.
+
+   .. rust:fn:: build(&self, files: &HashMap<String, String>) -> krpc::Result<Vec<Diagnostic>>
+
+      Build a program, without loading it.
+
+      :param files: The source files, by name. A program with a ``.c`` file is kC, and one with only ``.kasm`` files is kASM.
+      :returns: The errors and warnings.
+      :Game Scenes: Flight
+
+   .. rust:fn:: load(&self, files: &HashMap<String, String>) -> krpc::Result<()>
+
+      Build a program and load it onto the computer. Throws an exception if the program has
+      errors, or the computer rejects it.
+
+      :param files: The source files, by name, as for :rust:fn:`~krpc_ksa::kfs::Computer::build`.
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         The program is in standby once loaded. See :rust:fn:`~krpc_ksa::kfs::Computer::start`.
+
+   .. rust:fn:: start(&self) -> krpc::Result<()>
+
+      Start the loaded program. Throws an exception if no program is loaded.
+
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+   .. rust:fn:: reset(&self) -> krpc::Result<()>
+
+      Restart the loaded program, as the reset button does. Throws an exception if no
+      program is loaded.
+
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+   .. rust:fn:: stop(&self) -> krpc::Result<()>
+
+      Stop the program, and give the vehicle back to the pilot. The program stays loaded.
+
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+   .. rust:fn:: kill(&self) -> krpc::Result<()>
+
+      Halt the program with the kill switch, and give the vehicle back to the pilot.
+
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+   .. rust:fn:: state(&self) -> krpc::Result<ComputerState>
+
+      The state of the computer.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: mode(&self) -> krpc::Result<ControlMode>
+
+      The control mode the loaded program claims.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: under_control(&self) -> krpc::Result<bool>
+
+      Whether the program controls the vehicle: it is running, or halted with its last
+      commands held.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: tick_rate(&self) -> krpc::Result<i32>
+
+      The ticks per second of the loaded program, or zero if no program is loaded.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: cycles_used(&self) -> krpc::Result<i64>
+
+      The processor cycles the latest tick used.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: cycle_budget(&self) -> krpc::Result<i64>
+
+      The processor cycles a tick may use.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: overruns(&self) -> krpc::Result<i64>
+
+      The number of ticks that ran past their budget since the program started.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: trap(&self) -> krpc::Result<Option<Trap>>
+
+      The error that halted the program, or ``None`` if no error halted it.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: fault(&self) -> krpc::Result<Option<String>>
+
+      The game's error that halted the computer, or ``None`` if there is none.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: log(&self) -> krpc::Result<Vec<String>>
+
+      The computer's console: the lines the program logs, and the computer's own messages.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The computer keeps the last 4,096 lines, and a program logs at most 10 lines a
+         second.
+
+   .. rust:fn:: clear_log(&self) -> krpc::Result<()>
+
+      Clear the computer's console.
+
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+   .. rust:fn:: globals(&self) -> krpc::Result<Vec<String>>
+
+      The paths of the loaded program's global variables, one for each number in them,
+      such as ``command.args[2]``.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: read_global(&self, path: &str) -> krpc::Result<f64>
+
+      The value of one of the program's global variables, as of its latest tick.
+
+      :param path: The path of the variable, as in :rust:fn:`~krpc_ksa::kfs::Computer::globals`.
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+   .. rust:fn:: write_globals(&self, values: &HashMap<String, f64>) -> krpc::Result<()>
+
+      Write the program's global variables. The program sees all of them from the same
+      tick.
+
+      :param values: The values, by the paths in :rust:fn:`~krpc_ksa::kfs::Computer::globals`.
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         A value is converted to the variable's type. Throws an exception if a value does not
+         fit, such as a fraction for an integer.
+
+   .. rust:fn:: trace_channels(&self) -> krpc::Result<Vec<String>>
+
+      The names of the channels the program has traced to.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: trace(&self, channel: &str) -> krpc::Result<f32>
+
+      The latest value the program traced to a channel. Throws an exception if the program
+      has not traced to it.
+
+      :param channel: The name of the channel.
+      :Game Scenes: Flight
+
+
+
+.. rust:enum:: ComputerState
+
+   The state of a flight computer. See :rust:fn:`~krpc_ksa::kfs::Computer::state`.
+
+
+   .. rust:variant:: NoSoftware
+
+      No program is loaded.
+
+
+   .. rust:variant:: Standby
+
+      A program is loaded, and not running.
+
+
+   .. rust:variant:: Boot
+
+      The program is running its initialization.
+
+
+   .. rust:variant:: Running
+
+      The program is running.
+
+
+   .. rust:variant:: Idle
+
+      The program is running, with no task to run.
+
+
+   .. rust:variant:: Halted
+
+      The program has stopped, after a trap, a halt or the kill switch.
+
+
+
+.. rust:enum:: ControlMode
+
+   The control a program has of a vehicle. See :rust:fn:`~krpc_ksa::kfs::Computer::mode`.
+
+
+   .. rust:variant:: Pilot
+
+      The game's flight computer flies the vehicle, and the program steers it.
+
+
+   .. rust:variant:: FullControl
+
+      The program commands the thrusters, engines and gimbals itself. A program claims it
+      with ``#pragma kfs claim ALLOCATION``.
+
+
+
+.. rust:struct:: Diagnostic
+
+   An error or warning from building a program. See :rust:fn:`~krpc_ksa::kfs::Computer::build`.
+
+
+   .. rust:field:: error: bool
+
+      Whether it is an error. An error stops the program from being built.
+
+   .. rust:field:: code: String
+
+      The diagnostic's code, such as ``KC-E016``.
+
+   .. rust:field:: file: String
+
+      The source file.
+
+   .. rust:field:: line: i32
+
+      The line in the source file, from 1. Zero for the whole file.
+
+   .. rust:field:: column: i32
+
+      The column in the line, from 1.
+
+   .. rust:field:: message: String
+
+      The message.
+
+   .. rust:field:: hint: Option<String>
+
+      A hint at the fix, or ``None`` if there is none.
+
+
+.. rust:struct:: Trap
+
+   The error that halted a program, and where it happened. See :rust:fn:`~krpc_ksa::kfs::Computer::trap`.
+
+
+   .. rust:field:: code: TrapCode
+
+      The error.
+
+   .. rust:field:: function: String
+
+      The function that was running.
+
+   .. rust:field:: file: Option<String>
+
+      The source file, or ``None`` if it is not known.
+
+   .. rust:field:: line: i32
+
+      The line in the source file, or zero if it is not known.
+
+
+.. rust:enum:: TrapCode
+
+   The error that halted a program. See :rust:field:`~krpc_ksa::kfs::Trap::code`.
+
+
+   .. rust:variant:: IllegalOpcode
+
+      An instruction the processor does not have.
+
+
+   .. rust:variant:: OperandOverflow
+
+      The operand stack overflowed.
+
+
+   .. rust:variant:: OperandUnderflow
+
+      The operand stack underflowed.
+
+
+   .. rust:variant:: ReturnOverflow
+
+      The return stack overflowed.
+
+
+   .. rust:variant:: InitOverrun
+
+      The initialization ran past its budget.
+
+
+   .. rust:variant:: StackOverflow
+
+      The stack overflowed.
+
+
+   .. rust:variant:: NullAccess
+
+      A read or write through a null pointer.
+
+
+   .. rust:variant:: BadAddress
+
+      A read or write outside memory.
+
+
+   .. rust:variant:: ReadOnly
+
+      A write to read-only memory.
+
+
+   .. rust:variant:: Misaligned
+
+      A misaligned read or write.
+
+
+   .. rust:variant:: DivisionByZero
+
+      A division by zero.
+
+
+   .. rust:variant:: Bounds
+
+      An array index out of bounds.
+
+
+   .. rust:variant:: User
+
+      A trap raised by the program.
+
+
+   .. rust:variant:: BadJump
+
+      A jump to an invalid address.
+
+
+   .. rust:variant:: BadSyscall
+
+      A call to a service that does not exist.
+
+
+   .. rust:variant:: BadYield
+
+      A task yielded where it may not.
+
+
+   .. rust:variant:: MemoryError
+
+      A memory error, such as a radiation upset.

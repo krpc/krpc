@@ -1,0 +1,1784 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Crew &#8212; kRPC v0.4.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/lua.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=5ab7b574" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../_static/documentation_options.js?v=6c02275b"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'rust/api/ksa/crew';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../../_static/external-links.js?v=e8892020"></script>
+    <link rel="icon" href="../../../_static/logo-mark.svg"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Life Support" href="life-support.html" />
+    <link rel="prev" title="Comms" href="comms.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.4.0" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo-on-light.svg" class="logo__image only-light" alt="kRPC"/>
+    <img src="../../../_static/logo-on-dark.svg" class="logo__image only-dark pst-js-only" alt="kRPC"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started.html">
+    Getting Started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../user-guide.html">
+    User Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../../clients.html">
+    Clients
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../developer-guide.html">
+    Developer Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/krpc/krpc/tree/main/experimental/ksa" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started.html">
+    Getting Started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../user-guide.html">
+    User Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../../clients.html">
+    Clients
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../developer-guide.html">
+    Developer Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/krpc/krpc/tree/main/experimental/ksa" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../python.html">Python</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../python/api/ksa.html">KSA API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/ksa.html">KSA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/vehicle.html">Vehicle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/sequence.html">Sequence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/parts.html">Parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/resources.html">Resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/comms.html">Comms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/crew.html">Crew</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/life-support.html">Life Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/body.html">Body</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/flight.html">Flight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/space-weather.html">Space Weather</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/orbit.html">Orbit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/auto-pilot.html">Auto-Pilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/burn.html">Burn</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/reference-frame.html">Reference Frame</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/drawing.html">Drawing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/ui.html">UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/ksa/debug.html">Debug</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../python/api/kfs.html">kFS API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/kfs/kfs.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../python/api/kfs/computer.html">Computer</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../csharp.html">C#</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../csharp/api/ksa.html">KSA API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/ksa.html">KSA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/vehicle.html">Vehicle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/sequence.html">Sequence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/parts.html">Parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/resources.html">Resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/comms.html">Comms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/crew.html">Crew</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/life-support.html">Life Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/body.html">Body</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/flight.html">Flight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/space-weather.html">Space Weather</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/orbit.html">Orbit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/auto-pilot.html">Auto-Pilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/burn.html">Burn</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/reference-frame.html">Reference Frame</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/drawing.html">Drawing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/ui.html">UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/ksa/debug.html">Debug</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../csharp/api/kfs.html">kFS API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/kfs/kfs.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../csharp/api/kfs/computer.html">Computer</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../cpp.html">C++</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../cpp/api/ksa.html">KSA API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/ksa.html">KSA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/vehicle.html">Vehicle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/sequence.html">Sequence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/parts.html">Parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/resources.html">Resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/comms.html">Comms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/crew.html">Crew</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/life-support.html">Life Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/body.html">Body</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/flight.html">Flight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/space-weather.html">Space Weather</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/orbit.html">Orbit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/auto-pilot.html">Auto-Pilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/burn.html">Burn</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/reference-frame.html">Reference Frame</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/drawing.html">Drawing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/ui.html">UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/ksa/debug.html">Debug</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../cpp/api/kfs.html">kFS API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/kfs/kfs.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cpp/api/kfs/computer.html">Computer</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../cnano.html">C-nano</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../cnano/api/ksa.html">KSA API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/ksa.html">KSA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/vehicle.html">Vehicle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/sequence.html">Sequence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/parts.html">Parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/resources.html">Resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/comms.html">Comms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/crew.html">Crew</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/life-support.html">Life Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/body.html">Body</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/flight.html">Flight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/space-weather.html">Space Weather</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/orbit.html">Orbit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/auto-pilot.html">Auto-Pilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/burn.html">Burn</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/reference-frame.html">Reference Frame</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/drawing.html">Drawing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/ui.html">UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/ksa/debug.html">Debug</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../cnano/api/kfs.html">kFS API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/kfs/kfs.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../cnano/api/kfs/computer.html">Computer</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../java.html">Java</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../java/api/ksa.html">KSA API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/ksa.html">KSA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/vehicle.html">Vehicle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/sequence.html">Sequence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/parts.html">Parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/resources.html">Resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/comms.html">Comms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/crew.html">Crew</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/life-support.html">Life Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/body.html">Body</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/flight.html">Flight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/space-weather.html">Space Weather</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/orbit.html">Orbit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/auto-pilot.html">Auto-Pilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/burn.html">Burn</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/reference-frame.html">Reference Frame</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/drawing.html">Drawing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/ui.html">UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/ksa/debug.html">Debug</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../java/api/kfs.html">kFS API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/kfs/kfs.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../java/api/kfs/computer.html">Computer</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../js.html">JavaScript</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../js/api/ksa.html">KSA API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/ksa.html">KSA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/vehicle.html">Vehicle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/sequence.html">Sequence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/parts.html">Parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/resources.html">Resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/comms.html">Comms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/crew.html">Crew</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/life-support.html">Life Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/body.html">Body</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/flight.html">Flight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/space-weather.html">Space Weather</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/orbit.html">Orbit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/auto-pilot.html">Auto-Pilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/burn.html">Burn</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/reference-frame.html">Reference Frame</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/drawing.html">Drawing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/ui.html">UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/ksa/debug.html">Debug</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../js/api/kfs.html">kFS API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/kfs/kfs.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../js/api/kfs/computer.html">Computer</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../lua.html">Lua</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../lua/api/ksa.html">KSA API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/ksa.html">KSA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/vehicle.html">Vehicle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/sequence.html">Sequence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/parts.html">Parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/resources.html">Resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/comms.html">Comms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/crew.html">Crew</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/life-support.html">Life Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/body.html">Body</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/flight.html">Flight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/space-weather.html">Space Weather</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/orbit.html">Orbit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/auto-pilot.html">Auto-Pilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/burn.html">Burn</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/reference-frame.html">Reference Frame</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/drawing.html">Drawing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/ui.html">UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/ksa/debug.html">Debug</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../lua/api/kfs.html">kFS API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/kfs/kfs.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../lua/api/kfs/computer.html">Computer</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../go.html">Go</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../go/api/ksa.html">KSA API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/ksa.html">KSA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/vehicle.html">Vehicle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/sequence.html">Sequence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/parts.html">Parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/resources.html">Resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/comms.html">Comms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/crew.html">Crew</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/life-support.html">Life Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/body.html">Body</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/flight.html">Flight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/space-weather.html">Space Weather</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/orbit.html">Orbit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/auto-pilot.html">Auto-Pilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/burn.html">Burn</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/reference-frame.html">Reference Frame</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/drawing.html">Drawing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/ui.html">UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/ksa/debug.html">Debug</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../go/api/kfs.html">kFS API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/kfs/kfs.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../go/api/kfs/computer.html">Computer</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../../../rust.html">Rust</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="../ksa.html">KSA API</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="ksa.html">KSA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vehicle.html">Vehicle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sequence.html">Sequence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parts.html">Parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="resources.html">Resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="comms.html">Comms</a></li>
+<li class="toctree-l3 current active"><a aria-current="page" class="current reference internal" href="#">Crew</a></li>
+<li class="toctree-l3"><a class="reference internal" href="life-support.html">Life Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="body.html">Body</a></li>
+<li class="toctree-l3"><a class="reference internal" href="flight.html">Flight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="space-weather.html">Space Weather</a></li>
+<li class="toctree-l3"><a class="reference internal" href="orbit.html">Orbit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto-pilot.html">Auto-Pilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="burn.html">Burn</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reference-frame.html">Reference Frame</a></li>
+<li class="toctree-l3"><a class="reference internal" href="camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="drawing.html">Drawing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ui.html">UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="debug.html">Debug</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../kfs.html">kFS API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../kfs/kfs.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../kfs/computer.html">Computer</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../http.html">HTTP</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../http/api/ksa.html">KSA API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/ksa.html">KSA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/vehicle.html">Vehicle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/sequence.html">Sequence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/parts.html">Parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/resources.html">Resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/comms.html">Comms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/crew.html">Crew</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/life-support.html">Life Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/body.html">Body</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/flight.html">Flight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/space-weather.html">Space Weather</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/orbit.html">Orbit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/auto-pilot.html">Auto-Pilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/burn.html">Burn</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/reference-frame.html">Reference Frame</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/drawing.html">Drawing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/ui.html">UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/ksa/debug.html">Debug</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../http/api/kfs.html">kFS API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/kfs/kfs.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../http/api/kfs/computer.html">Computer</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../grpc.html">gRPC</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../grpc/api/ksa.html">KSA API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/ksa.html">KSA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/vehicle.html">Vehicle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/sequence.html">Sequence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/parts.html">Parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/resources.html">Resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/power.html">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/comms.html">Comms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/crew.html">Crew</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/life-support.html">Life Support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/body.html">Body</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/flight.html">Flight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/space-weather.html">Space Weather</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/orbit.html">Orbit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/control.html">Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/auto-pilot.html">Auto-Pilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/burn.html">Burn</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/reference-frame.html">Reference Frame</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/drawing.html">Drawing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/ui.html">UI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/ksa/debug.html">Debug</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../grpc/api/messages.html">Messages</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../grpc/api/kfs.html">kFS API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/kfs/kfs.html">Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../grpc/api/kfs/computer.html">Computer</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../clients.html" class="nav-link">Clients</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../../../rust.html" class="nav-link">Rust</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../ksa.html" class="nav-link">KSA API</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Crew</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="crew">
+<span id="rust-module-krpc_ksa.ksa"></span><h1>Crew<a class="headerlink" href="#crew" title="Link to this heading">#</a></h1>
+<dl class="rust struct">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.Kitten">
+<span class="property"><span class="pre">pub</span> <span class="pre">struct</span> </span><span class="sig-name descname"><span class="pre">Kitten</span></span><a class="headerlink" href="#rust-krpc_ksa.ksa.Kitten" title="Link to this definition">#</a></dt>
+<dd><p>A kitten in the agency’s roster. Obtained from <a class="reference internal" href="ksa.html#rust-krpc_ksa.ksa.Ksa.kittens" title="krpc_ksa::ksa::Ksa::kittens"><code class="xref rust rust-fn docutils literal notranslate"><span class="pre">kittens</span></code></a>,
+<a class="reference internal" href="vehicle.html#rust-krpc_ksa.ksa.Vehicle.crew" title="krpc_ksa::ksa::Vehicle::crew"><code class="xref rust rust-fn docutils literal notranslate"><span class="pre">crew</span></code></a> or <a class="reference internal" href="#rust-krpc_ksa.ksa.Seat.kitten" title="krpc_ksa::ksa::Seat::kitten"><code class="xref rust rust-fn docutils literal notranslate"><span class="pre">kitten</span></code></a>.</p>
+<dl class="rust fn">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.Kitten.name">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">name</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">)</span> <span class="pre">-&gt;</span> <span><span class="pre">krpc::Result</span></span><span class="pre">&lt;</span><span class="pre">String</span><span class="pre">&gt;</span><a class="headerlink" href="#rust-krpc_ksa.ksa.Kitten.name" title="Link to this definition">#</a></dt>
+<dd><p>The kitten’s name, which is unique in the roster.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="rust fn">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.Kitten.roster_index">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">roster_index</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">)</span> <span class="pre">-&gt;</span> <span><span class="pre">krpc::Result</span></span><span class="pre">&lt;</span><span class="pre">i32</span><span class="pre">&gt;</span><a class="headerlink" href="#rust-krpc_ksa.ksa.Kitten.roster_index" title="Link to this definition">#</a></dt>
+<dd><p>The kitten’s position in the agency’s roster, from 0. See <a class="reference internal" href="ksa.html#rust-krpc_ksa.ksa.Ksa.kittens" title="krpc_ksa::ksa::Ksa::kittens"><code class="xref rust rust-fn docutils literal notranslate"><span class="pre">kittens</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="rust fn">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.Kitten.vehicle">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">vehicle</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">)</span> <span class="pre">-&gt;</span> <span><span class="pre">krpc::Result</span></span><span class="pre">&lt;</span><span class="pre">Option</span><span class="pre">&lt;</span><a class="reference internal" href="vehicle.html#rust-krpc_ksa.ksa.Vehicle" title="krpc_ksa::ksa::Vehicle"><span><span class="pre">Vehicle</span></span></a><span class="pre">&gt;&gt;</span><a class="headerlink" href="#rust-krpc_ksa.ksa.Kitten.vehicle" title="Link to this definition">#</a></dt>
+<dd><p>The vehicle the kitten is in, or <code class="docutils literal notranslate"><span class="pre">None</span></code> if it is not in a seat.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="rust fn">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.Kitten.seat">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">seat</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">)</span> <span class="pre">-&gt;</span> <span><span class="pre">krpc::Result</span></span><span class="pre">&lt;</span><span class="pre">Option</span><span class="pre">&lt;</span><a class="reference internal" href="#rust-krpc_ksa.ksa.Seat" title="krpc_ksa::ksa::Seat"><span><span class="pre">Seat</span></span></a><span class="pre">&gt;&gt;</span><a class="headerlink" href="#rust-krpc_ksa.ksa.Kitten.seat" title="Link to this definition">#</a></dt>
+<dd><p>The seat the kitten is in, or <code class="docutils literal notranslate"><span class="pre">None</span></code> if it is not in a seat.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="rust fn">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.Kitten.killed_in_action">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">killed_in_action</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">)</span> <span class="pre">-&gt;</span> <span><span class="pre">krpc::Result</span></span><span class="pre">&lt;</span><span class="pre">bool</span><span class="pre">&gt;</span><a class="headerlink" href="#rust-krpc_ksa.ksa.Kitten.killed_in_action" title="Link to this definition">#</a></dt>
+<dd><p>Whether the kitten has been killed in action.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="rust fn">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.Kitten.cause_of_death">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">cause_of_death</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">)</span> <span class="pre">-&gt;</span> <span><span class="pre">krpc::Result</span></span><span class="pre">&lt;</span><span class="pre">Option</span><span class="pre">&lt;</span><a class="reference internal" href="#rust-krpc_ksa.ksa.DeathCause" title="krpc_ksa::ksa::DeathCause"><span><span class="pre">DeathCause</span></span></a><span class="pre">&gt;&gt;</span><a class="headerlink" href="#rust-krpc_ksa.ksa.Kitten.cause_of_death" title="Link to this definition">#</a></dt>
+<dd><p>What killed the kitten, or <code class="docutils literal notranslate"><span class="pre">None</span></code> if it is alive.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="rust fn">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.Kitten.mission_count">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">mission_count</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">)</span> <span class="pre">-&gt;</span> <span><span class="pre">krpc::Result</span></span><span class="pre">&lt;</span><span class="pre">i32</span><span class="pre">&gt;</span><a class="headerlink" href="#rust-krpc_ksa.ksa.Kitten.mission_count" title="Link to this definition">#</a></dt>
+<dd><p>The number of missions the kitten has flown, including the current one.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="rust fn">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.Kitten.mission_time">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">mission_time</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">)</span> <span class="pre">-&gt;</span> <span><span class="pre">krpc::Result</span></span><span class="pre">&lt;</span><span class="pre">f32</span><span class="pre">&gt;</span><a class="headerlink" href="#rust-krpc_ksa.ksa.Kitten.mission_time" title="Link to this definition">#</a></dt>
+<dd><p>The time the kitten has spent on missions, including the current one, in seconds.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="rust fn">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.Kitten.distance_traveled">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">distance_traveled</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">)</span> <span class="pre">-&gt;</span> <span><span class="pre">krpc::Result</span></span><span class="pre">&lt;</span><span class="pre">f32</span><span class="pre">&gt;</span><a class="headerlink" href="#rust-krpc_ksa.ksa.Kitten.distance_traveled" title="Link to this definition">#</a></dt>
+<dd><p>The distance the kitten has traveled on missions, in meters.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="rust fn">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.Kitten.fastest_speed">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">fastest_speed</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">)</span> <span class="pre">-&gt;</span> <span><span class="pre">krpc::Result</span></span><span class="pre">&lt;</span><span class="pre">f32</span><span class="pre">&gt;</span><a class="headerlink" href="#rust-krpc_ksa.ksa.Kitten.fastest_speed" title="Link to this definition">#</a></dt>
+<dd><p>The kitten’s highest speed on a mission, in meters per second.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="rust fn">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.Kitten.acute_dose">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">acute_dose</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">)</span> <span class="pre">-&gt;</span> <span><span class="pre">krpc::Result</span></span><span class="pre">&lt;</span><span class="pre">f32</span><span class="pre">&gt;</span><a class="headerlink" href="#rust-krpc_ksa.ksa.Kitten.acute_dose" title="Link to this definition">#</a></dt>
+<dd><p>The kitten’s acute radiation dose, in sieverts. It heals over time, and causes
+radiation sickness from 1 sievert and death from 4 sieverts.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="rust fn">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.Kitten.lifetime_dose">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">lifetime_dose</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">)</span> <span class="pre">-&gt;</span> <span><span class="pre">krpc::Result</span></span><span class="pre">&lt;</span><span class="pre">f32</span><span class="pre">&gt;</span><a class="headerlink" href="#rust-krpc_ksa.ksa.Kitten.lifetime_dose" title="Link to this definition">#</a></dt>
+<dd><p>The kitten’s lifetime radiation dose, in sieverts. The kitten retires after a
+mission that takes it past 0.6 sieverts.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="rust fn">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.Kitten.dose_rate">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">dose_rate</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">)</span> <span class="pre">-&gt;</span> <span><span class="pre">krpc::Result</span></span><span class="pre">&lt;</span><span class="pre">f32</span><span class="pre">&gt;</span><a class="headerlink" href="#rust-krpc_ksa.ksa.Kitten.dose_rate" title="Link to this definition">#</a></dt>
+<dd><p>The radiation dose rate the kitten receives, in sieverts per second. The vehicle’s
+shielding reduces it in a seat, and on EVA the kitten is unshielded. Zero when the
+kitten is not on a mission.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="rust fn">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.Kitten.radiation_sickness">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">radiation_sickness</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">)</span> <span class="pre">-&gt;</span> <span><span class="pre">krpc::Result</span></span><span class="pre">&lt;</span><span class="pre">bool</span><span class="pre">&gt;</span><a class="headerlink" href="#rust-krpc_ksa.ksa.Kitten.radiation_sickness" title="Link to this definition">#</a></dt>
+<dd><p>Whether the kitten has radiation sickness, which keeps it from flying.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="rust fn">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.Kitten.time_to_radiation_sickness">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">time_to_radiation_sickness</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">)</span> <span class="pre">-&gt;</span> <span><span class="pre">krpc::Result</span></span><span class="pre">&lt;</span><span class="pre">f32</span><span class="pre">&gt;</span><a class="headerlink" href="#rust-krpc_ksa.ksa.Kitten.time_to_radiation_sickness" title="Link to this definition">#</a></dt>
+<dd><p>The time until the kitten gets radiation sickness at its current dose rate, in
+seconds. Infinite if it never does, or the kitten already has it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The game forecasts it for a kitten on a mission while
+<a class="reference internal" href="ksa.html#rust-krpc_ksa.ksa.Ksa.radiation_enabled" title="krpc_ksa::ksa::Ksa::radiation_enabled"><code class="xref rust rust-fn docutils literal notranslate"><span class="pre">radiation_enabled</span></code></a> is true.</p>
+</div>
+</dd></dl>
+
+<dl class="rust fn">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.Kitten.time_to_lethal_dose">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">time_to_lethal_dose</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">)</span> <span class="pre">-&gt;</span> <span><span class="pre">krpc::Result</span></span><span class="pre">&lt;</span><span class="pre">f32</span><span class="pre">&gt;</span><a class="headerlink" href="#rust-krpc_ksa.ksa.Kitten.time_to_lethal_dose" title="Link to this definition">#</a></dt>
+<dd><p>The time until the kitten takes a lethal radiation dose at its current dose rate, in
+seconds. Infinite if it never does.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The game forecasts it for a kitten on a mission while
+<a class="reference internal" href="ksa.html#rust-krpc_ksa.ksa.Ksa.radiation_enabled" title="krpc_ksa::ksa::Ksa::radiation_enabled"><code class="xref rust rust-fn docutils literal notranslate"><span class="pre">radiation_enabled</span></code></a> is true, and only within a day of radiation
+sickness.</p>
+</div>
+</dd></dl>
+
+<dl class="rust fn">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.Kitten.time_until_fit_to_fly">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">time_until_fit_to_fly</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">)</span> <span class="pre">-&gt;</span> <span><span class="pre">krpc::Result</span></span><span class="pre">&lt;</span><span class="pre">f32</span><span class="pre">&gt;</span><a class="headerlink" href="#rust-krpc_ksa.ksa.Kitten.time_until_fit_to_fly" title="Link to this definition">#</a></dt>
+<dd><p>The time until the kitten has recovered from radiation sickness and can fly, resting
+at home, in seconds. Zero if the kitten does not have radiation sickness.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="rust fn">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.Kitten.recovery_time">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">recovery_time</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">)</span> <span class="pre">-&gt;</span> <span><span class="pre">krpc::Result</span></span><span class="pre">&lt;</span><span class="pre">f32</span><span class="pre">&gt;</span><a class="headerlink" href="#rust-krpc_ksa.ksa.Kitten.recovery_time" title="Link to this definition">#</a></dt>
+<dd><p>The time until the kitten’s acute radiation dose has healed below 1 millisievert,
+resting at home, in seconds.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="rust fn">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.Kitten.retired">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">retired</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">)</span> <span class="pre">-&gt;</span> <span><span class="pre">krpc::Result</span></span><span class="pre">&lt;</span><span class="pre">bool</span><span class="pre">&gt;</span><a class="headerlink" href="#rust-krpc_ksa.ksa.Kitten.retired" title="Link to this definition">#</a></dt>
+<dd><p>Whether the kitten has retired, having reached its lifetime radiation dose limit.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="rust fn">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.Kitten.worst_condition">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">worst_condition</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">)</span> <span class="pre">-&gt;</span> <span><span class="pre">krpc::Result</span></span><span class="pre">&lt;</span><a class="reference internal" href="#rust-krpc_ksa.ksa.KittenCondition" title="krpc_ksa::ksa::KittenCondition"><span><span class="pre">KittenCondition</span></span></a><span class="pre">&gt;</span><a class="headerlink" href="#rust-krpc_ksa.ksa.Kitten.worst_condition" title="Link to this definition">#</a></dt>
+<dd><p>The kitten’s worst condition across its supplies.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="rust fn">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.Kitten.condition">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">condition</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">,</span> <span class="pre">supply</span><span class="pre">:</span> <a class="reference internal" href="life-support.html#rust-krpc_ksa.ksa.LifeSupportSupply" title="krpc_ksa::ksa::LifeSupportSupply"><span><span class="pre">LifeSupportSupply</span></span></a><span class="pre">)</span> <span class="pre">-&gt;</span> <span><span class="pre">krpc::Result</span></span><span class="pre">&lt;</span><a class="reference internal" href="#rust-krpc_ksa.ksa.KittenCondition" title="krpc_ksa::ksa::KittenCondition"><span><span class="pre">KittenCondition</span></span></a><span class="pre">&gt;</span><a class="headerlink" href="#rust-krpc_ksa.ksa.Kitten.condition" title="Link to this definition">#</a></dt>
+<dd><p>The effect on the kitten of going without a supply.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>supply</strong> – The supply.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="rust fn">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.Kitten.time_without">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">time_without</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">,</span> <span class="pre">supply</span><span class="pre">:</span> <a class="reference internal" href="life-support.html#rust-krpc_ksa.ksa.LifeSupportSupply" title="krpc_ksa::ksa::LifeSupportSupply"><span><span class="pre">LifeSupportSupply</span></span></a><span class="pre">)</span> <span class="pre">-&gt;</span> <span><span class="pre">krpc::Result</span></span><span class="pre">&lt;</span><span class="pre">f32</span><span class="pre">&gt;</span><a class="headerlink" href="#rust-krpc_ksa.ksa.Kitten.time_without" title="Link to this definition">#</a></dt>
+<dd><p>The time the kitten has gone without a supply, in seconds. It counts down again
+once the supply returns.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>supply</strong> – The supply.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="rust fn">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.Kitten.time_to_next_condition">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">time_to_next_condition</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">,</span> <span class="pre">supply</span><span class="pre">:</span> <a class="reference internal" href="life-support.html#rust-krpc_ksa.ksa.LifeSupportSupply" title="krpc_ksa::ksa::LifeSupportSupply"><span><span class="pre">LifeSupportSupply</span></span></a><span class="pre">)</span> <span class="pre">-&gt;</span> <span><span class="pre">krpc::Result</span></span><span class="pre">&lt;</span><span class="pre">f32</span><span class="pre">&gt;</span><a class="headerlink" href="#rust-krpc_ksa.ksa.Kitten.time_to_next_condition" title="Link to this definition">#</a></dt>
+<dd><p>The further time the kitten can go without a supply before its condition from the
+supply worsens, in seconds. Infinite once the kitten is dead.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>supply</strong> – The supply.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="rust fn">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.Kitten.incapacitated">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">incapacitated</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">)</span> <span class="pre">-&gt;</span> <span><span class="pre">krpc::Result</span></span><span class="pre">&lt;</span><span class="pre">bool</span><span class="pre">&gt;</span><a class="headerlink" href="#rust-krpc_ksa.ksa.Kitten.incapacitated" title="Link to this definition">#</a></dt>
+<dd><p>Whether the kitten is incapacitated by going without a supply. An incapacitated
+kitten cannot fly the vehicle or move supplies.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="rust fn">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.Kitten.on_eva">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">on_eva</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">)</span> <span class="pre">-&gt;</span> <span><span class="pre">krpc::Result</span></span><span class="pre">&lt;</span><span class="pre">bool</span><span class="pre">&gt;</span><a class="headerlink" href="#rust-krpc_ksa.ksa.Kitten.on_eva" title="Link to this definition">#</a></dt>
+<dd><p>Whether the kitten is on EVA.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="rust fn">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.Kitten.go_on_eva">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">go_on_eva</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">)</span> <span class="pre">-&gt;</span> <span><span class="pre">krpc::Result</span></span><span class="pre">&lt;()&gt;</span><a class="headerlink" href="#rust-krpc_ksa.ksa.Kitten.go_on_eva" title="Link to this definition">#</a></dt>
+<dd><p>Leave the kitten’s vehicle through its EVA hatch, and return once the kitten is on
+EVA. The kitten becomes the controlled kitten, see <a class="reference internal" href="ksa.html#rust-krpc_ksa.ksa.Ksa.active_kitten" title="krpc_ksa::ksa::Ksa::active_kitten"><code class="xref rust rust-fn docutils literal notranslate"><span class="pre">active_kitten</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-odd"><p>May take more than one game update to complete.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Throws an exception if the kitten is not in a seat, or the vehicle has no EVA hatch.</p>
+</div>
+</dd></dl>
+
+<dl class="rust fn">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.Kitten.can_go_on_eva">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">can_go_on_eva</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">)</span> <span class="pre">-&gt;</span> <span><span class="pre">krpc::Result</span></span><span class="pre">&lt;</span><span class="pre">bool</span><span class="pre">&gt;</span><a class="headerlink" href="#rust-krpc_ksa.ksa.Kitten.can_go_on_eva" title="Link to this definition">#</a></dt>
+<dd><p>Whether the kitten can go on EVA. See <a class="reference internal" href="#rust-krpc_ksa.ksa.Kitten.go_on_eva" title="krpc_ksa::ksa::Kitten::go_on_eva"><code class="xref rust rust-fn docutils literal notranslate"><span class="pre">go_on_eva</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="rust fn">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.Kitten.board">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">board</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">)</span> <span class="pre">-&gt;</span> <span><span class="pre">krpc::Result</span></span><span class="pre">&lt;</span><a class="reference internal" href="vehicle.html#rust-krpc_ksa.ksa.Vehicle" title="krpc_ksa::ksa::Vehicle"><span><span class="pre">Vehicle</span></span></a><span class="pre">&gt;</span><a class="headerlink" href="#rust-krpc_ksa.ksa.Kitten.board" title="Link to this definition">#</a></dt>
+<dd><p>Board the nearest vehicle with a free seat, and return once the kitten is in the
+seat. The vehicle becomes the controlled vehicle.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The vehicle the kitten boarded.</p>
+</dd>
+<dt class="field-even">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-even"><p>May take more than one game update to complete.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Throws an exception if the kitten is not on EVA, or no EVA hatch with a free seat is
+within one meter.</p>
+</div>
+</dd></dl>
+
+<dl class="rust fn">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.Kitten.can_board">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">can_board</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">)</span> <span class="pre">-&gt;</span> <span><span class="pre">krpc::Result</span></span><span class="pre">&lt;</span><span class="pre">bool</span><span class="pre">&gt;</span><a class="headerlink" href="#rust-krpc_ksa.ksa.Kitten.can_board" title="Link to this definition">#</a></dt>
+<dd><p>Whether the kitten is on EVA and an EVA hatch with a free seat is in range. See
+<a class="reference internal" href="#rust-krpc_ksa.ksa.Kitten.board" title="krpc_ksa::ksa::Kitten::board"><code class="xref rust rust-fn docutils literal notranslate"><span class="pre">board</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="rust fn">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.Kitten.locomotion_mode">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">locomotion_mode</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">)</span> <span class="pre">-&gt;</span> <span><span class="pre">krpc::Result</span></span><span class="pre">&lt;</span><a class="reference internal" href="#rust-krpc_ksa.ksa.LocomotionMode" title="krpc_ksa::ksa::LocomotionMode"><span><span class="pre">LocomotionMode</span></span></a><span class="pre">&gt;</span><a class="headerlink" href="#rust-krpc_ksa.ksa.Kitten.locomotion_mode" title="Link to this definition">#</a></dt>
+<dd><p>How the kitten on EVA is moving. Throws an exception if the kitten is not on EVA.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="rust fn">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.Kitten.position">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">position</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">,</span> <span class="pre">reference_frame</span><span class="pre">:</span> <span class="pre">&amp;</span><a class="reference internal" href="reference-frame.html#rust-krpc_ksa.ksa.ReferenceFrame" title="krpc_ksa::ksa::ReferenceFrame"><span><span class="pre">ReferenceFrame</span></span></a><span class="pre">)</span> <span class="pre">-&gt;</span> <span><span class="pre">krpc::Result</span></span><span class="pre">&lt;[</span><span class="pre">f64</span><span class="pre">;</span> <span class="pre">3]&gt;</span><a class="headerlink" href="#rust-krpc_ksa.ksa.Kitten.position" title="Link to this definition">#</a></dt>
+<dd><p>The position of the kitten, in meters. For a kitten in a seat, the position of the
+seat’s part. Throws an exception if the kitten is neither in a seat nor on EVA.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>reference_frame</strong> – The reference frame of the position.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="rust fn">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.Kitten.velocity">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">velocity</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">,</span> <span class="pre">reference_frame</span><span class="pre">:</span> <span class="pre">&amp;</span><a class="reference internal" href="reference-frame.html#rust-krpc_ksa.ksa.ReferenceFrame" title="krpc_ksa::ksa::ReferenceFrame"><span><span class="pre">ReferenceFrame</span></span></a><span class="pre">)</span> <span class="pre">-&gt;</span> <span><span class="pre">krpc::Result</span></span><span class="pre">&lt;[</span><span class="pre">f64</span><span class="pre">;</span> <span class="pre">3]&gt;</span><a class="headerlink" href="#rust-krpc_ksa.ksa.Kitten.velocity" title="Link to this definition">#</a></dt>
+<dd><p>The velocity of the kitten, in meters per second. For a kitten in a seat, the
+velocity of the seat’s part. Throws an exception if the kitten is neither in a seat
+nor on EVA.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>reference_frame</strong> – The reference frame of the velocity.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="rust fn">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.Kitten.life_support">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">life_support</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">)</span> <span class="pre">-&gt;</span> <span><span class="pre">krpc::Result</span></span><span class="pre">&lt;</span><span class="pre">Option</span><span class="pre">&lt;</span><a class="reference internal" href="life-support.html#rust-krpc_ksa.ksa.LifeSupport" title="krpc_ksa::ksa::LifeSupport"><span><span class="pre">LifeSupport</span></span></a><span class="pre">&gt;&gt;</span><a class="headerlink" href="#rust-krpc_ksa.ksa.Kitten.life_support" title="Link to this definition">#</a></dt>
+<dd><p>How long the supplies in the kitten’s suit last, or <code class="docutils literal notranslate"><span class="pre">None</span></code> if the kitten is
+not on EVA.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The suit is filled from the kitten’s habitat zone when it goes on EVA, and what is
+left returns to the zone when it boards.</p>
+</div>
+</dd></dl>
+
+<dl class="rust fn">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.Kitten.carried_meals">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">carried_meals</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">)</span> <span class="pre">-&gt;</span> <span><span class="pre">krpc::Result</span></span><span class="pre">&lt;</span><span class="pre">i32</span><span class="pre">&gt;</span><a class="headerlink" href="#rust-krpc_ksa.ksa.Kitten.carried_meals" title="Link to this definition">#</a></dt>
+<dd><p>The number of meals the kitten on EVA carries. Throws an exception if the kitten is
+not on EVA.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="rust fn">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.Kitten.carried_canisters">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">carried_canisters</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">)</span> <span class="pre">-&gt;</span> <span><span class="pre">krpc::Result</span></span><span class="pre">&lt;</span><span class="pre">i32</span><span class="pre">&gt;</span><a class="headerlink" href="#rust-krpc_ksa.ksa.Kitten.carried_canisters" title="Link to this definition">#</a></dt>
+<dd><p>The number of carbon dioxide scrubber canisters the kitten on EVA carries. Throws an
+exception if the kitten is not on EVA.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="rust fn">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.Kitten.can_carry">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">can_carry</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">,</span> <span class="pre">habitat</span><span class="pre">:</span> <span class="pre">&amp;</span><a class="reference internal" href="life-support.html#rust-krpc_ksa.ksa.Habitat" title="krpc_ksa::ksa::Habitat"><span><span class="pre">Habitat</span></span></a><span class="pre">)</span> <span class="pre">-&gt;</span> <span><span class="pre">krpc::Result</span></span><span class="pre">&lt;</span><span class="pre">bool</span><span class="pre">&gt;</span><a class="headerlink" href="#rust-krpc_ksa.ksa.Kitten.can_carry" title="Link to this definition">#</a></dt>
+<dd><p>Whether the kitten can take supplies from or stow them in a habitat. See
+<a class="reference internal" href="#rust-krpc_ksa.ksa.Kitten.take" title="krpc_ksa::ksa::Kitten::take"><code class="xref rust rust-fn docutils literal notranslate"><span class="pre">take</span></code></a> and <a class="reference internal" href="#rust-krpc_ksa.ksa.Kitten.stow" title="krpc_ksa::ksa::Kitten::stow"><code class="xref rust rust-fn docutils literal notranslate"><span class="pre">stow</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>habitat</strong> – The habitat.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="rust fn">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.Kitten.take">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">take</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">,</span> <span class="pre">habitat</span><span class="pre">:</span> <span class="pre">&amp;</span><a class="reference internal" href="life-support.html#rust-krpc_ksa.ksa.Habitat" title="krpc_ksa::ksa::Habitat"><span><span class="pre">Habitat</span></span></a><span class="pre">,</span> <span class="pre">meals</span><span class="pre">:</span> <span class="pre">Option</span><span class="pre">&lt;</span><span class="pre">i32</span><span class="pre">&gt;,</span> <span class="pre">canisters</span><span class="pre">:</span> <span class="pre">Option</span><span class="pre">&lt;</span><span class="pre">i32</span><span class="pre">&gt;)</span> <span class="pre">-&gt;</span> <span><span class="pre">krpc::Result</span></span><span class="pre">&lt;()&gt;</span><a class="headerlink" href="#rust-krpc_ksa.ksa.Kitten.take" title="Link to this definition">#</a></dt>
+<dd><p>Take meals and canisters from a habitat within reach, and return once the kitten
+carries them. Takes fewer when the habitat holds fewer, or the kitten cannot carry
+more.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>habitat</strong> – The habitat, which must store supplies.</p></li>
+<li><p><strong>meals</strong> – The number of meals to take. Defaults to <code class="docutils literal notranslate"><span class="pre">0</span></code>, which <code class="docutils literal notranslate"><span class="pre">None</span></code> passes.</p></li>
+<li><p><strong>canisters</strong> – The number of canisters to take. Defaults to <code class="docutils literal notranslate"><span class="pre">0</span></code>, which <code class="docutils literal notranslate"><span class="pre">None</span></code> passes.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-even"><p>May take more than one game update to complete.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Throws an exception if the kitten is not on EVA or is unwell, life support is
+disabled, or the habitat stores no supplies or is out of reach. See
+<a class="reference internal" href="#rust-krpc_ksa.ksa.Kitten.can_carry" title="krpc_ksa::ksa::Kitten::can_carry"><code class="xref rust rust-fn docutils literal notranslate"><span class="pre">can_carry</span></code></a>.</p>
+</div>
+</dd></dl>
+
+<dl class="rust fn">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.Kitten.stow">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">stow</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">,</span> <span class="pre">habitat</span><span class="pre">:</span> <span class="pre">&amp;</span><a class="reference internal" href="life-support.html#rust-krpc_ksa.ksa.Habitat" title="krpc_ksa::ksa::Habitat"><span><span class="pre">Habitat</span></span></a><span class="pre">,</span> <span class="pre">meals</span><span class="pre">:</span> <span class="pre">Option</span><span class="pre">&lt;</span><span class="pre">i32</span><span class="pre">&gt;,</span> <span class="pre">canisters</span><span class="pre">:</span> <span class="pre">Option</span><span class="pre">&lt;</span><span class="pre">i32</span><span class="pre">&gt;)</span> <span class="pre">-&gt;</span> <span><span class="pre">krpc::Result</span></span><span class="pre">&lt;()&gt;</span><a class="headerlink" href="#rust-krpc_ksa.ksa.Kitten.stow" title="Link to this definition">#</a></dt>
+<dd><p>Stow the meals and canisters the kitten carries in a habitat within reach, and
+return once they are stowed. Stows fewer when the kitten carries fewer, or the
+habitat has less room.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>habitat</strong> – The habitat, which must store supplies.</p></li>
+<li><p><strong>meals</strong> – The number of meals to stow. Defaults to <code class="docutils literal notranslate"><span class="pre">0</span></code>, which <code class="docutils literal notranslate"><span class="pre">None</span></code> passes.</p></li>
+<li><p><strong>canisters</strong> – The number of canisters to stow. Defaults to <code class="docutils literal notranslate"><span class="pre">0</span></code>, which <code class="docutils literal notranslate"><span class="pre">None</span></code> passes.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Multi-Tick<span class="colon">:</span></dt>
+<dd class="field-even"><p>May take more than one game update to complete.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Throws an exception if the kitten is not on EVA or is unwell, life support is
+disabled, or the habitat stores no supplies or is out of reach. See
+<a class="reference internal" href="#rust-krpc_ksa.ksa.Kitten.can_carry" title="krpc_ksa::ksa::Kitten::can_carry"><code class="xref rust rust-fn docutils literal notranslate"><span class="pre">can_carry</span></code></a>.</p>
+</div>
+</dd></dl>
+
+<dl class="rust fn">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.Kitten.firsts">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">firsts</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">)</span> <span class="pre">-&gt;</span> <span><span class="pre">krpc::Result</span></span><span class="pre">&lt;</span><span class="pre">Vec</span><span class="pre">&lt;</span><a class="reference internal" href="vehicle.html#rust-krpc_ksa.ksa.Destination" title="krpc_ksa::ksa::Destination"><span><span class="pre">Destination</span></span></a><span class="pre">&gt;&gt;</span><a class="headerlink" href="#rust-krpc_ksa.ksa.Kitten.firsts" title="Link to this definition">#</a></dt>
+<dd><p>The destinations the kitten has visited.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="rust fn">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.Kitten.first_visit_ut">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">first_visit_ut</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">,</span> <span class="pre">destination</span><span class="pre">:</span> <span class="pre">&amp;</span><a class="reference internal" href="vehicle.html#rust-krpc_ksa.ksa.Destination" title="krpc_ksa::ksa::Destination"><span><span class="pre">Destination</span></span></a><span class="pre">)</span> <span class="pre">-&gt;</span> <span><span class="pre">krpc::Result</span></span><span class="pre">&lt;</span><span class="pre">f64</span><span class="pre">&gt;</span><a class="headerlink" href="#rust-krpc_ksa.ksa.Kitten.first_visit_ut" title="Link to this definition">#</a></dt>
+<dd><p>The universal time the kitten first visited a destination, in seconds. Not a number
+if it has not visited it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>destination</strong> – The destination.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="rust enum">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.LocomotionMode">
+<span class="property"><span class="pre">pub</span> <span class="pre">enum</span> </span><span class="sig-name descname"><span class="pre">LocomotionMode</span></span><a class="headerlink" href="#rust-krpc_ksa.ksa.LocomotionMode" title="Link to this definition">#</a></dt>
+<dd><p>How a kitten on EVA is moving. See <a class="reference internal" href="#rust-krpc_ksa.ksa.Kitten.locomotion_mode" title="krpc_ksa::ksa::Kitten::locomotion_mode"><code class="xref rust rust-fn docutils literal notranslate"><span class="pre">locomotion_mode</span></code></a>.</p>
+<dl class="rust variant">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.LocomotionMode.Mmu">
+<span class="sig-name descname"><span class="pre">Mmu</span></span><a class="headerlink" href="#rust-krpc_ksa.ksa.LocomotionMode.Mmu" title="Link to this definition">#</a></dt>
+<dd><p>Flying with the maneuvering unit, away from any surface.</p>
+</dd></dl>
+
+<dl class="rust variant">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.LocomotionMode.Grounded">
+<span class="sig-name descname"><span class="pre">Grounded</span></span><a class="headerlink" href="#rust-krpc_ksa.ksa.LocomotionMode.Grounded" title="Link to this definition">#</a></dt>
+<dd><p>Standing or walking on a surface.</p>
+</dd></dl>
+
+<dl class="rust variant">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.LocomotionMode.Airborne">
+<span class="sig-name descname"><span class="pre">Airborne</span></span><a class="headerlink" href="#rust-krpc_ksa.ksa.LocomotionMode.Airborne" title="Link to this definition">#</a></dt>
+<dd><p>In the air above a surface, such as during a jump.</p>
+</dd></dl>
+
+<dl class="rust variant">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.LocomotionMode.Tumbling">
+<span class="sig-name descname"><span class="pre">Tumbling</span></span><a class="headerlink" href="#rust-krpc_ksa.ksa.LocomotionMode.Tumbling" title="Link to this definition">#</a></dt>
+<dd><p>Tumbling after a fall or an impact.</p>
+</dd></dl>
+
+<dl class="rust variant">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.LocomotionMode.Righting">
+<span class="sig-name descname"><span class="pre">Righting</span></span><a class="headerlink" href="#rust-krpc_ksa.ksa.LocomotionMode.Righting" title="Link to this definition">#</a></dt>
+<dd><p>Getting back up after tumbling.</p>
+</dd></dl>
+
+<dl class="rust variant">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.LocomotionMode.Ladder">
+<span class="sig-name descname"><span class="pre">Ladder</span></span><a class="headerlink" href="#rust-krpc_ksa.ksa.LocomotionMode.Ladder" title="Link to this definition">#</a></dt>
+<dd><p>Holding a ladder or grab rail.</p>
+</dd></dl>
+
+<dl class="rust variant">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.LocomotionMode.Swimming">
+<span class="sig-name descname"><span class="pre">Swimming</span></span><a class="headerlink" href="#rust-krpc_ksa.ksa.LocomotionMode.Swimming" title="Link to this definition">#</a></dt>
+<dd><p>Swimming in an ocean.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="rust enum">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.KittenCondition">
+<span class="property"><span class="pre">pub</span> <span class="pre">enum</span> </span><span class="sig-name descname"><span class="pre">KittenCondition</span></span><a class="headerlink" href="#rust-krpc_ksa.ksa.KittenCondition" title="Link to this definition">#</a></dt>
+<dd><p>The effect on a kitten of going without a supply. See <a class="reference internal" href="#rust-krpc_ksa.ksa.Kitten.condition" title="krpc_ksa::ksa::Kitten::condition"><code class="xref rust rust-fn docutils literal notranslate"><span class="pre">condition</span></code></a>.</p>
+<dl class="rust variant">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.KittenCondition.Healthy">
+<span class="sig-name descname"><span class="pre">Healthy</span></span><a class="headerlink" href="#rust-krpc_ksa.ksa.KittenCondition.Healthy" title="Link to this definition">#</a></dt>
+<dd><p>Unaffected.</p>
+</dd></dl>
+
+<dl class="rust variant">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.KittenCondition.Warning">
+<span class="sig-name descname"><span class="pre">Warning</span></span><a class="headerlink" href="#rust-krpc_ksa.ksa.KittenCondition.Warning" title="Link to this definition">#</a></dt>
+<dd><p>Going without, with no effect yet.</p>
+</dd></dl>
+
+<dl class="rust variant">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.KittenCondition.Degraded">
+<span class="sig-name descname"><span class="pre">Degraded</span></span><a class="headerlink" href="#rust-krpc_ksa.ksa.KittenCondition.Degraded" title="Link to this definition">#</a></dt>
+<dd><p>Weakened, and unable to go on EVA.</p>
+</dd></dl>
+
+<dl class="rust variant">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.KittenCondition.Incapacitated">
+<span class="sig-name descname"><span class="pre">Incapacitated</span></span><a class="headerlink" href="#rust-krpc_ksa.ksa.KittenCondition.Incapacitated" title="Link to this definition">#</a></dt>
+<dd><p>Unable to fly the vehicle or move supplies.</p>
+</dd></dl>
+
+<dl class="rust variant">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.KittenCondition.Dead">
+<span class="sig-name descname"><span class="pre">Dead</span></span><a class="headerlink" href="#rust-krpc_ksa.ksa.KittenCondition.Dead" title="Link to this definition">#</a></dt>
+<dd><p>Dead.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="rust enum">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.DeathCause">
+<span class="property"><span class="pre">pub</span> <span class="pre">enum</span> </span><span class="sig-name descname"><span class="pre">DeathCause</span></span><a class="headerlink" href="#rust-krpc_ksa.ksa.DeathCause" title="Link to this definition">#</a></dt>
+<dd><p>What killed a kitten. See <a class="reference internal" href="#rust-krpc_ksa.ksa.Kitten.cause_of_death" title="krpc_ksa::ksa::Kitten::cause_of_death"><code class="xref rust rust-fn docutils literal notranslate"><span class="pre">cause_of_death</span></code></a>.</p>
+<dl class="rust variant">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.DeathCause.Unknown">
+<span class="sig-name descname"><span class="pre">Unknown</span></span><a class="headerlink" href="#rust-krpc_ksa.ksa.DeathCause.Unknown" title="Link to this definition">#</a></dt>
+<dd><p>Not recorded.</p>
+</dd></dl>
+
+<dl class="rust variant">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.DeathCause.NoOxygen">
+<span class="sig-name descname"><span class="pre">NoOxygen</span></span><a class="headerlink" href="#rust-krpc_ksa.ksa.DeathCause.NoOxygen" title="Link to this definition">#</a></dt>
+<dd><p>Lack of oxygen.</p>
+</dd></dl>
+
+<dl class="rust variant">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.DeathCause.NoScrubber">
+<span class="sig-name descname"><span class="pre">NoScrubber</span></span><a class="headerlink" href="#rust-krpc_ksa.ksa.DeathCause.NoScrubber" title="Link to this definition">#</a></dt>
+<dd><p>Carbon dioxide, with no scrubber canisters left.</p>
+</dd></dl>
+
+<dl class="rust variant">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.DeathCause.NoWater">
+<span class="sig-name descname"><span class="pre">NoWater</span></span><a class="headerlink" href="#rust-krpc_ksa.ksa.DeathCause.NoWater" title="Link to this definition">#</a></dt>
+<dd><p>Lack of water.</p>
+</dd></dl>
+
+<dl class="rust variant">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.DeathCause.NoFood">
+<span class="sig-name descname"><span class="pre">NoFood</span></span><a class="headerlink" href="#rust-krpc_ksa.ksa.DeathCause.NoFood" title="Link to this definition">#</a></dt>
+<dd><p>Lack of food.</p>
+</dd></dl>
+
+<dl class="rust variant">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.DeathCause.Radiation">
+<span class="sig-name descname"><span class="pre">Radiation</span></span><a class="headerlink" href="#rust-krpc_ksa.ksa.DeathCause.Radiation" title="Link to this definition">#</a></dt>
+<dd><p>A lethal radiation dose.</p>
+</dd></dl>
+
+<dl class="rust variant">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.DeathCause.GroundImpact">
+<span class="sig-name descname"><span class="pre">GroundImpact</span></span><a class="headerlink" href="#rust-krpc_ksa.ksa.DeathCause.GroundImpact" title="Link to this definition">#</a></dt>
+<dd><p>Hitting the ground.</p>
+</dd></dl>
+
+<dl class="rust variant">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.DeathCause.OceanImpact">
+<span class="sig-name descname"><span class="pre">OceanImpact</span></span><a class="headerlink" href="#rust-krpc_ksa.ksa.DeathCause.OceanImpact" title="Link to this definition">#</a></dt>
+<dd><p>Hitting the ocean.</p>
+</dd></dl>
+
+<dl class="rust variant">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.DeathCause.Collision">
+<span class="sig-name descname"><span class="pre">Collision</span></span><a class="headerlink" href="#rust-krpc_ksa.ksa.DeathCause.Collision" title="Link to this definition">#</a></dt>
+<dd><p>A collision.</p>
+</dd></dl>
+
+<dl class="rust variant">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.DeathCause.ExcessiveGForce">
+<span class="sig-name descname"><span class="pre">ExcessiveGForce</span></span><a class="headerlink" href="#rust-krpc_ksa.ksa.DeathCause.ExcessiveGForce" title="Link to this definition">#</a></dt>
+<dd><p>Excessive acceleration.</p>
+</dd></dl>
+
+<dl class="rust variant">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.DeathCause.AerodynamicForces">
+<span class="sig-name descname"><span class="pre">AerodynamicForces</span></span><a class="headerlink" href="#rust-krpc_ksa.ksa.DeathCause.AerodynamicForces" title="Link to this definition">#</a></dt>
+<dd><p>Aerodynamic forces breaking up the vehicle.</p>
+</dd></dl>
+
+<dl class="rust variant">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.DeathCause.HydrodynamicForces">
+<span class="sig-name descname"><span class="pre">HydrodynamicForces</span></span><a class="headerlink" href="#rust-krpc_ksa.ksa.DeathCause.HydrodynamicForces" title="Link to this definition">#</a></dt>
+<dd><p>Hydrodynamic forces breaking up the vehicle.</p>
+</dd></dl>
+
+<dl class="rust variant">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.DeathCause.Fall">
+<span class="sig-name descname"><span class="pre">Fall</span></span><a class="headerlink" href="#rust-krpc_ksa.ksa.DeathCause.Fall" title="Link to this definition">#</a></dt>
+<dd><p>A fall on EVA.</p>
+</dd></dl>
+
+<dl class="rust variant">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.DeathCause.Abandoned">
+<span class="sig-name descname"><span class="pre">Abandoned</span></span><a class="headerlink" href="#rust-krpc_ksa.ksa.DeathCause.Abandoned" title="Link to this definition">#</a></dt>
+<dd><p>Left in a vehicle that was abandoned.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="rust struct">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.CrewEvent">
+<span class="property"><span class="pre">pub</span> <span class="pre">struct</span> </span><span class="sig-name descname"><span class="pre">CrewEvent</span></span><a class="headerlink" href="#rust-krpc_ksa.ksa.CrewEvent" title="Link to this definition">#</a></dt>
+<dd><p>A kitten’s most urgent coming event: its supplies running low, or its condition
+worsening. Obtained from <a class="reference internal" href="vehicle.html#rust-krpc_ksa.ksa.Vehicle.crew_events" title="krpc_ksa::ksa::Vehicle::crew_events"><code class="xref rust rust-fn docutils literal notranslate"><span class="pre">crew_events</span></code></a> or
+<a class="reference internal" href="vehicle.html#rust-krpc_ksa.ksa.Vehicle.next_crew_event" title="krpc_ksa::ksa::Vehicle::next_crew_event"><code class="xref rust rust-fn docutils literal notranslate"><span class="pre">next_crew_event</span></code></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>As the game’s crew clock, an event within a day is the worst stage the kitten reaches
+in that time, and a later event is the soonest. The event is the game’s forecast when it
+is read from the vehicle. Read it again for a new forecast.</p>
+</div>
+<dl class="rust fn">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.CrewEvent.kitten">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">kitten</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">)</span> <span class="pre">-&gt;</span> <span><span class="pre">krpc::Result</span></span><span class="pre">&lt;</span><a class="reference internal" href="#rust-krpc_ksa.ksa.Kitten" title="krpc_ksa::ksa::Kitten"><span><span class="pre">Kitten</span></span></a><span class="pre">&gt;</span><a class="headerlink" href="#rust-krpc_ksa.ksa.CrewEvent.kitten" title="Link to this definition">#</a></dt>
+<dd><p>The kitten.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="rust fn">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.CrewEvent.stage">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">stage</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">)</span> <span class="pre">-&gt;</span> <span><span class="pre">krpc::Result</span></span><span class="pre">&lt;</span><a class="reference internal" href="#rust-krpc_ksa.ksa.CrewStage" title="krpc_ksa::ksa::CrewStage"><span><span class="pre">CrewStage</span></span></a><span class="pre">&gt;</span><a class="headerlink" href="#rust-krpc_ksa.ksa.CrewEvent.stage" title="Link to this definition">#</a></dt>
+<dd><p>What happens to the kitten.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="rust fn">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.CrewEvent.hazard">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">hazard</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">)</span> <span class="pre">-&gt;</span> <span><span class="pre">krpc::Result</span></span><span class="pre">&lt;</span><a class="reference internal" href="#rust-krpc_ksa.ksa.CrewHazard" title="krpc_ksa::ksa::CrewHazard"><span><span class="pre">CrewHazard</span></span></a><span class="pre">&gt;</span><a class="headerlink" href="#rust-krpc_ksa.ksa.CrewEvent.hazard" title="Link to this definition">#</a></dt>
+<dd><p>The cause of the event.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="rust fn">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.CrewEvent.ut">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">ut</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">)</span> <span class="pre">-&gt;</span> <span><span class="pre">krpc::Result</span></span><span class="pre">&lt;</span><span class="pre">f64</span><span class="pre">&gt;</span><a class="headerlink" href="#rust-krpc_ksa.ksa.CrewEvent.ut" title="Link to this definition">#</a></dt>
+<dd><p>The universal time of the event, in seconds.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="rust fn">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.CrewEvent.time_to">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">time_to</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">)</span> <span class="pre">-&gt;</span> <span><span class="pre">krpc::Result</span></span><span class="pre">&lt;</span><span class="pre">f32</span><span class="pre">&gt;</span><a class="headerlink" href="#rust-krpc_ksa.ksa.CrewEvent.time_to" title="Link to this definition">#</a></dt>
+<dd><p>The time until the event, in seconds. Zero once its time has passed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="rust enum">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.CrewStage">
+<span class="property"><span class="pre">pub</span> <span class="pre">enum</span> </span><span class="sig-name descname"><span class="pre">CrewStage</span></span><a class="headerlink" href="#rust-krpc_ksa.ksa.CrewStage" title="Link to this definition">#</a></dt>
+<dd><p>What happens to a kitten in a crew event. See <a class="reference internal" href="#rust-krpc_ksa.ksa.CrewEvent.stage" title="krpc_ksa::ksa::CrewEvent::stage"><code class="xref rust rust-fn docutils literal notranslate"><span class="pre">stage</span></code></a>.</p>
+<dl class="rust variant">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.CrewStage.Low">
+<span class="sig-name descname"><span class="pre">Low</span></span><a class="headerlink" href="#rust-krpc_ksa.ksa.CrewStage.Low" title="Link to this definition">#</a></dt>
+<dd><p>The supply runs low.</p>
+</dd></dl>
+
+<dl class="rust variant">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.CrewStage.Degraded">
+<span class="sig-name descname"><span class="pre">Degraded</span></span><a class="headerlink" href="#rust-krpc_ksa.ksa.CrewStage.Degraded" title="Link to this definition">#</a></dt>
+<dd><p>The kitten is weakened, and unable to go on EVA. For radiation, the kitten gets
+radiation sickness.</p>
+</dd></dl>
+
+<dl class="rust variant">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.CrewStage.Incapacitated">
+<span class="sig-name descname"><span class="pre">Incapacitated</span></span><a class="headerlink" href="#rust-krpc_ksa.ksa.CrewStage.Incapacitated" title="Link to this definition">#</a></dt>
+<dd><p>The kitten is unable to fly the vehicle or move supplies.</p>
+</dd></dl>
+
+<dl class="rust variant">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.CrewStage.Dead">
+<span class="sig-name descname"><span class="pre">Dead</span></span><a class="headerlink" href="#rust-krpc_ksa.ksa.CrewStage.Dead" title="Link to this definition">#</a></dt>
+<dd><p>The kitten dies.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="rust enum">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.CrewHazard">
+<span class="property"><span class="pre">pub</span> <span class="pre">enum</span> </span><span class="sig-name descname"><span class="pre">CrewHazard</span></span><a class="headerlink" href="#rust-krpc_ksa.ksa.CrewHazard" title="Link to this definition">#</a></dt>
+<dd><p>The cause of a crew event. See <a class="reference internal" href="#rust-krpc_ksa.ksa.CrewEvent.hazard" title="krpc_ksa::ksa::CrewEvent::hazard"><code class="xref rust rust-fn docutils literal notranslate"><span class="pre">hazard</span></code></a>.</p>
+<dl class="rust variant">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.CrewHazard.Air">
+<span class="sig-name descname"><span class="pre">Air</span></span><a class="headerlink" href="#rust-krpc_ksa.ksa.CrewHazard.Air" title="Link to this definition">#</a></dt>
+<dd><p>Running out of air.</p>
+</dd></dl>
+
+<dl class="rust variant">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.CrewHazard.Scrubber">
+<span class="sig-name descname"><span class="pre">Scrubber</span></span><a class="headerlink" href="#rust-krpc_ksa.ksa.CrewHazard.Scrubber" title="Link to this definition">#</a></dt>
+<dd><p>Running out of carbon dioxide scrubber.</p>
+</dd></dl>
+
+<dl class="rust variant">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.CrewHazard.Water">
+<span class="sig-name descname"><span class="pre">Water</span></span><a class="headerlink" href="#rust-krpc_ksa.ksa.CrewHazard.Water" title="Link to this definition">#</a></dt>
+<dd><p>Running out of water.</p>
+</dd></dl>
+
+<dl class="rust variant">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.CrewHazard.Food">
+<span class="sig-name descname"><span class="pre">Food</span></span><a class="headerlink" href="#rust-krpc_ksa.ksa.CrewHazard.Food" title="Link to this definition">#</a></dt>
+<dd><p>Running out of food.</p>
+</dd></dl>
+
+<dl class="rust variant">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.CrewHazard.Radiation">
+<span class="sig-name descname"><span class="pre">Radiation</span></span><a class="headerlink" href="#rust-krpc_ksa.ksa.CrewHazard.Radiation" title="Link to this definition">#</a></dt>
+<dd><p>The radiation dose.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="rust struct">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.Seat">
+<span class="property"><span class="pre">pub</span> <span class="pre">struct</span> </span><span class="sig-name descname"><span class="pre">Seat</span></span><a class="headerlink" href="#rust-krpc_ksa.ksa.Seat" title="Link to this definition">#</a></dt>
+<dd><p>A crew seat. Obtained from <a class="reference internal" href="parts.html#rust-krpc_ksa.ksa.Part.seats" title="krpc_ksa::ksa::Part::seats"><code class="xref rust rust-fn docutils literal notranslate"><span class="pre">seats</span></code></a>.</p>
+<dl class="rust fn">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.Seat.part">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">part</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">)</span> <span class="pre">-&gt;</span> <span><span class="pre">krpc::Result</span></span><span class="pre">&lt;</span><a class="reference internal" href="parts.html#rust-krpc_ksa.ksa.Part" title="krpc_ksa::ksa::Part"><span><span class="pre">Part</span></span></a><span class="pre">&gt;</span><a class="headerlink" href="#rust-krpc_ksa.ksa.Seat.part" title="Link to this definition">#</a></dt>
+<dd><p>The part the seat is in.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Read-only, cannot be set</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="rust fn">
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.Seat.kitten">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">kitten</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">)</span> <span class="pre">-&gt;</span> <span><span class="pre">krpc::Result</span></span><span class="pre">&lt;</span><span class="pre">Option</span><span class="pre">&lt;</span><a class="reference internal" href="#rust-krpc_ksa.ksa.Kitten" title="krpc_ksa::ksa::Kitten"><span><span class="pre">Kitten</span></span></a><span class="pre">&gt;&gt;</span><a class="headerlink" href="#rust-krpc_ksa.ksa.Seat.kitten" title="Link to this definition">#</a></dt>
+<dt class="sig sig-object rust" id="rust-krpc_ksa.ksa.Seat.set_kitten">
+<span class="property"><span class="pre">pub</span> <span class="pre">fn</span> </span><span class="sig-name descname"><span class="pre">set_kitten</span></span><span class="pre">(&amp;</span><span class="pre">self</span><span class="pre">,</span> <span class="pre">value</span><span class="pre">:</span> <span class="pre">Option</span><span class="pre">&lt;&amp;</span><a class="reference internal" href="#rust-krpc_ksa.ksa.Kitten" title="krpc_ksa::ksa::Kitten"><span><span class="pre">Kitten</span></span></a><span class="pre">&gt;)</span> <span class="pre">-&gt;</span> <span><span class="pre">krpc::Result</span></span><span class="pre">&lt;()&gt;</span><a class="headerlink" href="#rust-krpc_ksa.ksa.Seat.set_kitten" title="Link to this definition">#</a></dt>
+<dd><p>Returns the kitten in the seat, or <code class="docutils literal notranslate"><span class="pre">None</span></code> if the seat is empty, and sets the
+kitten in the seat. Setting <code class="docutils literal notranslate"><span class="pre">None</span></code> empties the seat.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Property<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Can be read or written</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A kitten in another seat of the vehicle moves to this one, within its habitat zone.
+Throws an exception if the kitten is killed in action, retired, on EVA, in another
+vehicle, or incapacitated, or the seat is in another habitat zone.</p>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="comms.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Comms</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="life-support.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Life Support</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../../../_sources/rust/api/ksa/crew.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2015-2026 kRPC Org.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

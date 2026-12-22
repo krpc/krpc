@@ -32,6 +32,8 @@ Computer
 
       :param files: The source files, by name, as for :meth:`KFS.Computer.build`.
 
+      :Multi-Tick: May take more than one game update to complete.
+
       .. note::
 
          The program is in standby once loaded. See :meth:`KFS.Computer.start`.
@@ -40,18 +42,30 @@ Computer
 
       Start the loaded program. Throws an exception if no program is loaded.
 
+
+      :Multi-Tick: May take more than one game update to complete.
+
    .. method:: reset()
 
       Restart the loaded program, as the reset button does. Throws an exception if no
       program is loaded.
 
+
+      :Multi-Tick: May take more than one game update to complete.
+
    .. method:: stop()
 
       Stop the program, and give the vehicle back to the pilot. The program stays loaded.
 
+
+      :Multi-Tick: May take more than one game update to complete.
+
    .. method:: kill()
 
       Halt the program with the kill switch, and give the vehicle back to the pilot.
+
+
+      :Multi-Tick: May take more than one game update to complete.
 
    .. attribute:: state: KFS.ComputerState
 
@@ -123,6 +137,9 @@ Computer
 
       Clear the computer's console.
 
+
+      :Multi-Tick: May take more than one game update to complete.
+
    .. attribute:: globals: List
 
       The paths of the loaded program's global variables, one for each number in them,
@@ -136,12 +153,16 @@ Computer
 
       :param path: The path of the variable, as in :attr:`KFS.Computer.globals`.
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. method:: write_globals(values: Map)
 
       Write the program's global variables. The program sees all of them from the same
       tick.
 
       :param values: The values, by the paths in :attr:`KFS.Computer.globals`.
+
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 

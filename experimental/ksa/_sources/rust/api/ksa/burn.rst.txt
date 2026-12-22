@@ -1,0 +1,197 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc_ksa::ksa
+
+Burn
+====
+
+
+.. rust:struct:: Burn
+
+   A planned burn, the game's equivalent of a maneuver node. Obtained from
+   :rust:fn:`~krpc_ksa::ksa::Vehicle::burns` or :rust:fn:`~krpc_ksa::ksa::Vehicle::add_burn`.
+
+   .. note::
+
+      The change in velocity is given along the vehicle's orbit at the time of the burn:
+      prograde, along the orbit normal, and radially outward. An object for a burn throws an
+      exception once the burn is removed. The flight computer removes a burn it completes
+      when another burn follows it, and keeps the last one. The game removes a burn that
+      stops part way, such as when the engines run out of propellant.
+
+   .. rust:fn:: ut(&self) -> krpc::Result<f64>
+              set_ut(&self, value: f64) -> krpc::Result<()>
+
+      The universal time of the burn, in seconds. The burn is centered on this time.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         Setting it moves the burn along the vehicle's trajectory, as the game's burn
+         editor does. The change in velocity keeps its prograde, normal and radial parts.
+         Throws an exception if the time is in the past, or beyond the vehicle's predicted
+         trajectory.
+
+   .. rust:fn:: time_to(&self) -> krpc::Result<f32>
+
+      The time until :rust:fn:`~krpc_ksa::ksa::Burn::ut`, in seconds. Negative once that time has passed.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: prograde(&self) -> krpc::Result<f32>
+              set_prograde(&self, value: f32) -> krpc::Result<()>
+
+      The change in velocity in the prograde direction, in meters per second.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: normal(&self) -> krpc::Result<f32>
+              set_normal(&self, value: f32) -> krpc::Result<()>
+
+      The change in velocity along the orbit normal, in meters per second.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: radial(&self) -> krpc::Result<f32>
+              set_radial(&self, value: f32) -> krpc::Result<()>
+
+      The change in velocity radially outward, in meters per second.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: delta_v(&self) -> krpc::Result<f32>
+
+      The magnitude of the change in velocity, in meters per second.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: remaining_delta_v(&self) -> krpc::Result<f32>
+
+      The change in velocity still to burn, in meters per second. Less than
+      :rust:fn:`~krpc_ksa::ksa::Burn::delta_v` once the vehicle has started the burn.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         The flight computer tracks the progress of the next burn only. For later burns this
+         is :rust:fn:`~krpc_ksa::ksa::Burn::delta_v`.
+
+   .. rust:fn:: uploaded(&self) -> krpc::Result<bool>
+
+      Whether the burn was planned or last changed while the vehicle had a signal. The
+      game flies an uploaded burn without signal.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         A burn a client adds or changes keeps this setting.
+
+   .. rust:fn:: mission_step(&self) -> krpc::Result<Option<MissionStep>>
+
+      The mission step the burn flies, or ``None`` if the mission planner did not
+      create it or the plan no longer has the step. See :rust:fn:`~krpc_ksa::ksa::Mission::create_burns`.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: ignition_time(&self) -> krpc::Result<f64>
+
+      The universal time at which to start the burn, in seconds. Not a number for a burn
+      other than the next one, and until the flight computer has timed it.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: burn_time(&self) -> krpc::Result<f32>
+
+      The time the remaining burn takes with the active engines, in seconds. Not a number
+      for a burn other than the next one, and until the flight computer has timed it.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: orbit(&self) -> krpc::Result<Orbit>
+
+      The orbit after the burn.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         The game predicts it in the solver step after the burn changes, so it reflects a
+         change to the burn one update later.
+
+   .. rust:fn:: orbit_average_dose_rate(&self) -> krpc::Result<f32>
+
+      The radiation dose rate averaged over the orbit after the burn, in sieverts per
+      second. Not a number if the body has no magnetosphere, or the orbit dips below the
+      surface.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: reference_frame(&self) -> krpc::Result<ReferenceFrame>
+
+      The reference frame with its origin at the position of the burn, and axes along
+      the orbit at the time of the burn. The x axis points prograde, the y axis along the
+      orbit normal and the z axis radially outward, perpendicular to the x axis. The
+      frame does not move or rotate relative to the body being orbited.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: position(&self, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      The position of the burn, in meters, relative to where the body being orbited is
+      now.
+
+      :param reference_frame: The reference frame of the position.
+   
+
+   .. rust:fn:: direction(&self, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      The direction of the change in velocity at the time of the burn, as a unit vector.
+
+      :param reference_frame: The reference frame of the direction.
+   
+
+   .. rust:fn:: burn_vector(&self, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      The change in velocity of the burn, in meters per second.
+
+      :param reference_frame: The reference frame of the vector.
+   
+
+      .. note::
+
+         The vector has the direction of :rust:fn:`~krpc_ksa::ksa::Burn::direction` and the length of
+         :rust:fn:`~krpc_ksa::ksa::Burn::delta_v`.
+
+   .. rust:fn:: remaining_burn_vector(&self, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      The change in velocity still to burn, in meters per second.
+
+      :param reference_frame: The reference frame of the vector.
+   
+
+      .. note::
+
+         The vector has the length of :rust:fn:`~krpc_ksa::ksa::Burn::remaining_delta_v`. The flight computer
+         tracks the progress of the next burn only. For later burns this is
+         :rust:fn:`~krpc_ksa::ksa::Burn::burn_vector`.
+
+   .. rust:fn:: remove(&self) -> krpc::Result<()>
+
+      Remove the burn from the vehicle's burn plan.

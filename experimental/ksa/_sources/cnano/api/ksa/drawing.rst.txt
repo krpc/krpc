@@ -115,7 +115,7 @@ Drawing
 
    
 
-   .. function:: krpc_error_t krpc_KSA_Drawing_AddText(krpc_connection_t connection, krpc_KSA_Text_t * returnValue, const char * text, const krpc_tuple_double_double_double_t * position, krpc_KSA_ReferenceFrame_t referenceFrame, float size, bool visible)
+   .. function:: krpc_error_t krpc_KSA_Drawing_AddText(krpc_connection_t connection, krpc_KSA_Text_t * returnValue, krpc_string_t text, const krpc_tuple_double_double_double_t * position, krpc_KSA_ReferenceFrame_t referenceFrame, float size, bool visible)
 
       Draw text over the scene, centered on a position.
 
@@ -141,9 +141,51 @@ Drawing
 
 
 
+.. type:: krpc_KSA_Drawable_t
+
+   The base class of arcs, boxes, circles, lines, polylines, spheres and text.
+
+   | Derived classes: :type:`krpc_KSA_Arc_t`, :type:`krpc_KSA_Box_t`, :type:`krpc_KSA_Circle_t`, :type:`krpc_KSA_Line_t`, :type:`krpc_KSA_Polyline_t`, :type:`krpc_KSA_Sphere_t`, :type:`krpc_KSA_Text_t`
+
+   .. macro:: KRPC_CLASS_KSA_DRAWABLE
+
+      The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
+
+   .. function:: krpc_error_t krpc_KSA_Drawable_ReferenceFrame(krpc_connection_t connection, krpc_KSA_ReferenceFrame_t * returnValue, krpc_KSA_Drawable_t instance)
+   .. function:: krpc_error_t krpc_KSA_Drawable_set_ReferenceFrame(krpc_connection_t connection, krpc_KSA_Drawable_t instance, krpc_KSA_ReferenceFrame_t value)
+
+      The reference frame for the positions and directions of the object.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_Drawable_Visible(krpc_connection_t connection, bool * returnValue, krpc_KSA_Drawable_t instance)
+   .. function:: krpc_error_t krpc_KSA_Drawable_set_Visible(krpc_connection_t connection, krpc_KSA_Drawable_t instance, bool value)
+
+      Whether the object is visible.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_Drawable_Color(krpc_connection_t connection, krpc_StdLib_ColorRGB_t * returnValue, krpc_KSA_Drawable_t instance)
+   .. function:: krpc_error_t krpc_KSA_Drawable_set_Color(krpc_connection_t connection, krpc_KSA_Drawable_t instance, const krpc_StdLib_ColorRGB_t * value)
+
+      The color of the object, as an RGB triple with components from 0 to 1.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_Drawable_Remove(krpc_connection_t connection, krpc_KSA_Drawable_t instance)
+
+      Remove the object.
+
+
+   
+
+
+
 .. type:: krpc_KSA_Line_t
 
    A line. Created using :func:`krpc_KSA_Drawing_AddLine` or :func:`krpc_KSA_Drawing_AddDirection`.
+
+   | Base class: :type:`krpc_KSA_Drawable_t`
 
    .. macro:: KRPC_CLASS_KSA_LINE
 
@@ -168,12 +210,16 @@ Drawing
 
       The reference frame for the positions and directions of the object.
 
+      Inherited from :func:`krpc_KSA_Drawable_ReferenceFrame`.
+
    
 
    .. function:: krpc_error_t krpc_KSA_Line_Visible(krpc_connection_t connection, bool * returnValue, krpc_KSA_Line_t instance)
    .. function:: krpc_error_t krpc_KSA_Line_set_Visible(krpc_connection_t connection, krpc_KSA_Line_t instance, bool value)
 
       Whether the object is visible.
+
+      Inherited from :func:`krpc_KSA_Drawable_Visible`.
 
    
 
@@ -182,11 +228,15 @@ Drawing
 
       The color of the object, as an RGB triple with components from 0 to 1.
 
+      Inherited from :func:`krpc_KSA_Drawable_Color`.
+
    
 
    .. function:: krpc_error_t krpc_KSA_Line_Remove(krpc_connection_t connection, krpc_KSA_Line_t instance)
 
       Remove the object.
+
+      Inherited from :func:`krpc_KSA_Drawable_Remove`.
 
 
    
@@ -196,6 +246,8 @@ Drawing
 .. type:: krpc_KSA_Polyline_t
 
    A line through a list of points. Created using :func:`krpc_KSA_Drawing_AddPolyline`.
+
+   | Base class: :type:`krpc_KSA_Drawable_t`
 
    .. macro:: KRPC_CLASS_KSA_POLYLINE
 
@@ -220,12 +272,16 @@ Drawing
 
       The reference frame for the positions and directions of the object.
 
+      Inherited from :func:`krpc_KSA_Drawable_ReferenceFrame`.
+
    
 
    .. function:: krpc_error_t krpc_KSA_Polyline_Visible(krpc_connection_t connection, bool * returnValue, krpc_KSA_Polyline_t instance)
    .. function:: krpc_error_t krpc_KSA_Polyline_set_Visible(krpc_connection_t connection, krpc_KSA_Polyline_t instance, bool value)
 
       Whether the object is visible.
+
+      Inherited from :func:`krpc_KSA_Drawable_Visible`.
 
    
 
@@ -234,11 +290,15 @@ Drawing
 
       The color of the object, as an RGB triple with components from 0 to 1.
 
+      Inherited from :func:`krpc_KSA_Drawable_Color`.
+
    
 
    .. function:: krpc_error_t krpc_KSA_Polyline_Remove(krpc_connection_t connection, krpc_KSA_Polyline_t instance)
 
       Remove the object.
+
+      Inherited from :func:`krpc_KSA_Drawable_Remove`.
 
 
    
@@ -248,6 +308,8 @@ Drawing
 .. type:: krpc_KSA_Circle_t
 
    A circle. Created using :func:`krpc_KSA_Drawing_AddCircle`.
+
+   | Base class: :type:`krpc_KSA_Drawable_t`
 
    .. macro:: KRPC_CLASS_KSA_CIRCLE
 
@@ -279,12 +341,16 @@ Drawing
 
       The reference frame for the positions and directions of the object.
 
+      Inherited from :func:`krpc_KSA_Drawable_ReferenceFrame`.
+
    
 
    .. function:: krpc_error_t krpc_KSA_Circle_Visible(krpc_connection_t connection, bool * returnValue, krpc_KSA_Circle_t instance)
    .. function:: krpc_error_t krpc_KSA_Circle_set_Visible(krpc_connection_t connection, krpc_KSA_Circle_t instance, bool value)
 
       Whether the object is visible.
+
+      Inherited from :func:`krpc_KSA_Drawable_Visible`.
 
    
 
@@ -293,11 +359,15 @@ Drawing
 
       The color of the object, as an RGB triple with components from 0 to 1.
 
+      Inherited from :func:`krpc_KSA_Drawable_Color`.
+
    
 
    .. function:: krpc_error_t krpc_KSA_Circle_Remove(krpc_connection_t connection, krpc_KSA_Circle_t instance)
 
       Remove the object.
+
+      Inherited from :func:`krpc_KSA_Drawable_Remove`.
 
 
    
@@ -307,6 +377,8 @@ Drawing
 .. type:: krpc_KSA_Arc_t
 
    An arc of a circle. Created using :func:`krpc_KSA_Drawing_AddArc`.
+
+   | Base class: :type:`krpc_KSA_Drawable_t`
 
    .. macro:: KRPC_CLASS_KSA_ARC
 
@@ -356,12 +428,16 @@ Drawing
 
       The reference frame for the positions and directions of the object.
 
+      Inherited from :func:`krpc_KSA_Drawable_ReferenceFrame`.
+
    
 
    .. function:: krpc_error_t krpc_KSA_Arc_Visible(krpc_connection_t connection, bool * returnValue, krpc_KSA_Arc_t instance)
    .. function:: krpc_error_t krpc_KSA_Arc_set_Visible(krpc_connection_t connection, krpc_KSA_Arc_t instance, bool value)
 
       Whether the object is visible.
+
+      Inherited from :func:`krpc_KSA_Drawable_Visible`.
 
    
 
@@ -370,11 +446,15 @@ Drawing
 
       The color of the object, as an RGB triple with components from 0 to 1.
 
+      Inherited from :func:`krpc_KSA_Drawable_Color`.
+
    
 
    .. function:: krpc_error_t krpc_KSA_Arc_Remove(krpc_connection_t connection, krpc_KSA_Arc_t instance)
 
       Remove the object.
+
+      Inherited from :func:`krpc_KSA_Drawable_Remove`.
 
 
    
@@ -384,6 +464,8 @@ Drawing
 .. type:: krpc_KSA_Box_t
 
    The edges of a box. Created using :func:`krpc_KSA_Drawing_AddBox`.
+
+   | Base class: :type:`krpc_KSA_Drawable_t`
 
    .. macro:: KRPC_CLASS_KSA_BOX
 
@@ -415,12 +497,16 @@ Drawing
 
       The reference frame for the positions and directions of the object.
 
+      Inherited from :func:`krpc_KSA_Drawable_ReferenceFrame`.
+
    
 
    .. function:: krpc_error_t krpc_KSA_Box_Visible(krpc_connection_t connection, bool * returnValue, krpc_KSA_Box_t instance)
    .. function:: krpc_error_t krpc_KSA_Box_set_Visible(krpc_connection_t connection, krpc_KSA_Box_t instance, bool value)
 
       Whether the object is visible.
+
+      Inherited from :func:`krpc_KSA_Drawable_Visible`.
 
    
 
@@ -429,11 +515,15 @@ Drawing
 
       The color of the object, as an RGB triple with components from 0 to 1.
 
+      Inherited from :func:`krpc_KSA_Drawable_Color`.
+
    
 
    .. function:: krpc_error_t krpc_KSA_Box_Remove(krpc_connection_t connection, krpc_KSA_Box_t instance)
 
       Remove the object.
+
+      Inherited from :func:`krpc_KSA_Drawable_Remove`.
 
 
    
@@ -443,6 +533,8 @@ Drawing
 .. type:: krpc_KSA_Sphere_t
 
    A solid sphere. Created using :func:`krpc_KSA_Drawing_AddSphere`.
+
+   | Base class: :type:`krpc_KSA_Drawable_t`
 
    .. macro:: KRPC_CLASS_KSA_SPHERE
 
@@ -467,12 +559,16 @@ Drawing
 
       The reference frame for the positions and directions of the object.
 
+      Inherited from :func:`krpc_KSA_Drawable_ReferenceFrame`.
+
    
 
    .. function:: krpc_error_t krpc_KSA_Sphere_Visible(krpc_connection_t connection, bool * returnValue, krpc_KSA_Sphere_t instance)
    .. function:: krpc_error_t krpc_KSA_Sphere_set_Visible(krpc_connection_t connection, krpc_KSA_Sphere_t instance, bool value)
 
       Whether the object is visible.
+
+      Inherited from :func:`krpc_KSA_Drawable_Visible`.
 
    
 
@@ -481,11 +577,15 @@ Drawing
 
       The color of the object, as an RGB triple with components from 0 to 1.
 
+      Inherited from :func:`krpc_KSA_Drawable_Color`.
+
    
 
    .. function:: krpc_error_t krpc_KSA_Sphere_Remove(krpc_connection_t connection, krpc_KSA_Sphere_t instance)
 
       Remove the object.
+
+      Inherited from :func:`krpc_KSA_Drawable_Remove`.
 
 
    
@@ -500,12 +600,14 @@ Drawing
 
       The text is hidden with the game's UI.
 
+   | Base class: :type:`krpc_KSA_Drawable_t`
+
    .. macro:: KRPC_CLASS_KSA_TEXT
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_KSA_Text_Content(krpc_connection_t connection, char * * returnValue, krpc_KSA_Text_t instance)
-   .. function:: krpc_error_t krpc_KSA_Text_set_Content(krpc_connection_t connection, krpc_KSA_Text_t instance, const char * value)
+   .. function:: krpc_error_t krpc_KSA_Text_Content(krpc_connection_t connection, krpc_string_t * returnValue, krpc_KSA_Text_t instance)
+   .. function:: krpc_error_t krpc_KSA_Text_set_Content(krpc_connection_t connection, krpc_KSA_Text_t instance, krpc_string_t value)
 
       The text.
 
@@ -530,12 +632,16 @@ Drawing
 
       The reference frame for the positions and directions of the object.
 
+      Inherited from :func:`krpc_KSA_Drawable_ReferenceFrame`.
+
    
 
    .. function:: krpc_error_t krpc_KSA_Text_Visible(krpc_connection_t connection, bool * returnValue, krpc_KSA_Text_t instance)
    .. function:: krpc_error_t krpc_KSA_Text_set_Visible(krpc_connection_t connection, krpc_KSA_Text_t instance, bool value)
 
       Whether the object is visible.
+
+      Inherited from :func:`krpc_KSA_Drawable_Visible`.
 
    
 
@@ -544,8 +650,12 @@ Drawing
 
       The color of the object, as an RGB triple with components from 0 to 1.
 
+      Inherited from :func:`krpc_KSA_Drawable_Color`.
+
    
 
    .. function:: krpc_error_t krpc_KSA_Text_Remove(krpc_connection_t connection, krpc_KSA_Text_t instance)
 
       Remove the object.
+
+      Inherited from :func:`krpc_KSA_Drawable_Remove`.

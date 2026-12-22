@@ -1,0 +1,456 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc_ksa::ksa
+
+Resources
+=========
+
+
+.. rust:struct:: Resource
+
+   A substance held in tanks, such as a propellant, in a part or across a whole vehicle.
+   Obtained from :rust:fn:`~krpc_ksa::ksa::Part::resources` or :rust:fn:`~krpc_ksa::ksa::Vehicle::resources`.
+
+   .. rust:fn:: name(&self) -> krpc::Result<String>
+
+      The name of the substance.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: amount(&self) -> krpc::Result<f32>
+
+      The mass of the substance held, in kilograms.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: max(&self) -> krpc::Result<f32>
+
+      The mass of the substance the tanks can hold, in kilograms.
+
+      :Property: Read-only, cannot be set
+   
+
+
+
+.. rust:struct:: Tank
+
+   A propellant tank. Obtained from :rust:fn:`~krpc_ksa::ksa::Part::tanks` or :rust:fn:`~krpc_ksa::ksa::Vehicle::tanks`.
+
+   .. rust:fn:: part(&self) -> krpc::Result<Part>
+
+      The part the tank is in.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: volume(&self) -> krpc::Result<f32>
+
+      The volume of the tank, in cubic meters.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: rated_pressure(&self) -> krpc::Result<f32>
+
+      The pressure the tank stores gas at, in pascals. Zero if the tank cannot store gas.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: filled_fraction(&self) -> krpc::Result<f32>
+
+      The fraction of the tank's volume that is filled, between 0 and 1.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: propellant_use_enabled(&self) -> krpc::Result<bool>
+              set_propellant_use_enabled(&self, value: bool) -> krpc::Result<()>
+
+      Whether engines can draw propellant from the tank.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: transfer_mode(&self) -> krpc::Result<TankTransferMode>
+              set_transfer_mode(&self, value: TankTransferMode) -> krpc::Result<()>
+
+      The direction the tank transfers propellant in.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         Propellant flows from tanks transferring out to tanks of the same vehicle transferring
+         in, and the transfer draws battery power. Setting a direction starts the vehicle's
+         transfer, as the part window's buttons do. See :rust:fn:`~krpc_ksa::ksa::Vehicle::resource_transfer`.
+
+
+
+.. rust:enum:: TankTransferMode
+
+   The direction a tank transfers propellant in. See :rust:fn:`~krpc_ksa::ksa::Tank::transfer_mode`.
+
+
+   .. rust:variant:: None
+
+      No transfer.
+
+
+   .. rust:variant:: In
+
+      Into the tank, from tanks transferring out.
+
+
+   .. rust:variant:: Out
+
+      Out of the tank, to tanks transferring in.
+
+
+
+.. rust:struct:: ResourceTransfer
+
+   The transfer of propellant between a vehicle's tanks, or of charge between its batteries,
+   as the game's Resources window sets it up. Obtained from
+   :rust:fn:`~krpc_ksa::ksa::Vehicle::resource_transfer`.
+
+   .. note::
+
+      A vehicle has one transfer. It runs from the tanks or batteries on its from side to those
+      on its to side, until the from side is empty or the to side full. Pumping propellant
+      draws power. The game does not save the transfer.
+
+   .. rust:fn:: kind(&self) -> krpc::Result<TransferKind>
+              set_kind(&self, value: TransferKind) -> krpc::Result<()>
+
+      Whether the transfer moves propellant or charge.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         Changing it stops the transfer. Adding a tank or a battery sets it.
+
+   .. rust:fn:: from_tanks(&self) -> krpc::Result<Vec<Tank>>
+
+      The tanks the transfer draws from.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: to_tanks(&self) -> krpc::Result<Vec<Tank>>
+
+      The tanks the transfer fills.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: from_batteries(&self) -> krpc::Result<Vec<Battery>>
+
+      The batteries the transfer draws from.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: to_batteries(&self) -> krpc::Result<Vec<Battery>>
+
+      The batteries the transfer charges.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: add_tank(&self, tank: &Tank, side: TransferSide) -> krpc::Result<()>
+
+      Put a tank on a side of the transfer, and set :rust:fn:`~krpc_ksa::ksa::ResourceTransfer::kind` to tanks.
+
+      :param tank: A tank of the vehicle.
+      :param side: The side.
+   
+
+      .. note::
+
+         Throws an exception if the tank is not in the vehicle.
+
+   .. rust:fn:: remove_tank(&self, tank: &Tank) -> krpc::Result<()>
+
+      Take a tank off the transfer.
+
+      :param tank: The tank.
+   
+
+   .. rust:fn:: add_battery(&self, battery: &Battery, side: TransferSide) -> krpc::Result<()>
+
+      Put a battery on a side of the transfer, and set :rust:fn:`~krpc_ksa::ksa::ResourceTransfer::kind` to batteries.
+
+      :param battery: A battery of the vehicle.
+      :param side: The side.
+   
+
+      .. note::
+
+         Throws an exception if the battery is not in the vehicle.
+
+   .. rust:fn:: remove_battery(&self, battery: &Battery) -> krpc::Result<()>
+
+      Take a battery off the transfer.
+
+      :param battery: The battery.
+   
+
+   .. rust:fn:: clear(&self) -> krpc::Result<()>
+
+      Take every tank and battery off the transfer, and stop it.
+
+   
+
+   .. rust:fn:: resources(&self) -> krpc::Result<Vec<String>>
+
+      The names of the substances the vehicle's tanks hold, which
+      :rust:fn:`~krpc_ksa::ksa::ResourceTransfer::resource` can be set to.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: mixtures(&self) -> krpc::Result<Vec<String>>
+
+      The names of the mixtures the vehicle's tanks are set up for, which
+      :rust:fn:`~krpc_ksa::ksa::ResourceTransfer::mixture` can be set to.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: resource(&self) -> krpc::Result<Option<String>>
+              set_resource(&self, value: Option<&str>) -> krpc::Result<()>
+
+      The name of the one substance the transfer moves, or ``None`` if it moves every
+      substance or a mixture.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         Setting it clears :rust:fn:`~krpc_ksa::ksa::ResourceTransfer::mixture`. Throws an exception if no tank of the vehicle
+         holds the substance. See :rust:fn:`~krpc_ksa::ksa::ResourceTransfer::resources`.
+
+   .. rust:fn:: mixture(&self) -> krpc::Result<Option<String>>
+              set_mixture(&self, value: Option<&str>) -> krpc::Result<()>
+
+      The name of the mixture the transfer moves, at its mix ratio, or ``None`` if it
+      moves no mixture.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         Setting it clears :rust:fn:`~krpc_ksa::ksa::ResourceTransfer::resource`. Throws an exception if no tank of the vehicle
+         is set up for the mixture. See :rust:fn:`~krpc_ksa::ksa::ResourceTransfer::mixtures`.
+
+   .. rust:fn:: amount_limit(&self) -> krpc::Result<f32>
+              set_amount_limit(&self, value: f32) -> krpc::Result<()>
+
+      The amount after which the transfer stops, in kilograms of propellant or joules of
+      charge. Infinite for no limit.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         Throws an exception if the amount is not a positive number.
+
+   .. rust:fn:: moved(&self) -> krpc::Result<f32>
+
+      The amount the transfer has moved since it started, in kilograms of propellant or
+      joules of charge.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: running(&self) -> krpc::Result<bool>
+
+      Whether the transfer is running.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         A running transfer waits while it has no power or the propellant use of its tanks
+         is off. See :rust:fn:`~krpc_ksa::ksa::ResourceTransfer::block`.
+
+   .. rust:fn:: block(&self) -> krpc::Result<TransferBlock>
+
+      Why the transfer waits or last stopped, or :rust:variant:`~krpc_ksa::ksa::TransferBlock::None` if it is
+      moving or has never run.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: start(&self) -> krpc::Result<()>
+
+      Start the transfer.
+
+   
+
+      .. note::
+
+         Throws an exception if the transfer cannot start, with the reason the Resources
+         window gives.
+
+   .. rust:fn:: stop(&self) -> krpc::Result<()>
+
+      Stop the transfer.
+
+   
+
+
+
+.. rust:enum:: TransferKind
+
+   What a resource transfer moves. See :rust:fn:`~krpc_ksa::ksa::ResourceTransfer::kind`.
+
+
+   .. rust:variant:: Tanks
+
+      Propellant between tanks.
+
+
+   .. rust:variant:: Batteries
+
+      Charge between batteries.
+
+
+
+.. rust:enum:: TransferSide
+
+   The side of a resource transfer a tank or battery is on.
+
+
+   .. rust:variant:: From
+
+      The transfer draws from it.
+
+
+   .. rust:variant:: To
+
+      The transfer fills it.
+
+
+
+.. rust:enum:: TransferBlock
+
+   Why a resource transfer is not moving. See :rust:fn:`~krpc_ksa::ksa::ResourceTransfer::block`.
+
+
+   .. rust:variant:: None
+
+      Nothing blocks the transfer.
+
+
+   .. rust:variant:: NoFrom
+
+      No tank or battery is on the from side.
+
+
+   .. rust:variant:: NoTo
+
+      No tank or battery is on the to side.
+
+
+   .. rust:variant:: NothingMatches
+
+      The from side holds nothing the to side can take.
+
+
+   .. rust:variant:: FromEmpty
+
+      The from side is empty.
+
+
+   .. rust:variant:: ToFull
+
+      The to side is full.
+
+
+   .. rust:variant:: NoPower
+
+      The pumps have no power.
+
+
+   .. rust:variant:: FromUseDisabled
+
+      Propellant use is off for the tanks on the from side.
+
+
+   .. rust:variant:: AmountReached
+
+      The transfer moved its amount limit.
+
+
+   .. rust:variant:: NotWired
+
+      The batteries are not on the same electrical circuit.
+
+
+
+.. rust:struct:: FuelLink
+
+   A fuel line between two parts of a vehicle, which lets propellant flow between them.
+   Obtained from :rust:fn:`~krpc_ksa::ksa::Vehicle::fuel_links`.
+
+   .. rust:fn:: part_a(&self) -> krpc::Result<Part>
+
+      One of the parts the link joins.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: part_b(&self) -> krpc::Result<Part>
+
+      The other part the link joins.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: flow(&self) -> krpc::Result<FuelLinkFlow>
+              set_flow(&self, value: FuelLinkFlow) -> krpc::Result<()>
+
+      The direction propellant flows through the link.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: enabled(&self) -> krpc::Result<bool>
+              set_enabled(&self, value: bool) -> krpc::Result<()>
+
+      Whether propellant can flow through the link.
+
+      :Property: Can be read or written
+   
+
+
+
+.. rust:enum:: FuelLinkFlow
+
+   The direction propellant flows through a fuel link. See :rust:fn:`~krpc_ksa::ksa::FuelLink::flow`.
+
+
+   .. rust:variant:: AToB
+
+      From :rust:fn:`~krpc_ksa::ksa::FuelLink::part_a` to :rust:fn:`~krpc_ksa::ksa::FuelLink::part_b`.
+
+
+   .. rust:variant:: BToA
+
+      From :rust:fn:`~krpc_ksa::ksa::FuelLink::part_b` to :rust:fn:`~krpc_ksa::ksa::FuelLink::part_a`.
+
+
+   .. rust:variant:: Both
+
+      Either way.

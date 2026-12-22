@@ -1,0 +1,246 @@
+.. default-domain:: java
+.. highlight:: java
+.. package:: krpc.client.services.KSA
+
+Comms
+=====
+
+
+.. type:: public class Comms
+
+   A vehicle's signal to a ground station, through the game's comms network. Obtained from
+   :meth:`Vehicle.getComms()`.
+
+   .. note::
+
+      The game finds the signal of each vehicle once per simulation step, while
+      :meth:`KSA.getSignalRequired()` is true. A client controls a vehicle whatever its signal, until it disconnects.
+
+   .. method:: boolean getCanCommunicate()
+
+
+      Whether the vehicle has a signal to a ground station. True while
+      :meth:`KSA.getSignalRequired()` is false.
+
+   
+
+   .. method:: SignalStatus getSignalStatus()
+
+
+      Whether the vehicle has a signal, or why not.
+
+   
+
+   .. method:: String getGroundStation()
+
+
+      The name of the ground station the signal reaches, or ``null`` if it has none.
+
+   
+
+   .. method:: Vehicle getRelay()
+
+
+      The vehicle the signal passes through first, or ``null`` if it goes straight to a
+      ground station.
+
+   
+
+      .. note::
+
+         For a vehicle without signal, this is the relay its signal came closest to reaching.
+
+   .. method:: Body getOccluder()
+
+
+      The body that blocks the signal, or ``null`` if none does.
+
+   
+
+   .. method:: int getHops()
+
+
+      The number of links from the vehicle to the ground station. Zero without a signal.
+
+   
+
+   .. method:: double getRangeToGround()
+
+
+      The distance at which the vehicle's best antenna reaches a ground station, in meters.
+      Zero if the vehicle has no antenna.
+
+   
+
+      .. note::
+
+         The range follows the comms rules, such as :meth:`KSA.getCommsRangeScale()`.
+
+   .. method:: int getRelayingFor()
+
+
+      The number of vehicles whose signal passes through this vehicle.
+
+   
+
+   .. method:: java.util.List<CommsLink> getPath()
+
+
+      The links from the vehicle to its ground station, in order. Empty without a signal.
+
+   
+
+
+
+.. type:: public enum SignalStatus
+
+   Whether a vehicle has a signal to a ground station, or why not. See :meth:`Comms.getSignalStatus()`.
+
+
+   .. field:: public SignalStatus NOT_TRACKED
+
+      The game does not track signals, as :meth:`KSA.getSignalRequired()` is false.
+
+
+   .. field:: public SignalStatus NO_ANTENNA
+
+      The vehicle has no antenna.
+
+
+   .. field:: public SignalStatus LOST
+
+      The vehicle has no signal, for a reason the game has not worked out.
+
+
+   .. field:: public SignalStatus OUT_OF_RANGE
+
+      Every ground station and relay is out of range.
+
+
+   .. field:: public SignalStatus OCCLUDED
+
+      A body blocks the signal. See :meth:`Comms.getOccluder()`.
+
+
+   .. field:: public SignalStatus RELAY_UNPOWERED
+
+      The relay the signal would pass through has no power.
+
+
+   .. field:: public SignalStatus CONNECTED
+
+      The vehicle has a signal.
+
+
+
+.. type:: public class CommsLink
+
+   A link in the path of a vehicle's signal to its ground station. Obtained from
+   :meth:`Comms.getPath()`.
+
+   .. note::
+
+      The link is the one in the path when it was read. Read the path again for the current
+      links.
+
+   .. method:: double getDistance()
+
+
+      The length of the link, in meters.
+
+   
+
+   .. method:: double getRange()
+
+
+      The longest the link can be, in meters.
+
+   
+
+   .. method:: Vehicle getVehicle()
+
+
+      The vehicle at the far end of the link, or ``null`` if it ends at a ground station.
+
+   
+
+   .. method:: String getGroundStation()
+
+
+      The name of the ground station at the far end of the link, or ``null`` if it ends
+      at a vehicle.
+
+   
+
+
+
+.. type:: public class Antenna
+
+   An antenna, which links its vehicle to ground stations and other vehicles. Obtained from
+   :meth:`Part.getAntennas()`.
+
+   .. note::
+
+      The range of a link is the square root of the range powers at its two ends. A vehicle
+      uses its antenna with the most range power.
+
+   .. method:: Part getPart()
+
+
+      The part the antenna is in.
+
+   
+
+   .. method:: double getRangePower()
+
+
+      The range power of the antenna, in meters.
+
+   
+
+   .. method:: double getRangeToGround()
+
+
+      The distance at which the antenna reaches a ground station, in meters.
+
+   
+
+      .. note::
+
+         The range follows the comms rules, such as :meth:`KSA.getCommsRangeScale()`, as the
+         editor's part info shows it.
+
+   .. method:: float getRelayPower()
+
+
+      The power the antenna draws while it relays the signal of other vehicles, in watts.
+
+   
+
+   .. method:: boolean getRelaying()
+
+
+      Whether the antenna relays the signal of other vehicles.
+
+   
+
+
+
+.. type:: public enum SignalLossControl
+
+   What the player can still do with a probe that loses its signal. See :meth:`KSA.getSignalLossControl()`.
+
+
+   .. field:: public SignalLossControl NO_CONTROL
+
+      Burns uploaded while the probe had a signal fly, and nothing else can be controlled.
+
+
+   .. field:: public SignalLossControl ATTITUDE_ONLY
+
+      Attitude control only.
+
+
+   .. field:: public SignalLossControl FULL
+
+      Full control.

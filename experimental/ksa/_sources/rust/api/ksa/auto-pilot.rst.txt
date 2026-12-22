@@ -1,0 +1,228 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc_ksa::ksa
+
+Auto-Pilot
+==========
+
+
+.. rust:struct:: AutoPilot
+
+   The vehicle's flight computer, which steers the vehicle with its reaction control
+   thrusters and engine gimbals. Obtained from :rust:fn:`~krpc_ksa::ksa::Vehicle::auto_pilot`.
+
+   .. note::
+
+      The auto-pilot points the vehicle in the direction set by :rust:fn:`~krpc_ksa::ksa::AutoPilot::mode`, once
+      engaged. It is the game's own flight computer, so the game's flight computer
+      controls change the same settings. Changing a setting throws an exception while a kFS
+      program controls the vehicle.
+
+   .. rust:fn:: engage(&self) -> krpc::Result<()>
+
+      Engage the auto-pilot.
+
+      :Game Scenes: Flight
+
+   .. rust:fn:: disengage(&self) -> krpc::Result<()>
+
+      Disengage the auto-pilot.
+
+      :Game Scenes: Flight
+
+   .. rust:fn:: engaged(&self) -> krpc::Result<bool>
+
+      Whether the auto-pilot is engaged.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The same setting as :rust:fn:`~krpc_ksa::ksa::Control::stabilization`.
+
+   .. rust:fn:: mode(&self) -> krpc::Result<AutoPilotMode>
+              set_mode(&self, value: AutoPilotMode) -> krpc::Result<()>
+
+      The direction the auto-pilot points the vehicle in.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Setting :rust:variant:`~krpc_ksa::ksa::AutoPilotMode::Attitude` targets the vehicle's current pitch,
+         heading and roll. Setting :rust:variant:`~krpc_ksa::ksa::AutoPilotMode::Other` throws an exception.
+
+   .. rust:fn:: target_pitch(&self) -> krpc::Result<f32>
+              set_target_pitch(&self, value: f32) -> krpc::Result<()>
+
+      The target pitch, in degrees, between -90° and +90°.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Setting it sets :rust:fn:`~krpc_ksa::ksa::AutoPilot::mode` to :rust:variant:`~krpc_ksa::ksa::AutoPilotMode::Attitude`.
+         Returns NaN in any other mode.
+
+   .. rust:fn:: target_heading(&self) -> krpc::Result<f32>
+              set_target_heading(&self, value: f32) -> krpc::Result<()>
+
+      The target heading, in degrees, between 0° and 360°.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Setting it sets :rust:fn:`~krpc_ksa::ksa::AutoPilot::mode` to :rust:variant:`~krpc_ksa::ksa::AutoPilotMode::Attitude`.
+         Returns NaN in any other mode.
+
+   .. rust:fn:: target_roll(&self) -> krpc::Result<f32>
+              set_target_roll(&self, value: f32) -> krpc::Result<()>
+
+      The target roll, in degrees. NaN when the auto-pilot does not control roll.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         Setting a number sets :rust:fn:`~krpc_ksa::ksa::AutoPilot::mode` to :rust:variant:`~krpc_ksa::ksa::AutoPilotMode::Attitude`.
+         Setting NaN leaves roll free, in every mode. Returns NaN in modes other than
+         :rust:variant:`~krpc_ksa::ksa::AutoPilotMode::Attitude`.
+
+   .. rust:fn:: target_pitch_and_heading(&self, pitch: f32, heading: f32) -> krpc::Result<()>
+
+      Set the target pitch and heading, and the mode to
+      :rust:variant:`~krpc_ksa::ksa::AutoPilotMode::Attitude`.
+
+      :param pitch: Target pitch, in degrees, between -90° and +90°.
+      :param heading: Target heading, in degrees, between 0° and 360°.
+      :Game Scenes: Flight
+
+   .. rust:fn:: target_direction(&self, direction: [f64; 3], reference_frame: &ReferenceFrame) -> krpc::Result<()>
+
+      Point the vehicle in a direction, and set the mode to
+      :rust:variant:`~krpc_ksa::ksa::AutoPilotMode::Attitude`. Sets :rust:fn:`~krpc_ksa::ksa::AutoPilot::target_pitch` and
+      :rust:fn:`~krpc_ksa::ksa::AutoPilot::target_heading` to the direction at the time of the call, so the target
+      stays fixed relative to the surface.
+
+      :param direction: The direction to point in.
+      :param reference_frame: The reference frame of the direction.
+      :Game Scenes: Flight
+
+   .. rust:fn:: error(&self) -> krpc::Result<f32>
+
+      The angle between the direction the vehicle points in and the target direction,
+      in degrees. NaN when the auto-pilot is not engaged.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: roll_error(&self) -> krpc::Result<f32>
+
+      The angle between the vehicle's roll and the target roll, in degrees.
+      NaN when the auto-pilot is not engaged.
+
+      :Property: Read-only, cannot be set
+      :Game Scenes: Flight
+
+   .. rust:fn:: wait(&self) -> krpc::Result<()>
+
+      Wait until the vehicle points in the target direction, and has the target roll
+      if it has one. Returns when the errors are within twice the flight computer's
+      angle deadband, which defaults to 1°.
+      Throws an exception if the auto-pilot is not engaged.
+
+      :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
+
+   .. rust:fn:: auto_burn(&self) -> krpc::Result<bool>
+              set_auto_burn(&self, value: bool) -> krpc::Result<()>
+
+      Whether the flight computer executes the next burn in
+      :rust:fn:`~krpc_ksa::ksa::Vehicle::burns`. It points the vehicle along the burn, fires the
+      engines at :rust:fn:`~krpc_ksa::ksa::Burn::ignition_time`, and stops once the burn is complete.
+
+      :Property: Can be read or written
+      :Game Scenes: Flight
+
+
+      .. note::
+
+         The flight computer clears it when the burn completes, and removes the burn if
+         another follows it. The engines fire only at normal speed, so warp to shortly before
+         the burn with :rust:fn:`~krpc_ksa::ksa::Ksa::warp_to`. Setting it with no burn planned throws an
+         exception.
+
+
+
+.. rust:enum:: AutoPilotMode
+
+   The direction the auto-pilot points the vehicle in.
+   See :rust:fn:`~krpc_ksa::ksa::AutoPilot::mode`.
+
+
+   .. rust:variant:: Attitude
+
+      The pitch, heading and roll set by :rust:fn:`~krpc_ksa::ksa::AutoPilot::target_pitch`,
+      :rust:fn:`~krpc_ksa::ksa::AutoPilot::target_heading` and :rust:fn:`~krpc_ksa::ksa::AutoPilot::target_roll`.
+
+
+   .. rust:variant:: Hold
+
+      Holds the vehicle's rotation at zero, relative to the stars.
+
+
+   .. rust:variant:: Prograde
+
+      The direction of the vehicle's orbital velocity.
+
+
+   .. rust:variant:: Retrograde
+
+      The opposite of :rust:variant:`~krpc_ksa::ksa::AutoPilotMode::Prograde`.
+
+
+   .. rust:variant:: Normal
+
+      Normal to the orbital plane, along the orbit's angular momentum.
+
+
+   .. rust:variant:: AntiNormal
+
+      The opposite of :rust:variant:`~krpc_ksa::ksa::AutoPilotMode::Normal`.
+
+
+   .. rust:variant:: RadialOut
+
+      Away from the center of the body being orbited.
+
+
+   .. rust:variant:: RadialIn
+
+      Toward the center of the body being orbited.
+
+
+   .. rust:variant:: SurfacePrograde
+
+      The direction of the vehicle's velocity relative to the surface.
+
+
+   .. rust:variant:: SurfaceRetrograde
+
+      The opposite of :rust:variant:`~krpc_ksa::ksa::AutoPilotMode::SurfacePrograde`.
+
+
+   .. rust:variant:: Other
+
+      A target set in the game, which the API does not cover.

@@ -338,6 +338,14 @@ Body
       :rtype: ``Array`` of ``string``
    
 
+   .. method:: getGroundStations()
+
+      The names of the ground stations on the body.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``Array`` of ``string``
+   
+
    .. method:: getBiomes()
 
       The names of the body's biomes. Empty for a body with no biomes.

@@ -1,0 +1,355 @@
+.. default-domain:: http
+.. highlight:: json
+
+
+Comms
+=====
+
+
+.. _http-KSA.Comms:
+
+.. rubric:: Comms
+
+A vehicle's signal to a ground station, through the game's comms network. Obtained from
+:http:get:`/ksa/vehicle/(id)/comms`.
+
+.. note::
+
+   The game finds the signal of each vehicle once per simulation step, while
+   :http:get:`/ksa/signal-required` is true. A client controls a vehicle whatever its signal, until it disconnects.
+
+
+A ``Comms`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
+
+
+.. http:get:: /ksa/comms/(id)/can-communicate
+
+   Whether the vehicle has a signal to a ground station. True while
+   :http:get:`/ksa/signal-required` is false.
+
+
+   :param id: The identifier of the :ref:`Comms <http-KSA.Comms>` object.
+
+   :resjson bool value:
+
+
+
+
+.. http:get:: /ksa/comms/(id)/signal-status
+
+   Whether the vehicle has a signal, or why not.
+
+
+   :param id: The identifier of the :ref:`Comms <http-KSA.Comms>` object.
+
+   :resjson KSA.SignalStatus value:
+
+
+
+
+.. http:get:: /ksa/comms/(id)/ground-station
+
+   The name of the ground station the signal reaches, or ``null`` if it has none.
+
+
+   :param id: The identifier of the :ref:`Comms <http-KSA.Comms>` object.
+
+   :resjson string? value:
+
+
+
+
+.. http:get:: /ksa/comms/(id)/relay
+
+   The vehicle the signal passes through first, or ``null`` if it goes straight to a
+   ground station.
+
+   .. note::
+
+      For a vehicle without signal, this is the relay its signal came closest to reaching.
+
+
+   :param id: The identifier of the :ref:`Comms <http-KSA.Comms>` object.
+
+   :resjson KSA.Vehicle? value:
+
+
+
+
+.. http:get:: /ksa/comms/(id)/occluder
+
+   The body that blocks the signal, or ``null`` if none does.
+
+
+   :param id: The identifier of the :ref:`Comms <http-KSA.Comms>` object.
+
+   :resjson KSA.Body? value:
+
+
+
+
+.. http:get:: /ksa/comms/(id)/hops
+
+   The number of links from the vehicle to the ground station. Zero without a signal.
+
+
+   :param id: The identifier of the :ref:`Comms <http-KSA.Comms>` object.
+
+   :resjson int32 value:
+
+
+
+
+.. http:get:: /ksa/comms/(id)/range-to-ground
+
+   The distance at which the vehicle's best antenna reaches a ground station, in meters.
+   Zero if the vehicle has no antenna.
+
+   .. note::
+
+      The range follows the comms rules, such as :http:get:`/ksa/comms-range-scale`.
+
+
+   :param id: The identifier of the :ref:`Comms <http-KSA.Comms>` object.
+
+   :resjson double value:
+
+
+
+
+.. http:get:: /ksa/comms/(id)/relaying-for
+
+   The number of vehicles whose signal passes through this vehicle.
+
+
+   :param id: The identifier of the :ref:`Comms <http-KSA.Comms>` object.
+
+   :resjson int32 value:
+
+
+
+
+.. http:get:: /ksa/comms/(id)/path
+
+   The links from the vehicle to its ground station, in order. Empty without a signal.
+
+
+   :param id: The identifier of the :ref:`Comms <http-KSA.Comms>` object.
+
+   :resjson list<KSA.CommsLink> value:
+
+
+
+
+
+.. _http-KSA.SignalStatus:
+
+.. rubric:: SignalStatus
+
+Whether a vehicle has a signal to a ground station, or why not. See :http:get:`/ksa/comms/(id)/signal-status`.
+
+Passed and returned as the name of one of its values:
+
+
+``"not_tracked"``
+   The game does not track signals, as :http:get:`/ksa/signal-required` is false.
+
+
+``"no_antenna"``
+   The vehicle has no antenna.
+
+
+``"lost"``
+   The vehicle has no signal, for a reason the game has not worked out.
+
+
+``"out_of_range"``
+   Every ground station and relay is out of range.
+
+
+``"occluded"``
+   A body blocks the signal. See :http:get:`/ksa/comms/(id)/occluder`.
+
+
+``"relay_unpowered"``
+   The relay the signal would pass through has no power.
+
+
+``"connected"``
+   The vehicle has a signal.
+
+
+
+.. _http-KSA.CommsLink:
+
+.. rubric:: CommsLink
+
+A link in the path of a vehicle's signal to its ground station. Obtained from
+:http:get:`/ksa/comms/(id)/path`.
+
+.. note::
+
+   The link is the one in the path when it was read. Read the path again for the current
+   links.
+
+
+A ``CommsLink`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
+
+
+.. http:get:: /ksa/comms-link/(id)/distance
+
+   The length of the link, in meters.
+
+
+   :param id: The identifier of the :ref:`CommsLink <http-KSA.CommsLink>` object.
+
+   :resjson double value:
+
+
+
+
+.. http:get:: /ksa/comms-link/(id)/range
+
+   The longest the link can be, in meters.
+
+
+   :param id: The identifier of the :ref:`CommsLink <http-KSA.CommsLink>` object.
+
+   :resjson double value:
+
+
+
+
+.. http:get:: /ksa/comms-link/(id)/vehicle
+
+   The vehicle at the far end of the link, or ``null`` if it ends at a ground station.
+
+
+   :param id: The identifier of the :ref:`CommsLink <http-KSA.CommsLink>` object.
+
+   :resjson KSA.Vehicle? value:
+
+
+
+
+.. http:get:: /ksa/comms-link/(id)/ground-station
+
+   The name of the ground station at the far end of the link, or ``null`` if it ends
+   at a vehicle.
+
+
+   :param id: The identifier of the :ref:`CommsLink <http-KSA.CommsLink>` object.
+
+   :resjson string? value:
+
+
+
+
+
+.. _http-KSA.Antenna:
+
+.. rubric:: Antenna
+
+An antenna, which links its vehicle to ground stations and other vehicles. Obtained from
+:http:get:`/ksa/part/(id)/antennas`.
+
+.. note::
+
+   The range of a link is the square root of the range powers at its two ends. A vehicle
+   uses its antenna with the most range power.
+
+
+A ``Antenna`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
+
+
+.. http:get:: /ksa/antenna/(id)/part
+
+   The part the antenna is in.
+
+
+   :param id: The identifier of the :ref:`Antenna <http-KSA.Antenna>` object.
+
+   :resjson KSA.Part value:
+
+
+
+
+.. http:get:: /ksa/antenna/(id)/range-power
+
+   The range power of the antenna, in meters.
+
+
+   :param id: The identifier of the :ref:`Antenna <http-KSA.Antenna>` object.
+
+   :resjson double value:
+
+
+
+
+.. http:get:: /ksa/antenna/(id)/range-to-ground
+
+   The distance at which the antenna reaches a ground station, in meters.
+
+   .. note::
+
+      The range follows the comms rules, such as :http:get:`/ksa/comms-range-scale`, as the
+      editor's part info shows it.
+
+
+   :param id: The identifier of the :ref:`Antenna <http-KSA.Antenna>` object.
+
+   :resjson double value:
+
+
+
+
+.. http:get:: /ksa/antenna/(id)/relay-power
+
+   The power the antenna draws while it relays the signal of other vehicles, in watts.
+
+
+   :param id: The identifier of the :ref:`Antenna <http-KSA.Antenna>` object.
+
+   :resjson float value:
+
+
+
+
+.. http:get:: /ksa/antenna/(id)/relaying
+
+   Whether the antenna relays the signal of other vehicles.
+
+
+   :param id: The identifier of the :ref:`Antenna <http-KSA.Antenna>` object.
+
+   :resjson bool value:
+
+
+
+
+
+.. _http-KSA.SignalLossControl:
+
+.. rubric:: SignalLossControl
+
+What the player can still do with a probe that loses its signal. See :http:get:`/ksa/signal-loss-control`.
+
+Passed and returned as the name of one of its values:
+
+
+``"no_control"``
+   Burns uploaded while the probe had a signal fly, and nothing else can be controlled.
+
+
+``"attitude_only"``
+   Attitude control only.
+
+
+``"full"``
+   Full control.

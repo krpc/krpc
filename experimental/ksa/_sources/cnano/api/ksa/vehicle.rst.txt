@@ -20,8 +20,8 @@ Vehicle
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_KSA_Vehicle_Name(krpc_connection_t connection, char * * returnValue, krpc_KSA_Vehicle_t instance)
-   .. function:: krpc_error_t krpc_KSA_Vehicle_set_Name(krpc_connection_t connection, krpc_KSA_Vehicle_t instance, const char * value)
+   .. function:: krpc_error_t krpc_KSA_Vehicle_Name(krpc_connection_t connection, krpc_string_t * returnValue, krpc_KSA_Vehicle_t instance)
+   .. function:: krpc_error_t krpc_KSA_Vehicle_set_Name(krpc_connection_t connection, krpc_KSA_Vehicle_t instance, krpc_string_t value)
 
       The name of the vehicle, which is unique in the system.
 
@@ -34,6 +34,7 @@ Vehicle
 
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -52,6 +53,7 @@ Vehicle
 
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -228,7 +230,7 @@ Vehicle
 
    
 
-   .. function:: krpc_error_t krpc_KSA_Vehicle_PartsWithName(krpc_connection_t connection, krpc_list_object_t * returnValue, krpc_KSA_Vehicle_t instance, const char * name)
+   .. function:: krpc_error_t krpc_KSA_Vehicle_PartsWithName(krpc_connection_t connection, krpc_list_object_t * returnValue, krpc_KSA_Vehicle_t instance, krpc_string_t name)
 
       The vehicle's parts with the given template id. See :func:`krpc_KSA_Part_Name`.
 
@@ -258,10 +260,15 @@ Vehicle
 
    .. function:: krpc_error_t krpc_KSA_Vehicle_Controllable(krpc_connection_t connection, bool * returnValue, krpc_KSA_Vehicle_t instance)
 
-      Whether the vehicle can be flown. A vehicle needs a control module, and a crewed
-      vehicle with every kitten incapacitated also needs a probe core.
+      Whether the player can fly the vehicle. A vehicle needs a control module, and a
+      crewed vehicle with every kitten incapacitated also needs a probe core.
 
    
+
+      .. note::
+
+         A probe also needs a signal while the game requires one. A client controls a vehicle
+         without signal until it disconnects. See :func:`krpc_KSA_Vehicle_ControlState`.
 
    .. function:: krpc_error_t krpc_KSA_Vehicle_HasControlModule(krpc_connection_t connection, bool * returnValue, krpc_KSA_Vehicle_t instance)
 
@@ -278,6 +285,24 @@ Vehicle
       .. note::
 
          This is the reason the game gives when the vehicle does not respond to its controls.
+
+   .. function:: krpc_error_t krpc_KSA_Vehicle_ControlAuthority(krpc_connection_t connection, krpc_KSA_ControlAuthority_t * returnValue, krpc_KSA_Vehicle_t instance)
+
+      How much of the vehicle the player controls.
+
+   
+
+      .. note::
+
+         A probe without signal loses control while :func:`krpc_KSA_SignalRequired` is true,
+         down to :func:`krpc_KSA_SignalLossControl`. Clients control a vehicle whatever its
+         authority.
+
+   .. function:: krpc_error_t krpc_KSA_Vehicle_Comms(krpc_connection_t connection, krpc_KSA_Comms_t * returnValue, krpc_KSA_Vehicle_t instance)
+
+      The vehicle's signal to a ground station.
+
+   
 
    .. function:: krpc_error_t krpc_KSA_Vehicle_CrewEvents(krpc_connection_t connection, krpc_list_object_t * returnValue, krpc_KSA_Vehicle_t instance)
 
@@ -370,6 +395,12 @@ Vehicle
 
    
 
+   .. function:: krpc_error_t krpc_KSA_Vehicle_Antennas(krpc_connection_t connection, krpc_list_object_t * returnValue, krpc_KSA_Vehicle_t instance)
+
+      The vehicle's antennas.
+
+   
+
    .. function:: krpc_error_t krpc_KSA_Vehicle_PowerConsumers(krpc_connection_t connection, krpc_list_object_t * returnValue, krpc_KSA_Vehicle_t instance)
 
       The vehicle's power consumers.
@@ -422,6 +453,29 @@ Vehicle
    .. function:: krpc_error_t krpc_KSA_Vehicle_FuelLinks(krpc_connection_t connection, krpc_list_object_t * returnValue, krpc_KSA_Vehicle_t instance)
 
       The vehicle's fuel links.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_Vehicle_ResourceTransfer(krpc_connection_t connection, krpc_KSA_ResourceTransfer_t * returnValue, krpc_KSA_Vehicle_t instance)
+
+      The transfer of propellant between the vehicle's tanks, or of charge between its
+      batteries.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_Vehicle_Destinations(krpc_connection_t connection, krpc_list_object_t * returnValue, krpc_KSA_Vehicle_t instance)
+
+      The destinations the vehicle is at, the most specific first.
+
+   
+
+      .. note::
+
+         The game checks a vehicle's destinations every few seconds.
+
+   .. function:: krpc_error_t krpc_KSA_Vehicle_Firsts(krpc_connection_t connection, krpc_list_object_t * returnValue, krpc_KSA_Vehicle_t instance)
+
+      The destinations the vehicle visited first, the latest first.
 
    
 
@@ -497,6 +551,7 @@ Vehicle
 
       :returns: The burn.
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -714,6 +769,160 @@ Vehicle
       The probe core is rebooting after a radiation upset.
 
 
+   .. macro:: KRPC_KSA_CONTROLSTATE_NOSIGNAL
+
+      The probe has no signal, and no crew that can fly it. Clients still control it.
+
+
+
+.. type:: krpc_KSA_ControlAuthority_t
+
+   How much of a vehicle the player controls. See :func:`krpc_KSA_Vehicle_ControlAuthority`.
+
+   .. macro:: KRPC_ENUMERATION_KSA_CONTROLAUTHORITY
+
+      The service and enumeration ids of the enumeration, for
+      :func:`krpc_KRPC_Type_EnumerationTypeById` and :func:`krpc_KRPC_Expression_ConstantEnumById`.
+
+
+   .. macro:: KRPC_KSA_CONTROLAUTHORITY_NONE
+
+      No control.
+
+
+   .. macro:: KRPC_KSA_CONTROLAUTHORITY_UPLOADEDBURNSONLY
+
+      Burns planned while the vehicle had a signal fly, and nothing else can be controlled.
+
+
+   .. macro:: KRPC_KSA_CONTROLAUTHORITY_ATTITUDEONLY
+
+      Attitude control only.
+
+
+   .. macro:: KRPC_KSA_CONTROLAUTHORITY_FULL
+
+      Full control.
+
+
+
+.. type:: krpc_KSA_Destination_t
+
+   A place listed in the game's destination registry, such as a body, a biome or a launch
+   site. Obtained from :func:`krpc_KSA_Vehicle_Destinations`, :func:`krpc_KSA_Vehicle_Firsts` or
+   :func:`krpc_KSA_Kitten_Firsts`.
+
+   .. note::
+
+      The game records each visit to a destination by a vehicle, and the first visit by each
+      kitten.
+
+   .. macro:: KRPC_CLASS_KSA_DESTINATION
+
+      The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
+
+   .. function:: krpc_error_t krpc_KSA_Destination_Id(krpc_connection_t connection, krpc_string_t * returnValue, krpc_KSA_Destination_t instance)
+
+      The identifier of the destination, such as ``Earth.Biome.Ocean``.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_Destination_Name(krpc_connection_t connection, krpc_string_t * returnValue, krpc_KSA_Destination_t instance)
+
+      The name of the destination.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_Destination_Body(krpc_connection_t connection, krpc_KSA_Body_t * returnValue, krpc_KSA_Destination_t instance)
+
+      The body the destination is on or around, or ``nullptr`` if the body is not in the
+      current star system.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_Destination_Shape(krpc_connection_t connection, krpc_KSA_DestinationShape_t * returnValue, krpc_KSA_Destination_t instance)
+
+      The kind of place the destination is.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_Destination_Parent(krpc_connection_t connection, krpc_KSA_Destination_t * returnValue, krpc_KSA_Destination_t instance)
+
+      The destination this one is in, such as the body of a biome, or ``nullptr`` for a
+      body.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_Destination_VisitCount(krpc_connection_t connection, int32_t * returnValue, krpc_KSA_Destination_t instance)
+
+      The number of visits to the destination by any vehicle.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_Destination_FirstVisitUT(krpc_connection_t connection, double * returnValue, krpc_KSA_Destination_t instance)
+
+      The universal time of the first visit to the destination, in seconds. Not a number
+      if no vehicle has visited it.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_Destination_LastVisitUT(krpc_connection_t connection, double * returnValue, krpc_KSA_Destination_t instance)
+
+      The universal time of the latest visit to the destination, in seconds. Not a number
+      if no vehicle has visited it.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_Destination_FirstVehicle(krpc_connection_t connection, krpc_string_t * returnValue, bool * returnValueIsNull, krpc_KSA_Destination_t instance)
+
+      The name of the vehicle that made the first visit, or ``nullptr`` if no vehicle has
+      visited the destination. See :func:`krpc_KSA_Vehicle_Name`.
+
+   
+
+   .. function:: krpc_error_t krpc_KSA_Destination_FirstCrew(krpc_connection_t connection, krpc_list_string_t * returnValue, krpc_KSA_Destination_t instance)
+
+      The names of the kittens aboard the vehicle on the first visit.
+
+   
+
+
+
+.. type:: krpc_KSA_DestinationShape_t
+
+   The kind of place a destination is. See :func:`krpc_KSA_Destination_Shape`.
+
+   .. macro:: KRPC_ENUMERATION_KSA_DESTINATIONSHAPE
+
+      The service and enumeration ids of the enumeration, for
+      :func:`krpc_KRPC_Type_EnumerationTypeById` and :func:`krpc_KRPC_Expression_ConstantEnumById`.
+
+
+   .. macro:: KRPC_KSA_DESTINATIONSHAPE_BODY
+
+      A whole body.
+
+
+   .. macro:: KRPC_KSA_DESTINATIONSHAPE_CIRCLE
+
+      A circle on the surface of a body, such as a launch site.
+
+
+   .. macro:: KRPC_KSA_DESTINATIONSHAPE_OUTLINE
+
+      An area on the surface of a body with a drawn outline.
+
+
+   .. macro:: KRPC_KSA_DESTINATIONSHAPE_BIOME
+
+      A biome of a body.
+
+
+   .. macro:: KRPC_KSA_DESTINATIONSHAPE_ORBIT
+
+      A range of altitudes around a body.
+
+
 
 .. type:: krpc_KSA_VehicleDesign_t
 
@@ -728,7 +937,7 @@ Vehicle
 
       The service and class ids of the class, for :func:`krpc_KRPC_Type_ClassTypeById`.
 
-   .. function:: krpc_error_t krpc_KSA_VehicleDesign_Name(krpc_connection_t connection, char * * returnValue, krpc_KSA_VehicleDesign_t instance)
+   .. function:: krpc_error_t krpc_KSA_VehicleDesign_Name(krpc_connection_t connection, krpc_string_t * returnValue, krpc_KSA_VehicleDesign_t instance)
 
       The name of the design, as passed to :func:`krpc_KSA_LaunchVehicle`.
 

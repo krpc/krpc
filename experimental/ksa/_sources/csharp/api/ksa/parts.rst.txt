@@ -19,76 +19,76 @@ Parts
 
       The id of the part's template.
 
-      :Game Scenes: All
+   
 
    .. property:: string Title { get; }
 
       The name of the part, as shown in the game.
 
-      :Game Scenes: All
+   
 
    .. property:: Vehicle Vehicle { get; }
 
       The vehicle the part belongs to.
 
-      :Game Scenes: All
+   
 
    .. property:: Part Parent { get; }
 
       The part this part is attached to, or ``null`` for the root part.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<Part> Children { get; }
 
       The parts attached to this part.
 
-      :Game Scenes: All
+   
 
    .. property:: int Sequence { get; }
 
       The number of the sequence that activates the part, or -1 if no sequence does.
 
-      :Game Scenes: All
+   
 
    .. property:: float Mass { get; }
 
       The mass of the part, including its propellant, in kilograms.
 
-      :Game Scenes: All
+   
 
    .. property:: float DryMass { get; }
 
       The mass of the part without its propellant, in kilograms.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<Resource> Resources { get; }
 
       The resources the part holds, one for each substance.
 
-      :Game Scenes: All
+   
 
    .. property:: float ShieldArealDensity { get; }
 
       The areal density of the part's radiation shielding, its hull included, in
       :math:`\mathrm{kg/m^{2}}`. Zero for an unshielded part.
 
-      :Game Scenes: All
+   
 
    .. property:: float ShieldMass { get; }
 
       The mass of the shielding material added to the part, in kilograms. Zero when the
       shielding is built into the hull.
 
-      :Game Scenes: All
+   
 
    .. property:: float TankCover { get; }
 
       The fraction of the sky, seen from the part, that the contents of the vehicle's tanks
       cover, between 0 and 1. The contents shield the part from radiation.
 
-      :Game Scenes: All
+   
 
    .. property:: float DoseRate { get; }
 
@@ -96,14 +96,13 @@ Parts
       in sieverts per second. Includes any solar particle event under way. A kitten in the
       part's seats receives this dose rate.
 
-      :Game Scenes: All
+   
 
    .. property:: HighlightColor Highlight { get; set; }
 
       The color the part is highlighted in.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -114,68 +113,74 @@ Parts
 
       The part's propellant tanks. Empty if it has none.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<Habitat> Habitats { get; }
 
       The part's habitats.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<Battery> Batteries { get; }
 
       The part's batteries.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<SolarPanel> SolarPanels { get; }
 
       The part's solar panels.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<Generator> Generators { get; }
 
       The part's generators.
 
-      :Game Scenes: All
+   
+
+   .. property:: System.Collections.Generic.IList<Antenna> Antennas { get; }
+
+      The part's antennas.
+
+   
 
    .. property:: System.Collections.Generic.IList<PowerConsumer> PowerConsumers { get; }
 
       The part's power consumers.
 
-      :Game Scenes: All
+   
 
    .. property:: PowerForecast PowerForecast { get; }
 
       The charge, draw and supply of the electrical circuit the part is on.
 
-      :Game Scenes: All
+   
 
    .. property:: Avionics Avionics { get; }
 
       The part's avionics, or ``null`` if it has none. A probe core has avionics.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<Light> Lights { get; }
 
       The part's lights.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<Deployable> Deployables { get; }
 
       The part's deployable sections. A part can have several, such as the doors of a
       service module.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<MagneticScoop> MagneticScoops { get; }
 
       The part's magnetic scoops. Empty if it has none.
 
-      :Game Scenes: All
+   
 
    .. function:: System.Tuple<double,double,double> Position(ReferenceFrame referenceFrame)
 
@@ -185,7 +190,7 @@ Parts
 
        * **referenceFrame** -- The reference frame of the position.
 
-      :Game Scenes: All
+   
 
    .. function:: System.Tuple<double,double,double> Velocity(ReferenceFrame referenceFrame)
 
@@ -195,7 +200,7 @@ Parts
 
        * **referenceFrame** -- The reference frame of the velocity.
 
-      :Game Scenes: All
+   
 
    .. function:: System.Tuple<double,double,double,double> Rotation(ReferenceFrame referenceFrame)
 
@@ -205,55 +210,55 @@ Parts
 
        * **referenceFrame** -- The reference frame of the rotation.
 
-      :Game Scenes: All
+   
 
    .. property:: Engine Engine { get; }
 
       The part's engine, or ``null`` if it has none.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<Gimbal> Gimbals { get; }
 
       The part's gimbals. An engine part can have several, each steering one nozzle.
 
-      :Game Scenes: All
+   
 
    .. property:: RCS RCS { get; }
 
       The part's RCS thrusters, or ``null`` if it has none.
 
-      :Game Scenes: All
+   
 
    .. property:: Decoupler Decoupler { get; }
 
       The part's decoupler, or ``null`` if it has none.
 
-      :Game Scenes: All
+   
 
    .. property:: Parachute Parachute { get; }
 
       The part's parachute, or ``null`` if it has none.
 
-      :Game Scenes: All
+   
 
    .. property:: DockingPort DockingPort { get; }
 
       The part's docking port, or ``null`` if it has none.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<Seat> Seats { get; }
 
       The part's crew seats.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<Kitten> Crew { get; }
 
       The kittens in the part's seats.
 
-      :Game Scenes: All
+   
 
 
 
@@ -301,59 +306,60 @@ Parts
 
       The part the engine is in.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<Gimbal> Gimbals { get; }
 
       The gimbals that steer the engine's nozzles. Empty if the engine has none.
 
-      :Game Scenes: All
+   
 
    .. property:: bool Active { get; set; }
 
       Whether the engine is active, as when its sequence is activated. Setting it returns
       once the change has applied.
 
-      :Game Scenes: All
+   
+      :Multi-Tick: Setting it may take more than one game update to complete.
 
    .. property:: bool HasPropellant { get; }
 
       Whether the engine has propellant to burn.
 
-      :Game Scenes: All
+   
 
    .. property:: float MinimumThrottle { get; }
 
       The lowest throttle the engine runs at, between 0 and 1.
 
-      :Game Scenes: All
+   
 
    .. property:: System.Collections.Generic.IList<string> Propellants { get; }
 
       The names of the substances the engine burns. See :prop:`Resource.Name`.
 
-      :Game Scenes: All
+   
 
    .. property:: float Thrust { get; }
 
       The thrust of the engine at its current throttle and the current atmospheric
       pressure, in Newtons. Zero when it is not firing.
 
-      :Game Scenes: All
+   
 
    .. property:: float AvailableThrust { get; }
 
       The thrust of the engine at full throttle and the current atmospheric pressure, in
       Newtons. Zero when it is inactive or has no propellant.
 
-      :Game Scenes: All
+   
 
    .. property:: float SpecificImpulse { get; }
 
       The specific impulse of the engine at the current atmospheric pressure, in seconds.
       Zero when it is inactive or has no propellant.
 
-      :Game Scenes: All
+   
 
    .. function:: float AvailableThrustAt(float pressure)
 
@@ -364,7 +370,7 @@ Parts
 
        * **pressure** -- The atmospheric pressure, in pascals.
 
-      :Game Scenes: All
+   
 
    .. function:: float SpecificImpulseAt(float pressure)
 
@@ -375,47 +381,73 @@ Parts
 
        * **pressure** -- The atmospheric pressure, in pascals.
 
-      :Game Scenes: All
+   
 
    .. property:: float MaxThrust { get; }
 
       The thrust of the engine at full throttle and the current atmospheric pressure, in
       Newtons, whether or not it is active and has propellant.
 
-      :Game Scenes: All
+   
 
    .. property:: float MaxVacuumThrust { get; }
 
       The thrust of the engine at full throttle in a vacuum, in Newtons, whether or not
       it is active and has propellant.
 
-      :Game Scenes: All
+   
 
    .. property:: float ChamberPressure { get; }
 
       The pressure in the engine's combustion chamber, in pascals. Zero when it is not
       firing.
 
-      :Game Scenes: All
+   
 
    .. property:: bool Solid { get; }
 
       Whether the engine is a solid rocket motor. Once ignited, a solid motor burns at
       full thrust until its grain runs out.
 
-      :Game Scenes: All
+   
 
    .. property:: float GrainMass { get; }
 
       The mass of the propellant grain of a solid rocket motor, in kilograms.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
          Some of the grain is left unburned when the motor burns out. Throws an exception
          if the engine is not a solid rocket motor.
+
+   .. property:: EngineCycle Cycle { get; }
+
+      How the engine feeds propellant to its combustion chamber.
+
+   
+
+
+
+.. enum:: EngineCycle
+
+   How an engine feeds propellant to its combustion chamber. See :prop:`Engine.Cycle`.
+
+
+   .. enumerator:: NotModeled
+
+      The game does not model the feed, as for a solid rocket motor.
+
+
+   .. enumerator:: PressureFed
+
+      Tank pressure drives the propellant.
+
+
+   .. enumerator:: GasGenerator
+
+      Pumps driven by a turbine, which a gas generator drives.
 
 
 
@@ -433,39 +465,39 @@ Parts
 
       The part the gimbal is in.
 
-      :Game Scenes: All
+   
 
    .. property:: float AngleY { get; }
 
       The angle of the gimbal about its y axis, in degrees.
 
-      :Game Scenes: All
+   
 
    .. property:: float AngleZ { get; }
 
       The angle of the gimbal about its z axis, in degrees.
 
-      :Game Scenes: All
+   
 
    .. property:: float MaxAngleY { get; }
 
       The largest angle of the gimbal about its y axis, in degrees. Zero if it does not
       turn about that axis.
 
-      :Game Scenes: All
+   
 
    .. property:: float MaxAngleZ { get; }
 
       The largest angle of the gimbal about its z axis, in degrees. Zero if it does not
       turn about that axis.
 
-      :Game Scenes: All
+   
 
    .. property:: bool Active { get; }
 
       Whether an engine the gimbal steers is active.
 
-      :Game Scenes: All
+   
 
    .. function:: System.Tuple<double,double,double,double> Rotation(ReferenceFrame referenceFrame)
 
@@ -475,7 +507,7 @@ Parts
 
        * **referenceFrame** -- The reference frame of the rotation.
 
-      :Game Scenes: All
+   
 
 
 
@@ -491,13 +523,14 @@ Parts
 
       The part the thrusters are in.
 
-      :Game Scenes: All
+   
 
    .. property:: bool Active { get; set; }
 
       Whether the thrusters are active. Setting it returns once the change has applied.
 
-      :Game Scenes: All
+   
+      :Multi-Tick: Setting it may take more than one game update to complete.
 
 
 
@@ -509,19 +542,19 @@ Parts
 
       The part the decoupler is in.
 
-      :Game Scenes: All
+   
 
    .. property:: bool Enabled { get; }
 
       Whether the decoupler can fire.
 
-      :Game Scenes: All
+   
 
    .. property:: bool Decoupled { get; }
 
       Whether the decoupler has fired, or is attached to nothing.
 
-      :Game Scenes: All
+   
 
    .. function:: System.Collections.Generic.IList<Vehicle> Decouple()
 
@@ -530,7 +563,8 @@ Parts
 
 
       :returns: The vehicles that separated from this one.
-      :Game Scenes: All
+   
+      :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -542,31 +576,31 @@ Parts
 
       The part the parachute is in.
 
-      :Game Scenes: All
+   
 
    .. property:: ParachuteState State { get; }
 
       The state of the parachute.
 
-      :Game Scenes: All
+   
 
    .. property:: float Fill { get; }
 
       How far the canopy is open, from 0 to 1.
 
-      :Game Scenes: All
+   
 
    .. property:: float DeployAltitude { get; }
 
       The height above the terrain at which an armed parachute deploys, in meters.
 
-      :Game Scenes: All
+   
 
    .. property:: bool CanCut { get; }
 
       Whether the parachute can be cut away. Main parachutes cannot.
 
-      :Game Scenes: All
+   
 
    .. function:: void Deploy()
 
@@ -574,7 +608,8 @@ Parts
       it is armed. Throws an exception if it is not stowed.
 
 
-      :Game Scenes: All
+   
+      :Multi-Tick: May take more than one game update to complete.
 
    .. function:: void Cut()
 
@@ -582,7 +617,8 @@ Parts
       be cut. See :prop:`Parachute.CanCut`.
 
 
-      :Game Scenes: All
+   
+      :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -645,27 +681,26 @@ Parts
 
       The part the docking port is in.
 
-      :Game Scenes: All
+   
 
    .. property:: bool Docked { get; }
 
       Whether the port is docked.
 
-      :Game Scenes: All
+   
 
    .. property:: Part DockedPart { get; }
 
       The part the port is docked to, or ``null`` if it is not docked.
 
-      :Game Scenes: All
+   
 
    .. property:: bool HatchOpen { get; set; }
 
       Returns whether the hatch through the docked ports is open, and opens or closes it.
       An open hatch joins the habitat zones on either side.
 
-      :Game Scenes: All
-
+   
 
       .. note::
 
@@ -679,8 +714,8 @@ Parts
 
 
       :returns: The new vehicles.
-      :Game Scenes: All
-
+   
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -702,21 +737,21 @@ Parts
 
       The part the deployable is in.
 
-      :Game Scenes: All
+   
 
    .. property:: DeployableState State { get; }
 
       The state of the part.
 
-      :Game Scenes: All
+   
 
    .. function:: void Deploy()
 
       Deploy the part. Returns once it has started to move.
 
 
-      :Game Scenes: All
-
+   
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -727,8 +762,8 @@ Parts
       Retract the part. Returns once it has started to move.
 
 
-      :Game Scenes: All
-
+   
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -776,22 +811,20 @@ Parts
 
       The part the scoop is in.
 
-      :Game Scenes: All
+   
 
    .. property:: bool Active { get; set; }
 
       Whether the scoop is switched on.
 
-      :Game Scenes: All
+   
 
    .. property:: string Substance { get; }
 
       The name of the substance the scoop collects. See :prop:`Resource.Name`.
 
-      :Game Scenes: All
+   
 
    .. property:: float CollectionRate { get; }
 
       The rate the scoop collects gas at, in kilograms per second.
-
-      :Game Scenes: All

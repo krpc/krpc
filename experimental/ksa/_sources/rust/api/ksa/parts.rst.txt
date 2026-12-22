@@ -1,0 +1,887 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc_ksa::ksa
+
+Parts
+=====
+
+
+.. rust:struct:: Part
+
+   A part of a vehicle. Obtained from :rust:fn:`~krpc_ksa::ksa::Vehicle::parts`.
+
+   .. note::
+
+      A part keeps its object when the vehicle it belongs to changes, for example when a
+      decoupler separates it. Throws an exception once the part no longer exists.
+
+   .. rust:fn:: name(&self) -> krpc::Result<String>
+
+      The id of the part's template.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: title(&self) -> krpc::Result<String>
+
+      The name of the part, as shown in the game.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: vehicle(&self) -> krpc::Result<Vehicle>
+
+      The vehicle the part belongs to.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: parent(&self) -> krpc::Result<Option<Part>>
+
+      The part this part is attached to, or ``None`` for the root part.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: children(&self) -> krpc::Result<Vec<Part>>
+
+      The parts attached to this part.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: sequence(&self) -> krpc::Result<i32>
+
+      The number of the sequence that activates the part, or -1 if no sequence does.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: mass(&self) -> krpc::Result<f32>
+
+      The mass of the part, including its propellant, in kilograms.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: dry_mass(&self) -> krpc::Result<f32>
+
+      The mass of the part without its propellant, in kilograms.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: resources(&self) -> krpc::Result<Vec<Resource>>
+
+      The resources the part holds, one for each substance.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: shield_areal_density(&self) -> krpc::Result<f32>
+
+      The areal density of the part's radiation shielding, its hull included, in
+      :math:`\mathrm{kg/m^{2}}`. Zero for an unshielded part.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: shield_mass(&self) -> krpc::Result<f32>
+
+      The mass of the shielding material added to the part, in kilograms. Zero when the
+      shielding is built into the hull.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: tank_cover(&self) -> krpc::Result<f32>
+
+      The fraction of the sky, seen from the part, that the contents of the vehicle's tanks
+      cover, between 0 and 1. The contents shield the part from radiation.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: dose_rate(&self) -> krpc::Result<f32>
+
+      The radiation dose rate inside the part, behind its shielding and the vehicle's tanks,
+      in sieverts per second. Includes any solar particle event under way. A kitten in the
+      part's seats receives this dose rate.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: highlight(&self) -> krpc::Result<HighlightColor>
+              set_highlight(&self, value: HighlightColor) -> krpc::Result<()>
+
+      The color the part is highlighted in.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         The life support window uses this highlight to pick parts, and replaces it on
+         the parts it picks from.
+
+   .. rust:fn:: tanks(&self) -> krpc::Result<Vec<Tank>>
+
+      The part's propellant tanks. Empty if it has none.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: habitats(&self) -> krpc::Result<Vec<Habitat>>
+
+      The part's habitats.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: batteries(&self) -> krpc::Result<Vec<Battery>>
+
+      The part's batteries.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: solar_panels(&self) -> krpc::Result<Vec<SolarPanel>>
+
+      The part's solar panels.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: generators(&self) -> krpc::Result<Vec<Generator>>
+
+      The part's generators.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: antennas(&self) -> krpc::Result<Vec<Antenna>>
+
+      The part's antennas.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: power_consumers(&self) -> krpc::Result<Vec<PowerConsumer>>
+
+      The part's power consumers.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: power_forecast(&self) -> krpc::Result<PowerForecast>
+
+      The charge, draw and supply of the electrical circuit the part is on.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: avionics(&self) -> krpc::Result<Option<Avionics>>
+
+      The part's avionics, or ``None`` if it has none. A probe core has avionics.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: lights(&self) -> krpc::Result<Vec<Light>>
+
+      The part's lights.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: deployables(&self) -> krpc::Result<Vec<Deployable>>
+
+      The part's deployable sections. A part can have several, such as the doors of a
+      service module.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: magnetic_scoops(&self) -> krpc::Result<Vec<MagneticScoop>>
+
+      The part's magnetic scoops. Empty if it has none.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: position(&self, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      The position of the part's origin, in meters.
+
+      :param reference_frame: The reference frame of the position.
+   
+
+   .. rust:fn:: velocity(&self, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 3]>
+
+      The velocity of the part's origin, in meters per second.
+
+      :param reference_frame: The reference frame of the velocity.
+   
+
+   .. rust:fn:: rotation(&self, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 4]>
+
+      The rotation of the part's axes, relative to the given frame.
+
+      :param reference_frame: The reference frame of the rotation.
+   
+
+   .. rust:fn:: engine(&self) -> krpc::Result<Option<Engine>>
+
+      The part's engine, or ``None`` if it has none.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: gimbals(&self) -> krpc::Result<Vec<Gimbal>>
+
+      The part's gimbals. An engine part can have several, each steering one nozzle.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: rcs(&self) -> krpc::Result<Option<Rcs>>
+
+      The part's RCS thrusters, or ``None`` if it has none.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: decoupler(&self) -> krpc::Result<Option<Decoupler>>
+
+      The part's decoupler, or ``None`` if it has none.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: parachute(&self) -> krpc::Result<Option<Parachute>>
+
+      The part's parachute, or ``None`` if it has none.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: docking_port(&self) -> krpc::Result<Option<DockingPort>>
+
+      The part's docking port, or ``None`` if it has none.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: seats(&self) -> krpc::Result<Vec<Seat>>
+
+      The part's crew seats.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: crew(&self) -> krpc::Result<Vec<Kitten>>
+
+      The kittens in the part's seats.
+
+      :Property: Read-only, cannot be set
+   
+
+
+
+.. rust:enum:: HighlightColor
+
+   The color of a part's highlight. See :rust:fn:`~krpc_ksa::ksa::Part::highlight`.
+
+
+   .. rust:variant:: None
+
+      Not highlighted.
+
+
+   .. rust:variant:: Green
+
+      Green.
+
+
+   .. rust:variant:: Yellow
+
+      Yellow.
+
+
+   .. rust:variant:: Red
+
+      Red.
+
+
+   .. rust:variant:: Purple
+
+      Purple.
+
+
+
+.. rust:struct:: Engine
+
+   An engine. Obtained from :rust:fn:`~krpc_ksa::ksa::Part::engine`.
+
+   .. note::
+
+      An active engine fires when the vehicle's engines are on, at the vehicle's throttle.
+      See :rust:fn:`~krpc_ksa::ksa::Control::engine_on` and :rust:fn:`~krpc_ksa::ksa::Control::throttle`.
+
+   .. rust:fn:: part(&self) -> krpc::Result<Part>
+
+      The part the engine is in.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: gimbals(&self) -> krpc::Result<Vec<Gimbal>>
+
+      The gimbals that steer the engine's nozzles. Empty if the engine has none.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: active(&self) -> krpc::Result<bool>
+              set_active(&self, value: bool) -> krpc::Result<()>
+
+      Whether the engine is active, as when its sequence is activated. Setting it returns
+      once the change has applied.
+
+      :Property: Can be read or written
+   
+      :Multi-Tick: Setting it may take more than one game update to complete.
+
+   .. rust:fn:: has_propellant(&self) -> krpc::Result<bool>
+
+      Whether the engine has propellant to burn.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: minimum_throttle(&self) -> krpc::Result<f32>
+
+      The lowest throttle the engine runs at, between 0 and 1.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: propellants(&self) -> krpc::Result<Vec<String>>
+
+      The names of the substances the engine burns. See :rust:fn:`~krpc_ksa::ksa::Resource::name`.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: thrust(&self) -> krpc::Result<f32>
+
+      The thrust of the engine at its current throttle and the current atmospheric
+      pressure, in Newtons. Zero when it is not firing.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: available_thrust(&self) -> krpc::Result<f32>
+
+      The thrust of the engine at full throttle and the current atmospheric pressure, in
+      Newtons. Zero when it is inactive or has no propellant.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: specific_impulse(&self) -> krpc::Result<f32>
+
+      The specific impulse of the engine at the current atmospheric pressure, in seconds.
+      Zero when it is inactive or has no propellant.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: available_thrust_at(&self, pressure: f32) -> krpc::Result<f32>
+
+      The thrust of the engine at full throttle and the given atmospheric pressure, in
+      Newtons. Zero when it is inactive or has no propellant.
+
+      :param pressure: The atmospheric pressure, in pascals.
+   
+
+   .. rust:fn:: specific_impulse_at(&self, pressure: f32) -> krpc::Result<f32>
+
+      The specific impulse of the engine at the given atmospheric pressure, in seconds.
+      Zero when it is inactive or has no propellant.
+
+      :param pressure: The atmospheric pressure, in pascals.
+   
+
+   .. rust:fn:: max_thrust(&self) -> krpc::Result<f32>
+
+      The thrust of the engine at full throttle and the current atmospheric pressure, in
+      Newtons, whether or not it is active and has propellant.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: max_vacuum_thrust(&self) -> krpc::Result<f32>
+
+      The thrust of the engine at full throttle in a vacuum, in Newtons, whether or not
+      it is active and has propellant.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: chamber_pressure(&self) -> krpc::Result<f32>
+
+      The pressure in the engine's combustion chamber, in pascals. Zero when it is not
+      firing.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: solid(&self) -> krpc::Result<bool>
+
+      Whether the engine is a solid rocket motor. Once ignited, a solid motor burns at
+      full thrust until its grain runs out.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: grain_mass(&self) -> krpc::Result<f32>
+
+      The mass of the propellant grain of a solid rocket motor, in kilograms.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         Some of the grain is left unburned when the motor burns out. Throws an exception
+         if the engine is not a solid rocket motor.
+
+   .. rust:fn:: cycle(&self) -> krpc::Result<EngineCycle>
+
+      How the engine feeds propellant to its combustion chamber.
+
+      :Property: Read-only, cannot be set
+   
+
+
+
+.. rust:enum:: EngineCycle
+
+   How an engine feeds propellant to its combustion chamber. See :rust:fn:`~krpc_ksa::ksa::Engine::cycle`.
+
+
+   .. rust:variant:: NotModeled
+
+      The game does not model the feed, as for a solid rocket motor.
+
+
+   .. rust:variant:: PressureFed
+
+      Tank pressure drives the propellant.
+
+
+   .. rust:variant:: GasGenerator
+
+      Pumps driven by a turbine, which a gas generator drives.
+
+
+
+.. rust:struct:: Gimbal
+
+   A gimbal that steers an engine nozzle. Obtained from :rust:fn:`~krpc_ksa::ksa::Part::gimbals` or
+   :rust:fn:`~krpc_ksa::ksa::Engine::gimbals`.
+
+   .. note::
+
+      A gimbal turns about the y and z axes of its mount, which :rust:fn:`~krpc_ksa::ksa::Gimbal::rotation` gives.
+      The flight computer steers it while an engine it belongs to is :rust:fn:`~krpc_ksa::ksa::Gimbal::active`.
+
+   .. rust:fn:: part(&self) -> krpc::Result<Part>
+
+      The part the gimbal is in.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: angle_y(&self) -> krpc::Result<f32>
+
+      The angle of the gimbal about its y axis, in degrees.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: angle_z(&self) -> krpc::Result<f32>
+
+      The angle of the gimbal about its z axis, in degrees.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: max_angle_y(&self) -> krpc::Result<f32>
+
+      The largest angle of the gimbal about its y axis, in degrees. Zero if it does not
+      turn about that axis.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: max_angle_z(&self) -> krpc::Result<f32>
+
+      The largest angle of the gimbal about its z axis, in degrees. Zero if it does not
+      turn about that axis.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: active(&self) -> krpc::Result<bool>
+
+      Whether an engine the gimbal steers is active.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: rotation(&self, reference_frame: &ReferenceFrame) -> krpc::Result<[f64; 4]>
+
+      The rotation of the gimbal's mount, whose y and z axes the gimbal turns about.
+
+      :param reference_frame: The reference frame of the rotation.
+   
+
+
+
+.. rust:struct:: Rcs
+
+   The RCS thrusters of a part. Obtained from :rust:fn:`~krpc_ksa::ksa::Part::rcs`.
+
+   .. note::
+
+      Active thrusters fire when the vehicle's RCS is on. See :rust:fn:`~krpc_ksa::ksa::Control::rcs`.
+
+   .. rust:fn:: part(&self) -> krpc::Result<Part>
+
+      The part the thrusters are in.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: active(&self) -> krpc::Result<bool>
+              set_active(&self, value: bool) -> krpc::Result<()>
+
+      Whether the thrusters are active. Setting it returns once the change has applied.
+
+      :Property: Can be read or written
+   
+      :Multi-Tick: Setting it may take more than one game update to complete.
+
+
+
+.. rust:struct:: Decoupler
+
+   A decoupler. Obtained from :rust:fn:`~krpc_ksa::ksa::Part::decoupler`.
+
+   .. rust:fn:: part(&self) -> krpc::Result<Part>
+
+      The part the decoupler is in.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: enabled(&self) -> krpc::Result<bool>
+
+      Whether the decoupler can fire.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: decoupled(&self) -> krpc::Result<bool>
+
+      Whether the decoupler has fired, or is attached to nothing.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: decouple(&self) -> krpc::Result<Vec<Vehicle>>
+
+      Fire the decoupler, separating the vehicle into two. Returns once it has fired.
+      Throws an exception if the decoupler is disabled or :rust:fn:`~krpc_ksa::ksa::Decoupler::decoupled`.
+
+      :returns: The vehicles that separated from this one.
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+
+
+.. rust:struct:: Parachute
+
+   A parachute. Obtained from :rust:fn:`~krpc_ksa::ksa::Part::parachute`.
+
+   .. rust:fn:: part(&self) -> krpc::Result<Part>
+
+      The part the parachute is in.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: state(&self) -> krpc::Result<ParachuteState>
+
+      The state of the parachute.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: fill(&self) -> krpc::Result<f32>
+
+      How far the canopy is open, from 0 to 1.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: deploy_altitude(&self) -> krpc::Result<f32>
+
+      The height above the terrain at which an armed parachute deploys, in meters.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: can_cut(&self) -> krpc::Result<bool>
+
+      Whether the parachute can be cut away. Main parachutes cannot.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: deploy(&self) -> krpc::Result<()>
+
+      Arm the parachute, so that it deploys at :rust:fn:`~krpc_ksa::ksa::Parachute::deploy_altitude`. Returns once
+      it is armed. Throws an exception if it is not stowed.
+
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+   .. rust:fn:: cut(&self) -> krpc::Result<()>
+
+      Cut the parachute away. Returns once it is cut. Throws an exception if it cannot
+      be cut. See :rust:fn:`~krpc_ksa::ksa::Parachute::can_cut`.
+
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+
+
+.. rust:enum:: ParachuteState
+
+   The state of a parachute. See :rust:fn:`~krpc_ksa::ksa::Parachute::state`.
+
+
+   .. rust:variant:: Stowed
+
+      Packed away.
+
+
+   .. rust:variant:: Armed
+
+      Waiting to deploy at :rust:fn:`~krpc_ksa::ksa::Parachute::deploy_altitude`.
+
+
+   .. rust:variant:: LineStretch
+
+      Leaving the pack.
+
+
+   .. rust:variant:: Reefed
+
+      Partly open, to limit the opening load.
+
+
+   .. rust:variant:: Disreefing
+
+      Opening from reefed to full.
+
+
+   .. rust:variant:: Full
+
+      Fully open.
+
+
+   .. rust:variant:: Cut
+
+      Cut away.
+
+
+   .. rust:variant:: Ripped
+
+      Torn by too much dynamic pressure.
+
+
+   .. rust:variant:: SeveredLines
+
+      Lost after its lines broke under too much load.
+
+
+
+.. rust:struct:: DockingPort
+
+   A docking port. Obtained from :rust:fn:`~krpc_ksa::ksa::Part::docking_port`.
+
+   .. rust:fn:: part(&self) -> krpc::Result<Part>
+
+      The part the docking port is in.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: docked(&self) -> krpc::Result<bool>
+
+      Whether the port is docked.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: docked_part(&self) -> krpc::Result<Option<Part>>
+
+      The part the port is docked to, or ``None`` if it is not docked.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: hatch_open(&self) -> krpc::Result<bool>
+              set_hatch_open(&self, value: bool) -> krpc::Result<()>
+
+      Returns whether the hatch through the docked ports is open, and opens or closes it.
+      An open hatch joins the habitat zones on either side.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         The hatch is closed while the port is not docked. Throws an exception when set on a
+         port that is not docked.
+
+   .. rust:fn:: undock(&self) -> krpc::Result<Vec<Vehicle>>
+
+      Undock the port, separating the vehicle into two. Returns once it has undocked.
+      Throws an exception if the port is not docked.
+
+      :returns: The new vehicles.
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         Docking and undocking replace the vehicles involved. See :rust:struct:`~krpc_ksa::ksa::Vehicle`.
+
+
+
+.. rust:struct:: Deployable
+
+   A part that deploys and retracts, such as a landing leg, a solar panel or a service
+   module door. Obtained from :rust:fn:`~krpc_ksa::ksa::Part::deployables`.
+
+   .. note::
+
+      Deploying or retracting a part moves its symmetric copies with it, as the part's menu
+      in the game does.
+
+   .. rust:fn:: part(&self) -> krpc::Result<Part>
+
+      The part the deployable is in.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: state(&self) -> krpc::Result<DeployableState>
+
+      The state of the part.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: deploy(&self) -> krpc::Result<()>
+
+      Deploy the part. Returns once it has started to move.
+
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         Throws an exception if the part is broken.
+
+   .. rust:fn:: retract(&self) -> krpc::Result<()>
+
+      Retract the part. Returns once it has started to move.
+
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         Throws an exception if the part is broken.
+
+
+
+.. rust:enum:: DeployableState
+
+   The state of a deployable part. See :rust:fn:`~krpc_ksa::ksa::Deployable::state`.
+
+
+   .. rust:variant:: Deployed
+
+      Fully deployed.
+
+
+   .. rust:variant:: Retracted
+
+      Fully retracted.
+
+
+   .. rust:variant:: Deploying
+
+      Moving toward deployed.
+
+
+   .. rust:variant:: Retracting
+
+      Moving toward retracted.
+
+
+   .. rust:variant:: Broken
+
+      Broken, so it can no longer move.
+
+
+
+.. rust:struct:: MagneticScoop
+
+   A magnetic scoop, which collects gas from space into the vehicle's tanks. Obtained from
+   :rust:fn:`~krpc_ksa::ksa::Part::magnetic_scoops`.
+
+   .. rust:fn:: part(&self) -> krpc::Result<Part>
+
+      The part the scoop is in.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: active(&self) -> krpc::Result<bool>
+              set_active(&self, value: bool) -> krpc::Result<()>
+
+      Whether the scoop is switched on.
+
+      :Property: Can be read or written
+   
+
+   .. rust:fn:: substance(&self) -> krpc::Result<String>
+
+      The name of the substance the scoop collects. See :rust:fn:`~krpc_ksa::ksa::Resource::name`.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: collection_rate(&self) -> krpc::Result<f32>
+
+      The rate the scoop collects gas at, in kilograms per second.
+
+      :Property: Read-only, cannot be set

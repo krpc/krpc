@@ -179,6 +179,14 @@ Parts
       :rtype: ``Array`` of :class:`KSA.Generator`
    
 
+   .. method:: getAntennas()
+
+      The part's antennas.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``Array`` of :class:`KSA.Antenna`
+   
+
    .. method:: getPowerConsumers()
 
       The part's power consumers.
@@ -386,6 +394,7 @@ Parts
       :Property: Can be read or written
       :rtype: ``boolean``
    
+      :Multi-Tick: Setting it may take more than one game update to complete.
 
    .. method:: getHasPropellant()
 
@@ -507,6 +516,35 @@ Parts
          Some of the grain is left unburned when the motor burns out. Throws an exception
          if the engine is not a solid rocket motor.
 
+   .. method:: getCycle()
+
+      How the engine feeds propellant to its combustion chamber.
+
+      :Property: Read-only, cannot be set
+      :rtype: :class:`KSA.EngineCycle`
+   
+
+
+
+.. class:: EngineCycle
+
+   How an engine feeds propellant to its combustion chamber. See :meth:`KSA.Engine.getCycle`.
+
+
+   .. attribute:: notModeled
+
+      The game does not model the feed, as for a solid rocket motor.
+
+
+   .. attribute:: pressureFed
+
+      Tank pressure drives the propellant.
+
+
+   .. attribute:: gasGenerator
+
+      Pumps driven by a turbine, which a gas generator drives.
+
 
 
 .. class:: Gimbal
@@ -604,6 +642,7 @@ Parts
       :Property: Can be read or written
       :rtype: ``boolean``
    
+      :Multi-Tick: Setting it may take more than one game update to complete.
 
 
 
@@ -643,6 +682,7 @@ Parts
       :returns: The vehicles that separated from this one.
       :rtype: ``Array`` of :class:`KSA.Vehicle`
    
+      :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -696,6 +736,7 @@ Parts
       it is armed. Throws an exception if it is not stowed.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
    .. method:: cut()
 
@@ -703,6 +744,7 @@ Parts
       be cut. See :meth:`KSA.Parachute.getCanCut`.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
 
 
@@ -808,6 +850,7 @@ Parts
       :returns: The new vehicles.
       :rtype: ``Array`` of :class:`KSA.Vehicle`
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -846,6 +889,7 @@ Parts
       Deploy the part. Returns once it has started to move.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -856,6 +900,7 @@ Parts
       Retract the part. Returns once it has started to move.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 

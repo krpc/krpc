@@ -1,0 +1,412 @@
+.. default-domain:: rust
+.. highlight:: rust
+.. rust:module:: krpc_ksa::ksa
+
+Power
+=====
+
+
+.. rust:struct:: Battery
+
+   A battery, which stores electrical energy. Obtained from :rust:fn:`~krpc_ksa::ksa::Part::batteries`.
+
+   .. rust:fn:: part(&self) -> krpc::Result<Part>
+
+      The part the battery is in.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: stored_energy(&self) -> krpc::Result<f32>
+
+      The energy stored in the battery, in joules.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: energy_capacity(&self) -> krpc::Result<f32>
+
+      The energy the battery can store, in joules.
+
+      :Property: Read-only, cannot be set
+   
+
+
+
+.. rust:struct:: SolarPanel
+
+   A solar panel, which turns sunlight into electrical power. Obtained from :rust:fn:`~krpc_ksa::ksa::Part::solar_panels`.
+
+   .. rust:fn:: part(&self) -> krpc::Result<Part>
+
+      The part the solar panel is in.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: active(&self) -> krpc::Result<bool>
+
+      Whether the solar panel can produce power, because it is deployed or does not deploy.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: power(&self) -> krpc::Result<f32>
+
+      The power the solar panel produces, in watts.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: sun_angle(&self) -> krpc::Result<f32>
+
+      The angle between the solar panel's face and the direction to the sun, in degrees.
+      Zero when the panel faces the sun.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: occluded(&self) -> krpc::Result<bool>
+
+      Whether a body blocks the sunlight to the solar panel.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: deployable(&self) -> krpc::Result<Option<Deployable>>
+
+      The deployable section that opens the solar panel, or ``None`` for a panel that
+      does not deploy.
+
+      :Property: Read-only, cannot be set
+   
+
+
+
+.. rust:struct:: Generator
+
+   A generator, which produces electrical power. Obtained from :rust:fn:`~krpc_ksa::ksa::Part::generators`.
+
+   .. note::
+
+      A generator runs while its :rust:fn:`~krpc_ksa::ksa::Generator::engine` is active, and produces power in
+      proportion to the engine's throttle.
+
+   .. rust:fn:: part(&self) -> krpc::Result<Part>
+
+      The part the generator is in.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: engine(&self) -> krpc::Result<Option<Engine>>
+
+      The engine that drives the generator, or ``None`` if it has none.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: active(&self) -> krpc::Result<bool>
+
+      Whether the generator is producing power.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: power(&self) -> krpc::Result<f32>
+
+      The power the generator produces, in watts.
+
+      :Property: Read-only, cannot be set
+   
+
+
+
+.. rust:struct:: PowerConsumer
+
+   A power consumer, which uses electrical power, such as a light. Obtained from
+   :rust:fn:`~krpc_ksa::ksa::Part::power_consumers`.
+
+   .. rust:fn:: part(&self) -> krpc::Result<Part>
+
+      The part the power consumer is in.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: active(&self) -> krpc::Result<bool>
+
+      Whether the part is using power.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: power(&self) -> krpc::Result<f32>
+
+      The power the part uses, in watts.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: has_power_switch(&self) -> krpc::Result<bool>
+
+      Whether the part has a power switch, as a probe core does.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: mode(&self) -> krpc::Result<PowerMode>
+              set_mode(&self, value: PowerMode) -> krpc::Result<()>
+
+      The setting of the power switch.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         Throws an exception if the part has no power switch.
+
+   .. rust:fn:: standby_in_storms(&self) -> krpc::Result<bool>
+              set_standby_in_storms(&self, value: bool) -> krpc::Result<()>
+
+      Whether the part goes on standby, drawing no power, while a radiation storm is under
+      way at the vehicle.
+
+      :Property: Can be read or written
+   
+
+      .. note::
+
+         The game takes a storm of level 1 or worse on the S scale, as
+         :rust:fn:`~krpc_ksa::ksa::Flight::radiation_storm_level` gives. Throws an exception if the part has
+         no power switch.
+
+   .. rust:fn:: status(&self) -> krpc::Result<PowerStatus>
+
+      The power status of the part.
+
+      :Property: Read-only, cannot be set
+   
+
+      .. note::
+
+         Throws an exception if the part has no power switch.
+
+
+
+.. rust:enum:: PowerMode
+
+   The setting of a power switch. See :rust:fn:`~krpc_ksa::ksa::PowerConsumer::mode`.
+
+
+   .. rust:variant:: Off
+
+      Switched off.
+
+
+   .. rust:variant:: Auto
+
+      On standby while another control module flies the vehicle, and on when none can.
+
+
+   .. rust:variant:: On
+
+      Switched on.
+
+
+
+.. rust:enum:: PowerStatus
+
+   The power status of a part with a power switch. See :rust:fn:`~krpc_ksa::ksa::PowerConsumer::status`.
+
+
+   .. rust:variant:: Off
+
+      Switched off.
+
+
+   .. rust:variant:: Standby
+
+      On standby, while another control module flies the vehicle or a radiation storm is under way.
+
+
+   .. rust:variant:: Rebooting
+
+      Rebooting after a radiation upset.
+
+
+   .. rust:variant:: On
+
+      On, with power.
+
+
+   .. rust:variant:: Low
+
+      On, with power for less than five minutes.
+
+
+   .. rust:variant:: Out
+
+      Out of power.
+
+
+   .. rust:variant:: Failed
+
+      Failed from its radiation dose.
+
+
+
+.. rust:struct:: PowerForecast
+
+   The charge, draw and supply of the electrical circuit a part is on, and how long its
+   batteries last. Obtained from :rust:fn:`~krpc_ksa::ksa::Part::power_forecast`.
+
+   .. note::
+
+      A circuit is the parts joined by connections that carry electricity. This is the
+      forecast the game shows for a probe core.
+
+   .. rust:fn:: has_battery(&self) -> krpc::Result<bool>
+
+      Whether the circuit has a battery.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: charge(&self) -> krpc::Result<f32>
+
+      The energy stored in the circuit's batteries, in joules.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: draw(&self) -> krpc::Result<f32>
+
+      The power the parts on the circuit draw, in watts.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: supply(&self) -> krpc::Result<f32>
+
+      The power the solar panels and generators on the circuit supply, in watts.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: time_left(&self) -> krpc::Result<f32>
+
+      The time until the batteries run out, in seconds. Infinite while the supply meets
+      the draw, and zero when the batteries are empty or there are none.
+
+      :Property: Read-only, cannot be set
+   
+
+
+
+.. rust:struct:: Avionics
+
+   The avionics of a probe core, which radiation wears out and upsets. Obtained from
+   :rust:fn:`~krpc_ksa::ksa::Part::avionics` or :rust:fn:`~krpc_ksa::ksa::Vehicle::avionics`.
+
+   .. note::
+
+      The avionics take a dose only while :rust:fn:`~krpc_ksa::ksa::Ksa::radiation_enabled` is true. Switched
+      off or on standby, they take half the dose and no upsets.
+
+   .. rust:fn:: part(&self) -> krpc::Result<Part>
+
+      The part the avionics are in.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: health(&self) -> krpc::Result<AvionicsHealth>
+
+      The health of the avionics.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: dose(&self) -> krpc::Result<f32>
+
+      The radiation dose the avionics have taken, in grays of silicon.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: tolerance(&self) -> krpc::Result<f32>
+
+      The dose at which the avionics fail, in grays of silicon.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: dose_rate(&self) -> krpc::Result<f32>
+
+      The rate at which the avionics take a dose, in grays of silicon per second,
+      averaged over about an hour. Not a number until the avionics have taken a dose.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: time_left(&self) -> krpc::Result<f32>
+
+      The time until the avionics fail at :rust:fn:`~krpc_ksa::ksa::Avionics::dose_rate`, in seconds. Infinite
+      while they take no dose, and zero once they have failed.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: rebooting(&self) -> krpc::Result<bool>
+
+      Whether the avionics are rebooting after a radiation upset.
+
+      :Property: Read-only, cannot be set
+   
+
+
+
+.. rust:enum:: AvionicsHealth
+
+   The health of avionics. See :rust:fn:`~krpc_ksa::ksa::Avionics::health`.
+
+
+   .. rust:variant:: Ok
+
+      Working.
+
+
+   .. rust:variant:: Worn
+
+      Working, with a dose of at least four fifths of the tolerance.
+
+
+   .. rust:variant:: Failed
+
+      Failed for good, at the tolerance.
+
+
+
+.. rust:struct:: Light
+
+   A light. Obtained from :rust:fn:`~krpc_ksa::ksa::Part::lights`.
+
+   .. note::
+
+      The vehicle's lights switch on and off together, see :rust:fn:`~krpc_ksa::ksa::Control::lights`.
+      Cabin lights are always on.
+
+   .. rust:fn:: part(&self) -> krpc::Result<Part>
+
+      The part the light is in.
+
+      :Property: Read-only, cannot be set
+   
+
+   .. rust:fn:: active(&self) -> krpc::Result<bool>
+
+      Whether the light is on.
+
+      :Property: Read-only, cannot be set

@@ -30,6 +30,7 @@ Vehicle
       the vehicle is gone.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -49,6 +50,7 @@ Vehicle
       Returns once the vehicle is gone.
 
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -295,12 +297,17 @@ Vehicle
 
    .. attribute:: controllable
 
-      Whether the vehicle can be flown. A vehicle needs a control module, and a crewed
-      vehicle with every kitten incapacitated also needs a probe core.
+      Whether the player can fly the vehicle. A vehicle needs a control module, and a
+      crewed vehicle with every kitten incapacitated also needs a probe core.
 
       :Attribute: Read-only, cannot be set
       :rtype: bool
    
+
+      .. note::
+
+         A probe also needs a signal while the game requires one. A client controls a vehicle
+         without signal until it disconnects. See :attr:`Vehicle.control_state`.
 
    .. attribute:: has_control_module
 
@@ -321,6 +328,28 @@ Vehicle
       .. note::
 
          This is the reason the game gives when the vehicle does not respond to its controls.
+
+   .. attribute:: control_authority
+
+      How much of the vehicle the player controls.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: :class:`ControlAuthority`
+   
+
+      .. note::
+
+         A probe without signal loses control while :attr:`signal_required` is true,
+         down to :attr:`signal_loss_control`. Clients control a vehicle whatever its
+         authority.
+
+   .. attribute:: comms
+
+      The vehicle's signal to a ground station.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: :class:`Comms`
+   
 
    .. attribute:: crew_events
 
@@ -441,6 +470,14 @@ Vehicle
       :rtype: list(:class:`Generator`)
    
 
+   .. attribute:: antennas
+
+      The vehicle's antennas.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: list(:class:`Antenna`)
+   
+
    .. attribute:: power_consumers
 
       The vehicle's power consumers.
@@ -512,6 +549,35 @@ Vehicle
 
       :Attribute: Read-only, cannot be set
       :rtype: list(:class:`FuelLink`)
+   
+
+   .. attribute:: resource_transfer
+
+      The transfer of propellant between the vehicle's tanks, or of charge between its
+      batteries.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: :class:`ResourceTransfer`
+   
+
+   .. attribute:: destinations
+
+      The destinations the vehicle is at, the most specific first.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: list(:class:`Destination`)
+   
+
+      .. note::
+
+         The game checks a vehicle's destinations every few seconds.
+
+   .. attribute:: firsts
+
+      The destinations the vehicle visited first, the latest first.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: list(:class:`Destination`)
    
 
    .. attribute:: docking_ports
@@ -597,6 +663,7 @@ Vehicle
       :returns: The burn.
       :rtype: :class:`Burn`
    
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -806,6 +873,166 @@ Vehicle
    .. data:: probe_core_rebooting
 
       The probe core is rebooting after a radiation upset.
+
+
+   .. data:: no_signal
+
+      The probe has no signal, and no crew that can fly it. Clients still control it.
+
+
+
+.. class:: ControlAuthority
+
+   How much of a vehicle the player controls. See :attr:`Vehicle.control_authority`.
+
+
+   .. data:: none
+
+      No control.
+
+
+   .. data:: uploaded_burns_only
+
+      Burns planned while the vehicle had a signal fly, and nothing else can be controlled.
+
+
+   .. data:: attitude_only
+
+      Attitude control only.
+
+
+   .. data:: full
+
+      Full control.
+
+
+
+.. class:: Destination
+
+   A place listed in the game's destination registry, such as a body, a biome or a launch
+   site. Obtained from :attr:`Vehicle.destinations`, :attr:`Vehicle.firsts` or
+   :attr:`Kitten.firsts`.
+
+   .. note::
+
+      The game records each visit to a destination by a vehicle, and the first visit by each
+      kitten.
+
+   .. attribute:: id
+
+      The identifier of the destination, such as ``Earth.Biome.Ocean``.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: str
+   
+
+   .. attribute:: name
+
+      The name of the destination.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: str
+   
+
+   .. attribute:: body
+
+      The body the destination is on or around, or ``None`` if the body is not in the
+      current star system.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: :class:`Body` or None
+   
+
+   .. attribute:: shape
+
+      The kind of place the destination is.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: :class:`DestinationShape`
+   
+
+   .. attribute:: parent
+
+      The destination this one is in, such as the body of a biome, or ``None`` for a
+      body.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: :class:`Destination` or None
+   
+
+   .. attribute:: visit_count
+
+      The number of visits to the destination by any vehicle.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: int
+   
+
+   .. attribute:: first_visit_ut
+
+      The universal time of the first visit to the destination, in seconds. Not a number
+      if no vehicle has visited it.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: float
+   
+
+   .. attribute:: last_visit_ut
+
+      The universal time of the latest visit to the destination, in seconds. Not a number
+      if no vehicle has visited it.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: float
+   
+
+   .. attribute:: first_vehicle
+
+      The name of the vehicle that made the first visit, or ``None`` if no vehicle has
+      visited the destination. See :attr:`Vehicle.name`.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: str or None
+   
+
+   .. attribute:: first_crew
+
+      The names of the kittens aboard the vehicle on the first visit.
+
+      :Attribute: Read-only, cannot be set
+      :rtype: list(str)
+   
+
+
+
+.. class:: DestinationShape
+
+   The kind of place a destination is. See :attr:`Destination.shape`.
+
+
+   .. data:: body
+
+      A whole body.
+
+
+   .. data:: circle
+
+      A circle on the surface of a body, such as a launch site.
+
+
+   .. data:: outline
+
+      An area on the surface of a body with a drawn outline.
+
+
+   .. data:: biome
+
+      A biome of a body.
+
+
+   .. data:: orbit
+
+      A range of altitudes around a body.
 
 
 

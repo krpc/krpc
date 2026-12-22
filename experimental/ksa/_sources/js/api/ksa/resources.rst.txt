@@ -95,8 +95,8 @@ Resources
       .. note::
 
          Propellant flows from tanks transferring out to tanks of the same vehicle transferring
-         in, and the transfer draws battery power. Setting a transfer throws an exception if
-         the running version of KSA does not support it.
+         in, and the transfer draws battery power. Setting a direction starts the vehicle's
+         transfer, as the part window's buttons do. See :meth:`KSA.Vehicle.getResourceTransfer`.
 
 
 
@@ -118,6 +118,313 @@ Resources
    .. attribute:: out
 
       Out of the tank, to tanks transferring in.
+
+
+
+.. class:: ResourceTransfer
+
+   The transfer of propellant between a vehicle's tanks, or of charge between its batteries,
+   as the game's Resources window sets it up. Obtained from
+   :meth:`KSA.Vehicle.getResourceTransfer`.
+
+   .. note::
+
+      A vehicle has one transfer. It runs from the tanks or batteries on its from side to those
+      on its to side, until the from side is empty or the to side full. Pumping propellant
+      draws power. The game does not save the transfer.
+
+   .. method:: getKind()
+               setKind(value)
+
+      Whether the transfer moves propellant or charge.
+
+      :Property: Can be read or written
+      :rtype: :class:`KSA.TransferKind`
+   
+
+      .. note::
+
+         Changing it stops the transfer. Adding a tank or a battery sets it.
+
+   .. method:: getFromTanks()
+
+      The tanks the transfer draws from.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``Array`` of :class:`KSA.Tank`
+   
+
+   .. method:: getToTanks()
+
+      The tanks the transfer fills.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``Array`` of :class:`KSA.Tank`
+   
+
+   .. method:: getFromBatteries()
+
+      The batteries the transfer draws from.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``Array`` of :class:`KSA.Battery`
+   
+
+   .. method:: getToBatteries()
+
+      The batteries the transfer charges.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``Array`` of :class:`KSA.Battery`
+   
+
+   .. method:: addTank(tank, side)
+
+      Put a tank on a side of the transfer, and set :meth:`KSA.ResourceTransfer.getKind` to tanks.
+
+      :param tank: A tank of the vehicle.
+      :type tank: :class:`KSA.Tank`
+      :param side: The side.
+      :type side: :class:`KSA.TransferSide`
+   
+
+      .. note::
+
+         Throws an exception if the tank is not in the vehicle.
+
+   .. method:: removeTank(tank)
+
+      Take a tank off the transfer.
+
+      :param tank: The tank.
+      :type tank: :class:`KSA.Tank`
+   
+
+   .. method:: addBattery(battery, side)
+
+      Put a battery on a side of the transfer, and set :meth:`KSA.ResourceTransfer.getKind` to batteries.
+
+      :param battery: A battery of the vehicle.
+      :type battery: :class:`KSA.Battery`
+      :param side: The side.
+      :type side: :class:`KSA.TransferSide`
+   
+
+      .. note::
+
+         Throws an exception if the battery is not in the vehicle.
+
+   .. method:: removeBattery(battery)
+
+      Take a battery off the transfer.
+
+      :param battery: The battery.
+      :type battery: :class:`KSA.Battery`
+   
+
+   .. method:: clear()
+
+      Take every tank and battery off the transfer, and stop it.
+
+   
+
+   .. method:: getResources()
+
+      The names of the substances the vehicle's tanks hold, which
+      :meth:`KSA.ResourceTransfer.getResource` can be set to.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``Array`` of ``string``
+   
+
+   .. method:: getMixtures()
+
+      The names of the mixtures the vehicle's tanks are set up for, which
+      :meth:`KSA.ResourceTransfer.getMixture` can be set to.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``Array`` of ``string``
+   
+
+   .. method:: getResource()
+               setResource(value)
+
+      The name of the one substance the transfer moves, or ``null`` if it moves every
+      substance or a mixture.
+
+      :Property: Can be read or written
+      :rtype: ``string`` or ``null``
+   
+
+      .. note::
+
+         Setting it clears :meth:`KSA.ResourceTransfer.getMixture`. Throws an exception if no tank of the vehicle
+         holds the substance. See :meth:`KSA.ResourceTransfer.getResources`.
+
+   .. method:: getMixture()
+               setMixture(value)
+
+      The name of the mixture the transfer moves, at its mix ratio, or ``null`` if it
+      moves no mixture.
+
+      :Property: Can be read or written
+      :rtype: ``string`` or ``null``
+   
+
+      .. note::
+
+         Setting it clears :meth:`KSA.ResourceTransfer.getResource`. Throws an exception if no tank of the vehicle
+         is set up for the mixture. See :meth:`KSA.ResourceTransfer.getMixtures`.
+
+   .. method:: getAmountLimit()
+               setAmountLimit(value)
+
+      The amount after which the transfer stops, in kilograms of propellant or joules of
+      charge. Infinite for no limit.
+
+      :Property: Can be read or written
+      :rtype: ``number``
+   
+
+      .. note::
+
+         Throws an exception if the amount is not a positive number.
+
+   .. method:: getMoved()
+
+      The amount the transfer has moved since it started, in kilograms of propellant or
+      joules of charge.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``number``
+   
+
+   .. method:: getRunning()
+
+      Whether the transfer is running.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``boolean``
+   
+
+      .. note::
+
+         A running transfer waits while it has no power or the propellant use of its tanks
+         is off. See :meth:`KSA.ResourceTransfer.getBlock`.
+
+   .. method:: getBlock()
+
+      Why the transfer waits or last stopped, or :attr:`KSA.TransferBlock.none` if it is
+      moving or has never run.
+
+      :Property: Read-only, cannot be set
+      :rtype: :class:`KSA.TransferBlock`
+   
+
+   .. method:: start()
+
+      Start the transfer.
+
+   
+
+      .. note::
+
+         Throws an exception if the transfer cannot start, with the reason the Resources
+         window gives.
+
+   .. method:: stop()
+
+      Stop the transfer.
+
+   
+
+
+
+.. class:: TransferKind
+
+   What a resource transfer moves. See :meth:`KSA.ResourceTransfer.getKind`.
+
+
+   .. attribute:: tanks
+
+      Propellant between tanks.
+
+
+   .. attribute:: batteries
+
+      Charge between batteries.
+
+
+
+.. class:: TransferSide
+
+   The side of a resource transfer a tank or battery is on.
+
+
+   .. attribute:: from
+
+      The transfer draws from it.
+
+
+   .. attribute:: to
+
+      The transfer fills it.
+
+
+
+.. class:: TransferBlock
+
+   Why a resource transfer is not moving. See :meth:`KSA.ResourceTransfer.getBlock`.
+
+
+   .. attribute:: none
+
+      Nothing blocks the transfer.
+
+
+   .. attribute:: noFrom
+
+      No tank or battery is on the from side.
+
+
+   .. attribute:: noTo
+
+      No tank or battery is on the to side.
+
+
+   .. attribute:: nothingMatches
+
+      The from side holds nothing the to side can take.
+
+
+   .. attribute:: fromEmpty
+
+      The from side is empty.
+
+
+   .. attribute:: toFull
+
+      The to side is full.
+
+
+   .. attribute:: noPower
+
+      The pumps have no power.
+
+
+   .. attribute:: fromUseDisabled
+
+      Propellant use is off for the tanks on the from side.
+
+
+   .. attribute:: amountReached
+
+      The transfer moved its amount limit.
+
+
+   .. attribute:: notWired
+
+      The batteries are not on the same electrical circuit.
 
 
 

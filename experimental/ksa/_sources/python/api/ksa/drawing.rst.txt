@@ -26,7 +26,7 @@ Drawing
       :rtype: :class:`Line`
    
 
-   .. staticmethod:: add_direction(direction, reference_frame, [length = 1e+01], [visible = True])
+   .. staticmethod:: add_direction(direction, reference_frame, [length = 10.0], [visible = True])
 
       Draw a line from the origin of a reference frame in a direction.
 
@@ -118,9 +118,55 @@ Drawing
 
 
 
+.. class:: Drawable
+
+   The base class of arcs, boxes, circles, lines, polylines, spheres and text.
+
+   | Derived classes: :class:`Arc`, :class:`Box`, :class:`Circle`, :class:`Line`, :class:`Polyline`, :class:`Sphere`, :class:`Text`
+
+   .. attribute:: reference_frame
+
+      The reference frame for the positions and directions of the object.
+
+      :Attribute: Can be read or written
+      :rtype: :class:`ReferenceFrame`
+   
+
+   .. attribute:: visible
+
+      Whether the object is visible.
+
+      :Attribute: Can be read or written
+      :rtype: bool
+   
+
+   .. attribute:: color
+
+      The color of the object, as an RGB triple with components from 0 to 1.
+
+      :Attribute: Can be read or written
+      :rtype: :class:`StdLib.ColorRGB`
+   
+
+   .. method:: remove()
+
+      Remove the object.
+
+   
+
+
+
 .. class:: Line
 
    A line. Created using :meth:`Drawing.add_line` or :meth:`Drawing.add_direction`.
+
+   | Base class: :class:`Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Drawable`: :attr:`~Drawable.reference_frame`, :attr:`~Drawable.visible`, :attr:`~Drawable.color`, :meth:`~Drawable.remove`
 
    .. attribute:: start
 
@@ -138,41 +184,19 @@ Drawing
       :rtype: tuple(float, float, float)
    
 
-   .. attribute:: reference_frame
-
-      The reference frame for the positions and directions of the object.
-
-      :Attribute: Can be read or written
-      :rtype: :class:`ReferenceFrame`
-   
-
-   .. attribute:: visible
-
-      Whether the object is visible.
-
-      :Attribute: Can be read or written
-      :rtype: bool
-   
-
-   .. attribute:: color
-
-      The color of the object, as an RGB triple with components from 0 to 1.
-
-      :Attribute: Can be read or written
-      :rtype: :class:`StdLib.ColorRGB`
-   
-
-   .. method:: remove()
-
-      Remove the object.
-
-   
-
 
 
 .. class:: Polyline
 
    A line through a list of points. Created using :meth:`Drawing.add_polyline`.
+
+   | Base class: :class:`Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Drawable`: :attr:`~Drawable.reference_frame`, :attr:`~Drawable.visible`, :attr:`~Drawable.color`, :meth:`~Drawable.remove`
 
    .. attribute:: vertices
 
@@ -190,41 +214,19 @@ Drawing
       :rtype: bool
    
 
-   .. attribute:: reference_frame
-
-      The reference frame for the positions and directions of the object.
-
-      :Attribute: Can be read or written
-      :rtype: :class:`ReferenceFrame`
-   
-
-   .. attribute:: visible
-
-      Whether the object is visible.
-
-      :Attribute: Can be read or written
-      :rtype: bool
-   
-
-   .. attribute:: color
-
-      The color of the object, as an RGB triple with components from 0 to 1.
-
-      :Attribute: Can be read or written
-      :rtype: :class:`StdLib.ColorRGB`
-   
-
-   .. method:: remove()
-
-      Remove the object.
-
-   
-
 
 
 .. class:: Circle
 
    A circle. Created using :meth:`Drawing.add_circle`.
+
+   | Base class: :class:`Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Drawable`: :attr:`~Drawable.reference_frame`, :attr:`~Drawable.visible`, :attr:`~Drawable.color`, :meth:`~Drawable.remove`
 
    .. attribute:: center
 
@@ -250,41 +252,19 @@ Drawing
       :rtype: float
    
 
-   .. attribute:: reference_frame
-
-      The reference frame for the positions and directions of the object.
-
-      :Attribute: Can be read or written
-      :rtype: :class:`ReferenceFrame`
-   
-
-   .. attribute:: visible
-
-      Whether the object is visible.
-
-      :Attribute: Can be read or written
-      :rtype: bool
-   
-
-   .. attribute:: color
-
-      The color of the object, as an RGB triple with components from 0 to 1.
-
-      :Attribute: Can be read or written
-      :rtype: :class:`StdLib.ColorRGB`
-   
-
-   .. method:: remove()
-
-      Remove the object.
-
-   
-
 
 
 .. class:: Arc
 
    An arc of a circle. Created using :meth:`Drawing.add_arc`.
+
+   | Base class: :class:`Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Drawable`: :attr:`~Drawable.reference_frame`, :attr:`~Drawable.visible`, :attr:`~Drawable.color`, :meth:`~Drawable.remove`
 
    .. attribute:: center
 
@@ -330,41 +310,19 @@ Drawing
       :rtype: float
    
 
-   .. attribute:: reference_frame
-
-      The reference frame for the positions and directions of the object.
-
-      :Attribute: Can be read or written
-      :rtype: :class:`ReferenceFrame`
-   
-
-   .. attribute:: visible
-
-      Whether the object is visible.
-
-      :Attribute: Can be read or written
-      :rtype: bool
-   
-
-   .. attribute:: color
-
-      The color of the object, as an RGB triple with components from 0 to 1.
-
-      :Attribute: Can be read or written
-      :rtype: :class:`StdLib.ColorRGB`
-   
-
-   .. method:: remove()
-
-      Remove the object.
-
-   
-
 
 
 .. class:: Box
 
    The edges of a box. Created using :meth:`Drawing.add_box`.
+
+   | Base class: :class:`Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Drawable`: :attr:`~Drawable.reference_frame`, :attr:`~Drawable.visible`, :attr:`~Drawable.color`, :meth:`~Drawable.remove`
 
    .. attribute:: center
 
@@ -390,41 +348,19 @@ Drawing
       :rtype: tuple(float, float, float, float)
    
 
-   .. attribute:: reference_frame
-
-      The reference frame for the positions and directions of the object.
-
-      :Attribute: Can be read or written
-      :rtype: :class:`ReferenceFrame`
-   
-
-   .. attribute:: visible
-
-      Whether the object is visible.
-
-      :Attribute: Can be read or written
-      :rtype: bool
-   
-
-   .. attribute:: color
-
-      The color of the object, as an RGB triple with components from 0 to 1.
-
-      :Attribute: Can be read or written
-      :rtype: :class:`StdLib.ColorRGB`
-   
-
-   .. method:: remove()
-
-      Remove the object.
-
-   
-
 
 
 .. class:: Sphere
 
    A solid sphere. Created using :meth:`Drawing.add_sphere`.
+
+   | Base class: :class:`Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Drawable`: :attr:`~Drawable.reference_frame`, :attr:`~Drawable.visible`, :attr:`~Drawable.color`, :meth:`~Drawable.remove`
 
    .. attribute:: center
 
@@ -442,36 +378,6 @@ Drawing
       :rtype: float
    
 
-   .. attribute:: reference_frame
-
-      The reference frame for the positions and directions of the object.
-
-      :Attribute: Can be read or written
-      :rtype: :class:`ReferenceFrame`
-   
-
-   .. attribute:: visible
-
-      Whether the object is visible.
-
-      :Attribute: Can be read or written
-      :rtype: bool
-   
-
-   .. attribute:: color
-
-      The color of the object, as an RGB triple with components from 0 to 1.
-
-      :Attribute: Can be read or written
-      :rtype: :class:`StdLib.ColorRGB`
-   
-
-   .. method:: remove()
-
-      Remove the object.
-
-   
-
 
 
 .. class:: Text
@@ -481,6 +387,14 @@ Drawing
    .. note::
 
       The text is hidden with the game's UI.
+
+   | Base class: :class:`Drawable`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`Drawable`: :attr:`~Drawable.reference_frame`, :attr:`~Drawable.visible`, :attr:`~Drawable.color`, :meth:`~Drawable.remove`
 
    .. attribute:: content
 
@@ -504,32 +418,3 @@ Drawing
 
       :Attribute: Can be read or written
       :rtype: float
-   
-
-   .. attribute:: reference_frame
-
-      The reference frame for the positions and directions of the object.
-
-      :Attribute: Can be read or written
-      :rtype: :class:`ReferenceFrame`
-   
-
-   .. attribute:: visible
-
-      Whether the object is visible.
-
-      :Attribute: Can be read or written
-      :rtype: bool
-   
-
-   .. attribute:: color
-
-      The color of the object, as an RGB triple with components from 0 to 1.
-
-      :Attribute: Can be read or written
-      :rtype: :class:`StdLib.ColorRGB`
-   
-
-   .. method:: remove()
-
-      Remove the object.

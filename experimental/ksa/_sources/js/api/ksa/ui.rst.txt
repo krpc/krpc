@@ -37,6 +37,177 @@ UI
 
 
 
+.. class:: Widget
+
+   The base class of windows and the widgets in them.
+
+   | Derived classes: :class:`KSA.Button`, :class:`KSA.Container`, :class:`KSA.InputWidget`, :class:`KSA.Label`, :class:`KSA.Separator`
+
+   .. method:: getVisible()
+               setVisible(value)
+
+      Whether the widget is visible.
+
+      :Property: Can be read or written
+      :rtype: ``boolean``
+   
+
+   .. method:: getEnabled()
+               setEnabled(value)
+
+      Whether the widget responds to input. A disabled widget is drawn dimmed.
+
+      :Property: Can be read or written
+      :rtype: ``boolean``
+   
+
+   .. method:: remove()
+
+      Remove the widget.
+
+   
+
+
+
+.. class:: Container
+
+   The base class of windows and rows, which hold other widgets.
+
+   | Base class: :class:`KSA.Widget`
+   | Derived classes: :class:`KSA.Row`, :class:`KSA.Window`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`KSA.Widget`: :meth:`getVisible <KSA.Widget.getVisible>`, :meth:`setVisible <KSA.Widget.setVisible>`, :meth:`getEnabled <KSA.Widget.getEnabled>`, :meth:`setEnabled <KSA.Widget.setEnabled>`, :meth:`remove <KSA.Widget.remove>`
+
+   .. method:: addLabel(content[, visible])
+
+      Add a label.
+
+      :param content: The text of the label.
+      :type content: ``string``
+      :param visible: Whether the label is visible. Defaults to ``true``.
+      :type visible: ``boolean``
+      :rtype: :class:`KSA.Label`
+   
+
+   .. method:: addButton(content[, visible])
+
+      Add a button.
+
+      :param content: The text on the button.
+      :type content: ``string``
+      :param visible: Whether the button is visible. Defaults to ``true``.
+      :type visible: ``boolean``
+      :rtype: :class:`KSA.Button`
+   
+
+   .. method:: addInputField([label[, visible]])
+
+      Add a text input field, empty.
+
+      :param label: The text shown next to the field. Defaults to ``""``.
+      :type label: ``string``
+      :param visible: Whether the field is visible. Defaults to ``true``.
+      :type visible: ``boolean``
+      :rtype: :class:`KSA.InputField`
+   
+
+   .. method:: addSlider([label[, minimum[, maximum[, visible]]]])
+
+      Add a slider, at its minimum value.
+
+      :param label: The text shown next to the slider. Defaults to ``""``.
+      :type label: ``string``
+      :param minimum: The minimum value. Defaults to ``0.0``.
+      :type minimum: ``number``
+      :param maximum: The maximum value. Defaults to ``1.0``.
+      :type maximum: ``number``
+      :param visible: Whether the slider is visible. Defaults to ``true``.
+      :type visible: ``boolean``
+      :rtype: :class:`KSA.Slider`
+   
+
+      .. note::
+
+         Throws an exception if the minimum is not less than the maximum.
+
+   .. method:: addToggle(content[, visible])
+
+      Add a toggle, unchecked.
+
+      :param content: The text shown next to the toggle.
+      :type content: ``string``
+      :param visible: Whether the toggle is visible. Defaults to ``true``.
+      :type visible: ``boolean``
+      :rtype: :class:`KSA.Toggle`
+   
+
+   .. method:: addDropdown(options[, label[, visible]])
+
+      Add a dropdown, with no option selected.
+
+      :param options: The options to choose from.
+      :type options: ``Array`` of ``string``
+      :param label: The text shown next to the dropdown. Defaults to ``""``.
+      :type label: ``string``
+      :param visible: Whether the dropdown is visible. Defaults to ``true``.
+      :type visible: ``boolean``
+      :rtype: :class:`KSA.Dropdown`
+   
+
+   .. method:: addSeparator([visible])
+
+      Add a horizontal line.
+
+      :param visible: Whether the line is visible. Defaults to ``true``.
+      :type visible: ``boolean``
+      :rtype: :class:`KSA.Separator`
+   
+
+   .. method:: addRow([visible])
+
+      Add a row, which lays out its widgets from left to right.
+
+      :param visible: Whether the row is visible. Defaults to ``true``.
+      :type visible: ``boolean``
+      :rtype: :class:`KSA.Row`
+   
+
+
+
+.. class:: InputWidget
+
+   The base class of dropdowns, input fields, sliders and toggles, which hold a value the
+   player can change.
+
+   | Base class: :class:`KSA.Widget`
+   | Derived classes: :class:`KSA.Dropdown`, :class:`KSA.InputField`, :class:`KSA.Slider`, :class:`KSA.Toggle`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`KSA.Widget`: :meth:`getVisible <KSA.Widget.getVisible>`, :meth:`setVisible <KSA.Widget.setVisible>`, :meth:`getEnabled <KSA.Widget.getEnabled>`, :meth:`setEnabled <KSA.Widget.setEnabled>`, :meth:`remove <KSA.Widget.remove>`
+
+   .. method:: getChanged()
+               setChanged(value)
+
+      Whether the player has changed the widget's value.
+
+      :Property: Can be read or written
+      :rtype: ``boolean``
+   
+
+      .. note::
+
+         A change sets this to ``true``, and it stays ``true`` until set to
+         ``false``. Setting the value from a client leaves it unchanged.
+
+
+
 .. class:: Window
 
    A window, holding widgets one per line. Created using :meth:`KSA.UI.addWindow`.
@@ -45,6 +216,15 @@ UI
 
       The window fits its widgets until its size is set. Closing the window makes it
       invisible. The window is hidden with the game's UI.
+
+   | Base class: :class:`KSA.Container`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`KSA.Container`: :meth:`addLabel <KSA.Container.addLabel>`, :meth:`addButton <KSA.Container.addButton>`, :meth:`addInputField <KSA.Container.addInputField>`, :meth:`addSlider <KSA.Container.addSlider>`, :meth:`addToggle <KSA.Container.addToggle>`, :meth:`addDropdown <KSA.Container.addDropdown>`, :meth:`addSeparator <KSA.Container.addSeparator>`, :meth:`addRow <KSA.Container.addRow>`
+      * From :class:`KSA.Widget`: :meth:`getVisible <KSA.Widget.getVisible>`, :meth:`setVisible <KSA.Widget.setVisible>`, :meth:`getEnabled <KSA.Widget.getEnabled>`, :meth:`setEnabled <KSA.Widget.setEnabled>`, :meth:`remove <KSA.Widget.remove>`
 
    .. method:: getTitle()
                setTitle(value)
@@ -78,253 +258,34 @@ UI
 
          Throws an exception if the width or height is not positive.
 
-   .. method:: getVisible()
-               setVisible(value)
-
-      Whether the widget is visible.
-
-      :Property: Can be read or written
-      :rtype: ``boolean``
-   
-
-   .. method:: getEnabled()
-               setEnabled(value)
-
-      Whether the widget responds to input. A disabled widget is drawn dimmed.
-
-      :Property: Can be read or written
-      :rtype: ``boolean``
-   
-
-   .. method:: addLabel(content[, visible])
-
-      Add a label.
-
-      :param content: The text of the label.
-      :type content: ``string``
-      :param visible: Whether the label is visible. Defaults to ``true``.
-      :type visible: ``boolean``
-      :rtype: :class:`KSA.Label`
-   
-
-   .. method:: addButton(content[, visible])
-
-      Add a button.
-
-      :param content: The text on the button.
-      :type content: ``string``
-      :param visible: Whether the button is visible. Defaults to ``true``.
-      :type visible: ``boolean``
-      :rtype: :class:`KSA.Button`
-   
-
-   .. method:: addInputField([label[, visible]])
-
-      Add a text input field, empty.
-
-      :param label: The text shown next to the field. Defaults to ``""``.
-      :type label: ``string``
-      :param visible: Whether the field is visible. Defaults to ``true``.
-      :type visible: ``boolean``
-      :rtype: :class:`KSA.InputField`
-   
-
-   .. method:: addSlider([label[, minimum[, maximum[, visible]]]])
-
-      Add a slider, at its minimum value.
-
-      :param label: The text shown next to the slider. Defaults to ``""``.
-      :type label: ``string``
-      :param minimum: The minimum value. Defaults to ``0.0``.
-      :type minimum: ``number``
-      :param maximum: The maximum value. Defaults to ``1.0``.
-      :type maximum: ``number``
-      :param visible: Whether the slider is visible. Defaults to ``true``.
-      :type visible: ``boolean``
-      :rtype: :class:`KSA.Slider`
-   
-
-      .. note::
-
-         Throws an exception if the minimum is not less than the maximum.
-
-   .. method:: addToggle(content[, visible])
-
-      Add a toggle, unchecked.
-
-      :param content: The text shown next to the toggle.
-      :type content: ``string``
-      :param visible: Whether the toggle is visible. Defaults to ``true``.
-      :type visible: ``boolean``
-      :rtype: :class:`KSA.Toggle`
-   
-
-   .. method:: addDropdown(options[, label[, visible]])
-
-      Add a dropdown, with no option selected.
-
-      :param options: The options to choose from.
-      :type options: ``Array`` of ``string``
-      :param label: The text shown next to the dropdown. Defaults to ``""``.
-      :type label: ``string``
-      :param visible: Whether the dropdown is visible. Defaults to ``true``.
-      :type visible: ``boolean``
-      :rtype: :class:`KSA.Dropdown`
-   
-
-   .. method:: addSeparator([visible])
-
-      Add a horizontal line.
-
-      :param visible: Whether the line is visible. Defaults to ``true``.
-      :type visible: ``boolean``
-      :rtype: :class:`KSA.Separator`
-   
-
-   .. method:: addRow([visible])
-
-      Add a row, which lays out its widgets from left to right.
-
-      :param visible: Whether the row is visible. Defaults to ``true``.
-      :type visible: ``boolean``
-      :rtype: :class:`KSA.Row`
-   
-
-   .. method:: remove()
-
-      Remove the widget.
-
-   
-
 
 
 .. class:: Row
 
    A row of widgets, laid out from left to right. Added to a window or a row.
 
-   .. method:: getVisible()
-               setVisible(value)
+   | Base class: :class:`KSA.Container`
 
-      Whether the widget is visible.
+   .. container:: inherited-members
 
-      :Property: Can be read or written
-      :rtype: ``boolean``
-   
+      .. rubric:: Inherited Members
 
-   .. method:: getEnabled()
-               setEnabled(value)
-
-      Whether the widget responds to input. A disabled widget is drawn dimmed.
-
-      :Property: Can be read or written
-      :rtype: ``boolean``
-   
-
-   .. method:: addLabel(content[, visible])
-
-      Add a label.
-
-      :param content: The text of the label.
-      :type content: ``string``
-      :param visible: Whether the label is visible. Defaults to ``true``.
-      :type visible: ``boolean``
-      :rtype: :class:`KSA.Label`
-   
-
-   .. method:: addButton(content[, visible])
-
-      Add a button.
-
-      :param content: The text on the button.
-      :type content: ``string``
-      :param visible: Whether the button is visible. Defaults to ``true``.
-      :type visible: ``boolean``
-      :rtype: :class:`KSA.Button`
-   
-
-   .. method:: addInputField([label[, visible]])
-
-      Add a text input field, empty.
-
-      :param label: The text shown next to the field. Defaults to ``""``.
-      :type label: ``string``
-      :param visible: Whether the field is visible. Defaults to ``true``.
-      :type visible: ``boolean``
-      :rtype: :class:`KSA.InputField`
-   
-
-   .. method:: addSlider([label[, minimum[, maximum[, visible]]]])
-
-      Add a slider, at its minimum value.
-
-      :param label: The text shown next to the slider. Defaults to ``""``.
-      :type label: ``string``
-      :param minimum: The minimum value. Defaults to ``0.0``.
-      :type minimum: ``number``
-      :param maximum: The maximum value. Defaults to ``1.0``.
-      :type maximum: ``number``
-      :param visible: Whether the slider is visible. Defaults to ``true``.
-      :type visible: ``boolean``
-      :rtype: :class:`KSA.Slider`
-   
-
-      .. note::
-
-         Throws an exception if the minimum is not less than the maximum.
-
-   .. method:: addToggle(content[, visible])
-
-      Add a toggle, unchecked.
-
-      :param content: The text shown next to the toggle.
-      :type content: ``string``
-      :param visible: Whether the toggle is visible. Defaults to ``true``.
-      :type visible: ``boolean``
-      :rtype: :class:`KSA.Toggle`
-   
-
-   .. method:: addDropdown(options[, label[, visible]])
-
-      Add a dropdown, with no option selected.
-
-      :param options: The options to choose from.
-      :type options: ``Array`` of ``string``
-      :param label: The text shown next to the dropdown. Defaults to ``""``.
-      :type label: ``string``
-      :param visible: Whether the dropdown is visible. Defaults to ``true``.
-      :type visible: ``boolean``
-      :rtype: :class:`KSA.Dropdown`
-   
-
-   .. method:: addSeparator([visible])
-
-      Add a horizontal line.
-
-      :param visible: Whether the line is visible. Defaults to ``true``.
-      :type visible: ``boolean``
-      :rtype: :class:`KSA.Separator`
-   
-
-   .. method:: addRow([visible])
-
-      Add a row, which lays out its widgets from left to right.
-
-      :param visible: Whether the row is visible. Defaults to ``true``.
-      :type visible: ``boolean``
-      :rtype: :class:`KSA.Row`
-   
-
-   .. method:: remove()
-
-      Remove the widget.
-
-   
+      * From :class:`KSA.Container`: :meth:`addLabel <KSA.Container.addLabel>`, :meth:`addButton <KSA.Container.addButton>`, :meth:`addInputField <KSA.Container.addInputField>`, :meth:`addSlider <KSA.Container.addSlider>`, :meth:`addToggle <KSA.Container.addToggle>`, :meth:`addDropdown <KSA.Container.addDropdown>`, :meth:`addSeparator <KSA.Container.addSeparator>`, :meth:`addRow <KSA.Container.addRow>`
+      * From :class:`KSA.Widget`: :meth:`getVisible <KSA.Widget.getVisible>`, :meth:`setVisible <KSA.Widget.setVisible>`, :meth:`getEnabled <KSA.Widget.getEnabled>`, :meth:`setEnabled <KSA.Widget.setEnabled>`, :meth:`remove <KSA.Widget.remove>`
 
 
 
 .. class:: Label
 
    A line of text. Added to a window or a row.
+
+   | Base class: :class:`KSA.Widget`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`KSA.Widget`: :meth:`getVisible <KSA.Widget.getVisible>`, :meth:`setVisible <KSA.Widget.setVisible>`, :meth:`getEnabled <KSA.Widget.getEnabled>`, :meth:`setEnabled <KSA.Widget.setEnabled>`, :meth:`remove <KSA.Widget.remove>`
 
    .. method:: getContent()
                setContent(value)
@@ -335,35 +296,19 @@ UI
       :rtype: ``string``
    
 
-   .. method:: getVisible()
-               setVisible(value)
-
-      Whether the widget is visible.
-
-      :Property: Can be read or written
-      :rtype: ``boolean``
-   
-
-   .. method:: getEnabled()
-               setEnabled(value)
-
-      Whether the widget responds to input. A disabled widget is drawn dimmed.
-
-      :Property: Can be read or written
-      :rtype: ``boolean``
-   
-
-   .. method:: remove()
-
-      Remove the widget.
-
-   
-
 
 
 .. class:: Button
 
    A button. Added to a window or a row.
+
+   | Base class: :class:`KSA.Widget`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`KSA.Widget`: :meth:`getVisible <KSA.Widget.getVisible>`, :meth:`setVisible <KSA.Widget.setVisible>`, :meth:`getEnabled <KSA.Widget.getEnabled>`, :meth:`setEnabled <KSA.Widget.setEnabled>`, :meth:`remove <KSA.Widget.remove>`
 
    .. method:: getContent()
                setContent(value)
@@ -388,30 +333,6 @@ UI
          A click sets this to ``true``, and it stays ``true`` until set to
          ``false``.
 
-   .. method:: getVisible()
-               setVisible(value)
-
-      Whether the widget is visible.
-
-      :Property: Can be read or written
-      :rtype: ``boolean``
-   
-
-   .. method:: getEnabled()
-               setEnabled(value)
-
-      Whether the widget responds to input. A disabled widget is drawn dimmed.
-
-      :Property: Can be read or written
-      :rtype: ``boolean``
-   
-
-   .. method:: remove()
-
-      Remove the widget.
-
-   
-
 
 
 .. class:: InputField
@@ -422,6 +343,15 @@ UI
 
       While the field is being edited, the game clears the rotation and translation inputs
       of the controlled vehicle each frame.
+
+   | Base class: :class:`KSA.InputWidget`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`KSA.InputWidget`: :meth:`getChanged <KSA.InputWidget.getChanged>`, :meth:`setChanged <KSA.InputWidget.setChanged>`
+      * From :class:`KSA.Widget`: :meth:`getVisible <KSA.Widget.getVisible>`, :meth:`setVisible <KSA.Widget.setVisible>`, :meth:`getEnabled <KSA.Widget.getEnabled>`, :meth:`setEnabled <KSA.Widget.setEnabled>`, :meth:`remove <KSA.Widget.remove>`
 
    .. method:: getLabel()
                setLabel(value)
@@ -441,49 +371,20 @@ UI
       :rtype: ``string``
    
 
-   .. method:: getChanged()
-               setChanged(value)
-
-      Whether the text has been edited.
-
-      :Property: Can be read or written
-      :rtype: ``boolean``
-   
-
-      .. note::
-
-         An edit sets this to ``true``, and it stays ``true`` until set to
-         ``false``. Setting :meth:`KSA.InputField.getValue` leaves it unchanged.
-
-   .. method:: getVisible()
-               setVisible(value)
-
-      Whether the widget is visible.
-
-      :Property: Can be read or written
-      :rtype: ``boolean``
-   
-
-   .. method:: getEnabled()
-               setEnabled(value)
-
-      Whether the widget responds to input. A disabled widget is drawn dimmed.
-
-      :Property: Can be read or written
-      :rtype: ``boolean``
-   
-
-   .. method:: remove()
-
-      Remove the widget.
-
-   
-
 
 
 .. class:: Slider
 
    A horizontal slider. Added to a window or a row.
+
+   | Base class: :class:`KSA.InputWidget`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`KSA.InputWidget`: :meth:`getChanged <KSA.InputWidget.getChanged>`, :meth:`setChanged <KSA.InputWidget.setChanged>`
+      * From :class:`KSA.Widget`: :meth:`getVisible <KSA.Widget.getVisible>`, :meth:`setVisible <KSA.Widget.setVisible>`, :meth:`getEnabled <KSA.Widget.getEnabled>`, :meth:`setEnabled <KSA.Widget.setEnabled>`, :meth:`remove <KSA.Widget.remove>`
 
    .. method:: getLabel()
                setLabel(value)
@@ -529,49 +430,20 @@ UI
 
          Throws an exception if set to a value not greater than the minimum.
 
-   .. method:: getChanged()
-               setChanged(value)
-
-      Whether the value has been changed by dragging the slider.
-
-      :Property: Can be read or written
-      :rtype: ``boolean``
-   
-
-      .. note::
-
-         A change sets this to ``true``, and it stays ``true`` until set to
-         ``false``. Setting :meth:`KSA.Slider.getValue` leaves it unchanged.
-
-   .. method:: getVisible()
-               setVisible(value)
-
-      Whether the widget is visible.
-
-      :Property: Can be read or written
-      :rtype: ``boolean``
-   
-
-   .. method:: getEnabled()
-               setEnabled(value)
-
-      Whether the widget responds to input. A disabled widget is drawn dimmed.
-
-      :Property: Can be read or written
-      :rtype: ``boolean``
-   
-
-   .. method:: remove()
-
-      Remove the widget.
-
-   
-
 
 
 .. class:: Toggle
 
    A check box with a label. Added to a window or a row.
+
+   | Base class: :class:`KSA.InputWidget`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`KSA.InputWidget`: :meth:`getChanged <KSA.InputWidget.getChanged>`, :meth:`setChanged <KSA.InputWidget.setChanged>`
+      * From :class:`KSA.Widget`: :meth:`getVisible <KSA.Widget.getVisible>`, :meth:`setVisible <KSA.Widget.setVisible>`, :meth:`getEnabled <KSA.Widget.getEnabled>`, :meth:`setEnabled <KSA.Widget.setEnabled>`, :meth:`remove <KSA.Widget.remove>`
 
    .. method:: getContent()
                setContent(value)
@@ -591,49 +463,20 @@ UI
       :rtype: ``boolean``
    
 
-   .. method:: getChanged()
-               setChanged(value)
-
-      Whether the toggle has been clicked.
-
-      :Property: Can be read or written
-      :rtype: ``boolean``
-   
-
-      .. note::
-
-         A click sets this to ``true``, and it stays ``true`` until set to
-         ``false``. Setting :meth:`KSA.Toggle.getChecked` leaves it unchanged.
-
-   .. method:: getVisible()
-               setVisible(value)
-
-      Whether the widget is visible.
-
-      :Property: Can be read or written
-      :rtype: ``boolean``
-   
-
-   .. method:: getEnabled()
-               setEnabled(value)
-
-      Whether the widget responds to input. A disabled widget is drawn dimmed.
-
-      :Property: Can be read or written
-      :rtype: ``boolean``
-   
-
-   .. method:: remove()
-
-      Remove the widget.
-
-   
-
 
 
 .. class:: Dropdown
 
    A dropdown list of options. Added to a window or a row.
+
+   | Base class: :class:`KSA.InputWidget`
+
+   .. container:: inherited-members
+
+      .. rubric:: Inherited Members
+
+      * From :class:`KSA.InputWidget`: :meth:`getChanged <KSA.InputWidget.getChanged>`, :meth:`setChanged <KSA.InputWidget.setChanged>`
+      * From :class:`KSA.Widget`: :meth:`getVisible <KSA.Widget.getVisible>`, :meth:`setVisible <KSA.Widget.setVisible>`, :meth:`getEnabled <KSA.Widget.getEnabled>`, :meth:`setEnabled <KSA.Widget.setEnabled>`, :meth:`remove <KSA.Widget.remove>`
 
    .. method:: getLabel()
                setLabel(value)
@@ -671,68 +514,16 @@ UI
 
          Throws an exception if the index is out of range.
 
-   .. method:: getChanged()
-               setChanged(value)
-
-      Whether an option has been chosen from the list.
-
-      :Property: Can be read or written
-      :rtype: ``boolean``
-   
-
-      .. note::
-
-         A choice sets this to ``true``, and it stays ``true`` until set to
-         ``false``. Setting :meth:`KSA.Dropdown.getSelectedIndex` leaves it unchanged.
-
-   .. method:: getVisible()
-               setVisible(value)
-
-      Whether the widget is visible.
-
-      :Property: Can be read or written
-      :rtype: ``boolean``
-   
-
-   .. method:: getEnabled()
-               setEnabled(value)
-
-      Whether the widget responds to input. A disabled widget is drawn dimmed.
-
-      :Property: Can be read or written
-      :rtype: ``boolean``
-   
-
-   .. method:: remove()
-
-      Remove the widget.
-
-   
-
 
 
 .. class:: Separator
 
    A horizontal line between widgets. Added to a window or a row.
 
-   .. method:: getVisible()
-               setVisible(value)
+   | Base class: :class:`KSA.Widget`
 
-      Whether the widget is visible.
+   .. container:: inherited-members
 
-      :Property: Can be read or written
-      :rtype: ``boolean``
-   
+      .. rubric:: Inherited Members
 
-   .. method:: getEnabled()
-               setEnabled(value)
-
-      Whether the widget responds to input. A disabled widget is drawn dimmed.
-
-      :Property: Can be read or written
-      :rtype: ``boolean``
-   
-
-   .. method:: remove()
-
-      Remove the widget.
+      * From :class:`KSA.Widget`: :meth:`getVisible <KSA.Widget.getVisible>`, :meth:`setVisible <KSA.Widget.setVisible>`, :meth:`getEnabled <KSA.Widget.getEnabled>`, :meth:`setEnabled <KSA.Widget.setEnabled>`, :meth:`remove <KSA.Widget.remove>`

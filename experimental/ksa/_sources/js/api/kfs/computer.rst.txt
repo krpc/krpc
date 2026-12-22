@@ -38,6 +38,7 @@ Computer
       :type files: ``Map`` from ``string`` to ``string``
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 
@@ -49,6 +50,8 @@ Computer
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. method:: reset()
 
       Restart the loaded program, as the reset button does. Throws an exception if no
@@ -56,17 +59,23 @@ Computer
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. method:: stop()
 
       Stop the program, and give the vehicle back to the pilot. The program stays loaded.
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. method:: kill()
 
       Halt the program with the kill switch, and give the vehicle back to the pilot.
 
       :Game Scenes: Flight
+
+      :Multi-Tick: May take more than one game update to complete.
 
    .. method:: getState()
 
@@ -161,6 +170,8 @@ Computer
 
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. method:: getGlobals()
 
       The paths of the loaded program's global variables, one for each number in them,
@@ -179,6 +190,8 @@ Computer
       :rtype: ``number``
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
+
    .. method:: writeGlobals(values)
 
       Write the program's global variables. The program sees all of them from the same
@@ -188,6 +201,7 @@ Computer
       :type values: ``Map`` from ``string`` to ``number``
       :Game Scenes: Flight
 
+      :Multi-Tick: May take more than one game update to complete.
 
       .. note::
 

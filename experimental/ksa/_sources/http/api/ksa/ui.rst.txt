@@ -18,8 +18,9 @@ Adds windows of buttons, text fields and other widgets to the game's UI.
    the screen, see :http:post:`/ksa/show-message`.
 
 
-A ``UI`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+A ``UI`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:post:: /ksa/ui/add-window
@@ -47,6 +48,389 @@ an object takes it as ``(id)``.
 
 
 
+.. _http-KSA.Widget:
+
+.. rubric:: Widget
+
+The base class of windows and the widgets in them.
+
+| Derived classes: :ref:`Button <http-KSA.Button>`, :ref:`Container <http-KSA.Container>`, :ref:`InputWidget <http-KSA.InputWidget>`, :ref:`Label <http-KSA.Label>`, :ref:`Separator <http-KSA.Separator>`
+
+A ``Widget`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
+
+
+.. http:get:: /ksa/widget/(id)/visible
+
+   Whether the widget is visible.
+
+
+   :param id: The identifier of the :ref:`Widget <http-KSA.Widget>` object.
+
+   :resjson bool value:
+
+.. http:put:: /ksa/widget/(id)/visible
+
+   Whether the widget is visible.
+
+
+   :param id: The identifier of the :ref:`Widget <http-KSA.Widget>` object.
+
+   :reqjson bool value: The new value.
+
+
+
+
+.. http:get:: /ksa/widget/(id)/enabled
+
+   Whether the widget responds to input. A disabled widget is drawn dimmed.
+
+
+   :param id: The identifier of the :ref:`Widget <http-KSA.Widget>` object.
+
+   :resjson bool value:
+
+.. http:put:: /ksa/widget/(id)/enabled
+
+   Whether the widget responds to input. A disabled widget is drawn dimmed.
+
+
+   :param id: The identifier of the :ref:`Widget <http-KSA.Widget>` object.
+
+   :reqjson bool value: The new value.
+
+
+
+
+.. http:post:: /ksa/widget/(id)/remove
+
+   Remove the widget.
+
+
+   :param id: The identifier of the :ref:`Widget <http-KSA.Widget>` object.
+
+
+
+
+
+
+
+.. _http-KSA.Container:
+
+.. rubric:: Container
+
+The base class of windows and rows, which hold other widgets.
+
+| Base class: :ref:`Widget <http-KSA.Widget>`
+| Derived classes: :ref:`Row <http-KSA.Row>`, :ref:`Window <http-KSA.Window>`
+
+A ``Container`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
+
+
+.. http:get:: /ksa/container/(id)/visible
+
+   Whether the widget is visible.
+
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
+
+
+   :param id: The identifier of the :ref:`Container <http-KSA.Container>` object.
+
+   :resjson bool value:
+
+.. http:put:: /ksa/container/(id)/visible
+
+   Whether the widget is visible.
+
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
+
+
+   :param id: The identifier of the :ref:`Container <http-KSA.Container>` object.
+
+   :reqjson bool value: The new value.
+
+
+
+
+.. http:get:: /ksa/container/(id)/enabled
+
+   Whether the widget responds to input. A disabled widget is drawn dimmed.
+
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
+
+
+   :param id: The identifier of the :ref:`Container <http-KSA.Container>` object.
+
+   :resjson bool value:
+
+.. http:put:: /ksa/container/(id)/enabled
+
+   Whether the widget responds to input. A disabled widget is drawn dimmed.
+
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
+
+
+   :param id: The identifier of the :ref:`Container <http-KSA.Container>` object.
+
+   :reqjson bool value: The new value.
+
+
+
+
+.. http:post:: /ksa/container/(id)/add-label
+
+   Add a label.
+
+
+   :param id: The identifier of the :ref:`Container <http-KSA.Container>` object.
+
+   :reqjson string content: The text of the label.
+   :reqjson bool visible: Whether the label is visible. Optional, defaults to ``true``.
+   :resjson KSA.Label value:
+
+
+
+
+
+.. http:post:: /ksa/container/(id)/add-button
+
+   Add a button.
+
+
+   :param id: The identifier of the :ref:`Container <http-KSA.Container>` object.
+
+   :reqjson string content: The text on the button.
+   :reqjson bool visible: Whether the button is visible. Optional, defaults to ``true``.
+   :resjson KSA.Button value:
+
+
+
+
+
+.. http:post:: /ksa/container/(id)/add-input-field
+
+   Add a text input field, empty.
+
+
+   :param id: The identifier of the :ref:`Container <http-KSA.Container>` object.
+
+   :reqjson string label: The text shown next to the field. Optional, defaults to ``""``.
+   :reqjson bool visible: Whether the field is visible. Optional, defaults to ``true``.
+   :resjson KSA.InputField value:
+
+
+
+
+
+.. http:post:: /ksa/container/(id)/add-slider
+
+   Add a slider, at its minimum value.
+
+   .. note::
+
+      Throws an exception if the minimum is not less than the maximum.
+
+
+   :param id: The identifier of the :ref:`Container <http-KSA.Container>` object.
+
+   :reqjson string label: The text shown next to the slider. Optional, defaults to ``""``.
+   :reqjson float minimum: The minimum value. Optional, defaults to ``0.0``.
+   :reqjson float maximum: The maximum value. Optional, defaults to ``1.0``.
+   :reqjson bool visible: Whether the slider is visible. Optional, defaults to ``true``.
+   :resjson KSA.Slider value:
+
+
+
+
+
+.. http:post:: /ksa/container/(id)/add-toggle
+
+   Add a toggle, unchecked.
+
+
+   :param id: The identifier of the :ref:`Container <http-KSA.Container>` object.
+
+   :reqjson string content: The text shown next to the toggle.
+   :reqjson bool visible: Whether the toggle is visible. Optional, defaults to ``true``.
+   :resjson KSA.Toggle value:
+
+
+
+
+
+.. http:post:: /ksa/container/(id)/add-dropdown
+
+   Add a dropdown, with no option selected.
+
+
+   :param id: The identifier of the :ref:`Container <http-KSA.Container>` object.
+
+   :reqjson list<string> options: The options to choose from.
+   :reqjson string label: The text shown next to the dropdown. Optional, defaults to ``""``.
+   :reqjson bool visible: Whether the dropdown is visible. Optional, defaults to ``true``.
+   :resjson KSA.Dropdown value:
+
+
+
+
+
+.. http:post:: /ksa/container/(id)/add-separator
+
+   Add a horizontal line.
+
+
+   :param id: The identifier of the :ref:`Container <http-KSA.Container>` object.
+
+   :reqjson bool visible: Whether the line is visible. Optional, defaults to ``true``.
+   :resjson KSA.Separator value:
+
+
+
+
+
+.. http:post:: /ksa/container/(id)/add-row
+
+   Add a row, which lays out its widgets from left to right.
+
+
+   :param id: The identifier of the :ref:`Container <http-KSA.Container>` object.
+
+   :reqjson bool visible: Whether the row is visible. Optional, defaults to ``true``.
+   :resjson KSA.Row value:
+
+
+
+
+
+.. http:post:: /ksa/container/(id)/remove
+
+   Remove the widget.
+
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
+
+
+   :param id: The identifier of the :ref:`Container <http-KSA.Container>` object.
+
+
+
+
+
+
+
+.. _http-KSA.InputWidget:
+
+.. rubric:: InputWidget
+
+The base class of dropdowns, input fields, sliders and toggles, which hold a value the
+player can change.
+
+| Base class: :ref:`Widget <http-KSA.Widget>`
+| Derived classes: :ref:`Dropdown <http-KSA.Dropdown>`, :ref:`InputField <http-KSA.InputField>`, :ref:`Slider <http-KSA.Slider>`, :ref:`Toggle <http-KSA.Toggle>`
+
+A ``InputWidget`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
+
+
+.. http:get:: /ksa/input-widget/(id)/changed
+
+   Whether the player has changed the widget's value.
+
+   .. note::
+
+      A change sets this to ``true``, and it stays ``true`` until set to
+      ``false``. Setting the value from a client leaves it unchanged.
+
+
+   :param id: The identifier of the :ref:`InputWidget <http-KSA.InputWidget>` object.
+
+   :resjson bool value:
+
+.. http:put:: /ksa/input-widget/(id)/changed
+
+   Whether the player has changed the widget's value.
+
+   .. note::
+
+      A change sets this to ``true``, and it stays ``true`` until set to
+      ``false``. Setting the value from a client leaves it unchanged.
+
+
+   :param id: The identifier of the :ref:`InputWidget <http-KSA.InputWidget>` object.
+
+   :reqjson bool value: The new value.
+
+
+
+
+.. http:get:: /ksa/input-widget/(id)/visible
+
+   Whether the widget is visible.
+
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
+
+
+   :param id: The identifier of the :ref:`InputWidget <http-KSA.InputWidget>` object.
+
+   :resjson bool value:
+
+.. http:put:: /ksa/input-widget/(id)/visible
+
+   Whether the widget is visible.
+
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
+
+
+   :param id: The identifier of the :ref:`InputWidget <http-KSA.InputWidget>` object.
+
+   :reqjson bool value: The new value.
+
+
+
+
+.. http:get:: /ksa/input-widget/(id)/enabled
+
+   Whether the widget responds to input. A disabled widget is drawn dimmed.
+
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
+
+
+   :param id: The identifier of the :ref:`InputWidget <http-KSA.InputWidget>` object.
+
+   :resjson bool value:
+
+.. http:put:: /ksa/input-widget/(id)/enabled
+
+   Whether the widget responds to input. A disabled widget is drawn dimmed.
+
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
+
+
+   :param id: The identifier of the :ref:`InputWidget <http-KSA.InputWidget>` object.
+
+   :reqjson bool value: The new value.
+
+
+
+
+.. http:post:: /ksa/input-widget/(id)/remove
+
+   Remove the widget.
+
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
+
+
+   :param id: The identifier of the :ref:`InputWidget <http-KSA.InputWidget>` object.
+
+
+
+
+
+
+
 .. _http-KSA.Window:
 
 .. rubric:: Window
@@ -59,8 +443,11 @@ A window, holding widgets one per line. Created using :http:post:`/ksa/ui/add-wi
    invisible. The window is hidden with the game's UI.
 
 
-A ``Window`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+| Base class: :ref:`Container <http-KSA.Container>`
+
+A ``Window`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /ksa/window/(id)/title
@@ -140,6 +527,8 @@ an object takes it as ``(id)``.
 
    Whether the widget is visible.
 
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
+
 
    :param id: The identifier of the :ref:`Window <http-KSA.Window>` object.
 
@@ -148,6 +537,8 @@ an object takes it as ``(id)``.
 .. http:put:: /ksa/window/(id)/visible
 
    Whether the widget is visible.
+
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
 
 
    :param id: The identifier of the :ref:`Window <http-KSA.Window>` object.
@@ -161,6 +552,8 @@ an object takes it as ``(id)``.
 
    Whether the widget responds to input. A disabled widget is drawn dimmed.
 
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
+
 
    :param id: The identifier of the :ref:`Window <http-KSA.Window>` object.
 
@@ -169,6 +562,8 @@ an object takes it as ``(id)``.
 .. http:put:: /ksa/window/(id)/enabled
 
    Whether the widget responds to input. A disabled widget is drawn dimmed.
+
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
 
 
    :param id: The identifier of the :ref:`Window <http-KSA.Window>` object.
@@ -181,6 +576,8 @@ an object takes it as ``(id)``.
 .. http:post:: /ksa/window/(id)/add-label
 
    Add a label.
+
+   Inherited from :ref:`Container <http-KSA.Container>`.
 
 
    :param id: The identifier of the :ref:`Window <http-KSA.Window>` object.
@@ -197,6 +594,8 @@ an object takes it as ``(id)``.
 
    Add a button.
 
+   Inherited from :ref:`Container <http-KSA.Container>`.
+
 
    :param id: The identifier of the :ref:`Window <http-KSA.Window>` object.
 
@@ -212,6 +611,8 @@ an object takes it as ``(id)``.
 
    Add a text input field, empty.
 
+   Inherited from :ref:`Container <http-KSA.Container>`.
+
 
    :param id: The identifier of the :ref:`Window <http-KSA.Window>` object.
 
@@ -226,6 +627,8 @@ an object takes it as ``(id)``.
 .. http:post:: /ksa/window/(id)/add-slider
 
    Add a slider, at its minimum value.
+
+   Inherited from :ref:`Container <http-KSA.Container>`.
 
    .. note::
 
@@ -248,6 +651,8 @@ an object takes it as ``(id)``.
 
    Add a toggle, unchecked.
 
+   Inherited from :ref:`Container <http-KSA.Container>`.
+
 
    :param id: The identifier of the :ref:`Window <http-KSA.Window>` object.
 
@@ -262,6 +667,8 @@ an object takes it as ``(id)``.
 .. http:post:: /ksa/window/(id)/add-dropdown
 
    Add a dropdown, with no option selected.
+
+   Inherited from :ref:`Container <http-KSA.Container>`.
 
 
    :param id: The identifier of the :ref:`Window <http-KSA.Window>` object.
@@ -279,6 +686,8 @@ an object takes it as ``(id)``.
 
    Add a horizontal line.
 
+   Inherited from :ref:`Container <http-KSA.Container>`.
+
 
    :param id: The identifier of the :ref:`Window <http-KSA.Window>` object.
 
@@ -293,6 +702,8 @@ an object takes it as ``(id)``.
 
    Add a row, which lays out its widgets from left to right.
 
+   Inherited from :ref:`Container <http-KSA.Container>`.
+
 
    :param id: The identifier of the :ref:`Window <http-KSA.Window>` object.
 
@@ -306,6 +717,8 @@ an object takes it as ``(id)``.
 .. http:post:: /ksa/window/(id)/remove
 
    Remove the widget.
+
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
 
 
    :param id: The identifier of the :ref:`Window <http-KSA.Window>` object.
@@ -322,13 +735,18 @@ an object takes it as ``(id)``.
 
 A row of widgets, laid out from left to right. Added to a window or a row.
 
-A ``Row`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+| Base class: :ref:`Container <http-KSA.Container>`
+
+A ``Row`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /ksa/row/(id)/visible
 
    Whether the widget is visible.
+
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
 
 
    :param id: The identifier of the :ref:`Row <http-KSA.Row>` object.
@@ -338,6 +756,8 @@ an object takes it as ``(id)``.
 .. http:put:: /ksa/row/(id)/visible
 
    Whether the widget is visible.
+
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
 
 
    :param id: The identifier of the :ref:`Row <http-KSA.Row>` object.
@@ -351,6 +771,8 @@ an object takes it as ``(id)``.
 
    Whether the widget responds to input. A disabled widget is drawn dimmed.
 
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
+
 
    :param id: The identifier of the :ref:`Row <http-KSA.Row>` object.
 
@@ -359,6 +781,8 @@ an object takes it as ``(id)``.
 .. http:put:: /ksa/row/(id)/enabled
 
    Whether the widget responds to input. A disabled widget is drawn dimmed.
+
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
 
 
    :param id: The identifier of the :ref:`Row <http-KSA.Row>` object.
@@ -371,6 +795,8 @@ an object takes it as ``(id)``.
 .. http:post:: /ksa/row/(id)/add-label
 
    Add a label.
+
+   Inherited from :ref:`Container <http-KSA.Container>`.
 
 
    :param id: The identifier of the :ref:`Row <http-KSA.Row>` object.
@@ -387,6 +813,8 @@ an object takes it as ``(id)``.
 
    Add a button.
 
+   Inherited from :ref:`Container <http-KSA.Container>`.
+
 
    :param id: The identifier of the :ref:`Row <http-KSA.Row>` object.
 
@@ -402,6 +830,8 @@ an object takes it as ``(id)``.
 
    Add a text input field, empty.
 
+   Inherited from :ref:`Container <http-KSA.Container>`.
+
 
    :param id: The identifier of the :ref:`Row <http-KSA.Row>` object.
 
@@ -416,6 +846,8 @@ an object takes it as ``(id)``.
 .. http:post:: /ksa/row/(id)/add-slider
 
    Add a slider, at its minimum value.
+
+   Inherited from :ref:`Container <http-KSA.Container>`.
 
    .. note::
 
@@ -438,6 +870,8 @@ an object takes it as ``(id)``.
 
    Add a toggle, unchecked.
 
+   Inherited from :ref:`Container <http-KSA.Container>`.
+
 
    :param id: The identifier of the :ref:`Row <http-KSA.Row>` object.
 
@@ -452,6 +886,8 @@ an object takes it as ``(id)``.
 .. http:post:: /ksa/row/(id)/add-dropdown
 
    Add a dropdown, with no option selected.
+
+   Inherited from :ref:`Container <http-KSA.Container>`.
 
 
    :param id: The identifier of the :ref:`Row <http-KSA.Row>` object.
@@ -469,6 +905,8 @@ an object takes it as ``(id)``.
 
    Add a horizontal line.
 
+   Inherited from :ref:`Container <http-KSA.Container>`.
+
 
    :param id: The identifier of the :ref:`Row <http-KSA.Row>` object.
 
@@ -483,6 +921,8 @@ an object takes it as ``(id)``.
 
    Add a row, which lays out its widgets from left to right.
 
+   Inherited from :ref:`Container <http-KSA.Container>`.
+
 
    :param id: The identifier of the :ref:`Row <http-KSA.Row>` object.
 
@@ -496,6 +936,8 @@ an object takes it as ``(id)``.
 .. http:post:: /ksa/row/(id)/remove
 
    Remove the widget.
+
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
 
 
    :param id: The identifier of the :ref:`Row <http-KSA.Row>` object.
@@ -512,8 +954,11 @@ an object takes it as ``(id)``.
 
 A line of text. Added to a window or a row.
 
-A ``Label`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+| Base class: :ref:`Widget <http-KSA.Widget>`
+
+A ``Label`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /ksa/label/(id)/content
@@ -541,6 +986,8 @@ an object takes it as ``(id)``.
 
    Whether the widget is visible.
 
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
+
 
    :param id: The identifier of the :ref:`Label <http-KSA.Label>` object.
 
@@ -549,6 +996,8 @@ an object takes it as ``(id)``.
 .. http:put:: /ksa/label/(id)/visible
 
    Whether the widget is visible.
+
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
 
 
    :param id: The identifier of the :ref:`Label <http-KSA.Label>` object.
@@ -562,6 +1011,8 @@ an object takes it as ``(id)``.
 
    Whether the widget responds to input. A disabled widget is drawn dimmed.
 
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
+
 
    :param id: The identifier of the :ref:`Label <http-KSA.Label>` object.
 
@@ -570,6 +1021,8 @@ an object takes it as ``(id)``.
 .. http:put:: /ksa/label/(id)/enabled
 
    Whether the widget responds to input. A disabled widget is drawn dimmed.
+
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
 
 
    :param id: The identifier of the :ref:`Label <http-KSA.Label>` object.
@@ -582,6 +1035,8 @@ an object takes it as ``(id)``.
 .. http:post:: /ksa/label/(id)/remove
 
    Remove the widget.
+
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
 
 
    :param id: The identifier of the :ref:`Label <http-KSA.Label>` object.
@@ -598,8 +1053,11 @@ an object takes it as ``(id)``.
 
 A button. Added to a window or a row.
 
-A ``Button`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+| Base class: :ref:`Widget <http-KSA.Widget>`
+
+A ``Button`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /ksa/button/(id)/content
@@ -658,6 +1116,8 @@ an object takes it as ``(id)``.
 
    Whether the widget is visible.
 
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
+
 
    :param id: The identifier of the :ref:`Button <http-KSA.Button>` object.
 
@@ -666,6 +1126,8 @@ an object takes it as ``(id)``.
 .. http:put:: /ksa/button/(id)/visible
 
    Whether the widget is visible.
+
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
 
 
    :param id: The identifier of the :ref:`Button <http-KSA.Button>` object.
@@ -679,6 +1141,8 @@ an object takes it as ``(id)``.
 
    Whether the widget responds to input. A disabled widget is drawn dimmed.
 
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
+
 
    :param id: The identifier of the :ref:`Button <http-KSA.Button>` object.
 
@@ -687,6 +1151,8 @@ an object takes it as ``(id)``.
 .. http:put:: /ksa/button/(id)/enabled
 
    Whether the widget responds to input. A disabled widget is drawn dimmed.
+
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
 
 
    :param id: The identifier of the :ref:`Button <http-KSA.Button>` object.
@@ -699,6 +1165,8 @@ an object takes it as ``(id)``.
 .. http:post:: /ksa/button/(id)/remove
 
    Remove the widget.
+
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
 
 
    :param id: The identifier of the :ref:`Button <http-KSA.Button>` object.
@@ -721,8 +1189,11 @@ A single line text input field. Added to a window or a row.
    of the controlled vehicle each frame.
 
 
-A ``InputField`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+| Base class: :ref:`InputWidget <http-KSA.InputWidget>`
+
+A ``InputField`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /ksa/input-field/(id)/label
@@ -769,12 +1240,14 @@ an object takes it as ``(id)``.
 
 .. http:get:: /ksa/input-field/(id)/changed
 
-   Whether the text has been edited.
+   Whether the player has changed the widget's value.
+
+   Inherited from :ref:`InputWidget <http-KSA.InputWidget>`.
 
    .. note::
 
-      An edit sets this to ``true``, and it stays ``true`` until set to
-      ``false``. Setting :http:get:`/ksa/input-field/(id)/value` leaves it unchanged.
+      A change sets this to ``true``, and it stays ``true`` until set to
+      ``false``. Setting the value from a client leaves it unchanged.
 
 
    :param id: The identifier of the :ref:`InputField <http-KSA.InputField>` object.
@@ -783,12 +1256,14 @@ an object takes it as ``(id)``.
 
 .. http:put:: /ksa/input-field/(id)/changed
 
-   Whether the text has been edited.
+   Whether the player has changed the widget's value.
+
+   Inherited from :ref:`InputWidget <http-KSA.InputWidget>`.
 
    .. note::
 
-      An edit sets this to ``true``, and it stays ``true`` until set to
-      ``false``. Setting :http:get:`/ksa/input-field/(id)/value` leaves it unchanged.
+      A change sets this to ``true``, and it stays ``true`` until set to
+      ``false``. Setting the value from a client leaves it unchanged.
 
 
    :param id: The identifier of the :ref:`InputField <http-KSA.InputField>` object.
@@ -802,6 +1277,8 @@ an object takes it as ``(id)``.
 
    Whether the widget is visible.
 
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
+
 
    :param id: The identifier of the :ref:`InputField <http-KSA.InputField>` object.
 
@@ -810,6 +1287,8 @@ an object takes it as ``(id)``.
 .. http:put:: /ksa/input-field/(id)/visible
 
    Whether the widget is visible.
+
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
 
 
    :param id: The identifier of the :ref:`InputField <http-KSA.InputField>` object.
@@ -823,6 +1302,8 @@ an object takes it as ``(id)``.
 
    Whether the widget responds to input. A disabled widget is drawn dimmed.
 
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
+
 
    :param id: The identifier of the :ref:`InputField <http-KSA.InputField>` object.
 
@@ -831,6 +1312,8 @@ an object takes it as ``(id)``.
 .. http:put:: /ksa/input-field/(id)/enabled
 
    Whether the widget responds to input. A disabled widget is drawn dimmed.
+
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
 
 
    :param id: The identifier of the :ref:`InputField <http-KSA.InputField>` object.
@@ -843,6 +1326,8 @@ an object takes it as ``(id)``.
 .. http:post:: /ksa/input-field/(id)/remove
 
    Remove the widget.
+
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
 
 
    :param id: The identifier of the :ref:`InputField <http-KSA.InputField>` object.
@@ -859,8 +1344,11 @@ an object takes it as ``(id)``.
 
 A horizontal slider. Added to a window or a row.
 
-A ``Slider`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+| Base class: :ref:`InputWidget <http-KSA.InputWidget>`
+
+A ``Slider`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /ksa/slider/(id)/label
@@ -965,12 +1453,14 @@ an object takes it as ``(id)``.
 
 .. http:get:: /ksa/slider/(id)/changed
 
-   Whether the value has been changed by dragging the slider.
+   Whether the player has changed the widget's value.
+
+   Inherited from :ref:`InputWidget <http-KSA.InputWidget>`.
 
    .. note::
 
       A change sets this to ``true``, and it stays ``true`` until set to
-      ``false``. Setting :http:get:`/ksa/slider/(id)/value` leaves it unchanged.
+      ``false``. Setting the value from a client leaves it unchanged.
 
 
    :param id: The identifier of the :ref:`Slider <http-KSA.Slider>` object.
@@ -979,12 +1469,14 @@ an object takes it as ``(id)``.
 
 .. http:put:: /ksa/slider/(id)/changed
 
-   Whether the value has been changed by dragging the slider.
+   Whether the player has changed the widget's value.
+
+   Inherited from :ref:`InputWidget <http-KSA.InputWidget>`.
 
    .. note::
 
       A change sets this to ``true``, and it stays ``true`` until set to
-      ``false``. Setting :http:get:`/ksa/slider/(id)/value` leaves it unchanged.
+      ``false``. Setting the value from a client leaves it unchanged.
 
 
    :param id: The identifier of the :ref:`Slider <http-KSA.Slider>` object.
@@ -998,6 +1490,8 @@ an object takes it as ``(id)``.
 
    Whether the widget is visible.
 
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
+
 
    :param id: The identifier of the :ref:`Slider <http-KSA.Slider>` object.
 
@@ -1006,6 +1500,8 @@ an object takes it as ``(id)``.
 .. http:put:: /ksa/slider/(id)/visible
 
    Whether the widget is visible.
+
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
 
 
    :param id: The identifier of the :ref:`Slider <http-KSA.Slider>` object.
@@ -1019,6 +1515,8 @@ an object takes it as ``(id)``.
 
    Whether the widget responds to input. A disabled widget is drawn dimmed.
 
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
+
 
    :param id: The identifier of the :ref:`Slider <http-KSA.Slider>` object.
 
@@ -1027,6 +1525,8 @@ an object takes it as ``(id)``.
 .. http:put:: /ksa/slider/(id)/enabled
 
    Whether the widget responds to input. A disabled widget is drawn dimmed.
+
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
 
 
    :param id: The identifier of the :ref:`Slider <http-KSA.Slider>` object.
@@ -1039,6 +1539,8 @@ an object takes it as ``(id)``.
 .. http:post:: /ksa/slider/(id)/remove
 
    Remove the widget.
+
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
 
 
    :param id: The identifier of the :ref:`Slider <http-KSA.Slider>` object.
@@ -1055,8 +1557,11 @@ an object takes it as ``(id)``.
 
 A check box with a label. Added to a window or a row.
 
-A ``Toggle`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+| Base class: :ref:`InputWidget <http-KSA.InputWidget>`
+
+A ``Toggle`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /ksa/toggle/(id)/content
@@ -1103,12 +1608,14 @@ an object takes it as ``(id)``.
 
 .. http:get:: /ksa/toggle/(id)/changed
 
-   Whether the toggle has been clicked.
+   Whether the player has changed the widget's value.
+
+   Inherited from :ref:`InputWidget <http-KSA.InputWidget>`.
 
    .. note::
 
-      A click sets this to ``true``, and it stays ``true`` until set to
-      ``false``. Setting :http:get:`/ksa/toggle/(id)/checked` leaves it unchanged.
+      A change sets this to ``true``, and it stays ``true`` until set to
+      ``false``. Setting the value from a client leaves it unchanged.
 
 
    :param id: The identifier of the :ref:`Toggle <http-KSA.Toggle>` object.
@@ -1117,12 +1624,14 @@ an object takes it as ``(id)``.
 
 .. http:put:: /ksa/toggle/(id)/changed
 
-   Whether the toggle has been clicked.
+   Whether the player has changed the widget's value.
+
+   Inherited from :ref:`InputWidget <http-KSA.InputWidget>`.
 
    .. note::
 
-      A click sets this to ``true``, and it stays ``true`` until set to
-      ``false``. Setting :http:get:`/ksa/toggle/(id)/checked` leaves it unchanged.
+      A change sets this to ``true``, and it stays ``true`` until set to
+      ``false``. Setting the value from a client leaves it unchanged.
 
 
    :param id: The identifier of the :ref:`Toggle <http-KSA.Toggle>` object.
@@ -1136,6 +1645,8 @@ an object takes it as ``(id)``.
 
    Whether the widget is visible.
 
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
+
 
    :param id: The identifier of the :ref:`Toggle <http-KSA.Toggle>` object.
 
@@ -1144,6 +1655,8 @@ an object takes it as ``(id)``.
 .. http:put:: /ksa/toggle/(id)/visible
 
    Whether the widget is visible.
+
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
 
 
    :param id: The identifier of the :ref:`Toggle <http-KSA.Toggle>` object.
@@ -1157,6 +1670,8 @@ an object takes it as ``(id)``.
 
    Whether the widget responds to input. A disabled widget is drawn dimmed.
 
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
+
 
    :param id: The identifier of the :ref:`Toggle <http-KSA.Toggle>` object.
 
@@ -1165,6 +1680,8 @@ an object takes it as ``(id)``.
 .. http:put:: /ksa/toggle/(id)/enabled
 
    Whether the widget responds to input. A disabled widget is drawn dimmed.
+
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
 
 
    :param id: The identifier of the :ref:`Toggle <http-KSA.Toggle>` object.
@@ -1177,6 +1694,8 @@ an object takes it as ``(id)``.
 .. http:post:: /ksa/toggle/(id)/remove
 
    Remove the widget.
+
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
 
 
    :param id: The identifier of the :ref:`Toggle <http-KSA.Toggle>` object.
@@ -1193,8 +1712,11 @@ an object takes it as ``(id)``.
 
 A dropdown list of options. Added to a window or a row.
 
-A ``Dropdown`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+| Base class: :ref:`InputWidget <http-KSA.InputWidget>`
+
+A ``Dropdown`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /ksa/dropdown/(id)/label
@@ -1280,12 +1802,14 @@ an object takes it as ``(id)``.
 
 .. http:get:: /ksa/dropdown/(id)/changed
 
-   Whether an option has been chosen from the list.
+   Whether the player has changed the widget's value.
+
+   Inherited from :ref:`InputWidget <http-KSA.InputWidget>`.
 
    .. note::
 
-      A choice sets this to ``true``, and it stays ``true`` until set to
-      ``false``. Setting :http:get:`/ksa/dropdown/(id)/selected-index` leaves it unchanged.
+      A change sets this to ``true``, and it stays ``true`` until set to
+      ``false``. Setting the value from a client leaves it unchanged.
 
 
    :param id: The identifier of the :ref:`Dropdown <http-KSA.Dropdown>` object.
@@ -1294,12 +1818,14 @@ an object takes it as ``(id)``.
 
 .. http:put:: /ksa/dropdown/(id)/changed
 
-   Whether an option has been chosen from the list.
+   Whether the player has changed the widget's value.
+
+   Inherited from :ref:`InputWidget <http-KSA.InputWidget>`.
 
    .. note::
 
-      A choice sets this to ``true``, and it stays ``true`` until set to
-      ``false``. Setting :http:get:`/ksa/dropdown/(id)/selected-index` leaves it unchanged.
+      A change sets this to ``true``, and it stays ``true`` until set to
+      ``false``. Setting the value from a client leaves it unchanged.
 
 
    :param id: The identifier of the :ref:`Dropdown <http-KSA.Dropdown>` object.
@@ -1313,6 +1839,8 @@ an object takes it as ``(id)``.
 
    Whether the widget is visible.
 
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
+
 
    :param id: The identifier of the :ref:`Dropdown <http-KSA.Dropdown>` object.
 
@@ -1321,6 +1849,8 @@ an object takes it as ``(id)``.
 .. http:put:: /ksa/dropdown/(id)/visible
 
    Whether the widget is visible.
+
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
 
 
    :param id: The identifier of the :ref:`Dropdown <http-KSA.Dropdown>` object.
@@ -1334,6 +1864,8 @@ an object takes it as ``(id)``.
 
    Whether the widget responds to input. A disabled widget is drawn dimmed.
 
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
+
 
    :param id: The identifier of the :ref:`Dropdown <http-KSA.Dropdown>` object.
 
@@ -1342,6 +1874,8 @@ an object takes it as ``(id)``.
 .. http:put:: /ksa/dropdown/(id)/enabled
 
    Whether the widget responds to input. A disabled widget is drawn dimmed.
+
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
 
 
    :param id: The identifier of the :ref:`Dropdown <http-KSA.Dropdown>` object.
@@ -1354,6 +1888,8 @@ an object takes it as ``(id)``.
 .. http:post:: /ksa/dropdown/(id)/remove
 
    Remove the widget.
+
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
 
 
    :param id: The identifier of the :ref:`Dropdown <http-KSA.Dropdown>` object.
@@ -1370,13 +1906,18 @@ an object takes it as ``(id)``.
 
 A horizontal line between widgets. Added to a window or a row.
 
-A ``Separator`` object is passed and returned as its identifier, a number. A path that acts on
-an object takes it as ``(id)``.
+| Base class: :ref:`Widget <http-KSA.Widget>`
+
+A ``Separator`` object is returned as ``{"id": ..., "class": ...}``, its identifier and the name
+of its own class. An argument is that object or the identifier alone. A path that acts on an
+object takes the identifier as ``(id)``.
 
 
 .. http:get:: /ksa/separator/(id)/visible
 
    Whether the widget is visible.
+
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
 
 
    :param id: The identifier of the :ref:`Separator <http-KSA.Separator>` object.
@@ -1386,6 +1927,8 @@ an object takes it as ``(id)``.
 .. http:put:: /ksa/separator/(id)/visible
 
    Whether the widget is visible.
+
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
 
 
    :param id: The identifier of the :ref:`Separator <http-KSA.Separator>` object.
@@ -1399,6 +1942,8 @@ an object takes it as ``(id)``.
 
    Whether the widget responds to input. A disabled widget is drawn dimmed.
 
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
+
 
    :param id: The identifier of the :ref:`Separator <http-KSA.Separator>` object.
 
@@ -1407,6 +1952,8 @@ an object takes it as ``(id)``.
 .. http:put:: /ksa/separator/(id)/enabled
 
    Whether the widget responds to input. A disabled widget is drawn dimmed.
+
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
 
 
    :param id: The identifier of the :ref:`Separator <http-KSA.Separator>` object.
@@ -1419,6 +1966,8 @@ an object takes it as ``(id)``.
 .. http:post:: /ksa/separator/(id)/remove
 
    Remove the widget.
+
+   Inherited from :ref:`Widget <http-KSA.Widget>`.
 
 
    :param id: The identifier of the :ref:`Separator <http-KSA.Separator>` object.

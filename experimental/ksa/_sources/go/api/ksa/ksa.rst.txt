@@ -1,0 +1,451 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: ksa
+   :no-index:
+
+KSA
+===
+
+
+.. go:package:: ksa
+
+.. go:type:: Service
+
+   Provides functionality to interact with Kitten Space Agency.
+
+   Made with ``New(conn)`` in package ``ksa``.
+
+   .. go:method:: ActiveVehicle(ctx context.Context) (Vehicle, error)
+                  SetActiveVehicle(ctx context.Context, value Vehicle) error
+
+      The vehicle under the player's control, or ``nil`` if there is none or the
+      player controls a kitten on EVA.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~ksa.Vehicle`
+   
+
+      .. note::
+
+         Setting it moves the camera to the vehicle, as the switch vehicle key does. See
+         :go:meth:`~ksa.Service.ActiveKitten` for a kitten on EVA.
+
+   .. go:method:: Vehicles(ctx context.Context) ([]Vehicle, error)
+
+      The vehicles in the current system, excluding kittens on EVA.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Vehicle``
+   
+
+   .. go:method:: ActiveKitten(ctx context.Context) (Kitten, error)
+                  SetActiveKitten(ctx context.Context, value Kitten) error
+
+      The kitten on EVA under the player's control, or ``nil`` if the player
+      controls a vehicle.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~ksa.Kitten`
+   
+
+      .. note::
+
+         Setting it moves the camera to the kitten. Throws an exception if the kitten is not
+         on EVA. See :go:meth:`~ksa.Service.ActiveVehicle` for a vehicle.
+
+   .. go:method:: Kittens(ctx context.Context) (map[string]Kitten, error)
+
+      The kittens in the agency's roster, including those killed in action, keyed by name.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``map[string]Kitten``
+   
+
+   .. go:method:: Camera(ctx context.Context) (Camera, error)
+
+      The game's main camera.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.Camera`
+   
+
+   .. go:method:: Bodies(ctx context.Context) (map[string]Body, error)
+
+      The planets, moons and stars in the current system, keyed by name.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``map[string]Body``
+   
+
+   .. go:method:: UT(ctx context.Context) (float64, error)
+
+      The universal time, in seconds.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float64``
+   
+
+   .. go:method:: SimulationSpeed(ctx context.Context) (float32, error)
+                  SetSimulationSpeed(ctx context.Context, value float32) error
+
+      The simulation speed, as a multiple of real time. Zero when paused.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+   
+
+      .. note::
+
+         Setting it stops a warp in progress, such as one started by :go:meth:`~ksa.Service.WarpTo`.
+
+   .. go:method:: LifeSupportEnabled(ctx context.Context) (bool, error)
+
+      Whether the crew use up supplies, as set when the game was created.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: RadiationEnabled(ctx context.Context) (bool, error)
+
+      Whether radiation harms the crew, as set when the game was created.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: SignalRequired(ctx context.Context) (bool, error)
+                  SetSignalRequired(ctx context.Context, value bool) error
+
+      Whether a probe needs a signal to a ground station for full control, the game's
+      Require Signal rule.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+   
+
+      .. note::
+
+         Clients control a vehicle whatever its signal. See :go:meth:`~ksa.Vehicle.Comms`.
+
+   .. go:method:: CommsRangeScale(ctx context.Context) (float32, error)
+                  SetCommsRangeScale(ctx context.Context, value float32) error
+
+      The factor the comms rules scale the range of every antenna by.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+   
+
+      .. note::
+
+         Throws an exception if the factor is not a positive number.
+
+   .. go:method:: GroundStationRangeScale(ctx context.Context) (float32, error)
+                  SetGroundStationRangeScale(ctx context.Context, value float32) error
+
+      The factor the comms rules scale the range of links to ground stations by.
+
+      :Property: Can be read or written
+      :rtype: ``float32``
+   
+
+      .. note::
+
+         Throws an exception if the factor is not a positive number.
+
+   .. go:method:: CommsLineOfSight(ctx context.Context) (bool, error)
+                  SetCommsLineOfSight(ctx context.Context, value bool) error
+
+      Whether bodies block signals, a comms rule.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+   
+
+   .. go:method:: CommsRelayPower(ctx context.Context) (bool, error)
+                  SetCommsRelayPower(ctx context.Context, value bool) error
+
+      Whether an antenna draws power while it relays the signal of other vehicles, a comms
+      rule.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+   
+
+   .. go:method:: WarpTo(ctx context.Context, ut float64) error
+
+      Warp to the given universal time, and return once the warp has finished.
+      The game slows the warp down to normal speed toward the end.
+
+      :param ut: The universal time to warp to, in seconds.
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         Does nothing when the time is in the past. Returns early if the game stops the
+         warp, for example when its menu pauses the game, or a vehicle's supplies run out.
+
+   .. go:method:: VehicleDesigns(ctx context.Context) (map[string]VehicleDesign, error)
+
+      The vehicle designs that can be launched, keyed by name.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``map[string]VehicleDesign``
+   
+
+   .. go:method:: LaunchVehicle(ctx context.Context, name string, site string) (Vehicle, error)
+
+      Launch a vehicle from a launch site, and make it the active vehicle. Returns once
+      the vehicle is on the launch site.
+
+      :param name: The name of the vehicle design. See :go:meth:`~ksa.Service.VehicleDesigns`.
+      :param site: The name of the launch site. See :go:meth:`~ksa.Body.LaunchSites`.
+      :returns: The vehicle. Its name is the vehicle's name, with a number appended if another vehicle has that name.
+      :rtype: :go:type:`~ksa.Vehicle`
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         Throws an exception if there is no such vehicle or launch site, or the name is one
+         of the game's kittens.
+
+   .. go:method:: SaveExists(ctx context.Context, name string) (bool, error)
+
+      Whether a save with the given name exists.
+
+      :param name: Name of the save.
+      :rtype: ``bool``
+   
+
+   .. go:method:: Save(ctx context.Context, name string) error
+
+      Save the game, replacing any save with the same name.
+
+      :param name: Name of the save.
+   
+
+   .. go:method:: Load(ctx context.Context, name string) error
+
+      Load a save, and return once it has loaded. The game is paused after loading.
+
+      :param name: Name of the save.
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         Throws an exception if the save does not exist, or was made in a star system that
+         the running one does not contain.
+
+   .. go:method:: TakeScreenshot(ctx context.Context, opts ...TakeScreenshotOption) (string, error)
+
+      Save a screenshot, as the screenshot key does, and return once the file is written.
+
+      :param scale: The size of the image, as a multiple of the window size, from 1 to 8. The game reduces it to fit the graphics memory. Pass it with ``WithScale``. Defaults to ``1``.
+      :param ui: Whether to include the game's windows. The image is then the size of the window. Pass it with ``WithUi``. Defaults to ``false``.
+      :returns: The path of the PNG file, in the game's screenshots folder.
+      :rtype: ``string``
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         Throws an exception in the vehicle editor, or if a screenshot is already being taken.
+
+   .. go:method:: ShowMessage(ctx context.Context, text string, opts ...ShowMessageOption) error
+
+      Show a message in the middle of the screen.
+
+      :param text: The message.
+      :param duration: How long to show the message for, in seconds. The game shows a message for at least 2 seconds. Pass it with ``WithDuration``. Defaults to ``5.0``.
+      :param warning: Whether to show the message in the warning color. Pass it with ``WithWarning``. Defaults to ``false``.
+   
+
+   .. go:method:: RaycastDistance(ctx context.Context, position [3]float64, direction [3]float64, referenceFrame ReferenceFrame) (float64, error)
+
+      The distance from a position to the first part of a vehicle along a ray, in
+      meters. Infinite if the ray hits no part.
+
+      :param position: The start of the ray, in meters.
+      :param direction: The direction of the ray.
+      :param referenceFrame: The reference frame of the position and direction.
+      :rtype: ``float64``
+   
+
+      .. note::
+
+         The ray tests the meshes of the parts, as picking a part with the mouse does.
+         It passes through terrain and kittens on EVA.
+
+   .. go:method:: RaycastPart(ctx context.Context, position [3]float64, direction [3]float64, referenceFrame ReferenceFrame) (Part, error)
+
+      The first part of a vehicle along a ray, or ``nil`` if the ray hits no part.
+
+      :param position: The start of the ray, in meters.
+      :param direction: The direction of the ray.
+      :param referenceFrame: The reference frame of the position and direction.
+      :rtype: :go:type:`~ksa.Part`
+   
+
+      .. note::
+
+         The ray tests the meshes of the parts, as picking a part with the mouse does.
+         It passes through terrain and kittens on EVA.
+
+   .. go:method:: TransformPosition(ctx context.Context, position [3]float64, from ReferenceFrame, to ReferenceFrame) ([3]float64, error)
+
+      Convert a position from one reference frame to another.
+
+      :param position: Position, in meters, in the frame *from*.
+      :param from: The reference frame the position is in.
+      :param to: The reference frame to convert the position to.
+      :returns: The position in the frame *to*.
+      :rtype: ``[3]float64``
+   
+
+   .. go:method:: TransformDirection(ctx context.Context, direction [3]float64, from ReferenceFrame, to ReferenceFrame) ([3]float64, error)
+
+      Convert a direction from one reference frame to another.
+
+      :param direction: Direction in the frame *from*.
+      :param from: The reference frame the direction is in.
+      :param to: The reference frame to convert the direction to.
+      :returns: The direction in the frame *to*.
+      :rtype: ``[3]float64``
+   
+
+   .. go:method:: TransformRotation(ctx context.Context, rotation [4]float64, from ReferenceFrame, to ReferenceFrame) ([4]float64, error)
+
+      Convert a rotation from one reference frame to another.
+
+      :param rotation: Rotation in the frame *from*.
+      :param from: The reference frame the rotation is in.
+      :param to: The reference frame to convert the rotation to.
+      :returns: The rotation in the frame *to*.
+      :rtype: ``[4]float64``
+   
+
+   .. go:method:: TransformVelocity(ctx context.Context, position [3]float64, velocity [3]float64, from ReferenceFrame, to ReferenceFrame) ([3]float64, error)
+
+      Convert a velocity from one reference frame to another. The velocity of a point
+      depends on its position in a rotating frame, so the position is also needed.
+
+      :param position: Position, in meters, in the frame *from*.
+      :param velocity: Velocity, in meters per second, in the frame *from*.
+      :param from: The reference frame the position and velocity are in.
+      :param to: The reference frame to convert the velocity to.
+      :returns: The velocity in the frame *to*.
+      :rtype: ``[3]float64``
+   
+
+   .. go:method:: SignalLossControl(ctx context.Context) (SignalLossControl, error)
+                  SetSignalLossControl(ctx context.Context, value SignalLossControl) error
+
+      What the player can still do with a probe that loses its signal, a comms rule.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~ksa.SignalLossControl`
+   
+
+.. go:func:: WithAfter(value MissionStep) AfterOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~ksa.Mission.AddDestination`, :go:meth:`~ksa.Mission.AddStep`.
+
+.. go:func:: WithCanisters(value int32) CanistersOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~ksa.Habitat.Transfer`, :go:meth:`~ksa.Kitten.Take`, :go:meth:`~ksa.Kitten.Stow`.
+
+.. go:func:: WithClientOnly(value bool) ClientOnlyOption
+
+   Passes an optional argument, in place of its default, to :go:func:`~ksa.DrawingClear`, :go:func:`~ksa.UIClear`.
+
+.. go:func:: WithClosed(value bool) ClosedOption
+
+   Passes an optional argument, in place of its default, to :go:func:`~ksa.DrawingAddPolyline`.
+
+.. go:func:: WithDuration(value float32) DurationOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~ksa.Service.ShowMessage`.
+
+.. go:func:: WithLabel(value string) LabelOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~ksa.Container.AddInputField`, :go:meth:`~ksa.Container.AddSlider`, :go:meth:`~ksa.Container.AddDropdown`.
+
+.. go:func:: WithLength(value float32) LengthOption
+
+   Passes an optional argument, in place of its default, to :go:func:`~ksa.DrawingAddDirection`.
+
+.. go:func:: WithMaximum(value float32) MaximumOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~ksa.Container.AddSlider`.
+
+.. go:func:: WithMeals(value int32) MealsOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~ksa.Habitat.Transfer`, :go:meth:`~ksa.Kitten.Take`, :go:meth:`~ksa.Kitten.Stow`.
+
+.. go:func:: WithMinimum(value float32) MinimumOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~ksa.Container.AddSlider`.
+
+.. go:func:: WithNormal(value float32) NormalOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~ksa.Vehicle.AddBurn`.
+
+.. go:func:: WithPosition(value [3]float64) PositionOption
+
+   Passes an optional argument, in place of its default, to :go:func:`~ksa.ReferenceFrameCreateRelative`.
+
+.. go:func:: WithPrograde(value float32) ProgradeOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~ksa.Vehicle.AddBurn`.
+
+.. go:func:: WithRadial(value float32) RadialOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~ksa.Vehicle.AddBurn`.
+
+.. go:func:: WithReferenceFrameCreateHybridAngularVelocity(value ReferenceFrame) ReferenceFrameCreateHybridAngularVelocityOption
+
+   Passes an optional argument, in place of its default, to :go:func:`~ksa.ReferenceFrameCreateHybrid`.
+
+.. go:func:: WithReferenceFrameCreateHybridRotation(value ReferenceFrame) ReferenceFrameCreateHybridRotationOption
+
+   Passes an optional argument, in place of its default, to :go:func:`~ksa.ReferenceFrameCreateHybrid`.
+
+.. go:func:: WithReferenceFrameCreateHybridVelocity(value ReferenceFrame) ReferenceFrameCreateHybridVelocityOption
+
+   Passes an optional argument, in place of its default, to :go:func:`~ksa.ReferenceFrameCreateHybrid`.
+
+.. go:func:: WithReferenceFrameCreateRelativeAngularVelocity(value [3]float64) ReferenceFrameCreateRelativeAngularVelocityOption
+
+   Passes an optional argument, in place of its default, to :go:func:`~ksa.ReferenceFrameCreateRelative`.
+
+.. go:func:: WithReferenceFrameCreateRelativeRotation(value [4]float64) ReferenceFrameCreateRelativeRotationOption
+
+   Passes an optional argument, in place of its default, to :go:func:`~ksa.ReferenceFrameCreateRelative`.
+
+.. go:func:: WithReferenceFrameCreateRelativeVelocity(value [3]float64) ReferenceFrameCreateRelativeVelocityOption
+
+   Passes an optional argument, in place of its default, to :go:func:`~ksa.ReferenceFrameCreateRelative`.
+
+.. go:func:: WithScale(value int32) ScaleOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~ksa.Service.TakeScreenshot`.
+
+.. go:func:: WithSize(value float32) SizeOption
+
+   Passes an optional argument, in place of its default, to :go:func:`~ksa.DrawingAddText`.
+
+.. go:func:: WithUi(value bool) UiOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~ksa.Service.TakeScreenshot`.
+
+.. go:func:: WithVisible(value bool) VisibleOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~ksa.Container.AddLabel`, :go:meth:`~ksa.Container.AddButton`, :go:meth:`~ksa.Container.AddInputField`, :go:meth:`~ksa.Container.AddSlider`, :go:meth:`~ksa.Container.AddToggle`, :go:meth:`~ksa.Container.AddDropdown`, :go:meth:`~ksa.Container.AddSeparator`, :go:meth:`~ksa.Container.AddRow`, :go:func:`~ksa.DrawingAddLine`, :go:func:`~ksa.DrawingAddDirection`, :go:func:`~ksa.DrawingAddPolyline`, :go:func:`~ksa.DrawingAddCircle`, :go:func:`~ksa.DrawingAddArc`, :go:func:`~ksa.DrawingAddBox`, :go:func:`~ksa.DrawingAddSphere`, :go:func:`~ksa.DrawingAddText`, :go:func:`~ksa.UIAddWindow`.
+
+.. go:func:: WithWarning(value bool) WarningOption
+
+   Passes an optional argument, in place of its default, to :go:meth:`~ksa.Service.ShowMessage`.

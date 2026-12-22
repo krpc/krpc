@@ -1,0 +1,971 @@
+.. default-domain:: go
+.. highlight:: go
+.. go:package:: ksa
+   :no-index:
+
+Parts
+=====
+
+
+.. go:type:: Part
+
+   A part of a vehicle. Obtained from :go:meth:`~ksa.Vehicle.Parts`.
+
+   .. note::
+
+      A part keeps its object when the vehicle it belongs to changes, for example when a
+      decoupler separates it. Throws an exception once the part no longer exists.
+
+   .. go:method:: Name(ctx context.Context) (string, error)
+
+      The id of the part's template.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``string``
+   
+
+   .. go:method:: Title(ctx context.Context) (string, error)
+
+      The name of the part, as shown in the game.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``string``
+   
+
+   .. go:method:: Vehicle(ctx context.Context) (Vehicle, error)
+
+      The vehicle the part belongs to.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.Vehicle`
+   
+
+   .. go:method:: Parent(ctx context.Context) (Part, error)
+
+      The part this part is attached to, or ``nil`` for the root part.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.Part`
+   
+
+   .. go:method:: Children(ctx context.Context) ([]Part, error)
+
+      The parts attached to this part.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Part``
+   
+
+   .. go:method:: Sequence(ctx context.Context) (int32, error)
+
+      The number of the sequence that activates the part, or -1 if no sequence does.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``int32``
+   
+
+   .. go:method:: Mass(ctx context.Context) (float32, error)
+
+      The mass of the part, including its propellant, in kilograms.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: DryMass(ctx context.Context) (float32, error)
+
+      The mass of the part without its propellant, in kilograms.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: Resources(ctx context.Context) ([]Resource, error)
+
+      The resources the part holds, one for each substance.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Resource``
+   
+
+   .. go:method:: ShieldArealDensity(ctx context.Context) (float32, error)
+
+      The areal density of the part's radiation shielding, its hull included, in
+      :math:`\mathrm{kg/m^{2}}`. Zero for an unshielded part.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: ShieldMass(ctx context.Context) (float32, error)
+
+      The mass of the shielding material added to the part, in kilograms. Zero when the
+      shielding is built into the hull.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: TankCover(ctx context.Context) (float32, error)
+
+      The fraction of the sky, seen from the part, that the contents of the vehicle's tanks
+      cover, between 0 and 1. The contents shield the part from radiation.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: DoseRate(ctx context.Context) (float32, error)
+
+      The radiation dose rate inside the part, behind its shielding and the vehicle's tanks,
+      in sieverts per second. Includes any solar particle event under way. A kitten in the
+      part's seats receives this dose rate.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: Highlight(ctx context.Context) (HighlightColor, error)
+                  SetHighlight(ctx context.Context, value HighlightColor) error
+
+      The color the part is highlighted in.
+
+      :Property: Can be read or written
+      :rtype: :go:type:`~ksa.HighlightColor`
+   
+
+      .. note::
+
+         The life support window uses this highlight to pick parts, and replaces it on
+         the parts it picks from.
+
+   .. go:method:: Tanks(ctx context.Context) ([]Tank, error)
+
+      The part's propellant tanks. Empty if it has none.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Tank``
+   
+
+   .. go:method:: Habitats(ctx context.Context) ([]Habitat, error)
+
+      The part's habitats.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Habitat``
+   
+
+   .. go:method:: Batteries(ctx context.Context) ([]Battery, error)
+
+      The part's batteries.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Battery``
+   
+
+   .. go:method:: SolarPanels(ctx context.Context) ([]SolarPanel, error)
+
+      The part's solar panels.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]SolarPanel``
+   
+
+   .. go:method:: Generators(ctx context.Context) ([]Generator, error)
+
+      The part's generators.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Generator``
+   
+
+   .. go:method:: Antennas(ctx context.Context) ([]Antenna, error)
+
+      The part's antennas.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Antenna``
+   
+
+   .. go:method:: PowerConsumers(ctx context.Context) ([]PowerConsumer, error)
+
+      The part's power consumers.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]PowerConsumer``
+   
+
+   .. go:method:: PowerForecast(ctx context.Context) (PowerForecast, error)
+
+      The charge, draw and supply of the electrical circuit the part is on.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.PowerForecast`
+   
+
+   .. go:method:: Avionics(ctx context.Context) (Avionics, error)
+
+      The part's avionics, or ``nil`` if it has none. A probe core has avionics.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.Avionics`
+   
+
+   .. go:method:: Lights(ctx context.Context) ([]Light, error)
+
+      The part's lights.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Light``
+   
+
+   .. go:method:: Deployables(ctx context.Context) ([]Deployable, error)
+
+      The part's deployable sections. A part can have several, such as the doors of a
+      service module.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Deployable``
+   
+
+   .. go:method:: MagneticScoops(ctx context.Context) ([]MagneticScoop, error)
+
+      The part's magnetic scoops. Empty if it has none.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]MagneticScoop``
+   
+
+   .. go:method:: Position(ctx context.Context, referenceFrame ReferenceFrame) ([3]float64, error)
+
+      The position of the part's origin, in meters.
+
+      :param referenceFrame: The reference frame of the position.
+      :rtype: ``[3]float64``
+   
+
+   .. go:method:: Velocity(ctx context.Context, referenceFrame ReferenceFrame) ([3]float64, error)
+
+      The velocity of the part's origin, in meters per second.
+
+      :param referenceFrame: The reference frame of the velocity.
+      :rtype: ``[3]float64``
+   
+
+   .. go:method:: Rotation(ctx context.Context, referenceFrame ReferenceFrame) ([4]float64, error)
+
+      The rotation of the part's axes, relative to the given frame.
+
+      :param referenceFrame: The reference frame of the rotation.
+      :rtype: ``[4]float64``
+   
+
+   .. go:method:: Engine(ctx context.Context) (Engine, error)
+
+      The part's engine, or ``nil`` if it has none.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.Engine`
+   
+
+   .. go:method:: Gimbals(ctx context.Context) ([]Gimbal, error)
+
+      The part's gimbals. An engine part can have several, each steering one nozzle.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Gimbal``
+   
+
+   .. go:method:: RCS(ctx context.Context) (RCS, error)
+
+      The part's RCS thrusters, or ``nil`` if it has none.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.RCS`
+   
+
+   .. go:method:: Decoupler(ctx context.Context) (Decoupler, error)
+
+      The part's decoupler, or ``nil`` if it has none.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.Decoupler`
+   
+
+   .. go:method:: Parachute(ctx context.Context) (Parachute, error)
+
+      The part's parachute, or ``nil`` if it has none.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.Parachute`
+   
+
+   .. go:method:: DockingPort(ctx context.Context) (DockingPort, error)
+
+      The part's docking port, or ``nil`` if it has none.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.DockingPort`
+   
+
+   .. go:method:: Seats(ctx context.Context) ([]Seat, error)
+
+      The part's crew seats.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Seat``
+   
+
+   .. go:method:: Crew(ctx context.Context) ([]Kitten, error)
+
+      The kittens in the part's seats.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Kitten``
+   
+
+
+
+.. go:type:: HighlightColor int32
+
+   The color of a part's highlight. See :go:meth:`~ksa.Part.Highlight`.
+
+
+.. go:const:: HighlightColorNone
+
+   Not highlighted.
+
+
+.. go:const:: HighlightColorGreen
+
+   Green.
+
+
+.. go:const:: HighlightColorYellow
+
+   Yellow.
+
+
+.. go:const:: HighlightColorRed
+
+   Red.
+
+
+.. go:const:: HighlightColorPurple
+
+   Purple.
+
+
+
+.. go:type:: Engine
+
+   An engine. Obtained from :go:meth:`~ksa.Part.Engine`.
+
+   .. note::
+
+      An active engine fires when the vehicle's engines are on, at the vehicle's throttle.
+      See :go:meth:`~ksa.Control.EngineOn` and :go:meth:`~ksa.Control.Throttle`.
+
+   .. go:method:: Part(ctx context.Context) (Part, error)
+
+      The part the engine is in.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.Part`
+   
+
+   .. go:method:: Gimbals(ctx context.Context) ([]Gimbal, error)
+
+      The gimbals that steer the engine's nozzles. Empty if the engine has none.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]Gimbal``
+   
+
+   .. go:method:: Active(ctx context.Context) (bool, error)
+                  SetActive(ctx context.Context, value bool) error
+
+      Whether the engine is active, as when its sequence is activated. Setting it returns
+      once the change has applied.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+   
+      :Multi-Tick: Setting it may take more than one game update to complete.
+
+   .. go:method:: HasPropellant(ctx context.Context) (bool, error)
+
+      Whether the engine has propellant to burn.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: MinimumThrottle(ctx context.Context) (float32, error)
+
+      The lowest throttle the engine runs at, between 0 and 1.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: Propellants(ctx context.Context) ([]string, error)
+
+      The names of the substances the engine burns. See :go:meth:`~ksa.Resource.Name`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``[]string``
+   
+
+   .. go:method:: Thrust(ctx context.Context) (float32, error)
+
+      The thrust of the engine at its current throttle and the current atmospheric
+      pressure, in Newtons. Zero when it is not firing.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: AvailableThrust(ctx context.Context) (float32, error)
+
+      The thrust of the engine at full throttle and the current atmospheric pressure, in
+      Newtons. Zero when it is inactive or has no propellant.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: SpecificImpulse(ctx context.Context) (float32, error)
+
+      The specific impulse of the engine at the current atmospheric pressure, in seconds.
+      Zero when it is inactive or has no propellant.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: AvailableThrustAt(ctx context.Context, pressure float32) (float32, error)
+
+      The thrust of the engine at full throttle and the given atmospheric pressure, in
+      Newtons. Zero when it is inactive or has no propellant.
+
+      :param pressure: The atmospheric pressure, in pascals.
+      :rtype: ``float32``
+   
+
+   .. go:method:: SpecificImpulseAt(ctx context.Context, pressure float32) (float32, error)
+
+      The specific impulse of the engine at the given atmospheric pressure, in seconds.
+      Zero when it is inactive or has no propellant.
+
+      :param pressure: The atmospheric pressure, in pascals.
+      :rtype: ``float32``
+   
+
+   .. go:method:: MaxThrust(ctx context.Context) (float32, error)
+
+      The thrust of the engine at full throttle and the current atmospheric pressure, in
+      Newtons, whether or not it is active and has propellant.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: MaxVacuumThrust(ctx context.Context) (float32, error)
+
+      The thrust of the engine at full throttle in a vacuum, in Newtons, whether or not
+      it is active and has propellant.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: ChamberPressure(ctx context.Context) (float32, error)
+
+      The pressure in the engine's combustion chamber, in pascals. Zero when it is not
+      firing.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: Solid(ctx context.Context) (bool, error)
+
+      Whether the engine is a solid rocket motor. Once ignited, a solid motor burns at
+      full thrust until its grain runs out.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: GrainMass(ctx context.Context) (float32, error)
+
+      The mass of the propellant grain of a solid rocket motor, in kilograms.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+      .. note::
+
+         Some of the grain is left unburned when the motor burns out. Throws an exception
+         if the engine is not a solid rocket motor.
+
+   .. go:method:: Cycle(ctx context.Context) (EngineCycle, error)
+
+      How the engine feeds propellant to its combustion chamber.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.EngineCycle`
+   
+
+
+
+.. go:type:: EngineCycle int32
+
+   How an engine feeds propellant to its combustion chamber. See :go:meth:`~ksa.Engine.Cycle`.
+
+
+.. go:const:: EngineCycleNotModeled
+
+   The game does not model the feed, as for a solid rocket motor.
+
+
+.. go:const:: EngineCyclePressureFed
+
+   Tank pressure drives the propellant.
+
+
+.. go:const:: EngineCycleGasGenerator
+
+   Pumps driven by a turbine, which a gas generator drives.
+
+
+
+.. go:type:: Gimbal
+
+   A gimbal that steers an engine nozzle. Obtained from :go:meth:`~ksa.Part.Gimbals` or
+   :go:meth:`~ksa.Engine.Gimbals`.
+
+   .. note::
+
+      A gimbal turns about the y and z axes of its mount, which :go:meth:`~ksa.Gimbal.Rotation` gives.
+      The flight computer steers it while an engine it belongs to is :go:meth:`~ksa.Gimbal.Active`.
+
+   .. go:method:: Part(ctx context.Context) (Part, error)
+
+      The part the gimbal is in.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.Part`
+   
+
+   .. go:method:: AngleY(ctx context.Context) (float32, error)
+
+      The angle of the gimbal about its y axis, in degrees.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: AngleZ(ctx context.Context) (float32, error)
+
+      The angle of the gimbal about its z axis, in degrees.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: MaxAngleY(ctx context.Context) (float32, error)
+
+      The largest angle of the gimbal about its y axis, in degrees. Zero if it does not
+      turn about that axis.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: MaxAngleZ(ctx context.Context) (float32, error)
+
+      The largest angle of the gimbal about its z axis, in degrees. Zero if it does not
+      turn about that axis.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: Active(ctx context.Context) (bool, error)
+
+      Whether an engine the gimbal steers is active.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: Rotation(ctx context.Context, referenceFrame ReferenceFrame) ([4]float64, error)
+
+      The rotation of the gimbal's mount, whose y and z axes the gimbal turns about.
+
+      :param referenceFrame: The reference frame of the rotation.
+      :rtype: ``[4]float64``
+   
+
+
+
+.. go:type:: RCS
+
+   The RCS thrusters of a part. Obtained from :go:meth:`~ksa.Part.RCS`.
+
+   .. note::
+
+      Active thrusters fire when the vehicle's RCS is on. See :go:meth:`~ksa.Control.RCS`.
+
+   .. go:method:: Part(ctx context.Context) (Part, error)
+
+      The part the thrusters are in.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.Part`
+   
+
+   .. go:method:: Active(ctx context.Context) (bool, error)
+                  SetActive(ctx context.Context, value bool) error
+
+      Whether the thrusters are active. Setting it returns once the change has applied.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+   
+      :Multi-Tick: Setting it may take more than one game update to complete.
+
+
+
+.. go:type:: Decoupler
+
+   A decoupler. Obtained from :go:meth:`~ksa.Part.Decoupler`.
+
+   .. go:method:: Part(ctx context.Context) (Part, error)
+
+      The part the decoupler is in.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.Part`
+   
+
+   .. go:method:: Enabled(ctx context.Context) (bool, error)
+
+      Whether the decoupler can fire.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: Decoupled(ctx context.Context) (bool, error)
+
+      Whether the decoupler has fired, or is attached to nothing.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: Decouple(ctx context.Context) ([]Vehicle, error)
+
+      Fire the decoupler, separating the vehicle into two. Returns once it has fired.
+      Throws an exception if the decoupler is disabled or :go:meth:`~ksa.Decoupler.Decoupled`.
+
+      :returns: The vehicles that separated from this one.
+      :rtype: ``[]Vehicle``
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+
+
+.. go:type:: Parachute
+
+   A parachute. Obtained from :go:meth:`~ksa.Part.Parachute`.
+
+   .. go:method:: Part(ctx context.Context) (Part, error)
+
+      The part the parachute is in.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.Part`
+   
+
+   .. go:method:: State(ctx context.Context) (ParachuteState, error)
+
+      The state of the parachute.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.ParachuteState`
+   
+
+   .. go:method:: Fill(ctx context.Context) (float32, error)
+
+      How far the canopy is open, from 0 to 1.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: DeployAltitude(ctx context.Context) (float32, error)
+
+      The height above the terrain at which an armed parachute deploys, in meters.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
+   
+
+   .. go:method:: CanCut(ctx context.Context) (bool, error)
+
+      Whether the parachute can be cut away. Main parachutes cannot.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: Deploy(ctx context.Context) error
+
+      Arm the parachute, so that it deploys at :go:meth:`~ksa.Parachute.DeployAltitude`. Returns once
+      it is armed. Throws an exception if it is not stowed.
+
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+   .. go:method:: Cut(ctx context.Context) error
+
+      Cut the parachute away. Returns once it is cut. Throws an exception if it cannot
+      be cut. See :go:meth:`~ksa.Parachute.CanCut`.
+
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+
+
+.. go:type:: ParachuteState int32
+
+   The state of a parachute. See :go:meth:`~ksa.Parachute.State`.
+
+
+.. go:const:: ParachuteStateStowed
+
+   Packed away.
+
+
+.. go:const:: ParachuteStateArmed
+
+   Waiting to deploy at :go:meth:`~ksa.Parachute.DeployAltitude`.
+
+
+.. go:const:: ParachuteStateLineStretch
+
+   Leaving the pack.
+
+
+.. go:const:: ParachuteStateReefed
+
+   Partly open, to limit the opening load.
+
+
+.. go:const:: ParachuteStateDisreefing
+
+   Opening from reefed to full.
+
+
+.. go:const:: ParachuteStateFull
+
+   Fully open.
+
+
+.. go:const:: ParachuteStateCut
+
+   Cut away.
+
+
+.. go:const:: ParachuteStateRipped
+
+   Torn by too much dynamic pressure.
+
+
+.. go:const:: ParachuteStateSeveredLines
+
+   Lost after its lines broke under too much load.
+
+
+
+.. go:type:: DockingPort
+
+   A docking port. Obtained from :go:meth:`~ksa.Part.DockingPort`.
+
+   .. go:method:: Part(ctx context.Context) (Part, error)
+
+      The part the docking port is in.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.Part`
+   
+
+   .. go:method:: Docked(ctx context.Context) (bool, error)
+
+      Whether the port is docked.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``bool``
+   
+
+   .. go:method:: DockedPart(ctx context.Context) (Part, error)
+
+      The part the port is docked to, or ``nil`` if it is not docked.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.Part`
+   
+
+   .. go:method:: HatchOpen(ctx context.Context) (bool, error)
+                  SetHatchOpen(ctx context.Context, value bool) error
+
+      Returns whether the hatch through the docked ports is open, and opens or closes it.
+      An open hatch joins the habitat zones on either side.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+   
+
+      .. note::
+
+         The hatch is closed while the port is not docked. Throws an exception when set on a
+         port that is not docked.
+
+   .. go:method:: Undock(ctx context.Context) ([]Vehicle, error)
+
+      Undock the port, separating the vehicle into two. Returns once it has undocked.
+      Throws an exception if the port is not docked.
+
+      :returns: The new vehicles.
+      :rtype: ``[]Vehicle``
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         Docking and undocking replace the vehicles involved. See :go:type:`~ksa.Vehicle`.
+
+
+
+.. go:type:: Deployable
+
+   A part that deploys and retracts, such as a landing leg, a solar panel or a service
+   module door. Obtained from :go:meth:`~ksa.Part.Deployables`.
+
+   .. note::
+
+      Deploying or retracting a part moves its symmetric copies with it, as the part's menu
+      in the game does.
+
+   .. go:method:: Part(ctx context.Context) (Part, error)
+
+      The part the deployable is in.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.Part`
+   
+
+   .. go:method:: State(ctx context.Context) (DeployableState, error)
+
+      The state of the part.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.DeployableState`
+   
+
+   .. go:method:: Deploy(ctx context.Context) error
+
+      Deploy the part. Returns once it has started to move.
+
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         Throws an exception if the part is broken.
+
+   .. go:method:: Retract(ctx context.Context) error
+
+      Retract the part. Returns once it has started to move.
+
+   
+      :Multi-Tick: May take more than one game update to complete.
+
+      .. note::
+
+         Throws an exception if the part is broken.
+
+
+
+.. go:type:: DeployableState int32
+
+   The state of a deployable part. See :go:meth:`~ksa.Deployable.State`.
+
+
+.. go:const:: DeployableStateDeployed
+
+   Fully deployed.
+
+
+.. go:const:: DeployableStateRetracted
+
+   Fully retracted.
+
+
+.. go:const:: DeployableStateDeploying
+
+   Moving toward deployed.
+
+
+.. go:const:: DeployableStateRetracting
+
+   Moving toward retracted.
+
+
+.. go:const:: DeployableStateBroken
+
+   Broken, so it can no longer move.
+
+
+
+.. go:type:: MagneticScoop
+
+   A magnetic scoop, which collects gas from space into the vehicle's tanks. Obtained from
+   :go:meth:`~ksa.Part.MagneticScoops`.
+
+   .. go:method:: Part(ctx context.Context) (Part, error)
+
+      The part the scoop is in.
+
+      :Property: Read-only, cannot be set
+      :rtype: :go:type:`~ksa.Part`
+   
+
+   .. go:method:: Active(ctx context.Context) (bool, error)
+                  SetActive(ctx context.Context, value bool) error
+
+      Whether the scoop is switched on.
+
+      :Property: Can be read or written
+      :rtype: ``bool``
+   
+
+   .. go:method:: Substance(ctx context.Context) (string, error)
+
+      The name of the substance the scoop collects. See :go:meth:`~ksa.Resource.Name`.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``string``
+   
+
+   .. go:method:: CollectionRate(ctx context.Context) (float32, error)
+
+      The rate the scoop collects gas at, in kilograms per second.
+
+      :Property: Read-only, cannot be set
+      :rtype: ``float32``
