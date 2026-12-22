@@ -19,7 +19,7 @@ versions = {
     "go": "1.0.0",
     "rust": "1.0.0",
     "krpctools": "1.0.0",
-    "ksa": "0.4.0",
+    "ksa": "0.5.0",
 }
 
 # The assembly version of KRPC.Core, which is fixed. Each game mod ships core built from its own
