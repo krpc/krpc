@@ -49,9 +49,6 @@ instance in a scene, or null once it can. Each call checks it once the integrati
    A static property of the service named ``Available`` is exempt, as it reports whether the mod
    can be used. Give it ``GameScene = GameScene.All`` to report this in every game scene.
 
-   .. note::
-      The former name of this attribute, ``RequiresMod``, still works and is deprecated.
-
 A member with a fallback for when the mod is missing calls ``ModAPI.Get<WindAPI> ().CheckInstalled
 ()`` in place of the attribute. It returns false when the mod is not installed, and throws when the
 mod is installed but its integration failed to load.

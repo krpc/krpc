@@ -11,7 +11,7 @@ namespace KRPC.Service.Attributes
     /// </summary>
     [AttributeUsage (AttributeTargets.Class | AttributeTargets.Method | AttributeTargets.Property,
                      AllowMultiple = true)]
-    public class KRPCRequiresModAttribute : Attribute
+    public sealed class KRPCRequiresModAttribute : Attribute
     {
         /// <summary>
         /// Require all of the integrations <paramref name="types"/>, each a subclass of

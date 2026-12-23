@@ -1526,7 +1526,6 @@ SpaceCenter.Leg.State
 SpaceCenter.Leg.Deployable
 SpaceCenter.Leg.Deployed
 SpaceCenter.Leg.Grounded
-SpaceCenter.Leg.IsGrounded
 SpaceCenter.Leg.HasSuspension
 SpaceCenter.Leg.Load
 SpaceCenter.Leg.ContactPosition

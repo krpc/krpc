@@ -1,5 +1,4 @@
 using System;
-using KRPC.Service;
 using KRPC.Service.Attributes;
 using KRPC.SpaceCenter.ExtensionMethods;
 
@@ -22,15 +21,6 @@ namespace KRPC.SpaceCenter.Services.Parts
         {
             if (!Is (part))
                 throw new ArgumentException ("Part is not a landing leg");
-        }
-
-        /// <summary>
-        /// Returns whether the leg is touching the ground.
-        /// </summary>
-        [Obsolete ("Use <see cref=\"P:KRPC.SpaceCenter.Services.Parts.Undercarriage.Grounded\"/> instead.")]
-        [KRPCProperty (GameScene = GameScene.Flight)]
-        public bool IsGrounded {
-            get { return Grounded; }
         }
     }
 }
