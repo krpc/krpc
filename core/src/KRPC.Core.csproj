@@ -179,7 +179,6 @@
     <Compile Include="Service\Attributes\KRPCRequiresModAttribute.cs" />
     <Compile Include="Service\Attributes\KRPCServiceAttribute.cs" />
     <Compile Include="Service\Attributes\KRPCStructAttribute.cs" />
-    <Compile Include="Service\Attributes\RequiresModAttribute.cs" />
     <Compile Include="Service\AttributeUtils.cs" />
     <Compile Include="Service\CallContext.cs" />
     <Compile Include="Service\ClassCheck.cs" />
