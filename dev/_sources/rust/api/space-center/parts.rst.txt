@@ -3723,15 +3723,6 @@ Leg
       * From :rust:struct:`~krpc::space_center::Undercarriage`: :rust:fn:`grounded <krpc::space_center::Undercarriage::grounded>`, :rust:fn:`has_suspension <krpc::space_center::Undercarriage::has_suspension>`, :rust:fn:`suspension_spring_strength <krpc::space_center::Undercarriage::suspension_spring_strength>`, :rust:fn:`suspension_damper_strength <krpc::space_center::Undercarriage::suspension_damper_strength>`, :rust:fn:`suspension_spring <krpc::space_center::Undercarriage::suspension_spring>`, :rust:fn:`suspension_damper <krpc::space_center::Undercarriage::suspension_damper>`, :rust:fn:`suspension_travel <krpc::space_center::Undercarriage::suspension_travel>`, :rust:fn:`load <krpc::space_center::Undercarriage::load>`, :rust:fn:`contact_position <krpc::space_center::Undercarriage::contact_position>`, :rust:fn:`impact_tolerance <krpc::space_center::Undercarriage::impact_tolerance>`, :rust:fn:`explode_multiplier <krpc::space_center::Undercarriage::explode_multiplier>`
       * From :rust:struct:`~krpc::space_center::DeployablePart`: :rust:fn:`part <krpc::space_center::DeployablePart::part>`, :rust:fn:`state <krpc::space_center::DeployablePart::state>`, :rust:fn:`deployable <krpc::space_center::DeployablePart::deployable>`, :rust:fn:`deployed <krpc::space_center::DeployablePart::deployed>`, :rust:fn:`set_deployed <krpc::space_center::DeployablePart::set_deployed>`
 
-   .. rust:fn:: is_grounded(&self) -> krpc::Result<bool>
-
-      .. warning:: Deprecated. Use :rust:fn:`~krpc::space_center::Undercarriage::grounded` instead.
-
-      Returns whether the leg is touching the ground.
-
-      :Property: Read-only, cannot be set
-      :Game Scenes: Flight
-
 
 
 Launch Clamp

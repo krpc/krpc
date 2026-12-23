@@ -4121,16 +4121,6 @@ Leg
       * From :class:`SpaceCenter.Undercarriage`: :meth:`getGrounded <SpaceCenter.Undercarriage.getGrounded>`, :meth:`getHasSuspension <SpaceCenter.Undercarriage.getHasSuspension>`, :meth:`getSuspensionSpringStrength <SpaceCenter.Undercarriage.getSuspensionSpringStrength>`, :meth:`getSuspensionDamperStrength <SpaceCenter.Undercarriage.getSuspensionDamperStrength>`, :meth:`getSuspensionSpring <SpaceCenter.Undercarriage.getSuspensionSpring>`, :meth:`getSuspensionDamper <SpaceCenter.Undercarriage.getSuspensionDamper>`, :meth:`getSuspensionTravel <SpaceCenter.Undercarriage.getSuspensionTravel>`, :meth:`getLoad <SpaceCenter.Undercarriage.getLoad>`, :meth:`contactPosition <SpaceCenter.Undercarriage.contactPosition>`, :meth:`getImpactTolerance <SpaceCenter.Undercarriage.getImpactTolerance>`, :meth:`getExplodeMultiplier <SpaceCenter.Undercarriage.getExplodeMultiplier>`
       * From :class:`SpaceCenter.DeployablePart`: :meth:`getPart <SpaceCenter.DeployablePart.getPart>`, :meth:`getState <SpaceCenter.DeployablePart.getState>`, :meth:`getDeployable <SpaceCenter.DeployablePart.getDeployable>`, :meth:`getDeployed <SpaceCenter.DeployablePart.getDeployed>`, :meth:`setDeployed <SpaceCenter.DeployablePart.setDeployed>`
 
-   .. method:: getIsGrounded()
-
-      .. warning:: Deprecated. Use :meth:`SpaceCenter.Undercarriage.getGrounded` instead.
-
-      Returns whether the leg is touching the ground.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``boolean``
-      :Game Scenes: Flight
-
 
 
 Launch Clamp

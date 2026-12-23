@@ -3327,14 +3327,6 @@ Leg
       * From :class:`SpaceCenter.Undercarriage`: :attr:`grounded <SpaceCenter.Undercarriage.grounded>`, :attr:`has_suspension <SpaceCenter.Undercarriage.has_suspension>`, :attr:`suspension_spring_strength <SpaceCenter.Undercarriage.suspension_spring_strength>`, :attr:`suspension_damper_strength <SpaceCenter.Undercarriage.suspension_damper_strength>`, :attr:`suspension_spring <SpaceCenter.Undercarriage.suspension_spring>`, :attr:`suspension_damper <SpaceCenter.Undercarriage.suspension_damper>`, :attr:`suspension_travel <SpaceCenter.Undercarriage.suspension_travel>`, :attr:`load <SpaceCenter.Undercarriage.load>`, :meth:`contact_position <SpaceCenter.Undercarriage.contact_position>`, :attr:`impact_tolerance <SpaceCenter.Undercarriage.impact_tolerance>`, :attr:`explode_multiplier <SpaceCenter.Undercarriage.explode_multiplier>`
       * From :class:`SpaceCenter.DeployablePart`: :attr:`part <SpaceCenter.DeployablePart.part>`, :attr:`state <SpaceCenter.DeployablePart.state>`, :attr:`deployable <SpaceCenter.DeployablePart.deployable>`, :attr:`deployed <SpaceCenter.DeployablePart.deployed>`
 
-   .. attribute:: is_grounded: boolean
-
-      .. warning:: Deprecated. Use :attr:`SpaceCenter.Undercarriage.grounded` instead.
-
-      Returns whether the leg is touching the ground.
-
-      :Attribute: Read-only, cannot be set
-
 
 
 Launch Clamp

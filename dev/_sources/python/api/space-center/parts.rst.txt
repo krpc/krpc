@@ -4033,16 +4033,6 @@ Leg
       * From :class:`Undercarriage`: :attr:`~Undercarriage.grounded`, :attr:`~Undercarriage.has_suspension`, :attr:`~Undercarriage.suspension_spring_strength`, :attr:`~Undercarriage.suspension_damper_strength`, :attr:`~Undercarriage.suspension_spring`, :attr:`~Undercarriage.suspension_damper`, :attr:`~Undercarriage.suspension_travel`, :attr:`~Undercarriage.load`, :meth:`~Undercarriage.contact_position`, :attr:`~Undercarriage.impact_tolerance`, :attr:`~Undercarriage.explode_multiplier`
       * From :class:`DeployablePart`: :attr:`~DeployablePart.part`, :attr:`~DeployablePart.state`, :attr:`~DeployablePart.deployable`, :attr:`~DeployablePart.deployed`
 
-   .. attribute:: is_grounded
-
-      .. warning:: Deprecated. Use :attr:`Undercarriage.grounded` instead.
-
-      Returns whether the leg is touching the ground.
-
-      :Attribute: Read-only, cannot be set
-      :rtype: bool
-      :Game Scenes: Flight
-
 
 
 Launch Clamp

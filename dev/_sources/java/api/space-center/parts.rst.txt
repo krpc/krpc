@@ -3729,15 +3729,6 @@ Leg
       * From :type:`Undercarriage`: :meth:`getGrounded <Undercarriage.getGrounded()>`, :meth:`getHasSuspension <Undercarriage.getHasSuspension()>`, :meth:`getSuspensionSpringStrength <Undercarriage.getSuspensionSpringStrength()>`, :meth:`getSuspensionDamperStrength <Undercarriage.getSuspensionDamperStrength()>`, :meth:`getSuspensionSpring <Undercarriage.getSuspensionSpring()>`, :meth:`getSuspensionDamper <Undercarriage.getSuspensionDamper()>`, :meth:`getSuspensionTravel <Undercarriage.getSuspensionTravel()>`, :meth:`getLoad <Undercarriage.getLoad()>`, :meth:`contactPosition <Undercarriage.contactPosition(ReferenceFrame)>`, :meth:`getImpactTolerance <Undercarriage.getImpactTolerance()>`, :meth:`getExplodeMultiplier <Undercarriage.getExplodeMultiplier()>`
       * From :type:`DeployablePart`: :meth:`getPart <DeployablePart.getPart()>`, :meth:`getState <DeployablePart.getState()>`, :meth:`getDeployable <DeployablePart.getDeployable()>`, :meth:`getDeployed <DeployablePart.getDeployed()>`, :meth:`setDeployed <DeployablePart.setDeployed(boolean)>`
 
-   .. method:: boolean getIsGrounded()
-
-
-      .. warning:: Deprecated. Use :meth:`Undercarriage.getGrounded()` instead.
-
-      Returns whether the leg is touching the ground.
-
-      :Game Scenes: Flight
-
 
 
 Launch Clamp

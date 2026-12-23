@@ -6306,20 +6306,6 @@ object takes the identifier as ``(id)``.
 
 
 
-.. http:get:: /space-center/leg/(id)/is-grounded
-
-   .. warning:: Deprecated. Use :http:get:`/space-center/undercarriage/(id)/grounded` instead.
-
-   Returns whether the leg is touching the ground.
-
-
-   :param id: The identifier of the :ref:`Leg <http-SpaceCenter.Leg>` object.
-
-   :resjson bool value:
-
-
-
-
 .. http:get:: /space-center/leg/(id)/has-suspension
 
    Whether the part has suspension.

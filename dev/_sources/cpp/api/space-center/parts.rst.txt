@@ -3540,14 +3540,6 @@ Leg
       * From :class:`Undercarriage`: :func:`grounded <Undercarriage::grounded>`, :func:`has_suspension <Undercarriage::has_suspension>`, :func:`suspension_spring_strength <Undercarriage::suspension_spring_strength>`, :func:`suspension_damper_strength <Undercarriage::suspension_damper_strength>`, :func:`suspension_spring <Undercarriage::suspension_spring>`, :func:`suspension_damper <Undercarriage::suspension_damper>`, :func:`suspension_travel <Undercarriage::suspension_travel>`, :func:`load <Undercarriage::load>`, :func:`contact_position <Undercarriage::contact_position>`, :func:`impact_tolerance <Undercarriage::impact_tolerance>`, :func:`explode_multiplier <Undercarriage::explode_multiplier>`
       * From :class:`DeployablePart`: :func:`part <DeployablePart::part>`, :func:`state <DeployablePart::state>`, :func:`deployable <DeployablePart::deployable>`, :func:`deployed <DeployablePart::deployed>`, :func:`set_deployed <DeployablePart::set_deployed>`
 
-   .. function:: bool is_grounded()
-
-      .. warning:: Deprecated. Use :func:`Undercarriage::grounded` instead.
-
-      Returns whether the leg is touching the ground.
-
-      :Game Scenes: Flight
-
 
 
 Launch Clamp

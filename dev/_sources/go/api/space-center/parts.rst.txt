@@ -4060,16 +4060,6 @@ Leg
       * From :go:type:`~spacecenter.Undercarriage`: :go:meth:`Grounded <spacecenter.Undercarriage.Grounded>`, :go:meth:`HasSuspension <spacecenter.Undercarriage.HasSuspension>`, :go:meth:`SuspensionSpringStrength <spacecenter.Undercarriage.SuspensionSpringStrength>`, :go:meth:`SuspensionDamperStrength <spacecenter.Undercarriage.SuspensionDamperStrength>`, :go:meth:`SuspensionSpring <spacecenter.Undercarriage.SuspensionSpring>`, :go:meth:`SuspensionDamper <spacecenter.Undercarriage.SuspensionDamper>`, :go:meth:`SuspensionTravel <spacecenter.Undercarriage.SuspensionTravel>`, :go:meth:`Load <spacecenter.Undercarriage.Load>`, :go:meth:`ContactPosition <spacecenter.Undercarriage.ContactPosition>`, :go:meth:`ImpactTolerance <spacecenter.Undercarriage.ImpactTolerance>`, :go:meth:`ExplodeMultiplier <spacecenter.Undercarriage.ExplodeMultiplier>`
       * From :go:type:`~spacecenter.DeployablePart`: :go:meth:`Part <spacecenter.DeployablePart.Part>`, :go:meth:`State <spacecenter.DeployablePart.State>`, :go:meth:`Deployable <spacecenter.DeployablePart.Deployable>`, :go:meth:`Deployed <spacecenter.DeployablePart.Deployed>`, :go:meth:`SetDeployed <spacecenter.DeployablePart.SetDeployed>`
 
-   .. go:method:: IsGrounded(ctx context.Context) (bool, error)
-
-      .. warning:: Deprecated. Use :go:meth:`~spacecenter.Undercarriage.Grounded` instead.
-
-      Returns whether the leg is touching the ground.
-
-      :Property: Read-only, cannot be set
-      :rtype: ``bool``
-      :Game Scenes: Flight
-
 
 
 Launch Clamp

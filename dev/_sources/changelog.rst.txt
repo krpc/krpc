@@ -12,6 +12,24 @@ v1.0.0 - unreleased
 -------------------
 
 
+Server
+^^^^^^
+
+* Service attributes
+
+  * :breaking:`Breaking` Remove the deprecated ``RequiresMod`` attribute, renamed ``KRPCRequiresMod`` (:issue:`1542`)
+
+
+
+SpaceCenter service
+^^^^^^^^^^^^^^^^^^^
+
+* Parts
+
+  * :breaking:`Breaking` Remove ``Leg.IsGrounded``. Use ``Leg.Grounded`` (:issue:`1542`)
+
+
+
 krpctools
 ^^^^^^^^^
 

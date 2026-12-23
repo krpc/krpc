@@ -3782,14 +3782,6 @@ Leg
 
       :Game Scenes: Flight
 
-   .. function:: krpc_error_t krpc_SpaceCenter_Leg_IsGrounded(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Leg_t instance)
-
-      .. warning:: Deprecated. Use :func:`krpc_SpaceCenter_Undercarriage_Grounded` instead.
-
-      Returns whether the leg is touching the ground.
-
-      :Game Scenes: Flight
-
    .. function:: krpc_error_t krpc_SpaceCenter_Leg_HasSuspension(krpc_connection_t connection, bool * returnValue, krpc_SpaceCenter_Leg_t instance)
 
       Whether the part has suspension.
